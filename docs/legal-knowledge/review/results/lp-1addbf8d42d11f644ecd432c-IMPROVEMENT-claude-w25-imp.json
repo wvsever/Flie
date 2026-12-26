@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1addbf8d42d11f644ecd432c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "startedAt": "2026-12-26T10:04:35Z",
+  "completedAt": "2026-12-26T10:14:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": ["lk-f794f3ea-34b3-4df2-b3db-c049970dce22"],
+  "items": [
+    {
+      "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+      "inputSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+      "outputSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-0f84b621-94a9-427d-b472-3f1f94746028",
+        "lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492",
+        "lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0",
+        "lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf",
+        "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef",
+        "lk-d1f098e2-236a-4b85-8f69-68e364f567cf",
+        "lk-1ae83f8e-255f-459c-a603-9016966faed2",
+        "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+        "lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ],
+          "proposedCorrection": "Split into atomic records, e.g.: (a) meters protected against weather, damage and corrosion and above water installations (e1,e2); (b) no storage of easily flammable, toxic or corrosive products within 2 m (e3); (c) meters not in the same space as a boiler, power transformer, compressor, fridge or freezer etc. (e4,e5); (d) at least 70 cm kept free in front (e6); (e) anchoring wall at least 12 cm (e7); (f) unambiguous identification of each dwelling/shop across energies and the developer follows the ORES layout table (e8-e10, or two records); (g) the internal installation ends at most 1 m from the meter, with a 1-inch male threaded steel transition piece for G4/G6 and an ORES-agreed end for other types (e11,e12); (h) internal installation conforms to standards and is validated by an approved inspection body, except where a habilitated installer did the work (e13-e15).",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins about nine separate requirements of ORES sheet G-04 (meter protection and position above water; 2 m storage prohibition; co-location prohibition; 70 cm free access; 12 cm anchoring wall; unambiguous identification across energies; the developer's duty to follow the agreed layout table; end of the internal installation with transition piece within 1 m; conformity and validation by an approved inspection body with the R.T. Gaz habilitated-installer exception), with different addressees (developer, installer) and an exception that applies only to the last element; the other G-04 successors of lk-881c85ba each state one requirement.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified against the archived sheet G-04 (PDF page 2, extracted lines 16-41): the meter-room bullets, the layout-table box and the 'VOTRE INSTALLATION INTERIEURE' paragraph state separate requirements, and R.T. Gaz art. 98, § 3 concerns only the validation of the internal installation. Split into lk-0f84b621-94a9-427d-b472-3f1f94746028, lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492, lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0, lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf, lk-ddb579d9-c248-4d57-9399-e4db9e6445ef, lk-d1f098e2-236a-4b85-8f69-68e364f567cf, lk-1ae83f8e-255f-459c-a603-9016966faed2, lk-dc894aec-2edb-4560-9fa0-481b6cec7e11, lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85: (1) protection and position above water installations, (2) 2 m storage prohibition, (3) equipment that may not share the space, (4) 70 cm free access space, (5) 12 cm anchoring wall, (6) identification across energies, (7) the ORES layout table and the developer's adherence, (8) end of the internal installation (1 m; G4/G6 transition piece; other types agreed with ORES), (9) conformity and validation of the internal installation with the habilitated-installer exception. Each successor carries SPLIT_FROM, kind 'reference' and authorityType; the original is SPLIT with successorIds and keeps its text and history.",
+          "resolutionEvidence": [
+            "p-bee87e466dc14756a786af95",
+            "p-be827efa44a5df5c853cedc6",
+            "p-a20c0c94d6f8a565594134e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add the condition for other meter types from the same passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] The sheet also states that for other meter types the end of the installation is set in agreement with ORES when the request is analysed; the record omits this, though it explains why the 1 m limit applies 'in both cases'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. G-04 page 2, line 38 reads 'Pour les autres types de compteur, la fin de l’installation à prévoir sera établie en accord avec ORES lors de l’analyse de la demande.' Successor lk-dc894aec-2edb-4560-9fa0-481b6cec7e11 states it as a condition next to the G4/G6 transition piece and the 1 m limit.",
+          "resolutionEvidence": ["p-bee87e466dc14756a786af95"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "proposedCorrection": "Use kind 'reference' in the successors, consistent with the other G-04 records.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-a f3] The source is a network-operator sheet (TECHNICAL_SPEC, not law); the sibling G-04 records use kind 'reference' for such operator connection conditions while this one uses 'obligation'. The title and limitations disclose that it is not law, so this is a consistency point only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The source register gives ores-gas-meter-room-g04 authority TECHNICAL_SPEC; all nine successors use kind 'reference' with the 'operator connection condition, not law' title prefix and a legal-force limitation, like the other G-04 records; the record with the R.T. Gaz exception has authorityType MIXED.",
+          "resolutionEvidence": ["p-0074ca14a0f1fada6ebdc238", "p-bee87e466dc14756a786af95"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ],
+          "proposedCorrection": "Split into atomic successors, for example: (1) meter protection and position above water installations; (2) prohibition on storing flammable/toxic/corrosive products within 2 m and on sharing the space with a boiler, power transformer, compressor, fridge or freezer etc.; (3) at least 70 cm free access space and a 12 cm anchoring wall; (4) unambiguous identification of each dwelling/shop and adherence to the meter layout table fixed by ORES with the maître d'ouvrage; (5) end of the internal installation within 1 m of the meter (1-inch male threaded steel transition piece for G4/G6; other meters as agreed with ORES); (6) internal installation conforming to the standards in force and validated by an approved inspection body, with the exception for an 'installateur habilité' under R.T. Gaz art. 98 § 3 and ORES connection regulation III.c.3.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record packs at least eleven distinct requirements of ORES sheet G-04 (meter protection, position above water installations, 2 m storage ban, no shared space with boiler/transformer/compressor/fridge, 70 cm free space, 12 cm anchoring wall, unambiguous identification across energies, following the agreed meter layout table, 1-inch transition piece for G4/G6, end of installation within 1 m, conformity and validation of the internal installation) with two different addressees (developer for the room, installer for the internal installation), and adds a binding R.T. Gaz exception that concerns only the last requirement. This is not one rule per record; sibling G-04 records from the same sheet are split by topic.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified against the archived sheet G-04 (PDF page 2, extracted lines 16-41): the meter-room bullets, the layout-table box and the 'VOTRE INSTALLATION INTERIEURE' paragraph state separate requirements, and R.T. Gaz art. 98, § 3 concerns only the validation of the internal installation. Split into lk-0f84b621-94a9-427d-b472-3f1f94746028, lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492, lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0, lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf, lk-ddb579d9-c248-4d57-9399-e4db9e6445ef, lk-d1f098e2-236a-4b85-8f69-68e364f567cf, lk-1ae83f8e-255f-459c-a603-9016966faed2, lk-dc894aec-2edb-4560-9fa0-481b6cec7e11, lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85: (1) protection and position above water installations, (2) 2 m storage prohibition, (3) equipment that may not share the space, (4) 70 cm free access space, (5) 12 cm anchoring wall, (6) identification across energies, (7) the ORES layout table and the developer's adherence, (8) end of the internal installation (1 m; G4/G6 transition piece; other types agreed with ORES), (9) conformity and validation of the internal installation with the habilitated-installer exception. Each successor carries SPLIT_FROM, kind 'reference' and authorityType; the original is SPLIT with successorIds and keeps its text and history.",
+          "resolutionEvidence": [
+            "p-bee87e466dc14756a786af95",
+            "p-be827efa44a5df5c853cedc6",
+            "p-a20c0c94d6f8a565594134e3"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add a limitation that the currency of R.T. Gaz art. 98 § 3 on the review date was not verified beyond the single Wallex version archived.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived Wallex page of the R.T. Gaz (12 July 2007) shows a single version 'en vigueur du 21/08/2007 au ...' and no amendment markers; whether art. 98 § 3 has since been amended or whether the CWaPE technical regulation has replaced it was not verified from an archived consolidated text.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted as a limitation. The archived Wallex page of the R.T. Gaz shows only 'En vigueur du 21/08/2007 au ...'; successor lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85 now states that later amendment or replacement of art. 98, § 3 was not verified and stays unknown.",
+          "resolutionEvidence": ["p-be827efa44a5df5c853cedc6"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "State the prohibitions as their own record's action (see f1).",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f3] The storage ban and the no-shared-space rule are prohibitions, not conditions of the main obligation; listing them under conditions blurs the Boolean structure.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The storage ban and the no-shared-space rule are now the action of their own successors (lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492 and lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0), not conditions.",
+          "resolutionEvidence": ["p-bee87e466dc14756a786af95"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Sheet scope (10 or more distinct dwellings or shops, separate meters)."
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "PDF page 2, lines 16-41; every successor quotation re-checked."
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 98, § 2."
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "R.T. Gaz art. 98, § 3, read with art. 98, §§ 1-2 and art. 2, 25° and 30°."
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "ORES connection regulation III.c.3 (CERGA)."
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any ORES G-04 version later than 07 (November 2021): not archived; currency unknown.",
+        "Any later consolidation, amendment or replacement of the Walloon R.T. Gaz of 12 July 2007: the archived Wallex text shows a single version from 21 August 2007."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into nine atomic operator-requirement records; original text and history kept."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10411 propositions, worktree at main 95304fcc8aef with the split and 9 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10411 records, 4847 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-c3b79fb6-7bfd-4bad-95ab-ca34d8a29064 and validate.history fr-18fd1c1a-1f6c-4924-9738-8be979ccce37",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 10 records at main 4c676817fecd, 0 errors; expectedDigests matched; history: 9 new records, original digest unchanged (lifecycle is outside the digest)"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1addbf8d42d11f644ecd432c, fence 3331 (scope improvement:lp-6d86ef4affab5b0281f31f57), routed by improvement.plan fr-93543af4-08d8-46c9-9c07-821c9e653aec. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; both MAJOR ATOMICITY findings resolved by the split, MINOR findings resolved or bounded, none dismissed. No typed edge in the corpus points to lk-f794f3ea. Possible twins not edited (outside the package): the G-02 records lk-3e463c4f-0b35-480e-982b-90b278e96a69 and lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2 each join many sheet requirements in one record with 18 quotations."
+}

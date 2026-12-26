@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
   "kind": "obligation",
   "title": "CLP Annex I 3.1.3.2: multiple acute toxicity exposure routes",
@@ -41,16 +41,16 @@
   "quantities": [],
   "limitations": [
     "No independent toxicological calculations; read full section including single-route condition.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule.",
+    "LR5 improvement 2026-12-26: split by consequence, because Annex I point 3.1.3.2 sets two rules with different actions: the classification of a mixture for acute toxicity on all applicable exposure routes, with the single-route allowance (lk-1c0f7031-d78f-44a1-a8cd-89196b940e06), and the choice of pictogram, signal word and hazard statements by the most severe category (lk-4b64ca25-66e1-4051-abcb-200758f78a60). The original text is kept for history."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "2936cb38b267e32b434d034303f7bbee00d1c40f81e43cad306b9eb2ad4baf44",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: CLP Annex I point 3.1.3.2 read in full; the quotes are correct, and the choice of pictogram and signal word on the most severe category shows on the labels the company reads. It is the supplier's duty when it places the product on the market (art. 4(4)), and it applies to the company as the reader of labels on the products it uses, which the register entry covers."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: Annex I point 3.1.3.2 of Regulation (EC) No 1272/2008 contains a classification rule for mixtures (exposure routes) and a label-element rule (pictogram, signal word, hazard statements) with different actions. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+      "lk-4b64ca25-66e1-4051-abcb-200758f78a60"
+    ]
   }
 }
