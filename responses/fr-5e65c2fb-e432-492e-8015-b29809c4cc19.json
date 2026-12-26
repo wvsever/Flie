@@ -1,0 +1,276 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T03:52:30Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "655a7c65c41efb9f03bfb2de03574d5ce634dcc0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 40303371,
+   "processPeakRssBytes": 993611776,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 40303191,
+   "waitedChildCpuNanoseconds": 18643000,
+   "waitedChildPeakRssBytes": 993611776
+  },
+  "runAttempt": "1",
+  "runId": "51892792541",
+  "startedAt": "2026-12-26T03:52:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 7903,
+   "path": "responses/fr-5e65c2fb-e432-492e-8015-b29809c4cc19/plan.json",
+   "sha256": "ed77dd1177b0bbd4bdd635edc9442019e578f6ea2f91202e77f42fb6773a5501"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-5e65c2fb-e432-492e-8015-b29809c4cc19",
+ "requestSha256": "f45820af5574f3495e7b93882b7d7fb35af5aeffb0a7113328c775f42b4bc17d",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 5,
+   "RECHECK": 0,
+   "REMARKS": 4
+  },
+  "items": [
+   {
+    "currentDigest": "08a91ab692bccfeb60814e88bb7e5f11fc20dd823cf761fe80cb614c7634530d",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0007",
+    "pinnedDigest": "08a91ab692bccfeb60814e88bb7e5f11fc20dd823cf761fe80cb614c7634530d",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+    "pinnedDigest": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 1 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0011",
+    "pinnedDigest": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "dee0adca0d3754db2aca2af51ff77784366433d7a8c19e4f3ce6b6d75db03c03",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0012",
+    "pinnedDigest": "dee0adca0d3754db2aca2af51ff77784366433d7a8c19e4f3ce6b6d75db03c03",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "97eb6b81bc75a776fb7be7ba0b80f5d9e4ae9542dabec847c57a7431d44a4450",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0014",
+    "pinnedDigest": "97eb6b81bc75a776fb7be7ba0b80f5d9e4ae9542dabec847c57a7431d44a4450",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "562c27fb4684b2f6351e3f0ffd3a3b97d5207981cb280462183132ba54950f6c",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0018",
+    "pinnedDigest": "562c27fb4684b2f6351e3f0ffd3a3b97d5207981cb280462183132ba54950f6c",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "400dc97b92f6bba97de2ea2a56104a386c6038ec03514ae7c2aa8a26e1af6b81",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0019",
+    "pinnedDigest": "400dc97b92f6bba97de2ea2a56104a386c6038ec03514ae7c2aa8a26e1af6b81",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "5499ef52340fe5643072fc3439357f6f65d6f901df558e92075e733835e00983",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001a",
+    "pinnedDigest": "5499ef52340fe5643072fc3439357f6f65d6f901df558e92075e733835e00983",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "3d0f0d5d0712815e1c86c0b6c2421e57a7d9d9ded060655c436ce681fb17547b",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001b",
+    "pinnedDigest": "3d0f0d5d0712815e1c86c0b6c2421e57a7d9d9ded060655c436ce681fb17547b",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "f49fc917fe0248cde118c95dc986fb8d0620b05012db0c13ce329f0b2f4accc0",
+    "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001c",
+    "pinnedDigest": "f49fc917fe0248cde118c95dc986fb8d0620b05012db0c13ce329f0b2f4accc0",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-438e919bc0488cc263c498cc-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+      "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009"
+     }
+    ],
+    "packageId": "lp-1e3640c37bcb04375f4e39f1",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-438e919bc0488cc263c498cc"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
