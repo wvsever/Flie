@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56eace989c5e1040c8b85615",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-246"
+  },
+  "baseCommit": "d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+  "startedAt": "2026-12-26T00:55:36Z",
+  "completedAt": "2026-12-26T01:03:23Z",
+  "assigned": [
+    "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+    "lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a",
+    "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+    "lk-2b8764fd-bd38-4ded-9786-74d2a609fc99",
+    "lk-3297f3f8-6298-4292-b78b-fafb06697d4c",
+    "lk-3cdfc78e-9bf1-405a-a841-64f10a902059",
+    "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+    "lk-93fe33b2-6e29-4891-b425-b574fc979746",
+    "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+    "lk-dd477420-44e1-4085-8ac1-1c6a67433987",
+    "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+    "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+      "inputSha256": "beb4f3e008f7991e5114fbca70693f4710b209b67a27126923540d3ade7db96f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The same row in the VLAREM I list of 31 May 2015 is marked 'O,S', not only 'O'. S stands for the investigation duty of Soil Decree art. 33bis: under § 2 the operator of a designated establishment that was already in operation must once have an orienting soil investigation done, before 7 January 2014 or, for listed rubrics, 7 July 2015 (this row is not in that list of rubrics, so 7 January 2014 for an establishment in use before 20 September 2013). VLAREBO art. 21, third paragraph, still refers to this duty. It concerns establishments begun before 1 June 2015, the very group of this record. The record states only category O and Soil Decree art. 31 and refers the reader to the full historical rubric text without saying what it holds.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the S mark and the one-time duty of Soil Decree art. 33bis, § 2 (operator, own expense, report to OVAM before 7 January 2014 for this row), with VLAREBO art. 64, § 3: no new investigation if one was already done on the land in the context of operating the establishment. Say that column 8 of the current DABM list was not read. Quote row 33.1 of the consolidation and say that it has no exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "VLAREM I list of 31 May 2015, row 33.1 and explanation of symbol S; Soil Decree art. 33bis, § 2; VLAREBO art. 21, third paragraph"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Annex I row 20.5 lists the chemical manufacture of paper pulp from 1,000 tonnes a year as category B (investigation also every ten years). A chemical pulp mill can match both rows; the record does not warn that O may not be the only category.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the possible overlap with row 20.5 (category B) and say that Annex I does not resolve it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0216ae822f6264ce3f2c042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e355e7879563ce5f934f198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de36f2c950e8477374be3ebf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category O are correct, but the S mark of the same row is missing. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "beb4f3e008f7991e5114fbca70693f4710b209b67a27126923540d3ade7db96f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a",
+      "inputSha256": "0e6d65a2f9c9577347e2b22831077769312c8108c2dfc194ccd7a59b68ab8c24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d76d07c7466737d8f38e671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bddb95a6315a00554fe5ad1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of the quoted articles"],
+      "notes": "Art. 147, second paragraph, and both versions of Soil Decree art. 115 were read in full. § 4 is the same in both. The dates are explained correctly. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "0e6d65a2f9c9577347e2b22831077769312c8108c2dfc194ccd7a59b68ab8c24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant when risk land in Flanders is transferred under the accelerated procedure.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+      "inputSha256": "042fed565d6a2afe46c0136b2f3f8a0196580c44864477b44822b90ad61ec841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75aebbc7bba84bf0f7792090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6107f8fe0d81754d5a8daa22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row a), category A without a threshold, the remarks and exceptions of rubric 2, heading 2.2 and row 2.2.1 match the texts. The doubt about the exception of row 2.1.1 is rightly left open. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "042fed565d6a2afe46c0136b2f3f8a0196580c44864477b44822b90ad61ec841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with an older yard that stores and sorts inert waste.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2b8764fd-bd38-4ded-9786-74d2a609fc99",
+      "inputSha256": "c856ee9849b4e9fce288dde4b41a4733e07b13ac7088bc055dd2f8cb82e7cf70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The activity and the exclusion in the row (precoat for pile anchoring and secondary textile backing) appear only in Dutch inside the actor. The record also does not say that the archived consolidation of the VLAREM I list has no further remark on row 41.7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the activity and the exclusion in English, and add that row 41.7 of the consolidation has no other remark.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f809709dc474c7bafb0fc0f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "c856ee9849b4e9fce288dde4b41a4733e07b13ac7088bc055dd2f8cb82e7cf70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3297f3f8-6298-4292-b78b-fafb06697d4c",
+      "inputSha256": "31dc7efa3f814aa29ce74dda94729ccbe52227a184d800ed208f227e90a548d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75aebbc7bba84bf0f7792090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6107f8fe0d81754d5a8daa22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row c), 1° A up to 100 tonnes and 2° B above, matches. The adding-up rule, the sorting remark and the exceptions of rubric 2 are stated correctly. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "31dc7efa3f814aa29ce74dda94729ccbe52227a184d800ed208f227e90a548d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with an older yard that stores and sorts construction and demolition waste.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3cdfc78e-9bf1-405a-a841-64f10a902059",
+      "inputSha256": "97711f9b56555ef5f06f2277bfcd555d52a04d55c3431859f2be0099271c34be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The threshold (more than 10 tonnes) and the exclusion of storage under rubrics 17 and 48 appear only in the Dutch quotation inside the actor. Neither is stated in the quantities or exceptions. Hazardous cleaning products can fall under rubric 17, which has categories A and B, so the exclusion matters. The record also does not say that the archived consolidation of the VLAREM I list has no further remark on row 34.3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in English: storage of cleaning and polishing products, capacity above 10 tonnes (quantities); not storage covered by rubrics 17 (hazardous products) and 48, read as on 31 May 2015 under footnote (3) (exceptions); row 34.3 of the consolidation has no other remark.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f3124f1879c60ae1267fec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "97711f9b56555ef5f06f2277bfcd555d52a04d55c3431859f2be0099271c34be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Not tied to one industry; relevant only to a company with an older permanent store of more than 10 tonnes of cleaning products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+      "inputSha256": "28614dc68ae6e61c92e41b7e2fe16c22e1402ae94faa0f638715ad5b912b8b51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "The meaning of the areas is incomplete. The heading of rubric 29 in the VLAREM I list of 31 May 2015, which applies through Annex I footnote (4), adds that where a ruimtelijk uitvoeringsplan sets the destination, 'industrial area' means the category 'bedrijvigheid', except specific regional business parks for offices or for retail and buffers for business parks. The record quotes only the shorter remark of row 29.5.7. The area decides the category: for example 500 litres of halogenated solvent is O in an industrial area and B elsewhere, with an investigation every ten years. A site in one of the excepted zones would be placed in the wrong category.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition from the rubric 29 heading with its three exceptions, as records lk-7016b71a-2f4a-42a2-af92-000000000113 to 115 state it.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e24", "e34"],
+          "missingSource": "VLAREM I list of 31 May 2015, heading of rubric 29 (passages p-47fb6ee60e565957fb295137 and p-2bc3e3075fb363b8476392d4)"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The rubric 29 heading also excepts mechanical, thermal or physical working of metal linked to actual building or demolition works. The record does not mention it. Whether solvent degreasing is such working is not settled by the text, but for a construction company the exception should be visible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception of the rubric 29 heading and say that the text does not settle whether degreasing with solvents falls under it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f25c0c310ea490484d1ec0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d37e6331c3be775f7b67dab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d6aa2d8ec269ac464ec189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-565e0ef37d511bcb2e0adaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f103f083f4f5511ae688ffd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7229b4b8a49cfd7132d585f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d732ba02e9abf6219d0ab9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All volume bands and letters match the row, as does the exclusion of rubrics 15.5 and 19.8. The definition of the areas is incomplete. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "28614dc68ae6e61c92e41b7e2fe16c22e1402ae94faa0f638715ad5b912b8b51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to an older permanent metal workshop with solvent degreasing.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "acf4b5622c898277ce0ac559e8d14d6fce8e999b299f559e11835bbf1552e434",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bba984d2be7ccb2fad035c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0fa88cd861f65376c91fb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11cf741f7d471d17edcb97a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2510ef56fbb5f0e7413d5038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbfe60a295610a28dcbfec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ca356359262872fe45ece6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f318fc106d515db96d1d75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row, both power bands and the exclusions of 20.3.5, 30.2, 2° and 30.9 match the consolidated Annex I. The described content of 20.3.5, the band without a category, rubric 30.3 and row 20.3.8 match their texts. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "acf4b5622c898277ce0ac559e8d14d6fce8e999b299f559e11835bbf1552e434",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that makes or transfers land with an older concrete-products or similar works in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+      "inputSha256": "edc612eb50d3e1b99094c8ddca0445a48111994641ca78c11fef2b2ba8067929",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The same row in the VLAREM I list of 31 May 2015 is marked 'O,S', not only 'O'. S stands for the investigation duty of Soil Decree art. 33bis: under § 2 the operator of a designated establishment that was already in operation must once have an orienting soil investigation done, before 7 January 2014 or, for listed rubrics, 7 July 2015 (this row is not in that list of rubrics, so 7 January 2014 for an establishment in use before 20 September 2013). VLAREBO art. 21, third paragraph, still refers to this duty. It concerns establishments begun before 1 June 2015, the very group of this record. The record quotes the 'O,S' mark (e15) but does not explain it, presents Soil Decree art. 31 as the only separate one-time duty, and its limitation speaks of an art. 33bis duty only 'for later establishments'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the S mark and the one-time duty of Soil Decree art. 33bis, § 2 (operator, own expense, report to OVAM before 7 January 2014 for this row), with VLAREBO art. 64, § 3: no new investigation if one was already done on the land in the context of operating the establishment. Say that column 8 of the current DABM list was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e15"],
+          "missingSource": "Soil Decree art. 33bis, § 2 (version 1256768); VLAREBO art. 21, third paragraph; VLAREM I list of 31 May 2015, explanation of symbol S"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ca356359262872fe45ece6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be255456f6295b7ea5c6376a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0216ae822f6264ce3f2c042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e355e7879563ce5f934f198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de36f2c950e8477374be3ebf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row, thresholds and category O are correct, but the S mark of the same row is not explained. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "edc612eb50d3e1b99094c8ddca0445a48111994641ca78c11fef2b2ba8067929",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "d015bfa892256252236a5084be19ff2a0e8778933104966e7094b25ab0696a38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26bc4dc64fd10855b19d6db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8bdab5ae6ba61fa89aef71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match. All three remarks of rubric 60 in the list of 31 May 2015 are stated correctly, and the current VLAREM II limits are rightly kept out. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "d015bfa892256252236a5084be19ff2a0e8778933104966e7094b25ab0696a38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with an older pit-filling site in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "d3eaf3072b27b4db8cd6e9ecb648d958cf6b701738496b59ce255bc3106283bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says the row rarely applies to site work because temporary and mobile establishments are excluded by art. 21, but also says DABM art. 5.1.1 was not read. That archived definition is narrower: only establishments designated by the Flemish Government, temporary ones for at most one year if linked to a construction site and without lasting effects. A site installation kept longer is not excluded on that ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the general statement by the limits of DABM art. 5.1.1, 10° and 11°, as record lk-7016b71a-2f4a-42a2-af92-000000000118 does.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I row 2.1.1 lists storage of waste not linked to processing as category A without a threshold. Record lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133 says that an excavated-soil depot of at most 10,000 m³ may match both rows and that the resolution is unknown. This record presents O without that warning.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the possible overlap with row 2.1.1 and refer to that record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d685c9ae8b181f8c1eea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row, letters, exceptions and the art. 62 schedule match. Both versions of art. 62 were compared: the schedule is the same. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "d3eaf3072b27b4db8cd6e9ecb648d958cf6b701738496b59ce255bc3106283bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with an older depot for excavated soil.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "b3071a5e83fa2fe4ac387b0ab7c1b16ffcf215732bd34c1fc6763cde480ccf5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e14"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says the row rarely applies to site work because temporary and mobile establishments are excluded by art. 21, but also says DABM art. 5.1.1 was not read. That archived definition is narrower: only establishments designated by the Flemish Government, temporary ones for at most one year if linked to a construction site and without lasting effects. A site installation kept longer is not excluded on that ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the general statement by the limits of DABM art. 5.1.1, 10° and 11°, as record lk-7016b71a-2f4a-42a2-af92-000000000118 does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8d5ce4f6133a718f16f5dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75c6550a6055177bf94da109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands and letters match, as do the rubric 29 exception, the areas and the 15.5 and 19.8 remark. Rubric 19.8 indeed has no soil category in the consolidation. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "b3071a5e83fa2fe4ac387b0ab7c1b16ffcf215732bd34c1fc6763cde480ccf5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with an older permanent metal workshop.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "108754c2d57e661abec434ef98cda5fd98493326ccc8f6356cc06f47d5d57c64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/4",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e14", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says the row rarely applies to site work because temporary and mobile establishments are excluded by art. 21, but also says DABM art. 5.1.1 was not read. That archived definition is narrower: only establishments designated by the Flemish Government, temporary ones for at most one year if linked to a construction site and without lasting effects. A site installation kept longer is not excluded on that ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the general statement by the limits of DABM art. 5.1.1, 10° and 11°, as record lk-7016b71a-2f4a-42a2-af92-000000000118 does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands and letters match, as do arts. 61 and 62 and the rubric 29 exception and areas. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "108754c2d57e661abec434ef98cda5fd98493326ccc8f6356cc06f47d5d57c64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to an older permanent workshop with thermal metal treatment.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "4b0076af1e5308045def3bca163d2c2701d6c6edbdf2b7abbd6bcef6385a0df9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/4",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e14", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says the row rarely applies to site work because temporary and mobile establishments are excluded by art. 21, but also says DABM art. 5.1.1 was not read. That archived definition is narrower: only establishments designated by the Flemish Government, temporary ones for at most one year if linked to a construction site and without lasting effects. A site installation kept longer is not excluded on that ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the general statement by the limits of DABM art. 5.1.1, 10° and 11°, as record lk-7016b71a-2f4a-42a2-af92-000000000118 does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands and letters match, as do the exclusion of fixed structures, arts. 61 and 62 and the rubric 29 exception and areas. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "4b0076af1e5308045def3bca163d2c2701d6c6edbdf2b7abbd6bcef6385a0df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with an older permanent blasting or metal-treatment workshop.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "919ced9080ffb03e6408d52b44c4dfa93dfb5df2be72e67f331388d7358ecf3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Remark 3 b) of rubric 3 in the VLAREM I list of 31 May 2015 says that 'inwonersequivalent' has the meaning of VLAREM II art. 1.1.2. The whole threshold depends on that unit, and the record does not give the reference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the reference to VLAREM II art. 1.1.2 and say whether it was read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82e0c05326f001e3411a97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aaeea60b7134f4d5194527e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d898ec19c817db1301d03f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Bands and letters match. The reading that exactly 100,000 falls in A follows the text. The remarks of rubric 3 are stated correctly. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "919ced9080ffb03e6408d52b44c4dfa93dfb5df2be72e67f331388d7358ecf3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "f09267a230bc75a9e24c6a268fe7a3393d7c37177b3e3260750cc75841bc7cbc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The limitation says the row rarely applies to site work because temporary and mobile establishments are excluded by art. 21, but also says DABM art. 5.1.1 was not read. That archived definition is narrower: only establishments designated by the Flemish Government, temporary ones for at most one year if linked to a construction site and without lasting effects. A site installation kept longer is not excluded on that ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the general statement by the limits of DABM art. 5.1.1, 10° and 11°, as record lk-7016b71a-2f4a-42a2-af92-000000000118 does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82e0c05326f001e3411a97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aaeea60b7134f4d5194527e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d898ec19c817db1301d03f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-154ee608a5e0b82c8a53b299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row, threshold and letter match. The meaning of R and the overlap with row 3.6.3, 3° are correct. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "f09267a230bc75a9e24c6a268fe7a3393d7c37177b3e3260750cc75841bc7cbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "9d2b57e22c465c5a0ff5f4c4f3f72b80acb836e34a7e6129830d0e074f49ecb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "Art. 61 and art. 62 count from 'de inwerkingtreding van dit besluit', the entry into force of VLAREBO itself. The record writes 'the decree's entry into force', while 'Decree' elsewhere in the record means the Soil Decree, and it gives no date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the entry into force of the VLAREBO (1 June 2008 in the archived Codex text)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I rubric 20.1 refers to rubric 6 and lists the making of solid fuels in row 20.1.4: briquetting of coal is A or B and coal mills from 1 tonne an hour are B. Such an establishment can also match row 6.1. The record does not warn that O or A may not be the only category.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the possible overlap with row 20.1.4 (category B in some cases, investigation every ten years) and say that Annex I does not resolve it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d7ba295384a7bd36c553a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d593fdc924e01c01e18579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands and letters match, as does the definition of the areas. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "9d2b57e22c465c5a0ff5f4c4f3f72b80acb836e34a7e6129830d0e074f49ecb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+      "inputSha256": "b8965b5d1717ad0d859e94cee971a891eeb2d1b5990b7b98f0e5e6c1ee8fcc87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01a9e18589a3176ed5a71227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7513715f9a14aa43a23a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0d99c2d82cef04db0c6919e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match, and the consolidation indeed has no remark on row 27.1. The activity (making matches, torches and similar products) is named only in Dutch. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "b8965b5d1717ad0d859e94cee971a891eeb2d1b5990b7b98f0e5e6c1ee8fcc87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93fe33b2-6e29-4891-b425-b574fc979746",
+      "inputSha256": "fc91f4686b0fbdb68cd99022cb56cc4590d7566b48267f2376937e11780f3c86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2427ff72d41cb373a2815a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a9030f764ad6506dc863e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match. The overlap with row 20.3.5 and its thresholds are correct and rightly left unresolved. The activity (brickworks) is named in English in the conditions. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "fc91f4686b0fbdb68cd99022cb56cc4590d7566b48267f2376937e11780f3c86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "0b26f3e8b518ad2fae24e8940150263fcee4a4ff49e4fffe69d3ec48e9065c3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start date 3 November 2026 is that of the archived version of DABM art. 5.1.1, which only defines two exclusions. The classification rests on Annex I (1 April 2019) and VLAREBO art. 21 (12 February 2024). The note explains this, but the date itself suggests that the category starts in November 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 12 February 2024 (art. 21) and name the DABM version date in the note.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049449ca54e47bbb777981c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483f30b3fafe85052edd2b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1aa1305f4c36b2ef425e44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match. The contractor-yard and permitted-site exceptions of row 2.1.1 and the overlap with rows 2.1.2 and 2.1.3 are stated correctly. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "0b26f3e8b518ad2fae24e8940150263fcee4a4ff49e4fffe69d3ec48e9065c3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor with an older waste storage yard, subject to the yard and site exceptions.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dd477420-44e1-4085-8ac1-1c6a67433987",
+      "inputSha256": "f55d88afd3b1cedbd8c78b23600e284b857c0d8ed545c86c2a4981186e3a0bd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of the quoted articles"],
+      "notes": "Art. 147, first paragraph, and art. 148 were read in full. The three routes, the consent rule, the title copy and the 45 days are correct, and the start date is that of the article. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "f55d88afd3b1cedbd8c78b23600e284b857c0d8ed545c86c2a4981186e3a0bd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant when a construction company buys or sells risk land in Flanders.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+      "inputSha256": "2e910e093978384004b1ae57de149f34de6b9cdee08a83fb034eefa47035369a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b7812d71599dfd68290a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the quoted articles",
+        "Official text of VLAREM I annex 1 of 31 May 2015 (only an unofficial consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category match; the rubric 29 exception for building and demolition works is stated correctly. The activity (stamping out metal with explosives) is named only in Dutch. Its change notes describe earlier edits; no conclusion on this revision was seen.",
+      "attestation": {
+        "propositionSha256": "2e910e093978384004b1ae57de149f34de6b9cdee08a83fb034eefa47035369a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An industry outside construction; it could matter only as the history of land that a construction company buys or sells.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+      "inputSha256": "17ff396c835f182d15573f15eef463d7720863950e71762e2a5a2f5de4226dd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e275cfbb905878e7f39d649c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86a906bcc3f21110dbc27e79",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of the quoted articles"],
+      "notes": "Art. 48 lists all four groups, and the examples are rightly given as examples. Soil Decree art. 10, § 6, and art. 49 are correct. The date note openly explains the doubtful publisher date; the statement about the open data was not checked.",
+      "attestation": {
+        "propositionSha256": "17ff396c835f182d15573f15eef463d7720863950e71762e2a5a2f5de4226dd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a company that must remediate soil or designs remediation in Flanders; not to ordinary works.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ]
+}
