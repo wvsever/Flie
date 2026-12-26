@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4a79ca5e-4649-4046-99fd-ce775a18dde9",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3242,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-7ba4cc5ddf6175d46b051cab",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+      "startedAt": "2026-12-26T06:05:04Z",
+      "completedAt": "2026-12-26T06:09:36Z",
+      "assigned": [
+        "lk-a779ab06-0cd1-4f4a-9c54-ea5fe0f8b489",
+        "lk-a799c6ac-24cd-4cd7-8fa5-538d2838c77a",
+        "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+        "lk-a9af7694-1e08-4512-a634-45c64167ca34",
+        "lk-a9bf7d8b-2d13-4c34-9b1a-c72ef7102513",
+        "lk-ae3f4bad-eccf-412b-b1b4-ecfa5ef39a1c",
+        "lk-aeed58ac-bbf5-4926-b7b9-c645067a5e31",
+        "lk-af60123b-2e5b-45d0-81d1-e53d07ad9f82",
+        "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7",
+        "lk-b121b99d-17ef-468c-9a7a-c1f28ac8a7e8"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-a779ab06-0cd1-4f4a-9c54-ea5fe0f8b489",
+          "inputSha256": "7123d5780334a4256a57066bc49fac8681f1ae545634120d43be1fb35309ab2a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2bee6b0adce3fb4132cc4c12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "7123d5780334a4256a57066bc49fac8681f1ae545634120d43be1fb35309ab2a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Annex III 3.4.3 first paragraph quoted exactly; Part 3 applies to machinery with mobility hazards; general principle 2 (hazard must exist) consistent with the condition. Deformation-limiting volume and type testing are separate rules. Consolidated text 27.07.2026 (M1, M2) does not amend 3.4.3; Art. 54 general application 20 January 2027."
+        },
+        {
+          "propositionId": "lk-a799c6ac-24cd-4cd7-8fa5-538d2838c77a",
+          "inputSha256": "ad4abe2b794ae9415e898a3cfb8bc9b80900db522ae0c4fd56ae6dc3b0eb6424",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2bee6b0adce3fb4132cc4c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb62bed67be6117885fb2c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "ad4abe2b794ae9415e898a3cfb8bc9b80900db522ae0c4fd56ae6dc3b0eb6424",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Annex III 3.4.4 third paragraph quoted exactly (the identical sentence in 3.4.3 is a different rule for ROPS). Not amended by M1/M2."
+        },
+        {
+          "propositionId": "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+          "inputSha256": "9848110835f2e2f542083e22bfec5821ab9b7d15bf158a57e3a910d97d24f8e4",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins two separately applicable requirements of Annex III Part B general principle 1, last subparagraph: (a) risk assessment and reduction cover lifecycle hazards foreseeable at placing on the market from the intended evolution of fully or partly self-evolving behaviour or logic of products designed to operate with varying levels of autonomy; (b) they cover risks from interactions between machines arranged and controlled to function as an integrated whole (Art. 3 point 1(d)). Each has its own trigger and subject matter, and the conditions array already has to describe them separately; a user cannot apply or cite one without the other.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Split into two records: one for the self-evolving lifecycle hazards (evidence e1) and one for interaction risks of assemblies functioning as an integrated whole (evidence e2), each with its own condition; keep the manufacturer actor and existing limitations.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "9848110835f2e2f542083e22bfec5821ab9b7d15bf158a57e3a910d97d24f8e4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Both quotes are exact (block 1184). Content otherwise accurate; only atomicity blocks."
+        },
+        {
+          "propositionId": "lk-a9af7694-1e08-4512-a634-45c64167ca34",
+          "inputSha256": "64a380123125eb6278877554acb6afb883275441cebd9ada62dfad8ede7385c9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The record has no condition; the duty sits in Annex III 4.1.2.4, which applies to machinery with lifting hazards (Part 4 introduction), and concerns chains and ropes used directly for lifting the load, distinct from the 4.1.2.5(f) testing duty for lifting-accessory components.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a condition: machinery or related products presenting lifting hazards (Annex III Part 4), point 4.1.2.4."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "64a380123125eb6278877554acb6afb883275441cebd9ada62dfad8ede7385c9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Quote exact (block 2054). Coefficient values (rope assembly 5, chains 4) are separate rules; no ACTIVE Regulation record states this testing duty (lk-4e7ed8fe is the 4.1.2.5(a) coefficient)."
+        },
+        {
+          "propositionId": "lk-a9bf7d8b-2d13-4c34-9b1a-c72ef7102513",
+          "inputSha256": "48f985d35083a82d13ef481010ec7e5a216f50803c7a510efa325798fed26bbc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68775b255ea1d217be81a82a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "48f985d35083a82d13ef481010ec7e5a216f50803c7a510efa325798fed26bbc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Art. 10(5) quoted exactly; fallback to packaging or accompanying document correctly limited to size or nature. Art. 10 not amended by M1/M2; applies from 20 January 2027 (Art. 54)."
+        },
+        {
+          "propositionId": "lk-ae3f4bad-eccf-412b-b1b4-ecfa5ef39a1c",
+          "inputSha256": "ac6588af8e07330c85cbd44d224a3a95c2bf895ab802fb1a5311f64104b9117d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "'The information' in Annex III 4.3.2 last paragraph refers to the first paragraph: identification of the material where needed for safe use and the maximum working load (or the label fallback where marking is impossible). The record does not say which information is meant.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the information: the 4.3.2 markings (material identification where necessary for safe use; maximum working load), on the accessory or on a firmly attached label."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-43e020f01514d9e143ea46b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b764e56f1e9ffee04e66bd25",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "ac6588af8e07330c85cbd44d224a3a95c2bf895ab802fb1a5311f64104b9117d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Quote exact (block 2146); 'hijs- of hefgereedschappen' are lifting accessories. Duty is on the product; manufacturer via Art. 10(1)."
+        },
+        {
+          "propositionId": "lk-aeed58ac-bbf5-4926-b7b9-c645067a5e31",
+          "inputSha256": "f38670eda8fe5a552fc8f42d227730fd8236018b2e784583c88be0e9b3eac26a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-399e6c6ef5accefd2a2a9def",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2fea25b6d33a34e80a7239de",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "f38670eda8fe5a552fc8f42d227730fd8236018b2e784583c88be0e9b3eac26a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Annex X (Module G, unit verification) point 3 quoted exactly; the phrase occurs only there. Point 6 delegation to an authorised representative does not cover point 3."
+        },
+        {
+          "propositionId": "lk-af60123b-2e5b-45d0-81d1-e53d07ad9f82",
+          "inputSha256": "f8a293ecaf8f48d3db23fb4d9c7670cfad21495018c3496cdbe008bdf39d787b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex VII (Module B) point 10 lets the manufacturer's authorised representative lodge the point 3 application if specified in the mandate; the record names only the manufacturer.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Actor: manufacturer, or its authorised representative lodging the application under Annex VII point 10."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-974808e79cb20f74b05ec169",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4023a7a952d2b92b682aefce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24c709e37d5afc75239b913d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "f8a293ecaf8f48d3db23fb4d9c7670cfad21495018c3496cdbe008bdf39d787b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Annex VII point 3(b) quoted exactly. Similar declarations in Annexes IX and X are different procedures, not duplicates."
+        },
+        {
+          "propositionId": "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7",
+          "inputSha256": "eed9a159a4cfd4c71725d97951807edfb63cc197f2992d7a81df4d44337efea9",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Annex III 1.6.3 second paragraph (block 1576) provides that for plug-connected machinery removing the plug is sufficient, provided the operator can check from all accessible places that the plug remains removed; fourth paragraph (block 1578) lets certain circuits stay connected with special measures for operator safety. The record has no exceptions and states the isolation and locking duty as unconditional; the circuits derogation is held in lk-101bf7a1 but the record neither states nor links it.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add exceptions with evidence from p-35b3a89282b7c75593232f15 and p-946f9927cb84d95cde968eca block 1576: (1) for machinery supplied through a plug, plug removal suffices if the operator can verify from every accessible place that it remains removed; (2) the circuits derogation of the fourth paragraph, linked to lk-101bf7a1 by an EXCEPTION_TO relationship.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-946f9927cb84d95cde968eca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a77505c3bca1aef3ad2568",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35b3a89282b7c75593232f15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "eed9a159a4cfd4c71725d97951807edfb63cc197f2992d7a81df4d44337efea9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "First paragraph quoted exactly. Stored-energy dissipation (third paragraph) is a separate rule. Not a duplicate of lk-62fd14ae (Directive 2006/42)."
+        },
+        {
+          "propositionId": "lk-b121b99d-17ef-468c-9a7a-c1f28ac8a7e8",
+          "inputSha256": "5aad62456026c11405656a3da9f88f2934baf12281f997de41e692984ee71d53",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-dc53fb9d1039870063b36657",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c94b12455d63895e3c5dcb9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-568d707fac43f00eb3ea2fca",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "5aad62456026c11405656a3da9f88f2934baf12281f997de41e692984ee71d53",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 Annex III or conformity modules; a Belgian construction company is bound only when it acts as manufacturer, including by substantially modifying machinery (Art. 18), which the record's limitations reflect.",
+            "blind": true
+          },
+          "notes": "Annex III 1.3.2 fifth paragraph quoted exactly; one rule. Not amended by M1/M2."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.7
+        }
+      ],
+      "notes": "Read the archived Dutch consolidated text of Regulation (EU) 2023/1230 (27.07.2026, incl. M1 2024/2748 and M2 2026/1744 markers, Art. 54 dates) locally; no source.* requests were needed."
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T06:09:48Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
