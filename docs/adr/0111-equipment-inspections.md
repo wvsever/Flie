@@ -28,3 +28,12 @@ Accepted by the agent, for the link that [ADR 0138](0138-tools-and-items.md) lef
 - **A line can start from a tool** the company still has. That fills in the name, number and site.
 - **The report's next day then goes to that tool**, also when the report names none, so it is typed once. An older report than the latest one for that equipment changes nothing. When the tool changed in the meantime, the inspection stands and the page says so.
 - **No stored link.** The two lists match by name and number, as the register already does for the latest inspection of one piece of equipment. The weekly e-mail counts such a day once, with the tools.
+
+## Amendment, 26 December 2026: the reports of a site, for its supervisors
+
+Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration and no personal data. It replaces "a supervisor's view" under what is not in the slice.
+
+- **Tools on this site** also shows what the latest report says for equipment inspected there (`GET /worksites/{id}/equipment-inspections`), while the company keeps the register. Administrators and the supervisors who lead the site today read it; another site is "not found".
+- **Only the latest report per name and number counts.** When it names another site, the equipment is not listed here. Equipment that moved without a new inspection therefore still shows at the old site.
+- "Remarks to deal with" and "Not to be used" are marked, as is a next day within thirty days. Who inspected it and where the report is kept stay with the office.
+- The page says that equipment without a report may still need an inspection. Flie blocks nothing.
