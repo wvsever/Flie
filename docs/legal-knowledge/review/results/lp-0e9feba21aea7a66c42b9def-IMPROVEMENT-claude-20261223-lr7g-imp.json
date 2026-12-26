@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e9feba21aea7a66c42b9def",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+  "startedAt": "2026-12-26T08:16:32Z",
+  "completedAt": "2026-12-26T08:16:32Z",
+  "assigned": [
+    "lk-0d08cc17-fde0-411d-aa8b-7554d7f0c83e",
+    "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+    "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+    "lk-64fa0fb0-257c-47ac-af6c-ccbcf67a60f9",
+    "lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08",
+    "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+    "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+    "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+    "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+    "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+    "lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10",
+    "lk-8ea88a39-7eac-49e1-9d25-9b893cc36454",
+    "lk-9b17fb12-1d3f-4fa8-ac9e-c365177fa83f",
+    "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+    "lk-a25f1709-2c90-48a5-b773-9ca730bb2c08",
+    "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+    "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e",
+    "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+    "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+    "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+    "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+    "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+    "lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104",
+    "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
+    "lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d08cc17-fde0-411d-aa8b-7554d7f0c83e",
+      "inputSha256": "2fe620d96c2ba44d76fcc10cec751dc65955e1bb90acbc3746ba5688d63bad0d",
+      "outputSha256": "602733060d8b6b3ba4ef7f068d351567f2504f3b5a55b8798e87571951b7552b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 3(4) is in Title I of REACH, which is not among the titles with a later start in Art. 141(2) and (4), so it applies from the entry into force on 1 June 2007 (Art. 141(1)). The archived consolidated version shows no later amendment of the quoted text. The duties that use this definition start with their own titles, some from 1 June 2008 or later.",
+          "resolutionEvidence": ["p-4f617aa86353f6ff4884692a", "p-0e4de4660094ecec83326dbd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f617aa86353f6ff4884692a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+      "inputSha256": "cf0a93972bbb60b83cb890b86b42a1ca54b2eb85c03539acd1c0f291ae6f4525",
+      "outputSha256": "2b9b9fa371ff631f6c38f7cff780490b268e68405f943c7b8dfea76f85423eb4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the word \"mixtures\" in REACH Art. 2(7), used here for the exceptions, which Art. 57 of Regulation (EC) No 1272/2008 put in place of \"preparation\" when that regulation entered into force. The day is calculated: the twentieth day after publication on 31 December 2008 (Art. 62 of that regulation). Title V, with Art. 37(7) and 39, applies since 1 June 2008 (Art. 141(2)); the duty itself shows no later amendment. Annexes IV and V were replaced by Regulation (EC) No 987/2008, published on 9 October 2008; its start clause is not archived, but the consolidated text shows Regulation (EC) No 1272/2008 changing words in that new Annex V, so it is read as already in force by this date. Under Art. 39(1) the twelve months run separately for each registration number received.",
+          "resolutionEvidence": [
+            "p-3ab8c8c096a20fac97f8fd66",
+            "p-b1dde55bfca38f7c8047a24c",
+            "p-74e0b7419f9ac97e44b983ec",
+            "p-f6a7cada3320226532858cb3",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-b3cd4f746183c5f904dffe22",
+            "p-d71506be484c3e8124b2382f",
+            "p-0e4de4660094ecec83326dbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e0b7419f9ac97e44b983ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71506be484c3e8124b2382f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+      "inputSha256": "72f51667cf6f5e9ac7f962a4e90a13ec778edbec1992f5ea396508191f22d7b0",
+      "outputSha256": "2b04cd8a2954d344c4854d17c69ec04197d439da094bd816426c8518859e5980",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the word \"mixtures\" in REACH Art. 2(7), used here for the exceptions, which Art. 57 of Regulation (EC) No 1272/2008 put in place of \"preparation\" when that regulation entered into force. The day is calculated: the twentieth day after publication on 31 December 2008 (Art. 62 of that regulation). Title V, with Art. 37(5) and 39, applies since 1 June 2008 (Art. 141(2)); the duty itself shows no later amendment. Annexes IV and V were replaced by Regulation (EC) No 987/2008, published on 9 October 2008; its start clause is not archived, but the consolidated text shows Regulation (EC) No 1272/2008 changing words in that new Annex V, so it is read as already in force by this date. Under Art. 39(1) the twelve months run separately for each registration number received.",
+          "resolutionEvidence": [
+            "p-3ab8c8c096a20fac97f8fd66",
+            "p-b1dde55bfca38f7c8047a24c",
+            "p-74e0b7419f9ac97e44b983ec",
+            "p-f6a7cada3320226532858cb3",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-b3cd4f746183c5f904dffe22",
+            "p-d71506be484c3e8124b2382f",
+            "p-0e4de4660094ecec83326dbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e0b7419f9ac97e44b983ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71506be484c3e8124b2382f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-64fa0fb0-257c-47ac-af6c-ccbcf67a60f9",
+      "inputSha256": "848c0d3b355742de3942273ed75565212abc54db0c05bf4db0abefa43e605a60",
+      "outputSha256": "8beb4c3a2653e46b3f122a04b2e96c1a7c11c720289d2e36232c6251b2294435",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the word \"mixture\" in REACH Art. 36(1), which Art. 57 of Regulation (EC) No 1272/2008 put in place of \"preparation\" when that regulation entered into force. The day is calculated: the twentieth day after publication on 31 December 2008 (Art. 62 of that regulation). Title IV is not among the titles with a later start in Art. 141(2) and (4) and applies since the entry into force on 1 June 2007 (Art. 141(1)) with the earlier word.",
+          "resolutionEvidence": [
+            "p-773fac9bd20bf4bbeb911b74",
+            "p-74e0b7419f9ac97e44b983ec",
+            "p-f6a7cada3320226532858cb3",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-b3cd4f746183c5f904dffe22",
+            "p-0e4de4660094ecec83326dbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e0b7419f9ac97e44b983ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08",
+      "inputSha256": "56d0a6d943390e8655923bf3bdd2d349087aa2dab8fb1bfd9166f19565a43f70",
+      "outputSha256": "f76999e093bf3edfed0e5201982471357dad02c21cdf5baf25bb455b86cc2fbd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. Art. 28 is in Title III. The quoted text is original (mark B) in the archived consolidated version.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+      "inputSha256": "bae57ce08b2537c08043ff9e238c52f50d9619af45aa9439d9109ed49e7501c8",
+      "outputSha256": "0e129a019bed85d26bffbf3e783c79e26427900a9536469175d6fea24f728f29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Chapter 3 of Title III (Art. 34 bis and 34 ter) was added to Regulation (EC) No 1272/2008 by Art. 1, point 17, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2) of that regulation). Regulation (EU) 2025/2439 replaced that paragraph but kept the date for point 17. Annex I, point 1.6, which names the elements that may be digital only (the supplementary information of Art. 25(3)), starts on the same day (Annex I, point 11). The duty to put a label on the packaging is older; this record holds the wording on physical and digital labels.",
+          "resolutionEvidence": [
+            "p-aa2edba3454e27b076a45e53",
+            "p-b9791d4fe172feaaaaeb141d",
+            "p-f18e773a77747da7872d898c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18e773a77747da7872d898c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+      "inputSha256": "5f06e4000f3c502353b59394752ea4f8fdee30c45518f57041aca7f7f893882a",
+      "outputSha256": "7d51d692b6bd971d8dfae2a0e22984250d37999d90fd86cc2b32fcffc23dbcc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Chapter 3 of Title III (Art. 34 bis and 34 ter) was added to Regulation (EC) No 1272/2008 by Art. 1, point 17, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2) of that regulation). Regulation (EU) 2025/2439 replaced that paragraph but kept the date for point 17. Annex I, point 1.6, which names the elements that may be digital only, starts on the same day (Annex I, point 11).",
+          "resolutionEvidence": [
+            "p-aa2edba3454e27b076a45e53",
+            "p-b9791d4fe172feaaaaeb141d",
+            "p-f18e773a77747da7872d898c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18e773a77747da7872d898c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+      "inputSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
+      "outputSha256": "85021eabbb8ae538cafd36f7fbe4f0c36d68c2ee681cb53c50335ec465536aee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Chapter 3 of Title III (Art. 34 bis and 34 ter) was added to Regulation (EC) No 1272/2008 by Art. 1, point 17, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2) of that regulation). Regulation (EU) 2025/2439 replaced that paragraph but kept the date for point 17. Art. 34 ter(1) points to Art. 31(1 bis) for the data carrier; in the archived text the rule on the data carrier stands in Art. 31(1 ter), which starts on the same day (point 15(b)).",
+          "resolutionEvidence": ["p-aa2edba3454e27b076a45e53", "p-b9791d4fe172feaaaaeb141d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+      "inputSha256": "63208c18ffa7b26abe1040580de19df8a6a6990e65622bf374490c3c47d64581",
+      "outputSha256": "5a7194b2f43fdb1bab9f650b141915b9215fb9ff386a8f197da73d12dcaa6695",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Chapter 3 of Title III (Art. 34 bis and 34 ter) was added to Regulation (EC) No 1272/2008 by Art. 1, point 17, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2) of that regulation). Regulation (EU) 2025/2439 replaced that paragraph but kept the date for point 17. Art. 34 ter(1) points to Art. 31(1 bis) for the data carrier; in the archived text the rule on the data carrier stands in Art. 31(1 ter), which starts on the same day (point 15(b)).",
+          "resolutionEvidence": ["p-aa2edba3454e27b076a45e53", "p-b9791d4fe172feaaaaeb141d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+      "inputSha256": "e9fdca9d19fe22fd46f0762916e9659241cf064ff44e5e8517e347b528dc3834",
+      "outputSha256": "e3e25d8a5579e7ddc1b2c352220da5326f6fbb7f8d419bb61ed47ad0399d43fe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Chapter 3 of Title III (Art. 34 bis and 34 ter) was added to Regulation (EC) No 1272/2008 by Art. 1, point 17, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2) of that regulation). Regulation (EU) 2025/2439 replaced that paragraph but kept the date for point 17.",
+          "resolutionEvidence": ["p-aa2edba3454e27b076a45e53", "p-b9791d4fe172feaaaaeb141d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10",
+      "inputSha256": "44f5aec87bd083b9501f78924b245192450efbd501620de9f0e91d3e5baf9878",
+      "outputSha256": "5392269d747dd198970eed4696ac6f974276f75a865d9ae7cc28104e659e9aeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Entry into force of Regulation (EU) 2024/2865, whose Art. 1, point 20, replaced Art. 37(5) and (6) of Regulation (EC) No 1272/2008. The day is calculated: the twentieth day after publication on 20 November 2024 (Art. 2(1)). Point 20 is not in the lists of points that apply later (Art. 2(2), (3) and (3 bis), as replaced or inserted by Regulation (EU) 2025/2439). Art. 37 is in Title V, which Art. 62 does not postpone; an earlier wording of paragraph 6 may have applied before, but it is not archived.",
+          "resolutionEvidence": [
+            "p-6d52d21cf001bf1fdaa63a06",
+            "p-a18ed797936fc5af00a04180",
+            "p-aab2b6133e0c532300a4c269",
+            "p-aa2edba3454e27b076a45e53"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18ed797936fc5af00a04180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab2b6133e0c532300a4c269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8ea88a39-7eac-49e1-9d25-9b893cc36454",
+      "inputSha256": "8dda707f9abbda98c004fa28834c53c77fe604bb982515aaba513c3cdc16f3f2",
+      "outputSha256": "7f27b82fe63550bac2bd709f220b4af7bb6039753baeb47d2811d74875bd4910",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Cautious date for the exemption with the present list of Annex IV. Art. 2(7)(a) of REACH itself shows no later amendment, and Titles II, V and VI, from which it exempts, apply since 1 June 2008 (Art. 141(2)), so the exemption already had effect from then with the earlier list. Regulation (EC) No 987/2008, published on 9 October 2008, replaced Annexes IV and V. Its start clause is not archived, but the consolidated text shows Regulation (EC) No 1272/2008 changing words in the new Annex V, so the replacement is read as already in force when that regulation entered into force. That day is calculated: the twentieth day after publication on 31 December 2008 (Art. 62).",
+          "resolutionEvidence": [
+            "p-21c708815638de2519f21b00",
+            "p-f6698efb2b55f2c6fd4b81b8",
+            "p-b3cd4f746183c5f904dffe22",
+            "p-d71506be484c3e8124b2382f",
+            "p-74e0b7419f9ac97e44b983ec",
+            "p-f6a7cada3320226532858cb3",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-0e4de4660094ecec83326dbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6698efb2b55f2c6fd4b81b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71506be484c3e8124b2382f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e0b7419f9ac97e44b983ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9b17fb12-1d3f-4fa8-ac9e-c365177fa83f",
+      "inputSha256": "abdac1cfb522cf12785f3d40e3a01783379c2667b5f592e6c01050a6a3ca39d0",
+      "outputSha256": "4bcb8d9ee37828423cecb259f95914136ea493cea8b8c511cc7cb4985fcf86fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the word \"mixtures\" in REACH Art. 35, which Art. 57 of Regulation (EC) No 1272/2008 put in place of \"preparation\" when that regulation entered into force. The day is calculated: the twentieth day after publication on 31 December 2008 (Art. 62 of that regulation). Title IV is not among the titles with a later start in Art. 141(2) and (4) and applies since the entry into force on 1 June 2007 (Art. 141(1)) with the earlier word. The content of the information under Arts. 31 and 32, to which the rule refers, was amended later.",
+          "resolutionEvidence": [
+            "p-a902922af71ad1e23f99c848",
+            "p-74e0b7419f9ac97e44b983ec",
+            "p-f6a7cada3320226532858cb3",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-b3cd4f746183c5f904dffe22",
+            "p-0e4de4660094ecec83326dbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e0b7419f9ac97e44b983ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+      "inputSha256": "956da6db5698acb8fa1e23cdad2f0f5644d4f4c4b5061c7a4893afdb26fa4eee",
+      "outputSha256": "ecce4e228dd181b73c95534d3187672ef98927c45c1520e1088e374c986502a6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of this timetable, not of the high-risk rules. Those rules are not yet applicable: they start on 2 December 2027 and 2 August 2028, as the record says. The timetable is in Article 113, third paragraph, point (c), of Regulation (EU) 2024/1689 (AI Act), in the wording of Regulation (EU) 2026/1744 (Official Journal of 24 July 2026). The archived consolidated version that contains it is dated 27 July 2026. The entry-into-force article of the amending regulation is not archived, so the exact day rests on that consolidation date. An earlier timetable stood in Article 113 before.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55", "p-4cc2465851bc3481408dccbf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a25f1709-2c90-48a5-b773-9ca730bb2c08",
+      "inputSha256": "9932c5098e262024fdfcbe81b1b4498851e214ff3e546bf1a32b8ff9928bbd5f",
+      "outputSha256": "feb06142c36397134cc84734227bbf50caed47cfd0ad72b069d2465a1031b5e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day on which Art. 59(2)(b) of Regulation (EC) No 1272/2008 put this wording in Art. 31(3) of REACH (Regulation (EC) No 1907/2006). The quoted text is original (mark B). The rule works through REACH; the archived REACH consolidation of 22 June 2026 still has the same introduction and point (c). Earlier wordings of Art. 31(3) applied before.",
+          "resolutionEvidence": [
+            "p-3b756b376540ea2314d4a727",
+            "p-2c07e7517fbd8b506c025bb2",
+            "p-a3c7d6537782822f2fabb8b0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b756b376540ea2314d4a727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+      "inputSha256": "a8060b5f0015522a49877efd985d17dc1d6709376a85a4aad4d873819ee2257d",
+      "outputSha256": "fcd8c2b9d88423a8f891d8b4d903f434dddb45786a433090ca16a02f6cef655f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day on which Art. 59(2)(c) of Regulation (EC) No 1272/2008 put this wording in Art. 31(4) of REACH (Regulation (EC) No 1907/2006). The quoted text is original (mark B). The rule works through REACH; the archived REACH consolidation of 22 June 2026 still has the same text. Earlier wordings of Art. 31(4) applied before.",
+          "resolutionEvidence": ["p-3b756b376540ea2314d4a727", "p-a3c7d6537782822f2fabb8b0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b756b376540ea2314d4a727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e",
+      "inputSha256": "60f7d81238fe650e47f34b9752861e98fbbd390e2af3f414d9a14646f4c486d3",
+      "outputSha256": "2dbfe1cd5bd7bdb9645e4819f80af6f75c3a5fc01180e337cb1bb80111a813b4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. Annex I, point 1.3.4, holds the special labelling rule to which Art. 23(d), in Title III, refers. The quoted text is original (mark B) in the archived consolidated version.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+      "inputSha256": "f1faefd9af3e5b4183e48fded9986ab4b539eafb1b98e45746b08715b5a0fd7e",
+      "outputSha256": "6b30fc79b9cd012c667292d4358e913add59b36216adeeb7eddb511a00fa8e49",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the word \"mixture\" in REACH Art. 2(1) and (2), which Art. 57 of Regulation (EC) No 1272/2008 put in place of \"preparation\" when that regulation entered into force. The day is calculated: the twentieth day after publication on 31 December 2008 (Art. 62 of that regulation). Title I, with Art. 2, applies since 1 June 2007 (Art. 141(1)) with the earlier word. The text still names Directives 96/29/Euratom and 2006/12/EC; how these references are read today is not in the archived text.",
+          "resolutionEvidence": [
+            "p-a07f77b8a62028b95d18ec41",
+            "p-74e0b7419f9ac97e44b983ec",
+            "p-f6a7cada3320226532858cb3",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-b3cd4f746183c5f904dffe22",
+            "p-0e4de4660094ecec83326dbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e0b7419f9ac97e44b983ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a7cada3320226532858cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e4de4660094ecec83326dbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+      "inputSha256": "a51c3c3ca868758462aa8ccbb70f5afa0360b96726a3b5cf4ee076096462cb4f",
+      "outputSha256": "d288fcd4561dfbbaf0e2091a36cc6923f22bbb56ab338ddab702e5c6fe255476",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule. Annex II, point 2, of Regulation (EU) 2024/2865, which replaces Part 5, applies from 1 January 2028 (Art. 2(3 bis), inserted by Regulation (EU) 2025/2439; the earlier date was 1 July 2026). Until 31 December 2027 this wording may be followed voluntarily; the former Part 5 is not archived, but recital 20 of Regulation (EU) 2024/2865 says that a rule on ready-mixed cement and wet concrete already existed. The present Art. 29(3) starts earlier, on 1 July 2026 (Art. 1, point 13).",
+          "resolutionEvidence": ["p-aa2edba3454e27b076a45e53", "p-d029ceb961b5521cfe079d26"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d029ceb961b5521cfe079d26",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+      "inputSha256": "1e2549ec4c2155ed59d9af9ae666044cc95394184c3e29c4aba0e5fd576521d7",
+      "outputSha256": "e2c745b37acc7e3d5d96204c5a5cb5279d1265958e0595e6f32c49635d7ba838",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule. Article 11 of Regulation (EU) 2024/1689 (AI Act), which makes Annex IV binding, is in Chapter III, Sections 1 to 3. Under Article 113, third paragraph, point (c), those sections apply from 2 December 2027 to Annex III high-risk systems and from 2 August 2028 to high-risk systems under Article 6(1) and Annex I. The record covers both groups, so the later date is given: for Annex III systems the rule already applies from 2 December 2027.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+      "inputSha256": "85f19e75c0e94545f63bc8e9afd3e38ce5ddab8e8944be3ad087435104eea942",
+      "outputSha256": "f59ada65201b624ce84a233b44e614abfde7e25cc5abd059557df5bfd9d02ebe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule. Article 11 of Regulation (EU) 2024/1689 (AI Act), which makes Annex IV binding, is in Chapter III, Sections 1 to 3. Under Article 113, third paragraph, point (c), those sections apply from 2 December 2027 to Annex III high-risk systems and from 2 August 2028 to high-risk systems under Article 6(1) and Annex I. The record covers both groups, so the later date is given: for Annex III systems the rule already applies from 2 December 2027.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+      "inputSha256": "77156d0c269a3081555f331f4c2512a7d7d45c211977a64b35e4a7573d53cae2",
+      "outputSha256": "b5e141e1bc766770223f8e85d58b7c1ebd08e2d895e8e1b95f20a99dec42a06e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule. Article 11 of Regulation (EU) 2024/1689 (AI Act), which makes Annex IV binding, is in Chapter III, Sections 1 to 3. Under Article 113, third paragraph, point (c), those sections apply from 2 December 2027 to Annex III high-risk systems and from 2 August 2028 to high-risk systems under Article 6(1) and Annex I. The record covers both groups, so the later date is given: for Annex III systems the rule already applies from 2 December 2027.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104",
+      "inputSha256": "3f7a183696e0c4c35837dc403d62414ad4281fad5c0caffff8690d7a065b8130",
+      "outputSha256": "cfa4d43d895d675339759c1bb7e674a84ec0330fdb533db66f0b51ea176856b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest starting day set by Annex I, point 4.3.2.5, of Regulation (EC) No 1272/2008: \"from 1 May 2025 at the latest\". Substances placed on the market before that day were exempt until 1 November 2026; that exemption has ended. Points 4.3.2.1 to 4.3.2.4 were inserted by Delegated Regulation (EU) 2023/707 (M32), so voluntary earlier use is possible.",
+          "resolutionEvidence": ["p-6897d85eed5ceb3f05afce46"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6897d85eed5ceb3f05afce46",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
+      "inputSha256": "377b4c3d119a273bb03a64d67d841f60ed398c58cfb6b5492b12df110b6777ac",
+      "outputSha256": "b3049dd321fe90a3b63add12b0b991c9c4c828d0d55cf5366c363665f9d3686b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Annex I, point 4.2.3.4, of Regulation (EC) No 1272/2008: the mixture criteria, which include table 4.2.2 and its note 1, apply from 1 May 2026 at the latest. For mixtures placed on the market before that day the criteria are not required until 1 May 2028; the text does not say expressly whether this also covers note 1, or whether note 1 applied earlier. This is the later of the possible starts for new mixtures.",
+          "resolutionEvidence": ["p-9c950b060ede42e4f8eccea9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c950b060ede42e4f8eccea9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106",
+      "inputSha256": "671037bfb7f0618fadeb0b5115ea09b24dec9d53b0dfdff4de6303a523c78baa",
+      "outputSha256": "93ae29bea1e6662853fb539b658c89ee3b8cf0c8f213eeab609495dac628f52e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. Note 1 itself is original text (mark B) and is part of the mixture criteria of Title II, which apply from 1 June 2015 (Art. 62), as does the quoted Art. 31(3) of REACH (Art. 59). But table 3.6.2, quoted for the 1.0 % limit, comes in its present form from Regulation (EU) No 487/2013 (M4, published 1 June 2013). The start clause of that act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-877bed84-97ec-4918-9d3d-43966dd9b9c3 and validate.history fr-36a21491-fd9b-41d7-bdc1-b6d844d04de3",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

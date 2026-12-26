@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b44bcebb-6061-454d-bfcc-83861c3240d7",
   "kind": "definition",
   "title": "REACH supplier of an article",
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "„leverancier van een voorwerp”: een producent of importeur van een voorwerp, een distributeur of andere actor in de toeleveringsketen die een voorwerp op de markt brengt;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4de4660094ecec83326dbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening treedt in werking op 1 juni 2007."
     }
   ],
   "actor": {
@@ -33,14 +43,18 @@
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
     "Check the current consolidated REACH text and precise supply-chain role and exemptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "7015bc8783e893c624a844d19fbe351ab0056cbf018195a549573ed0d7fc4935",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 3 points 30 to 39 were read; point 33 defines a supplier of an article as a producer, importer, distributor or other actor that places an article on the market. It helps the company tell whether it acts as a recipient or a supplier of articles, which the register entry covers."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2007-06-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Art. 3(33) is in Title I of REACH, which is not among the titles with a later start in Art. 141(2) and (4), so it applies from the entry into force on 1 June 2007 (Art. 141(1)). The archived consolidated version shows no later amendment of the quoted text. The duties that use this definition start with their own titles, some from 1 June 2008 or later."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 22 June 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }
