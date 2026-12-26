@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5ffcb803c31c71d5b5793945",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T06:05:05Z",
+  "completedAt": "2026-12-26T06:08:58Z",
+  "assigned": [
+    "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+    "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+    "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+    "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+    "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+    "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+    "lk-e2d38c9a-dc13-432d-a9a8-459adf9236c2",
+    "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+    "lk-e3d63e1f-b8d4-47e7-9e83-a1b1b1031c4d",
+    "lk-e3d8acb4-b999-4572-9f52-34a580171162"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+      "inputSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex III 1.7.4.2(1) lists the contents 'indien van toepassing' (where applicable), and Art. 10(8) makes the in-instructions reference an alternative to the declaration itself accompanying the product; the record omits both nuances.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add that point (c) applies where applicable and that under Art. 10(8) the manufacturer may instead have the declaration accompany the product."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bb257bcd368534227ab6449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 1.7.4.2(1)(c) read with Art. 10(8) and 1.7.4; quote exact; one rule; actor correct; no M2 change to this point. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+      "inputSha256": "298e8e4df4e24fbeff026bab571e29c4404db2fa67888867631bb11e1d24162d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Annex III 1.7.4.2(1)(u) ends: where specific Union acts lay down other requirements for measuring sound pressure or sound power level, those acts apply and the corresponding provisions of this point do not apply. The record states the uncertainty and measurement-description duty without this derogation, which is material for construction equipment covered by specific noise legislation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add an exception: where specific Union legal acts lay down other requirements for measuring sound pressure or sound power levels, those acts apply and the corresponding provisions of point 1.7.4.2(1)(u) do not apply; mark the specific acts as not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The duty sits in the instructions content (1.7.4.2(1)(u)); 1.7.5 requires sales literature describing performance to contain the same emission data. The action does not say where the values are stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that the requirement concerns noise information in the instructions (and, via 1.7.5, sales literature)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1937bddb8e8c74f656aabbc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb8fc99edac259e8dd3db0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Specific Union acts on measuring sound pressure or sound power levels referred to in Annex III 1.7.4.2(1)(u): not identified or read."
+      ],
+      "attestation": {
+        "propositionSha256": "298e8e4df4e24fbeff026bab571e29c4404db2fa67888867631bb11e1d24162d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 1.7.4.2(1)(u) read in full with 1.7.5; specific Union noise-measurement acts not identified or read. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+      "inputSha256": "69817d93ea1150300fdd8fea4001dfecc772694c0d048f8813a0746308995fb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The rule is Annex III 4.1.2.8.2 for machinery serving fixed landings in Chapter 4 (lifting hazards); only the title says so, the actor and a condition do not.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition: machinery with lifting hazards serving fixed landings (Annex III 4.1.2.8)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "69817d93ea1150300fdd8fea4001dfecc772694c0d048f8813a0746308995fb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 4.1.2.8.2 second paragraph; quote exact; single rule. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+      "inputSha256": "b24249b5c316019208cad33adcf6ca978c981371ce83b82b1abf05182ad5374a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two independently amendable requirements of Annex III 3.3.3: an unconditional main braking mechanism enabling the driver to slow and stop self-propelled machinery, and, only where necessary for safety, an emergency device with a fully independent, easily accessible control for when the main brake fails or lacks energy. They have different triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into (1) main braking mechanism for speed reduction and stopping, and (2) emergency braking device with independent control where necessary for safety on main brake failure or lack of energy; keep lk-e1ab3585 for the parking brake.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "3.3.3 applies 'without prejudice to road traffic regulations' to self-propelled machinery and its trailers within Chapter 3 (mobility hazards); not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mention the road-traffic reservation and Chapter 3 scope."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b24249b5c316019208cad33adcf6ca978c981371ce83b82b1abf05182ad5374a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 3.3.3 first and second paragraphs; quote exact. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+      "inputSha256": "0719cb4808490807e98545a4d6ba0f6da7921c8d34ab931ba6deccd48af9645d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Annex III 6.1.1 contains two distinct requirements: working coefficients of 4.1.2.4 and 4.1.2.5 must as a rule be doubled for machinery intended for lifting persons, and machinery for lifting persons or persons and goods must have a carrier suspension or support system preventing the carrier from falling. The record merges them and applies the second rule's scope condition ('persons or persons and goods') to the doubling rule, which the text ties to lifting persons.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into (1) threshold: component working coefficients of 4.1.2.4/4.1.2.5 as a rule doubled for machinery intended for lifting or hoisting persons; (2) obligation: suspension or support system for the carrier for machinery lifting persons or persons and goods, ensuring an adequate overall safety level and preventing the carrier from falling.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0719cb4808490807e98545a4d6ba0f6da7921c8d34ab931ba6deccd48af9645d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 6.1.1 and 4.1.2.5; quote exact; no other active record states either rule (the doubling appears only as an exception in the 4.1.2.5 records). Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+      "inputSha256": "f8196efa3903772da9d7fbc13962669377f49e10fcdbce79f4daaab8276d4440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The text applies to self-propelled machinery (3.3.3), not all mobile machinery, and the combination with 'one of the devices referred to in the second paragraph' (main brake or emergency device) is a permission rather than an exception to the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Say self-propelled machinery in the title and recast the combination as a permission with the main or emergency braking device."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f8196efa3903772da9d7fbc13962669377f49e10fcdbce79f4daaab8276d4440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 3.3.3 third paragraph; quote exact; single rule. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-e2d38c9a-dc13-432d-a9a8-459adf9236c2",
+      "inputSha256": "49cffaea97e5ba9bfade6b6cf7e4a8c4c7aadfe901fdf77cebff1e1f77dc279f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09320fff757e20c748f67c46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "49cffaea97e5ba9bfade6b6cf7e4a8c4c7aadfe901fdf77cebff1e1f77dc279f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex IV Part B point (b)(i); quote exact; single element; manufacturer of partly completed machinery. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+      "inputSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Art. 10(6) read in full; one marking duty with its fallback; no M2 change; Art. 9 lex specialis noted. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-e3d63e1f-b8d4-47e7-9e83-a1b1b1031c4d",
+      "inputSha256": "2d83315a80fec1fca5983325a106e6371cfc06fb9f74cbec74b5eefc0f15c590",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-472c57b10992a9fb2c851595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d83315a80fec1fca5983325a106e6371cfc06fb9f74cbec74b5eefc0f15c590",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 1.1.5 second paragraph; quote exact; single rule. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    },
+    {
+      "propositionId": "lk-e3d8acb4-b999-4572-9f52-34a580171162",
+      "inputSha256": "1249d5451d8c4d942d669e443e3ed4485e1edc4c8df09c7c17c434fc437bad0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bb257bcd368534227ab6449",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1249d5451d8c4d942d669e443e3ed4485e1edc4c8df09c7c17c434fc437bad0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation in Belgium from 20 January 2027 (Art. 54); binds a Belgian construction company only where it is the manufacturer, including one that makes machinery for its own use and puts it into service (Art. 3(18)(b)); the record's limitation already says manufacturer duties are not site employer duties.",
+        "blind": true
+      },
+      "notes": "Annex III 1.7.3 fifth paragraph; quote exact; single rule; general principle 2 makes 1.7.3 apply in all cases. Also read the full archived consolidated text (27.07.2026, incl. M1, M2, C1, C2): Art. 2, 3(18), 9, 10, 52, 54 and Annex III general principles."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
