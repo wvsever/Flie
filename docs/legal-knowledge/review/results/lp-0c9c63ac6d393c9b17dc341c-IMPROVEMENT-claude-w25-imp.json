@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0c9c63ac6d393c9b17dc341c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c0a6e7df7836644aa3be6798139fd61a857a75f9",
+  "startedAt": "2026-12-26T16:56:14Z",
+  "completedAt": "2026-12-26T17:07:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+    "lk-1ea156e9-1177-4a46-8f83-188ee5d44b39",
+    "lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+      "inputSha256": "a9b0cdf26ceb116e4d3c16055b16db4a301f0f1d85e2bc8dd8397cdd7af72121",
+      "outputSha256": "7261e1d45d166e4e0a09a6f2f5b8d8a5cc1d833677dcaf342f22d270dbe83ec3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 2(2), as amended by Regulation (EU) 2026/1744 (mark M1), provides that for high-risk AI systems under Article 6(1) related to products covered by the Union harmonisation legislation in Annex I, section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply. Article 74(12) is not among them. Annex I, section B, now lists the Machinery Regulation (EU) 2023/1230 (item 21), the main Annex I route for construction equipment. The record's actor covers high-risk AI systems generally, and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record, including Annex I systems, without this exclusion.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception, quoting Article 2(2) and Annex I, section B, item 21, that Article 74(12) does not apply under this Regulation to Article 6(1) high-risk systems related to products under Annex I, section B (including machinery under Regulation (EU) 2023/1230), and limit the applicationFrom note to Annex III and Annex I, section A systems.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 2(2) (M1, Regulation (EU) 2026/1744) reads 'zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing' for Article 6(1) high-risk systems related to products under Annex I, Section B; Article 74(12) is not among them. Annex I, Section B ('Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie') lists the Machinery Regulation (EU) 2023/1230 as point 21 (M1), and the machinery directive is deleted from Section A. Added an exception quoting Article 2(2), the Section B heading and point 21; the actor now excludes those systems; the applicationFrom note no longer says the rule applies to every group from 2 August 2028: it gives 2 December 2027 for Annex III systems and 2 August 2028 for Article 6(1) systems under Annex I, Section A, and states that Section B systems are outside the rule.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-6abc0547ec41fe9c00919b55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Article 111(2) (M1) makes the Regulation apply to operators of high-risk systems placed on the market or put into service before the Chapter III application date only if their design is significantly changed from that date (public-authority systems by 2 August 2030; Article 111(1) systems excepted). The record does not mention this transitional rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the Article 111(2) transitional rule as an exception with a quotation, and keep the UNKNOWN on which Article 113 date counts as the Chapter III date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 111(2) (M1) reads that the Regulation applies to operators of high-risk systems (other than the systems of paragraph 1) placed on the market or put into service before 'de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III' only 'indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan', and that providers and deployers of systems intended for public authorities comply by 2 August 2030. Added as an exception with both sentences quoted, and a limitation keeps UNKNOWN which Article 113 date counts as the Chapter III date for a given system.",
+          "resolutionEvidence": ["p-7e5599173ccdfa0a72c39cdf", "p-6abc0547ec41fe9c00919b55"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 2(2) as amended by Regulation (EU) 2026/1744 provides that for AI systems classified high-risk under Article 6(1) that relate to products under the Union harmonisation legislation of Annex I, Section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply (Articles 57 to 59 only in so far as integrated). Annex I, Section B now lists the Machinery Regulation (EU) 2023/1230 (item 21, mark M1), which is central for construction equipment. Article 74(12) is not among those provisions, yet the record states the duty for every provider of a high-risk AI system and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record. The transitional rule of Article 111(2) (systems placed on the market or put into service before the Chapter III application date are covered only if their design is significantly changed from that date; public-authority systems by 2 August 2030) is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting Article 2(2) (p-a531c8f2edf4c8d07fe9dfdb) that the rule does not apply to Article 6(1) high-risk systems related to Annex I, Section B products (including machinery under Regulation (EU) 2023/1230), add the Article 111(2) transitional exception (p-7e5599173ccdfa0a72c39cdf) with its UNKNOWN about which Chapter III date counts, and correct the applicationFrom note so that it no longer says the rule applies to every group from 2 August 2028.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 2(2) (M1, Regulation (EU) 2026/1744) reads 'zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing' for Article 6(1) high-risk systems related to products under Annex I, Section B; Article 74(12) is not among them. Annex I, Section B ('Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie') lists the Machinery Regulation (EU) 2023/1230 as point 21 (M1), and the machinery directive is deleted from Section A. Added an exception quoting Article 2(2), the Section B heading and point 21; the actor now excludes those systems; the applicationFrom note no longer says the rule applies to every group from 2 August 2028: it gives 2 December 2027 for Annex III systems and 2 August 2028 for Article 6(1) systems under Annex I, Section A, and states that Section B systems are outside the rule. Accepted; verified in the archived text. Article 111(2) (M1) reads that the Regulation applies to operators of high-risk systems (other than the systems of paragraph 1) placed on the market or put into service before 'de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III' only 'indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan', and that providers and deployers of systems intended for public authorities comply by 2 August 2030. Added as an exception with both sentences quoted, and a limitation keeps UNKNOWN which Article 113 date counts as the Chapter III date for a given system.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-7e5599173ccdfa0a72c39cdf",
+            "p-6abc0547ec41fe9c00919b55"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-168 f1] 2028-08-02 is the start for high-risk systems under Article 6(1) and Annex I. For Annex III systems, which include systems for recruitment and staff management, Article 113 as amended starts Chapter III, Sections 1 to 3 on 2 December 2027. The structured date is therefore eight months late for that group; only the note shows it. Both dates are in the future, so no rule is hidden today. The cited article is outside Chapter III, Sections 1 to 3 and follows the general date of 2 August 2026, but it presupposes a high-risk system, whose classification starts on the later dates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance. The structured applicationFrom keeps the latest start (2 August 2028) because the record covers both groups, as the note says; the note now gives each group its own date from Article 113, third paragraph, point (c) (M1): '2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III ...' and '2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I ...', and, after Article 2(2), limits the 2028 date to Annex I, Section A systems. The UNKNOWN for the period from 2 August 2026 to 2 December 2027 is kept.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55", "p-a531c8f2edf4c8d07fe9dfdb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-719d45e30cefe37736a8ab6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258688cd1d4c680f9b26d004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744: not archived, not read; only the archived Dutch EUR-Lex consolidated text of 27 July 2026 was read."
+      ],
+      "notes": "Annex I, Section B exclusion (Article 2(2)) and Article 111(2) transition added with quotations; applicationFrom note gives each group its own date; actor narrowed accordingly."
+    },
+    {
+      "propositionId": "lk-1ea156e9-1177-4a46-8f83-188ee5d44b39",
+      "inputSha256": "ccc31db84d174fb5af36df57a6c2a548e47561e8e78e54bc7a6bb46b25586ad5",
+      "outputSha256": "fd8cf76beb82f3aa3f0ec639369e7067b01eb543cfc628da5ed6189c0a52c47b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 2(2), as amended by Regulation (EU) 2026/1744 (mark M1), provides that for high-risk AI systems under Article 6(1) related to products covered by the Union harmonisation legislation in Annex I, section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply. Article 43 is not among them. Annex I, section B, now lists the Machinery Regulation (EU) 2023/1230 (item 21), the main Annex I route for construction equipment. The record's actor covers high-risk AI systems generally, and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record, including Annex I systems, without this exclusion.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception, quoting Article 2(2) and Annex I, section B, item 21, that Article 43 does not apply under this Regulation to Article 6(1) high-risk systems related to products under Annex I, section B (including machinery under Regulation (EU) 2023/1230), and limit the applicationFrom note to Annex III and Annex I, section A systems.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 2(2) (M1, Regulation (EU) 2026/1744) reads 'zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing' for Article 6(1) high-risk systems related to products under Annex I, Section B; Article 43 is not among them. Annex I, Section B ('Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie') lists the Machinery Regulation (EU) 2023/1230 as point 21 (M1), and the machinery directive is deleted from Section A. Added an exception quoting Article 2(2), the Section B heading and point 21; the applicationFrom note no longer says the rule applies to every group from 2 August 2028: it gives 2 December 2027 for Annex III systems and 2 August 2028 for Article 6(1) systems under Annex I, Section A, and states that Section B systems are outside the rule.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-6abc0547ec41fe9c00919b55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f2] The same carve-out (Article 43(4), second subparagraph) is stated as an exception in the active record lk-31ed54ca-9be3-4ba7-8c28-18054461fc01 (Article 43(4), first subparagraph), and this record has no relationship to it. Not a true duplicate: that record states the reassessment duty, this one only the carve-out.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-31ed54ca-9be3-4ba7-8c28-18054461fc01.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Article 43(4), second subparagraph ('vormen veranderingen ... die op het moment van de eerste conformiteitsbeoordeling vooraf door de aanbieder zijn bepaald en deel uitmaken van de informatie in de in punt 2, f), van bijlage IV bedoelde technische documentatie, geen substantiële wijziging'), takes these changes out of the substantial modification that triggers the new conformity assessment of the first subparagraph. Added an EXCEPTION_TO relationship to lk-31ed54ca-9be3-4ba7-8c28-18054461fc01 (ACTIVE, Article 43(4), first subparagraph), evidence e1. That record also lists the same rule among its exceptions; it is outside this package and was not edited, and this record stays as the separate exception record that the target cross-refers to.",
+          "resolutionEvidence": ["e1", "p-44e2d2a9c1eaae77395a4073"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f3] Article 111(2) (M1) makes the Regulation apply to operators of high-risk systems placed on the market or put into service before the Chapter III application date only if their design is significantly changed from that date (public-authority systems by 2 August 2030; Article 111(1) systems excepted). The record does not mention this transitional rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the Article 111(2) transitional rule as an exception with a quotation, and keep the UNKNOWN on which Article 113 date counts as the Chapter III date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 111(2) (M1) reads that the Regulation applies to operators of high-risk systems (other than the systems of paragraph 1) placed on the market or put into service before 'de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III' only 'indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan', and that providers and deployers of systems intended for public authorities comply by 2 August 2030. Added as an exception with both sentences quoted, and a limitation keeps UNKNOWN which Article 113 date counts as the Chapter III date for a given system.",
+          "resolutionEvidence": ["p-7e5599173ccdfa0a72c39cdf", "p-6abc0547ec41fe9c00919b55"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "[Opus claude-w25-rev-b f1] Under Article 2(2) as amended, Article 43 does not apply to Article 6(1) high-risk systems related to Annex I, Section B products (including machinery, Regulation (EU) 2023/1230), and Article 111(2) limits coverage of existing systems; the note says the rule applies to every group from 2 August 2028. Because this record only removes a duty, the omission cannot create a wrong obligation, so it is minor.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that Article 43, and so this exception, does not apply to Annex I, Section B systems (Article 2(2)) and refer to Article 111(2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 2(2) (M1, Regulation (EU) 2026/1744) reads 'zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing' for Article 6(1) high-risk systems related to products under Annex I, Section B; Article 43 is not among them. Annex I, Section B ('Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie') lists the Machinery Regulation (EU) 2023/1230 as point 21 (M1), and the machinery directive is deleted from Section A. Added an exception quoting Article 2(2), the Section B heading and point 21; the applicationFrom note no longer says the rule applies to every group from 2 August 2028: it gives 2 December 2027 for Annex III systems and 2 August 2028 for Article 6(1) systems under Annex I, Section A, and states that Section B systems are outside the rule. Accepted; verified in the archived text. Article 111(2) (M1) reads that the Regulation applies to operators of high-risk systems (other than the systems of paragraph 1) placed on the market or put into service before 'de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III' only 'indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan', and that providers and deployers of systems intended for public authorities comply by 2 August 2030. Added as an exception with both sentences quoted, and a limitation keeps UNKNOWN which Article 113 date counts as the Chapter III date for a given system.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-7e5599173ccdfa0a72c39cdf",
+            "p-6abc0547ec41fe9c00919b55"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f2] The same continuing-learning rule is stated as an exception in the ACTIVE record lk-31ed54ca-9be3-4ba7-8c28-18054461fc01 (Article 43(4), first subparagraph), which cross-refers to this record; this record has no EXCEPTION_TO link to it. Not a true duplicate because that record's main rule differs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-31ed54ca-9be3-4ba7-8c28-18054461fc01.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Article 43(4), second subparagraph ('vormen veranderingen ... die op het moment van de eerste conformiteitsbeoordeling vooraf door de aanbieder zijn bepaald en deel uitmaken van de informatie in de in punt 2, f), van bijlage IV bedoelde technische documentatie, geen substantiële wijziging'), takes these changes out of the substantial modification that triggers the new conformity assessment of the first subparagraph. Added an EXCEPTION_TO relationship to lk-31ed54ca-9be3-4ba7-8c28-18054461fc01 (ACTIVE, Article 43(4), first subparagraph), evidence e1. That record also lists the same rule among its exceptions; it is outside this package and was not edited, and this record stays as the separate exception record that the target cross-refers to.",
+          "resolutionEvidence": ["e1", "p-44e2d2a9c1eaae77395a4073"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-168 f1] 2028-08-02 is the start for high-risk systems under Article 6(1) and Annex I. For Annex III systems, which include systems for recruitment and staff management, Article 113 as amended starts Chapter III, Sections 1 to 3 on 2 December 2027. The structured date is therefore eight months late for that group; only the note shows it. Both dates are in the future, so no rule is hidden today. The cited article is outside Chapter III, Sections 1 to 3 and follows the general date of 2 August 2026, but it presupposes a high-risk system, whose classification starts on the later dates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance. The structured applicationFrom keeps the latest start (2 August 2028) because the record covers both groups, as the note says; the note now gives each group its own date from Article 113, third paragraph, point (c) (M1): '2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III ...' and '2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I ...', and, after Article 2(2), limits the 2028 date to Annex I, Section A systems. The UNKNOWN for the period from 2 August 2026 to 2 December 2027 is kept.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55", "p-a531c8f2edf4c8d07fe9dfdb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e2d2a9c1eaae77395a4073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85d199b9e2edcdf5c3417dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e01651b0dcb38d30a1e185",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01": "4dd3f84389300ef66261618002cea717974af6355afaf18a9276d2015620e12f"
+      },
+      "unreadSources": [
+        "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744: not archived, not read; only the archived Dutch EUR-Lex consolidated text of 27 July 2026 was read."
+      ],
+      "notes": "Annex I, Section B exclusion (Article 2(2)) and Article 111(2) transition added with quotations; applicationFrom note gives each group its own date; EXCEPTION_TO lk-31ed54ca added."
+    },
+    {
+      "propositionId": "lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1",
+      "inputSha256": "c07271de9efa90d5de769ad5fed7ac05270c1e8bc504fcb566ef65126a8317fb",
+      "outputSha256": "7d7a25f0da6a5172d3e38ebce359b67befe173255f9ad8f7c74ac7d17d6b19cc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 2(2), as amended by Regulation (EU) 2026/1744 (mark M1), provides that for high-risk AI systems under Article 6(1) related to products covered by the Union harmonisation legislation in Annex I, section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply. Article 74(13) is not among them. Annex I, section B, now lists the Machinery Regulation (EU) 2023/1230 (item 21), the main Annex I route for construction equipment. The record's actor covers high-risk AI systems generally, and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record, including Annex I systems, without this exclusion.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception, quoting Article 2(2) and Annex I, section B, item 21, that Article 74(13) does not apply under this Regulation to Article 6(1) high-risk systems related to products under Annex I, section B (including machinery under Regulation (EU) 2023/1230), and limit the applicationFrom note to Annex III and Annex I, section A systems.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 2(2) (M1, Regulation (EU) 2026/1744) reads 'zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing' for Article 6(1) high-risk systems related to products under Annex I, Section B; Article 74(13) is not among them. Annex I, Section B ('Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie') lists the Machinery Regulation (EU) 2023/1230 as point 21 (M1), and the machinery directive is deleted from Section A. Added an exception quoting Article 2(2), the Section B heading and point 21; the actor now excludes those systems; the applicationFrom note no longer says the rule applies to every group from 2 August 2028: it gives 2 December 2027 for Annex III systems and 2 August 2028 for Article 6(1) systems under Annex I, Section A, and states that Section B systems are outside the rule.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-6abc0547ec41fe9c00919b55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Article 111(2) (M1) makes the Regulation apply to operators of high-risk systems placed on the market or put into service before the Chapter III application date only if their design is significantly changed from that date (public-authority systems by 2 August 2030; Article 111(1) systems excepted). The record does not mention this transitional rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the Article 111(2) transitional rule as an exception with a quotation, and keep the UNKNOWN on which Article 113 date counts as the Chapter III date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 111(2) (M1) reads that the Regulation applies to operators of high-risk systems (other than the systems of paragraph 1) placed on the market or put into service before 'de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III' only 'indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan', and that providers and deployers of systems intended for public authorities comply by 2 August 2030. Added as an exception with both sentences quoted, and a limitation keeps UNKNOWN which Article 113 date counts as the Chapter III date for a given system.",
+          "resolutionEvidence": ["p-7e5599173ccdfa0a72c39cdf", "p-6abc0547ec41fe9c00919b55"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 2(2) as amended by Regulation (EU) 2026/1744 provides that for AI systems classified high-risk under Article 6(1) that relate to products under the Union harmonisation legislation of Annex I, Section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply (Articles 57 to 59 only in so far as integrated). Annex I, Section B now lists the Machinery Regulation (EU) 2023/1230 (item 21, mark M1), which is central for construction equipment. Article 74(13) is not among those provisions, yet the record states the source-code access rule for all high-risk AI systems and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record. The transitional rule of Article 111(2) (systems placed on the market or put into service before the Chapter III application date are covered only if their design is significantly changed from that date; public-authority systems by 2 August 2030) is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting Article 2(2) (p-a531c8f2edf4c8d07fe9dfdb) that the rule does not apply to Article 6(1) high-risk systems related to Annex I, Section B products (including machinery under Regulation (EU) 2023/1230), add the Article 111(2) transitional exception (p-7e5599173ccdfa0a72c39cdf) with its UNKNOWN about which Chapter III date counts, and correct the applicationFrom note so that it no longer says the rule applies to every group from 2 August 2028.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archived text. Article 2(2) (M1, Regulation (EU) 2026/1744) reads 'zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing' for Article 6(1) high-risk systems related to products under Annex I, Section B; Article 74(13) is not among them. Annex I, Section B ('Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie') lists the Machinery Regulation (EU) 2023/1230 as point 21 (M1), and the machinery directive is deleted from Section A. Added an exception quoting Article 2(2), the Section B heading and point 21; the actor now excludes those systems; the applicationFrom note no longer says the rule applies to every group from 2 August 2028: it gives 2 December 2027 for Annex III systems and 2 August 2028 for Article 6(1) systems under Annex I, Section A, and states that Section B systems are outside the rule. Accepted; verified in the archived text. Article 111(2) (M1) reads that the Regulation applies to operators of high-risk systems (other than the systems of paragraph 1) placed on the market or put into service before 'de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III' only 'indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan', and that providers and deployers of systems intended for public authorities comply by 2 August 2030. Added as an exception with both sentences quoted, and a limitation keeps UNKNOWN which Article 113 date counts as the Chapter III date for a given system.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-7e5599173ccdfa0a72c39cdf",
+            "p-6abc0547ec41fe9c00919b55"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-719d45e30cefe37736a8ab6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258688cd1d4c680f9b26d004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744: not archived, not read; only the archived Dutch EUR-Lex consolidated text of 27 July 2026 was read."
+      ],
+      "notes": "Annex I, Section B exclusion (Article 2(2)) and Article 111(2) transition added with quotations; applicationFrom note gives each group its own date; actor narrowed accordingly."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10417 propositions, worktree at main c0a6e7df7836 with the three corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10417 records, 4855 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-a2a5518f-621d-411b-971a-3e8879247730 and validate.history fr-4a4f077a-8556-47b8-b6a6-caaa85c1dc7b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main c0a6e7df7836, all evidence valid, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-0c9c63ac6d393c9b17dc341c, fence 3365 (scope improvement:lp-8f1461bb201d7d5754d60c54), routed by improvement.plan fr-145bbc9b-d97a-4582-aa76-63b5100cb19c. Findings handled: the published FINAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b and the open TIME remarks of claude-20261224-lr7-dates-168; all MAJOR and MINOR findings resolved, none dismissed; no split or merge. lk-1ea156e9 overlaps the exception list of the unassigned ACTIVE record lk-31ed54ca-9be3-4ba7-8c28-18054461fc01 (Article 43(4)); linked by EXCEPTION_TO, not merged. Twins not edited (outside the package): ACTIVE AI Act high-risk records without the Article 2(2) Section B exclusion include lk-114e576b-95e3-44c8-9d69-bb2584b846f1, lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38, lk-33dc535b-f958-4ccc-a8f2-4c1460202898, lk-3c7f54e5-29ba-4d4e-8608-1b78ec404371, lk-43d1c2f8-674e-4b72-999b-bc955423dce0, lk-58fc3037-dff6-4e9a-b62b-33bb70e90b1c, lk-8b8b2f3b-c3a2-4719-8be3-3fb26d3ff2b0, lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3, lk-a33e45bd-bd6d-44dd-9267-750e607f9105 and lk-ad638e3a-43b9-4c10-bf87-b5e13ae7c521."
+}
