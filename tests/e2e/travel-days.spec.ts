@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC35, ADR 0077 amendment: the office records a worker's daily travel from the payroll export and
 // downloads the month. The projects share one database, so each records in its own month.
@@ -104,4 +104,36 @@ test('supervisors and workers are refused', async ({ browser }) => {
     await expect(page).not.toHaveURL(/travel-days/);
     await context.close();
   }
+});
+
+test('a worker reads their own travel once the company shows it', async ({ page, baseURL }) => {
+  await setCompanyChoices(baseURL, { workerOwnTravel: true });
+  // Recorded days of this month would depend on the day the test runs, so they are simulated;
+  // travel-days-api.test.ts covers what the server answers.
+  await page.route('**/api/v1/me/travel', async (route) => {
+    const answer = (await (await route.fetch()).json()) as { enabled: boolean };
+    expect(answer.enabled).toBe(true);
+    await route.fulfill({
+      json: {
+        enabled: true,
+        days: [
+          { date: '2026-11-03', role: 'driver-staff', kilometres: 74 },
+          { date: '2026-10-30', role: 'train', kilometres: 58 },
+        ],
+        year: { year: 2026, kilometres: 9_120, thresholdKilometres: 28_500 },
+      },
+    });
+  });
+  await signInAs(page, /Robin Worker/);
+  const own = page.getByRole('region', { name: 'Your travel kilometres' });
+  await expect(own).toContainText('9,120 of 28,500 km');
+  await own.getByText('November 2026: 74 km').click();
+  await expect(own.getByText('Drove staff in a company vehicle, 74 km')).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await expectNoAxeViolations(page);
+  await setCompanyChoices(baseURL, { workerOwnTravel: false });
 });

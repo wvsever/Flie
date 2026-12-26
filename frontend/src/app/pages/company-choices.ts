@@ -103,6 +103,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerProductSheets',
   'workerServiceJobs',
   'workerOwnItems',
+  'workerOwnTravel',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -120,6 +121,7 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerProductSheets: 'choices.workerScreens.productSheets',
   workerServiceJobs: 'choices.workerScreens.serviceJobs',
   workerOwnItems: 'choices.workerScreens.ownItems',
+  workerOwnTravel: 'choices.workerScreens.ownTravel',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -135,6 +137,7 @@ const NO_SCREENS: WorkerScreenValues = {
   workerProductSheets: false,
   workerServiceJobs: false,
   workerOwnItems: false,
+  workerOwnTravel: false,
 };
 
 export interface ChoiceChange {
@@ -172,6 +175,7 @@ export interface CompanyChoices
   readonly workerProductSheets?: boolean;
   readonly workerServiceJobs?: boolean;
   readonly workerOwnItems?: boolean;
+  readonly workerOwnTravel?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;

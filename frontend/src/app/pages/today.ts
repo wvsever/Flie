@@ -22,6 +22,7 @@ import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MyCatchUpRest } from './my-catch-up-rest';
+import { MyTravel } from './my-travel';
 import { MyWorkerItems } from './my-worker-items';
 import { MyWeatherReturn } from './my-weather-return';
 import { MyProductSheets } from './my-product-sheets';
@@ -60,6 +61,7 @@ import { MyWorkOrders } from './work-orders';
     MyCatchUpRest,
     MyWeatherReturn,
     MyWorkerItems,
+    MyTravel,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
@@ -298,6 +300,7 @@ import { MyWorkOrders } from './work-orders';
               <flie-my-safety />
               <flie-my-product-sheets />
               <flie-my-worker-items />
+              <flie-my-travel />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }

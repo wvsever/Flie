@@ -4568,6 +4568,10 @@ const TRAVEL_DAY_HANDLERS = {
     (c) => travelDays.listTravelDays(travelDayDeps(c), c.actor, c.url.searchParams.get('month')),
     (value) => value,
   ),
+  'me.travel': siteRead(
+    (c) => travelDays.myTravel(travelDayDeps(c), c.actor),
+    (value) => value,
+  ),
   'travelYear.read': siteRead(
     (c) => travelDays.travelYear(travelDayDeps(c), c.actor, c.url.searchParams.get('year')),
     (value) => value,
