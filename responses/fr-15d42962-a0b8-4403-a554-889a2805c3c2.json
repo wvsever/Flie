@@ -1,0 +1,467 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T09:58:42Z",
+  "executorCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "requestCommit": "a2d133a45433484fb501362f2604eba843340a3d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 16722363078,
+   "processPeakRssBytes": 1075490816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 16722362077,
+   "waitedChildCpuNanoseconds": 1887646000,
+   "waitedChildPeakRssBytes": 1075490816
+  },
+  "runAttempt": "1",
+  "runId": "51931308498",
+  "startedAt": "2026-12-26T09:58:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 14574,
+   "path": "responses/fr-15d42962-a0b8-4403-a554-889a2805c3c2/plan.json",
+   "sha256": "67709f34c1e40f63f25d99142f8908c109a51846edbe8f79361d1b3e038f586d"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-15d42962-a0b8-4403-a554-889a2805c3c2",
+ "requestSha256": "c7c043e58ff0c17965fd9d38be5729d9854195a8ffa3ecddfc599f92ccd2e012",
+ "result": {
+  "counts": {
+   "EXCLUDED": 8,
+   "IMPROVE": 0,
+   "NO_EDIT": 0,
+   "RECHECK": 3,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "874b516f9eb05505612c7155dc9e4f5135a56dc531e9092ff25cc60c021a14d1",
+    "id": "lk-17e89d2c-949a-442a-87e8-bd46f07a93a0",
+    "pinnedDigest": "874b516f9eb05505612c7155dc9e4f5135a56dc531e9092ff25cc60c021a14d1",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261217-2320: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-b5a356080c83c9025ff1ede0-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261217-2320.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "195c85a539e3ccede03f64fc66e09e3753449e1e2172b0dc17ab3c6dc1a73f81",
+    "id": "lk-2dbccae1-465a-4657-90f2-4c624b1bb0c2",
+    "pinnedDigest": "195c85a539e3ccede03f64fc66e09e3753449e1e2172b0dc17ab3c6dc1a73f81",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261217-2320: REJECT",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-1a6916ae386b03f037c23a5a-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261217-2320.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+    "id": "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008",
+    "pinnedDigest": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT",
+     "GPT-6.2 chatgpt-p1-005-readiness-20261214: CORRECT",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261219-1053: REJECT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-403084f94f7aa89666f85dc2-INITIAL_REVIEW-chatgpt-p1-005-readiness-20261214.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-fd98f42ef1e30a34c807381f-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261219-1053.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "f245e4f4800cd76ecf9d70fef5be003f5cb6ef7559d07ef5be9a2bb6d07d34ff",
+    "id": "lk-a11d26e2-13c4-4d58-ae64-a22fec451169",
+    "pinnedDigest": "f245e4f4800cd76ecf9d70fef5be003f5cb6ef7559d07ef5be9a2bb6d07d34ff",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261217-2320: REJECT",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-1a6916ae386b03f037c23a5a-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261217-2320.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+    "id": "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002",
+    "pinnedDigest": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT",
+     "GPT-6.2 chatgpt-p1-005-readiness-20261214: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261219-1053: INCOMPLETE with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-403084f94f7aa89666f85dc2-INITIAL_REVIEW-chatgpt-p1-005-readiness-20261214.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-fd98f42ef1e30a34c807381f-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261219-1053.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "b609cfeb8e691ff580c107c082119f1f34c4d5032b2efac97aa2067ca720d734",
+    "id": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+    "pinnedDigest": "b609cfeb8e691ff580c107c082119f1f34c4d5032b2efac97aa2067ca720d734",
+    "readinessReasons": [
+     "lifecycle SPLIT"
+    ],
+    "reason": "SPLIT / PROPOSED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "6ffdc6c759751452f24bd59697ffb3ab08c52d1eda2cf3e4aee6fff4bbdd0f57",
+    "id": "lk-bd08d9ce-4b9d-4c8f-a2ef-ad45cbe395ce",
+    "pinnedDigest": "6ffdc6c759751452f24bd59697ffb3ab08c52d1eda2cf3e4aee6fff4bbdd0f57",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261217-2320: REJECT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-b5a356080c83c9025ff1ede0-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261217-2320.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   },
+   {
+    "currentDigest": "24ae8d8b97f17d4ca4747489079840f33ad839ea32ac24f69434727bfe3f931c",
+    "id": "lk-d847f682-d00d-4c44-849b-4b89ef732c61",
+    "pinnedDigest": "5d05963a2c04b589044aba89b2b3ad8c563c60c8c4861fac66aacda4e1d3c674",
+    "readinessReasons": [],
+    "reason": "missing or changed package revision",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-c8f287eec8c9087532854a1b-FINAL_REVIEW-claude-20261224-lr7-dates-261.json"
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "d6f94867d44759d96744490822b1abc9a0b57ef4f3aa95a6d5d2114fa63c2bb7",
+    "id": "lk-e095b416-c2d8-41cd-a41e-40f393291799",
+    "pinnedDigest": "e3272ece1c2db6b7c1fa43fe9d3e4b564419ff4ddd51ac9a88102b0373da0071",
+    "readinessReasons": [],
+    "reason": "missing or changed package revision",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-c8f287eec8c9087532854a1b-FINAL_REVIEW-claude-20261224-lr7-dates-261.json"
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "f33085560a5cf721769476c08a17f40a59fc91594a456d4f148ed03afdd8b40b",
+    "id": "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3",
+    "pinnedDigest": "8cefff7652f8c7a3045e0ea650796f3e6ab1b251926a67ee627765b7b15de05b",
+    "readinessReasons": [],
+    "reason": "missing or changed package revision",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-6d4c97525672078499ce9814-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-6d4c97525672078499ce9814-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "RECHECK"
+   },
+   {
+    "currentDigest": "b53e67d42083d732c70a8afebeb41c064646b58583a15e9d543db1425d2da517",
+    "id": "lk-fce67f7f-e3ec-445a-93da-0a37a64fc7c9",
+    "pinnedDigest": "b53e67d42083d732c70a8afebeb41c064646b58583a15e9d543db1425d2da517",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-lr7-agent11-20261217-1619: REJECT",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-machinery-20261217-2320: REJECT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "ACTIVE / REJECTED; not an ordinary improvement",
+    "reviewResults": [
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-165dfa9dbc09d8b8a5e6def4-INITIAL_REVIEW-chatgpt-lr7-agent11-20261217-1619.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-83e96860170d5d59f285fb07-FINAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "REJECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-b5a356080c83c9025ff1ede0-INITIAL_REVIEW-chatgpt-lr7c-machinery-20261217-2320.json"
+     }
+    ],
+    "route": "EXCLUDED"
+   }
+  ],
+  "packages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
