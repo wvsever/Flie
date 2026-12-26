@@ -17,6 +17,7 @@ import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { LowEmissionZones } from './low-emission-zones';
 import { VehicleEmissions } from './vehicle-emissions';
+import type { PaperFiles } from './record-files';
 import { VehiclePapers } from './vehicle-papers';
 import type { VehiclePaper, VehiclePaperAnswer } from './vehicle-paper-rules';
 
@@ -186,6 +187,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     [vehicle]="vehicle"
                     [papers]="papersOf(vehicle.id)"
                     [reminderDays]="reminderDays()"
+                    [files]="paperFiles()"
                     (saved)="reload()"
                   />
                   <ul class="vehicle-assignments">
@@ -298,6 +300,7 @@ export class Vehicles implements OnInit {
   private readonly workers = signal<readonly Worker[]>([]);
   /** Every vehicle's papers (BC45, ADR 0049) and the reminder period they share with permits. */
   private readonly papers = signal<readonly VehiclePaper[]>([]);
+  protected readonly paperFiles = signal<PaperFiles>({ files: [], ready: true });
   protected readonly reminderDays = signal(14);
   protected readonly activeWorkers = computed(() =>
     this.workers().filter((worker) => worker.active && !worker.erased),
@@ -322,14 +325,16 @@ export class Vehicles implements OnInit {
 
   private async load(): Promise<void> {
     try {
-      const [{ vehicles }, { workers }, papers] = await Promise.all([
+      const [{ vehicles }, { workers }, papers, paperFiles] = await Promise.all([
         this.api.get<{ vehicles: VehicleView[] }>('/vehicles'),
         this.api.get<{ workers: Worker[] }>('/workers'),
         this.api.get<VehiclePaperAnswer>('/vehicle-papers'),
+        this.api.get<PaperFiles>('/vehicle-paper-files'),
       ]);
       this.vehicles.set(vehicles);
       this.workers.set(workers);
       this.papers.set(papers.papers);
+      this.paperFiles.set(paperFiles);
       this.reminderDays.set(papers.reminderDays);
     } catch (error: unknown) {
       this.fail(error);

@@ -5634,7 +5634,7 @@ export const pagesEn = {
   'vehiclePapers.certificateUntil': 'inspection certificate until {date}',
   'vehiclePapers.certificateEnded': 'inspection certificate ended on {date}',
   'vehiclePapers.hint':
-    'Type the dates printed on the papers. Flie keeps a reference and dates, never a copy, and works out no inspection interval or validity: the regions have changed the rules and the texts read mix their versions. The Overview reminds you before a paper ends and the Plan notes a vehicle planned after its certificate ended; nothing blocks a trip. Not checked by a specialist.',
+    'Type the dates printed on the papers. You can add the paper itself as a PDF or photo; Flie stores it encrypted, doesn’t read it and works out no inspection interval or validity: the regions have changed the rules and the texts read mix their versions. The Overview reminds you before a paper ends and the Plan notes a vehicle planned after its certificate ended; nothing blocks a trip. Not checked by a specialist.',
   'vehiclePapers.kind': 'Paper',
   'vehiclePapers.kind.inspection-certificate': 'Inspection certificate',
   'vehiclePapers.kind.exceptional-transport': 'Exceptional-transport authorisation',
@@ -5649,6 +5649,8 @@ export const pagesEn = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'The authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one. In Flanders it must be the original (royal decree of 2 June 2010, art. 36); in Wallonia the decree of 4 April 2019 applies (art. 8, § 2). For Brussels, ask the authority that gave the authorisation. Flie does not check this. Not checked by a specialist.',
+  'vehiclePapers.addFile': 'Add the paper itself',
+  'vehiclePapers.fileOf': '{name} of {vehicle}, until {date}',
   'vehiclePapers.regionalPages': 'The regions’ official pages on this paper:',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',

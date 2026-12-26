@@ -14,7 +14,7 @@ What the saved texts say, as an AI reading that no specialist has checked ([lega
 
 ## Decision
 
-- **What is recorded.** Per vehicle, an administrator records papers of two kinds: the *inspection certificate* and an *exceptional-transport authorisation*. Each has its "valid until" date (required, typed from the paper), an optional reference of up to 40 characters and, for an authorisation only, the category it states (1 to 4, optional). At most 50 papers per vehicle, ended ones included, and only for an active vehicle. A reference and a date, never a copy of the document.
+- **What is recorded.** Per vehicle, an administrator records papers of two kinds: the *inspection certificate* and an *exceptional-transport authorisation*. Each has its "valid until" date (required, typed from the paper), an optional reference of up to 40 characters and, for an authorisation only, the category it states (1 to 4, optional). At most 50 papers per vehicle, ended ones included, and only for an active vehicle. A reference and a date, never a copy of the document (since 26 December 2026 the paper itself can be added, see [the last amendment](#amendment-26-december-2026-the-paper-itself)).
 - **Flie computes nothing from the law.** No inspection interval from a first registration or a category, and no validity from a category. The category is kept as the paper states it and nothing reads it. Flie checks nothing with an inspection station or a road authority.
 - **Changes.** A paper is corrected or renewed in place against its version; a later end date is audited as an extension, anything else as a change. The vehicle and kind do not change. A paper recorded by mistake is removed against its version. Every change writes an audit event naming the vehicle, the kind and the version, never the reference, category or dates.
 - **Who sees it.** Administrators only, as for vehicles themselves: `GET`, `POST /vehicle-papers` and `PATCH`, `DELETE /vehicle-papers/{id}`. Supervisors and workers get 403; an unknown vehicle or paper answers 404. The papers are a section under each vehicle on **Vehicles**; there is no new page or menu entry.
@@ -88,3 +88,12 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **Not a source.** The pages are not read for any rule.
 
 Still not built: any computed interval, and the driving bans.
+
+## Amendment, 26 December 2026: the paper itself
+
+Accepted by the agent under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. It replaces "never a copy" in the decision above, which was the agent's own choice for the first slice. An administrator can add the certificate or authorisation to its line on **Vehicles**: a PDF or a photo, at most five files per paper and 5 MB each. Adding one is never asked for, and Flie does not read it: the date is still typed.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget, for administrators only. Without the key nothing can be added or opened; removing still works. A table of its own (migration 0294, `vehicle_paper_files`).
+- **Removal.** A file goes when an administrator removes it. When its paper goes, by hand, under retention or with the vehicle, the next nightly run deletes row and object. The audit keeps that a file was added or removed, never its name.
+- **A renewal in place keeps the earlier file.** Each file shows the day it was added; the office removes the old one, or records the new certificate as a paper of its own.
+- **Not on the driver's phone.** The driver still reads the last day only. A paper can name someone, and the authorisation that must be on board stays the original.

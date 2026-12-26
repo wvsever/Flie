@@ -4,6 +4,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { VehicleView, Worker } from '../api/models';
 import { settle } from '../testing/settle';
+import type { PaperFiles } from './record-files';
 import type { VehiclePaper } from './vehicle-paper-rules';
 import { Vehicles } from './vehicles';
 
@@ -48,20 +49,29 @@ describe('Vehicles', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  function flushLoad(vehicles: VehicleView[], papers: VehiclePaper[] = []): void {
+  function flushLoad(
+    vehicles: VehicleView[],
+    papers: VehiclePaper[] = [],
+    files: PaperFiles = { files: [], ready: true },
+  ): void {
     http.expectOne('/api/v1/vehicles').flush({ vehicles });
     http.expectOne('/api/v1/workers').flush({ workers: [ROBIN, KIM] });
     http.expectOne('/api/v1/vehicle-papers').flush({ papers, reminderDays: 14 });
+    http.expectOne('/api/v1/vehicle-paper-files').flush(files);
   }
 
-  async function render(vehicles: VehicleView[], papers: VehiclePaper[] = []): Promise<void> {
+  async function render(
+    vehicles: VehicleView[],
+    papers: VehiclePaper[] = [],
+    files?: PaperFiles,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Vehicles);
     fixture.detectChanges();
-    flushLoad(vehicles, papers);
+    flushLoad(vehicles, papers, files);
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   }
@@ -85,6 +95,50 @@ describe('Vehicles', () => {
     expect(root.querySelector('.vehicle-assignments')?.textContent).toContain(
       'Robin Worker (demo)',
     );
+  });
+
+  it('offers the paper itself to download, by paper, and says when the key is missing', async () => {
+    const certificate: VehiclePaper = {
+      id: 'p1',
+      vehicleId: 'v1',
+      kind: 'inspection-certificate',
+      reference: null,
+      category: null,
+      validUntil: '2027-04-05',
+      version: 1,
+    };
+    const stored = {
+      id: 'f1',
+      paperId: 'p1',
+      contentType: 'application/pdf',
+      sizeBytes: 2048,
+      addedAt: '2026-12-01T10:00:00.000Z',
+    };
+    await render([VAN], [certificate], {
+      files: [stored, { ...stored, id: 'f2', paperId: 'other' }],
+      ready: true,
+    });
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-paper-file] a')];
+    expect(links.map((one) => one.getAttribute('href'))).toEqual([
+      '/api/v1/vehicle-papers/p1/files/f1',
+    ]);
+    expect(links[0]?.getAttribute('aria-label')).toContain(
+      'Inspection certificate of Van 1 (demo), until',
+    );
+    expect(root.textContent).toContain('Add the paper itself');
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    root.querySelector<HTMLButtonElement>('[data-paper-file] button')?.click();
+    await settle(fixture);
+    http
+      .expectOne({ method: 'DELETE', url: '/api/v1/vehicle-papers/p1/files/f1' })
+      .flush({ removed: true });
+    await settle(fixture);
+    flushLoad([VAN], [certificate], { files: [], ready: false });
+    await settle(fixture);
+    expect(root.querySelector('[data-paper-file]')).toBeNull();
+    expect(root.querySelector('input[type="file"]')).toBeNull();
+    expect(root.textContent).toContain('must first set the key');
+    confirm.mockRestore();
   });
 
   it('shows and saves the emission facts the zone check reads', async () => {

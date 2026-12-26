@@ -156,7 +156,8 @@ export class D1VehiclePaperStore implements VehiclePaperStore {
         )
         .bind(paper.id),
     ]);
-    return (removed?.meta.changes ?? 0) === 1;
+    // At least one: a detached file counts in the number of rows changed too.
+    return (removed?.meta.changes ?? 0) >= 1;
   }
 }
 

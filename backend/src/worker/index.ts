@@ -4504,6 +4504,18 @@ const inspectionFileDeps = async (c: Context): Promise<recordFiles.RecordFileDep
   },
   enabled: async () => (await currentChoices(equipmentDeps(c).choices)).equipmentRegister,
 });
+const vehiclePaperFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'vehicle-paper'),
+  kind: 'vehicle-paper',
+  nameOf: async (paperId) => {
+    const { papers, vehicles } = vehiclePaperDeps(c);
+    const paper = await papers.get(paperId);
+    const vehicle = paper === null ? null : await vehicles.getVehicle(paper.vehicleId);
+    return paper === null ? null : `${vehicle?.label ?? ''} ${paper.validUntil}`.trim();
+  },
+  enabled: () => Promise.resolve(true),
+});
 
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
@@ -4550,8 +4562,9 @@ function recordFileHandlers(
 const paperFiles = recordFileHandlers(paperFileDeps, 'paperId');
 const visitFiles = recordFileHandlers(visitFileDeps, 'visitId');
 const inspectionFiles = recordFileHandlers(inspectionFileDeps, 'inspectionId');
+const vehiclePaperFiles = recordFileHandlers(vehiclePaperFileDeps, 'paperId');
 
-/** Files attached to a record (BC37, BC40, BC43, BC57, BC61, BC62 and BC67; ADRs 0111, 0116, 0137, 0188 and 0189). */
+/** Files attached to a record (BC37, BC40, BC43, BC45, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
   'companyPaperFiles.list': paperFiles.list,
   'companyPaperFile.get': paperFiles.get,
@@ -4565,6 +4578,10 @@ const ATTACHED_FILE_HANDLERS = {
   'equipmentInspectionFile.get': inspectionFiles.get,
   'equipmentInspectionFile.put': inspectionFiles.put,
   'equipmentInspectionFile.remove': inspectionFiles.remove,
+  'vehiclePaperFiles.list': vehiclePaperFiles.list,
+  'vehiclePaperFile.get': vehiclePaperFiles.get,
+  'vehiclePaperFile.put': vehiclePaperFiles.put,
+  'vehiclePaperFile.remove': vehiclePaperFiles.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,

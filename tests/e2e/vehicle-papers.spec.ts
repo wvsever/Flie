@@ -71,6 +71,18 @@ test('the office types a certificate, the Overview reminds it and the Plan notes
   await row.getByRole('button', { name: `Record a paper for ${label}` }).click();
   await expect(row.getByRole('status')).toContainText('Paper saved.');
   await expect(row).toContainText('Inspection certificate SYNTH-CERT-E2E, until');
+  // The paper itself, stored encrypted and only downloaded.
+  await row.getByText(/^\s*Add the paper itself/).click();
+  await row.getByLabel(/^File for Inspection certificate/).setInputFiles({
+    name: 'certificate.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic certificate'),
+  });
+  const certificate = row.getByRole('link', { name: /^Download PDF.* of Inspection certificate/ });
+  await expect(certificate).toBeVisible();
+  const download = page.waitForEvent('download');
+  await certificate.click();
+  expect((await download).suggestedFilename()).toMatch(/^Papers-van-.*\.pdf$/);
   await expectNoAxeViolations(page);
 
   // The Overview on Today reminds the office.

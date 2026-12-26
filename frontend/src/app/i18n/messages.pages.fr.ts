@@ -5785,7 +5785,7 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.certificateUntil': 'certificat de contrôle technique jusqu’au {date}',
   'vehiclePapers.certificateEnded': 'certificat de contrôle technique expiré le {date}',
   'vehiclePapers.hint':
-    'Saisissez les dates imprimées sur les documents. Flie garde une référence et des dates, jamais une copie, et ne calcule aucun délai de contrôle ni aucune validité : les régions ont modifié les règles et les textes lus mélangent leurs versions. La Vue d’ensemble vous le rappelle avant qu’un document expire et le Planning signale un véhicule planifié après l’expiration de son certificat ; rien ne bloque un trajet. Non vérifié par un spécialiste.',
+    'Saisissez les dates imprimées sur les documents. Vous pouvez ajouter le document lui-même en PDF ou en photo ; Flie le conserve chiffré, ne le lit pas et ne calcule aucun délai de contrôle ni aucune validité : les régions ont modifié les règles et les textes lus mélangent leurs versions. La Vue d’ensemble vous le rappelle avant qu’un document expire et le Planning signale un véhicule planifié après l’expiration de son certificat ; rien ne bloque un trajet. Non vérifié par un spécialiste.',
   'vehiclePapers.kind': 'Document',
   'vehiclePapers.kind.inspection-certificate': 'Certificat de contrôle technique',
   'vehiclePapers.kind.exceptional-transport': 'Autorisation de transport exceptionnel',
@@ -5800,6 +5800,8 @@ export const pagesFr: PageMessages = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'L’autorisation et ses annexes éventuelles doivent être à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un. En Flandre, ce doit être l’original (arrêté royal du 2 juin 2010, art. 36) ; en Wallonie, le décret du 4 avril 2019 s’applique (art. 8, § 2). Pour Bruxelles, demandez à l’autorité qui a délivré l’autorisation. Flie ne le vérifie pas. Non vérifié par un spécialiste.',
+  'vehiclePapers.addFile': 'Ajouter le document lui-même',
+  'vehiclePapers.fileOf': '{name} de {vehicle}, jusqu’au {date}',
   'vehiclePapers.regionalPages': 'Pages officielles des Régions sur ce document :',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',

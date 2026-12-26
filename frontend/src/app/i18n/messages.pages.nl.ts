@@ -5737,7 +5737,7 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.certificateUntil': 'keuringsbewijs tot {date}',
   'vehiclePapers.certificateEnded': 'keuringsbewijs verlopen op {date}',
   'vehiclePapers.hint':
-    'Typ de datums die op de documenten staan. Flie bewaart een referentie en datums, nooit een kopie, en berekent geen keuringstermijn of geldigheid: de gewesten hebben de regels gewijzigd en de gelezen teksten mengen hun versies. Het Overzicht herinnert u eraan voor een document verloopt en de Planning meldt een voertuig dat gepland is na het einde van zijn keuringsbewijs; niets houdt een rit tegen. Niet nagekeken door een specialist.',
+    'Typ de datums die op de documenten staan. U kunt het document zelf toevoegen als PDF of foto; Flie bewaart het versleuteld, leest het niet en berekent geen keuringstermijn of geldigheid: de gewesten hebben de regels gewijzigd en de gelezen teksten mengen hun versies. Het Overzicht herinnert u eraan voor een document verloopt en de Planning meldt een voertuig dat gepland is na het einde van zijn keuringsbewijs; niets houdt een rit tegen. Niet nagekeken door een specialist.',
   'vehiclePapers.kind': 'Document',
   'vehiclePapers.kind.inspection-certificate': 'Keuringsbewijs',
   'vehiclePapers.kind.exceptional-transport': 'Vergunning uitzonderlijk vervoer',
@@ -5752,6 +5752,8 @@ export const pagesNl: PageMessages = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'De vergunning en de eventuele bijlagen moeten aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is. In Vlaanderen moet het de originele zijn (koninklijk besluit van 2 juni 2010, art. 36); in Wallonië geldt het decreet van 4 april 2019 (art. 8, § 2). Vraag het voor Brussel aan de overheid die de vergunning gaf. Flie controleert dit niet. Niet nagekeken door een specialist.',
+  'vehiclePapers.addFile': 'Het document zelf toevoegen',
+  'vehiclePapers.fileOf': '{name} van {vehicle}, tot {date}',
   'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',

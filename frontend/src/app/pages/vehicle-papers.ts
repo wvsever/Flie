@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
+import { RecordFileList, type PaperFiles, type RecordFile } from './record-files';
 import {
   REGIONAL_PAGES,
   TRANSPORT_CATEGORIES,
@@ -47,11 +48,12 @@ export function paperName(i18n: I18n, paper: Pick<VehiclePaper, 'kind' | 'catego
 /**
  * A vehicle's papers on the Vehicles page (BC45, ADR 0049): the inspection certificate's and an
  * exceptional-transport authorisation's end dates, typed from the paper, with an optional
- * reference and category. Never a copy. Flie computes no interval; the Overview reminds the
+ * reference, category and scan of the paper itself. Flie computes no interval; the Overview reminds the
  * office and the Plan notes a planned vehicle whose certificate ended, and nothing blocks a trip.
  */
 @Component({
   selector: 'flie-vehicle-papers',
+  imports: [RecordFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     details {
@@ -76,6 +78,9 @@ export function paperName(i18n: I18n, paper: Pick<VehiclePaper, 'kind' | 'catego
       <summary>{{ i18n.t('vehiclePapers.summary', { status: summary() }) }}</summary>
       <p class="muted small">{{ i18n.t('vehiclePapers.hint') }}</p>
       @if (papers().length > 0) {
+        @if (!files().ready) {
+          <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+        }
         <ul class="papers">
           @for (paper of papers(); track paper.id) {
             <li class="small">
@@ -124,6 +129,15 @@ export function paperName(i18n: I18n, paper: Pick<VehiclePaper, 'kind' | 'catego
                   {{ i18n.t('vehiclePapers.remove') }}
                 </button>
               </span>
+              <flie-record-files
+                base="/vehicle-papers"
+                [record]="paper.id"
+                [name]="fileName(paper)"
+                add="vehiclePapers.addFile"
+                [files]="filesOf(paper)"
+                [ready]="files().ready"
+                (changed)="saved.emit()"
+              />
             </li>
           }
         </ul>
@@ -243,6 +257,8 @@ export class VehiclePapers {
   /** This vehicle's papers, by last day. */
   readonly papers = input.required<readonly VehiclePaper[]>();
   readonly reminderDays = input.required<number>();
+  /** The files of every vehicle's papers. */
+  readonly files = input.required<PaperFiles>();
   readonly saved = output();
   protected readonly kinds = VEHICLE_PAPER_KINDS;
   protected readonly categories = TRANSPORT_CATEGORIES;
@@ -273,6 +289,19 @@ export class VehiclePapers {
 
   protected name(paper: VehiclePaper): string {
     return paperName(this.i18n, paper);
+  }
+
+  /** The paper, its vehicle and last day, so that two papers' files are told apart. */
+  protected fileName(paper: VehiclePaper): string {
+    return this.i18n.t('vehiclePapers.fileOf', {
+      name: this.name(paper),
+      vehicle: this.vehicle().label,
+      date: this.i18n.formatLocalDate(paper.validUntil),
+    });
+  }
+
+  protected filesOf(paper: VehiclePaper): readonly RecordFile[] {
+    return this.files().files.filter((file) => file.paperId === paper.id);
   }
 
   protected kindKey(kind: VehiclePaperKind): MessageKey {
