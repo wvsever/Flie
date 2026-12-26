@@ -1,0 +1,136 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T07:35:23Z",
+  "executorCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+  "requestCommit": "71a682bcbfef2dd48295f5321e5299e149fa3d49",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7695393512,
+   "processPeakRssBytes": 666083328,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7695393458,
+   "waitedChildCpuNanoseconds": 4692000,
+   "waitedChildPeakRssBytes": 666083328
+  },
+  "runAttempt": "1",
+  "runId": "51916152986",
+  "startedAt": "2026-12-26T07:35:16Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-5433d706-eaa1-4d4b-9b4a-3fd499d67fa0",
+ "requestSha256": "dfec904c58dadc74dd8a14b6067096de9be4fd4d0671d4b6fc5b6530d6e41c70",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "82487f76a9614d48d04ca40d6907756a7b1359ae5d8885214e1ea0418e413b23",
+   "digestVersion": "2",
+   "executorCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+   "mainCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+   "propositionDigests": {
+    "lk-074fa834-efef-4f51-ada5-749c9b279c7e": "056420c0bf9e3674aa8a2fc8ef44d1a50dbc7c443c000973297f2d30f9ee14e7",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111": "94552f1aaa826bf66cfe74ebba02feb7794d374625c7aa87259ae72b6745499f",
+    "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b": "4a983daca4176c33eced75806568621e7f9e6ae56a14f43fee8bc33f64ce52bb",
+    "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed": "c38ed92f5158c4f302ef000df239c9b407516d21086acc1dad9cf054bc737547"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "771cf87cadeabacec704fe9a29f6d4460dcf69eb4078fd7a6d5ea64503590433",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e3fa4b7a88e94e55890050060ca703489ad00ae8093dec5ad8876030d674c233",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is e3fa4b7a88e94e55890050060ca703489ad00ae8093dec5ad8876030d674c233 and outputSha256 is c38ed92f5158c4f302ef000df239c9b407516d21086acc1dad9cf054bc737547 (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes e3fa4b7a88e9 -> c38ed92f5158",
+      "propositionId": "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "c38ed92f5158c4f302ef000df239c9b407516d21086acc1dad9cf054bc737547",
+    "evidence": [],
+    "propositionId": "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+    "valid": true
+   },
+   {
+    "currentDigest": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is 39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539 and outputSha256 is 056420c0bf9e3674aa8a2fc8ef44d1a50dbc7c443c000973297f2d30f9ee14e7 (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes 39a9728739cb -> 056420c0bf9e",
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "056420c0bf9e3674aa8a2fc8ef44d1a50dbc7c443c000973297f2d30f9ee14e7",
+    "evidence": [],
+    "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+    "valid": true
+   },
+   {
+    "currentDigest": "7ff1e89543c203b15b1fe4c8da299a326b78e30b5994d1803b52f7766b1a1746",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is 7ff1e89543c203b15b1fe4c8da299a326b78e30b5994d1803b52f7766b1a1746 and outputSha256 is 4a983daca4176c33eced75806568621e7f9e6ae56a14f43fee8bc33f64ce52bb (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes 7ff1e89543c2 -> 4a983daca417",
+      "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "4a983daca4176c33eced75806568621e7f9e6ae56a14f43fee8bc33f64ce52bb",
+    "evidence": [],
+    "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+    "valid": true
+   },
+   {
+    "currentDigest": "85b6f608ad50f93a3bb56c8ecace994816ff00759243c1e3724775c566122093",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is 85b6f608ad50f93a3bb56c8ecace994816ff00759243c1e3724775c566122093 and outputSha256 is 94552f1aaa826bf66cfe74ebba02feb7794d374625c7aa87259ae72b6745499f (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes 85b6f608ad50 -> 94552f1aaa82",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "94552f1aaa826bf66cfe74ebba02feb7794d374625c7aa87259ae72b6745499f",
+    "evidence": [],
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "IMPROVEMENT_CHAIN_REQUIRED": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 4
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
