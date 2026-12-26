@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-8685209f-5e8e-419d-bc5f-658f38b54688",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3328,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-ad2984e867ce0993201ca617",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+      "startedAt": "2026-12-26T10:04:35Z",
+      "completedAt": "2026-12-26T10:12:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        },
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        }
+      ],
+      "assigned": [
+        "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+        "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+          "inputSha256": "67072a13dce333172d1710ce3d746971e34288ba816bcfa54e63fc2bd4f46938",
+          "outputSha256": "218c5f49115d33ec455a346650d1573559e1db0401b9a5bf9023abf18f0f76d9",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "[Opus claude-w25-rev-a f1] Note 1 belongs to Table 3.11.2, the general concentration limits of point 3.11.3.1.1. Point 3.11.3.4 applies the mixture criteria of 3.11.3.1 only from 1 May 2026 at the latest, and mixtures placed on the market before 1 May 2026 need not be classified under them until 1 May 2028. The record states the duty without any timing.",
+              "proposedCorrection": "Add a timing entry quoting point 3.11.3.4 (p-78eabc3c9c249102542f8d2e).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Point 3.11.3.4 of the archived consolidation (same passage as note 1) reads: 'Uiterlijk vanaf 1 mei 2026 worden mengsels op grond van de criteria van de punten 3.11.3.1, 3.11.3.2 en 3.11.3.3 ingedeeld.' and 'Mengsels die v\u00f3\u00f3r 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet op grond van de criteria van de punten 3.11.3.1, 3.11.3.2 en 3.11.3.3 te worden ingedeeld.' Note 1 sits in table 3.11.2 of point 3.11.3.1.1. Both sentences are added as e2 and e3 and a timing entry states them; because the provision speaks of classification under those criteria, the entry says that whether the transition also covers note 1 is not said expressly (same approach as the environmental counterpart lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105).",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-78eabc3c9c249102542f8d2e"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "[Opus claude-w25-rev-b f1] Point 3.11.3.4 in the cited passage says mixtures are classified under 3.11.3.1-3.11.3.3 from 1 May 2026 at the latest, and mixtures placed on the market before 1 May 2026 need not be until 1 May 2028. The record has no timing entry.",
+              "proposedCorrection": "Add a timing entry quoting point 3.11.3.4.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Point 3.11.3.4 of the archived consolidation (same passage as note 1) reads: 'Uiterlijk vanaf 1 mei 2026 worden mengsels op grond van de criteria van de punten 3.11.3.1, 3.11.3.2 en 3.11.3.3 ingedeeld.' and 'Mengsels die v\u00f3\u00f3r 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet op grond van de criteria van de punten 3.11.3.1, 3.11.3.2 en 3.11.3.3 te worden ingedeeld.' Note 1 sits in table 3.11.2 of point 3.11.3.1.1. Both sentences are added as e2 and e3 and a timing entry states them; because the provision speaks of classification under those criteria, the entry says that whether the transition also covers note 1 is not said expressly (same approach as the environmental counterpart lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105).",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus claude-w25-rev-a f2] The CLP note says an SDS must be available on request; the duty to provide it on request rests on REACH Article 31(3), which the record mentions only as 'current REACH obligations'.",
+              "proposedCorrection": "Name REACH Article 31(3) in the limitation as the provision that carries the SDS-on-request duty, without stating it as quoted law unless it is quoted.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Partly accepted. Article 31(3) of the archived REACH consolidation (22.06.2026) reads 'De leverancier verstrekt de afnemer op diens verzoek een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad wanneer een mengsel ... niet aan de criteria voor indeling als gevaarlijk voldoet, maar:' followed by cases a) to c); those cases name carcinogens cat. 2, reproductive toxicants, skin sensitisers, lactation effects, PBT/vPvB, candidate-list substances and substances with Community exposure limits, but not category 2 endocrine disruptors for human health. The new limitation names Article 31(3) (not quoted in the record) and states that whether it itself carries the note 1 duty is not established here, rather than asserting that it does.",
+              "resolutionEvidence": [
+                "p-2c07e7517fbd8b506c025bb2",
+                "p-a3c7d6537782822f2fabb8b0"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24414755f55fe4fb69110694",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78eabc3c9c249102542f8d2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11 and 4.2-4.4 hazard classes) as a separate original act: not read; the archived consolidated text was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: point 3.11.3.4 timing added (e2, e3); REACH Article 31(3) link bounded as not established; review set to null."
+        },
+        {
+          "propositionId": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+          "inputSha256": "4050bae4af5fbbe75e72f7b692a71442a4cff24cc3096d9ff5d727a67f26c5b1",
+          "outputSha256": "2918bdebcb20c04ad890174ee7e97e265ef75f3cd838ceaaebf425aee47448f1",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/timing/1",
+              "explanation": "[Opus claude-w25-rev-b f1] Active record lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 (CLP Annex I 4.4.4.3) states the same mixture labelling rule, citing the same passages and the same three quotes (e1, e4, e5 here); the two records duplicate the mixture labelling rule.",
+              "proposedCorrection": "Keep this record and mark lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 as merged into it.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Narrowed rather than merged. lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 is an ACTIVE record outside this package and was not edited; this record holds more than it (the substance dates of point 4.4.4.2), so it cannot be marked MERGED into it, and the proposed direction (d2394544 merged into this record) would require editing the unassigned record. The overlapping part, the mixture dates of point 4.4.4.3 ('Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.4.4.1 ge\u00ebtiketteerd.' and the 1 May 2028 transition), was removed from this record (former timing[1], evidence e4, e5) and a limitation now refers to lk-d2394544 for those dates. The record keeps point 4.4.4.1 (e1) and the substance dates of point 4.4.4.2 (e2, e3), quotations unchanged. The pair is reported for an owner decision on a full merge.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-7b78ec5238529ccc199054db"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "[Opus claude-w25-rev-a f1] The mixture timing (1 May 2026; legacy mixtures until 1 May 2028) is also stated in the active record lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 (CLP Annex I 4.4.4.3); the overlap should be linked to stop the two from drifting apart.",
+              "proposedCorrection": "Link lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 as related, or narrow one record so the mixture transition lives in one place.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Narrowed rather than merged. lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 is an ACTIVE record outside this package and was not edited; this record holds more than it (the substance dates of point 4.4.4.2), so it cannot be marked MERGED into it, and the proposed direction (d2394544 merged into this record) would require editing the unassigned record. The overlapping part, the mixture dates of point 4.4.4.3 ('Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.4.4.1 ge\u00ebtiketteerd.' and the 1 May 2028 transition), was removed from this record (former timing[1], evidence e4, e5) and a limitation now refers to lk-d2394544 for those dates. The record keeps point 4.4.4.1 (e1) and the substance dates of point 4.4.4.2 (e2, e3), quotations unchanged. The pair is reported for an owner decision on a full merge.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-7b78ec5238529ccc199054db"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7dad0d12521d48082e2d49d8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ab5be143e9220eee8f5cdea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7b78ec5238529ccc199054db",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11 and 4.2-4.4 hazard classes) as a separate original act: not read; the archived consolidated text was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: narrowed to point 4.4.4.1 and the substance dates of point 4.4.4.2; mixture dates of point 4.4.4.3 referred to lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9; review set to null."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10402 propositions, worktree at main 95304fcc8aef with the two corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10402 records, 4838 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-723092f6-c157-4b3d-baf3-446240d2776a and validate.history fr-289f3ce0-37bf-400f-9758-9a7e92381d77",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 2 records at main 6440bcb2ffcc, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-ad2984e867ce0993201ca617, fence 3328 (scope improvement:lp-3ef8d1dbef89e72c1fcf5b98), routed by improvement.plan fr-69d7e7cf-0eb9-4814-8b63-004c0a5d1370. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b. Both MAJOR findings resolved; one MINOR bounded, none dismissed. No split. No typed edge in the corpus points to either record. MERGE pair reported, not edited (outside the package): lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 still quotes point 4.4.4.1 beside the 4.4.4.3 mixture dates. No twin with the same defect found: the environmental counterpart lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105 already carries its point 4.2.3.4 timing; siblings lk-e69b5b0d and lk-e69b5b11 have no separate mixture-labelling deadline record (lk-e69b5b10 concerns the 4.3.3.2 classification transition)."
+    },
+    "propositions": {
+      "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+        "kind": "obligation",
+        "title": "CLP Annex I 3.11 mixture table note: SDS on request",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-78eabc3c9c249102542f8d2e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als een hormoonontregelaar met gevolgen voor de menselijke gezondheid van categorie 2 in een concentratie \u2265 0,1 % in het mengsel aanwezig is, dan moet op aanvraag een veiligheidsinformatieblad voor het mengsel beschikbaar zijn."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-78eabc3c9c249102542f8d2e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Uiterlijk vanaf 1 mei 2026 worden mengsels op grond van de criteria van de punten 3.11.3.1, 3.11.3.2 en 3.11.3.3 ingedeeld."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-78eabc3c9c249102542f8d2e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mengsels die v\u00f3\u00f3r 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet op grond van de criteria van de punten 3.11.3.1, 3.11.3.2 en 3.11.3.3 te worden ingedeeld."
+          }
+        ],
+        "actor": {
+          "text": "Supplier of a qualifying mixture.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Make SDS available on request when the mixture contains a category 2 human-health endocrine disruptor at the stated concentration.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Point 3.11.3.4: mixtures are classified under the criteria of points 3.11.3.1 to 3.11.3.3 from 1 May 2026 at the latest; mixtures placed on the market before 1 May 2026 need not be classified under those criteria until 1 May 2028. Note 1 belongs to table 3.11.2 of point 3.11.3.1; whether this transition also covers note 1 is not said expressly.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Verify applicable transition dates and current REACH obligations; no independent classification.",
+          "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule.",
+          "LR5 improvement 2026-12-26: added the point 3.11.3.4 timing of the mixture criteria (e2, e3). REACH Article 31(3) (not quoted here) lists the cases in which a supplier provides a safety data sheet on request for a mixture not classified as hazardous; in the archived REACH consolidation of 22.06.2026 that list does not name category 2 endocrine disruptors for human health, so whether REACH Article 31(3) itself carries the duty in note 1 is not established here."
+        ],
+        "review": null
+      },
+      "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+        "kind": "obligation",
+        "title": "CLP Annex I 4.4.4.1: PMT and vPvM label elements",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-1ab5be143e9220eee8f5cdea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor stoffen en mengsels die aan de criteria voor indeling in deze gevarenklasse (PMT- en zPzM-eigenschappen) voldoen, worden de in tabel 4.4.1 vermelde etiketteringselementen gebruikt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-7b78ec5238529ccc199054db",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Uiterlijk vanaf 1 mei 2025 worden stoffen overeenkomstig punt 4.4.4.1 ge\u00ebtiketteerd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-7b78ec5238529ccc199054db",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Stoffen die v\u00f3\u00f3r 1 mei 2025 in de handel zijn gebracht, hoeven echter tot 1 november 2026 niet te worden ge\u00ebtiketteerd overeenkomstig punt 4.4.4.1."
+          }
+        ],
+        "actor": {
+          "text": "Supplier responsible for hazard communication.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Use applicable table 4.4.1 label elements.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Substances: labelled this way from 1 May 2025 at the latest; substances placed on the market before 1 May 2025 need not be labelled this way until 1 November 2026.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Verify transition dates and supplier classification.",
+          "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule.",
+          "LR5 improvement 2026-12-26: narrowed to point 4.4.4.1 and the substance dates of point 4.4.4.2 (e2, e3); the mixture labelling dates of point 4.4.4.3 are held in lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9."
+        ],
+        "review": null,
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "createdAt": "2026-12-26T10:12:53Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
