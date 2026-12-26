@@ -1,0 +1,654 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3877e4447414362d3827a99",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T06:05:05Z",
+  "completedAt": "2026-12-26T06:09:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08",
+    "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+    "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+    "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+    "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+    "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+    "lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10",
+    "lk-a25f1709-2c90-48a5-b773-9ca730bb2c08",
+    "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+    "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08",
+      "inputSha256": "56d0a6d943390e8655923bf3bdd2d349087aa2dab8fb1bfd9166f19565a43f70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-245c0898b0b47fbb345ce186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "56d0a6d943390e8655923bf3bdd2d349087aa2dab8fb1bfd9166f19565a43f70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Art. 28(3) quote matches the 1 July 2026 consolidation (original ▼B text, not touched by Reg. 2024/2865); exception correctly stated; one rule. Art. 28(1)-(2), 27 and 29 read as context. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+      "inputSha256": "bae57ce08b2537c08043ff9e238c52f50d9619af45aa9439d9109ed49e7501c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The application date is archived and can be stated instead of 'verify application dates': Regulation (EU) 2024/2865 art. 2(2), as replaced by Regulation (EU) 2025/2439 art. 1(a), applies art. 1 point 17 (which inserted arts. 34 bis and 34 ter) from 1 July 2026; it applies now. The transitional option of art. 2(4) ended on 30 June 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: applies from 1 July 2026 (Reg. 2024/2865 art. 2(2) as replaced by Reg. 2025/2439 art. 1(a)); keep the limitation that later amendments after the 1 July 2026 consolidation are not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9b3eb0890d6a4a2a93ecf00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31(1 ter) data carrier"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I 1.6"
+        },
+        {
+          "passageId": "p-b91516f036896cb43744e1ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17 inserting arts. 34 bis/34 ter"
+        },
+        {
+          "passageId": "p-e523de0aa5bd5c8f37347c8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17, art. 34 ter text"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 2 application dates"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2025/2439 art. 1 replacing art. 2(2) of Reg. 2024/2865 (point 17 from 1 July 2026)"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "bae57ce08b2537c08043ff9e238c52f50d9619af45aa9439d9109ed49e7501c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Art. 34 bis(1) and the first subparagraph of (2) correctly stated; Annex I 1.6 (supplementary information of art. 25(3)) checked. Other label derogations (art. 23/Annex I 1.3, art. 29) are general derogations from art. 17, not from the physical form. No duplicate ACTIVE record found (lk-b36e2801 and lk-8c640d15 are separate Annex I 1.6 / art. 53 references)."
+    },
+    {
+      "propositionId": "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+      "inputSha256": "5f06e4000f3c502353b59394752ea4f8fdee30c45518f57041aca7f7f893882a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The application date is archived and can be stated instead of 'verify application dates': Regulation (EU) 2024/2865 art. 2(2), as replaced by Regulation (EU) 2025/2439 art. 1(a), applies art. 1 point 17 (which inserted arts. 34 bis and 34 ter) from 1 July 2026; it applies now. The transitional option of art. 2(4) ended on 30 June 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: applies from 1 July 2026 (Reg. 2024/2865 art. 2(2) as replaced by Reg. 2025/2439 art. 1(a)); keep the limitation that later amendments after the 1 July 2026 consolidation are not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9b3eb0890d6a4a2a93ecf00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31(1 ter) data carrier"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I 1.6"
+        },
+        {
+          "passageId": "p-b91516f036896cb43744e1ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17 inserting arts. 34 bis/34 ter"
+        },
+        {
+          "passageId": "p-e523de0aa5bd5c8f37347c8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17, art. 34 ter text"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 2 application dates"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2025/2439 art. 1 replacing art. 2(2) of Reg. 2024/2865 (point 17 from 1 July 2026)"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "5f06e4000f3c502353b59394752ea4f8fdee30c45518f57041aca7f7f893882a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Art. 34 bis(2) second subparagraph correctly stated; separate from the permission in lk-8c640d0b. No duplicate ACTIVE record found (lk-b36e2801 and lk-8c640d15 are separate Annex I 1.6 / art. 53 references)."
+    },
+    {
+      "propositionId": "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+      "inputSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The application date is archived and can be stated instead of 'verify application dates': Regulation (EU) 2024/2865 art. 2(2), as replaced by Regulation (EU) 2025/2439 art. 1(a), applies art. 1 point 17 (which inserted arts. 34 bis and 34 ter) from 1 July 2026; it applies now. The transitional option of art. 2(4) ended on 30 June 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: applies from 1 July 2026 (Reg. 2024/2865 art. 2(2) as replaced by Reg. 2025/2439 art. 1(a)); keep the limitation that later amendments after the 1 July 2026 consolidation are not archived."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 34 ter(1) itself refers to a data carrier placed 'op grond van artikel 31, lid 1 bis', but in the archived consolidated text (and Reg. 2024/2865 art. 1 point 15(b)) the data-carrier rule is art. 31(1 ter); art. 31(1 bis) concerns fold-out labels. The record repeats the statutory cross-reference without noting this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the quoted statutory wording but describe the actor as the supplier placing a data carrier leading to a digital label (art. 31(1 ter); art. 34 ter(1) refers to 'art. 31(1 bis)')."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db6da452ef5227c804e3cd62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31(1 bis)/(1 ter)"
+        },
+        {
+          "passageId": "p-b91516f036896cb43744e1ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17 inserting arts. 34 bis/34 ter"
+        },
+        {
+          "passageId": "p-e523de0aa5bd5c8f37347c8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17, art. 34 ter text"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 2 application dates"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2025/2439 art. 1 replacing art. 2(2) of Reg. 2024/2865 (point 17 from 1 July 2026)"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Art. 34 ter(1)(a)-(d) quotes exact; cumulative technical requirements for one actor, split with lk-8c640d0e by points, no overlap. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+      "inputSha256": "63208c18ffa7b26abe1040580de19df8a6a6990e65622bf374490c3c47d64581",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The application date is archived and can be stated instead of 'verify application dates': Regulation (EU) 2024/2865 art. 2(2), as replaced by Regulation (EU) 2025/2439 art. 1(a), applies art. 1 point 17 (which inserted arts. 34 bis and 34 ter) from 1 July 2026; it applies now. The transitional option of art. 2(4) ended on 30 June 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: applies from 1 July 2026 (Reg. 2024/2865 art. 2(2) as replaced by Reg. 2025/2439 art. 1(a)); keep the limitation that later amendments after the 1 July 2026 consolidation are not archived."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 34 ter(1) itself refers to a data carrier placed 'op grond van artikel 31, lid 1 bis', but in the archived consolidated text (and Reg. 2024/2865 art. 1 point 15(b)) the data-carrier rule is art. 31(1 ter); art. 31(1 bis) concerns fold-out labels. The record repeats the statutory cross-reference without noting this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the quoted statutory wording but describe the actor as the supplier placing a data carrier leading to a digital label (art. 31(1 ter); art. 34 ter(1) refers to 'art. 31(1 bis)')."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db6da452ef5227c804e3cd62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31(1 bis)/(1 ter)"
+        },
+        {
+          "passageId": "p-b91516f036896cb43744e1ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17 inserting arts. 34 bis/34 ter"
+        },
+        {
+          "passageId": "p-e523de0aa5bd5c8f37347c8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17, art. 34 ter text"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 2 application dates"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2025/2439 art. 1 replacing art. 2(2) of Reg. 2024/2865 (point 17 from 1 July 2026)"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "63208c18ffa7b26abe1040580de19df8a6a6990e65622bf374490c3c47d64581",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Art. 34 ter(1)(e)-(h) quotes exact; complements lk-8c640d0d without overlap. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+      "inputSha256": "e9fdca9d19fe22fd46f0762916e9659241cf064ff44e5e8517e347b528dc3834",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The application date is archived and can be stated instead of 'verify application dates': Regulation (EU) 2024/2865 art. 2(2), as replaced by Regulation (EU) 2025/2439 art. 1(a), applies art. 1 point 17 (which inserted arts. 34 bis and 34 ter) from 1 July 2026; it applies now. The transitional option of art. 2(4) ended on 30 June 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: applies from 1 July 2026 (Reg. 2024/2865 art. 2(2) as replaced by Reg. 2025/2439 art. 1(a)); keep the limitation that later amendments after the 1 July 2026 consolidation are not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db6da452ef5227c804e3cd62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31(1 bis)/(1 ter)"
+        },
+        {
+          "passageId": "p-b91516f036896cb43744e1ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17 inserting arts. 34 bis/34 ter"
+        },
+        {
+          "passageId": "p-e523de0aa5bd5c8f37347c8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 17, art. 34 ter text"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 2 application dates"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2025/2439 art. 1 replacing art. 2(2) of Reg. 2024/2865 (point 17 from 1 July 2026)"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "e9fdca9d19fe22fd46f0762916e9659241cf064ff44e5e8517e347b528dc3834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Art. 34 ter(2) prohibition quoted exactly; one rule. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10",
+      "inputSha256": "44f5aec87bd083b9501f78924b245192450efbd501620de9f0e91d3e5baf9878",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ead6c1fb244c1365c4f8521",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "full passage read"
+        },
+        {
+          "passageId": "p-4c4dc9f1932df812beb3db24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-148d3023ea0bafbfadc6bcdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff3dc2758b2e89e59e3a1b4d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 1 point 20 replacing art. 37(5)-(6)"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Reg. 2024/2865 art. 2 application dates"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "44f5aec87bd083b9501f78924b245192450efbd501620de9f0e91d3e5baf9878",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company that formulates or uses substances is a downstream user that can hold such new information.",
+        "blind": true
+      },
+      "notes": "Art. 37(6) as replaced by Reg. 2024/2865 art. 1 point 20 (not deferred in art. 2(2)-(3 bis), so applicable since entry into force); quote exact; art. 37(2) second subparagraph and art. 37(2 bis) fourth subparagraph read. One rule; no duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-a25f1709-2c90-48a5-b773-9ca730bb2c08",
+      "inputSha256": "9932c5098e262024fdfcbe81b1b4498851e214ff3e546bf1a32b8ff9928bbd5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3b756b376540ea2314d4a727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd9bb09d59659049b69704d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-533c4bf280d2c64e3ed39a0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "current REACH art. 31(3)-(4), consolidation 22 June 2026"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "9932c5098e262024fdfcbe81b1b4498851e214ff3e546bf1a32b8ff9928bbd5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical amending provision recorded as cross-reference; the operative REACH Article 31 duty governs safety data sheets that Belgian construction companies receive or supply.",
+        "blind": true
+      },
+      "notes": "Reference to CLP art. 59 point 2(b) amending REACH art. 31(3) from 1 June 2015; accurately labelled historical and not operative. Current REACH art. 31(3)(c) wording is identical; note that the current REACH consolidation reads 0,1 % in point (a) (▼C8) where CLP art. 59 reads 1 % (▼C9), which this record does not quote. Not a true duplicate of the operative REACH record lk-8f7e14cd (different proposition: the amending act)."
+    },
+    {
+      "propositionId": "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+      "inputSha256": "a8060b5f0015522a49877efd985d17dc1d6709376a85a4aad4d873819ee2257d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-533c4bf280d2c64e3ed39a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b756b376540ea2314d4a727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01117a3835d78b13debedc44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "current REACH art. 31(4)"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "a8060b5f0015522a49877efd985d17dc1d6709376a85a4aad4d873819ee2257d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical amending provision recorded as cross-reference; the operative REACH Article 31 duty governs safety data sheets that Belgian construction companies receive or supply.",
+        "blind": true
+      },
+      "notes": "Reference to CLP art. 59 point 2(c) replacing REACH art. 31(4); quote identical to current REACH art. 31(4). Not a true duplicate of the operative REACH record lk-52b26fdd (amending act vs operative exception)."
+    },
+    {
+      "propositionId": "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e",
+      "inputSha256": "60f7d81238fe650e47f34b9752861e98fbbd390e2af3f414d9a14646f4c486d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-868dfc31b3a11cf9e21e67c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa81318c8693592641c1c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae08652bf14fa74f23b7ef7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be0633f716eaf9637aada202",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 23(d) scope of Annex I 1.3"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation (EC) No 1272/2008 published after the archived consolidation of 1 July 2026 (02008R1272 NL 01.07.2026), including any adopted version of the simplification proposal COM(2025) 531: not archived, so later changes remain unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "60f7d81238fe650e47f34b9752861e98fbbd390e2af3f414d9a14646f4c486d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is directly applicable in Belgium; a construction company is normally a downstream user or end user receiving such labels and is bound as supplier only when it places substances or mixtures on the market.",
+        "blind": true
+      },
+      "notes": "Annex I 1.3.4.1-1.3.4.2 (▼B) quoted exactly; applies via art. 23(d); condition and SDS route correct. One rule; no duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle; verified against the archived CLP consolidation of 1 July 2026, Reg. 2024/2865, Reg. 2025/2439 and the REACH consolidation of 22 June 2026."
+}
