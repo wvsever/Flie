@@ -840,7 +840,7 @@ From the first review of unlinked records ([review report](legal-knowledge/resea
 
 ## Texts missing from review round 9, 26 December 2026
 
-Reviewers named these texts as needed for a record but not in the archive. A scripted request to Justel got the publisher's bot check on 26 December 2026, so save the Justel texts from a browser.
+Reviewers named these texts as needed for a record but not in the archive ([review report](legal-knowledge/research-results/legal-review-round-9-2026-12-26.md)). A scripted request to Justel got the publisher's bot check on 26 December 2026, so save the Justel texts from a browser.
 
 - [ ] Brussels ordinance of 7 March 2024 amending the Code of Air, Climate and Energy Management, Justel number 2024-03-07/16, with its transitional rules (art. 79), Dutch and French. The records on energy-performance works in Brussels use the merged text only, among them `lk-9a6194a1`.
 - [ ] ORES connection contract (4 September 2025) and RESA connection contract (25 November 2021) for gas connections of 250 m³(n)/h or more, listed in the CWaPE register; operator conditions, not law. `lk-0acfdf22`, `lk-2333cbeb`, `lk-49f87315`, `lk-58321b3f`, `lk-6126d818`, `lk-7560e569`.
