@@ -1,7 +1,7 @@
 /**
  * The weekly e-mail about the office's own dates (BC67, ADR 0137), in the company's language: how
  * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections,
- * recognitions and letters on public works ask for a look, which paperwork is still open and what
+ * invoices, quotations, recognitions and letters on public works ask for a look, which paperwork is still open and what
  * is due for tenders, vehicle fines and inspections (ADR 0171), and where to find them. Counts
  * only: never the name of a paper, a site or a person. Pure functions, no I/O.
  */
@@ -56,6 +56,16 @@ export interface OfficeCounts {
   readonly letters: number;
   /** Visits by an inspectorate with a last day that is near or past (BC92). */
   readonly visits: number;
+  /** Customer invoices past their due day, still open and not disputed (BC66). */
+  readonly lateInvoices: number;
+  /** Supplier invoices still open and due within a week, or overdue (BC70). */
+  readonly supplierInvoices: number;
+  /** Quotations without an answer whose day to ask again has come (BC69). */
+  readonly quotations: number;
+  /** Claims in a bankruptcy to enter within 30 days, or whose last day passed (BC77). */
+  readonly claims: number;
+  /** Approved receipts nobody recorded a repayment for (BC14). */
+  readonly repayments: number;
 }
 
 const KINDS = [
@@ -85,6 +95,11 @@ const KINDS = [
   'tenders',
   'letters',
   'visits',
+  'lateInvoices',
+  'supplierInvoices',
+  'quotations',
+  'claims',
+  'repayments',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -114,6 +129,11 @@ export const NOTHING_DUE: OfficeCounts = {
   tenders: 0,
   letters: 0,
   visits: 0,
+  lateInvoices: 0,
+  supplierInvoices: 0,
+  quotations: 0,
+  claims: 0,
+  repayments: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -209,6 +229,11 @@ const WORDS: Readonly<
       tenders: 'Dates of public tenders',
       letters: 'Letters about vehicle fines to answer or pay',
       visits: 'Inspection visits with something still to do',
+      lateInvoices: 'Customer invoices past their due day',
+      supplierInvoices: 'Supplier invoices to pay within a week or overdue',
+      quotations: 'Quotations to ask the customer about',
+      claims: 'Claims to enter in a bankruptcy',
+      repayments: 'Approved receipts to pay back',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -244,6 +269,11 @@ const WORDS: Readonly<
       tenders: 'Data van offertes voor overheidsopdrachten',
       letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
       visits: 'Inspectiebezoeken waarvoor nog iets moet gebeuren',
+      lateInvoices: 'Klantenfacturen voorbij hun vervaldag',
+      supplierInvoices: 'Leveranciersfacturen om binnen een week te betalen of al vervallen',
+      quotations: 'Offertes om bij de klant na te vragen',
+      claims: 'Schuldvorderingen om in een faillissement in te dienen',
+      repayments: 'Goedgekeurde bonnetjes om terug te betalen',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -278,6 +308,11 @@ const WORDS: Readonly<
       tenders: 'Échéances d’offres pour des marchés publics',
       letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',
       visits: 'Visites d’inspection avec quelque chose encore à faire',
+      lateInvoices: 'Factures clients dont l’échéance est dépassée',
+      supplierInvoices: 'Factures fournisseurs à payer dans la semaine ou échues',
+      quotations: 'Devis à relancer auprès du client',
+      claims: 'Créances à déclarer dans une faillite',
+      repayments: 'Tickets approuvés à rembourser',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

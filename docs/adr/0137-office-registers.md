@@ -51,6 +51,12 @@ Accepted by the agent. An administrator can add the paper to its line: a PDF or 
 
 Accepted by the agent. Flie's four lines had no day, so nothing reminded the office of them. **The company may now choose a day per line**, with the first year it counts for; from then on the line counts as the company's own lines do: from 30 days before, on the page, the Overview and in the weekly e-mail, until it is ticked. **Flie proposes no day** and still does not say which lines the company owes. Another list described in the same register (migration 0295, `office_line_days`), at most one day per line. Removing the day leaves the line. No extra database call at night.
 
+### Amendment, 26 December 2026: money in the weekly e-mail
+
+Accepted by the agent. The Overview already counted what waits about money; the weekly e-mail did not, so an office that rarely opens Flie missed it. The e-mail now also counts, by the same rules as the Overview: customer invoices past their due day, open and not disputed (BC66, only while payments are followed); supplier invoices open and due within a week or overdue (BC70); quotations whose day to ask again has come (BC69); claims to enter in a bankruptcy within 30 days or past (BC77, only while those files are kept); and approved receipts without a repayment recorded (BC14). Both places share one definition of each count.
+
+**Counts only**: no customer, supplier, worker or amount. No new choice: whoever turned the e-mail on gets the extra lines, and a week may now bring an e-mail where it brought none before. The counts join the statement that already reads the others, so the nightly run makes no extra call. Not counted: the last day of a declaration a creditor asked (BC82) and maintenance to plan (BC57), which the browser works out.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.

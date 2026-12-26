@@ -11,6 +11,13 @@ import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { toTender, type TenderRow } from './d1-tender-store';
+import {
+  CLAIMS_DUE,
+  LATE_INVOICES,
+  QUOTATIONS_TO_ASK,
+  RECEIPTS_TO_REPAY,
+  SUPPLIER_INVOICES_DUE,
+} from './money-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
@@ -28,7 +35,8 @@ interface Row {
  * `dossier-rules.ts`); the latest inspection of each piece of equipment whose next day comes within
  * 30 days or passed, only while the company keeps that register; and a recognition that ended, or a
  * provisional one a month before the last day to ask its extension, three months before it ends
- * (`renewSoon`). ?1 is today.
+ * (`renewSoon`). The counts about money are the Overview's. ?1 is today, ?2 the day from which
+ * customer invoices are followed.
  */
 const PAPERS_DUE = `SELECT
   (SELECT COUNT(*) FROM dossier_documents d
@@ -56,7 +64,12 @@ const PAPERS_DUE = `SELECT
   ) AS recognitions,
   ${PUMPING_RETURNS_DUE} AS pumping,
   ${PUBLIC_LETTERS_DUE} AS publicLetters,
-  ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`;
+  ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
+  ${LATE_INVOICES} AS lateInvoices,
+  ${SUPPLIER_INVOICES_DUE} AS supplierInvoices,
+  ${QUOTATIONS_TO_ASK} AS quotations,
+  (SELECT count(*) FROM ${CLAIMS_DUE}) AS claims,
+  ${RECEIPTS_TO_REPAY} AS repayments`;
 
 /** As many tenders as the Overview reads, latest last day first. */
 const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';
@@ -85,11 +98,11 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return this.select(week).first<Row>();
   }
 
-  async open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen> {
+  async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
     const [mail, due, papers, open, holds, tenders, letters, visits] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
-      this.db.prepare(PAPERS_DUE).bind(today),
+      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
       ...paperworkStatements(this.db, today),
       this.db.prepare(TENDERS),
       this.db.prepare(LETTERS),

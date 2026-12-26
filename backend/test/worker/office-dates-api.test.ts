@@ -339,6 +339,96 @@ describe('the weekly office e-mail', () => {
     expect(await mail(undefined, '2027-03-14T08:00:00Z')).not.toContain(line);
   });
 
+  it('counts what the Overview counts about money, and names nobody (BC14, BC66, BC69, BC70, BC77)', async () => {
+    await choose({ officeMail: true, customerPayments: true, bankruptcyFiles: true });
+    const at = `${addDays(today, -40)}T09:00:00.000Z`;
+    const invoice = (id: string, issuedOn: string, sequence: number) =>
+      env.DB.prepare(
+        `INSERT INTO invoices (id, kind, project_id, bill_to_name, state, number_year,
+           number_sequence, number, issued_on, due_on, net_cents, tax_cents, gross_cents,
+           seller_name, seller_address, created_by, created_at, updated_at)
+         VALUES (?1, 'invoice', ?2, 'Customer Example (synthetic)', 'issued', 2026, ?3, ?4, ?5,
+           ?6, 100000, 0, 100000, 'Company Example (synthetic)', '', ?7, ?8, ?8)`,
+      ).bind(
+        id,
+        PROJECT,
+        sequence,
+        `SYNTH-${String(sequence)}`,
+        issuedOn,
+        addDays(today, -1),
+        DEMO.admin,
+        at,
+      );
+    const [quotation, revision] = [crypto.randomUUID(), crypto.randomUUID()];
+    await env.DB.batch([
+      invoice(crypto.randomUUID(), addDays(today, -40), 1),
+      // Older than the company follows payments.
+      invoice(crypto.randomUUID(), '2001-01-01', 2),
+      env.DB.prepare(
+        'INSERT INTO quotations (id, project_id, created_by, created_at) VALUES (?, ?, ?, ?)',
+      ).bind(quotation, PROJECT, DEMO.admin, at),
+      env.DB.prepare(
+        `INSERT INTO quotation_revisions (id, quotation_id, number, title, state, net_cents,
+           tax_cents, gross_cents, created_by, created_at, updated_at, sent_at)
+         VALUES (?1, ?2, 1, 'Roof (synthetic)', 'in-review', 1000, 210, 1210, ?3, ?4, ?4, ?4)`,
+      ).bind(revision, quotation, DEMO.admin, at),
+      env.DB.prepare(
+        `INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents,
+           category, state, decided_by, decided_at, created_at, submitted_at)
+         VALUES (?1, ?2, ?3, ?4, 1250, 'parking', 'approved', ?5, ?6, ?6, ?6)`,
+      ).bind(crypto.randomUUID(), DEMO.employee, HARBOUR, addDays(today, -41), DEMO.admin, at),
+    ]);
+    await made('PUT', `/quotation-revisions/${revision}/follow-up`, {
+      validUntil: null,
+      askAgainOn: today,
+      lostReason: null,
+      version: 0,
+    });
+    for (const [number, days] of [
+      ['SYNTH-S1', 7],
+      ['SYNTH-S2', 8],
+    ] as const)
+      await made('POST', '/supplier-invoices', {
+        id: crypto.randomUUID(),
+        kind: 'invoice',
+        companyNumber: '0876.543.270',
+        supplierName: 'Roofing Example (synthetic)',
+        number,
+        issuedOn: addDays(today, -5),
+        dueOn: addDays(today, days),
+        netCents: 100_000,
+        vatCents: 0,
+      });
+    await made('POST', '/bankruptcy-files', {
+      id: crypto.randomUUID(),
+      partyKind: 'customer',
+      partyName: 'Customer Example (synthetic)',
+      companyNumber: '0876.543.270',
+      judgmentOn: addDays(today, -10),
+      claimBy: addDays(today, 30),
+      court: null,
+      trustee: null,
+      enteredOn: null,
+      reference: null,
+      closedOn: null,
+      lines: [{ kind: 'work', invoiceId: null, description: 'Roof', amountCents: 1 }],
+    });
+    const text = await mail(key(1));
+    expect(text).toContain('5 office dates to look at');
+    for (const line of [
+      'Customer invoices past their due day: 1',
+      'Supplier invoices to pay within a week or overdue: 1',
+      'Quotations to ask the customer about: 1',
+      'Claims to enter in a bankruptcy: 1',
+      'Approved receipts to pay back: 1',
+    ])
+      expect(text).toContain(line);
+    expect(text).not.toMatch(/SYNTH|Example|1000|1250/);
+    // What the company switched off is not counted; the rest is.
+    await choose({ customerPayments: false, bankruptcyFiles: false });
+    expect(await mail(key(1))).toContain('3 office dates to look at');
+  });
+
   it('counts tenders, letters, products and trainings, and names nobody', async () => {
     await choose({ officeMail: true, vehicleLetters: true });
     expect(await mail(key(1))).toBe('nothing-due');

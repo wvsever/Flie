@@ -30,7 +30,7 @@ Not checked by a specialist.
 
 ## Not in this slice
 
-Entering the claim in the court's register, looking up bankruptcies, the open remarks of [BC64](../belgian-construction-plan.md#ticket-bc64) in the file, other insolvency procedures, and e-mailed reminders.
+Entering the claim in the court's register, looking up bankruptcies, the open remarks of [BC64](../belgian-construction-plan.md#ticket-bc64) in the file, and other insolvency procedures. The weekly office e-mail counts claims to enter since 26 December 2026 ([ADR 0137](0137-office-registers.md)).
 
 ## Alternatives considered
 
