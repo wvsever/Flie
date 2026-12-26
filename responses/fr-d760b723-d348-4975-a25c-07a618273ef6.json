@@ -1,0 +1,174 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T04:11:08Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "db50c620fd8fe28457b8bc6d3265456f15dec004",
+  "resourceUsage": {
+   "processCpuNanoseconds": 465340209,
+   "processPeakRssBytes": 1015164928,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 465339654,
+   "waitedChildCpuNanoseconds": 3132000,
+   "waitedChildPeakRssBytes": 1015164928
+  },
+  "runAttempt": "1",
+  "runId": "51894697067",
+  "startedAt": "2026-12-26T04:11:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d760b723-d348-4975-a25c-07a618273ef6",
+ "requestSha256": "c1c68d3e41549f07062e80c28bdb33cbdfc66fe69b816c8e4e258596727bc123",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "d94fc4a0b9395185c5c0d92d50b6c8d350820c0bfb668ef169905416b5438fd7",
+   "digestVersion": "2",
+   "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "mainCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "propositionDigests": {
+    "lk-594a9f13-c4b1-4473-89d4-154db9b3cad2": "fe755fa69df96f11507598543e08eb7e7f3199fe51c32824f63b9bae17c30f58",
+    "lk-9e936f87-e2d8-4f17-8f16-854c31030895": "887bd599596873542bf2a8960e6d901798b0c4dda21692f1839f3260e6aaac84",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009": "2ea0ad45ac4afb226c57832804e62e6c294ad09fad4659904aea42e6c1a6b5c9"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "8efb7333e4f2b1d3f694ed6c80af0c73f8b0a6472d7aab35078d030cf189a3bf",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 84359322eee3; this record has 2ea0ad45ac4a",
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2ea0ad45ac4afb226c57832804e62e6c294ad09fad4659904aea42e6c1a6b5c9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0af81d151156b3b8cc50725d",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "fe755fa69df96f11507598543e08eb7e7f3199fe51c32824f63b9bae17c30f58",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0af81d151156b3b8cc50725d",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0af81d151156b3b8cc50725d",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-594a9f13-c4b1-4473-89d4-154db9b3cad2",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "887bd599596873542bf2a8960e6d901798b0c4dda21692f1839f3260e6aaac84",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9e936f87-e2d8-4f17-8f16-854c31030895",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
