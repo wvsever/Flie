@@ -29,6 +29,14 @@ export const optionalDate = (value: unknown): LocalDate | null | undefined =>
       ? value
       : undefined;
 
+/** One line of text: null when left out or empty, undefined when it is no text or too long. */
+export const shortText = (value: unknown, max: number): string | null | undefined => {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string') return undefined;
+  const text = value.trim().replace(/\s+/g, ' ');
+  return text === '' ? null : text.length <= max ? text : undefined;
+};
+
 /** Whether a stored record holds exactly these fields; `fields` carries nothing else. */
 export const sameFields = <F extends object>(stored: F, fields: F): boolean =>
   (Object.keys(fields) as (keyof F)[]).every(

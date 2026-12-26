@@ -42,6 +42,7 @@ import {
   startOfLocalDay,
   type LocalDate,
 } from '../domain/dates';
+import type { PermitRenewal } from '../domain/engagement-papers';
 import { diffShifts, type PlannedShift } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import type { SitePermit } from '../domain/site-permits';
@@ -96,6 +97,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly devices: Pick<InstalledDeviceStore, 'untoldOn'>;
   readonly asbestos: Pick<AsbestosCheckStore, 'removalsOn'>;
   readonly apprentices: Pick<OfficeRecordStore<Apprentice>, 'list'>;
+  readonly papers: EngagementPapersReader;
 }
 
 /**
@@ -115,6 +117,20 @@ export interface ReadyChainCheck {
 
 /** The dossier kinds the check reads. */
 const KINDS: ReadonlySet<string> = new Set(['limosa', 'a1', 'qualification']);
+
+/** The recorded days about the renewal of a planned worker's permit (BC36, ADR 0202). */
+export type ReadyRenewal = Pick<PermitRenewal, 'workerId' | 'askedOn' | 'temporaryUntil'>;
+
+export interface EngagementPapers {
+  /** False without the installation's key: then nobody could record a reference. */
+  readonly canRecord: boolean;
+  /** The engagements with a Dimona reference recorded. */
+  readonly withDimona: ReadonlySet<string>;
+  readonly renewals: readonly ReadyRenewal[];
+}
+export interface EngagementPapersReader {
+  onEngagements(engagementIds: readonly string[]): Promise<EngagementPapers>;
+}
 
 export interface ReadyShift {
   readonly workerId: string;
@@ -281,6 +297,16 @@ export interface ReadyCheckAnswer {
   readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs: read `/flexi-jobs/day` too (BC89). */
   readonly flexiJobs?: true;
+  /**
+   * Administrators only, while the company records Dimona references (BC11, ADR 0202): the planned
+   * workers it employs itself, not posted to it, with none recorded for that day's engagement.
+   */
+  readonly dimonaMissing?: readonly string[];
+  /**
+   * Administrators only, while the company follows permit renewals (BC36, ADR 0202): what is
+   * recorded for the planned workers. The browser then also asks about a permit that ended.
+   */
+  readonly permitRenewals?: readonly ReadyRenewal[];
   /** Administrators only, while the company keeps apprentices: read `/apprentices` too (BC75). */
   readonly apprentices?: true;
   /**
@@ -585,6 +611,11 @@ export async function readyCheckInputs(
       )
     : null;
 
+  // ADR 0202: the office's encrypted notes beside an engagement, for administrators only.
+  const asked = admin && (choices.dimonaReferences || choices.permitRenewals);
+  const papers = asked ? await deps.papers.onEngagements(coveringIds) : null;
+  const kinds = new Set([...KINDS, ...(admin && choices.permitRenewals ? ['work-permit'] : [])]);
+
   return ok({
     date,
     plan: admin ? 'draft' : 'published',
@@ -616,7 +647,7 @@ export async function readyCheckInputs(
           }),
       })),
     documents: documents.flatMap((document) =>
-      document.workerId !== null && workerIds.has(document.workerId) && KINDS.has(document.kind)
+      document.workerId !== null && workerIds.has(document.workerId) && kinds.has(document.kind)
         ? [
             {
               workerId: document.workerId,
@@ -692,6 +723,20 @@ export async function readyCheckInputs(
       ? { untoldDevices: await deps.devices.untoldOn(date) }
       : {}),
     ...(admin && choices.flexiJobs ? { flexiJobs: true as const } : {}),
+    ...(papers !== null && choices.dimonaReferences && papers.canRecord
+      ? {
+          dimonaMissing: covering
+            .filter(
+              (engagement) =>
+                own.has(engagement.employerId) &&
+                engagement.postingStatus !== 'posted' &&
+                engagement.postingStatus !== 'exempt' &&
+                !papers.withDimona.has(engagement.id),
+            )
+            .map((engagement) => engagement.workerId),
+        }
+      : {}),
+    ...(papers !== null && choices.permitRenewals ? { permitRenewals: papers.renewals } : {}),
     ...(admin && choices.apprentices ? { apprentices: true as const } : {}),
     ...(!admin && choices.apprentices && choices.apprenticeSiteNotes
       ? { apprenticeNotes: apprenticeDayNotes(await deps.apprentices.list(), shifts, date) }

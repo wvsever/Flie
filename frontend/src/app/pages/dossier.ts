@@ -26,6 +26,20 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import { DossierDocuments } from './dossier-documents';
+import { PeoplePapersCard, type PaperLine } from './people-papers';
+import {
+  asksLiaison,
+  CONTACT_FIELDS,
+  declaredLate,
+  DIMONA_FIELDS,
+  NO_PAPERS,
+  PAPER_REGISTERS,
+  PARTNER_FIELDS,
+  partnerNote,
+  RENEWAL_FIELDS,
+  type PeoplePapers,
+} from './people-papers-rules';
+import { registerErrorKey } from './people-register-page';
 import { SafetyQualifications } from './safety-qualifications';
 import { formatCompanyNumber } from './chain';
 import {
@@ -63,6 +77,9 @@ interface WorkerLine {
   readonly long: LongPosting | null;
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
+  /** The Dimona reference and the permit's renewal (ADR 0202); null while not kept or asked. */
+  readonly dimona: readonly PaperLine[] | null;
+  readonly renewal: readonly PaperLine[] | null;
   /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
   readonly profile: SafetyProfile | null;
 }
@@ -73,6 +90,11 @@ interface EmployerSection {
   readonly withholding: WithholdingLine | null;
   readonly documents: readonly DossierDocument[];
   readonly onward: readonly string[];
+  /** Its working partners and helpers, and its contact persons (ADR 0203); null while not kept. */
+  readonly partners: readonly PaperLine[] | null;
+  readonly contacts: readonly PaperLine[] | null;
+  /** Somebody is posted and no contact person for posted workers is recorded. */
+  readonly liaison: boolean;
   readonly workers: readonly WorkerLine[];
 }
 
@@ -91,7 +113,7 @@ interface WithholdingLine {
  */
 @Component({
   selector: 'flie-dossier',
-  imports: [DossierDocuments, SafetyQualifications, RouterLink],
+  imports: [DossierDocuments, PeoplePapersCard, SafetyQualifications, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .worker {
@@ -135,6 +157,9 @@ interface WithholdingLine {
 
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (papersError(); as error) {
+        <p class="notice notice-error" role="alert" data-papers-error>{{ error }}</p>
       }
       @if (counts(); as counts) {
         @if (counts.ending > 0 || counts.ended > 0) {
@@ -188,6 +213,40 @@ interface WithholdingLine {
             [today]="today()"
             (changed)="reload()"
           />
+
+          @if (section.partners; as partners) {
+            <flie-people-papers
+              data-papers="partners"
+              path="/working-partners"
+              [heading]="i18n.t('peoplePapers.partners')"
+              [add]="i18n.t('peoplePapers.partners.add')"
+              [owner]="section.employer.displayName"
+              [ids]="{ employerId: section.employer.id }"
+              [fields]="partnerFields"
+              [lines]="partners"
+              [today]="today()"
+              (changed)="readPapers()"
+            />
+          }
+          @if (section.contacts; as contacts) {
+            @if (section.liaison) {
+              <p class="notice small" role="note" data-liaison>
+                {{ i18n.t('peoplePapers.liaison') }}
+              </p>
+            }
+            <flie-people-papers
+              data-papers="contacts"
+              path="/company-contacts"
+              [heading]="i18n.t('peoplePapers.contacts')"
+              [add]="i18n.t('peoplePapers.contacts.add')"
+              [owner]="section.employer.displayName"
+              [ids]="{ employerId: section.employer.id }"
+              [fields]="contactFields"
+              [lines]="contacts"
+              [today]="today()"
+              (changed)="readPapers()"
+            />
+          }
 
           @for (line of section.workers; track line.worker.id) {
             <div class="worker" [id]="'worker-' + line.worker.id">
@@ -293,6 +352,36 @@ interface WithholdingLine {
                 [today]="today()"
                 (changed)="reload()"
               />
+              @if (line.renewal; as renewal) {
+                <flie-people-papers
+                  data-papers="renewal"
+                  path="/permit-renewals"
+                  [heading]="i18n.t('peoplePapers.renewal')"
+                  [add]="i18n.t('peoplePapers.renewal.add')"
+                  [owner]="line.worker.displayName"
+                  [ids]="{ workerId: line.worker.id, engagementId: line.engagement.id }"
+                  [fields]="renewalFields"
+                  [lines]="renewal"
+                  [today]="today()"
+                  [single]="true"
+                  (changed)="readPapers()"
+                />
+              }
+              @if (line.dimona; as dimona) {
+                <flie-people-papers
+                  data-papers="dimona"
+                  path="/dimona-references"
+                  [heading]="i18n.t('peoplePapers.dimona')"
+                  [add]="i18n.t('peoplePapers.dimona.add')"
+                  [owner]="line.worker.displayName"
+                  [ids]="{ workerId: line.worker.id, engagementId: line.engagement.id }"
+                  [fields]="dimonaFields"
+                  [lines]="dimona"
+                  [today]="today()"
+                  [single]="true"
+                  (changed)="readPapers()"
+                />
+              }
               <flie-safety-qualifications
                 [records]="line.safety"
                 [profile]="line.profile"
@@ -333,6 +422,10 @@ export class Dossier implements OnInit {
   protected readonly statuses = POSTING_STATUSES;
   protected readonly workerKinds = WORKER_KINDS;
   protected readonly employerKinds = EMPLOYER_KINDS;
+  protected readonly dimonaFields = DIMONA_FIELDS;
+  protected readonly renewalFields = RENEWAL_FIELDS;
+  protected readonly partnerFields = PARTNER_FIELDS;
+  protected readonly contactFields = CONTACT_FIELDS;
   protected readonly today = computed(() => localToday(this.company.timeZone()));
 
   private readonly employers = signal<Employer[]>([]);
@@ -354,6 +447,11 @@ export class Dossier implements OnInit {
   private readonly drafts = signal<
     Readonly<Record<string, { status: PostingStatus; note: string }>>
   >({});
+
+  /** The encrypted registers beside the dossier (ADRs 0202 and 0203), each a company choice. */
+  private readonly papers = signal<PeoplePapers>(NO_PAPERS);
+  private papersOn: readonly (typeof PAPER_REGISTERS)[number][] = [];
+  protected readonly papersError = signal<string | null>(null);
 
   /** Limosa days typed but not yet saved, by engagement. */
   private readonly limosaDrafts = signal<Readonly<Record<string, string>>>({});
@@ -380,6 +478,7 @@ export class Dossier implements OnInit {
       onward: onwardSubcontracting
         .filter((link) => link.employerId === employer.id)
         .map((link) => link.projectLabel),
+      ...this.companyPeople(employer),
       workers: this.workers().flatMap((worker) => {
         const listed = worker.active ? dossierEngagement(worker.engagements, today) : null;
         if (listed?.engagement.employerId !== employer.id) return [];
@@ -402,6 +501,12 @@ export class Dossier implements OnInit {
               limosaSeenOn,
             ),
             long: longPosting(engagement, today),
+            dimona: this.dimonaLines(engagement, employer.ownCompany),
+            // Only beside a permit: nobody else is asked whether they need one.
+            renewal: this.renewalLines(
+              engagement.id,
+              own.some((document) => document.kind === 'work-permit'),
+            ),
             safety: this.safety().qualifications.filter((record) => record.workerId === worker.id),
             profile:
               this.safety().profiles.find((profile) => profile.workerId === worker.id) ?? null,
@@ -420,16 +525,149 @@ export class Dossier implements OnInit {
   ngOnInit(): void {
     void this.reload();
     void this.api
-      .get<{ equipmentRegister?: boolean; accidentLog?: boolean; installerNotices?: boolean }>(
-        '/company-choices',
-      )
+      .get<Readonly<Record<string, unknown>>>('/company-choices')
       .then((choices) => {
-        this.equipmentRegister.set(choices.equipmentRegister ?? false);
-        this.accidentLog.set(choices.accidentLog ?? false);
-        this.installerNotices.set(choices.installerNotices ?? false);
+        this.equipmentRegister.set(choices['equipmentRegister'] === true);
+        this.accidentLog.set(choices['accidentLog'] === true);
+        this.installerNotices.set(choices['installerNotices'] === true);
+        this.papersOn = PAPER_REGISTERS.filter(({ choice }) => choices[choice] === true);
+        return this.readPapers();
       })
       .catch(() => undefined);
     void this.loadChecks();
+  }
+
+  /** Reads the registers the company keeps; what cannot be opened is said once, above the list. */
+  protected async readPapers(): Promise<void> {
+    if (this.papersOn.length === 0) return;
+    try {
+      const lists = await Promise.all(
+        this.papersOn.map(async ({ list, path }) => {
+          const { enabled, records } = await this.api.get<{ enabled: boolean; records: unknown[] }>(
+            path,
+          );
+          return [list, enabled ? records : null] as const;
+        }),
+      );
+      this.papers.set({ ...NO_PAPERS, ...Object.fromEntries(lists) });
+      this.papersError.set(null);
+    } catch (error: unknown) {
+      this.papers.set(NO_PAPERS);
+      this.papersError.set(this.i18n.t(registerErrorKey(error)));
+    }
+  }
+
+  private dimonaLines(engagement: Engagement, ownCompany: boolean): PaperLine[] | null {
+    const { dimona } = this.papers();
+    // Another company declares its own workers.
+    if (dimona === null || !ownCompany) return null;
+    const lines = dimona
+      .filter((record) => record.engagementId === engagement.id)
+      .map((record) => ({
+        ...record,
+        title: record.reference,
+        meta:
+          record.declaredOn === null
+            ? this.i18n.t('peoplePapers.dimona.noDay')
+            : this.i18n.t('peoplePapers.dimona.on', { date: this.date(record.declaredOn) }),
+        note: declaredLate(record, engagement.startsOn)
+          ? this.i18n.t('peoplePapers.dimona.late', { date: this.date(engagement.startsOn) })
+          : null,
+        values: { reference: record.reference, declaredOn: record.declaredOn },
+      }));
+    // A posted worker stays declared at home: a reference is asked for nobody posted or exempt.
+    const status = engagement.postingStatus;
+    return lines.length > 0 || (status !== 'posted' && status !== 'exempt') ? lines : null;
+  }
+
+  private renewalLines(engagementId: string, permit: boolean): PaperLine[] | null {
+    const { renewals } = this.papers();
+    if (renewals === null) return null;
+    const lines = renewals
+      .filter((record) => record.engagementId === engagementId)
+      .map((record) => ({
+        ...record,
+        title: this.i18n.t('peoplePapers.renewal.asked', { date: this.date(record.askedOn) }),
+        meta:
+          record.temporaryUntil === null
+            ? this.i18n.t('peoplePapers.renewal.noPaper')
+            : this.i18n.t('peoplePapers.renewal.until', { date: this.date(record.temporaryUntil) }),
+        note:
+          record.temporaryUntil !== null && record.temporaryUntil < this.today()
+            ? this.i18n.t('peoplePapers.renewal.ended')
+            : null,
+        values: { askedOn: record.askedOn, temporaryUntil: record.temporaryUntil },
+      }));
+    return permit || lines.length > 0 ? lines : null;
+  }
+
+  private companyPeople(
+    employer: Employer,
+  ): Pick<EmployerSection, 'partners' | 'contacts' | 'liaison'> {
+    const { partners, contacts } = this.papers();
+    const today = this.today();
+    // The company's own contact persons are its members; only another company's are recorded.
+    const people = employer.ownCompany
+      ? null
+      : (contacts?.filter((contact) => contact.employerId === employer.id) ?? null);
+    const engaged = this.workers().flatMap((worker) => {
+      const listed = worker.active ? dossierEngagement(worker.engagements, today) : null;
+      return listed?.engagement.employerId === employer.id ? [listed.engagement] : [];
+    });
+    return {
+      partners:
+        partners
+          ?.filter((partner) => partner.employerId === employer.id)
+          .map((partner) => {
+            const found = partnerNote(partner, today);
+            return {
+              ...partner,
+              title: partner.name,
+              meta: [
+                this.i18n.t(`peoplePapers.role.${partner.role}`),
+                ...(['startsOn', 'registeredOn', 'endsOn'] as const).flatMap((field) => {
+                  const day = partner[field];
+                  return day === null
+                    ? []
+                    : [this.i18n.t(`peoplePapers.partner.${field}`, { date: this.date(day) })];
+                }),
+              ].join(' · '),
+              note:
+                found === null
+                  ? null
+                  : this.i18n.t(`peoplePapers.partner.${found.note}`, {
+                      date: found.by === undefined ? '' : this.date(found.by),
+                    }),
+              values: {
+                name: partner.name,
+                role: partner.role,
+                startsOn: partner.startsOn,
+                registeredOn: partner.registeredOn,
+                endsOn: partner.endsOn,
+              },
+            };
+          }) ?? null,
+      contacts:
+        people?.map((contact) => ({
+          ...contact,
+          title: contact.name,
+          meta: [
+            contact.task,
+            contact.forPosting ? this.i18n.t('peoplePapers.contact.forPosting') : null,
+          ]
+            .filter((part) => part !== null)
+            .join(' · '),
+          note: null,
+          values: {
+            name: contact.name,
+            task: contact.task,
+            phone: contact.phone,
+            email: contact.email,
+            forPosting: contact.forPosting,
+          },
+        })) ?? null,
+      liaison: people !== null && asksLiaison(people, engaged),
+    };
   }
 
   /**

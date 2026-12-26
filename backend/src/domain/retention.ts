@@ -282,6 +282,11 @@ export const AUDIT_RECORD_TYPES = [
   'student-contract',
   'worker-request',
   'weather-notice-number',
+  // Papers beside an engagement (ADR 0202) and people at a company (ADR 0203), encrypted too.
+  'dimona-reference',
+  'permit-renewal',
+  'working-partner',
+  'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

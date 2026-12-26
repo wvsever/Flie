@@ -333,6 +333,17 @@ export interface CompanyChoiceValues {
   /** Whether workers' written requests with an answer day are recorded, encrypted (BC91). */
   readonly workerRequests: boolean;
   /**
+   * Whether administrators record, encrypted (ADR 0153), the Dimona reference of an engagement
+   * (BC11, ADR 0202). Off by default, like the three after it.
+   */
+  readonly dimonaReferences: boolean;
+  /** Whether the days about a work permit's renewal are recorded, encrypted (BC36, ADR 0202). */
+  readonly permitRenewals: boolean;
+  /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
+  readonly workingPartners: boolean;
+  /** Whether contact persons at another company are recorded, encrypted (BC36, ADR 0203). */
+  readonly companyContacts: boolean;
+  /**
    * The company's size class under the Public Procurement Act, art. 12/3 (BC81, ADR 0157): it sets
    * the percentage of an advance on a public contract. Null is not known.
    */
@@ -508,6 +519,10 @@ export type ChoiceCard =
   | 'flexiJobs'
   | 'studentContracts'
   | 'workerRequests'
+  | 'dimonaReferences'
+  | 'permitRenewals'
+  | 'workingPartners'
+  | 'companyContacts'
   | 'companySize'
   | 'paymentHolds'
   | 'inspectionVisits'
@@ -570,6 +585,10 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'flexiJobs',
   'studentContracts',
   'workerRequests',
+  'dimonaReferences',
+  'permitRenewals',
+  'workingPartners',
+  'companyContacts',
   'companySize',
   'paymentHolds',
   'inspectionVisits',
@@ -701,6 +720,10 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   flexiJobs: false,
   studentContracts: false,
   workerRequests: false,
+  dimonaReferences: false,
+  permitRenewals: false,
+  workingPartners: false,
+  companyContacts: false,
   companySize: null,
   paymentHolds: false,
   paymentHoldYears: 5,
@@ -770,6 +793,10 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     flexiJobs: null,
     studentContracts: null,
     workerRequests: null,
+    dimonaReferences: null,
+    permitRenewals: null,
+    workingPartners: null,
+    companyContacts: null,
     companySize: null,
     paymentHolds: null,
     inspectionVisits: null,
@@ -839,6 +866,10 @@ type Added = Pick<
   | 'flexiJobs'
   | 'studentContracts'
   | 'workerRequests'
+  | 'dimonaReferences'
+  | 'permitRenewals'
+  | 'workingPartners'
+  | 'companyContacts'
   | 'companySize'
   | 'paymentHolds'
   | 'paymentHoldYears'
@@ -914,6 +945,14 @@ function readAddedChoices(
   if (typeof studentContracts !== 'boolean') return { field: 'studentContracts' };
   const workerRequests = sent('workerRequests');
   if (typeof workerRequests !== 'boolean') return { field: 'workerRequests' };
+  const dimonaReferences = sent('dimonaReferences');
+  if (typeof dimonaReferences !== 'boolean') return { field: 'dimonaReferences' };
+  const permitRenewals = sent('permitRenewals');
+  if (typeof permitRenewals !== 'boolean') return { field: 'permitRenewals' };
+  const workingPartners = sent('workingPartners');
+  if (typeof workingPartners !== 'boolean') return { field: 'workingPartners' };
+  const companyContacts = sent('companyContacts');
+  if (typeof companyContacts !== 'boolean') return { field: 'companyContacts' };
   const companySize = sent('companySize');
   if (companySize !== null && !(COMPANY_SIZES as readonly unknown[]).includes(companySize))
     return { field: 'companySize' };
@@ -980,6 +1019,10 @@ function readAddedChoices(
       flexiJobs,
       studentContracts,
       workerRequests,
+      dimonaReferences,
+      permitRenewals,
+      workingPartners,
+      companyContacts,
       companySize: companySize as CompanySize | null,
       paymentHolds,
       paymentHoldYears,
@@ -1387,6 +1430,10 @@ export function changedCards(
   if (differs('flexiJobs')) changed.push('flexiJobs');
   if (differs('studentContracts')) changed.push('studentContracts');
   if (differs('workerRequests')) changed.push('workerRequests');
+  if (differs('dimonaReferences')) changed.push('dimonaReferences');
+  if (differs('permitRenewals')) changed.push('permitRenewals');
+  if (differs('workingPartners')) changed.push('workingPartners');
+  if (differs('companyContacts')) changed.push('companyContacts');
   if (differs('companySize')) changed.push('companySize');
   if (differs('paymentHolds', 'paymentHoldYears')) changed.push('paymentHolds');
   if (differs('inspectionVisits', 'inspectionVisitYears')) changed.push('inspectionVisits');

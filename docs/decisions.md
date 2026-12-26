@@ -180,3 +180,4 @@
 | [D-82a90380-c58e-47e8-8544-f36d59e9b0b6](decisions/d-82a90380-c58e-47e8-8544-f36d59e9b0b6.md#d-82a90380-c58e-47e8-8544-f36d59e9b0b6) | Later orders of a prevention measure (BC59) |
 | [D-0cdcccba-5c45-4c74-927d-14e8b5072258](decisions/d-0cdcccba-5c45-4c74-927d-14e8b5072258.md#d-0cdcccba-5c45-4c74-927d-14e8b5072258) | Weeks marked as given to payroll (BC53) |
 | [D-e2ab258f-3076-46be-8dd6-7ca3e82b48ef](decisions/d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef.md#d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef) | Notes about apprentices for supervisors (BC75) |
+| [D-f13a8f37-638a-4690-b5d1-e450381a8685](decisions/d-f13a8f37-638a-4690-b5d1-e450381a8685.md#d-f13a8f37-638a-4690-b5d1-e450381a8685) | The owner agrees to recording permit renewals, partners, contacts and a Dimona reference |

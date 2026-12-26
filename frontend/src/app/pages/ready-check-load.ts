@@ -59,6 +59,8 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       removals: answer.removals ?? [],
       untoldDevices: answer.untoldDevices ?? [],
       withdrawals: answer.withdrawals ?? [],
+      ...(answer.dimonaMissing === undefined ? {} : { dimonaMissing: answer.dimonaMissing }),
+      ...(answer.permitRenewals === undefined ? {} : { permitRenewals: answer.permitRenewals }),
       ...(answer.abroad === undefined ? {} : { abroad: answer.abroad }),
     }),
     plan: answer.plan,

@@ -403,6 +403,20 @@ export class ReadyCheckSection {
           label: item.label ?? '',
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
+      // BC36, ADR 0202: with the day the renewal was asked for, where the office recorded it.
+      case 'work-permit-ended':
+        return [
+          this.i18n.t('ready.code.work-permit-ended', {
+            date: this.i18n.formatLocalDate(item.endedOn ?? ''),
+          }),
+          ...(item.askedOn === undefined
+            ? []
+            : [
+                this.i18n.t('ready.permit.asked', {
+                  date: this.i18n.formatLocalDate(item.askedOn),
+                }),
+              ]),
+        ].join(' ');
       // BC27, ADR 0069: advice with its source, no penalty and no exemption decided.
       case 'ground-plans-missing':
       case 'ground-region-unknown':

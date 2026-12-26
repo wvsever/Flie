@@ -59,10 +59,15 @@ import { MissingRecordKey, UnreadableRecord } from '../application/sealed-record
 import * as workerContracts from '../application/worker-contracts';
 import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
 import {
+  companyContactStore,
+  D1EngagementPapers,
+  dimonaStore,
   flexiJobStore,
   noticeNumberStore,
+  permitRenewalStore,
   studentContractStore,
   workerRequestStore,
+  workingPartnerStore,
 } from './adapters/d1-sealed-record-store';
 import { recordSealer } from './adapters/record-cipher';
 import * as time from '../application/time';
@@ -2052,6 +2057,7 @@ const SITE_PERMIT_HANDLERS = {
           facilities: new D1SiteFacilitiesStore(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
           apprentices: apprenticeStore(c.env.DB),
+          papers: new D1EngagementPapers(c.env.DB, () => recordSealer(c.env)),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2709,6 +2715,62 @@ const OFFICE_RECORD_HANDLERS = {
   'apprentice.remove': siteRead(
     (c) => officeRecords.removeOfficeRecord(apprenticeDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** The four routes of a register whose store needs only the database and the key. */
+const sealedRegister = <F extends object, P extends string, S extends string>(
+  list: P,
+  one: S,
+  register: officeRecords.Register<F>,
+  store: (
+    db: D1Database,
+    key: () => ReturnType<typeof recordSealer>,
+  ) => officeRecords.OfficeRecordStore<F>,
+): Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler> => {
+  const deps = (c: Context): officeRecords.OfficeRecordDeps<F> => ({
+    ...c.sites,
+    records: store(c.env.DB, () => recordSealer(c.env)),
+  });
+  return {
+    [`${list}.list`]: siteRead(
+      (c) => officeRecords.listOfficeRecords(register, deps(c), c.actor),
+      (value) => value,
+    ),
+    [`${list}.add`]: registerAdd(register, deps),
+    [`${one}.update`]: registerUpdate(register, deps),
+    [`${one}.remove`]: siteRead(
+      (c) => officeRecords.removeOfficeRecord(deps(c), c.actor, id(c)),
+      (value) => value,
+    ),
+  } as Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler>;
+};
+
+/** Papers beside an engagement (ADR 0202) and people at a company (ADR 0203), all encrypted. */
+const PEOPLE_PAPER_HANDLERS = {
+  ...sealedRegister(
+    'dimonaReferences',
+    'dimonaReference',
+    officeRecords.DIMONA_REGISTER,
+    dimonaStore,
+  ),
+  ...sealedRegister(
+    'permitRenewals',
+    'permitRenewal',
+    officeRecords.PERMIT_RENEWAL_REGISTER,
+    permitRenewalStore,
+  ),
+  ...sealedRegister(
+    'workingPartners',
+    'workingPartner',
+    officeRecords.WORKING_PARTNER_REGISTER,
+    workingPartnerStore,
+  ),
+  ...sealedRegister(
+    'companyContacts',
+    'companyContact',
+    officeRecords.COMPANY_CONTACT_REGISTER,
+    companyContactStore,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -6141,6 +6203,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...INSPECTION_VISIT_HANDLERS,
   ...OFFICE_HANDLERS,
   ...OFFICE_RECORD_HANDLERS,
+  ...PEOPLE_PAPER_HANDLERS,
   ...SEALED_RECORD_HANDLERS,
   ...CONDITION_HANDLERS,
   ...SITE_LOG_HANDLERS,

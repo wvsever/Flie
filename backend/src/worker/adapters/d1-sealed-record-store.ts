@@ -3,7 +3,10 @@ import {
   type OfficeRecord,
   type OfficeRecordStore,
 } from '../../application/office-records';
+import type { EngagementPapers, EngagementPapersReader } from '../../application/ready-check';
 import { MissingRecordKey, openRecord, type RecordSealer } from '../../application/sealed-records';
+import type { CompanyContact, WorkingPartner } from '../../domain/employer-people';
+import type { DimonaReference, PermitRenewal } from '../../domain/engagement-papers';
 import type { FlexiJob } from '../../domain/flexi-jobs';
 import type { StudentContract } from '../../domain/student-contracts';
 import {
@@ -17,51 +20,83 @@ export const SEALED_REGISTERS = [
   'student-contract',
   'worker-request',
   'weather-notice-number',
+  'dimona-reference',
+  'permit-renewal',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
+/** The registers of people at a company (ADR 0203), in a table of their own. */
+export type EmployerRegister = 'working-partner' | 'company-contact';
 /** What the sealed text is bound to, beside the record's id. */
 const SCOPE = 'sealed_worker_records.sealed';
 
 interface Row {
   readonly id: string;
-  readonly worker_id: string;
-  readonly engagement_id: string | null;
   readonly sealed: string;
   readonly version: number;
-}
-interface About {
-  readonly workerId: string;
-  readonly engagementId?: string;
+  readonly [column: string]: string | number | null;
 }
 
-const SELECT = 'SELECT id, worker_id, engagement_id, sealed, version FROM sealed_worker_records';
-
-/** The facts a row holds with the ids it is filed under. */
-async function toRecord<F extends About>(sealer: RecordSealer, row: Row): Promise<OfficeRecord<F>> {
-  const facts = await openRecord<F>(sealer, SCOPE, row.id, row.sealed);
-  return {
-    ...facts,
-    workerId: row.worker_id,
-    ...(row.engagement_id === null ? {} : { engagementId: row.engagement_id }),
-    id: row.id,
-    version: row.version,
-  };
+/** Where a register's rows are: the table, and the columns with the ids a record is filed under. */
+interface Filing {
+  readonly table: string;
+  /** Per column the field it holds. These stay outside the sealed text, to find and delete by. */
+  readonly ids: readonly (readonly [column: string, field: string])[];
 }
+const BY_WORKER: Filing = {
+  table: 'sealed_worker_records',
+  ids: [
+    ['worker_id', 'workerId'],
+    ['engagement_id', 'engagementId'],
+  ],
+};
+const BY_EMPLOYER: Filing = {
+  table: 'sealed_employer_records',
+  ids: [['employer_id', 'employerId']],
+};
 
 /**
- * A register about workers whose facts are encrypted (ADR 0153). Reading and writing need the key;
+ * A register about workers, or people at a company, whose facts are encrypted (ADR 0153). Reading and writing need the key;
  * removing does not. Each change is written with its audit event in one batch; the audit never says
  * whom a record is about or what it holds.
  */
-export class D1SealedRecordStore<F extends About> implements OfficeRecordStore<F> {
+export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<F> {
+  private readonly select: string;
+
   constructor(
     private readonly db: D1Database,
     private readonly key: () => Promise<RecordSealer | null>,
-    private readonly register: SealedRegister,
+    private readonly register: SealedRegister | EmployerRegister,
     /** For a record that belongs to no engagement: from when its keeping period counts. */
     private readonly keptFrom: (fields: F) => string | null = () => null,
+    private readonly filing: Filing = BY_WORKER,
     private readonly newId: () => string = () => crypto.randomUUID(),
-  ) {}
+  ) {
+    const columns = filing.ids.map(([column]) => column).join(', ');
+    this.select = `SELECT id, ${columns}, sealed, version FROM ${filing.table}`;
+  }
+
+  private get scope(): string {
+    return `${this.filing.table}.sealed`;
+  }
+
+  /** The facts a row holds with the ids it is filed under. */
+  private async toRecord(sealer: RecordSealer, row: Row): Promise<OfficeRecord<F>> {
+    const facts = await openRecord<F>(sealer, this.scope, row.id, row.sealed);
+    const ids = this.filing.ids.flatMap(([column, field]) => {
+      const id = row[column];
+      return id === null || id === undefined ? [] : [[field, id] as const];
+    });
+    return { ...facts, ...Object.fromEntries(ids), id: row.id, version: row.version };
+  }
+
+  /** The ids a record is filed under, in the order of the filing's columns. */
+  private idsOf(fields: F): (string | null)[] {
+    const values = new Map<string, unknown>(Object.entries(fields));
+    return this.filing.ids.map(([, field]) => {
+      const id = values.get(field);
+      return typeof id === 'string' ? id : null;
+    });
+  }
 
   private async sealer(): Promise<RecordSealer> {
     const sealer = await this.key();
@@ -70,11 +105,9 @@ export class D1SealedRecordStore<F extends About> implements OfficeRecordStore<F
   }
 
   private async seal(id: string, fields: F): Promise<string> {
-    // The ids stay outside: they are what a record is found and deleted by.
-    const facts = Object.fromEntries(
-      Object.entries(fields).filter(([name]) => name !== 'workerId' && name !== 'engagementId'),
-    );
-    return (await this.sealer()).seal(SCOPE, id, facts);
+    const outside = new Set(this.filing.ids.map(([, field]) => field));
+    const facts = Object.fromEntries(Object.entries(fields).filter(([name]) => !outside.has(name)));
+    return (await this.sealer()).seal(this.scope, id, facts);
   }
 
   private audit(
@@ -96,18 +129,18 @@ export class D1SealedRecordStore<F extends About> implements OfficeRecordStore<F
   async list(): Promise<OfficeRecord<F>[]> {
     const sealer = await this.sealer();
     const rows = await this.db
-      .prepare(`${SELECT} WHERE register = ? ORDER BY created_at DESC, id LIMIT ?`)
+      .prepare(`${this.select} WHERE register = ? ORDER BY created_at DESC, id LIMIT ?`)
       .bind(this.register, RECORDS_MAX)
       .all<Row>();
-    return Promise.all(rows.results.map((row) => toRecord<F>(sealer, row)));
+    return Promise.all(rows.results.map((row) => this.toRecord(sealer, row)));
   }
 
   async get(id: string): Promise<OfficeRecord<F> | null> {
     const row = await this.db
-      .prepare(`${SELECT} WHERE id = ? AND register = ?`)
+      .prepare(`${this.select} WHERE id = ? AND register = ?`)
       .bind(id, this.register)
       .first<Row>();
-    return row === null ? null : toRecord<F>(await this.sealer(), row);
+    return row === null ? null : this.toRecord(await this.sealer(), row);
   }
 
   async add(id: string, fields: F, actorId: string, at: string): Promise<'added' | 'taken'> {
@@ -116,19 +149,11 @@ export class D1SealedRecordStore<F extends About> implements OfficeRecordStore<F
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO sealed_worker_records (id, register, worker_id, engagement_id, kept_from,
-               sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            `INSERT INTO ${this.filing.table} (id, register, kept_from, sealed, created_at, updated_at,
+               ${this.filing.ids.map(([column]) => column).join(', ')})
+             VALUES (?, ?, ?, ?, ?, ?, ${this.filing.ids.map(() => '?').join(', ')})`,
           )
-          .bind(
-            id,
-            this.register,
-            fields.workerId,
-            fields.engagementId ?? null,
-            this.keptFrom(fields),
-            sealed,
-            at,
-            at,
-          ),
+          .bind(id, this.register, this.keptFrom(fields), sealed, at, at, ...this.idsOf(fields)),
         this.audit('add', id, actorId, at),
       ]);
       return 'added';
@@ -150,13 +175,13 @@ export class D1SealedRecordStore<F extends About> implements OfficeRecordStore<F
       const [written] = await this.db.batch([
         this.db
           .prepare(
-            `UPDATE sealed_worker_records SET worker_id = ?, engagement_id = ?, kept_from = ?,
+            `UPDATE ${this.filing.table}
+             SET ${this.filing.ids.map(([column]) => `${column} = ?`).join(', ')}, kept_from = ?,
                sealed = ?, version = version + 1, updated_at = ?
              WHERE id = ? AND register = ? AND version = ?`,
           )
           .bind(
-            fields.workerId,
-            fields.engagementId ?? null,
+            ...this.idsOf(fields),
             this.keptFrom(fields),
             sealed,
             at,
@@ -176,7 +201,7 @@ export class D1SealedRecordStore<F extends About> implements OfficeRecordStore<F
   async remove(id: string, actorId: string, at: string): Promise<boolean> {
     const [deleted] = await this.db.batch([
       this.db
-        .prepare('DELETE FROM sealed_worker_records WHERE id = ? AND register = ?')
+        .prepare(`DELETE FROM ${this.filing.table} WHERE id = ? AND register = ?`)
         .bind(id, this.register),
       this.audit('remove', id, actorId, at, '{}', 'changes() = 1'),
     ]);
@@ -209,12 +234,83 @@ export const noticeNumberStore = (
     noticeNumberKeptFrom,
   );
 
+export const dimonaStore = (db: D1Database, key: Key): OfficeRecordStore<DimonaReference> =>
+  new D1SealedRecordStore<DimonaReference>(db, key, 'dimona-reference');
+export const permitRenewalStore = (db: D1Database, key: Key): OfficeRecordStore<PermitRenewal> =>
+  new D1SealedRecordStore<PermitRenewal>(db, key, 'permit-renewal');
+export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
+  new D1SealedRecordStore<WorkingPartner>(
+    db,
+    key,
+    'working-partner',
+    ({ endsOn }) => endsOn,
+    BY_EMPLOYER,
+  );
+export const companyContactStore = (db: D1Database, key: Key): OfficeRecordStore<CompanyContact> =>
+  new D1SealedRecordStore<CompanyContact>(db, key, 'company-contact', () => null, BY_EMPLOYER);
+
+/**
+ * What the ready-to-start check asks about the engagements of a day (ADR 0202), in one read. That a
+ * Dimona reference is there needs no key. A renewal that does not open is left out: the check then
+ * asks about the permit as if nothing was recorded.
+ */
+export class D1EngagementPapers implements EngagementPapersReader {
+  constructor(
+    private readonly db: D1Database,
+    private readonly key: Key,
+  ) {}
+
+  async onEngagements(engagementIds: readonly string[]): Promise<EngagementPapers> {
+    const sealer = await this.key();
+    const rows = await this.db
+      .prepare(
+        `SELECT id, register, worker_id, engagement_id, sealed FROM sealed_worker_records
+         WHERE register IN ('dimona-reference', 'permit-renewal')
+           AND engagement_id IN (SELECT value FROM json_each(?))`,
+      )
+      .bind(JSON.stringify(engagementIds))
+      .all<{
+        id: string;
+        register: SealedRegister;
+        worker_id: string;
+        engagement_id: string;
+        sealed: string;
+      }>();
+    const renewals = await Promise.all(
+      rows.results
+        .filter((row) => row.register === 'permit-renewal')
+        .map(async (row) => {
+          const facts = await sealer?.open(SCOPE, row.id, row.sealed);
+          return typeof facts === 'object' && facts !== null
+            ? [
+                {
+                  ...(facts as Omit<PermitRenewal, 'workerId' | 'engagementId'>),
+                  workerId: row.worker_id,
+                },
+              ]
+            : [];
+        }),
+    );
+    return {
+      canRecord: sealer !== null,
+      withDimona: new Set(
+        rows.results
+          .filter((row) => row.register === 'dimona-reference')
+          .map((row) => row.engagement_id),
+      ),
+      renewals: renewals.flat(),
+    };
+  }
+}
+
 /** The data export's sections for these registers (ADR 0153). */
 export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'flexi-job': 'flexiJobs',
   'student-contract': 'studentContracts',
   'worker-request': 'workerRequests',
   'weather-notice-number': 'weatherNoticeNumbers',
+  'dimona-reference': 'dimonaReferences',
+  'permit-renewal': 'permitRenewals',
 };
 
 /**

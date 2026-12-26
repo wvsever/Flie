@@ -14,7 +14,7 @@ Flie sealed only national numbers itself ([ADR 0019](0019-official-identifiers.m
 - **Without the key nothing is stored or read.** The server answers 503 `personal-data-key-missing`; it never stores a readable copy instead. A text that does not open gives 503 `personal-data-unreadable`.
 - **What stays readable** is what the database needs to find, export and delete a record: its id, which list it is in, whose it is, until when it is kept, its version and when it was written. Audit events name the record and the action, never what it holds.
 - **Deletion** has four ways, and each new kind of record needs all of them: a person removes it, a worker or customer is erased ([ADR 0013](0013-erasure.md)), the nightly run deletes it after its period ([ADR 0012](0012-record-retention.md)), and it goes with the record it belongs to. The first three also work while the company choice is off, and none needs the key.
-- **A person's data export** opens the records, so it stays complete.
+- **A person's data export** opens the records, so it stays complete. People at a company who are no workers have no export ([ADR 0203](0203-people-at-a-company.md)).
 
 ## Consequences
 
