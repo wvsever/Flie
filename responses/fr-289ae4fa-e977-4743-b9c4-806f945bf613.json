@@ -1,0 +1,274 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T04:10:39Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "cd1dc250c8af30fdddedd522540c350d9106d39f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 502121920,
+   "processPeakRssBytes": 1014910976,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 502121371,
+   "waitedChildCpuNanoseconds": 3451000,
+   "waitedChildPeakRssBytes": 1014910976
+  },
+  "runAttempt": "1",
+  "runId": "51894697067",
+  "startedAt": "2026-12-26T04:10:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-289ae4fa-e977-4743-b9c4-806f945bf613",
+ "requestSha256": "33f72db82a61d57276e4426085ea6343df2d6416d9dc3dc05887b730039d43e4",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "33c19e9358be74a3012ae4940510c6d95cde8149b7042140daef1cfdd8c45d32",
+   "digestVersion": "2",
+   "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "mainCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "propositionDigests": {
+    "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea": "adc3bd7fead3919380bfa6edb97cc5f7a006e76da16fc3df2e28dcf392b2d26e",
+    "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3": "0b4a4b52c26e52cbd928b77d6fff85a2cd5a18b6a33c123b020e7b8eb01107ec",
+    "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9": "33f4e41aae677b4106affe7d3da9ad32f5ef3ce0691135cd887a4bd712639898",
+    "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d": "4401e21a09a394c9af19d7ce74889e9e66f34f20bb9d189e8d33d29515cc8169",
+    "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9": "90526df088daece460fd13a39312907653675c0be918c08c07e24fd6450f1006"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "29434207631ee5e82eb10bdee674d80ff44b37092901ac577c57377563000341",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "abda4f4c0aed0fac070d123fa4948cc30f3b9a3f1f22ef950152adec20aabc81",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest abda4f4c0aed; this record has adc3bd7fead3",
+      "propositionId": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "adc3bd7fead3919380bfa6edb97cc5f7a006e76da16fc3df2e28dcf392b2d26e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fc53959bd4cf97f1a57c02f1",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+    "valid": true
+   },
+   {
+    "currentDigest": "4fd30d101892a90832862ae07ddb3d29cadb1f4ee359270df2b7919e8f2f32b2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4fd30d101892; this record has 0b4a4b52c26e",
+      "propositionId": "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0b4a4b52c26e52cbd928b77d6fff85a2cd5a18b6a33c123b020e7b8eb01107ec",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c6eb612e62971498c4bd4cbf",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c6eb612e62971498c4bd4cbf",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c6eb612e62971498c4bd4cbf",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ea6e049386eec56992ca7ab2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ea6e049386eec56992ca7ab2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ea6e049386eec56992ca7ab2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c6eb612e62971498c4bd4cbf",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c6eb612e62971498c4bd4cbf",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7f2386768b3b0e08a11cdd0e",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7f2386768b3b0e08a11cdd0e",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+    "valid": true
+   },
+   {
+    "currentDigest": "e89639beb05d8b697dbdcf7882e28cff66b8603f4af1235be6a9e7a41fd5bd1c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e89639beb05d; this record has 33f4e41aae67",
+      "propositionId": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "33f4e41aae677b4106affe7d3da9ad32f5ef3ce0691135cd887a4bd712639898",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5784f793e5a2863ad21b4ec6",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2fea25b6d33a34e80a7239de",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+    "valid": true
+   },
+   {
+    "currentDigest": "2592d9f385de0e5683d089ff8937b3ee93c274bade261314d68ed54ac1697098",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2592d9f385de; this record has 4401e21a09a3",
+      "propositionId": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4401e21a09a394c9af19d7ce74889e9e66f34f20bb9d189e8d33d29515cc8169",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fc53959bd4cf97f1a57c02f1",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+    "valid": true
+   },
+   {
+    "currentDigest": "cd9a3b6776a46d4615c12d72e2fa232c445c8642eb377972d3fffc9436bf0478",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cd9a3b6776a4; this record has 90526df088da",
+      "propositionId": "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "90526df088daece460fd13a39312907653675c0be918c08c07e24fd6450f1006",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b3ad709470042de5f5b142d1",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f37b26ad2cd5044b3162bb03",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
