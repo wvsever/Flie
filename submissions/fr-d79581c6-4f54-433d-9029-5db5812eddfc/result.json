@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1e3640c37bcb04375f4e39f1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:50Z",
+  "completedAt": "2026-12-26T04:16:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    }
+  ],
+  "assigned": [
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+      "inputSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+      "outputSha256": "2ea0ad45ac4afb226c57832804e62e6c294ad09fad4659904aea42e6c1a6b5c9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[review a f1] Art. 29(5) permits driving without a card for at most 15 calendar days (or longer to return the vehicle to the undertaking) with one proviso only: the driver can show he cannot present or use the card in that period. The Art. 35(2) printout duty is a separate obligation that applies whenever the card is damaged, defective, lost or stolen; the record presents it as a condition of the Art. 29(5) permission, which combines two rules and changes the Boolean logic (a missing printout would appear to remove the permission rather than be a separate infringement).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Remove conditions[1] and evidence e2-e4 from this record and state the Art. 35(2) printout and hand-recording duty in its own obligation record (no other record currently states it); keep conditions[0] as Art. 29(4) circumstances plus demonstrable inability to present or use the card.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived text: art. 29(5) (p-0af81d151156b3b8cc50725d) allows driving without a card for at most 15 calendar days, or longer to return the vehicle to the undertaking, with the single proviso that the driver can show inability to present or use the card; art. 35(2) (p-ec7c391134630582e6f1f026) is a separate duty that applies whenever the card is damaged, defective, lost or stolen. Split into lk-594a9f13-c4b1-4473-89d4-154db9b3cad2 (art. 29(5) permission, with the art. 29(4) circumstances quoted) and lk-9e936f87-e2d8-4f17-8f16-854c31030895 (art. 35(2) printout obligation); the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-0af81d151156b3b8cc50725d",
+            "p-ec7c391134630582e6f1f026"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "[review a f2] The summary of Art. 35(2) omits that the start-of-journey printout must also carry the Art. 34(5)(b)(ii)-(iv) times and that at the end the driver hand-records other work, availability and rest not recorded by the tachograph since the first printout.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "In the separate Art. 35(2) record, state both printouts with all required entries, identification and signature.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "lk-9e936f87-e2d8-4f17-8f16-854c31030895 now states art. 35(2)(a) in full (identification, signature and the art. 34(5)(b)(ii)-(iv) times on the start-of-journey printout) and art. 35(2)(b) in full (end-of-journey printout, hand-recording of other work, availability and rest not recorded since the first printout, identification and signature).",
+          "resolutionEvidence": [
+            "p-ec7c391134630582e6f1f026",
+            "p-df90a8facb09d087c9dd5b32"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[review b f1] Art. 29(5) itself sets only the 15-calendar-day limit (longer if needed to return to the undertaking) and the demonstrable inability to present or use the card. Art. 35(2) is a separate driver obligation that applies whenever the card is damaged, defective, lost or stolen. The condition summary also leaves out part of art. 35(2)(b): at the end of the journey the driver records all other work, availability and rest times since the first printout that the tachograph did not record, and the driver also records the art. 34(5)(b)(ii)-(iv) times on the first printout.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Move the art. 35(2) printout duty into its own obligation record and link it, or complete the condition so that it states art. 35(2)(a) and (b) in full.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the split: the art. 35(2) duty is its own obligation record lk-9e936f87-e2d8-4f17-8f16-854c31030895, stated with both printouts and all entries; lk-594a9f13-c4b1-4473-89d4-154db9b3cad2 cross-refers to it in a limitation.",
+          "resolutionEvidence": [
+            "p-0af81d151156b3b8cc50725d",
+            "p-ec7c391134630582e6f1f026"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34(1)-(5)(b)(i) card use"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34(5)(b)(ii)-(iv) times referred to by art. 35(2)(a)(ii)"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024: not archived; currency after that date stays unknown.",
+        "Regulation (EC) No 561/2006 scope and Belgian national derogations and sanctions: not assessed for these records; kept as a limitation."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split by article into lk-594a9f13-c4b1-4473-89d4-154db9b3cad2 (art. 29(5), driving without a card) and lk-9e936f87-e2d8-4f17-8f16-854c31030895 (art. 35(2), printouts while the card is damaged, defective, lost or stolen); stale formal review set to null.",
+      "successorIds": [
+        "lk-594a9f13-c4b1-4473-89d4-154db9b3cad2",
+        "lk-9e936f87-e2d8-4f17-8f16-854c31030895"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10332 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10332 records, 0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results <staging folder>",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ]
+}
