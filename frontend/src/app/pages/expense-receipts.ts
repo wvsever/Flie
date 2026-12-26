@@ -351,6 +351,9 @@ const KNOWN_REFUSALS = [
                         })
                       }}
                     }
+                    @if (receipt.repaymentNotNeeded) {
+                      · {{ i18n.t('expenseReceipts.repay.notNeeded') }}
+                    }
                     @if (receipt.repaidOn) {
                       ·
                       {{

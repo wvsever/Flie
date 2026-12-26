@@ -27,6 +27,7 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
   decidedByName: 'Sam Supervisor (demo)',
   decidedAt: '2026-12-02T08:00:00.000Z',
   repaidOn: null,
+  repaymentNotNeeded: false,
   version: 2,
   submittedAt: '2026-12-01T16:00:00.000Z',
   submitterName: 'Robin Worker (demo)',
@@ -37,14 +38,18 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
 });
 const PATH = '/api/v1/expense-receipts/repayment';
 
-async function render(receipts: ExpenseReceipt[]) {
+async function render(period: ExpenseReceipt[], open: ExpenseReceipt[] = period) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting()],
   });
   const fixture = TestBed.createComponent(ReceiptRepayments);
-  fixture.componentRef.setInput('receipts', receipts);
+  fixture.componentRef.setInput('receipts', period);
   let changes = 0;
   fixture.componentInstance.changed.subscribe(() => (changes += 1));
+  await settle(fixture);
+  TestBed.inject(HttpTestingController)
+    .expectOne({ method: 'GET', url: PATH })
+    .flush({ complete: open.length < 3, receipts: open });
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   return {
@@ -102,6 +107,27 @@ describe('ReceiptRepayments (BC14)', () => {
 
   it('says when nothing is left to pay back', async () => {
     const page = await render([receipt({ state: 'rejected' })]);
-    expect(page.text()).toContain('Nothing to pay back in this period.');
+    expect(page.text()).toContain('Nothing to pay back.');
+  });
+
+  it('lists older receipts, and records that the company paid one itself', async () => {
+    const old = receipt({ id: 'r9', spentOn: '2025-03-04' });
+    const page = await render([receipt({ repaymentNotNeeded: true })], [old]);
+    expect(page.text()).toContain('€12.50 of 1 Dec 2026, no repayment needed');
+    page.button('No repayment needed')?.click();
+    const request = page.http.expectOne({ method: 'POST', url: PATH });
+    expect(request.request.body).toEqual({ receiptIds: ['r9'], repaidOn: null, notNeeded: true });
+    request.flush({ receiptIds: ['r9'], repaidOn: null, notNeeded: true });
+    await settle(page.fixture);
+    expect(page.text()).toContain('no repayment is needed for Robin Worker (demo): €12.50.');
+    expect(page.changes()).toBe(1);
+    // The parent reads its period again, which reads this list again too.
+    page.fixture.componentRef.setInput('receipts', []);
+    await settle(page.fixture);
+    page.http
+      .expectOne({ method: 'GET', url: PATH })
+      .flush({ complete: false, receipts: [receipt({})] });
+    await settle(page.fixture);
+    expect(page.text()).toContain('There are more receipts than this list can show.');
   });
 });

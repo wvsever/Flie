@@ -5019,6 +5019,10 @@ const EXPENSE_RECEIPT_HANDLERS = {
       ),
     (list) => list,
   ),
+  'expenseReceipts.toRepay': siteRead(
+    (c) => expenseReceipts.receiptsToRepay(c.sites, c.actor),
+    (list) => list,
+  ),
   'expenseReceipts.invoices': siteRead(
     (c) =>
       expenseReceipts.invoicesForPeriod(

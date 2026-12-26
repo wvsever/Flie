@@ -2,10 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { ExpenseReceipt } from '../api/models';
@@ -15,11 +17,16 @@ import { I18n } from '../i18n/i18n.service';
 import { formatEuro, toRepay, type PersonToRepay } from '../shared/expense-receipts';
 import { localToday } from '../shared/today';
 
+interface ReceiptsToRepay {
+  readonly complete: boolean;
+  readonly receipts: readonly ExpenseReceipt[];
+}
+
 /**
- * What the company still has to pay back per person (BC14, ADR 0037 amendment of 24 December
- * 2026), for administrators, from the approved receipts of the period shown. Flie pays nothing:
- * an administrator records the day it was done, and can clear it again. A receipt paid with the
- * company's own card is unticked, because Flie does not know how it was paid.
+ * What the company still has to pay back per person (BC14, ADR 0037 amendments of 24 and 26
+ * December 2026), for administrators, whatever the day of the expense. Flie pays nothing: an
+ * administrator records the day it was done, or that the company paid it itself, and can clear
+ * that again below, where the receipts of the period shown are listed.
  */
 @Component({
   selector: 'flie-receipt-repayments',
@@ -79,12 +86,31 @@ import { localToday } from '../shared/today';
             >
               {{ i18n.t('expenseReceipts.repay.record') }}
             </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="busy() || chosen(person).length === 0"
+              [attr.aria-label]="
+                i18n.t('expenseReceipts.repay.notNeededFor', {
+                  name: person.name,
+                  amount: total(person),
+                })
+              "
+              (click)="skip(person)"
+            >
+              {{ i18n.t('expenseReceipts.repay.notNeeded') }}
+            </button>
           </div>
         </li>
       } @empty {
-        <li class="muted">{{ i18n.t('expenseReceipts.repay.none') }}</li>
+        @if (open() !== null) {
+          <li class="muted">{{ i18n.t('expenseReceipts.repay.none') }}</li>
+        }
       }
     </ul>
+    @if (open()?.complete === false) {
+      <p class="notice">{{ i18n.t('expenseReceipts.repay.more') }}</p>
+    }
     @if (repaid().length > 0) {
       <details>
         <summary>{{ i18n.t('expenseReceipts.repay.done', { count: repaid().length }) }}</summary>
@@ -116,6 +142,7 @@ export class ReceiptRepayments {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  /** The receipts of the period shown; a new list also means that one may have been approved. */
   readonly receipts = input.required<readonly ExpenseReceipt[]>();
   /** Something was recorded: the parent reads its list again. */
   readonly changed = output();
@@ -124,12 +151,31 @@ export class ReceiptRepayments {
   protected readonly day = signal(localToday(this.company.timeZone()));
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
-  /** Receipts the administrator unticked, for example paid with the company's card. */
+  protected readonly open = signal<ReceiptsToRepay | null>(null);
+  /** Receipts the administrator unticked, until something is recorded. */
   protected readonly skipped = signal<ReadonlySet<string>>(new Set());
-  protected readonly people = computed(() => toRepay(this.receipts()));
+  protected readonly people = computed(() => toRepay(this.open()?.receipts ?? []));
   protected readonly repaid = computed(() =>
-    this.receipts().filter((receipt) => receipt.repaidOn !== null),
+    this.receipts().filter((receipt) => receipt.repaidOn !== null || receipt.repaymentNotNeeded),
   );
+
+  constructor() {
+    effect(() => {
+      this.receipts();
+      untracked(() => void this.load());
+    });
+  }
+
+  private async load(): Promise<void> {
+    try {
+      this.open.set(await this.api.get<ReceiptsToRepay>('/expense-receipts/repayment'));
+    } catch (error: unknown) {
+      this.message.set({
+        text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+        error: true,
+      });
+    }
+  }
 
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
@@ -148,12 +194,17 @@ export class ReceiptRepayments {
   }
 
   protected line(receipt: ExpenseReceipt): string {
-    return this.i18n.t('expenseReceipts.repay.line', {
+    const facts = {
       name: receipt.submitterName,
       amount: this.euro(receipt.amountCents),
       spent: this.i18n.formatLocalDate(receipt.spentOn),
-      date: this.i18n.formatLocalDate(receipt.repaidOn ?? ''),
-    });
+    };
+    return receipt.repaidOn === null
+      ? this.i18n.t('expenseReceipts.repay.lineNotNeeded', facts)
+      : this.i18n.t('expenseReceipts.repay.line', {
+          ...facts,
+          date: this.i18n.formatLocalDate(receipt.repaidOn),
+        });
   }
 
   protected tick(id: string, checked: boolean): void {
@@ -171,26 +222,36 @@ export class ReceiptRepayments {
     const amount = this.total(person);
     await this.send(
       this.chosen(person),
-      this.day(),
+      { repaidOn: this.day() },
       this.i18n.t('expenseReceipts.repay.recorded', { name: person.name, amount }),
     );
   }
 
+  protected async skip(person: PersonToRepay): Promise<void> {
+    const amount = this.total(person);
+    await this.send(
+      this.chosen(person),
+      { repaidOn: null, notNeeded: true },
+      this.i18n.t('expenseReceipts.repay.skipped', { name: person.name, amount }),
+    );
+  }
+
   protected async undo(receipt: ExpenseReceipt): Promise<void> {
-    await this.send([receipt], null, this.i18n.t('expenseReceipts.repay.undone'));
+    await this.send([receipt], { repaidOn: null }, this.i18n.t('expenseReceipts.repay.undone'));
   }
 
   private async send(
     receipts: readonly ExpenseReceipt[],
-    repaidOn: string | null,
+    repayment: { readonly repaidOn: string | null; readonly notNeeded?: true },
     done: string,
   ): Promise<void> {
     this.busy.set(true);
     try {
       await this.api.send('POST', '/expense-receipts/repayment', {
         receiptIds: receipts.map((receipt) => receipt.id),
-        repaidOn,
+        ...repayment,
       });
+      this.skipped.set(new Set());
       this.message.set({ text: done, error: false });
       // The button that was pressed goes with its row, so focus stays at this part of the page.
       document.getElementById('receipt-repay-heading')?.focus();

@@ -6206,19 +6206,27 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.reject': 'Afwijzen',
   'expenseReceipts.nothingToDecide': 'Niets te beslissen.',
   'expenseReceipts.repaidOn': 'Terugbetaald op {date}',
-  'expenseReceipts.repay.title': 'Terug te betalen in deze periode',
+  'expenseReceipts.repay.title': 'Terug te betalen',
   'expenseReceipts.repay.intro':
-    'Goedgekeurde bonnetjes waarvoor geen terugbetaling is geregistreerd, per persoon. Flie betaalt niets en weet niet hoe een bonnetje is betaald: vink de bonnetjes uit die met de kaart van het bedrijf zijn betaald.',
+    'Goedgekeurde bonnetjes uit elke periode waarvoor niets over een terugbetaling is geregistreerd, per persoon. Flie betaalt niets en weet niet hoe een bonnetje is betaald: vink uit waar het niet om gaat, en kies Geen terugbetaling nodig voor wat het bedrijf zelf betaalde, bijvoorbeeld met de bedrijfskaart.',
   'expenseReceipts.repay.day': 'Terugbetaald op',
   'expenseReceipts.repay.record': 'Registreer als terugbetaald',
   'expenseReceipts.repay.recordFor': 'Registreer als terugbetaald aan {name}: {amount}',
-  'expenseReceipts.repay.none': 'Niets terug te betalen in deze periode.',
-  'expenseReceipts.repay.done': 'Terugbetaald in deze periode ({count})',
+  'expenseReceipts.repay.none': 'Niets terug te betalen.',
+  'expenseReceipts.repay.done':
+    'Terugbetaald of niet nodig, voor uitgaven in deze periode ({count})',
   'expenseReceipts.repay.line': '{name}: {amount} van {spent}, terugbetaald op {date}',
+  'expenseReceipts.repay.notNeeded': 'Geen terugbetaling nodig',
+  'expenseReceipts.repay.notNeededFor': 'Geen terugbetaling nodig voor {name}: {amount}',
+  'expenseReceipts.repay.lineNotNeeded': '{name}: {amount} van {spent}, geen terugbetaling nodig',
+  'expenseReceipts.repay.skipped':
+    'Geregistreerd dat geen terugbetaling nodig is voor {name}: {amount}.',
+  'expenseReceipts.repay.more':
+    'Er zijn meer bonnetjes dan deze lijst kan tonen. De oudste staan eerst.',
   'expenseReceipts.repay.undo': 'Ongedaan maken',
   'expenseReceipts.repay.undoFor': 'Ongedaan maken: {receipt}',
   'expenseReceipts.repay.recorded': 'Geregistreerd als terugbetaald aan {name}: {amount}.',
-  'expenseReceipts.repay.undone': 'De terugbetaling is gewist.',
+  'expenseReceipts.repay.undone': 'Gewist: het bonnetje is opnieuw terug te betalen.',
   'expenseReceipts.repay.dayMissing': 'Vul de dag van de terugbetaling in.',
   'expenseReceipts.repay.beforeExpense':
     'Die dag valt vóór een van de uitgaven. Kies een latere dag.',

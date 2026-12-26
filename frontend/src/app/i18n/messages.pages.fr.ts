@@ -6254,19 +6254,28 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.reject': 'Refuser',
   'expenseReceipts.nothingToDecide': 'Rien à décider.',
   'expenseReceipts.repaidOn': 'Remboursé le {date}',
-  'expenseReceipts.repay.title': 'À rembourser sur cette période',
+  'expenseReceipts.repay.title': 'À rembourser',
   'expenseReceipts.repay.intro':
-    'Tickets approuvés sans remboursement enregistré, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ceux payés avec la carte de l’entreprise.',
+    'Tickets approuvés de toute période pour lesquels rien n’est enregistré sur un remboursement, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ce qui n’est pas concerné et choisissez Aucun remboursement nécessaire pour ce que l’entreprise a payé elle-même, par exemple avec sa carte.',
   'expenseReceipts.repay.day': 'Remboursé le',
   'expenseReceipts.repay.record': 'Enregistrer comme remboursé',
   'expenseReceipts.repay.recordFor': 'Enregistrer comme remboursé à {name} : {amount}',
-  'expenseReceipts.repay.none': 'Rien à rembourser sur cette période.',
-  'expenseReceipts.repay.done': 'Remboursés sur cette période ({count})',
+  'expenseReceipts.repay.none': 'Rien à rembourser.',
+  'expenseReceipts.repay.done':
+    'Remboursés ou sans remboursement, pour les dépenses de cette période ({count})',
   'expenseReceipts.repay.line': '{name} : {amount} du {spent}, remboursé le {date}',
+  'expenseReceipts.repay.notNeeded': 'Aucun remboursement nécessaire',
+  'expenseReceipts.repay.notNeededFor': 'Aucun remboursement nécessaire pour {name} : {amount}',
+  'expenseReceipts.repay.lineNotNeeded':
+    '{name} : {amount} du {spent}, aucun remboursement nécessaire',
+  'expenseReceipts.repay.skipped':
+    'Enregistré qu’aucun remboursement n’est nécessaire pour {name} : {amount}.',
+  'expenseReceipts.repay.more':
+    'Il y a plus de tickets que cette liste ne peut en montrer. Les plus anciens viennent en premier.',
   'expenseReceipts.repay.undo': 'Annuler',
   'expenseReceipts.repay.undoFor': 'Annuler : {receipt}',
   'expenseReceipts.repay.recorded': 'Enregistré comme remboursé à {name} : {amount}.',
-  'expenseReceipts.repay.undone': 'Le remboursement est effacé.',
+  'expenseReceipts.repay.undone': 'Effacé : le ticket est de nouveau à rembourser.',
   'expenseReceipts.repay.dayMissing': 'Indiquez le jour du remboursement.',
   'expenseReceipts.repay.beforeExpense':
     'Ce jour précède une des dépenses. Choisissez un jour ultérieur.',

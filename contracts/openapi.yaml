@@ -8382,13 +8382,33 @@ paths:
                         to: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
   /expense-receipts/repayment:
+    get:
+      operationId: listExpensesToRepay
+      summary: Approved receipts still to pay back, whatever the day of the expense (BC14, ADR 0037 amendment).
+      description: >-
+        Administrators only. Approved receipts with neither a day of repayment nor a mark that none is needed, oldest
+        first, at most 500; complete is false when there are more.
+      responses:
+        '200':
+          description: The receipts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [complete, receipts]
+                properties:
+                  complete: { type: boolean }
+                  receipts: { type: array, items: { $ref: '#/components/schemas/ExpenseReceipt' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
     post:
       operationId: recordExpenseRepayment
       summary: Record that approved receipts were paid back, or clear it (BC14, ADR 0037 amendment).
       description: >-
         Administrators only. All or nothing: an unknown receipt is 404, one that is not approved 409 not-approved, and
-        a day before one of the expenses or after today 422. Null clears the day. The same request again changes
-        nothing. Flie makes no payment. Audited per receipt (expense-receipt.repaid) with the day before and after.
+        a day before one of the expenses or after today 422. notNeeded says that the company paid them itself and goes
+        only with a null day. Null without it clears both. The same request again changes nothing. Flie makes no
+        payment. Audited per receipt (expense-receipt.repaid) with the values before and after.
       requestBody:
         required: true
         content:
@@ -8403,6 +8423,7 @@ paths:
                   maxItems: 200
                   items: { type: string, format: uuid }
                 repaidOn: { type: [string, 'null'], format: date }
+                notNeeded: { type: boolean, default: false }
       responses:
         '200':
           description: What was recorded.
@@ -8410,10 +8431,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [receiptIds, repaidOn]
+                required: [receiptIds, repaidOn, notNeeded]
                 properties:
                   receiptIds: { type: array, items: { type: string, format: uuid } }
                   repaidOn: { type: [string, 'null'], format: date }
+                  notNeeded: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -28972,6 +28994,7 @@ components:
           decidedByName,
           decidedAt,
           repaidOn,
+          repaymentNotNeeded,
           version,
           submittedAt,
           submitterName,
@@ -29010,6 +29033,9 @@ components:
           type: [string, 'null']
           format: date
           description: The day the company paid the person back, as an administrator recorded it.
+        repaymentNotNeeded:
+          type: boolean
+          description: The company paid it itself, as an administrator recorded it; never together with repaidOn.
         version: { type: integer }
         submittedAt: { type: [string, 'null'], format: date-time }
         submitterName: { type: string }

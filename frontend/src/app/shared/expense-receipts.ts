@@ -73,11 +73,12 @@ export interface PersonToRepay {
   readonly receipts: readonly ExpenseReceipt[];
 }
 
-/** Approved receipts with no repayment recorded, per person by name, oldest expense first. */
+/** Approved receipts with nothing recorded about a repayment, per person by name, oldest expense first. */
 export function toRepay(receipts: readonly ExpenseReceipt[]): PersonToRepay[] {
   const people = new Map<string, { name: string; receipts: ExpenseReceipt[] }>();
   for (const receipt of receipts) {
-    if (receipt.state !== 'approved' || receipt.repaidOn !== null) continue;
+    if (receipt.state !== 'approved' || receipt.repaidOn !== null || receipt.repaymentNotNeeded)
+      continue;
     // Someone without a worker record, such as an office member, is told apart by name.
     const key = receipt.workerId ?? `name:${receipt.submitterName}`;
     const person = people.get(key) ?? { name: receipt.submitterName, receipts: [] };

@@ -1432,6 +1432,8 @@ export interface ExpenseReceipt {
   readonly decidedAt: string | null;
   /** The day the company paid the person back, as an administrator recorded it. */
   readonly repaidOn: string | null;
+  /** The company paid it itself, so nothing is paid back. */
+  readonly repaymentNotNeeded: boolean;
   readonly version: number;
   readonly submittedAt: string | null;
   readonly submitterName: string;
