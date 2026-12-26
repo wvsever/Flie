@@ -202,6 +202,39 @@ describe('energy evidence of a project', () => {
     expect((await call(none, { cookie: admin })).status).toBe(404);
   });
 
+  it('shows the supervisors of a site what is still missing, without quotations', async () => {
+    const path = (site: string) => `/api/v1/worksites/${site}/energy-evidence`;
+    const site = async (cookie = supervisor) =>
+      json<{ parts: unknown }>(await call(path(HARBOUR), { cookie }));
+    expect((await site()).parts).toBeNull();
+    await choose({ energyEvidence: true });
+    expect((await site()).parts).toBeNull();
+    const [work, delivered] = await Promise.all([workOrder(HARBOUR), delivery()]);
+    const links = [
+      { kind: 'delivery', recordId: delivered, line: 1 },
+      { kind: 'photo', recordId: work.photo, line: 0 },
+    ];
+    const insulation = { part: 'insulation', product: 'Mineral wool', thicknessMm: 160, links };
+    await save({ version: 0, parts: [insulation, { part: 'glazing' }] });
+    const glazing = {
+      part: 'glazing',
+      product: null,
+      thicknessMm: null,
+      deliveries: 0,
+      materials: 0,
+      photos: 0,
+    };
+    const shown = { ...glazing, part: 'insulation', product: 'Mineral wool', thicknessMm: 160 };
+    expect((await site()).parts).toEqual([{ ...shown, deliveries: 1, photos: 1 }, glazing]);
+    // A photo that is gone shows nothing any more.
+    await env.DB.prepare('DELETE FROM work_order_photos WHERE id = ?').bind(work.photo).run();
+    expect((await site(admin)).parts).toEqual([{ ...shown, deliveries: 1 }, glazing]);
+    expect((await call(path(HARBOUR), { cookie: employee })).status).toBe(403);
+    expect((await call(path(HARBOUR))).status).toBe(401);
+    await env.DB.prepare("DELETE FROM assignments WHERE site_role = 'supervisor'").run();
+    expect((await call(path(HARBOUR), { cookie: supervisor })).status).toBe(404);
+  });
+
   it('is removed with its parts, also while switched off', async () => {
     await choose({ energyEvidence: true });
     await save({ version: 0, parts: [{ part: 'lighting' }] });

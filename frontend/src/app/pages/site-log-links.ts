@@ -16,13 +16,14 @@ interface Choices {
   readonly pollutionLog?: boolean;
   readonly signRounds?: boolean;
   readonly pumpingLog?: boolean;
+  readonly energyEvidence?: boolean;
 }
 
 /**
  * On the site page: the ways to the tools recorded there (BC72), to what stands there for the crew
  * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
- * permit (BC87) and pumping where the Flemish rules may apply (BC88). Outside Belgium only the
- * tools.
+ * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
+ * the site's project keeps that list (BC62). Outside Belgium only the tools.
  */
 @Component({
   selector: 'flie-site-log-links',
@@ -58,6 +59,7 @@ export class SiteLogLinks implements OnInit {
   readonly region = input.required<SiteRegion | null>();
   private readonly choices = signal<Choices>({});
   private readonly permitted = signal(false);
+  private readonly energyList = signal(false);
 
   protected readonly links = computed(() => {
     const belgian = this.country() === 'BE';
@@ -73,6 +75,7 @@ export class SiteLogLinks implements OnInit {
         on: belgian && signRounds === true && this.permitted(),
       },
       { path: 'pumping', label: 'pumping.title', on: belgian && pumpingLog === true && flemish },
+      { path: 'energy', label: 'energy.open', on: belgian && this.energyList() },
     ].filter(({ on }) => on) as readonly {
       readonly path: string;
       readonly label:
@@ -80,7 +83,8 @@ export class SiteLogLinks implements OnInit {
         | 'facilities.title'
         | 'pollution.title'
         | 'signs.title'
-        | 'pumping.title';
+        | 'pumping.title'
+        | 'energy.open';
     }[];
   });
 
@@ -92,10 +96,21 @@ export class SiteLogLinks implements OnInit {
   private async load(): Promise<void> {
     const choices = await this.api.get<Choices>('/company-choices');
     this.choices.set(choices);
-    if (choices.signRounds !== true) return;
-    const { permits } = await this.api.get<{ permits: readonly unknown[] }>(
-      `/site-permits?worksiteId=${this.siteId()}`,
-    );
-    this.permitted.set(permits.length > 0);
+    const permits = async (): Promise<void> => {
+      const answer = await this.api.get<{ permits: readonly unknown[] }>(
+        `/site-permits?worksiteId=${this.siteId()}`,
+      );
+      this.permitted.set(answer.permits.length > 0);
+    };
+    const energy = async (): Promise<void> => {
+      const answer = await this.api.get<{ parts: readonly unknown[] | null }>(
+        `/worksites/${this.siteId()}/energy-evidence`,
+      );
+      this.energyList.set(answer.parts !== null);
+    };
+    await Promise.allSettled([
+      choices.signRounds === true ? permits() : undefined,
+      choices.energyEvidence === true ? energy() : undefined,
+    ]);
   }
 }

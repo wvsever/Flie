@@ -2975,6 +2975,10 @@ const SITE_SAFETY_RECORD_HANDLERS = {
     (c) => equipmentInspections.listEquipmentInspections(equipmentDeps(c), c.actor),
     (value) => value,
   ),
+  'worksite.equipmentInspections': siteRead(
+    (c) => equipmentInspections.listSiteInspections(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'equipmentInspections.add': (c) =>
     withJson(c, async (body) => {
       const result = await equipmentInspections.addEquipmentInspection(
@@ -3517,6 +3521,10 @@ const ENERGY_EVIDENCE_HANDLERS = {
   ),
   'project.energyEvidence.remove': siteRead(
     (c) => energyEvidence.removeEnergyEvidence(energyDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.energyEvidence': siteRead(
+    (c) => energyEvidence.readSiteEnergyEvidence(energyDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
