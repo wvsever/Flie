@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { collectProblems, expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC80, BC84, BC87 and BC88 (ADRs 0149 to 0152). Every site, person and number is invented.
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -190,6 +190,51 @@ test('a supervisor records a round of the signs and a spill offline, and each ar
   await admin.goto(`/sites/${HARBOUR}/pollution`);
   await expect(admin.getByText('The company does not record this in Flie.')).toBeVisible();
   await adminContext.close();
+});
+
+test('a worker records the check of the signs on their own site without a signal', async ({
+  browser,
+  baseURL,
+}) => {
+  // The permit of the test before still covers today.
+  await setCompanyChoices(baseURL, { signRounds: true, workerSignRounds: true });
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await signInAs(page, /Robin Worker/);
+  const card = page.getByRole('region', { name: 'Check of the road signs' });
+  // The office recorded one in the test before; the card tells that, and not who.
+  await expect(card.getByText('A round is recorded today.')).toBeVisible();
+  await expect(card).not.toContainText('Alex Admin');
+  await expect(card.getByRole('button', { name: /^Not in order/ })).toBeDisabled();
+  await expectNoAxeViolations(page);
+  await context.setOffline(true);
+  await card.getByLabel('Remark', { exact: true }).fill('Lamp replaced (demo)');
+  await card.getByRole('button', { name: /^Not in order/ }).click();
+  await expect(card.getByText('Kept on this phone.')).toBeVisible();
+  await context.setOffline(false);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(card.getByText('Kept on this phone.')).toHaveCount(0, { timeout: 30_000 });
+  await expect(card.getByText('A round is recorded today.')).toBeVisible();
+  await page.reload();
+  await expect(card.getByText('A round is recorded today.')).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await card.scrollIntoViewIfNeeded();
+  await card.screenshot({ path: 'test-results/worker-signs.png' });
+  await context.close();
+
+  const samContext = await browser.newContext();
+  const sam = await samContext.newPage();
+  await signInAs(sam, /Sam Supervisor/);
+  await sam.goto(`/sites/${HARBOUR}/signs`);
+  const round = sam.locator('[data-round]').filter({ hasText: 'Lamp replaced (demo)' });
+  await expect(round).toHaveCount(1);
+  await expect(round).toContainText('Robin Worker');
+  await samContext.close();
+  await setCompanyChoices(baseURL, { signRounds: false, workerSignRounds: false });
 });
 
 test('pumping: a job, a reading and the list of the year', async ({ page }) => {

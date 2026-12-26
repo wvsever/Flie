@@ -7177,6 +7177,33 @@ paths:
                           kilometres: { type: number }
                           thresholdKilometres: { type: integer }
         '401': { $ref: '#/components/responses/Problem' }
+  /me/sign-rounds:
+    get:
+      operationId: listMySignSites
+      summary: Where the signed-in member may record a round along the signs today (BC87, ADR 0151).
+      description: >-
+        Sites they are assigned to today without supervising them, with a street permit that covers today. Empty while
+        signRounds or workerSignRounds is off, or the installation has no key.
+      responses:
+        '200':
+          description: The sites, without who made a round.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, sites]
+                properties:
+                  today: { type: string, format: date }
+                  sites:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, siteLabel, madeToday]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        madeToday: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/weather-return:
     get:
       operationId: getMyWeatherReturn
@@ -12642,6 +12669,8 @@ paths:
       description: >-
         409 switched-off while the company choice signRounds is off, site-archived, too-many-records at 1000, mutation-reused.
         no-permit when the site has no street permit recorded.
+        While workerSignRounds is on, also for a worker assigned to the site on madeOn, at most 7 days ago; anyone else
+        gets not-found.
       requestBody:
         required: true
         content:
@@ -16566,6 +16595,7 @@ paths:
                 workerServiceJobs: { type: boolean }
                 workerOwnItems: { type: boolean }
                 workerOwnTravel: { type: boolean }
+                workerSignRounds: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -24117,6 +24147,7 @@ components:
           workerServiceJobs,
           workerOwnItems,
           workerOwnTravel,
+          workerSignRounds,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -24283,6 +24314,11 @@ components:
           description: >-
             Workers read the daily travel the office recorded for them (BC35, ADR 0077); GET /me/travel lists it only
             while this is on.
+        workerSignRounds:
+          type: boolean
+          description: >-
+            Workers record a round along the signs on a site they are assigned to (BC87, ADR 0151); works only while
+            signRounds is on too.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]

@@ -6789,6 +6789,8 @@ export const pagesEn = {
     'Workers see what the company handed to them, once the office records it',
   'choices.workerScreens.ownTravel':
     'Workers see the travel kilometres the office recorded for them',
+  'choices.workerScreens.signRounds':
+    'Workers record the check of the road signs on their own site, once rounds are recorded',
   'choices.workerScreens.productSheets':
     'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
   'choices.workerScreens.note':
@@ -10722,6 +10724,11 @@ export const pagesEn = {
   'workerItems.sign': 'Date and signature: ……………………………',
   'workerItems.source':
     'The employer provides protective equipment free of charge, and maintains and replaces it (Code on well-being at work, art. IX.2-3 and IX.2-20). Flie works out no deduction from a wage. Not checked by a specialist.',
+  'mySigns.title': 'Check of the road signs',
+  'mySigns.hint':
+    'Look at the signs, lamps and barriers around the work, then tap what you saw. If something is dangerous, call your supervisor at once. Your name is kept with the check; your location is not.',
+  'mySigns.waiting': 'Kept on this phone. It is sent once there is a signal.',
+  'mySigns.at': '{answer}: {site}',
   'myTravel.title': 'Your travel kilometres',
   'myTravel.month': '{month}: {km} km',
   'myTravel.year': 'Counts towards a mobility day in {year}: {km} of {limit} km.',
