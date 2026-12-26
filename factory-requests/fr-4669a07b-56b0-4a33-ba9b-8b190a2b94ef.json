@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4669a07b-56b0-4a33-ba9b-8b190a2b94ef",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3329,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-1f11fddc9f7cf6ea326d01ca",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+      "startedAt": "2026-12-26T10:04:35Z",
+      "completedAt": "2026-12-26T10:11:29Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        }
+      ],
+      "assigned": [
+        "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+          "inputSha256": "372c15148872c01f0650fa893205fdb7e93c2952150a626978a385f04a73fc85",
+          "outputSha256": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "NON_MATERIAL",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the record's only rule (Annex II 2.8 last paragraph, EUH208 may be omitted for the substance concerned when the mixture is labelled under point 2.4 or 2.5) is stated in full, with the same evidence passage p-899ba0dd3f34f17e0d10ad56, as the exception of the active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (Annex II 2.8 EUH208 obligation). The title \"sensitising substances supplementary labelling\" is also broader than the omission it states.",
+              "proposedCorrection": "MERGE into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (keep that record); retire this record with a successor/merge edge to it.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the only rule stated (EUH208 may be omitted for the substance concerned where the mixture is labelled under point 2.4 or 2.5) is already stated, from the same sentence of p-899ba0dd3f34f17e0d10ad56, as the exception of active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, which also carries the EUH208 obligation it qualifies.",
+              "proposedCorrection": "Merge into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (keep that record) and mark this record MERGED with a successor edge.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f2] The title 'sensitising substances supplementary labelling' suggests the whole of point 2.8, while the record covers only the permissive EUH208 omission.",
+              "proposedCorrection": "If retained, retitle to the EUH208 omission where the mixture is labelled under point 2.4 or 2.5.",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Title narrowed to the single rule the record states: the last sentence of Annex II, point 2.8 (M12), lets EUH208 be left off the label for the substance concerned when the mixture is labelled under point 2.4 or 2.5. Checked against the archived consolidated text.",
+              "resolutionEvidence": [
+                "e1",
+                "p-899ba0dd3f34f17e0d10ad56"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "DUPLICATE"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Duplicate confirmed against the archived text: the sentence quoted in e1 is also evidence e6 of the active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a and is stated there as its first exception; this record holds nothing else. The merge is not made here: that record is outside this package, so it cannot receive the MERGED_FROM back-edge, and a MERGED lifecycle without it fails the graph check (LIFECYCLE_MISMATCH, tried locally). The duplicate finding stays OPEN for the owner of that record. Only the title was corrected; the formal review bound the old digest and was set to null."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH"
+        }
+      ],
+      "notes": "The improver session reviewed nothing and attests nothing. The changed record needs a fresh independent review. The MERGE into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a remains open because that survivor is not assigned to this package."
+    },
+    "propositions": {
+      "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+        "kind": "reference",
+        "title": "CLP Annex II 2.8: EUH208 may be left off the label for the substance concerned when the mixture is labelled under point 2.4 or 2.5",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-899ba0dd3f34f17e0d10ad56",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer een mengsel is ge\u00ebtiketteerd overeenkomstig punt 2.4 of punt 2.5 kan de aanduiding EUH208 worden weggelaten van het etiket voor de desbetreffende stof."
+          }
+        ],
+        "actor": {
+          "text": "Supplier responsible for mixture labels.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Consult the substance-specific EUH208 omission when labelling under point 2.4 or 2.5.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Not a general omission of sensitiser warnings; read full provisions.",
+          "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "createdAt": "2026-12-26T10:11:36Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
