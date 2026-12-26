@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a2b3eefe53b38df99c639d6f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "3b7e8085dc1fc615ad708b37df197672408a19b6",
+  "startedAt": "2026-12-26T08:24:49Z",
+  "completedAt": "2026-12-26T08:30:37Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+    "lk-c47f390d-5a92-4b74-b7c3-6db941cd3e0c",
+    "lk-c47f390e-5a92-4b74-b7c3-6db941cd3e0d",
+    "lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f",
+    "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+    "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
+    "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9",
+    "lk-d58a4a03-6b93-4c85-a8d4-5ec852de4f02",
+    "lk-d58a4a0f-6b93-4c85-a8d4-5ec852de4f0e",
+    "lk-e69b5b01-7c94-4d96-b9e5-4fd963ef5000"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+      "inputSha256": "2936cb38b267e32b434d034303f7bbee00d1c40f81e43cad306b9eb2ad4baf44",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "explanation": "The record combines two independently amendable consequences of Annex I 3.1.3.2: (a) the acute-toxicity classification of a mixture is based on all applicable exposure routes when relevant data indicate toxicity by more than one route (e1), and (b) the pictogram and signal word follow the most severe hazard category while all applicable hazard statements are used (e2), which is a separate labelling rule.",
+          "proposedCorrection": "Split into two records: one for the multi-route classification basis of mixtures (e1, with the single-route allowance as the non-triggering case), one for selection of pictogram/signal word by the most severe category and use of all applicable hazard statements (e2). Keep successor edges.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "Point 3.1.3.2 opens \"Voor de indeling van mengsels op basis van hun acute toxiciteit\" and so applies only to mixtures; it also states the condition under which a single exposure route suffices (that route followed for all ingredients and no relevant data indicating acute toxicity by more than one route). Title, actor and action omit the mixture scope and the single-route condition, so the record reads as a general rule for substances and mixtures.",
+          "proposedCorrection": "State in title, actor and action that the rule applies to the classification of mixtures for acute toxicity, add the single-route allowance as condition/negative scenario, and cite the opening sentence of 3.1.3.2 as evidence.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Classification is a duty of manufacturers, importers and downstream users (Art. 4(1)); \"supplier\" also covers distributors who need not classify.",
+          "proposedCorrection": "Name the classifier as manufacturer, importer or downstream user classifying a mixture.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-924d622110d8cc3fc69d64a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae97b754e397babd9922e77b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "2936cb38b267e32b434d034303f7bbee00d1c40f81e43cad306b9eb2ad4baf44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quotes match the consolidated text (M2 wording) of 01.07.2026. Split and scope correction needed."
+    },
+    {
+      "propositionId": "lk-c47f390d-5a92-4b74-b7c3-6db941cd3e0c",
+      "inputSha256": "a1441bc43c3d7f9fe6ecb93c43347ab8673e97632daf5257ef3a2b2ee6812929",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09ecdca4e50110c21970af8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfed5fd737d229a8cd0eb885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347eab8a29d66e35e443bd1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EC) No 1907/2006 (REACH) Annex II: not read for this item; the record only refers to it as the SDS format and states no SDS content beyond what 3.1.4.2 says.",
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "a1441bc43c3d7f9fe6ecb93c43347ab8673e97632daf5257ef3a2b2ee6812929",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quote matches 3.1.4.2 (M4) in the consolidated text of 01.07.2026; the condition (classification by more than one route) is in the action. No duplicate found."
+    },
+    {
+      "propositionId": "lk-c47f390e-5a92-4b74-b7c3-6db941cd3e0d",
+      "inputSha256": "0629244c9bd3ff5f37cd2b6b38582c28d46375fc23b8a8139ba05ffb9d0256c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The quoted sentence is in 3.2.2 (classification criteria for substances); for mixtures the corresponding tables (3.2.3) also use \"subcategorie 1A, 1B, 1C of categorie 1\". The record does not say it is the substance criterion.",
+          "proposedCorrection": "Mention that the sentence is the substance criterion of 3.2.2(a), repeated in 3.2.2.1.1.2.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfed5fd737d229a8cd0eb885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347eab8a29d66e35e443bd1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36233dfcfcf3440177e16d5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2feeb3bed86c4ad02a9375ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "0629244c9bd3ff5f37cd2b6b38582c28d46375fc23b8a8139ba05ffb9d0256c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quote matches 3.2.2(a) and 3.2.2.1.1.2. Reference record; no duplicate found."
+    },
+    {
+      "propositionId": "lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f",
+      "inputSha256": "f367e2447467e44eea8a26ee342cc5f1bf106c11dc8511f048c43310e1f87280",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36233dfcfcf3440177e16d5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2feeb3bed86c4ad02a9375ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc72c750215c3aa09ca7d180",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "f367e2447467e44eea8a26ee342cc5f1bf106c11dc8511f048c43310e1f87280",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Both definitions match 3.3.1.1 as replaced by M19 (2019/521) in the consolidated text of 01.07.2026. No duplicate found."
+    },
+    {
+      "propositionId": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+      "inputSha256": "3547893c23d5b1f4e75806105c76f31de3c7f8e51b842570389f01931ea5789d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Article 29(4 bis) (M21) lets the submitter that creates a UFI choose not to put it in the supplementary label information but to indicate it in another way allowed by Annex VIII Part A point 5, and Part A point 5.3 lists those ways (with the other label elements on the inner packaging, on the outer packaging if the inner packaging is too small, on the SDS or the Art. 29(3) copy for unpackaged mixtures, on the SDS for packaged mixtures supplied for use at industrial sites). The record states placement in the supplementary label information as unconditional and lists these derogations only as further reading in limitations, with an empty exceptions array.",
+          "proposedCorrection": "Add an exception citing Art. 29(4 bis) and Annex VIII Part A point 5.3 (or an EXCEPTION_TO edge from the existing record lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3 with its digest) and say that Art. 25(7) applies unless the submitter uses one of those alternatives.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cc939fa2516b7c405892521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "3547893c23d5b1f4e75806105c76f31de3c7f8e51b842570389f01931ea5789d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quote matches Art. 25(7) (M21). Read Art. 29(4 bis) and Annex VIII Part A 5.1-5.3 in the archived consolidated text (passages p-9c820443c607e016e306e9c1, p-9e3dfd11e100fe82dab3ff41). Not a duplicate of lk-ae236b05 (UFI presentation) or lk-b467bd84 (alternative placement)."
+    },
+    {
+      "propositionId": "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
+      "inputSha256": "666044ce9116e6385b50491d26733b047a33288152f4c567c7da96560d30a21c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The condition omits the reference date: the listed provisions apply \"zoals van toepassing op 9 december 2024\". The quote copies the consolidated typo \"op9 december\"; the authentic text of Regulation (EU) 2024/2865 Art. 1 point 35 reads \"op 9 december 2024\".",
+          "proposedCorrection": "Add \"as applicable on 9 December 2024\" to the condition.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84cb9aff4dccf35bf40ed49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "666044ce9116e6385b50491d26733b047a33288152f4c567c7da96560d30a21c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Art. 61(7) matches the authentic Art. 1 point 35 of Regulation (EU) 2024/2865 (archived). Regulation (EU) 2025/2439 (archived, read in full) amends only Art. 2 of 2024/2865 (application dates); it leaves Art. 61(7) unchanged and keeps 1 July 2026 for the points amending the provisions listed in Art. 61(7) (Arts 5, 6, 9, 10, 25(3), 29). The consolidated text of 01.07.2026 does not yet list 2025/2439, which does not affect this record."
+    },
+    {
+      "propositionId": "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9",
+      "inputSha256": "3a31bdd7ea7a1199a8642331eb99375cf994f0cdf1258fdc715e0bbd79ab6618",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "True duplicate: the existing record lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (CLP Annex I 4.4.4.1: PMT and vPvM label elements) states the same rule, mixtures labelled under 4.4.4.1 from 1 May 2026 and mixtures placed on the market before 1 May 2026 not until 1 May 2028, with the same quotes from the same passages (p-7b78ec5238529ccc199054db, p-1ab5be143e9220eee8f5cdea). This record adds no condition or exception beyond it.",
+          "proposedCorrection": "MERGE into lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (keep lk-e69b5b14) and record the replacement edge; keep this record as history.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ab5be143e9220eee8f5cdea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb86ebb53a2fbf949d5983c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dad0d12521d48082e2d49d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "3a31bdd7ea7a1199a8642331eb99375cf994f0cdf1258fdc715e0bbd79ab6618",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Content matches 4.4.4.1 and 4.4.4.3 (M32, Delegated Regulation 2023/707) in the consolidated text of 01.07.2026; the defect is duplication only."
+    },
+    {
+      "propositionId": "lk-d58a4a03-6b93-4c85-a8d4-5ec852de4f02",
+      "inputSha256": "266c31854bdd191f567d442580a3474794d8c4657d379277701ea38a2fe0b556",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68bcdb43a8b64e7b311550e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf4971b1c02682aa25ae24e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995baa8d6423291a42e6ed6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "266c31854bdd191f567d442580a3474794d8c4657d379277701ea38a2fe0b556",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quote matches 3.5.2.3.2. Reference record; workplace risk assessment is correctly left to other law. No duplicate found."
+    },
+    {
+      "propositionId": "lk-d58a4a0f-6b93-4c85-a8d4-5ec852de4f0e",
+      "inputSha256": "86c897c47f94bd769919923e5a62652c48e9bdda0e2d99ac735b46f8eef8c98b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-985ef429ea8d26c519ce31e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dba3a405b9ff10781e7da85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea07afca17f0c50500d3a31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "86c897c47f94bd769919923e5a62652c48e9bdda0e2d99ac735b46f8eef8c98b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quote matches 3.8.4.1 and table 3.8.4 (M4) in the consolidated text of 01.07.2026. No duplicate found."
+    },
+    {
+      "propositionId": "lk-e69b5b01-7c94-4d96-b9e5-4fd963ef5000",
+      "inputSha256": "8adde1f4be4bc68504a32297ed12cd715cf533859b532090e73f33fec9234a9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ed5aebb58b9c497af03b6fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bc7e291cf9ca9767e659e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ddde2d322ae7d5e9a70d0ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than 01.07.2026 (031.001) and any act adopted on proposal COM(2025) 531: not archived; currency after that date is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "8adde1f4be4bc68504a32297ed12cd715cf533859b532090e73f33fec9234a9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is an EU regulation directly applicable in Belgium; the rule binds a construction company only where it acts as the named actor (supplier/classifier/submitter), and otherwise informs how it reads supplier labels and SDS for products used on site.",
+        "blind": true
+      },
+      "notes": "Quote matches 3.9.4.1 and table 3.9.5. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "notes": "Blind initial review; records verified against the archived Dutch consolidated CLP text of 01.07.2026, Regulation (EU) 2024/2865 and Regulation (EU) 2025/2439. Duplicate search over propositions on main."
+}

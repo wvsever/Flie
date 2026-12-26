@@ -1,0 +1,561 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8b90f0e4204092ac15fb0cee",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+  "startedAt": "2026-12-26T08:24:49Z",
+  "completedAt": "2026-12-26T08:30:55Z",
+  "assigned": [
+    "lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83",
+    "lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3",
+    "lk-76ee7029-b10d-4b0e-99bf-51cf3716b11e",
+    "lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44",
+    "lk-bcace21f-f640-44e8-a436-4418fcfca9f9",
+    "lk-c4113cdd-27a2-46a5-bcfd-9057f5a90a69",
+    "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+    "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+    "lk-e8267430-b738-4d73-8885-4a9ba23be7f3",
+    "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83",
+      "inputSha256": "d8d99eaceba9d61ba98f2e36bd7151046551a454d432038aaa503272b6cab60e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d8d99eaceba9d61ba98f2e36bd7151046551a454d432038aaa503272b6cab60e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; a Belgian construction company is bound where it acts in the named supply-chain role (e.g. importer, downstream user or distributor of chemical products).",
+        "blind": true
+      },
+      "notes": "REACH art. 36(1) second sentence verified verbatim in the archived Dutch consolidation of 22 June 2026: actors, recipients (competent authority of the Member State of establishment or ECHA), \"op verzoek onverwijld\" and the without-prejudice clause for Titles II and VI match. The ten-year retention in the first sentence is a separate record (lk-64fa0fb0), so the record is atomic; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3",
+      "inputSha256": "1c5dbaf9e6c514d83581b6e117918864437a2c31d90e1cc84e1ad6a42e85dd03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1c5dbaf9e6c514d83581b6e117918864437a2c31d90e1cc84e1ad6a42e85dd03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; a Belgian construction company is bound where it acts in the named supply-chain role (e.g. importer, downstream user or distributor of chemical products).",
+        "blind": true
+      },
+      "notes": "REACH art. 31(4) verified verbatim: hazardous substances or mixtures offered or sold to the general public with sufficient information need no SDS unless a downstream user or distributor asks. Condition and exception are correctly separated; the limitation correctly keeps art. 31(1) and (3) for professional supply. CLP art. 59(2)(c) record lk-a25f170a is a historical amendment reference, not a duplicate."
+    },
+    {
+      "propositionId": "lk-76ee7029-b10d-4b0e-99bf-51cf3716b11e",
+      "inputSha256": "be7121ab444d733ff0817eb5bf226073d156947a0f2f4600fa779e7aeee9517c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is recorded with status KNOWN and value 2026-06-22, but that is only the date of the archived EUR-Lex consolidation; the note itself says the derogation very probably applied earlier and that the start clause of Regulation (EU) 2025/1988 is not archived. A KNOWN status for an 'at the latest' bound can be read downstream as the actual start date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Record applicationFrom as UNKNOWN (or the schema's bounded form if one exists) with the note that the derogation stood in the text at the latest on 22 June 2026; acquire Regulation (EU) 2025/1988 to settle the start date.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbffb5f457b22c7c3009a9e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580": "78f7c1a4197ef56ece2dba82536b5189006e4ee02adb8d10833e60bacbaf1f77"
+      },
+      "unreadSources": [
+        "Regulation (EU) 2025/1988 as published in the OJ (start clause, recitals): not archived",
+        "Authentic English text of Annex XVII entry 82: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "be7121ab444d733ff0817eb5bf226073d156947a0f2f4600fa779e7aeee9517c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; relevant where a construction company places portable extinguishers with alcohol-resistant PFAS foam on the market.",
+        "blind": false
+      },
+      "notes": "Entry 82(5)(b), 82(1), 82(2), 82(6)(b) and 82(11)(a) verified in the archived consolidation (M83 = Regulation (EU) 2025/1988, corrigendum C15; no later amendment of entry 82 listed). Dates, threshold, place-on-market-only scope and the paragraph 2 limit are correct; the UNKNOWN on a derogation that ends before the paragraph 1 ban is a justified, honestly stated gap. EXCEPTION_TO target lk-03c3850a read and its digest bound. No ACTIVE duplicate: the composite parents lk-2e436e67 and lk-5686ab17 are SPLIT. Not blind: the record text itself reports an earlier LR7 improvement made after review and a split from a parent record, which discloses earlier review conclusions. The law was still verified independently against the archived text."
+    },
+    {
+      "propositionId": "lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44",
+      "inputSha256": "3f7470f4c80b573fe8fb9e32cfd265f45da0383df69cca9d919f5114642a84f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24609967f83c1cfcca4b56ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3f7470f4c80b573fe8fb9e32cfd265f45da0383df69cca9d919f5114642a84f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; a Belgian construction company is bound where it acts in the named supply-chain role (e.g. importer, downstream user or distributor of chemical products).",
+        "blind": true
+      },
+      "notes": "REACH art. 31(3) introduction and point (c) verified verbatim: on the recipient's request, the supplier provides an Annex II SDS for a mixture not classified as hazardous under CLP Titles I and II that contains a substance with a Community occupational exposure limit. Points (a) and (b) are correctly left to other records; no ACTIVE duplicate (lk-a25f1709 is the CLP art. 59(2) amendment reference)."
+    },
+    {
+      "propositionId": "lk-bcace21f-f640-44e8-a436-4418fcfca9f9",
+      "inputSha256": "c0986db1bd2e6f9b7bd6850595acb283f9615315eaab85255426995c93d808fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Condition 3 states a separate statutory duty (Flemish decree of 29 May 2026, art. 72, second paragraph: the distribution network user submits a conformity certificate before a wholly or partly new interior installation is put into use). It is not a condition of the operator rule this record states, has a different actor and legal force, and is already the subject of lk-c9fd8c4d; the limitations already cross-reference it. Carried as a condition it reads as a second rule in this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Remove condition 3 (and, if no longer used, evidence e13 and e14) and keep only the limitation that points to lk-c9fd8c4d for the statutory duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962e07350a19b7e0356da77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881079ad040000010d8aeb2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7632ae0e070b029488ffa23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5c19e3b512669ec3a8a5269",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13646de338eab8b82ed33c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90725dad6a3871a9e893b0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b757d4846db502ea0116646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac9b92b494f580bde582114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20f3de007063811cddb9c42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Fluvius offer and general connection conditions: not archived",
+        "NBN D51-003 and NBN D51-004: paid standards, not archived",
+        "Whether guide version 14-01-21 is still current: not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "c0986db1bd2e6f9b7bd6850595acb283f9615315eaab85255426995c93d808fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operator rule of the Flemish network operator, relevant where a construction company installs or commissions a medium-pressure interior gas installation on the Fluvius network; correctly labelled as not law.",
+        "blind": false
+      },
+      "notes": "Guide wording on the \"Blauwe vlam\" certificate, the Cerga and accredited-inspection routes, documents kept on site and requested at commissioning verified in the archived PDF version 14-01-21; the record keeps it as an operator rule and never as a legal duty. Art. 72 and arts. 76-79 of the decree were read in the archived Justel HTML; the decree has no own entry-into-force article, and the 26 July 2026 date from the Justel header matches the default ten days after publication on 16 July 2026. No ACTIVE duplicate (lk-949a9e54 covers placement, lk-a976bdbe the low-pressure guide). Not blind: the record text reports an earlier \"LR5 improvement 2026-12-26\", which discloses an earlier review conclusion. The guide and decree were still verified independently."
+    },
+    {
+      "propositionId": "lk-c4113cdd-27a2-46a5-bcfd-9057f5a90a69",
+      "inputSha256": "38264db7c3bcda3f12ac0a9c98feebddaa410a22c262ee194993388fb4d8ef4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is recorded with status KNOWN and value 2026-06-22, but that is only the date of the archived EUR-Lex consolidation; the note itself says the derogation very probably applied earlier and the start clause of Regulation (EU) 2025/1988 is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Record applicationFrom as UNKNOWN (or a bounded 'at the latest' form) and acquire Regulation (EU) 2025/1988 to settle the start date.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbffb5f457b22c7c3009a9e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580": "78f7c1a4197ef56ece2dba82536b5189006e4ee02adb8d10833e60bacbaf1f77"
+      },
+      "unreadSources": [
+        "Regulation (EU) 2025/1988 as published in the OJ (start clause, recitals): not archived",
+        "Authentic English text of Annex XVII entry 82: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "38264db7c3bcda3f12ac0a9c98feebddaa410a22c262ee194993388fb4d8ef4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; historically relevant where a construction company placed portable extinguishers with PFAS foam on the market up to 23 October 2026.",
+        "blind": false
+      },
+      "notes": "Entry 82(5)(a) verified: \"tot en met 23 oktober 2026\", so the derogation has ended (exclusive end 2026-10-24 is correct). Scope, threshold, the paragraph 2 limit and the separate use derogation in 6(b) are correctly stated; the UNKNOWN on the gap until the 23 October 2030 ban is justified. EXCEPTION_TO target lk-03c3850a read and its digest bound. No ACTIVE duplicate. Not blind: the record text itself reports an earlier LR7 improvement made after review and a split from a parent record, which discloses earlier review conclusions. The law was still verified independently against the archived text."
+    },
+    {
+      "propositionId": "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+      "inputSha256": "ea2ccfebddf4af5fa6bb17b49b5d3a2593f63af0f3e3d65f240e1e3d7fc4bdaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7525164ddf25a8189a7df9b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82682cb35a04b6fa866b93c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcba70975d1bbe4067e5d859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75f403bf8766fdac31b6d2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4caf5d6600b0e7fe0009b0bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bab6a0adf3ffd3dd9588eeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bbd34437fd40b6eaf4159d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75c638d60c421fae3afddfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b48186828c2f845fabb0e62a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e93fdff5ab50b23d24ec7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a15a9059c4e1af7f0f0083fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Main Article 17(5) list (OJ C 92 of 9.3.2018, p. 139) and entries 7-12 of Implementing Decision (EU) 2019/451: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ea2ccfebddf4af5fa6bb17b49b5d3a2593f63af0f3e3d65f240e1e3d7fc4bdaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; relevant where a construction company manufactures or imports a legacy construction product and draws up its declaration of performance.",
+        "blind": false
+      },
+      "notes": "Art. 17(5) of Regulation 305/2011 (exclusive means from the end of the coexistence period, without prejudice to arts. 36-38) and arts. 94, 95(3), 95(8), 95(9) and 96 of Regulation (EU) 2024/3110 verified; the legacy-only scope, the 8 January 2040 repeal (last day 7 January 2040) and the Decision 2026/284 example dates (EN 1-2:2025 and EN 17235:2024) are correct. The UNKNOWN on entries added after 8 January 2026 and on the unarchived main list is justified. No ACTIVE duplicate: lk-86b9c0c1 is the permission during coexistence and the parent lk-c86f2a19 is SPLIT. Not blind: the record text records a split from a composite parent record, which discloses an earlier atomicity conclusion. The law was still verified independently."
+    },
+    {
+      "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+      "inputSha256": "7362849675e949d47f7186da86cb9ba3df76bdaeb02b9d32d7a66f537378d461",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The Annex IV row assigns P314 to specific target organ toxicity after repeated exposure (section 3.9), categories 1 and 2; the record only says 'relevant repeated-exposure target organ hazards' and its quotation contains only the statement text, so the hazard class and categories are not in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the full Annex IV row and state the hazard class and categories (STOT RE, section 3.9, categories 1 and 2) as a condition.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "CLP places the choice of precautionary statements on the supplier (label); a 'safety professional recording supplier precautionary statements' is not a CLP actor. As a reference record this is not a stated duty, but the wording 'Preserve applicable P314 advice' could be read as one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the record as the Annex IV wording and assignment of P314 for suppliers' labels, and present the Flie use (recording supplier statements) as a limitation, not as an actor duty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b3355eee7dfeec6b5a7846",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7087a1f822f460abb6f42631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b61c16bc80b24b5b2bcc4854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7362849675e949d47f7186da86cb9ba3df76bdaeb02b9d32d7a66f537378d461",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; construction companies receive and use labelled hazardous products whose labels carry P314.",
+        "blind": true
+      },
+      "notes": "P314 wording \"Bij onwel voelen een arts raadplegen.\" and its assignment to STOT RE categories 1 and 2 verified in Annex IV of the archived CLP consolidation of 1 July 2026 (M37 = Regulation (EU) 2024/2865 included; no other occurrence of P314 changes it). Only MINOR points."
+    },
+    {
+      "propositionId": "lk-e8267430-b738-4d73-8885-4a9ba23be7f3",
+      "inputSha256": "28d57fcae64eb90a4a3a14a74db024ba5ed43ff1c992fd70505978a640d67607",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "28d57fcae64eb90a4a3a14a74db024ba5ed43ff1c992fd70505978a640d67607",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; a Belgian construction company is bound where it acts in the named supply-chain role (e.g. importer, downstream user or distributor of chemical products).",
+        "blind": true
+      },
+      "notes": "CLP art. 4(4) verified verbatim in the consolidation of 1 July 2026 (unchanged ▼B text): suppliers ensure that a substance or mixture classified as hazardous is labelled and packaged under Titles III and IV before placing it on the market. Art. 4(5)-(6) (use of upstream classification) are separate records; the limitation keeps exemptions open. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c",
+      "inputSha256": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c104dc3a25c3c7fa91c1b676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3322fd2f0a6771672b0a6645",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; a Belgian construction company is bound where it acts in the named supply-chain role (e.g. importer, downstream user or distributor of chemical products).",
+        "blind": true
+      },
+      "notes": "REACH art. 31(8) verified verbatim: the SDS is provided free of charge on paper or electronically no later than the date of first supply. The updating duty in art. 31(9) is a separate record (lk-f3ed4130); no ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.3
+    }
+  ]
+}
