@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
   "kind": "threshold",
-  "title": "Synergrid G6/02 (04/2005), §§ 5.4-5.8: actions on manual opening of a gas meter by measured leak flow: a new installation stays open only with no leak (any leak: close, seal and if possible lock); after a gas-smell intervention (§ 5.5, also applied to reopening a closed meter and to partly new installations) an installation with the end user or delegate present stays open up to 1 l/10 min, stays open above 1 and up to 2 l/10 min only if the end user commits to repair as soon as possible, and is closed and sealed above 2 l/10 min; with nobody present the meter valve is closed (sealed above 1 l/10 min); without access to the meter and visible installation the supply is interrupted; reopening a closed meter requires the end user or delegate present",
+  "title": "Synergrid G6/02 (04/2005), §§ 5.4-5.8: actions on manual opening of a gas meter by measured leak flow: a new installation stays open only with no leak (any leak: close, seal and if possible lock); after a gas-smell intervention (§ 5.5, also applied to reopening a closed meter and to the whole of a partly new installation, whose new part must show no leak at all) an installation with the end user or delegate present stays open up to 1 l/10 min, stays open above 1 and up to 2 l/10 min only if the end user commits to repair as soon as possible, and is closed and sealed above 2 l/10 min; with nobody present the meter valve is closed (sealed above 1 l/10 min); without access to the meter and visible installation the supply is interrupted; reopening a closed meter requires the end user or delegate present",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -135,6 +135,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "5.8.1 De eindafnemer of zijn afgevaardigde is aanwezig\nDe uitvoerder volgt de in § 5.5.1 opgenomen acties.\n5.8.2 Zowel de eindafnemer als zijn afgevaardigde zijn afwezig\nDe uitvoerder volgt de in § 5.5.2 opgenomen acties."
+    },
+    {
+      "id": "e14",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-71634a99c6cda591ab3512ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het nieuwe gedeelte van de installatie wordt als gasdicht beschouwd wanneer geen lekdebiet wordt\nwaargenomen.( zie § 5.3) Het is enkel mogelijk om de dichtheid van het nieuwe gedeelte te meten indien er\neen kraan staat tussen het bestaande en het nieuwe deel."
+    },
+    {
+      "id": "e15",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-04c73b56961cd00a279b1ae2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De inbreuk wordt ter plaatse vermeld op het verslag van tussenkomst van de uitvoerder; de eindafnemer of zijn\nafgevaardigde ontvangt een kopie en tekent voor ontvangst."
     }
   ],
   "actor": {
@@ -151,16 +171,16 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "Partly new installation: the whole installation (existing + new part) must meet the § 5.5 criteria.",
-      "evidenceIds": ["e11"]
+      "text": "Partly new installation (§ 5.6): the new part counts as tight only when no leak flow at all is observed, which can be measured only if a valve separates it from the existing part; the whole installation (existing and new part) must also meet the § 5.5 criteria.",
+      "evidenceIds": ["e11", "e14"]
     },
     {
       "text": "Reopening a closed meter on an existing installation: the end user or delegate must be present; after DSO works that let air into the installation, the § 5.5.1 or § 5.5.2 actions apply.",
       "evidenceIds": ["e12", "e13"]
     },
     {
-      "text": "When the meter is sealed or repair is required, the end user or delegate receives a copy of the intervention report stating the measures to take and signs it.",
-      "evidenceIds": ["e7"]
+      "text": "The end user or delegate receives a copy of the intervention report: for a new installation with a leak he signs for receipt (§ 5.4); after a gas-smell intervention, when present, he receives a copy stating the measures to take and signs for agreement (§ 5.5.1).",
+      "evidenceIds": ["e15", "e7"]
     }
   ],
   "exceptions": [
@@ -189,6 +209,7 @@
     "Currency not verified: version 04/2005 may have been replaced or supplemented by a later Synergrid edition, by regional gas technical regulations or by the DSOs' own procedures; whether it still applies on 9 December 2026 was not checked.",
     "Extraction: the action tables are extracted line by line; the symbol before '1 l/10 min.' and '2l/10 min.' is a private-use glyph (U+F0A3) that renders as '≤' in the PDF; the table rows were reconstructed from the extracted line order, not visually checked.",
     "Passage p-04c73b56961cd00a279b1ae2 (table 1 and the start of table 2) is a context passage between the assigned passages p-be88ce99dafee85cbc7f0da5 and p-2a5d222d6901ef7fc57122b1. Table 3 is headed 'present' in the Dutch text although it sits under § 5.5.2 (absent); the claim follows the section heading. The French version of G6/02, archived separately as synergrid-g6-02-gas-non-conformity-2005-fr, heads table 3 'si le client final aussi bien que son mandataire sont absents', which supports that reading.",
+    "LR5 improvement 2026-12-26: the zero-leak test for the new part of a partly new installation, the two kinds of signature and the repeal of the 1971 royal decree in Flanders added.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [

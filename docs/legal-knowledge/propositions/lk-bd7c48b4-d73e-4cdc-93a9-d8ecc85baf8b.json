@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bd7c48b4-d73e-4cdc-93a9-d8ecc85baf8b",
+  "kind": "reference",
+  "title": "ORES gas connection regulation (2014), section VII.d: a URD that has works or services carried out by a third party in the building, or employs staff there, is presumed to master and fully respect the safety rules and standards that apply to its installations; the GRD cannot hold it harmless against the resulting liabilities",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a110145de52ddc9ede9dce86",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’attention de l’URD faisant exécuter des travaux ou prestations de service par un tiers dans\nl’immeuble concerné ou qui est employeur et a du personnel dans l’immeuble concerné, est attirée"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-4276deaaa47d68c54e39d02e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "sur le fait qu’il est supposé, en sa qualité d’employeur ainsi que en sa qualité d’utilisateur\nprofessionnel, maîtriser et respecter totalement les règles de sécurité et les normes qui sont\nd’application dans ses installations. Le GRD ne pourra garantir l’URD contre les responsabilités qu’il\nendosse en ne respectant pas ces règles et normes"
+    }
+  ],
+  "actor": {
+    "text": "A URD that has works or services carried out by a third party in the building, or that is an employer with staff there.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Is presumed, as employer and professional user, to master and fully respect the safety rules and standards that apply to its installations.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The GRD cannot hold the URD harmless against the liabilities it incurs by not respecting those rules and standards.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
+    "The text draws the attention of the URD to this presumption; it creates no separate safety rule.",
+    "Split on 26 December 2026 from lk-e63a63de-5bc3-4883-a696-9ab7dc586b16; this record states only the presumption of section VII.d.",
+    "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-e63a63de-5bc3-4883-a696-9ab7dc586b16",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the presumption of section VII.d."
+    }
+  ]
+}

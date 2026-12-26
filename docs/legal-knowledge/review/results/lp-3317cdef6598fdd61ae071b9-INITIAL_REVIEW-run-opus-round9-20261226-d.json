@@ -1,0 +1,1996 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3317cdef6598fdd61ae071b9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:37:13Z",
+  "completedAt": "2026-12-26T05:42:21Z",
+  "assigned": [
+    "lk-c34917c0-a8cb-4672-87db-137564bc8555",
+    "lk-db01a635-bcf5-43d6-a14c-595d5dd70379",
+    "lk-a835d4a0-8022-449a-8ed9-a467a392c8ca",
+    "lk-e58ef1b7-59c4-48b3-a891-3065cdbde058",
+    "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
+    "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+    "lk-37ef2efb-d153-4bfa-93cb-4daf235fb4b7",
+    "lk-a976bdbe-0508-4601-9c79-0a623fb638e2",
+    "lk-9e8fe3f5-ff6b-4ee9-8d6b-c04394221414",
+    "lk-9374de91-950d-4e0a-8011-c436338082de",
+    "lk-bcace21f-f640-44e8-a436-4418fcfca9f9",
+    "lk-acec67a1-9522-4b24-8573-5fab8733978b",
+    "lk-886fc37c-44b9-42e0-9944-c8a66a2322d5",
+    "lk-949a9e54-3cf3-4107-8e81-fb83626c8446",
+    "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+    "lk-e8d19deb-d1e5-42cc-912d-831f6cfbd5c3",
+    "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+    "lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad",
+    "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
+    "lk-dff8efba-79ac-4d6b-90a5-7e34f67352e4",
+    "lk-d0cbbc94-2397-445c-b3b8-9ac36f5e5092",
+    "lk-c18661db-57a2-49bc-84e4-34b90afe2f1f",
+    "lk-e63a63de-5bc3-4883-a696-9ab7dc586b16",
+    "lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558",
+    "lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf",
+    "lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2",
+    "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
+    "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+    "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
+    "lk-73f26f21-e7e8-4d39-b795-82b525c9b610",
+    "lk-83bb631a-c2fb-4d06-a552-220752360fa6",
+    "lk-d9564b8e-def1-4d94-ac51-f752340078f6",
+    "lk-8048af7e-84a6-422e-a985-5b58118d15f9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c34917c0-a8cb-4672-87db-137564bc8555",
+      "inputSha256": "747aafce61e8aacd6ca536ce7493d783677c220d184617fa37e1c3c38058223f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Article 3(17) defines actors in the supply chain as manufacturers, importers and downstream users, so distributors are not actors. The last sentence of article 34 (cited passage p-db1344ddf3a428cd05580779) gives distributors their own duty to pass the information on to the previous actor or distributor. The record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: distributors, who are not \"actors\" under article 3(17), must pass this information on to the previous actor or distributor (last sentence of article 34).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d551cd1f36c9232f749b1a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db1344ddf3a428cd05580779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "747aafce61e8aacd6ca536ce7493d783677c220d184617fa37e1c3c38058223f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that uses substances or mixtures professionally is a downstream user and so an actor who must report new hazard information upstream; not triggered without new information.",
+        "blind": true
+      },
+      "notes": "Read against the archived source and neighbouring provisions."
+    },
+    {
+      "propositionId": "lk-db01a635-bcf5-43d6-a14c-595d5dd70379",
+      "inputSha256": "8d217928e6009c7fabd67e81579668800b5ad22e2a50cdd4cfc92c8ca4714202",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Article 3(17) defines actors in the supply chain as manufacturers, importers and downstream users, so distributors are not actors. The last sentence of article 34 (cited passage p-db1344ddf3a428cd05580779) gives distributors their own duty to pass the information on to the previous actor or distributor. The record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: distributors, who are not \"actors\" under article 3(17), must pass this information on to the previous actor or distributor (last sentence of article 34).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d551cd1f36c9232f749b1a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db1344ddf3a428cd05580779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d217928e6009c7fabd67e81579668800b5ad22e2a50cdd4cfc92c8ca4714202",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that receives safety data sheets as downstream user must report information casting doubt on their risk measures; not triggered for a use that is not an identified use.",
+        "blind": true
+      },
+      "notes": "Read against the archived source and neighbouring provisions."
+    },
+    {
+      "propositionId": "lk-a835d4a0-8022-449a-8ed9-a467a392c8ca",
+      "inputSha256": "fa61368b004574b3314ecb34e912e4f71f861bc23736766d100dfdbdd2ac8d76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The condition only names paragraphs 3 and 6. Their content is material: paragraph 3 disapplies paragraph 2 where exposure during normal or reasonably foreseeable use, disposal included, can be excluded (appropriate instructions must then be given), and paragraph 6 where the substance is already registered for that use. Paragraph 7 makes the duty apply six months after identification. Separate records exist for these (lk-f9d028f2, lk-2f648a0d, lk-4e5672d3) but no relationship links them; not raised as MAJOR because the record says it is subject to both paragraphs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State both exceptions and the six-month start in one line each, or add EXCEPTION_TO/DEPENDS_ON relationships to the existing records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7582e3a5f0b19f479ab1267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc516afe4f7de7e76e72c52f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a550ce8357f434ea2b89d1fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fa61368b004574b3314ecb34e912e4f71f861bc23736766d100dfdbdd2ac8d76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it itself produces articles or imports them into the EU above both thresholds; a contractor buying from an EU supplier is not covered.",
+        "blind": true
+      },
+      "notes": "Read against the archived source and neighbouring provisions."
+    },
+    {
+      "propositionId": "lk-e58ef1b7-59c4-48b3-a891-3065cdbde058",
+      "inputSha256": "c09d13f401a5bc176d7431e7bdcc5c0446e284e9844360147b45fe30d1269b52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Article 1(3) states the principle on which the Regulation is based. The action and the first limitation say so, but the kind is \"obligation\", which would list it among operative duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to \"reference\".",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f070bc3fd2a4b154040dcb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7d0ff5a24ec10770444ee74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c09d13f401a5bc176d7431e7bdcc5c0446e284e9844360147b45fe30d1269b52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using substances professionally is a downstream user addressed by the principle; it creates no separate duty.",
+        "blind": true
+      },
+      "notes": "Read against the archived source and neighbouring provisions."
+    },
+    {
+      "propositionId": "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
+      "inputSha256": "6a408502959a4802dbbfa8607b938c5381123b312f0ee7b4f68aed2fcb19d3f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 3 limits the decree to new installations and to extensions and complete relocations over more than 100 m, and lets repairs, smaller adaptations and repair-like replacements follow either this decree or the rules in force when the installation was built. The record states only the article 78 case. lk-3815d626 records article 3 but is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the article 3 scope and the option for repairs and small adaptations, or link lk-3815d626 as a dependency.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9ea9a782005994d20d4867a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-214bc29bacd39da90b1cfae4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09cc3e996c01b1ccd90210a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fe775b0cd9732b29a3125f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3bff387588df5961ecfb7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966b31c11fef46ab03b7c58d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "special technical provisions (bijzondere technische bepalingen) under art. 75 of the decree of 29 May 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "6a408502959a4802dbbfa8607b938c5381123b312f0ee7b4f68aed2fcb19d3f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns contractors that lay or connect gas distribution pipes in Flanders for the network operator; not the indoor installation after the meter.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Fable against the saved texts\"; that gives no verdict on this digest and was not relied on."
+    },
+    {
+      "propositionId": "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+      "inputSha256": "241bcd03a00f04224b8a8d4e556322a8d6c361c77f795e1cfa02fe24214702e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The condition refers to \"the scope of art. 3\" without saying that extensions and relocations count only above 100 m and that repairs, smaller adaptations and repair-like replacements may follow the rules in force when the installation was built (context passage p-42ee725443127d536fc8cda7).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State this option, or link lk-3815d626 as a dependency.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the pressure categories were not checked, but article 2, 23 of the archived decree defines medium pressure category C: maximum operating pressure above 5 bar and not above 16 bar. A reader needs this to choose between 60 and 80 cm.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the definition to the quantities and drop the unchecked statement.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44b80f13faea945b7dd48227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a718193bf9291b4549621cc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de30bf068699ea96e66a910",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27e7678ad765cd40414439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fe775b0cd9732b29a3125f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3bff387588df5961ecfb7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966b31c11fef46ab03b7c58d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3187a5fd66c3e8481d8a15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "special technical provisions (bijzondere technische bepalingen) under art. 75 of the decree of 29 May 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "241bcd03a00f04224b8a8d4e556322a8d6c361c77f795e1cfa02fe24214702e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns contractors that lay gas distribution pipes in Flanders; existing pipes outside article 78 are not covered by article 14.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Fable against the saved texts\"; that gives no verdict on this digest and was not relied on. A limitation also mentions an earlier \"second reading\"; no verdict was visible."
+    },
+    {
+      "propositionId": "lk-37ef2efb-d153-4bfa-93cb-4daf235fb4b7",
+      "inputSha256": "f5bd83d559145b942340cabd88e5339fa16236e2a0e88686f52aa728daff6330",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The guide says \"Vermijd\" (avoid) non-explosion-proof devices within one metre. The title and the quantity turn this into an absolute \"no\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Write \"avoid ... within one metre\".",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives placement against the building line without the allowed deviation that the conditions mention, and omits the check whether the location changed since the offer (then contact the account manager at once).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add \"unless the offer allows a deviation\" and the changed-location step.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f2d25355504673784609f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c5478cbcb2f77156d33aa3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f61e371deb578d5a5e723b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb44dabb46e55883051b817",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions for construction and connection works (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "f5bd83d559145b942340cabd88e5339fa16236e2a0e88686f52aa728daff6330",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor preparing a site for a Fluvius high-capacity low-pressure connection with an outdoor meter box does this for the customer; not for other networks or indoor meters.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-a976bdbe-0508-4601-9c79-0a623fb638e2",
+      "inputSha256": "985a70f28c5c47d229b138bb7d473b3c8bcab9efc22287b7b0fed1fbd9530de4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The statutory duty of article 72 of the decree of 29 May 2026 sits as a condition in a record that calls itself an operator rule and says it must never be presented as a legal duty. No separate record for article 72 was found.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Create a separate record for article 72 (network user submits the conformity certificate before first use) and link it here.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cb44dabb46e55883051b817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c499537049dcf1d921dd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce8eb64ade7f8800702ee708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a03144278401e0699d291d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88d7be7450c4599dcba8c2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b473ea0733b917b8856901f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90725dad6a3871a9e893b0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13646de338eab8b82ed33c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b757d4846db502ea0116646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac9b92b494f580bde582114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20f3de007063811cddb9c42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions for construction and connection works (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)",
+        "NBN D51-003 and NBN D51-004"
+      ],
+      "attestation": {
+        "propositionSha256": "985a70f28c5c47d229b138bb7d473b3c8bcab9efc22287b7b0fed1fbd9530de4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or gas installer building an interior installation for a Fluvius low-pressure connection needs these documents; an unchanged existing installation is outside article 72, second paragraph.",
+        "blind": true
+      },
+      "notes": "A limitation also mentions an earlier \"second reading\"; no verdict was visible. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-9e8fe3f5-ff6b-4ee9-8d6b-c04394221414",
+      "inputSha256": "4264de64a50a5bf828f9ba19f193d47e44ae8532dbbf9cae9e841c8b6f57454b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The guide says Fluvius \"kan\" make the connection where the interior installation was laid before the meter box was placed. \"Makes the connection itself\" reads as a commitment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Write \"Fluvius can make the connection itself only where ...\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2c499537049dcf1d921dd83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8eb64ade7f8800702ee708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a03144278401e0699d291d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d7be7450c4599dcba8c2b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions for construction and connection works (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "4264de64a50a5bf828f9ba19f193d47e44ae8532dbbf9cae9e841c8b6f57454b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor doing the private-land part of a Fluvius low-pressure connection carries out these steps for the customer; work on public land is for Fluvius.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-9374de91-950d-4e0a-8011-c436338082de",
+      "inputSha256": "3f6b7e2fe2ffa877b49f9e5d7f802c141654d70ede48b4bc5e98750ed9bf48e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says all is done \"before the agreed execution term\". The guide says before the end of that term, as the timing claim correctly does, and says it only of the site preparation, not of the documents of step 1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Write \"the site preparation is finished before the end of the agreed execution term\".",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cb3e592e77869bf262e3231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac28958d54b051972c346f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d42f8ffd6c4b8447242b6f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5b6bdd6c8e7429e0ff024c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f6b7e2fe2ffa877b49f9e5d7f802c141654d70ede48b4bc5e98750ed9bf48e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor preparing the location of a customer cabin for a Fluvius medium-pressure connection does this for the customer; not for low-pressure connections.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-bcace21f-f640-44e8-a436-4418fcfca9f9",
+      "inputSha256": "c0926f249503e0da9570fd872b26c62fa6c01e6f240b65d67dae45438f3ae7f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The statutory duty of article 72 of the decree of 29 May 2026 sits as a condition in a record that calls itself an operator rule and says it must never be presented as a legal duty. No separate record for article 72 was found.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Create a separate record for article 72 (network user submits the conformity certificate before first use) and link it here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "\"Stuur deze documenten nooit op\" forbids sending them in at all; \"never sent by post\" is narrower and suggests that e-mail is allowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write \"never sent in\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962e07350a19b7e0356da77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881079ad040000010d8aeb2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7632ae0e070b029488ffa23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5c19e3b512669ec3a8a5269",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90725dad6a3871a9e893b0e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13646de338eab8b82ed33c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b757d4846db502ea0116646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac9b92b494f580bde582114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20f3de007063811cddb9c42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)",
+        "NBN D51-003 and NBN D51-004"
+      ],
+      "attestation": {
+        "propositionSha256": "c0926f249503e0da9570fd872b26c62fa6c01e6f240b65d67dae45438f3ae7f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A gas installer or contractor delivering an interior installation behind a Fluvius medium-pressure cabin must complete or obtain these documents.",
+        "blind": true
+      },
+      "notes": "A limitation also mentions an earlier \"second reading\"; no verdict was visible. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-acec67a1-9522-4b24-8573-5fab8733978b",
+      "inputSha256": "ff08cba7315116029a947cd1718e81160292b12828639eb22cbb4794784df8d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The guide says \"Vermijd\" (avoid) non-explosion-proof devices within one metre. The title and the quantity turn this into an absolute \"no\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write \"avoid ... within one metre\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac28958d54b051972c346f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d42f8ffd6c4b8447242b6f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5b6bdd6c8e7429e0ff024c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)",
+        "Royal decree of 21 September 1988 on works near transport pipelines (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "ff08cba7315116029a947cd1718e81160292b12828639eb22cbb4794784df8d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor siting a customer cabin for a Fluvius medium-pressure connection helps the customer with this risk analysis; not for low-pressure meter boxes.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-886fc37c-44b9-42e0-9944-c8a66a2322d5",
+      "inputSha256": "6e57c69a94c3b4fc0180443ce975f5c961c3b25a724d90b885cd12c634875bb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins a prohibition after placement (ground post and pipe direction), finishing work on private land, presence on the execution date and the commissioning requirements. All concern the same customer in one step of an operator guide, so nothing is misread, but the prohibition is separate from the commissioning requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Consider a separate record of kind prohibition for the ground post.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8962e07350a19b7e0356da77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881079ad040000010d8aeb2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7632ae0e070b029488ffa23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5c19e3b512669ec3a8a5269",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "6e57c69a94c3b4fc0180443ce975f5c961c3b25a724d90b885cd12c634875bb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Groundworks or an installer near a placed Fluvius cabin must leave the ground post unchanged, and commissioning depends on the listed documents; not for installations without a customer cabin.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-949a9e54-3cf3-4107-8e81-fb83626c8446",
+      "inputSha256": "1b544c366e6aef8912fbb0f7b1ef00a13f0e6bd83fe63ca57e2b232bbd531a97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation about the conformity certificate under article 72 does not belong to a claim of this record, which has no certificate claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Remove it, or link the record that has the certificate claim.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5b6bdd6c8e7429e0ff024c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962e07350a19b7e0356da77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fluvius offer and general conditions (Algemene Voorwaarden voor Aanleg- en Aansluitingswerken)",
+        "the edition currently applied by the network operator (not archived or not established)",
+        "NBN D51-003 and NBN D51-004"
+      ],
+      "attestation": {
+        "propositionSha256": "1b544c366e6aef8912fbb0f7b1ef00a13f0e6bd83fe63ca57e2b232bbd531a97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An installer building the interior installation behind a Fluvius medium-pressure cabin must provide the buffer volume; not required by this guide on low pressure.",
+        "blind": true
+      },
+      "notes": "A limitation also mentions an earlier \"second reading\"; no verdict was visible. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+      "inputSha256": "b1d44fce43d3f4037b5d93d10966953b75e3e7c0ae5b14295af62bad13cfee2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Section IV.i also obliges the URD to inform the GRD as soon as possible of any change in the offtake or injection characteristics of its installations or any other relevant fact (second paragraph, in cited passage p-1477f30d22ccc14c50cab5a0). This is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this duty with its timing \"dans les plus brefs délais\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "That the GRD is not liable without the information is a consequence, not an exception to the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move it to the conditions as a consequence.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98082d1ca5e5346e73a17eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a744600f7d05cd998042faa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "b1d44fce43d3f4037b5d93d10966953b75e3e7c0ae5b14295af62bad13cfee2a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor whose renovation changes the gas appliances of an ORES customer acts for the URD; adaptations that affect neither connection nor offtake need no report of changes.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-e8d19deb-d1e5-42cc-912d-831f6cfbd5c3",
+      "inputSha256": "7eb14f21150d7f0c0e9be24017f9c062e5da30e9a40bd95e93ad32934dc6ddd3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 98, § 3 (p-be827efa44a5df5c853cedc6) obliges the installer (\"l'installateur est tenu de fournir au GRD une attestation\"), meaning the person who built the installation, to give the GRD the certificate for a new installation or part of one, with the same declaration, diagram, on-site validation and exemption for a habilitated installer. The record says that the duty is the URD's, that these are \"not legislation\", and that \"the duties fall on the client unless the contract transfers them\". For a contractor building the installation that is wrong under the text that prevails over the ORES regulation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Lead with R.T. Gaz art. 98, §§ 1-3: the installer supplies the certificate to the GRD, the GRD checks tightness at meter opening (§ 2). Then state the ORES term that the URD must supply it, and limit the limitation on the client's duties accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)",
+        "NBN D51-003 and NBN D51-004"
+      ],
+      "attestation": {
+        "propositionSha256": "7eb14f21150d7f0c0e9be24017f9c062e5da30e9a40bd95e93ad32934dc6ddd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or installer that builds or partly renovates a gas installation connected to the ORES network must supply the certificate; an installation left unchanged needs none.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+      "inputSha256": "2042f5a9f78b2992c988d5176cc973c930cc4fd158a8a3756a8307a1618b4d3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says \"Détenteur d'accès\" is not defined in the archived text. The ORES regulation refers for its terms to the R.T. Gaz, whose archived text introduces the access contract as concluded between the GRD and \"un URD ou son fournisseur, dénommé le détenteur d'accès\". The access holder can therefore be the supplier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace the statement by this definition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "R.T. Gaz art. 131 allows suspension for unpaid amounts after formal notice only without prejudice to the public-service obligations for residential end customers. The record does not mention this for interruption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that public-service obligations for residential customers remain applicable.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6279b2075517bd38bc0e74f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)",
+        "Act of 2 August 2002 on late payment in commercial transactions (not read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "2042f5a9f78b2992c988d5176cc973c930cc4fd158a8a3756a8307a1618b4d3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it is itself the invoiced network user, for example for its depot; not where the client is invoiced.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established. Not split: one section or subject and one network user, with the claims kept apart."
+    },
+    {
+      "propositionId": "lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad",
+      "inputSha256": "ecdad42b9bbce4a8e6c09a64ae07fe01868f5b13c03cd6858e2fac05d04f58c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 100, §§ 1, 4 and 5 (p-f443b0cd4173d649f7cbee85 for § 5) gives a different sequence where a non-conforming installation causes damage or nuisance to the GRD's or other users' installations: the GRD sets a period, then sends a registered formal notice, and may interrupt access only if the adaptations are not made ten working days after notification. The record states without qualification that the GRD may disconnect within fourteen working days after sending the notice and at once for network disturbance. The R.T. Gaz prevails in a conflict, and the record does not show that this one exists; lk-c1b77fef records arts. 99-100 but is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition: where the non-conformity causes damage or nuisance, R.T. Gaz art. 100, §§ 4-5 prevails (interruption only ten working days after notification of the registered notice, subject to the emergency rules). Link lk-c1b77fef.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "\"Sans délai préalable\" means without a prior period. \"Without prior notice\" says more than the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Write \"immediately, without a prior period\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13cc891a98fd29f5359b73ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388df628274d6eee5a393b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-949e43d6201a99e054e98adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a32d53d3926363ec8b9cebb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "ecdad42b9bbce4a8e6c09a64ae07fe01868f5b13c03cd6858e2fac05d04f58c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a construction company as network user for its own premises, or when it is engaged to make a client installation conform; conforming installations are not affected.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
+      "inputSha256": "ca4fd1e771ec584af2a477973ae31df7084742d22e4a1779f8865c7138368fcb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action reserves network valves and taps to \"the GRD or its agent\". Section VIII.a reserves them to the GRD alone (\"Le GRD peut seul\"); the agent is mentioned only for opening and reopening meters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Separate the two: network valves by the GRD only; first opening and reopening of a sealed meter by the GRD or its agent.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Section VIII.a also obliges the URD to cooperate in the reconnection by giving the GRD immediate access at its first request, and requires manoeuvres at the URD's request to be planned in time with the GRD. Neither is mentioned. The record also does not say that R.T. Gaz art. 55 makes most of these rules binding (lk-5161040a).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e7"],
+          "proposedCorrection": "Add both points and link the art. 55 record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "For the named actor the record is a prohibition with exceptions, not an obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Change kind to \"prohibition\".",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a110145de52ddc9ede9dce86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4276deaaa47d68c54e39d02e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45609e31677f25db33cc06f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da55b381e591320d46b5d46b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca4fd1e771ec584af2a477973ae31df7084742d22e4a1779f8865c7138368fcb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An installer or contractor working on an ORES-connected gas installation may not open the meter or network valves; working on the pipes after the meter is not covered.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-dff8efba-79ac-4d6b-90a5-7e34f67352e4",
+      "inputSha256": "35a5ad651677cd49ef0fe4b557e5d9d226ec4ff5eefb29f5bf79d7ded0fd04c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2016/426 on appliances burning gaseous fuels",
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "35a5ad651677cd49ef0fe4b557e5d9d226ec4ff5eefb29f5bf79d7ded0fd04c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An installer that places a natural-gas appliance on the ORES network must use a marked appliance; other heating appliances are not covered.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-d0cbbc94-2397-445c-b3b8-9ac36f5e5092",
+      "inputSha256": "38e3048a98b899f0958501ed5cc5fb6cd05266c3669d06521d7573f1512fcd0f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a744600f7d05cd998042faa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "38e3048a98b899f0958501ed5cc5fb6cd05266c3669d06521d7573f1512fcd0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to an installer planning tests that may affect the network; a test on an isolated internal pipe without such an effect is not covered.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established. Not split: one section or subject and one network user, with the claims kept apart."
+    },
+    {
+      "propositionId": "lk-c18661db-57a2-49bc-84e4-34b90afe2f1f",
+      "inputSha256": "b59c2025dbb471d02354889723689f74df6b61a60e39ff29ce82ceaf22f84ae3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3ee0e98ea41356759290dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef5aa11c6640f69a9f27e498",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "b59c2025dbb471d02354889723689f74df6b61a60e39ff29ce82ceaf22f84ae3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sets the scope in which a contractor meets the ORES rules in Wallonia; connections of 250 m³(n)/h or more are not covered.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-e63a63de-5bc3-4883-a696-9ab7dc586b16",
+      "inputSha256": "e00d923e8b49b9ae333b2d7f742829dded464e26fa57bb008726db92569bf5e5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two rules with different actors and triggers are joined. Section VII.d draws the attention of any URD that has works done by a third party or employs staff in the building. Section VIII.c obliges only a non-residential URD above 25 m³(n)/h to issue a work authorisation to whoever maintains the equipment. The actor and action fields give both groups both rules, so \"any URD that has a third party work in the building\" seems to have to issue an authorisation. The actor also omits the URD that only employs staff there.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split: (1) section VIII.c, obligation, non-residential URD above 25 m³(n)/h issues a work authorisation to whoever maintains the equipment; (2) section VII.d, reference, a URD that has work done by third parties or employs staff in the building is presumed to master and respect the safety rules, and the GRD gives no indemnity.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4f9d213f525a2f28f6af140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a110145de52ddc9ede9dce86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4276deaaa47d68c54e39d02e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45609e31677f25db33cc06f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da55b381e591320d46b5d46b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "e00d923e8b49b9ae333b2d7f742829dded464e26fa57bb008726db92569bf5e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is concerned as non-residential network user for its own depot, and as the party that maintains a client installation; a residential client issues no such authorisation.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558",
+      "inputSha256": "9127a38455ddeb3e5cb1d731cfaba3ca4619c9a7b9a99021cbd5064da87d1502",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The ban on interconnecting installations and the duty to end a network disturbance have different triggers; the actors and texts are kept apart, so this is not misleading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Consider separate records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the six-month period is \"suspended\" by a permit application, the timing claim says \"interrupted\" as the source does (\"interrompu\"). The two can have different effects on the time already elapsed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Use \"interrupted\" in the title too.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "9127a38455ddeb3e5cb1d731cfaba3ca4619c9a7b9a99021cbd5064da87d1502",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An installer must not interconnect installations on separate connections, and may be engaged to end a disturbance; installations on one connection without disturbance are not affected.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf",
+      "inputSha256": "2a1661aa166da860ae7510f23400dfed605bc99bf9cc959c0961b619b1ec23a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 129, § 2 (p-69e86ebe5e0fdf1ca6acf514) binds the GRD to announce a planned interruption at least five working days ahead to all network users and suppliers concerned, except only in an emergency. The ORES text adds \"circonstances imprévisibles\" as a second exception. Art. 130 likewise makes the ten-working-day statement binding. The record presents the wider exception as operative and the whole as \"not legislation\", while the prevailing text has a narrower exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State the binding rule of R.T. Gaz arts. 129-130 first (exception: emergency as defined there; also suppliers informed), then the ORES term with its extra exception, noting that the R.T. Gaz prevails.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0f4a23340793d413e2bf6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6957ddf5d6c1d98864cefa6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd66060e7b8de78a6274b179",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ORES connection regulation version in force on 26 December 2026 (not established)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a1661aa166da860ae7510f23400dfed605bc99bf9cc959c0961b619b1ec23a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns construction work that depends on gas supply on an ORES connection, for which a planned interruption is announced; an emergency interruption needs no such notice.",
+        "blind": true
+      },
+      "notes": "The record's own limitations say it was \"reviewed by Opus against the saved texts\"; that gives no verdict on this digest and was not relied on. Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2",
+      "inputSha256": "2429d6b454a84e8919f0bef1ba27934b1a53a285e56797d11deac3fb0ed15927",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "That the location is final and later moves are charged is not timing, and the prohibited places are listed as exceptions although they are prohibitions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e11"],
+          "proposedCorrection": "Move both to the conditions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ba2333255114f5a928d94c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5da4925239df7309a251fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d1e49c4e937c5a3093eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["current version of the ORES sheet (not established)"],
+      "attestation": {
+        "propositionSha256": "2429d6b454a84e8919f0bef1ba27934b1a53a285e56797d11deac3fb0ed15927",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor building or renovating a meter place for an ORES indoor gas meter in Wallonia must meet these conditions; rooms for ten or more meters follow sheet G-04.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established. Not split: one section or subject and one network user, with the claims kept apart. The 25 m rule checked on the rendered PDF page."
+    },
+    {
+      "propositionId": "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
+      "inputSha256": "525d78475d10b3dad3a67d727fa667b047670bf99abca7ecf3ebf5d584532118",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 98, § 3 (p-be827efa44a5df5c853cedc6) says the GRD will not ask for validation by an approved inspection body where a habilitated installer did the work, and section III.c.3 of the ORES regulation says the same for CERGA installers. The record gives validation by an inspection body as a requirement for every internal installation. The sheet indeed names no exception, but the prevailing text has one, so a habilitated installer would be told to obtain an unnecessary inspection.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add an exception: under R.T. Gaz art. 98, § 3 and ORES regulation III.c.3 no validation by an inspection body is required where a habilitated (CERGA) installer did the work; note that the sheet itself does not mention this.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ba2333255114f5a928d94c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5da4925239df7309a251fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d1e49c4e937c5a3093eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e7d9c041144e15f39a1db1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "current version of the ORES sheet (not established)",
+        "standards for internal gas installations referred to by the sheet"
+      ],
+      "attestation": {
+        "propositionSha256": "525d78475d10b3dad3a67d727fa667b047670bf99abca7ecf3ebf5d584532118",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An installer or contractor preparing an ORES indoor meter place must provide these dimensions and distances; not for outdoor cabinets at the boundary.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+      "inputSha256": "a294846e51e58135f35e02ed47a85d56191467cb39f2cc9cf975c5e4f60cfb56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 98, § 3 (p-be827efa44a5df5c853cedc6) says the GRD will not ask for validation by an approved inspection body where a habilitated installer did the work, and section III.c.3 of the ORES regulation says the same for CERGA installers. The record gives validation by an inspection body as a requirement for every internal installation. The sheet indeed names no exception, but the prevailing text has one, so a habilitated installer would be told to obtain an unnecessary inspection.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add an exception: under R.T. Gaz art. 98, § 3 and ORES regulation III.c.3 no validation by an inspection body is required where a habilitated (CERGA) installer did the work; note that the sheet itself does not mention this.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The sheet ends the list of appliances with \"etc.\", so it is not exhaustive; the record gives a closed list. It also omits that for meter types other than G4 and G6 the end of the installation is agreed with ORES.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Write \"such as\" and add the other meter types.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "current version of the ORES sheet (not established)",
+        "standards for internal gas installations referred to by the sheet"
+      ],
+      "attestation": {
+        "propositionSha256": "a294846e51e58135f35e02ed47a85d56191467cb39f2cc9cf975c5e4f60cfb56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A developer or contractor building a meter room for at least ten separately metered dwellings or shops on the ORES network is covered; smaller buildings follow sheet G-02.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
+      "inputSha256": "d2d9332ba12aca840952c0ecf01ec371003452aa03f9d498aaa116dc70db1e8b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "For a partly new installation § 5.6 (cited passage p-71634a99c6cda591ab3512ae) sets two tests: the new part is tight only when no leak flow at all is observed (measurable only if there is a valve between the existing and the new part), and the whole installation must meet § 5.5. The record gives only the second. An installer extending an installation would conclude that a leak of up to 1 l/10 min in his new part is acceptable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add: the new part counts as tight only with zero measured leak flow, which can be measured only if a valve separates it from the existing part; the whole installation must also meet § 5.5. Adjust the title.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "In § 5.5.1 the end user or delegate present always receives a copy of the report and signs it for agreement, not only when the meter is sealed or repair is required; for a new installation with a leak he signs for receipt (§ 5.4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Drop the restriction and distinguish the two signatures.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be88ce99dafee85cbc7f0da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04c73b56961cd00a279b1ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5d222d6901ef7fc57122b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80480d8c258f8736224df8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71634a99c6cda591ab3512ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3613b00fa08e0194093fc2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["any later Synergrid edition of G6/02 (not archived)"],
+      "attestation": {
+        "propositionSha256": "d2d9332ba12aca840952c0ecf01ec371003452aa03f9d498aaa116dc70db1e8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A gas installer or contractor must expect this check when a meter is opened after its work; the check itself is done by the operator's agent.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established. Table 2 checked against the rendered PDF page; table 3 against the archived French version."
+    },
+    {
+      "propositionId": "lk-73f26f21-e7e8-4d39-b795-82b525c9b610",
+      "inputSha256": "9a674639ecef62acf0d38925bf2ecffbd757e2f56e4102003a908b98bb6c98d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1d17bea857e31e6afae456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4462ad511af91de7850f27a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4039d044ce83b72872e5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eacf5d5bd19ccc041968e7ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd1a67ac8c9df625179a948c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["any later Synergrid edition of G6/02 (not archived)"],
+      "attestation": {
+        "propositionSha256": "9a674639ecef62acf0d38925bf2ecffbd757e2f56e4102003a908b98bb6c98d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that builds or changes internal gas piping hands over this certificate when the meter must be opened; appliance work without meter opening is not covered.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-83bb631a-c2fb-4d06-a552-220752360fa6",
+      "inputSha256": "835d75216bdf6aee3b5ed55c081033111a5b05a50a40ca205bd8400a0285ad9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ded671ae58e773811d7f75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1d17bea857e31e6afae456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4462ad511af91de7850f27a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4039d044ce83b72872e5d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["any later Synergrid edition of G6/02 (not archived)"],
+      "attestation": {
+        "propositionSha256": "835d75216bdf6aee3b5ed55c081033111a5b05a50a40ca205bd8400a0285ad9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines when the G6/02 procedure meets the work of a gas installer or contractor; installations for other gases than natural gas are not covered.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-d9564b8e-def1-4d94-ac51-f752340078f6",
+      "inputSha256": "fee63a5404c6cbaa8a7e7b6be09f01e4aca3828523250bf767754a6b66854c68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f4039d044ce83b72872e5d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eacf5d5bd19ccc041968e7ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd1a67ac8c9df625179a948c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80480d8c258f8736224df8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be88ce99dafee85cbc7f0da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04c73b56961cd00a279b1ae2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["any later Synergrid edition of G6/02 (not archived)"],
+      "attestation": {
+        "propositionSha256": "fee63a5404c6cbaa8a7e7b6be09f01e4aca3828523250bf767754a6b66854c68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Describes the check that a contractor must expect from the operator's agent at meter opening; it is not a test the contractor performs for the operator.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    },
+    {
+      "propositionId": "lk-8048af7e-84a6-422e-a985-5b58118d15f9",
+      "inputSha256": "b4d66c2d33e1c41a3a03d61702a494fb5b21dd75afe7fec962b953bbdcc1aba7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor field names three different actors with different rules: the end user (responsible for the installation), the DSO's agent (report clear breaches, take measures by risk level) and any knowledgeable finder such as a gas installer (§ 6.4). The last is only an expectation (\"wordt verwacht\"), yet the whole record has kind obligation. The part that concerns a construction company cannot be used on its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "proposedCorrection": "Split into three: (1) § 6.1, responsibility of the end user; (2) §§ 6.1-6.2, the agent's duty to report and the level 1 and level 2 measures; (3) § 6.4, the finder who is expected to report to the DSO and, for immediate danger, make the situation safe and inform DSO and end user at once, marked as an expectation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71634a99c6cda591ab3512ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3613b00fa08e0194093fc2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58af830fe038bdae778e2a8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6d81896e12bf4d8bfea7f8a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["any later Synergrid edition of G6/02 (not archived)"],
+      "attestation": {
+        "propositionSha256": "b4d66c2d33e1c41a3a03d61702a494fb5b21dd75afe7fec962b953bbdcc1aba7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A gas installer or contractor that finds a non-conformity or leak is expected to report it; a person who cannot be presumed to know the dangers is not addressed.",
+        "blind": true
+      },
+      "notes": "Applicability confirmed for the subject only; whether the operator document is still in use was not established."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 40.4,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 11.5,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 47
+  }
+}

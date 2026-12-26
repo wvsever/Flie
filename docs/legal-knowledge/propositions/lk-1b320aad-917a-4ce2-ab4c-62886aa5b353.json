@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les frais d’interruption et de remise en service de l’accès au réseau ainsi que tous les autres frais\nrésultant du défaut de paiement sont à charge de l’URD."
+    },
+    {
+      "id": "e9",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-07f78d698e2e965780998131",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'accès au réseau de distribution est subordonné à la conclusion d'un contrat d'accès entre le GRD et un URD ou son fournisseur, dénommé le détenteur d'accès."
+    },
+    {
+      "id": "e10",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-26a90002650e434b19cfd856",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "– sans préjudice des obligations de service public relatives au client final résidentiel, si un URD ne respecte pas ses obligations financières envers le GRD, et après mise en demeure de celui-ci;"
     }
   ],
   "actor": {
@@ -99,12 +119,20 @@
     {
       "text": "Late-payment interest under the law of 2 August 2002 applies within its personal scope, without warning or formal notice.",
       "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "The access holder is the URD or its supplier, whichever concluded the access contract with the GRD (R.T. Gaz art. 119, § 1).",
+      "evidenceIds": ["e9"]
     }
   ],
   "exceptions": [
     {
       "text": "No interruption if the undisputed amount is paid 5 working days before the end of the 15-day notice period.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Suspension for non-payment under the binding R.T. Gaz (art. 131) is without prejudice to the public-service obligations towards residential end customers.",
+      "evidenceIds": ["e10"]
     }
   ],
   "timing": [
@@ -133,7 +161,8 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
     "The law of 2 August 2002 applies only to commercial transactions ('dans les limites de l'applicabilité ratione personae'); residential customers fall under other rules not read here.",
-    "Sections IX.d and IX.e name different debtors for the costs of a payment default (the access holder in IX.d, the URD in IX.e); the source does not reconcile them and the term 'Détenteur d’accès' is not defined in the archived text.",
+    "Sections IX.d and IX.e name different debtors for the costs of a payment default (the access holder in IX.d, the URD in IX.e); the source does not reconcile them.",
+    "LR5 improvement 2026-12-26: the meaning of access holder and the protection of residential customers added from the R.T. Gaz.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -144,14 +173,5 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "2042f5a9f78b2992c988d5176cc973c930cc4fd158a8a3756a8307a1618b4d3b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): IX.d to IX.f still support interest, interruption after 15 days and invoice correction; main's quotes on costs (access holder in IX.d, URD in IX.e) are correct and the internal difference is recorded as a limitation. Operator conditions, not law."
-  }
+  "review": null
 }

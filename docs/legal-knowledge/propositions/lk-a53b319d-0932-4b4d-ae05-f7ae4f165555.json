@@ -35,6 +35,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les frais qui résultent de ces modifications, y compris le cas échéant ceux relatifs au renouvellement\nde l’ensemble des équipements, sont à charge de l’URD ou du propriétaire de l'immeuble."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD s'engage à informer le GRD dans les plus brefs délais de toute modification des\ncaractéristiques de prélèvement ou d’injection de ses installations ou de tout autre fait pertinent."
     }
   ],
   "actor": {
@@ -49,18 +59,21 @@
     {
       "text": "Where offtake characteristics change or the URD changes the conditions of the original connection request, the GRD modifies the connection at the URD's cost.",
       "evidenceIds": ["e2"]
-    }
-  ],
-  "exceptions": [
+    },
     {
       "text": "Without that information, the GRD is not liable for defects and damage caused by the changes.",
       "evidenceIds": ["e1"]
     }
   ],
+  "exceptions": [],
   "timing": [
     {
       "text": "Contact is made before the adaptations.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The URD also informs the GRD as soon as possible of any change in the offtake or injection characteristics of its installations and of any other relevant fact.",
+      "evidenceIds": ["e4"]
     }
   ],
   "quantities": [
@@ -75,6 +88,7 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "p-1477f30d22ccc14c50cab5a0 is a context passage before the assigned p-8a744600f7d05cd998042faa.",
     "For Flie: a renovation quote or work order changing gas appliances could carry a reminder to the office that the client should inform the GRD; Flie must not decide whether a change affects the connection.",
+    "LR5 improvement 2026-12-26: the duty to report changes as soon as possible added.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -85,14 +99,5 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "b1d44fce43d3f4037b5d93d10966953b75e3e7c0ae5b14295af62bad13cfee2a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the 2014 ORES gas connection regulation, approved by CWaPE and listed as current in the saved CWaPE register, supports the claim; these are operator conditions, not law, and the duties fall mainly on the network user or owner."
-  }
+  "review": null
 }

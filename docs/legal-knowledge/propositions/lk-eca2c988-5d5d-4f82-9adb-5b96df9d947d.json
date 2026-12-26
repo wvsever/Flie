@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
   "kind": "obligation",
   "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 33: before commissioning, a distribution installation (except buildings, auxiliary and instrumentation systems) undergoes a mechanical strength test and a tightness test by pressurising with air, water or an inert gas while monitoring pressure or leak rate (a combined test is allowed); for pipes of at most 50 m with a maximum operating pressure of at most 5 bar, or at most 100 m and at most 100 mbar, a tightness test with the distributed gas at operating pressure suffices, which may be done by soaping all joints; test pressures and durations depend on installation type and pressure class and are set in the special technical provisions",
@@ -105,6 +105,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "en de bijbehorende controles worden beschreven in de bijzondere technische bepalingen."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53",
+      "passageId": "p-42ee725443127d536fc8cda7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De herstellingen, de aanpassingen die geen uitbreidingen of geen volledige verplaatsingen over een lengte van meer dan 100 meter zijn en de vervangingen die vergelijkbaar zijn met herstellingen van de bestaande distributie-installaties mogen worden uitgevoerd hetzij in overeenstemming met dit besluit, hetzij in overeenstemming met de reglementaire voorschriften die van kracht waren op het ogenblik van de aanleg van die installaties."
     }
   ],
   "actor": {
@@ -123,6 +133,10 @@
     {
       "text": "Under art. 78 the article also applies to installations designed before entry into force whose construction starts or continues afterwards.",
       "evidenceIds": ["e9"]
+    },
+    {
+      "text": "The decree covers new installations, and extensions and complete relocations over more than 100 m. Repairs, smaller adaptations and repair-like replacements may follow either this decree or the rules in force when the installation was laid (art. 3).",
+      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [
@@ -145,6 +159,7 @@
   "limitations": [
     "Archived Justel text of the Flemish government decree of 29 May 2026 (Gazette 16 July 2026, in force 26 July 2026 per the Justel header; SHA-256 c9692fa8…). The passages carry no version dates; whether the text was amended after it was archived, and whether it is in force unchanged on 9 December 2026, was not verified. The extraction replaced the degree and section signs (and some accented letters) with U+FFFD, so the quotations avoid them and numbered points are paraphrased.",
     "The special technical provisions (art. 75) holding the test values are not saved. This concerns the public distribution network, not the indoor installation after the meter, whose inspection rules are covered by REG-fdaaffbd notes on Synergrid and Fluvius documents.",
+    "LR5 improvement 2026-12-26: the scope of art. 3 added.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -161,14 +176,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "6a408502959a4802dbbfa8607b938c5381123b312f0ee7b4f68aed2fcb19d3f2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 33 to 36, 75 and 78 were read in full; the strength and tightness tests, the simplified test for short low-pressure pipes and the reference to the special technical provisions match, with a quote added for the last. It applies to a contractor building distribution installations for the network operator."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-3815d626-9f17-492c-8b30-f806dd52f618",
+      "evidenceIds": ["e11"],
+      "note": "Art. 3 sets the scope of the decree."
+    }
+  ]
 }

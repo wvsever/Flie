@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-edd4024489a6d487fd4ca1d7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-4",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bf41a8a0d79e7991915cb904df36e61e4cd2b807",
+  "startedAt": "2026-12-26T05:43:00Z",
+  "completedAt": "2026-12-26T05:45:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53"
+    },
+    {
+      "sourceId": "fluvius-gas-connection-guide-low-pressure-2019",
+      "sourceSha256": "240aa24b47c09e164047be18ac6a7c1c55b307d4ac298f58f8a41317514ec8e4"
+    },
+    {
+      "sourceId": "fluvius-gas-connection-guide-medium-pressure-2021",
+      "sourceSha256": "b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "ores-gas-meter-location-g02",
+      "sourceSha256": "74cee3a4b91233240e86358ad7a0770135aff46b975ac5aa99069d5e8c14fa8c"
+    },
+    {
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874"
+    },
+    {
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-c34917c0-a8cb-4672-87db-137564bc8555",
+    "lk-db01a635-bcf5-43d6-a14c-595d5dd70379",
+    "lk-a835d4a0-8022-449a-8ed9-a467a392c8ca",
+    "lk-e58ef1b7-59c4-48b3-a891-3065cdbde058",
+    "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
+    "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+    "lk-a976bdbe-0508-4601-9c79-0a623fb638e2",
+    "lk-bcace21f-f640-44e8-a436-4418fcfca9f9",
+    "lk-949a9e54-3cf3-4107-8e81-fb83626c8446",
+    "lk-37ef2efb-d153-4bfa-93cb-4daf235fb4b7",
+    "lk-acec67a1-9522-4b24-8573-5fab8733978b",
+    "lk-9e8fe3f5-ff6b-4ee9-8d6b-c04394221414",
+    "lk-9374de91-950d-4e0a-8011-c436338082de",
+    "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+    "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+    "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
+    "lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558",
+    "lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2",
+    "lk-e8d19deb-d1e5-42cc-912d-831f6cfbd5c3",
+    "lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad",
+    "lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf",
+    "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
+    "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+    "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
+    "lk-73f26f21-e7e8-4d39-b795-82b525c9b610",
+    "lk-83bb631a-c2fb-4d06-a552-220752360fa6",
+    "lk-d9564b8e-def1-4d94-ac51-f752340078f6",
+    "lk-e63a63de-5bc3-4883-a696-9ab7dc586b16",
+    "lk-8048af7e-84a6-422e-a985-5b58118d15f9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c34917c0-a8cb-4672-87db-137564bc8555",
+      "inputSha256": "747aafce61e8aacd6ca536ce7493d783677c220d184617fa37e1c3c38058223f",
+      "outputSha256": "770a5ec9f3a77d9f94754188f289d1f95c23b714e5a13f2a72ba3f8b790f7f50",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] Article 3(17) defines actors in the supply chain as manufacturers, importers and downstream users, so distributors are not actors. The last sentence of article 34 (cited passage p-db1344ddf3a428cd05580779) gives distributors their own duty to pass the information on to the previous actor or distributor. The record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: distributors, who are not \"actors\" under article 3(17), must pass this information on to the previous actor or distributor (last sentence of article 34).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The duty of distributors added.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db1344ddf3a428cd05580779",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-db01a635-bcf5-43d6-a14c-595d5dd70379",
+      "inputSha256": "8d217928e6009c7fabd67e81579668800b5ad22e2a50cdd4cfc92c8ca4714202",
+      "outputSha256": "5224aa702eba1b5fa2f358a48189aee85bbdc0b75605d96b017057890778349d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] Article 3(17) defines actors in the supply chain as manufacturers, importers and downstream users, so distributors are not actors. The last sentence of article 34 (cited passage p-db1344ddf3a428cd05580779) gives distributors their own duty to pass the information on to the previous actor or distributor. The record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: distributors, who are not \"actors\" under article 3(17), must pass this information on to the previous actor or distributor (last sentence of article 34).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The duty of distributors added.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db1344ddf3a428cd05580779",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a835d4a0-8022-449a-8ed9-a467a392c8ca",
+      "inputSha256": "fa61368b004574b3314ecb34e912e4f71f861bc23736766d100dfdbdd2ac8d76",
+      "outputSha256": "e91b8419f7fe46bad6f8b6f248c58c2713552e9d1b0e6a2f29f252bbabaaabf1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The condition only names paragraphs 3 and 6. Their content is material: paragraph 3 disapplies paragraph 2 where exposure during normal or reasonably foreseeable use, disposal included, can be excluded (appropriate instructions must then be given), and paragraph 6 where the substance is already registered for that use. Paragraph 7 makes the duty apply six months after identification. Separate records exist for these (lk-f9d028f2, lk-2f648a0d, lk-4e5672d3) but no relationship links them; not raised as MAJOR because the record says it is subject to both paragraphs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State both exceptions and the six-month start in one line each, or add EXCEPTION_TO/DEPENDS_ON relationships to the existing records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The records on paragraphs 3, 6 and 7 named.",
+          "resolutionEvidence": ["p-dc516afe4f7de7e76e72c52f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc516afe4f7de7e76e72c52f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e58ef1b7-59c4-48b3-a891-3065cdbde058",
+      "inputSha256": "c09d13f401a5bc176d7431e7bdcc5c0446e284e9844360147b45fe30d1269b52",
+      "outputSha256": "6fe536d1c2c184de42b43de296b46022d8900dce1249d797af5754b47bde45b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] Article 1(3) states the principle on which the Regulation is based. The action and the first limitation say so, but the kind is \"obligation\", which would list it among operative duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to \"reference\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. Classified as a reference, because the article states a principle and no operative duty.",
+          "resolutionEvidence": ["p-f7d0ff5a24ec10770444ee74"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7d0ff5a24ec10770444ee74",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
+      "inputSha256": "6a408502959a4802dbbfa8607b938c5381123b312f0ee7b4f68aed2fcb19d3f2",
+      "outputSha256": "b2985f6098f9548c8a72a4db90b7de690eef3bac3b03afadc07b69292b25dee6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] Article 3 limits the decree to new installations and to extensions and complete relocations over more than 100 m, and lets repairs, smaller adaptations and repair-like replacements follow either this decree or the rules in force when the installation was built. The record states only the article 78 case. lk-3815d626 records article 3 but is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the article 3 scope and the option for repairs and small adaptations, or link lk-3815d626 as a dependency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of art. 3 added.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-214bc29bacd39da90b1cfae4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bff387588df5961ecfb7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+      "inputSha256": "241bcd03a00f04224b8a8d4e556322a8d6c361c77f795e1cfa02fe24214702e4",
+      "outputSha256": "c35ce27d3df3f78ff0ca11ae13fe1c152438b1bb93c230d4e4ccf7939793bc33",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The condition refers to \"the scope of art. 3\" without saying that extensions and relocations count only above 100 m and that repairs, smaller adaptations and repair-like replacements may follow the rules in force when the installation was built (context passage p-42ee725443127d536fc8cda7).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State this option, or link lk-3815d626 as a dependency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of art. 3 added.",
+          "resolutionEvidence": ["e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] The record says the pressure categories were not checked, but article 2, 23 of the archived decree defines medium pressure category C: maximum operating pressure above 5 bar and not above 16 bar. A reader needs this to choose between 60 and 80 cm.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the definition to the quantities and drop the unchecked statement.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The scope of art. 3 added.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a718193bf9291b4549621cc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bff387588df5961ecfb7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de30bf068699ea96e66a910",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a976bdbe-0508-4601-9c79-0a623fb638e2",
+      "inputSha256": "985a70f28c5c47d229b138bb7d473b3c8bcab9efc22287b7b0fed1fbd9530de4",
+      "outputSha256": "c984f39d4ade91f24f9cde3b86b9853c7f607aff10f04dd57bc142ad9a21e2ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The statutory duty of article 72 of the decree of 29 May 2026 sits as a condition in a record that calls itself an operator rule and says it must never be presented as a legal duty. No separate record for article 72 was found.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Create a separate record for article 72 (network user submits the conformity certificate before first use) and link it here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The separate record on art. 72 named.",
+          "resolutionEvidence": [
+            "p-b2c499537049dcf1d921dd83",
+            "p-ce8eb64ade7f8800702ee708",
+            "p-88d7be7450c4599dcba8c2b0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2c499537049dcf1d921dd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce8eb64ade7f8800702ee708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d7be7450c4599dcba8c2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b13646de338eab8b82ed33c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bcace21f-f640-44e8-a436-4418fcfca9f9",
+      "inputSha256": "c0926f249503e0da9570fd872b26c62fa6c01e6f240b65d67dae45438f3ae7f6",
+      "outputSha256": "c0986db1bd2e6f9b7bd6850595acb283f9615315eaab85255426995c93d808fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The statutory duty of article 72 of the decree of 29 May 2026 sits as a condition in a record that calls itself an operator rule and says it must never be presented as a legal duty. No separate record for article 72 was found.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Create a separate record for article 72 (network user submits the conformity certificate before first use) and link it here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The separate record on art. 72 named.",
+          "resolutionEvidence": [
+            "p-1c4955e3ef6e7e84de4cab76",
+            "p-8962e07350a19b7e0356da77",
+            "p-881079ad040000010d8aeb2a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] \"Stuur deze documenten nooit op\" forbids sending them in at all; \"never sent by post\" is narrower and suggests that e-mail is allowed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write \"never sent in\".",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The separate record on art. 72 named.",
+          "resolutionEvidence": [
+            "p-1c4955e3ef6e7e84de4cab76",
+            "p-8962e07350a19b7e0356da77",
+            "p-881079ad040000010d8aeb2a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962e07350a19b7e0356da77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881079ad040000010d8aeb2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7632ae0e070b029488ffa23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b13646de338eab8b82ed33c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c518a591c8b56810a9595ca2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-949a9e54-3cf3-4107-8e81-fb83626c8446",
+      "inputSha256": "1b544c366e6aef8912fbb0f7b1ef00a13f0e6bd83fe63ca57e2b232bbd531a97",
+      "outputSha256": "db63e16b6c362459b75e7287ca9d1da8fc1658b0e0a7bbe3fd64f112b577f9d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The limitation about the conformity certificate under article 72 does not belong to a claim of this record, which has no certificate claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Remove it, or link the record that has the certificate claim.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. ",
+          "resolutionEvidence": ["p-964c236adec58a5ef1dba4c5", "p-1c4955e3ef6e7e84de4cab76"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4955e3ef6e7e84de4cab76",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-37ef2efb-d153-4bfa-93cb-4daf235fb4b7",
+      "inputSha256": "f5bd83d559145b942340cabd88e5339fa16236e2a0e88686f52aa728daff6330",
+      "outputSha256": "db2e70e86fb44c7b5816149984acd8982173acaeddeba53f659e55cefc16cd8c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The guide says \"Vermijd\" (avoid) non-explosion-proof devices within one metre. The title and the quantity turn this into an absolute \"no\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Write \"avoid ... within one metre\".",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. \"avoid\" instead of a ban for devices within one metre, as the guide says.",
+          "resolutionEvidence": ["p-9c5478cbcb2f77156d33aa3d", "p-9f61e371deb578d5a5e723b6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] The title gives placement against the building line without the allowed deviation that the conditions mention, and omits the check whether the location changed since the offer (then contact the account manager at once).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add \"unless the offer allows a deviation\" and the changed-location step.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. \"avoid\" instead of a ban for devices within one metre, as the guide says.",
+          "resolutionEvidence": ["p-9c5478cbcb2f77156d33aa3d", "p-9f61e371deb578d5a5e723b6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c5478cbcb2f77156d33aa3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f61e371deb578d5a5e723b6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-acec67a1-9522-4b24-8573-5fab8733978b",
+      "inputSha256": "ff08cba7315116029a947cd1718e81160292b12828639eb22cbb4794784df8d2",
+      "outputSha256": "0b5adee869948cf603263aaa2f4cd34eaba98541c56bdca794bc5b14ff390f84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The guide says \"Vermijd\" (avoid) non-explosion-proof devices within one metre. The title and the quantity turn this into an absolute \"no\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write \"avoid ... within one metre\".",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. \"avoid\" instead of a ban for devices within one metre, as the guide says.",
+          "resolutionEvidence": ["p-2d42f8ffd6c4b8447242b6f2", "p-b5b6bdd6c8e7429e0ff024c2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d42f8ffd6c4b8447242b6f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5b6bdd6c8e7429e0ff024c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9e8fe3f5-ff6b-4ee9-8d6b-c04394221414",
+      "inputSha256": "4264de64a50a5bf828f9ba19f193d47e44ae8532dbbf9cae9e841c8b6f57454b",
+      "outputSha256": "60eef2b00d255ac125fa94d407dcf81545af6af27ab4659182be592f723abfbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The guide says Fluvius \"kan\" make the connection where the interior installation was laid before the meter box was placed. \"Makes the connection itself\" reads as a commitment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Write \"Fluvius can make the connection itself only where ...\".",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. \"can make\" instead of \"makes\" for the connection by Fluvius.",
+          "resolutionEvidence": ["p-ce8eb64ade7f8800702ee708", "p-b6a03144278401e0699d291d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce8eb64ade7f8800702ee708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a03144278401e0699d291d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9374de91-950d-4e0a-8011-c436338082de",
+      "inputSha256": "3f6b7e2fe2ffa877b49f9e5d7f802c141654d70ede48b4bc5e98750ed9bf48e7",
+      "outputSha256": "a2aecc6c37bc5d6aa1f3903254308f84506e75031447ea3f88ad25601bedbddf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The title says all is done \"before the agreed execution term\". The guide says before the end of that term, as the timing claim correctly does, and says it only of the site preparation, not of the documents of step 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Write \"the site preparation is finished before the end of the agreed execution term\".",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The title follows the text: the site preparation ends before the end of the execution term.",
+          "resolutionEvidence": [
+            "p-0ac28958d54b051972c346f4",
+            "p-2d42f8ffd6c4b8447242b6f2",
+            "p-b5b6bdd6c8e7429e0ff024c2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac28958d54b051972c346f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d42f8ffd6c4b8447242b6f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5b6bdd6c8e7429e0ff024c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964c236adec58a5ef1dba4c5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+      "inputSha256": "b1d44fce43d3f4037b5d93d10966953b75e3e7c0ae5b14295af62bad13cfee2a",
+      "outputSha256": "46967cb45985de2caa0b479a354eaf6eb6438050bfa00a1d3d8723b86f97e40c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] Section IV.i also obliges the URD to inform the GRD as soon as possible of any change in the offtake or injection characteristics of its installations or any other relevant fact (second paragraph, in cited passage p-1477f30d22ccc14c50cab5a0). This is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this duty with its timing \"dans les plus brefs délais\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The duty to report changes as soon as possible added.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] That the GRD is not liable without the information is a consequence, not an exception to the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move it to the conditions as a consequence.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The duty to report changes as soon as possible added.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a744600f7d05cd998042faa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+      "inputSha256": "2042f5a9f78b2992c988d5176cc973c930cc4fd158a8a3756a8307a1618b4d3b",
+      "outputSha256": "960ac4102d6d483f0a861eab1f936463c7c1aa2831e41131c96cd6043637f881",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The limitation says \"Détenteur d'accès\" is not defined in the archived text. The ORES regulation refers for its terms to the R.T. Gaz, whose archived text introduces the access contract as concluded between the GRD and \"un URD ou son fournisseur, dénommé le détenteur d'accès\". The access holder can therefore be the supplier.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace the statement by this definition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The meaning of access holder and the protection of residential customers added from the R.T. Gaz.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] R.T. Gaz art. 131 allows suspension for unpaid amounts after formal notice only without prejudice to the public-service obligations for residential end customers. The record does not mention this for interruption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that public-service obligations for residential customers remain applicable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The meaning of access holder and the protection of residential customers added from the R.T. Gaz.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f78d698e2e965780998131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26a90002650e434b19cfd856",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
+      "inputSha256": "ca4fd1e771ec584af2a477973ae31df7084742d22e4a1779f8865c7138368fcb",
+      "outputSha256": "2c332474749b185514d24036f7f8f7f510293ffb06cc11f7c86cf1082d663456",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The action reserves network valves and taps to \"the GRD or its agent\". Section VIII.a reserves them to the GRD alone (\"Le GRD peut seul\"); the agent is mentioned only for opening and reopening meters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Separate the two: network valves by the GRD only; first opening and reopening of a sealed meter by the GRD or its agent.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. Classified as a prohibition; planning of manoeuvres and access for reconnection added.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] Section VIII.a also obliges the URD to cooperate in the reconnection by giving the GRD immediate access at its first request, and requires manoeuvres at the URD's request to be planned in time with the GRD. Neither is mentioned. The record also does not say that R.T. Gaz art. 55 makes most of these rules binding (lk-5161040a).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e7"],
+          "proposedCorrection": "Add both points and link the art. 55 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Classified as a prohibition; planning of manoeuvres and access for reconnection added.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-opus-round9-20261226-d f3] For the named actor the record is a prohibition with exceptions, not an obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Change kind to \"prohibition\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. Classified as a prohibition; planning of manoeuvres and access for reconnection added.",
+          "resolutionEvidence": ["e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4276deaaa47d68c54e39d02e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45609e31677f25db33cc06f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da55b381e591320d46b5d46b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558",
+      "inputSha256": "9127a38455ddeb3e5cb1d731cfaba3ca4619c9a7b9a99021cbd5064da87d1502",
+      "outputSha256": "1e65162870c9be5546e1c5cd2bb3f65c3dfa0d51c41ac8950fdcfc033b4031a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The ban on interconnecting installations and the duty to end a network disturbance have different triggers; the actors and texts are kept apart, so this is not misleading.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Consider separate records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not applied. The reviewer called separate records optional and the joining not misleading. Both rules stand in the same section III.c.4, and the record already keeps their actors, triggers and texts apart.",
+          "resolutionEvidence": ["p-a20c0c94d6f8a565594134e3", "p-1914116695af3a2bb4faed0b"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] The title says the six-month period is \"suspended\" by a permit application, the timing claim says \"interrupted\" as the source does (\"interrompu\"). The two can have different effects on the time already elapsed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Use \"interrupted\" in the title too.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. \"interrupted\" also in the title, as in the source.",
+          "resolutionEvidence": ["p-a20c0c94d6f8a565594134e3", "p-1914116695af3a2bb4faed0b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2",
+      "inputSha256": "2429d6b454a84e8919f0bef1ba27934b1a53a285e56797d11deac3fb0ed15927",
+      "outputSha256": "ab2c6f8515a7455588542c7df3324521a59f373de05d57ef76d22325fd980704",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] That the location is final and later moves are charged is not timing, and the prohibited places are listed as exceptions although they are prohibitions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e11"],
+          "proposedCorrection": "Move both to the conditions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The final location and the prohibited places moved to the conditions.",
+          "resolutionEvidence": ["p-0ba2333255114f5a928d94c8", "p-c5da4925239df7309a251fef"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ba2333255114f5a928d94c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5da4925239df7309a251fef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e8d19deb-d1e5-42cc-912d-831f6cfbd5c3",
+      "inputSha256": "7eb14f21150d7f0c0e9be24017f9c062e5da30e9a40bd95e93ad32934dc6ddd3",
+      "outputSha256": "a3b15b51a0b05c843e86ee298cb499da4895713c57b1b87d8cc41eca2ebcb337",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 98, § 3 (p-be827efa44a5df5c853cedc6) obliges the installer (\"l'installateur est tenu de fournir au GRD une attestation\"), meaning the person who built the installation, to give the GRD the certificate for a new installation or part of one, with the same declaration, diagram, on-site validation and exemption for a habilitated installer. The record says that the duty is the URD's, that these are \"not legislation\", and that \"the duties fall on the client unless the contract transfers them\". For a contractor building the installation that is wrong under the text that prevails over the ORES regulation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Lead with R.T. Gaz art. 98, §§ 1-3: the installer supplies the certificate to the GRD, the GRD checks tightness at meter opening (§ 2). Then state the ORES term that the URD must supply it, and limit the limitation on the client's duties accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The binding duty of the installer under R.T. Gaz art. 98 put first.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad",
+      "inputSha256": "ecdad42b9bbce4a8e6c09a64ae07fe01868f5b13c03cd6858e2fac05d04f58c8",
+      "outputSha256": "aba7df8132fccec90ade24ca74c71014189c72e5da1709df29e29d3bc506308b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 100, §§ 1, 4 and 5 (p-f443b0cd4173d649f7cbee85 for § 5) gives a different sequence where a non-conforming installation causes damage or nuisance to the GRD's or other users' installations: the GRD sets a period, then sends a registered formal notice, and may interrupt access only if the adaptations are not made ten working days after notification. The record states without qualification that the GRD may disconnect within fourteen working days after sending the notice and at once for network disturbance. The R.T. Gaz prevails in a conflict, and the record does not show that this one exists; lk-c1b77fef records arts. 99-100 but is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition: where the non-conformity causes damage or nuisance, R.T. Gaz art. 100, §§ 4-5 prevails (interruption only ten working days after notification of the registered notice, subject to the emergency rules). Link lk-c1b77fef.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The binding procedure of R.T. Gaz art. 100 added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] \"Sans délai préalable\" means without a prior period. \"Without prior notice\" says more than the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Write \"immediately, without a prior period\".",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The binding procedure of R.T. Gaz art. 100 added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-388df628274d6eee5a393b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-949e43d6201a99e054e98adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af5a13140ca2359189496037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd70462400670c5012fb18f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f443b0cd4173d649f7cbee85",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf",
+      "inputSha256": "2a1661aa166da860ae7510f23400dfed605bc99bf9cc959c0961b619b1ec23a2",
+      "outputSha256": "a24fbc6e1810b0ecd0668856e3220b7aca514693c7f97fb756b2fd58fbf4d2e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 129, § 2 (p-69e86ebe5e0fdf1ca6acf514) binds the GRD to announce a planned interruption at least five working days ahead to all network users and suppliers concerned, except only in an emergency. The ORES text adds \"circonstances imprévisibles\" as a second exception. Art. 130 likewise makes the ten-working-day statement binding. The record presents the wider exception as operative and the whole as \"not legislation\", while the prevailing text has a narrower exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State the binding rule of R.T. Gaz arts. 129-130 first (exception: emergency as defined there; also suppliers informed), then the ORES term with its extra exception, noting that the R.T. Gaz prevails.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The binding rules of R.T. Gaz arts. 129 and 130 put first.",
+          "resolutionEvidence": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0f4a23340793d413e2bf6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6957ddf5d6c1d98864cefa6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e86ebe5e0fdf1ca6acf514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798cfc84194fa35e36c7186f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
+      "inputSha256": "525d78475d10b3dad3a67d727fa667b047670bf99abca7ecf3ebf5d584532118",
+      "outputSha256": "8b17ff85b187c776d266159d899ed802c870eb25d15f61d3dfb24edc630ecee0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 98, § 3 (p-be827efa44a5df5c853cedc6) says the GRD will not ask for validation by an approved inspection body where a habilitated installer did the work, and section III.c.3 of the ORES regulation says the same for CERGA installers. The record gives validation by an inspection body as a requirement for every internal installation. The sheet indeed names no exception, but the prevailing text has one, so a habilitated installer would be told to obtain an unnecessary inspection.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add an exception: under R.T. Gaz art. 98, § 3 and ORES regulation III.c.3 no validation by an inspection body is required where a habilitated (CERGA) installer did the work; note that the sheet itself does not mention this.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception for habilitated installers added from the binding R.T. Gaz.",
+          "resolutionEvidence": ["e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5da4925239df7309a251fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d1e49c4e937c5a3093eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+      "inputSha256": "a294846e51e58135f35e02ed47a85d56191467cb39f2cc9cf975c5e4f60cfb56",
+      "outputSha256": "5780f863413be6f64a203ab3e2e5b671991a98991a7ce98cadd787a30cb3c214",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] R.T. Gaz (walloon-gas-distribution-technical-regulation-2007, binding, archived) art. 98, § 3 (p-be827efa44a5df5c853cedc6) says the GRD will not ask for validation by an approved inspection body where a habilitated installer did the work, and section III.c.3 of the ORES regulation says the same for CERGA installers. The record gives validation by an inspection body as a requirement for every internal installation. The sheet indeed names no exception, but the prevailing text has one, so a habilitated installer would be told to obtain an unnecessary inspection.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add an exception: under R.T. Gaz art. 98, § 3 and ORES regulation III.c.3 no validation by an inspection body is required where a habilitated (CERGA) installer did the work; note that the sheet itself does not mention this.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception for habilitated installers added from the binding R.T. Gaz.",
+          "resolutionEvidence": ["e14", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] The sheet ends the list of appliances with \"etc.\", so it is not exhaustive; the record gives a closed list. It also omits that for meter types other than G4 and G6 the end of the installation is agreed with ORES.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Write \"such as\" and add the other meter types.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception for habilitated installers added from the binding R.T. Gaz.",
+          "resolutionEvidence": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
+      "inputSha256": "d2d9332ba12aca840952c0ecf01ec371003452aa03f9d498aaa116dc70db1e8b",
+      "outputSha256": "ce3bfd390291b39157ea9bb096f4dc177a9d1e5fcb83b4fbf8c28e16e0a2e42f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The zero-leak test for the new part of a partly new installation, the two kinds of signature and the repeal of the 1971 royal decree in Flanders added.",
+          "resolutionEvidence": ["e14", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] For a partly new installation § 5.6 (cited passage p-71634a99c6cda591ab3512ae) sets two tests: the new part is tight only when no leak flow at all is observed (measurable only if there is a valve between the existing and the new part), and the whole installation must meet § 5.5. The record gives only the second. An installer extending an installation would conclude that a leak of up to 1 l/10 min in his new part is acceptable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add: the new part counts as tight only with zero measured leak flow, which can be measured only if a valve separates it from the existing part; the whole installation must also meet § 5.5. Adjust the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The zero-leak test for the new part of a partly new installation, the two kinds of signature and the repeal of the 1971 royal decree in Flanders added.",
+          "resolutionEvidence": ["e14", "e15"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus run-opus-round9-20261226-d f3] In § 5.5.1 the end user or delegate present always receives a copy of the report and signs it for agreement, not only when the meter is sealed or repair is required; for a new installation with a leak he signs for receipt (§ 5.4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Drop the restriction and distinguish the two signatures.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The zero-leak test for the new part of a partly new installation, the two kinds of signature and the repeal of the 1971 royal decree in Flanders added.",
+          "resolutionEvidence": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04c73b56961cd00a279b1ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be88ce99dafee85cbc7f0da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5d222d6901ef7fc57122b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71634a99c6cda591ab3512ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-73f26f21-e7e8-4d39-b795-82b525c9b610",
+      "inputSha256": "9a674639ecef62acf0d38925bf2ecffbd757e2f56e4102003a908b98bb6c98d8",
+      "outputSha256": "588ae2a188ac5f4313f55249303b145d2941dee22e003575b89d6f3cd0379e55",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The repeal of the 1971 royal decree in Flanders noted.",
+          "resolutionEvidence": [
+            "p-4462ad511af91de7850f27a5",
+            "p-9f4039d044ce83b72872e5d2",
+            "p-eacf5d5bd19ccc041968e7ec"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4462ad511af91de7850f27a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4039d044ce83b72872e5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eacf5d5bd19ccc041968e7ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-83bb631a-c2fb-4d06-a552-220752360fa6",
+      "inputSha256": "835d75216bdf6aee3b5ed55c081033111a5b05a50a40ca205bd8400a0285ad9a",
+      "outputSha256": "23c02860e6fb2b2d778b966567ccc36b78637d30b63255eaad607f95469a75c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The repeal of the 1971 royal decree in Flanders noted.",
+          "resolutionEvidence": ["p-c3ded671ae58e773811d7f75", "p-4462ad511af91de7850f27a5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ded671ae58e773811d7f75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4462ad511af91de7850f27a5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d9564b8e-def1-4d94-ac51-f752340078f6",
+      "inputSha256": "fee63a5404c6cbaa8a7e7b6be09f01e4aca3828523250bf767754a6b66854c68",
+      "outputSha256": "9657a41e66ac8619e4f5473efe847a065c79c2e4edd9693a8fca9765800a5028",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The repeal of the 1971 royal decree in Flanders noted.",
+          "resolutionEvidence": [
+            "p-eacf5d5bd19ccc041968e7ec",
+            "p-cd1a67ac8c9df625179a948c",
+            "p-c80480d8c258f8736224df8f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eacf5d5bd19ccc041968e7ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd1a67ac8c9df625179a948c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80480d8c258f8736224df8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be88ce99dafee85cbc7f0da5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e63a63de-5bc3-4883-a696-9ab7dc586b16",
+      "inputSha256": "e00d923e8b49b9ae333b2d7f742829dded464e26fa57bb008726db92569bf5e5",
+      "outputSha256": "f51befb63cc2c5f49dc5fa83344cb8ce36d7ec09b0302806f2ffea9a5180203f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] Two rules with different actors and triggers are joined. Section VII.d draws the attention of any URD that has works done by a third party or employs staff in the building. Section VIII.c obliges only a non-residential URD above 25 m³(n)/h to issue a work authorisation to whoever maintains the equipment. The actor and action fields give both groups both rules, so \"any URD that has a third party work in the building\" seems to have to issue an authorisation. The actor also omits the URD that only employs staff there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split: (1) section VIII.c, obligation, non-residential URD above 25 m³(n)/h issues a work authorisation to whoever maintains the equipment; (2) section VII.d, reference, a URD that has work done by third parties or employs staff in the building is presumed to master and respect the safety rules, and the GRD gives no indemnity.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-38da1e88-faff-4e86-b110-de6ff38154b3, lk-bd7c48b4-d73e-4cdc-93a9-d8ecc85baf8b. Split into lk-38da1e88-faff-4e86-b110-de6ff38154b3, lk-bd7c48b4-d73e-4cdc-93a9-d8ecc85baf8b because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-a110145de52ddc9ede9dce86",
+            "p-4276deaaa47d68c54e39d02e",
+            "p-da55b381e591320d46b5d46b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a110145de52ddc9ede9dce86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4276deaaa47d68c54e39d02e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da55b381e591320d46b5d46b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-38da1e88-faff-4e86-b110-de6ff38154b3",
+        "lk-bd7c48b4-d73e-4cdc-93a9-d8ecc85baf8b"
+      ]
+    },
+    {
+      "propositionId": "lk-8048af7e-84a6-422e-a985-5b58118d15f9",
+      "inputSha256": "b4d66c2d33e1c41a3a03d61702a494fb5b21dd75afe7fec962b953bbdcc1aba7",
+      "outputSha256": "4a69adb800f9d7b090c69c03835af34d281fc3cf7c696657459d26c8f6152588",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-d f1] The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders art. 77 of the archived decree of 29 May 2026 repealed that royal decree from 26 July 2026; art. 72 now has the tightness check at meter opening and the conformity certificate. The jurisdiction is \"BE\" and the record says only that the texts were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations that the royal decree is repealed in Flanders since 26 July 2026 and that art. 72 of the decree of 29 May 2026 replaces art. 48 there.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded, lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d, lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380. Split into lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded, lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d, lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-eed5f410eeda9f7a93bbccbd",
+            "p-e3613b00fa08e0194093fc2d",
+            "p-58af830fe038bdae778e2a8a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-d f2] The actor field names three different actors with different rules: the end user (responsible for the installation), the DSO's agent (report clear breaches, take measures by risk level) and any knowledgeable finder such as a gas installer (§ 6.4). The last is only an expectation (\"wordt verwacht\"), yet the whole record has kind obligation. The part that concerns a construction company cannot be used on its own.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "proposedCorrection": "Split into three: (1) § 6.1, responsibility of the end user; (2) §§ 6.1-6.2, the agent's duty to report and the level 1 and level 2 measures; (3) § 6.4, the finder who is expected to report to the DSO and, for immediate danger, make the situation safe and inform DSO and end user at once, marked as an expectation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded, lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d, lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380. Split into lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded, lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d, lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-eed5f410eeda9f7a93bbccbd",
+            "p-e3613b00fa08e0194093fc2d",
+            "p-58af830fe038bdae778e2a8a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3613b00fa08e0194093fc2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58af830fe038bdae778e2a8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6d81896e12bf4d8bfea7f8a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded",
+        "lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d",
+        "lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

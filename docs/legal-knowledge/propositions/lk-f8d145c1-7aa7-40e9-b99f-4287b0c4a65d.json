@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d",
+  "kind": "obligation",
+  "title": "Synergrid G6/02 (04/2005), §§ 6.1-6.2: the agent of the network operator who finds clear breaches on an end user's gas installation tells the user and takes measures by risk level: at level 1 (latent risk) on an appliance the taps stay open and the appliance is marked 'GEVAAR'; at level 2 (immediate risk) the appliance tap is sealed closed or, for a piping defect, the meter valve is closed and sealed",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
+  "evidence": [
+    {
+      "id": "e2",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-eed5f410eeda9f7a93bbccbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitvoerder heeft noch de bevoegdheid, noch de plicht om de “conformiteit van de binneninstallatie” te\ncontroleren.\nIndien de uitvoerder duidelijke inbreuken tegen de normen, bepalingen en richtlijnen vaststelt, dan heeft hij de\nplicht dit aan de gebruiker van de installatie kenbaar te maken en de gepaste maatregelen te nemen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-e3613b00fa08e0194093fc2d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Niveau 1 inbreuk die geen onmiddellijk risico inhoudt maar die in de toekomst of onder bepaalde\nomstandigheden een risico kan worden (latent risico);\nNiveau 2 inbreuk die een onmiddellijk risico inhoudt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-e3613b00fa08e0194093fc2d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "► stopkraan van het toestel niet sluiten en niet verzegelen;\n► gasmeterkraan niet sluiten;\n► klever of kaartje \"GEVAAR\" op het toestel aanbrengen;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-58af830fe038bdae778e2a8a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "► stopkraan van het betrokken toestel in gesloten stand verzegelen;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-58af830fe038bdae778e2a8a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "► gasmeterkraan sluiten, verzegelen en indien mogelijk vergrendelen;"
+    }
+  ],
+  "actor": {
+    "text": "The person carrying out the intervention for the network operator (uitvoerder).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Tells the user of the installation about clear breaches of standards, provisions and guidelines and takes the appropriate measures.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Level 1 (latent risk) on an appliance: do not close or seal the appliance tap or the meter valve; attach a 'GEVAAR' sticker or card to the appliance.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Level 2 (immediate risk): seal the appliance tap closed for an appliance, air-supply or flue defect; close, seal and if possible lock the meter valve for a piping defect.",
+      "evidenceIds": ["e3", "e5", "e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The DSO's agent has neither the power nor the duty to check the conformity of the internal installation.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Synergrid technical prescription G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the end user's gas installation (Dutch PDF, archived SHA-256 b1ec24da…; Poppler text extraction). This is a technical standard of the federation of network operators applied by distribution system operators (DNB), not binding law per se; it says it sets the procedure 'in the framework of' art. 48 of the Royal Decree of 28 June 1971 and lists the regulator's gas distribution technical regulation only as a reference 'where applicable'; neither text was read here, so what they themselves require was not checked.",
+    "Currency not verified: version 04/2005 may have been replaced or supplemented by a later Synergrid edition, by regional gas technical regulations or by the DSOs' own procedures; whether it still applies on 9 December 2026 was not checked.",
+    "The non-limitative list of typical breaches (ventilation, piping, stop tap, flue) in § 6.3 and the level 1 piping measures were read and not claimed in detail. Passages p-e3613b00fa08e0194093fc2d, p-58af830fe038bdae778e2a8a and p-f6d81896e12bf4d8bfea7f8a are context passages after the assigned p-eed5f410eeda9f7a93bbccbd.",
+    "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders that decree is repealed by art. 77 of the Flemish Government decree of 29 May 2026 (in force 26 July 2026 per the Justel header); art. 72 of the new decree holds the tightness check at meter opening and the conformity certificate there.",
+    "Split on 26 December 2026 from lk-8048af7e-84a6-422e-a985-5b58118d15f9; this record states only the duties of the network operator's agent (§§ 6.1-6.2).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-8048af7e-84a6-422e-a985-5b58118d15f9",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: the duties of the network operator's agent (§§ 6.1-6.2)."
+    }
+  ]
+}

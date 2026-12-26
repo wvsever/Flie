@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf",
   "kind": "deadline",
-  "title": "ORES gas connection regulation (2014), section V.b: the GRD may interrupt access for works needed for network or connection safety, reliability or efficiency, for connections below 25 m³(n)/h on its own decision and from 25 m³(n)/h after consultation; except in emergencies (force majeure included) or unforeseeable circumstances it informs the URD at least five working days in advance of the start and probable duration; it publishes the programme of planned interruptions afterwards; on request after an unplanned interruption or suspension it justifies its decision within ten working days to the URD and the CWaPE; it is not liable for urgent or agreed interruptions whatever their duration",
+  "title": "Interruptions of gas supply by the network operator in Wallonia (ORES connections below 250 m³(n)/h): under the binding R.T. Gaz (Government decree of 12 July 2007) art. 129, § 2 the GRD informs all network users and suppliers concerned at least five working days ahead of the start and probable duration, except in an emergency; under art. 130 it gives a detailed statement within ten working days on request after an unplanned interruption. ORES gas connection regulation (2014), section V.b: the GRD may interrupt access for works needed for network or connection safety, reliability or efficiency, for connections below 25 m³(n)/h on its own decision and from 25 m³(n)/h after consultation; except in emergencies (force majeure included) or unforeseeable circumstances it informs the URD at least five working days in advance of the start and probable duration; it publishes the programme of planned interruptions afterwards; on request after an unplanned interruption or suspension it justifies its decision within ten working days to the URD and the CWaPE; it is not liable for urgent or agreed interruptions whatever their duration",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -75,15 +75,35 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Le GRD publie à postériori sur son site internet le programme dûment tenu à jour des interruptions\nplanifiées, ainsi que la durée et les causes."
+    },
+    {
+      "id": "e8",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-69e86ebe5e0fdf1ca6acf514",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf en cas de situation d'urgence le GRD informe tous les URD et fournisseurs concernés par une interruption, au moins cinq jours ouvrables à l'avance, du début et de la durée probables de celle-ci.."
+    },
+    {
+      "id": "e9",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-798cfc84194fa35e36c7186f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "– le GRD, sur demande de l'URD ou de son fournisseur, fait une déclaration circonstanciée relative à cette interruption, endéans les dix jours ouvrables;"
     }
   ],
   "actor": {
     "text": "ORES as GRD planning an interruption of gas supply for network or connection works.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e8"]
   },
   "action": {
-    "text": "Informs the URD at least five working days in advance of the start and probable duration of a planned interruption.",
-    "evidenceIds": ["e3", "e4"]
+    "text": "Informs the network users and suppliers concerned at least five working days in advance of the start and probable duration of a planned interruption.",
+    "evidenceIds": ["e8", "e3", "e4"]
   },
   "conditions": [
     {
@@ -97,8 +117,12 @@
   ],
   "exceptions": [
     {
-      "text": "No five-day notice in an emergency (force majeure counts as one) or unforeseeable circumstances.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Binding rule (R.T. Gaz art. 129, § 2): no five-day notice in an emergency only.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "The ORES terms also except unforeseeable circumstances and count force majeure as an emergency. The R.T. Gaz does not name unforeseeable circumstances and prevails in a conflict.",
+      "evidenceIds": ["e3", "e4", "e8"]
     },
     {
       "text": "The GRD is not liable for urgent or agreed interruptions, whatever their duration.",
@@ -108,11 +132,11 @@
   "timing": [
     {
       "text": "Notice at least 5 working days before a planned interruption.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": ["e4", "e8"]
     },
     {
       "text": "After an unplanned interruption or suspension, justification within 10 working days on request of the URD or its supplier, to the URD and the CWaPE.",
-      "evidenceIds": ["e5"]
+      "evidenceIds": ["e5", "e9"]
     }
   ],
   "quantities": [
@@ -126,6 +150,7 @@
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "For Flie: a planned gas interruption notice could be entered on a site or work order as company data with its date, so that gas works or heating commissioning are not planned in the window; Flie must not infer interruptions.",
+    "LR5 improvement 2026-12-26: the binding rules of R.T. Gaz arts. 129 and 130 put first.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -136,14 +161,5 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "2a1661aa166da860ae7510f23400dfed605bc99bf9cc959c0961b619b1ec23a2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): V.b still supports the five working days' notice of planned interruptions; main's added condition on publishing the programme afterwards matches the saved text. Operator conditions, not law."
-  }
+  "review": null
 }
