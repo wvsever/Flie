@@ -1,0 +1,626 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T08:08:39Z",
+  "executorCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+  "requestCommit": "153a516ddc600ddf80abd777873ae2dbff328fa0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10209125533,
+   "processPeakRssBytes": 1009717248,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10209125463,
+   "waitedChildCpuNanoseconds": 1594631000,
+   "waitedChildPeakRssBytes": 1009717248
+  },
+  "runAttempt": "1",
+  "runId": "51919522787",
+  "startedAt": "2026-12-26T08:08:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-08299086-7ad0-44a5-8471-ababf7484425",
+ "requestSha256": "ac767427599e6cec4fb41b6450bbbbd235d7007af12b60a339c0a4994ebfedf2",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c431f05e28ddf01c399cf0126994c4fa1006b952d9cf38c002c9f8d8a86969fd",
+   "digestVersion": "2",
+   "executorCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+   "mainCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+   "propositionDigests": {
+    "lk-1f097a0d-56e2-425a-ba6d-4d5ca534bf87": "4f187de01dd28f4ea30f3890e9be030b0c47c6fb81798bd6c234dbd93e290cdf",
+    "lk-7fdba60e-deff-407a-821e-34cf77f55aec": "8e4b2224559bb342e7006683d9438d53c49110fc3b6fc8c644ab7297fedc17b1",
+    "lk-8b1df79f-2337-43ae-a52d-652a998c0ea8": "ab90c2f4aeb1111daabb18f62002643f92212e8015559117ee9966e0fc53f223",
+    "lk-c799f7ed-eff0-4334-94d7-7901d8a34121": "475674eb32127d6997631c26159846c3cfad8bb1483fc2b68e36afa9443f9167",
+    "lk-d9ebbf45-f503-403a-8ea2-b820640212ae": "2f3f8352cd99eed8ef3b98c7ce69af72d01964eef7495ec87f5cfaf776b27c3d",
+    "lk-dfe85876-249f-403e-974d-230971cfc041": "62e8a6977816b52ee2a49abb1c86c8c153a2625c8ac2205d52383cd9d81a4f2f",
+    "lk-e8a2fdc7-2024-4c20-998b-eca8b65672f6": "dc2fca64f4f057767fea8820dd7ec9e590de95949fd49b4977a6a525d52d7f49"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ea3ba598fa8b47531af1473d3b3a20d6786d12422fe6b22e381bb7a152c63f5d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "7d41e520b708fecd5605dcd8827ed8e1dfaa437f7db9504a7444c16b54e1e07c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7d41e520b708; this record has 62e8a6977816",
+      "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "62e8a6977816b52ee2a49abb1c86c8c153a2625c8ac2205d52383cd9d81a4f2f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d005a8d707b3a97f83022a68",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7cd03c10ae62bc1d5673e42f",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d005a8d707b3a97f83022a68",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+    "valid": true
+   },
+   {
+    "currentDigest": "ecdaedf1146183a389606a39136c229c55b8ae31534fb6704d0c46bed1c56215",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ecdaedf11461; this record has 8e4b2224559b",
+      "propositionId": "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8e4b2224559bb342e7006683d9438d53c49110fc3b6fc8c644ab7297fedc17b1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-625220546926f686841918c0",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-179d4bbb17da0e07f23a2add",
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-983e1c4129ba1de1cc6c6be4",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-983e1c4129ba1de1cc6c6be4",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-c34b042a516085d211394907",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+    "valid": true
+   },
+   {
+    "currentDigest": "cf99240448ff83aa471870f6503b67e92c89ef1e5d3fb850cb783d70bc35939d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cf99240448ff; this record has ab90c2f4aeb1",
+      "propositionId": "lk-8b1df79f-2337-43ae-a52d-652a998c0ea8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ab90c2f4aeb1111daabb18f62002643f92212e8015559117ee9966e0fc53f223",
+    "evidence": [
+     {
+      "evidenceId": "e3",
+      "passageId": "p-992ed8f5566b44e267ea3e03",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-992ed8f5566b44e267ea3e03",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-197953cf934f7d4421948a97",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-197953cf934f7d4421948a97",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-13bb55442f9fff0c4f0aa2cf",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-13bb55442f9fff0c4f0aa2cf",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c2a8028eaafe88867e988e83",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-197953cf934f7d4421948a97",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ce7265e10d30eba90d0fe639",
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-ce7265e10d30eba90d0fe639",
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f1d5b4c4c80010727116520d",
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-992ed8f5566b44e267ea3e03",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-197953cf934f7d4421948a97",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-13bb55442f9fff0c4f0aa2cf",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c2a8028eaafe88867e988e83",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-dd8eb1df7721c5aa1b3c71e3",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8b1df79f-2337-43ae-a52d-652a998c0ea8",
+    "valid": true
+   },
+   {
+    "currentDigest": "46bf79e3e6a1a0541c553d19b893cfecd722f41f559d4ebfbb872250d569e2a3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 46bf79e3e6a1; this record has 475674eb3212",
+      "propositionId": "lk-c799f7ed-eff0-4334-94d7-7901d8a34121",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "475674eb32127d6997631c26159846c3cfad8bb1483fc2b68e36afa9443f9167",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c7a7b8d006cd5d5b17c94d0f",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c799f7ed-eff0-4334-94d7-7901d8a34121",
+    "valid": true
+   },
+   {
+    "currentDigest": "d09b35e44f57263303d34020818ae979cf257cafdc17bd7ca6d53e4029d2c6a6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d09b35e44f57; this record has 2f3f8352cd99",
+      "propositionId": "lk-d9ebbf45-f503-403a-8ea2-b820640212ae",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2f3f8352cd99eed8ef3b98c7ce69af72d01964eef7495ec87f5cfaf776b27c3d",
+    "evidence": [
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d2335ea226b680b576cc72fd",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d2335ea226b680b576cc72fd",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d9ebbf45-f503-403a-8ea2-b820640212ae",
+    "valid": true
+   },
+   {
+    "currentDigest": "0d36dbf1ccb7f326ae2e1373026728d90df9d1ac4d605aef2a9a358af7b91269",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0d36dbf1ccb7; this record has dc2fca64f4f0",
+      "propositionId": "lk-e8a2fdc7-2024-4c20-998b-eca8b65672f6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dc2fca64f4f057767fea8820dd7ec9e590de95949fd49b4977a6a525d52d7f49",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-612f1d4037e65f3294572c66",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c5727dfd0d1338950d1a8669",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c5727dfd0d1338950d1a8669",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c5727dfd0d1338950d1a8669",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d2335ea226b680b576cc72fd",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-71ec8dbdae590bf47463643b",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c5727dfd0d1338950d1a8669",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8a2fdc7-2024-4c20-998b-eca8b65672f6",
+    "valid": true
+   },
+   {
+    "currentDigest": "6e4649f5112c563aa7813d08ad5b4196da19ca8bfe1469e3bf4463c34a61eef8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6e4649f5112c; this record has 4f187de01dd2",
+      "propositionId": "lk-1f097a0d-56e2-425a-ba6d-4d5ca534bf87",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4f187de01dd28f4ea30f3890e9be030b0c47c6fb81798bd6c234dbd93e290cdf",
+    "evidence": [
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4ae2b15c048342e2c4cb7008",
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4ae2b15c048342e2c4cb7008",
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4ae2b15c048342e2c4cb7008",
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f728424dcb8210f9a132d901",
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-065bffd0c9260ab2872f39c8",
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f728424dcb8210f9a132d901",
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1f097a0d-56e2-425a-ba6d-4d5ca534bf87",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
