@@ -250,6 +250,10 @@ export type RouteId =
   | 'officeTasks.add'
   | 'officeTask.update'
   | 'officeTask.remove'
+  | 'officeLineDays.list'
+  | 'officeLineDays.add'
+  | 'officeLineDay.update'
+  | 'officeLineDay.remove'
   | 'officeTicks.list'
   | 'officeTicks.add'
   | 'officeTick.update'
@@ -1206,6 +1210,14 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/office-tasks', methods: { GET: 'officeTasks.list', POST: 'officeTasks.add' } },
   { path: '/office-tasks/:id', methods: { PUT: 'officeTask.update', DELETE: 'officeTask.remove' } },
+  {
+    path: '/office-line-days',
+    methods: { GET: 'officeLineDays.list', POST: 'officeLineDays.add' },
+  },
+  {
+    path: '/office-line-days/:id',
+    methods: { PUT: 'officeLineDay.update', DELETE: 'officeLineDay.remove' },
+  },
   { path: '/office-ticks', methods: { GET: 'officeTicks.list', POST: 'officeTicks.add' } },
   { path: '/office-ticks/:id', methods: { PUT: 'officeTick.update', DELETE: 'officeTick.remove' } },
   { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },

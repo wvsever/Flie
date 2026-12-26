@@ -10123,6 +10123,104 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /office-line-days:
+    get:
+      operationId: listOfficeLineDays
+      summary: The days the company chose for Flie's own yearly lines (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/OfficeLineDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addOfficeLineDay
+      summary: Choose the day of one of Flie's yearly lines.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 already-recorded when the line has a day. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OfficeLineDayFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeLineDay' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeLineDay' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /office-line-days/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateOfficeLineDay
+      summary: Change the day against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OfficeLineDayFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/OfficeLineDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeOfficeLineDay
+      summary: Remove the day; the line itself stays.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /office-ticks:
     get:
       operationId: listOfficeTicks
@@ -23716,6 +23814,23 @@ components:
     OfficeTask:
       allOf:
         - $ref: '#/components/schemas/OfficeTaskFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    OfficeLineDayFields:
+      type: object
+      required: [line, dueMonth, dueDay, firstYear]
+      properties:
+        line:
+          { type: string, enum: [replacement-days, training-plan, action-plan, prevention-report] }
+        dueMonth: { type: integer, minimum: 1, maximum: 12 }
+        dueDay: { type: integer, minimum: 1, maximum: 31 }
+        firstYear: { type: integer, minimum: 2020, maximum: 2100 }
+    OfficeLineDay:
+      allOf:
+        - $ref: '#/components/schemas/OfficeLineDayFields'
         - type: object
           required: [id, version]
           properties:

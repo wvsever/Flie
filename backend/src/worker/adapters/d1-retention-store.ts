@@ -95,6 +95,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'company-paper': 'SELECT 1 FROM company_papers r WHERE r.id = a.resource_id',
   'company-paper-copy': 'SELECT 1 FROM company_paper_copies r WHERE r.id = a.resource_id',
   'office-task': 'SELECT 1 FROM office_tasks r WHERE r.id = a.resource_id',
+  'office-line-day': 'SELECT 1 FROM office_line_days r WHERE r.id = a.resource_id',
   'office-tick': 'SELECT 1 FROM office_ticks r WHERE r.id = a.resource_id',
   tool: 'SELECT 1 FROM tools r WHERE r.id = a.resource_id',
   'worker-item': 'SELECT 1 FROM worker_items r WHERE r.id = a.resource_id',
