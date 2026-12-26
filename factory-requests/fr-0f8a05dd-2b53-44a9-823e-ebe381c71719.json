@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0f8a05dd-2b53-44a9-823e-ebe381c71719",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3288,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-1535548d4a14833cbea73ebd",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+      "startedAt": "2026-12-26T07:56:52Z",
+      "completedAt": "2026-12-26T08:00:15Z",
+      "assigned": [
+        "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+          "inputSha256": "a97aa0b21a7b3675b879d82a25f873bdf8f877f732a66d461a9abc08c5ef2b6a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Annex I point 4.1.2.5(c) covers \"kabels of stroppen van textielvezel\" (textile-fibre ropes or slings) of lifting accessories and their components (point 4.1.2.5 heading; lifting accessories and slings defined in art. 2(d)); the title and action speak only of a sling and do not name the object whose coefficient is chosen. Chapter 4 applies to machinery presenting lifting hazards (Annex I part 4 opening words) and the general principles 2 and 3 (hazard must be present; state-of-the-art qualification) and the art. 1(2) exclusions are not mentioned. Not blocking because the limitations require scope verification.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Say \"working coefficient of textile-fibre ropes or slings of lifting accessories (Annex I point 4.1.2.5(c))\" and add a limitation citing Annex I general principles 2 and 3 and the art. 1(2) exclusions.",
+              "rootCause": "OVERGENERALISED"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The Directive is addressed to the Member States (art. 29); the manufacturer duty to ensure conformity with Annex I arises under art. 5(1)(a) as transposed in Belgian law. The Belgian transposing royal decree is not archived, so the national provision and its penalty cannot be cited. The limitation already says the Directive must be read with national transposition.",
+              "resolution": "BOUNDED",
+              "missingSource": "Belgian royal decree transposing Directive 2006/42/EC (machinery), not archived",
+              "proposedCorrection": "Cite art. 5(1)(a) of the Directive as the source of the manufacturer duty and keep the transposing royal decree as UNKNOWN until archived.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The successor requirement of Regulation (EU) 2023/1230, Annex III point 4.1.2.5(c), applying from 20 January 2027, is recorded separately in lk-72f1bc73-57ad-4dca-a50b-771368c78c4a; this is a successive regime, not a duplicate, but the record says only that the Regulation requirement is not stated here and has no link to it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a relationship or limitation pointing to lk-72f1bc73-57ad-4dca-a50b-771368c78c4a as the rule applying from 20 January 2027."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-30cec0516e9f0e7000be71c8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I 4.1.2.5(c): coefficient normally 7, conditions, otherwise higher; checked against the full archived HTML"
+            },
+            {
+              "passageId": "p-851996009f9512abcb30cabd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I 6.1.1 second paragraph: coefficients of 4.1.2.4 and 4.1.2.5 as a rule doubled for machinery lifting persons"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Regulation art. 51(2): repeal from 20 January 2027 (C1)"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Regulation art. 54: application from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Regulation art. 52(1) transitional rule"
+            },
+            {
+              "passageId": "p-134b4650c569fd5d76d35979",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "corrigendum C1 reference"
+            },
+            {
+              "passageId": "p-9898ac6a79d5f076470ac7ac",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.2.3 to 4.1.2.5(b): neighbouring coefficients"
+            },
+            {
+              "passageId": "p-b22e0002183a0e61222d75ab",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-78ba41d93c7fd1f22faeee60",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "6.1.2 onwards, no further derogation for textile slings"
+            },
+            {
+              "passageId": "p-db41a88cfdc049dcde96a703",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation consolidated version 27.07.2026, amended by M1 and M2"
+            },
+            {
+              "passageId": "p-909fa74a6da28427fa26b1fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 54(b), earlier application of art. 50(1)"
+            }
+          ],
+          "unreadSources": [
+            "Belgian royal decree transposing Directive 2006/42/EC (machinery): not archived in legal-sources; national wording and sanctions unknown",
+            "Official Journal texts of the amending acts (Directive (EU) 2024/2749, Regulation (EU) 2026/1744) read only through the archived consolidated texts; no consolidated version of either instrument later than 30.05.2026 (Directive) or 27.07.2026 (Regulation) is archived"
+          ],
+          "attestation": {
+            "propositionSha256": "a97aa0b21a7b3675b879d82a25f873bdf8f877f732a66d461a9abc08c5ef2b6a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Design rule for manufacturers of textile-fibre lifting ropes and slings placed on the market before 20 January 2027; relevant to a Belgian construction company as buyer and user of slings, or as manufacturer if it makes or substantially modifies them, not as a site employer duty.",
+            "blind": true
+          },
+          "notes": "Verified against the archived Dutch consolidated Directive (30.05.2026: arts. 1, 2, 5, 26-29, Annex I general principles, part 4 points 4.1.1-4.1.2.5, part 6 point 6.1.1) and Regulation (27.07.2026: arts. 51, 52, 54 with C1 dates unchanged by M1/M2). Quantity 7, conditions, higher value otherwise, doubling for person-lifting machinery and the repeal and transition dates are correct. No ACTIVE duplicate for the Directive rule; lk-72f1bc73 is the Regulation successor. Record text holds improver change notes but no earlier review conclusion."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 14.2,
+          "detail": "run by the remote factory executor at 9a8a7fd71573b91d9f92bc590c970b10f50406b3"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.5,
+          "detail": "run by the remote factory executor at 9a8a7fd71573b91d9f92bc590c970b10f50406b3"
+        }
+      ]
+    }
+  },
+  "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+  "createdAt": "2026-12-26T08:00:33Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
