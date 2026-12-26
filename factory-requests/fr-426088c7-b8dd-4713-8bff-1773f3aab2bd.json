@@ -1,0 +1,798 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-426088c7-b8dd-4713-8bff-1773f3aab2bd",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3192,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e1fe04d762ca88b11af74f88",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+      "startedAt": "2026-12-26T03:09:20Z",
+      "completedAt": "2026-12-26T03:13:25Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-7a950706-09c4-48b3-a0a2-f273964dbb38",
+        "lk-7c2d7a93-3fee-4ef4-8e1e-5a67ac15e063",
+        "lk-7cdad8cf-3244-4b79-a617-b3a23de7cddd",
+        "lk-7d3bcb0f-e0e6-40d8-8595-f9e675395f6c",
+        "lk-7df71b86-3d91-4bcf-91bb-fb0e628bab4d",
+        "lk-81a53eae-b5be-46a5-8917-2aa4b80e4f37",
+        "lk-84e75fd1-e0f9-4dfb-8361-dd8c8663c719",
+        "lk-85667c39-263f-4c3a-8b76-95a536bf82e6",
+        "lk-8b2666aa-aa5e-46a2-bc97-7e773d00c22f",
+        "lk-8b975dae-4df5-4b9b-a177-90881f0a23f4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-7a950706-09c4-48b3-a0a2-f273964dbb38",
+          "inputSha256": "181010ca3639430d1ef3573b7372790e3465a2d25b610b39848a9a46e3fb5f0a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d5eb110efd7488dd3ad4f43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "181010ca3639430d1ef3573b7372790e3465a2d25b610b39848a9a46e3fb5f0a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex III point 6.1.2 verified: point 4.2.2 load-limiting devices apply to person-lifting machinery not powered by human effort regardless of the 1 000 kg / 40 000 Nm thresholds, unless the manufacturer shows no overload or overturning risk. No duplicate among active records (lk-c0bc443d states the Directive 2006/42 rule)."
+        },
+        {
+          "propositionId": "lk-7c2d7a93-3fee-4ef4-8e1e-5a67ac15e063",
+          "inputSha256": "be4b3933a78dc7b4ff4f163873c50d39b17effff8c486c4b6bd30772db3ca6d3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex VI point 5 lets the authorised representative fulfil the point 4 obligations, including supplying the declaration copy, on behalf of the manufacturer if specified in the mandate.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add that the authorised representative may fulfil this obligation under Annex VI point 5 where the mandate specifies it.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-470c156abe3e23768e77bd1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4023a7a952d2b92b682aefce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974808e79cb20f74b05ec169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "be4b3933a78dc7b4ff4f163873c50d39b17effff8c486c4b6bd30772db3ca6d3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex VI (module A) point 4.2 last subparagraph verified verbatim; the same sentence also appears in Annexes VIII-X for other modules, which this record correctly does not claim."
+        },
+        {
+          "propositionId": "lk-7cdad8cf-3244-4b79-a617-b3a23de7cddd",
+          "inputSha256": "8db23fe04c53643b1757af68fc9da317a07e64786cb7e87b6eb0b335a3a13774",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3e3e9852e8b16d78265f85ec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-43e020f01514d9e143ea46b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "8db23fe04c53643b1757af68fc9da317a07e64786cb7e87b6eb0b335a3a13774",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex III point 4.3.1 first paragraph verified; chains, ropes and webbing are related products under Art. 2(1)(d). Certificate content list is a separate rule."
+        },
+        {
+          "propositionId": "lk-7d3bcb0f-e0e6-40d8-8595-f9e675395f6c",
+          "inputSha256": "81e8893a5b43f2442a5a9e76470c95b1656d0e0c9275f30524849bda1cfd037c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record quotes only the lead-in of Annex III point 2.2.1.1 and leaves out the required items (a) total hand-arm vibration value for continuous vibration, (b) mean peak acceleration for repetitive shock vibration, (c) measurement uncertainty) and the measurement rules; no other active Regulation record states them (lk-21b93f65 is a Directive record).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add items (a)-(c) and the measurement/specification sentences of point 2.2.1.1 with quotes, or create a linked record for them.",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2a4158c9e4b2e399c7e1c241",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5dea659b491805e54a9bd5e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8b9974c3e97a8e10fb3e2470",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "81e8893a5b43f2442a5a9e76470c95b1656d0e0c9275f30524849bda1cfd037c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Lead-in verified verbatim; obligation correctly attributed to the manufacturer's instructions."
+        },
+        {
+          "propositionId": "lk-7df71b86-3d91-4bcf-91bb-fb0e628bab4d",
+          "inputSha256": "141f97d55099a8db8b9e2436c29f2e6233a6bc1f0436c8b03b587b480cf21e71",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e9733704d0f33a86c6bef379",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-884d0621335bbbbec8db80b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e83bd70844cf17bdb683702",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "141f97d55099a8db8b9e2436c29f2e6233a6bc1f0436c8b03b587b480cf21e71",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex VIII (module C) point 3.1 verified verbatim. Module C follows EU type-examination (module B); actor wording is accurate."
+        },
+        {
+          "propositionId": "lk-81a53eae-b5be-46a5-8917-2aa4b80e4f37",
+          "inputSha256": "495a5fd1ec98da6b5cb5b34bceb656f10a81db3527a59973c602339379035545",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 25 bis(1)-(3) restricts Arts 25 ter-25 sexies to products covered by a Commission implementing act under Art. 28 of Regulation (EU) 2024/2747, designated crisis-relevant goods, during an activated single market emergency mode, while Art. 25 quater(7) keeps applying after the emergency mode expires or is deactivated. The record names only the paragraph 1 authorisation and is silent on this temporal extension.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the Art. 25 bis gating conditions and state that paragraph 7 continues to apply after expiry or deactivation of the emergency mode (Art. 25 bis(3) second subparagraph), citing passage p-ea6e049386eec56992ca7ab2.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor field names products, not a person; the addressee of the CE-marking rule is the manufacturer (Art. 25 quater(5)).",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the manufacturer of the authorised machinery or related product as actor.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The quoted sentence also provides that Art. 4 (free movement) does not apply to such products; the action omits this second legal consequence.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention that Art. 4 free movement does not apply to authorised crisis products, or record it separately.",
+              "rootCause": "EXTRACTION",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c6eb612e62971498c4bd4cbf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f2386768b3b0e08a11cdd0e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-df437e3373b26629916c80a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            },
+            {
+              "passageId": "p-ea6e049386eec56992ca7ab2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 25 bis application of emergency procedures"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Regulation (EU) 2024/2748 (amending act inserting Arts 25 bis-25 sexies; date of application) - not archived",
+            "Regulation (EU) 2024/2747 (IMERA; Arts 3, 18 and 28 referred to by Art. 25 bis) - not archived"
+          ],
+          "attestation": {
+            "propositionSha256": "495a5fd1ec98da6b5cb5b34bceb656f10a81db3527a59973c602339379035545",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Art. 25 quater(7) quote verified in the 27 July 2026 consolidated text (inserted by M1, Regulation (EU) 2024/2748). The record's limitation correctly leaves the amendment's effective date to separate verification; the amending act and Regulation (EU) 2024/2747 are not archived."
+        },
+        {
+          "propositionId": "lk-84e75fd1-e0f9-4dfb-8361-dd8c8663c719",
+          "inputSha256": "03811f40729d3c5391a7bb57f5b38ec24d04edea60bcc9e0827f42d23c58e0df",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43e020f01514d9e143ea46b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b764e56f1e9ffee04e66bd25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "03811f40729d3c5391a7bb57f5b38ec24d04edea60bcc9e0827f42d23c58e0df",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex III point 4.3.3 first paragraph verified verbatim; the configuration chart and goods-only warning are separate records (lk-c7e5a528, lk-74878828), not duplicates."
+        },
+        {
+          "propositionId": "lk-85667c39-263f-4c3a-8b76-95a536bf82e6",
+          "inputSha256": "8cf5504beb24f28c92ec3931efcdfdabb61c23187ba4ccc0975f0fb5acf02437",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The embedded exception is also stated as a standalone exception record lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622 without a relationship linking the two; not a duplicate of the obligation itself.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Link lk-101bf7a1 to this obligation with an EXCEPTION_TO relationship, or drop one of the two statements of the exception.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-946f9927cb84d95cde968eca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35b3a89282b7c75593232f15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc0343e1d78d56eeb3976817",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "8cf5504beb24f28c92ec3931efcdfdabb61c23187ba4ccc0975f0fb5acf02437",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex III point 1.6.3 second and third paragraphs verified verbatim. lk-9b07c3da states the Directive 2006/42 rule for the period before 20 January 2027 and is not a duplicate."
+        },
+        {
+          "propositionId": "lk-8b2666aa-aa5e-46a2-bc97-7e773d00c22f",
+          "inputSha256": "0cc0dc0002c17d8b3d5bd797e1fa87fbed20520a0283a7c6d2adefca5b87c8c7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex VII point 10 lets the authorised representative fulfil the point 9 retention obligation if specified in the mandate.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the authorised-representative option under Annex VII point 10.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-edb65e5d714e93ece1711b83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9733704d0f33a86c6bef379",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-884d0621335bbbbec8db80b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "0cc0dc0002c17d8b3d5bd797e1fa87fbed20520a0283a7c6d2adefca5b87c8c7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Annex VII (module B) point 9 verified verbatim; 'at least ten years' timing correct. Distinct from the notified body's five-year retention in point 8."
+        },
+        {
+          "propositionId": "lk-8b975dae-4df5-4b9b-a177-90881f0a23f4",
+          "inputSha256": "b077effaf83abea629a80f665f7759301668ba85bc7b970cfc3a02a58c5538a7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record quotes only the lead-in of Annex III point 1.1.6 and refers to 'the specified ergonomic principles' without stating principles (a)-(g), including the new principles for self-evolving machinery.",
+              "resolution": "OPEN",
+              "proposedCorrection": "List principles (a)-(g) of point 1.1.6 with quotes, or create linked records.",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-472c57b10992a9fb2c851595",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39e0b7597e182e4ff0923847",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2 scope and exclusions"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definition of manufacturer incl. own-use manufacture"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification makes a person a manufacturer"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 51-52 repeal of Directive 2006/42 and transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III general principles 1-4 (hazard present, state of the art)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "b077effaf83abea629a80f665f7759301668ba85bc7b970cfc3a02a58c5538a7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Manufacturer duty under Regulation (EU) 2023/1230 from 20 January 2027; it reaches a Belgian construction company only where it manufactures machinery for own use (Art. 3) or substantially modifies machinery (Art. 18), not as an ordinary site user or employer.",
+            "blind": true
+          },
+          "notes": "Lead-in verified verbatim ('weggenomen of tot een minimum beperkt'). lk-d1c7a8e3 is the Directive 2006/42 rule until 19 January 2027, not a duplicate."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.2,
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.5,
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+        }
+      ],
+      "notes": "Blind initial review of ten Regulation (EU) 2023/1230 Annex III/VI/VII/VIII and Art. 25 quater records against the archived Dutch consolidated text of 27 July 2026 (M1 2024/2748, M2 2026/1744; M2 does not touch the cited points). No MAJOR or CRITICAL finding; all PASS with MINOR improvement findings."
+    }
+  },
+  "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+  "createdAt": "2026-12-26T03:13:38Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
