@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8",
   "kind": "prohibition",
-  "title": "Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), VIII.a-VIII.b: only the GRD may operate valves on the distribution network and restore supply after an incident, emergency or safety-device action; the first opening of the meter and the reopening of a sealed meter may only be done by the GRD or its agent; the network user or its delegate may close the valve directly upstream of its access point and re-arm the pressure regulator with all safety precautions, but the valve may be reopened only by the GRD or with its explicit consent; putting the interior installation back under gas is the user's responsibility",
+  "title": "Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), VIII.a-VIII.b: only the GRD may operate valves on the distribution network and restore supply after an incident, emergency or safety-device action; the first opening of the meter and the reopening of a sealed meter may only be done by the GRD or its agent; the network user or its delegate may close the valve directly upstream of its access point and re-arm the pressure regulator with all safety precautions (not the valve where seals were placed or the GRD advises against it, R.T. Gaz art. 55, § 3), but the valve may be reopened only by the GRD or with its explicit consent; putting the interior installation back under gas is the user's responsibility",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -135,6 +135,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Si une interruption de l'alimentation en gaz naturel survient à la suite d'un incident ou d'une situation d'urgence ou en raison de l'action d'un appareil de sécurité sur le réseau, le rétablissement de l'alimentation en gaz naturel ne peut être effectué que par le GRD."
+    },
+    {
+      "id": "e14",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-b076a30d27b4784040e133c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Des conventions spécifiques d’exploitation pourront être établies dans d’éventuelles conditions particulières de\n51 raccordement."
+    },
+    {
+      "id": "e15",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le contrat de raccordement établi sur base du présent R.T.GAZ peut comporter des dispositions particulières dérogeant au présent article."
+    },
+    {
+      "id": "e16",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les manœuvres accomplies à la demande de l’URD doivent toujours être planifiées à temps et en\n41 concertation avec le GRD."
+    },
+    {
+      "id": "e17",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD devra collaborer à la\n46 mise en œuvre méthodique de cette procédure de reconnexion en donnant immédiatement accès aux\n47 représentants du GRD à sa première demande."
     }
   ],
   "actor": {
@@ -153,16 +193,28 @@
     {
       "text": "The R.T. Gaz says the same: only the GRD may intervene on or operate the connection (art. 55, § 1), the URD or its delegate may operate the valve directly upstream of its access point unless seals were placed or the GRD advises against it (art. 55, § 3), and after an incident, an emergency or the action of a safety device only the GRD may restore the gas supply (art. 55, § 4).",
       "evidenceIds": ["e11", "e12", "e13"]
+    },
+    {
+      "text": "Manoeuvres at the request of the URD are planned in time and together with the GRD.",
+      "evidenceIds": ["e16"]
+    },
+    {
+      "text": "The URD cooperates in the reconnection by giving the GRD access immediately, at its first request.",
+      "evidenceIds": ["e17"]
     }
   ],
   "exceptions": [
     {
-      "text": "The URD or its delegate may, with all safety precautions and unless the GRD objects, operate the valve directly upstream of its access point; reopening that valve needs the GRD or its explicit consent.",
-      "evidenceIds": ["e6"]
+      "text": "The URD or its delegate may, with all safety precautions, operate the valve directly upstream of its access point, but not where seals were placed (binding R.T. Gaz art. 55, § 3) or the GRD advises against it; reopening that valve needs the GRD or its explicit consent.",
+      "evidenceIds": ["e6", "e12"]
     },
     {
       "text": "The URD or its delegate may, with all safety precautions, re-arm the pressure regulator serving its installation.",
       "evidenceIds": ["e7"]
+    },
+    {
+      "text": "The connection contract may contain particular provisions that derogate from the rule that only the GRD operates the connection (R.T. Gaz art. 55, § 3); the regulation also allows specific operating agreements in particular connection conditions (VIII.a).",
+      "evidenceIds": ["e15", "e14"]
     }
   ],
   "timing": [],
@@ -179,7 +231,8 @@
     "The extracted sentence 'à l’exception cependant ou d’une contre-indication émanant du GRD' is garbled in the source (a word seems missing); it is read as 'except where the GRD advises against it'.",
     "Who may act as the URD's 'personne déléguée' and which safety precautions apply is not stated. Gas-installer qualification rules are not in this text.",
     "Flie could show on a Walloon industrial gas job that meter opening and supply restoration are booked with the GRD, never by the crew; it does not record or claim any meter opening.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist.",
+    "Start: section II says that the regulation applies from the day it is published on the website of the GRD or the CWaPE. That day is not archived; 26 March 2015 is only the approval date."
   ],
   "secondOpinions": [
     {
@@ -195,14 +248,5 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "b190f7d279bdd1ffbc3350c12274172bfaccddb05ece10588085e8ea755e926e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): VIII.a and VIII.b still support the operator-only operations; main's R.T. Gaz art. 55 quotes (e11 to e13) show the same rules, as the added condition says. Operator conditions approved by CWaPE, not law."
-  }
+  "review": null
 }

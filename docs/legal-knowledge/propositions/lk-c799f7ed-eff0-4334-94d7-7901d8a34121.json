@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de voertuigen die dienen voor een werk op die openbare weg;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op [1 1 juni 2027]1."
     }
   ],
   "actor": {
@@ -47,20 +57,7 @@
     "Split on 26 December 2026 from lk-ceaa1306-2b92-421c-80c1-1648740f1332; this record states only the definition of local traffic.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, vehicle or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-26",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "46bf79e3e6a1a0541c553d19b893cfecd722f41f559d4ebfbb872250d569e2a3",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Applies to vehicles serving a work on a road open to local traffic only, thus to site and supplier vehicles, from 1 June 2027.",
-    "digestVersion": "2",
-    "sessionId": "run-opus-round9-20261226-f",
-    "reviewedAt": "2026-12-26T05:44:49Z",
-    "result": "docs/legal-knowledge/review/results/lp-1522aea09d7c6ccc7e60b87d-FINAL_REVIEW-run-opus-round9-20261226-f.json"
-  },
+  "review": null,
   "relationships": [
     {
       "type": "SPLIT_FROM",
@@ -68,5 +65,18 @@
       "evidenceIds": ["e1"],
       "note": "Atomic successor: the definition of local traffic."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-06-01",
+      "evidenceIds": ["e3"],
+      "note": "Future rule, not yet in force: art. 86 of the royal decree of 3 June 2024 (Code of the public road), as changed by art. 58 of the royal decree of 30 June 2026, lets art. 2 start on 1 June 2027. Until then the 1975 Road Code applies. A further postponement after 31 August 2026 was not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
+  }
 }

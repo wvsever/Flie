@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De voertuigen die gebruikt worden voor het schoolvervoer en de taxi's mogen gebruik maken van de busbanen tot 1 juni 2030, ook wanneer dit niet is vermeld op het bord dat de busbaan aanduidt."
+    },
+    {
+      "id": "e16",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op [1 1 juni 2027]1."
+    },
+    {
+      "id": "e17",
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d",
+      "passageId": "p-56dbe99cd3e8b3551561e534",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "85.33. De voertuigen die gebruikt worden voor het schoolvervoer en de taxi's mogen gebruik maken van de busstroken tot [4 31 mei 2027]4"
     }
   ],
   "actor": {
@@ -29,8 +49,8 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Until 1 June 2030.",
-      "evidenceIds": ["e15"]
+      "text": "From 1 June 2027 until 1 June 2030. Before that, art. 85.33 of the 1975 Road Code gives school transport vehicles and taxis a similar permission until 31 May 2027.",
+      "evidenceIds": ["e15", "e16", "e17"]
     }
   ],
   "quantities": [],
@@ -42,6 +62,7 @@
     "In the 1975 copy the images of F17, F18 and the 72.5 and 72.6 markings are not included (\"Model niet opgenomen\", \"Beeld niet opgenomen\"); their meaning is read from the captions and headings only. Art. 85.33 of the 1975 regulation lets school transport vehicles and taxis use bus lanes until 31 May 2027 even without the sign or word of art. 72.5 (date set by art. 61 of the royal decree of 30 June 2026); it was read as context and is not a claim here.",
     "Works vehicles are not named in this rule.",
     "Split on 26 December 2026 from lk-eeaa3b14-b5fd-4678-958d-f94d028210d4; this record states only the use of bus lanes by school transport and taxis.",
+    "LR7 improvement 2026-12-26: start date and end date added, and the period before 1 June 2027 stated.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, vehicle or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null,
@@ -52,5 +73,20 @@
       "evidenceIds": ["e15"],
       "note": "Atomic successor: the use of bus lanes by school transport and taxis."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-06-01",
+      "evidenceIds": ["e16"],
+      "note": "Future rule, not yet in force: art. 86 of the royal decree of 3 June 2024 (Code of the public road), as changed by art. 58 of the royal decree of 30 June 2026, lets art. 85 start on 1 June 2027. A further postponement after 31 August 2026 was not checked."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2030-06-01",
+      "evidenceIds": ["e15"],
+      "note": "Exclusive: \"tot 1 juni 2030\" is read as up to and including 31 May 2030. The text does not say whether 1 June 2030 itself is included."
+    },
+    "verifiedOn": "2026-12-26"
+  }
 }
