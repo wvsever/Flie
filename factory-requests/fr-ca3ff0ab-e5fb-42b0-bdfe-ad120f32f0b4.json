@@ -1,0 +1,1533 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ca3ff0ab-e5fb-42b0-bdfe-ad120f32f0b4",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3209,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-7fbd842e74f47613b2d92df8",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+      "startedAt": "2026-12-26T03:59:48Z",
+      "completedAt": "2026-12-26T04:18:39Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+        "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+        "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+        "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+        "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+        "lk-5413babe-1e81-4ad0-9af0-4019df0370a6",
+        "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+        "lk-587388c7-555c-4c0a-a085-81b64aae36ad",
+        "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+        "lk-648e6c18-cd36-41a3-8db7-633a3663591a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+          "inputSha256": "a7ce46825629310093070ea00386d82f6abdedbbdf7eecf1fec202d2f906bf00",
+          "outputSha256": "9aa4dc7cdf61adcb694761f10f7c12c0acaf908ecc09d6a860d01ac8bbfb164b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to person-lifting equipment specifications and operator training based on compliant equipment.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[claude-w25-rev-a f1] The condition 'movements referred to in preceding provision' is not self-contained: Annex III point 6.2 first paragraph refers to the controls inside the carrier for raising, lowering and, where appropriate, other movements of the carrier, required where the safety requirements do not impose other solutions, within chapter 6 (machinery presenting specific hazards from lifting persons).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the movements: controls within the carrier for raising and lowering it and, where appropriate, other movements (Annex III point 6.2), in machinery covered by chapter 6.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III point 6.2, first paragraph, requires as a rule, where the safety requirements do not impose other solutions, that persons in the carrier have controls for raising and lowering it and, where appropriate, other movements; the third paragraph's hold-to-run rule refers to 'de in de eerste alinea bedoelde bewegingen'. The condition now names those carrier movements (new e2) and the chapter 6 scope sentence is added as a condition (new e3).",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[claude-w25-rev-b f1] Annex III point 6.2 third paragraph refers to the movements of the first paragraph: raising, lowering and where appropriate other movements of the carrier by controls inside the carrier, which the first paragraph requires 'as a rule' where safety requirements do not impose other solutions. The condition 'movements referred to in preceding provision' does not say this.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State the condition as: controls inside the carrier for raising, lowering and other carrier movements (Annex III point 6.2, first paragraph).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III point 6.2, first paragraph, requires as a rule, where the safety requirements do not impose other solutions, that persons in the carrier have controls for raising and lowering it and, where appropriate, other movements; the third paragraph's hold-to-run rule refers to 'de in de eerste alinea bedoelde bewegingen'. The condition now names those carrier movements (new e2) and the chapter 6 scope sentence is added as a condition (new e3).",
+              "resolutionEvidence": [
+                "e2",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: carrier movements of Annex III point 6.2, first paragraph, and the chapter 6 scope stated; exceptions separated; formal review of the earlier digest set to null."
+        },
+        {
+          "propositionId": "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+          "inputSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+          "outputSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "successorIds": [
+            "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+            "lk-350e4c06-2e51-4098-967e-f8b784f0ded1"
+          ],
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery manufacturer design and instructions, indirectly to construction operator training.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III point 1.1.2(c) has three sentences with two consequences: design and construction (sentences one and two: take account of foreseeable misuse; prevent abnormal use that would involve a risk) and the instructions (sentences one and three: take account of foreseeable misuse; where appropriate warn against known misuse). Split by consequence into lk-9d5d86bd-2881-4210-aa5c-1048a453af04 (design and construction) and lk-350e4c06-2e51-4098-967e-f8b784f0ded1 (instructions), each also citing the Annex III Part A definitions of intended use and reasonably foreseeable misuse; the original is marked SPLIT.",
+              "resolutionEvidence": [
+                "p-d6a1a4ba6c326a940f10c3fb",
+                "p-6d8be7600869dad41c8bf733"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: split by consequence (design and construction; instructions) into lk-9d5d86bd-2881-4210-aa5c-1048a453af04 and lk-350e4c06-2e51-4098-967e-f8b784f0ded1; original marked SPLIT, digest unchanged."
+        },
+        {
+          "propositionId": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+          "inputSha256": "0697f3f05cda6f3aa36eec6c36878730891550f82b85aa0ccac84cfe543ab9ff",
+          "outputSha256": "f23ff48afe8c3e07f1578280abfb0c62c8ef2e9d7d5d9c06aeb2848ff6642d29",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery controls and equipment acceptance; mobile machinery special rule must be distinguished.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f2] Verification of absence from every station or start inhibition while occupied is accurate. The exception accurately captures the warning and sufficient time fallback, but for mobile machinery 3.3.1 limits that warning paragraph to reversing.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III point 3.3.1 reads 'De zesde alinea van punt 1.2.2, betreffende geluids- en/of lichtsignalen, is uitsluitend van toepassing als achteruit wordt gereden'; in the archived text the warning-signal paragraph is the sixth paragraph of point 1.2.2. The exception now states that for machinery presenting mobility hazards (chapter 3 scope sentence) the warning fallback applies only when reversing (new e3, e4); a limitation says point 3.3.1 does not limit the main rule.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "p-20dcd5e1902bd61cb845a859",
+                "p-e0997c81a3bb7aaf14b72f41"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[claude-w25-rev-a f1] The fallback warning signal recorded here as an exception is also the main rule of lk-11630e36-bba3-4346-8dbc-c8a121a3b157 (same passage, same Regulation). Not a true duplicate, because this record's main rule (verify or inhibit start) differs, but the overlap is unlinked.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation or relationship pointing to lk-11630e36 for the warning-signal fallback.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted in part. The warning signal is the text's fallback where neither alternative of the main rule can be applied ('Wanneer geen van deze mogelijkheden kan worden toegepast'), so it stays in the exceptions with its quotation, but it is now phrased as that fallback and points to lk-11630e36-bba3-4346-8dbc-c8a121a3b157, which states it as a duty; no typed edge is added because none of the listed relationship types fits a partial overlap of this kind.",
+              "resolutionEvidence": [
+                "e2",
+                "p-f1cf743e40b136bc2d0e9af5"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[claude-w25-rev-b f1] The pre-start audible and/or visual warning (e2) is a separate fallback obligation in Annex III point 1.2.2, not an exception, and active record lk-11630e36-bba3-4346-8dbc-c8a121a3b157 already states that rule from the same passage. The overlap is partial, so this is not a true duplicate; the core rule (verify absence or prevent start) is stated correctly.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Drop e2 and the exception, or phrase it as a reference to lk-11630e36-bba3-4346-8dbc-c8a121a3b157 as the fallback where neither alternative can be applied.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted in part. The warning signal is the text's fallback where neither alternative of the main rule can be applied ('Wanneer geen van deze mogelijkheden kan worden toegepast'), so it stays in the exceptions with its quotation, but it is now phrased as that fallback and points to lk-11630e36-bba3-4346-8dbc-c8a121a3b157, which states it as a duty; no typed edge is added because none of the listed relationship types fits a partial overlap of this kind.",
+              "resolutionEvidence": [
+                "e2",
+                "p-f1cf743e40b136bc2d0e9af5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f1cf743e40b136bc2d0e9af5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20dcd5e1902bd61cb845a859",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0997c81a3bb7aaf14b72f41",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: warning fallback phrased as such and linked to lk-11630e36-bba3-4346-8dbc-c8a121a3b157; Annex III point 3.3.1 reversing-only limit for mobile machinery added; formal review of the earlier digest set to null (secondOpinions kept)."
+        },
+        {
+          "propositionId": "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+          "inputSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+          "outputSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "successorIds": [
+            "lk-d0161a57-267f-44af-8c45-9866ed38eb66",
+            "lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503"
+          ],
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to assembly instructions and machinery integration or maintenance; the manufacturer prepares them.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex XI point 2(j) holds two items with different triggers: the procedure to follow in the event of accidents or breakdowns, and, where a blockage is likely, the procedure for safely unblocking the equipment. Split into lk-d0161a57-267f-44af-8c45-9866ed38eb66 and lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503; the original is marked SPLIT.",
+              "resolutionEvidence": [
+                "p-77bddf82d72443804e719841"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[claude-w25-rev-a f1] Annex XI point 2 requires the listed items 'indien van toepassing' (where applicable); the record has no condition array and omits this qualifier and the duty source Art. 11(7).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add the 'where applicable' qualifier of Annex XI point 2 and cite Art. 11(7) as the duty to supply the assembly instructions.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Both successors cite Annex XI point 2 ('Iedere montagehandleiding moet, indien van toepassing, ten minste de volgende informatie bevatten:') as a condition and Art. 11(7) ('Fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de montagehandleiding in bijlage XI.') as the duty to supply the assembly instructions; the unblocking successor has 'a blockage is likely' as its own condition.",
+              "resolutionEvidence": [
+                "p-9f2afd28412b0dcad3c3f6d7",
+                "p-817127f1b6d13ffc79ccd89e"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[claude-w25-rev-b f1] Annex XI point 2 requires the listed contents 'indien van toepassing'; item j) is the procedure for accidents or malfunctions and, if blockage is likely, the safe unblocking procedure. The record gives no conditions, so 'where applicable' and 'blockage likely' appear only inside the action text.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add the conditions 'where applicable (Annex XI point 2)' and 'blockage of the equipment is likely' for the unblocking element.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Both successors cite Annex XI point 2 ('Iedere montagehandleiding moet, indien van toepassing, ten minste de volgende informatie bevatten:') as a condition and Art. 11(7) ('Fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de montagehandleiding in bijlage XI.') as the duty to supply the assembly instructions; the unblocking successor has 'a blockage is likely' as its own condition.",
+              "resolutionEvidence": [
+                "p-9f2afd28412b0dcad3c3f6d7",
+                "p-77bddf82d72443804e719841"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-77bddf82d72443804e719841",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: split by trigger (accident or breakdown procedure; unblocking procedure where a blockage is likely) into lk-d0161a57-267f-44af-8c45-9866ed38eb66 and lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503, each with Art. 11(7) and the Annex XI point 2 'where applicable' qualifier; original marked SPLIT, digest unchanged."
+        },
+        {
+          "propositionId": "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+          "inputSha256": "3dd35fa39caf9cda4086de7af52550c1fb3134a609f5e74f55f83693962fb654",
+          "outputSha256": "3dd35fa39caf9cda4086de7af52550c1fb3134a609f5e74f55f83693962fb654",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to maintenance and conformity checking of safety-critical machinery software.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "No change: Annex III point 1.1.9 sentence re-read; the record matches it."
+        },
+        {
+          "propositionId": "lk-5413babe-1e81-4ad0-9af0-4019df0370a6",
+          "inputSha256": "f800fddbca0754f56a957e9e3e0108121d3294bf81f7c262525c51ce2999233c",
+          "outputSha256": "f800fddbca0754f56a957e9e3e0108121d3294bf81f7c262525c51ce2999233c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturer design of safe intervention modes for equipment.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c94b12455d63895e3c5dcb9d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c2baed394c540d0c3698fd5",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "No change: Annex III point 1.2.5 re-read; the record matches it."
+        },
+        {
+          "propositionId": "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+          "inputSha256": "b17d2b2d79969d32dd47cb46f571a8eaabf48d60fad86aa48666f593e699ad69",
+          "outputSha256": "f56254ede38a565fcb0ef40376b9ff02f0eb1a1722f5c885c1f91b67458f8c0d",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to procurement and integration of partly completed machinery, conditionally direct for manufacturers.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-w25-rev-b f1] The quote is item 3 of the Annex V Part B model, i.e. a statement the declaration of incorporation must contain. The operative rules are Article 22(2), which says the declaration follows the Annex V Part B model, and Article 22(4), which says that by drawing it up the manufacturer assumes responsibility for the conformity of the partly completed machinery. The action wording is broadly correct but does not cite the article basis.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Phrase as: the EU declaration of incorporation (structured per Annex V Part B, Art. 22(2)) states that it is issued under the manufacturer's sole responsibility; by drawing it up the manufacturer assumes responsibility (Art. 22(4)).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 22(2) ('De EU-inbouwverklaring komt qua structuur overeen met het in bijlage V, deel B, opgenomen model.') and Art. 22(4) ('Door de EU-inbouwverklaring op te stellen, neemt de fabrikant de verantwoordelijkheid op zich ...') are added as evidence; the action now states the Annex V Part B point 3 statement within the Art. 22(2) model and the Art. 22(4) assumption of responsibility, and Art. 11(8) is added as the condition that the declaration accompanies the partly completed machinery.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "p-6ce89b4a15961aac8fc30b2b",
+                "p-e0d0a91bb6a3937aacdbac87"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-14bf2a541758b9d75ddae6c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6ce89b4a15961aac8fc30b2b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0d0a91bb6a3937aacdbac87",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: Art. 22(2), 22(4) and 11(8) added as the operative basis; formal review of the earlier digest set to null."
+        },
+        {
+          "propositionId": "lk-587388c7-555c-4c0a-a085-81b64aae36ad",
+          "inputSha256": "ec1a86637db76ad7e1f07e0f55abf5c4266e271cb0d67f3a854fd80edb467126",
+          "outputSha256": "ec1a86637db76ad7e1f07e0f55abf5c4266e271cb0d67f3a854fd80edb467126",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to interlock design and machinery conformity evidence.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-43e3ec30a5b3d1ae82176111",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "No change: Annex III point 1.4.2.2 last paragraph re-read; the record matches it."
+        },
+        {
+          "propositionId": "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+          "inputSha256": "8f6a82a4869a81c8e939cc80010cfe6f12066e6f7d82afd3218c3149b3585ebd",
+          "outputSha256": "c380dedbd4f0834c3cd6b90782bcb9bdbb1a11cd59f233cdcd5bf5f6754a28e0",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[claude-w25-rev-a f1] The entry is point 9 of Annex I Part B (procedures of Art. 25(3)), as confirmed by Annex II point 3 referring to 'punten 9, 10 en 11 van deel B van bijlage I'; the record says only 'Annex I category'.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State 'Annex I Part B, point 9' and that Part B categories follow a procedure under Art. 25(3).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The entry is point 9 under the Annex I heading 'DEEL B Categorie\u00ebn van machines of verwante producten waarvoor een van de in artikel 25, lid 3, bedoelde procedures moet worden gevolgd'. Title and action now say Annex I Part B point 9, and the Art. 25(3) consequence is stated with its text, including that module A is available only where harmonised standards or common specifications covering all relevant requirements were applied.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "p-fb3129196997b68653a6d98c",
+                "p-204768b46726578da6f94b94",
+                "p-4f462fe5560cb7231bccf53f"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[claude-w25-rev-b f1] Item 9 is in Annex I Part B (categories subject to an Article 25(3) procedure), not Part A. The record says only 'Annex I category' and does not give the consequence: under Article 25(3) internal production control (module A) is allowed only when harmonised standards or common specifications covering all relevant requirements are applied.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name 'Annex I, Part B, point 9' and refer to the Article 25(3) procedures.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The entry is point 9 under the Annex I heading 'DEEL B Categorie\u00ebn van machines of verwante producten waarvoor een van de in artikel 25, lid 3, bedoelde procedures moet worden gevolgd'. Title and action now say Annex I Part B point 9, and the Art. 25(3) consequence is stated with its text, including that module A is available only where harmonised standards or common specifications covering all relevant requirements were applied.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "p-fb3129196997b68653a6d98c",
+                "p-4f462fe5560cb7231bccf53f"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturing and workshops processing metal, conditionally construction firms acting as manufacturers.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f2] Both strict thresholds are required together with manual feeding and/or removal and cold-metal processing. The source refers to capability of moving tools to exceed the thresholds, not merely actual operating settings. The proposition is substantially correct but does not expressly preserve capability rather than current settings.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Point 9 says the movable working parts 'een slaglengte kunnen hebben van meer dan 6 mm en een snelheid van meer dan 30 mm/s'. The condition now lists all elements as cumulative and says the thresholds concern what the working parts can reach, not a current setting.",
+              "resolutionEvidence": [
+                "e1",
+                "p-c3866b07ceaa4a20d95d95b5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c3866b07ceaa4a20d95d95b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fb3129196997b68653a6d98c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-204768b46726578da6f94b94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f462fe5560cb7231bccf53f",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: Annex I Part B point 9 and the Art. 25(3) consequence stated; cumulative conditions and capability wording; formal review of the earlier digest set to null."
+        },
+        {
+          "propositionId": "lk-648e6c18-cd36-41a3-8db7-633a3663591a",
+          "inputSha256": "6366ae6975c19b1d90ecf33bf53b113e72af0c00635ed628f4e4fd3b8b86e60b",
+          "outputSha256": "6366ae6975c19b1d90ecf33bf53b113e72af0c00635ed628f4e4fd3b8b86e60b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[chatgpt-20261217-lr7-machinery-10 f1] Relevant to safety-software change auditing and equipment maintenance, not general workforce surveillance.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN",
+              "resolutionNote": "Relevance classification only; it raises no defect in the legal content and is left open for the classification step. No change made for it."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9e139bcc71681255357b6a11",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal (EUR-Lex) authentic text of Regulation (EU) 2023/1230 and its corrigenda and amendments: not read; the archived Dutch consolidated text of 27 July 2026 was used."
+          ],
+          "notes": "No change: Annex III point 1.1.9 last sentence re-read; the record matches it."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10334 propositions, worktree at main 380015697522 with the corrections and 4 new successor records; no warning on the changed or new records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10334 records, 4751 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-6584dad5-40b0-4cf9-85da-e23f076aec0d and validate.history fr-9588c6c1-56af-4aeb-8f3a-1ebd4d117490",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 10 records at main 380015697522, 0 errors; expectedDigests matched; history requires the IMPROVEMENT chain from the starting digests for the four changed records; 4 new records"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-7fbd842e74f47613b2d92df8, fence 3209 (scope improvement:lp-8598583cd017337e00bba358), routed by improvement.plan fr-908a5a88-bc9c-4d3f-95f1-1d92e8f22e1c. All ten records are Regulation (EU) 2023/1230 records; none is a Machinery Directive record, so no Directive end-of-application date was added. Four records corrected, two split into four successors, four unchanged. The GPT-6.2 NEEDS_HUMAN and INCOMPLETE dispositions are classification-only; their RELEVANCE INFO findings are left open and their other findings are resolved. No typed edge points at the split originals lk-4d9d4db1 and lk-51813370; lk-80c5d4b1-a16b-46c8-8d3f-7c9e24b1000e (Directive, outside the package) names lk-4d9d4db1 in a limitation as a related record. Twin outside the package: lk-11630e36-bba3-4346-8dbc-c8a121a3b157 states the Annex III point 1.2.2 warning fallback without the point 3.3.1 reversing-only limit for mobile machinery."
+    },
+    "propositions": {
+      "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 6.2: hold-to-run controls in the carrier of person-lifting machinery and exceptions",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bedieningsorganen voor de in de eerste alinea bedoelde bewegingen moeten van het \u201chold-to-run\u201d-type (waarbij de bediening moet worden aangehouden) zijn, behalve indien de drager volledig omsloten is. Indien er geen risico bestaat dat personen of voorwerpen op de drager botsen of vallen en er geen andere risico\u2019s verbonden zijn het laten stijgen en dalen van de drager, mogen bedieningsorganen die bewegingen met automatische stilstand op van tevoren ingestelde posities mogelijk maken, worden gebruikt in plaats van bedieningsorganen van het \u201chold-to-run\u201d-type."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de veiligheidseisen niet verplichten tot andere oplossingen, moet de drager in de regel zodanig zijn ontworpen en gebouwd dat de personen in de drager beschikken over bedieningsorganen om de drager te laten stijgen en dalen en in voorkomend geval andere verplaatsingen te laten uitvoeren."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan specifieke risico\u2019s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Make the controls inside the carrier for its raising, lowering and other movements of the hold-to-run type, except when the carrier is fully enclosed; controls with automatic stops at preset positions may be used instead where there is no risk of persons or objects on the carrier colliding or falling and no other risk from raising and lowering the carrier.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Machinery or related product presenting specific hazards due to the lifting of persons (Annex III chapter 6).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The controls are those inside the carrier with which the persons in it raise and lower the carrier and, where appropriate, make it perform other movements, which point 6.2, first paragraph, requires as a rule where the safety requirements do not impose other solutions.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Fully enclosed carrier: hold-to-run not required.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Controls with automatic stops at preset positions may replace hold-to-run controls where there is no risk of persons or objects on the carrier colliding or falling and no other risk from raising and lowering the carrier.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the movements covered are stated (controls inside the carrier for raising, lowering and other carrier movements, Annex III point 6.2, first paragraph) and the chapter 6 scope is added; the two exceptions are stated separately."
+        ],
+        "review": null
+      },
+      "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+        "kind": "obligation",
+        "title": "Foreseeable misuse in machinery design and instructions",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij ontwerp en bouw van een machine of een verwant product en bij het opstellen van de gebruiksaanwijzing moet de fabrikant niet alleen het beoogde gebruik van de machine of het verwante product maar ook elk redelijkerwijs voorzienbare verkeerd gebruik voor ogen houden. De machine of het verwante product moet zodanig ontworpen en gebouwd zijn dat abnormaal gebruik, indien dat een risico zou inhouden, wordt voorkomen. In voorkomend geval moet de gebruiksaanwijzing de aandacht van de gebruiker vestigen op manieren waarop de machine of het verwante product niet mag worden gebruikt, maar waarvan de praktijk heeft uitgewezen dat dit wel gebeurt."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Consider intended use and reasonably foreseeable misuse in design, construction and instructions; prevent hazardous abnormal use and where applicable warn about known prohibited uses.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Abnormal use would involve a risk; warnings in instructions where applicable for prohibited use known to occur in practice.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+        ],
+        "review": {
+          "decision": "RESEARCH_REVIEWED",
+          "reviewer": "Opus",
+          "reviewedOn": "2026-12-10",
+          "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+          "propositionSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+          "originalChecked": true,
+          "applicabilityChecked": true,
+          "notes": "Reviewed by Opus against the saved texts: Annex III point 1.1.2 of Regulation (EU) 2023/1230 was read in full and supports the claim; it concerns the instructions of machines the company buys and reaches it as manufacturer when it substantially modifies one (Art. 18)."
+        },
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two consequences of Annex III point 1.1.2(c): the design and construction duty (first and second sentences) and the instructions duty (first and third sentences). Original meaning and history are kept.",
+          "successorIds": [
+            "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+            "lk-350e4c06-2e51-4098-967e-f8b784f0ded1"
+          ]
+        }
+      },
+      "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 1.2.2: operator can verify that nobody is in the danger zones, or start is prevented while someone is there",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f1cf743e40b136bc2d0e9af5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bediener moet zich er vanaf iedere bedieningspost van kunnen vergewissen dat er zich geen personen in de gevarenzones bevinden of het bedieningssysteem moet zodanig zijn ontworpen en uitgevoerd dat het inschakelen van de machine wordt verhinderd zolang er zich iemand in de gevarenzone bevindt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f1cf743e40b136bc2d0e9af5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer geen van deze mogelijkheden kan worden toegepast, moet v\u00f3\u00f3r het inschakelen van de machine of het verwante product een geluids- en/of lichtsignaal worden gegeven. Blootgestelde personen moeten voldoende tijd hebben om de gevarenzone te verlaten of het inschakelen van de machine te verhinderen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-20dcd5e1902bd61cb845a859",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De zesde alinea van punt 1.2.2, betreffende geluids- en/of lichtsignalen, is uitsluitend van toepassing als achteruit wordt gereden."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-e0997c81a3bb7aaf14b72f41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan risico\u2019s in verband met de mobiliteit verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Design the machinery so that the operator can make sure from each control position that no one is in the danger zones, or design and construct the control system so that starting is prevented while someone is in the danger zone.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Where neither possibility can be applied, an acoustic and/or visual warning signal must instead be given before the machinery starts, with enough time for exposed persons to leave the danger zone or prevent the start (Annex III point 1.2.2, sixth paragraph); that fallback is stated as its own duty in lk-11630e36-bba3-4346-8dbc-c8a121a3b157. For machinery presenting hazards due to mobility, point 3.3.1 applies that sixth paragraph only when reversing.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the warning-signal fallback is linked to lk-11630e36-bba3-4346-8dbc-c8a121a3b157, which states it as a duty; the limit of Annex III point 3.3.1 (the sixth paragraph of point 1.2.2 applies to machinery presenting mobility hazards only when reversing) is added. Point 3.3.1 does not limit the main rule of this record."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-51813370-81f7-431c-b6bf-6bef264ac542": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+        "kind": "obligation",
+        "title": "Regulation: partly completed machinery accident and blockage procedures",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-77bddf82d72443804e719841",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de te volgen werkwijze bij ongevallen of storingen; indien het optreden van een blokkering waarschijnlijk is, de werkwijze om de blokkering van de uitrusting zonder risico te verhelpen;"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer preparing assembly instructions for partly completed machinery",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Include procedure for accidents or malfunctions and safe unblocking procedure if blockage is likely.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+        ],
+        "review": {
+          "decision": "RESEARCH_REVIEWED",
+          "reviewer": "Opus",
+          "reviewedOn": "2026-12-10",
+          "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+          "propositionSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+          "originalChecked": true,
+          "applicabilityChecked": true,
+          "notes": "Reviewed by Opus against the saved texts: Annex XI of Regulation (EU) 2023/1230 was read in full and lists the accident and unblocking procedure in the assembly instructions; it applies to a company that buys and builds in partly completed machinery."
+        },
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two items of Annex XI point 2(j) with different triggers: the procedure in the event of accident or breakdown, and the unblocking procedure where a blockage is likely. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-d0161a57-267f-44af-8c45-9866ed38eb66",
+            "lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503"
+          ]
+        }
+      },
+      "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Art. 22(2) and (4) and Annex V Part B point 3: the EU declaration of incorporation is issued under the manufacturer's sole responsibility",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-14bf2a541758b9d75ddae6c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze inbouwverklaring wordt op geheel eigen verantwoording van de fabrikant verstrekt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-6ce89b4a15961aac8fc30b2b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De EU-inbouwverklaring komt qua structuur overeen met het in bijlage V, deel B, opgenomen model."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-6ce89b4a15961aac8fc30b2b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Door de EU-inbouwverklaring op te stellen, neemt de fabrikant de verantwoordelijkheid op zich voor de overeenstemming van de niet voltooide machine met de eisen van deze verordening."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-e0d0a91bb6a3937aacdbac87",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de in bijlage V, deel B, beschreven EU-inbouwverklaring of, als alternatief, vermelden zij het internetadres waarop of de machineleesbare code waarmee die EU-inbouwverklaring kan worden geraadpleegd in de montagehandleiding als bepaald in bijlage XI."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of partly completed machinery drawing up the EU declaration of incorporation",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Draw up the EU declaration of incorporation following the Annex V Part B model (Art. 22(2)), including the statement that it is issued under the sole responsibility of the manufacturer (Annex V Part B point 3); by drawing it up, the manufacturer assumes responsibility for the compliance of the partly completed machinery with the Regulation (Art. 22(4)).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Partly completed machinery, which the manufacturer must have accompanied by the EU declaration of incorporation or by a reference (internet address or machine-readable code) to it in the assembly instructions (Art. 11(8)).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the operative basis is stated: Art. 22(2) (structure per the Annex V Part B model), Art. 22(4) (by drawing up the declaration the manufacturer assumes responsibility for compliance) and Art. 11(8) (the declaration accompanies the partly completed machinery)."
+        ],
+        "review": null
+      },
+      "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+        "kind": "reference",
+        "title": "Regulation (EU) 2023/1230, Annex I Part B point 9: presses for cold-working metals with manual loading or unloading (Art. 25(3) procedures)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c3866b07ceaa4a20d95d95b5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Persen, met inbegrip van buigmachines, voor koude metaalbewerking, waarbij het materiaal met de hand wordt toegevoerd en/of afgevoerd en de beweegbare werktuigen een slaglengte kunnen hebben van meer dan 6 mm en een snelheid van meer dan 30 mm/s."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fb3129196997b68653a6d98c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Categorie\u00ebn van machines of verwante producten waarvoor een van de in artikel 25, lid 3, bedoelde procedures moet worden gevolgd"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-204768b46726578da6f94b94",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de machine of het verwante product in bijlage I, deel B, is opgenomen, passen fabrikanten of de in artikel 18 bedoelde natuurlijke personen of rechtspersonen een van de volgende procedures toe:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-4f462fe5560cb7231bccf53f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de categorie machines of verwante producten in bijlage I, deel B, is opgenomen en de machine of het verwante product niet werd vervaardigd overeenkomstig de geharmoniseerde normen of gemeenschappelijke specificaties die alle relevante essenti\u00eble gezondheids- en veiligheidseisen voor die categorie machines of verwante producten bestrijken, passen de fabrikanten, waaronder de in artikel 18 bedoelde natuurlijke personen of rechtspersonen, een van de in punt b), c) of d), van dit lid bedoelde procedures toe."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer, or person treated as manufacturer under Art. 18, choosing the conformity assessment procedure",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Treat as an Annex I Part B (point 9) category: presses, including press-brakes, for the cold working of metals, with manual loading and/or unloading, whose movable working parts can have a travel exceeding 6 mm and a speed exceeding 30 mm/s; for this category one of the Art. 25(3) procedures applies, and internal production control (module A) is available only where harmonised standards or common specifications covering all relevant essential health and safety requirements for the category were applied.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "All elements together: press (including press-brake) for cold working of metals; manual loading and/or unloading; movable working parts that can have a travel of more than 6 mm and a speed of more than 30 mm/s. The text refers to what the working parts can do ('kunnen hebben'), not to a current setting.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Navigational or source-context reference only; not a standalone executable legal obligation. Check the operative text and applicable version.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the entry is placed in Annex I Part B (point 9) and its consequence under Art. 25(3) is stated; the conditions state that all elements apply together and that the thresholds concern what the working parts can reach."
+        ],
+        "review": null
+      },
+      "lk-9d5d86bd-2881-4210-aa5c-1048a453af04": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 1.1.2(c): design and construction must take account of reasonably foreseeable misuse and prevent risky abnormal use",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij ontwerp en bouw van een machine of een verwant product en bij het opstellen van de gebruiksaanwijzing moet de fabrikant niet alleen het beoogde gebruik van de machine of het verwante product maar ook elk redelijkerwijs voorzienbare verkeerd gebruik voor ogen houden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De machine of het verwante product moet zodanig ontworpen en gebouwd zijn dat abnormaal gebruik, indien dat een risico zou inhouden, wordt voorkomen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-6d8be7600869dad41c8bf733",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u201cbeoogd gebruik\u201d: gebruik van een machine of een verwant product overeenkomstig de informatie in de gebruiksaanwijzing;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-6d8be7600869dad41c8bf733",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u201credelijkerwijs voorzienbaar verkeerd gebruik\u201d: gebruik van een machine of een verwant product op een manier die niet in de gebruiksaanwijzing staat maar het resultaat kan zijn van gemakkelijk voorspelbaar menselijk gedrag."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "In designing and constructing the machinery or related product, take account not only of its intended use but also of any reasonably foreseeable misuse, and design and construct it so that abnormal use is prevented where such use would involve a risk.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Prevention applies to abnormal use that would involve a risk.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Intended use means use in accordance with the information in the instructions; reasonably foreseeable misuse means use in a way not intended in the instructions but which may result from readily predictable human behaviour (Annex III Part A definitions h and i).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6 by consequence: this record holds the design and construction duty of Annex III point 1.1.2(c), first and second sentences; the instructions duty (first and third sentences) is lk-350e4c06-2e51-4098-967e-f8b784f0ded1."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Annex III point 1.1.2(c), design and construction."
+          }
+        ]
+      },
+      "lk-350e4c06-2e51-4098-967e-f8b784f0ded1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-350e4c06-2e51-4098-967e-f8b784f0ded1",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 1.1.2(c): instructions must take account of reasonably foreseeable misuse and, where appropriate, warn against known misuse",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij ontwerp en bouw van een machine of een verwant product en bij het opstellen van de gebruiksaanwijzing moet de fabrikant niet alleen het beoogde gebruik van de machine of het verwante product maar ook elk redelijkerwijs voorzienbare verkeerd gebruik voor ogen houden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In voorkomend geval moet de gebruiksaanwijzing de aandacht van de gebruiker vestigen op manieren waarop de machine of het verwante product niet mag worden gebruikt, maar waarvan de praktijk heeft uitgewezen dat dit wel gebeurt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-6d8be7600869dad41c8bf733",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u201cbeoogd gebruik\u201d: gebruik van een machine of een verwant product overeenkomstig de informatie in de gebruiksaanwijzing;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-6d8be7600869dad41c8bf733",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u201credelijkerwijs voorzienbaar verkeerd gebruik\u201d: gebruik van een machine of een verwant product op een manier die niet in de gebruiksaanwijzing staat maar het resultaat kan zijn van gemakkelijk voorspelbaar menselijk gedrag."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "In drafting the instructions, take account not only of the intended use but also of any reasonably foreseeable misuse and, where appropriate, draw the user's attention in the instructions to ways in which the machinery or related product must not be used which experience has shown might occur.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The warning about ways the machinery must not be used applies where appropriate ('in voorkomend geval') and concerns uses that experience has shown occur.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Intended use means use in accordance with the information in the instructions; reasonably foreseeable misuse means use in a way not intended in the instructions but which may result from readily predictable human behaviour (Annex III Part A definitions h and i).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6 by consequence: this record holds the instructions duty of Annex III point 1.1.2(c), first and third sentences; the design and construction duty (first and second sentences) is lk-9d5d86bd-2881-4210-aa5c-1048a453af04."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: Annex III point 1.1.2(c), instructions."
+          }
+        ]
+      },
+      "lk-d0161a57-267f-44af-8c45-9866ed38eb66": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d0161a57-267f-44af-8c45-9866ed38eb66",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex XI point 2(j): assembly instructions of partly completed machinery state the procedure to follow in the event of accident or breakdown",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-77bddf82d72443804e719841",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de te volgen werkwijze bij ongevallen of storingen;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Iedere montagehandleiding moet, indien van toepassing, ten minste de volgende informatie bevatten:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-817127f1b6d13ffc79ccd89e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de montagehandleiding in bijlage XI."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of partly completed machinery",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Include in the assembly instructions that must accompany the partly completed machinery (Art. 11(7)) the procedure to be followed in the event of an accident or breakdown.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Annex XI point 2 requires its listed items where applicable ('indien van toepassing').",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-51813370-81f7-431c-b6bf-6bef264ac542 by trigger: this record holds the accident or breakdown procedure of Annex XI point 2(j); the unblocking procedure where a blockage is likely is lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503. The duty to supply the assembly instructions (Art. 11(7)) and the 'where applicable' qualifier of point 2 are stated."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Annex XI point 2(j), accident or breakdown procedure."
+          }
+        ]
+      },
+      "lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex XI point 2(j): assembly instructions of partly completed machinery state the procedure for safely unblocking the equipment where a blockage is likely",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-77bddf82d72443804e719841",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien het optreden van een blokkering waarschijnlijk is, de werkwijze om de blokkering van de uitrusting zonder risico te verhelpen;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Iedere montagehandleiding moet, indien van toepassing, ten minste de volgende informatie bevatten:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-817127f1b6d13ffc79ccd89e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de montagehandleiding in bijlage XI."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of partly completed machinery",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Include in the assembly instructions that must accompany the partly completed machinery (Art. 11(7)) the operating method to be followed to unblock the equipment safely.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A blockage is likely to occur.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Annex XI point 2 requires its listed items where applicable ('indien van toepassing').",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-51813370-81f7-431c-b6bf-6bef264ac542 by trigger: this record holds the unblocking procedure of Annex XI point 2(j), triggered where a blockage is likely; the accident or breakdown procedure is lk-d0161a57-267f-44af-8c45-9866ed38eb66. The duty to supply the assembly instructions (Art. 11(7)) and the 'where applicable' qualifier of point 2 are stated."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Annex XI point 2(j), unblocking procedure."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "createdAt": "2026-12-26T04:19:02Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
