@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a835d4a0-8022-449a-8ed9-a467a392c8ca",
+  "kind": "obligation",
+  "title": "REACH article 7(2): notification of candidate-list substances in articles",
+  "jurisdiction": "EU",
+  "regulatoryIds": [
+    "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-dc516afe4f7de7e76e72c52f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een producent of importeur van voorwerpen dient overeenkomstig lid 4 van dit artikel aan het Agentschap informatie te doen toekomen indien een stof voldoet aan de criteria van artikel 57 en wordt geïdentificeerd overeenkomstig artikel 59, lid 1, en indien aan alle onderstaande voorwaarden is voldaan:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-dc516afe4f7de7e76e72c52f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de stof is in hoeveelheden van in totaal meer dan 1 ton per jaar per producent of importeur in die voorwerpen aanwezig;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-dc516afe4f7de7e76e72c52f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de stof is in een concentratie van meer dan 0,1 gewichtsprocent (g/g) in die voorwerpen aanwezig."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e2258beaf2a5a00bc8dfed6e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De leden 2, 3 en 4 zijn zes maanden na de identificatie van een stof overeenkomstig artikel 59, lid 1, van toepassing, vanaf 1 juni 2011."
+    }
+  ],
+  "actor": {
+    "text": "Producer or importer of articles.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Notify ECHA under article 7(4) if the substance meets article 57 criteria, is identified under article 59(1), and both quantity and concentration conditions apply.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Both quantity and concentration conditions plus article 57 and article 59(1) identification; subject to paragraphs 3 and 6.",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "More than 1 tonne per producer or importer per year and more than 0.1% w/w in the articles.",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "limitations": [
+    "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "The two exclusions are stated in lk-f9d028f2-4c91-4fa7-8fa4-b663de68b217 (paragraph 3, exposure can be excluded) and lk-2f648a0d-4c18-4af4-8b78-616cb65a7c44 (paragraph 6, already registered use).",
+    "LR5 improvement 2026-12-26: the records on paragraphs 3, 6 and 7 named.",
+    "Check the current consolidated REACH text and precise supply-chain role, six-month notification timing and prior-registration exemption. No executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-4e5672d3-7448-40f4-b32e-bbf161a79925",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Paragraph 7: the notification duty applies from six months after identification."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2011-06-01",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "note": "Art. 7(7) of REACH: paragraphs 2, 3 and 4 apply from 1 June 2011, and for each substance only six months after it is identified under Art. 59(1). For a substance identified later the duty therefore starts later."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 22 June 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
+  }
+}
