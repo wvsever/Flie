@@ -1,0 +1,955 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e553d9013511e02a7efa6f9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "startedAt": "2026-12-26T05:18:39Z",
+  "completedAt": "2026-12-26T05:23:42Z",
+  "assigned": [
+    "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+    "lk-1c3ba560-9811-4adf-95ee-117bf4c507fa",
+    "lk-21b93f65-7073-4f69-a052-f746e9b33a11",
+    "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+    "lk-3ae14b2d-6154-4f3e-af0b-9db0d23fcb2f",
+    "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
+    "lk-3f8602f0-b49e-470f-81be-25d5a076e2db",
+    "lk-407cd7be-6c77-43fa-9236-dd635e59e8a7",
+    "lk-4148199d-e014-42e5-86ef-931f2553e7d2",
+    "lk-4250f5ad-0a7d-4c64-85ae-fd11e4ff0ae2",
+    "lk-620aff2c-ff0e-48a6-bae6-846909bee75e",
+    "lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+      "inputSha256": "4e52bc812cf99aea52dffd834e8dcc6105302cf5aa27afd55f298843fa95786b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says 'Report' without saying where: point 1.7.4.2(u) requires the value to be stated in the instructions, where applicable; 'report' can be misread as a report to an authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State: 'State in the instructions (Annex I, point 1.7.4.2(u), third indent), where applicable, the A-weighted sound power level ...'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "4e52bc812cf99aea52dffd834e8dcc6105302cf5aa27afd55f298843fa95786b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked Annex I 1.7.4.2(u) third indent, very-large-machine substitution and last paragraph (other directives), 1.7.4.3, Art. 1-3, and Reg. 2023/1230 Art. 51(2), 52(1), 54 (dates unchanged by M1/M2). No duplicate ACTIVE Directive record found."
+    },
+    {
+      "propositionId": "lk-1c3ba560-9811-4adf-95ee-117bf4c507fa",
+      "inputSha256": "b76ba904f58bcf2958aa22d12c3b1d6cb12be9a299856c5b38ae4d74c3e72557",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "b76ba904f58bcf2958aa22d12c3b1d6cb12be9a299856c5b38ae4d74c3e72557",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": false
+      },
+      "notes": "Historical split original: content matches 1.7.4.2(r) and (s); lifecycle SPLIT with successors lk-620aff2c (r) and lk-71df37ec (s) is correct and both successors exist and carry SPLIT_FROM. Not blind: the record's lifecycle text states the earlier compound-record assessment."
+    },
+    {
+      "propositionId": "lk-21b93f65-7073-4f69-a052-f746e9b33a11",
+      "inputSha256": "e2c68e9af9a047ae75b172625037d48641a54761be236d9d90f7ec038afd5c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 3.6.3.1 requires the hand-arm vibration value to be stated in the instructions; the action says only 'Report'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State: 'State in the instructions (Annex I, point 3.6.3.1, first indent) the total hand-arm vibration value when it exceeds 2.5 m/s², or that it does not exceed 2.5 m/s².'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59ebe0960a9fea20794eae1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83c5b0a4c03a06713f95fa78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de3a838ede2dd2c1c4bacbc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "e2c68e9af9a047ae75b172625037d48641a54761be236d9d90f7ec038afd5c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked Annex I Part 3 scope, 3.1.1 definitions, 3.6.3.1 (whole-body value and measurement uncertainty are separate items, the former in lk-01679f54). Dates verified against Reg. 2023/1230 Art. 51(2), 52(1), 54."
+    },
+    {
+      "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+      "inputSha256": "1d44c3f7a25980020416d75f85326a4b7ca85a87b8322e0ffbb2683fc4564dd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "1d44c3f7a25980020416d75f85326a4b7ca85a87b8322e0ffbb2683fc4564dd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked 4.1.1(c) definition of working coefficient and 4.1.2.5(c); knots/splices rule and test duty (4.1.2.5(f)) are separate rules. No duplicate ACTIVE Directive record; lk-72f1bc73 is the Regulation counterpart."
+    },
+    {
+      "propositionId": "lk-3ae14b2d-6154-4f3e-af0b-9db0d23fcb2f",
+      "inputSha256": "646dbb1916564128a3d464dcc2188788c354c6d8835eeff9c2a3eda21e30f52c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc80625046962c41dee26b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "646dbb1916564128a3d464dcc2188788c354c6d8835eeff9c2a3eda21e30f52c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked 3.4.3 first paragraph (other paragraphs are separate rules), general principle 2, Art. 1(2)(e) exclusions as quoted. lk-a779ab06 is the Regulation counterpart, not a duplicate."
+    },
+    {
+      "propositionId": "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
+      "inputSha256": "171652927ebc08723b9b0afd876e47692f07139172e081f54257b30668f22ccf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "171652927ebc08723b9b0afd876e47692f07139172e081f54257b30668f22ccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked 4.3.3 third paragraph and 4.1.1(g) definition of carrier. lk-74878828 is the Regulation counterpart."
+    },
+    {
+      "propositionId": "lk-3f8602f0-b49e-470f-81be-25d5a076e2db",
+      "inputSha256": "12c012a5097074133deacc219a1d3a2e0caa58947d6318d3e532f225fa371173",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "12c012a5097074133deacc219a1d3a2e0caa58947d6318d3e532f225fa371173",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked 3.3.4 first paragraph and 3.1.1(b) definition of driver; the rotary-tool reverse rule is separate (lk-744bb7d5)."
+    },
+    {
+      "propositionId": "lk-407cd7be-6c77-43fa-9236-dd635e59e8a7",
+      "inputSha256": "bdd588a756d63b48d9db711d3ee757d464504de1cef9faf1fc0789b591c2d416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Point 3.4.7 covers transmissions between a self-propelled machine 'or a tractor' and the first fixed bearing of the driven machine; the actor omits the tractor case, which stays in scope because removable mechanical transmission devices are a separate product category (Article 1(1)(f), Article 2(f)) even though tractors themselves are excluded (Article 1(2)(e)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'Manufacturer of a removable mechanical transmission device between a self-propelled machine (or a tractor) and the first fixed bearing of the driven machine.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "bdd588a756d63b48d9db711d3ee757d464504de1cef9faf1fc0789b591c2d416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked 3.4.7 first paragraph, Art. 1(1)(f), 2(f), 1(2)(e)."
+    },
+    {
+      "propositionId": "lk-4148199d-e014-42e5-86ef-931f2553e7d2",
+      "inputSha256": "a81d29e82556716a7cfb5cbf0e1ff20e8626a289fadaaad7828088ea2b6a5f87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-682550577e12b75390a5819a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9013f8c77a19a98c1a4d2aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f47a1e49fbfe7f2c634a75e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "a81d29e82556716a7cfb5cbf0e1ff20e8626a289fadaaad7828088ea2b6a5f87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked Annex IV point 9 wording and Art. 12(3)-(4) (consequence of listing, not stated in this reference record). lk-607f0f59 is the Regulation counterpart."
+    },
+    {
+      "propositionId": "lk-4250f5ad-0a7d-4c64-85ae-fd11e4ff0ae2",
+      "inputSha256": "7317ac282c635e4f0081c57860deb088e71884c72b0d38aaa14673201ad67194",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action does not say that the value is stated in the instructions (Annex I, point 1.7.4.2(u), second indent), where applicable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'in the instructions (Annex I, point 1.7.4.2(u)), where applicable'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "7317ac282c635e4f0081c57860deb088e71884c72b0d38aaa14673201ad67194",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Checked Annex I 1.7.4.2(u) second indent and last paragraph; dates verified against Reg. 2023/1230."
+    },
+    {
+      "propositionId": "lk-620aff2c-ff0e-48a6-bae6-846909bee75e",
+      "inputSha256": "3eba041b50cfcca18a854b515692a304cc689996e8a179cd85682a3111a9466c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex I, point 1.7.4.2 lists information the instructions must contain 'in voorkomend geval' (where applicable). The action omits that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'where applicable' to the action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "3eba041b50cfcca18a854b515692a304cc689996e8a179cd85682a3111a9466c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Atomic successor for 1.7.4.2(r); quote and dates verified; no duplicate ACTIVE Directive record."
+    },
+    {
+      "propositionId": "lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b",
+      "inputSha256": "6044250df8a36a5bb899ba081ab26049997a07787bdba8c4e2d5f3b052a39f5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex I, point 1.7.4.2 lists information the instructions must contain 'in voorkomend geval' (where applicable). The action omits that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'where applicable' to the action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read.",
+        "EUR-Lex consolidated versions of Directive 2006/42/EC after 30 May 2026 and of Regulation (EU) 2023/1230 after 27 July 2026: not archived; later amendments (if any) not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "6044250df8a36a5bb899ba081ab26049997a07787bdba8c4e2d5f3b052a39f5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product-design and instruction requirement of Directive 2006/42/EC for the manufacturer or authorised representative of machinery used in construction; it binds a Belgian construction company only where it acts as manufacturer (Article 2(i), including machinery made for its own use), not as an employer-user.",
+        "blind": true
+      },
+      "notes": "Atomic successor for 1.7.4.2(s); quote and dates verified; no duplicate ACTIVE Directive record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.4
+    }
+  ],
+  "notes": "Verified against the full archived Dutch consolidated texts of Directive 2006/42/EC (30 May 2026) and Regulation (EU) 2023/1230 (27 July 2026). All 63 evidence quotes found verbatim in their passages. Duplicate search over propositions/ (review fields stripped) found no ACTIVE duplicate."
+}
