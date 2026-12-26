@@ -1,0 +1,650 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T04:07:45Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "04c646922cc77035da4331d7f434690541578aec",
+  "resourceUsage": {
+   "processCpuNanoseconds": 214825056,
+   "processPeakRssBytes": 1014169600,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 214824905,
+   "waitedChildCpuNanoseconds": 4393000,
+   "waitedChildPeakRssBytes": 1014169600
+  },
+  "runAttempt": "1",
+  "runId": "51894346203",
+  "startedAt": "2026-12-26T04:07:44Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d49d624e-f1b6-414d-b44d-6e5b63e2f330",
+ "requestSha256": "f9dca2dd05cfb4cff4fe1589cb08942380baf9e518d4992b5a76be1e4f103803",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0fe50889e07eeb078ebac0727ac4bdc969c067d750fc8fb541f7f4ad351ac2ae",
+   "digestVersion": "2",
+   "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "mainCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "propositionDigests": {
+    "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b": "7cedd35835933580f2335a912d5ff5ab5c44b21c09cf56f58cb1d95f41c7a65c",
+    "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596": "2a100d3744073db09c9cf4878383469ebf7e895cf7a100ca03e6a62ee8773ea6",
+    "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6": "e46ba76ccc2ceb93f9d7e7e0dc20c5ccf0d8281925e23c99c9397f9a62c2663c",
+    "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e": "1a962fb675ec2dea80196125e4be8c753249627e21ff7b9e739c009a4bab0fc2",
+    "lk-b2b131dd-91a6-437b-b967-167a7c216195": "def9cd19a432a17294f3af1194de237e30e1329bb4bc0afa076d1ca487dde0f1",
+    "lk-c0bc443d-5410-4be6-8977-798ae5222056": "e8ade440b4bf7585a7ca9cc8ea4c6c7574fcf85a683ca4bfa930d955e2a62a06",
+    "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db": "0fb9c9415955f97a5d3bf6c97d35963ce51c492626351361672e0a7167d0a2c9",
+    "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba": "c378df51856c58d360aa023592d631b977b9d315e0ff9e798cd57a844fe46eca",
+    "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8": "ce1c963180811522262619f40454889cf7557d7eb73e284d705d22f8d7399acd",
+    "lk-d34183e1-c060-45d3-bc11-06835b259b8a": "aac7051d4db57d30feb88da5f26f2e53b39d02ce0bbb734c87cff2185f049f7e"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "6a7b746305f37d5296eca2dda8dea093c2886b7a9ec6cfd2ec0b6bf128ef6b80",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "fadb977d65299a599896b01c02988fe48b80d6a15278a673c9a63d09b5089987",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fadb977d6529; this record has 7cedd3583593",
+      "propositionId": "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7cedd35835933580f2335a912d5ff5ab5c44b21c09cf56f58cb1d95f41c7a65c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e8ac18cd8d1f0ca68022d498",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-59600590ae86543e3ea22cbb",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+    "valid": true
+   },
+   {
+    "currentDigest": "9fe6ae8274332cb6c2b0290756c88506c04e1cc993c39f05c345c2c8f642e7c3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9fe6ae827433; this record has 2a100d374407",
+      "propositionId": "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2a100d3744073db09c9cf4878383469ebf7e895cf7a100ca03e6a62ee8773ea6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7a4cb4eabc0aa291ee667153",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-59600590ae86543e3ea22cbb",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-59600590ae86543e3ea22cbb",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7a4cb4eabc0aa291ee667153",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+    "valid": true
+   },
+   {
+    "currentDigest": "5f0e7383044a76777632e89856cf1bed14a6ab96bf038f9ad3c1638d44246d8a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5f0e7383044a; this record has e46ba76ccc2c",
+      "propositionId": "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e46ba76ccc2ceb93f9d7e7e0dc20c5ccf0d8281925e23c99c9397f9a62c2663c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-78ba41d93c7fd1f22faeee60",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+    "valid": true
+   },
+   {
+    "currentDigest": "321d1f6f6d01964fc49ecaecb20fdb8472a373a419d6c3290b36ded9d03ed998",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 321d1f6f6d01; this record has 1a962fb675ec",
+      "propositionId": "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1a962fb675ec2dea80196125e4be8c753249627e21ff7b9e739c009a4bab0fc2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7e8f0b6a9500190c8da4313d",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+    "valid": true
+   },
+   {
+    "currentDigest": "68accbcd9e7c26fcd940ec0abaa8205b05136ad9ba0f21235830125a1c31dd93",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 68accbcd9e7c; this record has def9cd19a432",
+      "propositionId": "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "def9cd19a432a17294f3af1194de237e30e1329bb4bc0afa076d1ca487dde0f1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9898ac6a79d5f076470ac7ac",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9898ac6a79d5f076470ac7ac",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9898ac6a79d5f076470ac7ac",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-851996009f9512abcb30cabd",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+    "valid": true
+   },
+   {
+    "currentDigest": "d08ff7af8151a4456d064deeacc14dd363b3bdf5cc4190c37683e201edb673f8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d08ff7af8151; this record has e8ade440b4bf",
+      "propositionId": "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e8ade440b4bf7585a7ca9cc8ea4c6c7574fcf85a683ca4bfa930d955e2a62a06",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+    "valid": true
+   },
+   {
+    "currentDigest": "a9f49e29405be002f90113db525b68f3c5268bb320eddba72e96b80904f08eb5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a9f49e29405b; this record has 0fb9c9415955",
+      "propositionId": "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0fb9c9415955f97a5d3bf6c97d35963ce51c492626351361672e0a7167d0a2c9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-08e9d744b30d176880638d72",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-08e9d744b30d176880638d72",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f035a7b7ccec3d744a6c5cea",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f035a7b7ccec3d744a6c5cea",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+    "valid": true
+   },
+   {
+    "currentDigest": "9b275d8e3d49329f8441f576ca6f12e20a4c2e5b3ddc7a94dacf1add4addef72",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9b275d8e3d49; this record has c378df51856c",
+      "propositionId": "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c378df51856c58d360aa023592d631b977b9d315e0ff9e798cd57a844fe46eca",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e8ac18cd8d1f0ca68022d498",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-59600590ae86543e3ea22cbb",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-59600590ae86543e3ea22cbb",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e8ac18cd8d1f0ca68022d498",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+    "valid": true
+   },
+   {
+    "currentDigest": "8c2e0bf854b520d5487df62db4cbc860ce61cf965155dc3326e91ab57960f989",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8c2e0bf854b5; this record has ce1c96318081",
+      "propositionId": "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ce1c963180811522262619f40454889cf7557d7eb73e284d705d22f8d7399acd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-30cec0516e9f0e7000be71c8",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+    "valid": true
+   },
+   {
+    "currentDigest": "9c1e3acf2e2391d6591d751f9a22d4c346613c191a7f4f2c30e22350cc964190",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9c1e3acf2e23; this record has aac7051d4db5",
+      "propositionId": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aac7051d4db57d30feb88da5f26f2e53b39d02ce0bbb734c87cff2185f049f7e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a8cf2320dd6bf00fd05b0266",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a8cf2320dd6bf00fd05b0266",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 10
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 10,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
