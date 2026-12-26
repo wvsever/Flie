@@ -1,0 +1,127 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T16:53:34Z",
+  "executorCommit": "c0a6e7df7836644aa3be6798139fd61a857a75f9",
+  "requestCommit": "fcc7961f87f48e223b8badaf600f80b8f4ada14f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 14258216406,
+   "processPeakRssBytes": 1013833728,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 14258215898,
+   "waitedChildCpuNanoseconds": 1397247000,
+   "waitedChildPeakRssBytes": 1013833728
+  },
+  "runAttempt": "1",
+  "runId": "51978218515",
+  "startedAt": "2026-12-26T16:53:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2984,
+   "path": "responses/fr-abbc7db2-b40b-40c1-9fb7-5b662fe34652/plan.json",
+   "sha256": "62636c05c8aa14a0bdf421cc7f690dd574a2904110d38667fb2e1d2500c8cf7f"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-abbc7db2-b40b-40c1-9fb7-5b662fe34652",
+ "requestSha256": "dc9067960bbad71781c72a09b33f24503aee280bf3ee48801fd0ccb4e6dfb21d",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 3,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "2ac17ef9ee706b3645bc082bce31acb66e351e8fc8af865d78d11bd33bb4e309",
+    "id": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+    "pinnedDigest": "2ac17ef9ee706b3645bc082bce31acb66e351e8fc8af865d78d11bd33bb4e309",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-d599917f1237d7fc1cc6012b-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-d599917f1237d7fc1cc6012b-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c3ade82a1fb46ab60e6baeba6c03f553dff1db7a2b29634faa595f798a639047",
+    "id": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+    "pinnedDigest": "c3ade82a1fb46ab60e6baeba6c03f553dff1db7a2b29634faa595f798a639047",
+    "readinessReasons": [
+     "Opus claude-w25-imp: improvement leaves 1 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-d599917f1237d7fc1cc6012b-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-d599917f1237d7fc1cc6012b-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "a48cc1c0e018e39c47eacb3dab8d52b0e119879677abbdead0a18a8cd8a9bdfe",
+    "id": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+    "pinnedDigest": "a48cc1c0e018e39c47eacb3dab8d52b0e119879677abbdead0a18a8cd8a9bdfe",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-d599917f1237d7fc1cc6012b-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-d599917f1237d7fc1cc6012b-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "2ac17ef9ee706b3645bc082bce31acb66e351e8fc8af865d78d11bd33bb4e309",
+      "id": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5"
+     },
+     {
+      "digest": "c3ade82a1fb46ab60e6baeba6c03f553dff1db7a2b29634faa595f798a639047",
+      "id": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019"
+     },
+     {
+      "digest": "a48cc1c0e018e39c47eacb3dab8d52b0e119879677abbdead0a18a8cd8a9bdfe",
+      "id": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+     }
+    ],
+    "packageId": "lp-5e59a56a0a33c5c9912eba18",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-eafed99c563215cb77a6667f"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
