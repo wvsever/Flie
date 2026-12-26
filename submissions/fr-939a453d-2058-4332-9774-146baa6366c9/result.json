@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8598583cd017337e00bba358",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T03:09:20Z",
+  "completedAt": "2026-12-26T03:12:23Z",
+  "assigned": [
+    "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+    "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+    "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+    "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+    "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+    "lk-5413babe-1e81-4ad0-9af0-4019df0370a6",
+    "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+    "lk-587388c7-555c-4c0a-a085-81b64aae36ad",
+    "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+    "lk-648e6c18-cd36-41a3-8db7-633a3663591a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+      "inputSha256": "a7ce46825629310093070ea00386d82f6abdedbbdf7eecf1fec202d2f906bf00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition 'movements referred to in preceding provision' is not self-contained: Annex III point 6.2 first paragraph refers to the controls inside the carrier for raising, lowering and, where appropriate, other movements of the carrier, required where the safety requirements do not impose other solutions, within chapter 6 (machinery presenting specific hazards from lifting persons).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name the movements: controls within the carrier for raising and lowering it and, where appropriate, other movements (Annex III point 6.2), in machinery covered by chapter 6."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "a7ce46825629310093070ea00386d82f6abdedbbdf7eecf1fec202d2f906bf00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Checked Annex III chapter 6 scope sentence, point 6.2 in full, Art. 54 application date and the M1/M2 amendments (neither touches Annex III 6.2). No duplicate: lk-9c0eb2be states the Directive rule."
+    },
+    {
+      "propositionId": "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+      "inputSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-472c57b10992a9fb2c851595",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.1.2(c) quoted accurately; General principle 2 makes 1.1.2 apply in all cases and 1.1.1 extends it to partly completed machinery. No active Regulation duplicate found."
+    },
+    {
+      "propositionId": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+      "inputSha256": "0697f3f05cda6f3aa36eec6c36878730891550f82b85aa0ccac84cfe543ab9ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The fallback warning signal recorded here as an exception is also the main rule of lk-11630e36-bba3-4346-8dbc-c8a121a3b157 (same passage, same Regulation). Not a true duplicate, because this record's main rule (verify or inhibit start) differs, but the overlap is unlinked.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation or relationship pointing to lk-11630e36 for the warning-signal fallback."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "0697f3f05cda6f3aa36eec6c36878730891550f82b85aa0ccac84cfe543ab9ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.2.2 quoted accurately; alternatives and fallback correct. lk-b19a7d2c is the Directive counterpart."
+    },
+    {
+      "propositionId": "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+      "inputSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex XI point 2 requires the listed items 'indien van toepassing' (where applicable); the record has no condition array and omits this qualifier and the duty source Art. 11(7).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the 'where applicable' qualifier of Annex XI point 2 and cite Art. 11(7) as the duty to supply the assembly instructions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77bddf82d72443804e719841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-addd611650199f295220ac63",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Point 2(j) of Annex XI confirmed in the archived text (Annex XI heading and point 2 intro read locally); Art. 11(7) obliges manufacturers to supply the assembly instructions."
+    },
+    {
+      "propositionId": "lk-536c8ea0-e209-48dc-a9a7-36c0670a69e8",
+      "inputSha256": "3dd35fa39caf9cda4086de7af52550c1fb3134a609f5e74f55f83693962fb654",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e139bcc71681255357b6a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408fbc5a955f22c12f08ff08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "3dd35fa39caf9cda4086de7af52550c1fb3134a609f5e74f55f83693962fb654",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.1.9 fifth paragraph quoted accurately; atomic (software-change evidence is lk-648e6c18, data integrity lk-341b9466)."
+    },
+    {
+      "propositionId": "lk-5413babe-1e81-4ad0-9af0-4019df0370a6",
+      "inputSha256": "f800fddbca0754f56a957e9e3e0108121d3294bf81f7c262525c51ce2999233c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "f800fddbca0754f56a957e9e3e0108121d3294bf81f7c262525c51ce2999233c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.2.5 condition (d) and the fallback to other protective measures read in full; the record correctly states (d) is one of four simultaneous conditions. No duplicate found."
+    },
+    {
+      "propositionId": "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+      "inputSha256": "b17d2b2d79969d32dd47cb46f571a8eaabf48d60fad86aa48666f593e699ad69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14bf2a541758b9d75ddae6c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-470c156abe3e23768e77bd1b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "b17d2b2d79969d32dd47cb46f571a8eaabf48d60fad86aa48666f593e699ad69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex V Part B point 3 quoted accurately; Art. 11(8) requires the declaration of incorporation to accompany partly completed machinery. No duplicate found."
+    },
+    {
+      "propositionId": "lk-587388c7-555c-4c0a-a085-81b64aae36ad",
+      "inputSha256": "ec1a86637db76ad7e1f07e0f55abf5c4266e271cb0d67f3a854fd80edb467126",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c95e66708ef7f6d4b682fb15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "ec1a86637db76ad7e1f07e0f55abf5c4266e271cb0d67f3a854fd80edb467126",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.4.2.2 last paragraph quoted accurately; the other 1.4.2.2 requirements are separate. lk-b9e016c3 is the Directive counterpart, not a duplicate."
+    },
+    {
+      "propositionId": "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+      "inputSha256": "8f6a82a4869a81c8e939cc80010cfe6f12066e6f7d82afd3218c3149b3585ebd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The entry is point 9 of Annex I Part B (procedures of Art. 25(3)), as confirmed by Annex II point 3 referring to 'punten 9, 10 en 11 van deel B van bijlage I'; the record says only 'Annex I category'.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State 'Annex I Part B, point 9' and that Part B categories follow a procedure under Art. 25(3)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3866b07ceaa4a20d95d95b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676ea451ad11fabc340aa6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-554cb1fd2c55719410786eea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "8f6a82a4869a81c8e939cc80010cfe6f12066e6f7d82afd3218c3149b3585ebd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Wording and thresholds (>6 mm stroke, >30 mm/s) match. lk-4148199d is the Directive Annex IV counterpart."
+    },
+    {
+      "propositionId": "lk-648e6c18-cd36-41a3-8db7-633a3663591a",
+      "inputSha256": "6366ae6975c19b1d90ecf33bf53b113e72af0c00635ed628f4e4fd3b8b86e60b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e139bcc71681255357b6a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408fbc5a955f22c12f08ff08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian national rules on penalties and market surveillance for Regulation (EU) 2023/1230 (Art. 50): not archived/not read; no Belgian sanction is stated or needed for this design requirement."
+      ],
+      "attestation": {
+        "propositionSha256": "6366ae6975c19b1d90ecf33bf53b113e72af0c00635ed628f4e4fd3b8b86e60b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/1230 manufacturer design duty applying from 20 January 2027 (Art. 54); it binds a Belgian construction company only when it acts as manufacturer of machinery or related products, not as a site user.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.1.9 sixth paragraph quoted accurately; atomic and distinct from lk-536c8ea0."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.5,
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+    }
+  ],
+  "notes": "Read the prepared bundle and the archived Dutch consolidation of Regulation (EU) 2023/1230 (to 27 July 2026: M1 2024/2748, M2 2026/1744, C1, C2); Art. 54, Art. 11(7)-(8), Annex I, Annex III and Annex XI checked locally. Duplicate search over propositions on main."
+}
