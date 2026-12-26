@@ -1,0 +1,1693 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-29825f56-fdf8-4314-8268-7034f713ebdf",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3207,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f308e478e9d2dc19a5c6476f",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+      "startedAt": "2026-12-26T03:59:47Z",
+      "completedAt": "2026-12-26T04:17:55Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+        "lk-2068c102-78e2-40c1-bc8f-b58d28b5dff2",
+        "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+        "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+        "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+        "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+        "lk-28406977-d743-40ca-9a5c-fc084f752ac5",
+        "lk-2b8a32b9-e9c4-467c-99b7-bb2c7d451ef4",
+        "lk-2d407c59-aae6-40b5-adbd-b93b14f71524",
+        "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10334 propositions, worktree at main 380015697522 with the corrections and 4 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10334 records, 4751 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-f7297651-1562-4459-a514-e299487c3b3e and validate.history fr-e6f13b01-a3af-4761-8ab6-23044543351b",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 8 records at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-f308e478e9d2dc19a5c6476f, fence 3207 (scope improvement:lp-d30e189a96ad30e8d3f189df), routed by improvement.plan fr-6671c5e3-d796-4a59-9cbc-d688862d9414. lk-23b12f89 split into lk-72f1bc73-57ad-4dca-a50b-771368c78c4a and lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d; lk-2fe4cd3b split into lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4 and lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f (successors review null, no secondOpinions). lk-1990a6ce and lk-21b62d3e corrected. Six records left unchanged with INFO/MINOR remarks open. No typed edge in the corpus points to either split original. Twins not edited (outside the package): Directive 2006/42/EC records lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77 (textile coefficient) and lk-b2b131dd-91a6-437b-b967-167a7c216195 (chain coefficient) state the normal coefficient without the person-lifting doubling that the Directive's own point 6.1.1 also provides. No record in this package is a Directive 2006/42/EC record.",
+      "items": [
+        {
+          "propositionId": "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+          "inputSha256": "bb1b990f5e6afc18529a051e727ac3aa149a2d4d0b73a71f7a7949946eecdbef",
+          "outputSha256": "faf6eb5f34b57470202bfc3e141a2d0ce6714f353979a503c1537265efbf4452",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "notes": "LR5 improvement 2026-12-26: Annex III 4.1.3 timing and place-of-use rule added; action follows the 'nemen of laten nemen' wording; review set to null.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Annex III 4.1.3 makes the manufacturer responsible for taking or having appropriate measures taken when placing on the market or first putting into service; when assembly at the manufacturer's premises is impossible, the necessary measures must be taken by the manufacturer at the place of use. The narrow test requirement is correct but the actor's performance wording omits this timing/location context and ability to arrange measures.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III 4.1.3: 'De fabrikant moet op het tijdstip van het in de handel brengen of van de eerste inbedrijfstelling ... alle passende maatregelen nemen of laten nemen' and 'Wanneer de machines of verwante producten niet kunnen worden gemonteerd in de lokalen van de fabrikant, moeten de nodige maatregelen worden genomen op de plaats van gebruik door de fabrikant. In het tegengestelde geval kunnen zij worden genomen hetzij in de ruimten van de fabrikant hetzij op de plaats van gebruik.' Quoted as e2 and e3; timing and condition added, and the action now says the manufacturer takes or has taken the measures, including that the tests are carried out.",
+              "resolutionEvidence": [
+                "p-3e3e9852e8b16d78265f85ec"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Manufacturer testing documentation is relevant to commissioning and procurement of cranes and hoists. It is not a periodic employer inspection requirement.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] MINOR",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III 4.1.3: 'De fabrikant moet op het tijdstip van het in de handel brengen of van de eerste inbedrijfstelling ... alle passende maatregelen nemen of laten nemen' and 'Wanneer de machines of verwante producten niet kunnen worden gemonteerd in de lokalen van de fabrikant, moeten de nodige maatregelen worden genomen op de plaats van gebruik door de fabrikant. In het tegengestelde geval kunnen zij worden genomen hetzij in de ruimten van de fabrikant hetzij op de plaats van gebruik.' Quoted as e2 and e3; timing and condition added, and the action now says the manufacturer takes or has taken the measures, including that the tests are carried out.",
+              "resolutionEvidence": [
+                "p-3e3e9852e8b16d78265f85ec"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Annex III point 4.1.3 places the measures (including the static and dynamic tests of 4.1.2.3) at the time of placing on the market or first putting into service, and requires them at the place of use where the machinery cannot be assembled at the manufacturer's premises; the record omits this timing and location rule.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add timing: at placing on the market or first putting into service; add that the measures are taken at the place of use when assembly at the manufacturer's premises is impossible (otherwise either place).",
+              "resolutionNote": "Accepted. Annex III 4.1.3: 'De fabrikant moet op het tijdstip van het in de handel brengen of van de eerste inbedrijfstelling ... alle passende maatregelen nemen of laten nemen' and 'Wanneer de machines of verwante producten niet kunnen worden gemonteerd in de lokalen van de fabrikant, moeten de nodige maatregelen worden genomen op de plaats van gebruik door de fabrikant. In het tegengestelde geval kunnen zij worden genomen hetzij in de ruimten van de fabrikant hetzij op de plaats van gebruik.' Quoted as e2 and e3; timing and condition added, and the action now says the manufacturer takes or has taken the measures, including that the tests are carried out.",
+              "resolutionEvidence": [
+                "p-3e3e9852e8b16d78265f85ec"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "[Opus claude-w25-rev-b f1] Annex III 4.1.3 places the duty on the manufacturer at the time of placing on the market or first putting into service, and requires the measures to be taken at the place of use by the manufacturer where the machinery cannot be assembled on the manufacturer's premises; the record states neither.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add timing: at placing on the market or first putting into service; add condition: at the place of use where assembly at the manufacturer's premises is impossible.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex III 4.1.3: 'De fabrikant moet op het tijdstip van het in de handel brengen of van de eerste inbedrijfstelling ... alle passende maatregelen nemen of laten nemen' and 'Wanneer de machines of verwante producten niet kunnen worden gemonteerd in de lokalen van de fabrikant, moeten de nodige maatregelen worden genomen op de plaats van gebruik door de fabrikant. In het tegengestelde geval kunnen zij worden genomen hetzij in de ruimten van de fabrikant hetzij op de plaats van gebruik.' Quoted as e2 and e3; timing and condition added, and the action now says the manufacturer takes or has taken the measures, including that the tests are carried out.",
+              "resolutionEvidence": [
+                "p-3e3e9852e8b16d78265f85ec"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e3e9852e8b16d78265f85ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-2068c102-78e2-40c1-bc8f-b58d28b5dff2",
+          "inputSha256": "e34452fe411f138591cc6317249a91152ebb11a17a11205ac6a4b20a90cc81f6",
+          "outputSha256": "e34452fe411f138591cc6317249a91152ebb11a17a11205ac6a4b20a90cc81f6",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Construction firms importing or distributing equipment under their own brand or making conformity-affecting modifications may acquire manufacturer obligations.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1db84b8cd1d4d3f72a72c30d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7bd05e5c5d9f711d8c389e48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+          "inputSha256": "d8add5f93868a8162ce2efcff0995e7eb9036d88b0f841b2d00d0a28aeaa1a5f",
+          "outputSha256": "7a1708a6156d89c7cb0b2b1a8d8268760ba5ac83d8c0f399fa2f503cc622deac",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "notes": "LR5 improvement 2026-12-26: art. 24(1) packaging alternative, art. 24(2) timing and the Annex VI point 5 authorised representative added; review set to null. The INFO relevance remark stays open.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Annex VI point 5 allows the manufacturer's authorised representative to fulfil point 4 obligations on behalf of and under the responsibility of the manufacturer if specified in the mandate. Article 24(1) allows marking on packaging and accompanying documents where marking the product is impossible or unjustified due to its nature. The unit-level obligation remains, but the actor and placement exceptions should be explicit.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 24(1): 'Indien dit door de aard van de machine of het verwante product niet mogelijk of niet gerechtvaardigd is, wordt de CE-markering aangebracht op de verpakking en in de documenten die de machine of het verwante product vergezellen' (e2, now an exception); Annex VI point 5: the point 4 obligations 'kunnen namens en onder de verantwoordelijkheid van de fabrikant worden vervuld door de gemachtigde van de fabrikant, op voorwaarde dat deze in het mandaat gespecificeerd zijn' (e4, now in the actor). Art. 24(2) timing added (e3).",
+              "resolutionEvidence": [
+                "p-9b20d7c1cae891f341f9b7f8",
+                "p-4023a7a952d2b92b682aefce"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment procurement and own-use manufacturers, not a duty of ordinary operators.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-470c156abe3e23768e77bd1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4023a7a952d2b92b682aefce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974808e79cb20f74b05ec169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b20d7c1cae891f341f9b7f8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+          "inputSha256": "cba52951f25a00856a0289a9298529e240d480dc5f0b9bd3cd27d45e0099d753",
+          "outputSha256": "29ef57c8b787a7949deeaec7c2098f38486e9724944693be5c6c006486917147",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "successorIds": [
+            "lk-72f1bc73-57ad-4dca-a50b-771368c78c4a",
+            "lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d"
+          ],
+          "notes": "LR5 improvement 2026-12-26: split into lk-72f1bc73-57ad-4dca-a50b-771368c78c4a, lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d; successors limited to lifting accessories and their components (Annex III 4.1.2.5) and carry the person-lifting doubling of Annex III 6.1.1. No typed edge in the corpus points to this record. Original marked SPLIT, review set to null.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Annex III 4.1.2.5(c) specifically governs lifting accessories and their components. The broad actor scope and unqualified coefficient could be misapplied to ropes for lifting persons, for which Annex III 6.1.1 ordinarily doubles the coefficients in 4.1.2.4 and 4.1.2.5. Retain the risk-based normal value seven, material/manufacture conditions and higher-value alternative, but state the special person-lifting context separately.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The quoted points sit under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan' (lifting accessories and their components), quoted as e2 in each successor; actors and titles now name lifting accessories and their components, and a limitation separates point 4.1.2.4 (ropes of lifting machinery directly carrying the load). Accepted. Annex III 6.1.1: 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld.' The coefficient successor carries this as an exception (quoted as e3) with a cross-reference to lk-db6083d0-4362-4c6c-8afe-5574611e55eb, which states the same doubling.",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to lifting-accessory procurement and supplier conformity; not a universal rule for all textile ropes.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The normal coefficient, quality and manufacturing conditions, higher coefficient qualification and permitted joint locations match the provision. The generic actor and conditions do not expressly identify textile lifting ropes, slings or webbing in the lifting-accessory context, although the title does.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The quoted points sit under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan' (lifting accessories and their components), quoted as e2 in each successor; actors and titles now name lifting accessories and their components, and a limitation separates point 4.1.2.4 (ropes of lifting machinery directly carrying the load).",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa",
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The record combines two distinct rules of Annex III 4.1.2.5(c): the working-coefficient threshold for textile ropes, slings and webbing, and the separate prohibition of knots, splices or joins except at the sling end or the closing of an endless sling.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) a threshold record for the textile working coefficient and (2) a prohibition record for knots, splices and joins with its end/closing exception.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted; the text supports it. Annex III 4.1.2.5(c) holds two separately testable rules: the working coefficient ('deze co\u00ebffici\u00ebnt bedraagt in de regel 7, op voorwaarde dat ...') and the sentence 'Kabels, stroppen of banden van textielvezel mogen geen knopen, splitsen of verbindingen hebben, behalve aan het uiteinde van de strop of aan de verbinding van een gesloten strop/lus'. Split into lk-72f1bc73-57ad-4dca-a50b-771368c78c4a (coefficient) and lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d (knots, splices and joins); the original is marked SPLIT.",
+              "resolutionEvidence": [
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f2] Annex III point 6.1.1 provides that the working coefficients of points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery or related products intended for lifting persons and must as a rule be doubled; the record states 'normally 7' without this exception, which is material for person-lifting equipment used in construction.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add exception: for machinery or related products intended for lifting persons, the coefficient must as a rule be doubled (Annex III 6.1.1); cite p-f35c1dd7ba5047ff85262872.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex III 6.1.1: 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld.' The coefficient successor carries this as an exception (quoted as e3) with a cross-reference to lk-db6083d0-4362-4c6c-8afe-5574611e55eb, which states the same doubling.",
+              "resolutionEvidence": [
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f3] Point 4.1.2.5 governs lifting accessories and their components; the actor and title do not say so.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the rule is Annex III 4.1.2.5(c) for lifting accessories and their components.",
+              "resolutionNote": "Accepted. The quoted points sit under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan' (lifting accessories and their components), quoted as e2 in each successor; actors and titles now name lifting accessories and their components, and a limitation separates point 4.1.2.4 (ropes of lifting machinery directly carrying the load).",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The record combines the textile working-coefficient threshold (normally 7) with a separate design prohibition on knots, splices and joins (allowed only at the sling end or the closing of an endless sling) from Annex III 4.1.2.5(c).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) a threshold record for the textile working coefficient and (2) a prohibition record on knots, splices or joins except at the end of the sling or the closure of an endless sling.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted; the text supports it. Annex III 4.1.2.5(c) holds two separately testable rules: the working coefficient ('deze co\u00ebffici\u00ebnt bedraagt in de regel 7, op voorwaarde dat ...') and the sentence 'Kabels, stroppen of banden van textielvezel mogen geen knopen, splitsen of verbindingen hebben, behalve aan het uiteinde van de strop of aan de verbinding van een gesloten strop/lus'. Split into lk-72f1bc73-57ad-4dca-a50b-771368c78c4a (coefficient) and lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d (knots, splices and joins); the original is marked SPLIT.",
+              "resolutionEvidence": [
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f8",
+              "explanation": "[Opus claude-w25-rev-b f2] Annex III point 6.1.1 states that the working coefficients of 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled; the record presents 7 as the normal value without that exception.",
+              "proposedCorrection": "Add exception: for machinery intended for lifting persons the coefficient must as a rule be doubled (Annex III 6.1.1).",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex III 6.1.1: 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld.' The coefficient successor carries this as an exception (quoted as e3) with a cross-reference to lk-db6083d0-4362-4c6c-8afe-5574611e55eb, which states the same doubling.",
+              "resolutionEvidence": [
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f9",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f3] 4.1.2.5 concerns lifting accessories and their components; the actor text is generic.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the rule applies to textile ropes, slings and webbing as lifting accessories or their components (Annex III 4.1.2.5(c)).",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Accepted. The quoted points sit under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan' (lifting accessories and their components), quoted as e2 in each successor; actors and titles now name lifting accessories and their components, and a limitation separates point 4.1.2.4 (ropes of lifting machinery directly carrying the load).",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+          "inputSha256": "18b235291436ea00f72a5f1d00e98e7f206f151a128c0b4c43e02f1197dde3f3",
+          "outputSha256": "18b235291436ea00f72a5f1d00e98e7f206f151a128c0b4c43e02f1197dde3f3",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery suppliers and safety-software manufacturers, not ordinary construction software.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-099f6435f87df3156bc8e3cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+          "inputSha256": "e2029b80b4e9e3084fcfa4751ff10a53e227063dace5d4f5918bccbbdbcc1763",
+          "outputSha256": "e2029b80b4e9e3084fcfa4751ff10a53e227063dace5d4f5918bccbbdbcc1763",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction machinery procurement and maintenance checks. Manufacturer control-system design and workplace operating duties remain distinct.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable stop-command persistence, actuation and reset/restart requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f1] Annex III 1.2.4.3 exempts from the emergency-stop requirement machinery where such a device would not reduce the risk and hand-held or hand-guided portable machinery; the record could state that the latching rule applies to emergency stop devices fitted under 1.2.4.3.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation noting the two 1.2.4.3 exclusions from the duty to fit an emergency stop.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fc53959bd4cf97f1a57c02f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8c2baed394c540d0c3698fd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c94b12455d63895e3c5dcb9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-28406977-d743-40ca-9a5c-fc084f752ac5",
+          "inputSha256": "d1c694757470971b6d7d5aa022d31cb7187d3da4e64fa7fd914c1d51077e055d",
+          "outputSha256": "d1c694757470971b6d7d5aa022d31cb7187d3da4e64fa7fd914c1d51077e055d",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to mobile construction equipment and operator warning reliability.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f9fb62bed67be6117885fb2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-2b8a32b9-e9c4-467c-99b7-bb2c7d451ef4",
+          "inputSha256": "b934e24bc7bdb331aa26a6d87f255b7d72f242dc5598a2c24c0b47ffd37f1ece",
+          "outputSha256": "b934e24bc7bdb331aa26a6d87f255b7d72f242dc5598a2c24c0b47ffd37f1ece",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers of approved types and supplier conformity checks.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24c709e37d5afc75239b913d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-edb65e5d714e93ece1711b83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9733704d0f33a86c6bef379",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-2d407c59-aae6-40b5-adbd-b93b14f71524",
+          "inputSha256": "91131cb853e8654d900e4af4b76c55b8f4cad36b88a8f097198031223f2001f4",
+          "outputSha256": "91131cb853e8654d900e4af4b76c55b8f4cad36b88a8f097198031223f2001f4",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to hoist and crane specification and procurement, with a design duty on the manufacturer.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e3e9852e8b16d78265f85ec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+          "inputSha256": "cef51374a814f81c40daa568e3d48f95d99035941706c8c0c16f4cc888dd9020",
+          "outputSha256": "ed4cacb8b212b95a15413edbf6e9485b879febc8a2e42b7394c469ee01260cbe",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "successorIds": [
+            "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4",
+            "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f"
+          ],
+          "notes": "LR5 improvement 2026-12-26: split into lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4, lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f; successors limited to lifting accessories and their components (Annex III 4.1.2.5) and carry the person-lifting doubling of Annex III 6.1.1. No typed edge in the corpus points to this record. Original marked SPLIT, review set to null.",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to lifting-accessory procurement and manufacturing; distinguish the separate directly load-bearing rope provision.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The source sets an adequate working coefficient, normally five, for metallic rope and end assemblies in the lifting-accessory context, and limits splices or loops to ends. The action and condition fail expressly to identify the lifting-accessory scope, which matters because 4.1.2.4 separately regulates directly load-bearing ropes and includes a specific splice exception.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Point 4.1.2.5(a) sits under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan'; point 4.1.2.4 separately provides 'De kabels die rechtstreeks lasten dragen of ondersteunen mogen alleen aan de uiteinden een splits hebben. Splitsen zijn echter wel toegelaten in installaties die door hun ontwerp bestemd zijn om regelmatig aan andere gebruiksdoeleinden te worden aangepast.' Both successors are limited to lifting accessories and their components; lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f quotes the 4.1.2.4 sentence (e3) only to state that its exception is not part of 4.1.2.5(a).",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa",
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Annex III 4.1.2.5(a) is specifically the lifting accessory/component rule, distinct from 4.1.2.4 directly load-bearing ropes with its regular-reconfiguration exception. Annex III 6.1.1 normally doubles the specified working coefficients for person-lifting machinery. The actor and condition are too broad to expose the normal value five and end-only splice rule without those scope boundaries.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Point 4.1.2.5(a) sits under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan'; point 4.1.2.4 separately provides 'De kabels die rechtstreeks lasten dragen of ondersteunen mogen alleen aan de uiteinden een splits hebben. Splitsen zijn echter wel toegelaten in installaties die door hun ontwerp bestemd zijn om regelmatig aan andere gebruiksdoeleinden te worden aangepast.' Both successors are limited to lifting accessories and their components; lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f quotes the 4.1.2.4 sentence (e3) only to state that its exception is not part of 4.1.2.5(a). Accepted. Annex III 6.1.1: 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld.' The coefficient successor carries this as an exception (quoted as e3) with a cross-reference to lk-db6083d0-4362-4c6c-8afe-5574611e55eb, which states the same doubling.",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The record combines the metal rope working-coefficient threshold of Annex III 4.1.2.5(a) with the separate rule that ropes may have a splice or loop only at their ends.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into a threshold record (coefficient normally 5) and a prohibition record (splice or loop only at the ends).",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted; the text supports it. Annex III 4.1.2.5(a) holds two separately testable rules: 'de gebruiksco\u00ebffici\u00ebnt van het geheel van metalen kabel en kabeluiteinden ... bedraagt in de regel 5' and 'De kabels mogen alleen aan de uiteinden een splits of lus hebben'. Split into lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4 (coefficient) and lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f (splice and loop rule); the original is marked SPLIT.",
+              "resolutionEvidence": [
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f2] The quoted text is point 4.1.2.5(a), which applies to lifting accessories and their components; ropes of lifting machinery fall under point 4.1.2.4, whose splice rule has an exception for installations designed to be regularly modified. Stating the end-only splice rule for any 'metal rope and end assembly' overgeneralises it.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Limit the scope to lifting accessories and their components (Annex III 4.1.2.5(a)); do not apply the end-only splice rule to ropes of lifting machinery under 4.1.2.4.",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Accepted. Point 4.1.2.5(a) sits under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan'; point 4.1.2.4 separately provides 'De kabels die rechtstreeks lasten dragen of ondersteunen mogen alleen aan de uiteinden een splits hebben. Splitsen zijn echter wel toegelaten in installaties die door hun ontwerp bestemd zijn om regelmatig aan andere gebruiksdoeleinden te worden aangepast.' Both successors are limited to lifting accessories and their components; lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f quotes the 4.1.2.4 sentence (e3) only to state that its exception is not part of 4.1.2.5(a).",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa",
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[Opus claude-w25-rev-a f3] Annex III point 6.1.1 provides that the working coefficients of points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery or related products intended for lifting persons and must as a rule be doubled; the record omits this.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add exception: for machinery or related products intended for lifting persons, the coefficient must as a rule be doubled (Annex III 6.1.1); cite p-f35c1dd7ba5047ff85262872.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex III 6.1.1: 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld.' The coefficient successor carries this as an exception (quoted as e3) with a cross-reference to lk-db6083d0-4362-4c6c-8afe-5574611e55eb, which states the same doubling.",
+              "resolutionEvidence": [
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The record combines the metal rope working-coefficient threshold (normally 5) with a separate design prohibition that ropes may have a splice or loop only at their ends (Annex III 4.1.2.5(a)).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) a threshold record for the working coefficient of metal rope and terminations and (2) a prohibition record limiting splices or loops to rope ends.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted; the text supports it. Annex III 4.1.2.5(a) holds two separately testable rules: 'de gebruiksco\u00ebffici\u00ebnt van het geheel van metalen kabel en kabeluiteinden ... bedraagt in de regel 5' and 'De kabels mogen alleen aan de uiteinden een splits of lus hebben'. Split into lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4 (coefficient) and lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f (splice and loop rule); the original is marked SPLIT.",
+              "resolutionEvidence": [
+                "p-49d3530850faec79943018a5"
+              ]
+            },
+            {
+              "id": "f8",
+              "explanation": "[Opus claude-w25-rev-b f2] Annex III point 6.1.1 states that the working coefficients of 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled; the record gives 5 as the normal value without that exception.",
+              "proposedCorrection": "Add exception: for machinery intended for lifting persons the coefficient must as a rule be doubled (Annex III 6.1.1).",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex III 6.1.1: 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld.' The coefficient successor carries this as an exception (quoted as e3) with a cross-reference to lk-db6083d0-4362-4c6c-8afe-5574611e55eb, which states the same doubling.",
+              "resolutionEvidence": [
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "id": "f9",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-b f3] 4.1.2.5(a) concerns lifting accessories and their components; the separate 4.1.2.4 rule for ropes on the machinery itself also states 5. The record should say which provision it states.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the record covers metal rope and terminations in lifting accessories (Annex III 4.1.2.5(a)), distinct from 4.1.2.4.",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Accepted. Point 4.1.2.5(a) sits under heading '4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan'; point 4.1.2.4 separately provides 'De kabels die rechtstreeks lasten dragen of ondersteunen mogen alleen aan de uiteinden een splits hebben. Splitsen zijn echter wel toegelaten in installaties die door hun ontwerp bestemd zijn om regelmatig aan andere gebruiksdoeleinden te worden aangepast.' Both successors are limited to lifting accessories and their components; lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f quotes the 4.1.2.4 sentence (e3) only to state that its exception is not part of 4.1.2.5(a).",
+              "resolutionEvidence": [
+                "p-eb6494963134e48457d868aa",
+                "p-49d3530850faec79943018a5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {}
+        }
+      ]
+    },
+    "propositions": {
+      "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+        "kind": "obligation",
+        "title": "Static and dynamic tests of ready-to-use lifting machinery",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-3e3e9852e8b16d78265f85ec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in punt 4.1.2.3 bedoelde statische en dynamische tests moeten worden uitgevoerd op alle bedrijfsklare hijs- of hefmachines of verwante producten."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-3e3e9852e8b16d78265f85ec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant moet op het tijdstip van het in de handel brengen of van de eerste inbedrijfstelling van hijs- of hefmachines of verwante producten, waaronder hijs- of hefgereedschappen alle passende maatregelen nemen of laten nemen teneinde te waarborgen dat de bedrijfsklare machines of verwante producten, waaronder bedrijfsklare hijs- of hefgereedschappen, ongeacht of deze met mankracht of machinaal werken, hun gespecificeerde functies veilig kunnen verrichten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-3e3e9852e8b16d78265f85ec",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de machines of verwante producten niet kunnen worden gemonteerd in de lokalen van de fabrikant, moeten de nodige maatregelen worden genomen op de plaats van gebruik door de fabrikant. In het tegengestelde geval kunnen zij worden genomen hetzij in de ruimten van de fabrikant hetzij op de plaats van gebruik."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of lifting machinery or related products, including lifting accessories",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Take or have taken the appropriate measures of Annex III 4.1.3, including that the static and dynamic tests referred to in point 4.1.2.3 are carried out on all ready-to-use lifting machinery or related products.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Where the machinery or related products cannot be assembled at the manufacturer's premises, the manufacturer takes the necessary measures at the place of use; otherwise they may be taken either at the manufacturer's premises or at the place of use.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "At the time of placing on the market or first putting into service.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the timing (placing on the market or first putting into service) and the place-of-use rule of Annex III 4.1.3 (e2, e3); the action now follows the text, under which the manufacturer takes or has taken the measures and the tests 'must be carried out', rather than requiring the manufacturer to perform them itself."
+        ],
+        "review": null
+      },
+      "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+        "kind": "obligation",
+        "title": "Regulation: internal production control CE marking",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-4023a7a952d2b92b682aefce",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikant moet de CE-markering aanbrengen op elke afzonderlijke eenheid van de machine of het verwante product die aan de toepasselijke eisen van deze verordening voldoet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-9b20d7c1cae891f341f9b7f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien dit door de aard van de machine of het verwante product niet mogelijk of niet gerechtvaardigd is, wordt de CE-markering aangebracht op de verpakking en in de documenten die de machine of het verwante product vergezellen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-9b20d7c1cae891f341f9b7f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De CE-markering wordt aangebracht voordat de machine of het verwante product in de handel gebracht of in bedrijf gesteld wordt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-4023a7a952d2b92b682aefce",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in punt 4 vervatte verplichtingen van de fabrikant kunnen namens en onder de verantwoordelijkheid van de fabrikant worden vervuld door de gemachtigde van de fabrikant, op voorwaarde dat deze in het mandaat gespecificeerd zijn."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer applying internal production control; under Annex VI point 5 the manufacturer's authorised representative may fulfil this on behalf and under the responsibility of the manufacturer where the mandate specifies it.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Affix CE marking to each individual unit of machinery or related product meeting applicable regulatory requirements.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Where marking on the machinery or related product is not possible or not warranted because of its nature, the CE marking is affixed to the packaging and to the accompanying documents (art. 24(1)).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the machinery or related product is placed on the market or put into service (art. 24(2)).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the packaging and accompanying-documents alternative of art. 24(1) (e2), the timing of art. 24(2) (e3) and Annex VI point 5 (e4): the manufacturer's authorised representative may fulfil this obligation on behalf and under the responsibility of the manufacturer where the mandate specifies it; the manufacturer remains responsible."
+        ],
+        "review": null
+      },
+      "lk-23b12f89-dc46-4603-8cee-d873e3af4329": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+        "kind": "threshold",
+        "title": "Textile lifting rope sling and webbing working coefficient",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-49d3530850faec79943018a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gebruiksco\u00ebffici\u00ebnt van kabels, stroppen of banden van textielvezel hangt af van het materiaal, de wijze van vervaardiging, de afmetingen en het gebruik. De co\u00ebffici\u00ebnt moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze co\u00ebffici\u00ebnt bedraagt in de regel 7, op voorwaarde dat de gebruikte materialen van een zeer goede, gecontroleerde kwaliteit zijn en dat de wijze van vervaardiging geschikt is voor het beoogde gebruik. Indien zulks niet het geval is, heeft de co\u00ebffici\u00ebnt in het algemeen een hogere waarde om een gelijkwaardig veiligheidsniveau te bieden. Kabels, stroppen of banden van textielvezel mogen geen knopen, splitsen of verbindingen hebben, behalve aan het uiteinde van de strop of aan de verbinding van een gesloten strop/lus;"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Select adequate coefficient based on material, manufacture, dimensions and use; normally seven with verified high-quality material and suitable manufacture, generally higher otherwise for equivalent safety. Restrict knots, splices and joins to stated end or closed sling joining locations.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Normal value applies with very good controlled material quality and manufacture suitable for intended use.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Otherwise generally use higher coefficient for equivalent safety.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Normally 7 subject to stated conditions.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split into lk-72f1bc73-57ad-4dca-a50b-771368c78c4a, lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d; the successors also limit the rule to lifting accessories and their components (Annex III 4.1.2.5) and state the person-lifting doubling of Annex III 6.1.1."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Annex III 4.1.2.5(c) holds two separately testable rules: the working coefficient of textile-fibre ropes, slings or webbing and the ban on knots, splices or joins except at the sling end or the joining of an endless sling. Successors: lk-72f1bc73-57ad-4dca-a50b-771368c78c4a (the working coefficient); lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d (the knots, splices and joins rule).",
+          "successorIds": [
+            "lk-72f1bc73-57ad-4dca-a50b-771368c78c4a",
+            "lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d"
+          ]
+        }
+      },
+      "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+        "kind": "threshold",
+        "title": "Metal lifting rope assembly working coefficient",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-49d3530850faec79943018a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gebruiksco\u00ebffici\u00ebnt van het geheel van metalen kabel en kabeluiteinden moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze co\u00ebffici\u00ebnt bedraagt in de regel 5. De kabels mogen alleen aan de uiteinden een splits of lus hebben;"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Select a working coefficient ensuring adequate safety, normally five; permit splices or loops only at rope ends.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Metal rope and end assembly.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Normally 5; not an unconditional minimum.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split into lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4, lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f; the successors also limit the rule to lifting accessories and their components (Annex III 4.1.2.5) and state the person-lifting doubling of Annex III 6.1.1."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Annex III 4.1.2.5(a) holds two separately testable rules: the working coefficient of the metal rope and termination assembly and the rule that ropes may have a splice or loop only at their ends. Successors: lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4 (the working coefficient); lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f (the splice and loop rule).",
+          "successorIds": [
+            "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4",
+            "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f"
+          ]
+        }
+      },
+      "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f",
+        "kind": "prohibition",
+        "title": "Regulation (EU) 2023/1230, Annex III 4.1.2.5(a): metal ropes of lifting accessories may have a splice or loop only at their ends",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-49d3530850faec79943018a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De kabels mogen alleen aan de uiteinden een splits of lus hebben;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb6494963134e48457d868aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb6494963134e48457d868aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De kabels die rechtstreeks lasten dragen of ondersteunen mogen alleen aan de uiteinden een splits hebben. Splitsen zijn echter wel toegelaten in installaties die door hun ontwerp bestemd zijn om regelmatig aan andere gebruiksdoeleinden te worden aangepast."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of lifting accessories or their components using metal rope (Annex III 4.1.2.5).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Provide splices or loops in the metal ropes of lifting accessories only at the rope ends.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Metal rope in a lifting accessory or its component; ropes of lifting machinery that directly carry or support loads fall under point 4.1.2.4 instead.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Split on 2026-12-26 from lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd; this record states only the splice and loop rule of Annex III 4.1.2.5(a); the working coefficient of the same point is lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4.",
+          "Point 4.1.2.5(a) states no exception. The exception for installations designed to be regularly adapted to other uses belongs to point 4.1.2.4 (ropes of lifting machinery that directly carry or support loads, e3, stated in lk-719298bb-6914-4ca5-a449-b68b27d4d714) and is not applied here.",
+          "Regulation (EU) 2023/1230 applies generally from 20 January 2027 (art. 54, second paragraph; earlier dates listed in art. 54 concern other provisions). Under art. 52(1) Member States do not impede the making available of products placed on the market before that date in accordance with Directive 2006/42/EC. Manufacturer duties are not automatically site employer duties.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: splices or loops in metal ropes only at the ends (Annex III 4.1.2.5(a), second sentence)."
+          }
+        ]
+      },
+      "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4",
+        "kind": "threshold",
+        "title": "Regulation (EU) 2023/1230, Annex III 4.1.2.5(a): working coefficient of the metal rope and termination assembly of lifting accessories, normally 5",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-49d3530850faec79943018a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gebruiksco\u00ebffici\u00ebnt van het geheel van metalen kabel en kabeluiteinden moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze co\u00ebffici\u00ebnt bedraagt in de regel 5."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb6494963134e48457d868aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bca7cd1444230586cce761ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u201cgebruiksco\u00ebffici\u00ebnt\u201d: rekenkundige verhouding tussen de door de fabrikant gegarandeerde last die door een component kan worden gehouden, en de maximale werklast die op de component is aangegeven;"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of lifting accessories or their components using metal rope and terminations (Annex III 4.1.2.5).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Choose the working coefficient of the assembly of metal rope and terminations so that an adequate level of safety is ensured.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Assembly of metal rope and terminations in a lifting accessory or its component.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For machinery or related products intended for lifting persons, the working coefficients of points 4.1.2.4 and 4.1.2.5 are not sufficient and must as a rule be doubled (Annex III 6.1.1).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Working coefficient as a rule 5, not an unconditional minimum; the working coefficient is the ratio between the load guaranteed by the manufacturer that the component can hold and the maximum working load marked on it (Annex III 4.1.1(c)).",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "Split on 2026-12-26 from lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd; this record states only the working coefficient of Annex III 4.1.2.5(a); the splice and loop rule of the same point is lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f.",
+          "Point 4.1.2.5 governs lifting accessories and their components; the assembly of rope and terminations of lifting machinery that directly carry the load has its own coefficient (as a rule 5) in point 4.1.2.4, not stated here. Point 4.1.2.5(f) separately requires the manufacturer to carry out or have carried out appropriate tests for each type of component in points a) to d); that duty is not stated here. The person-lifting doubling of Annex III 6.1.1 is also stated in lk-db6083d0-4362-4c6c-8afe-5574611e55eb.",
+          "Regulation (EU) 2023/1230 applies generally from 20 January 2027 (art. 54, second paragraph; earlier dates listed in art. 54 concern other provisions). Under art. 52(1) Member States do not impede the making available of products placed on the market before that date in accordance with Directive 2006/42/EC. Manufacturer duties are not automatically site employer duties.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: working coefficient of metal rope and terminations (Annex III 4.1.2.5(a), first sentence)."
+          }
+        ]
+      },
+      "lk-72f1bc73-57ad-4dca-a50b-771368c78c4a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-72f1bc73-57ad-4dca-a50b-771368c78c4a",
+        "kind": "threshold",
+        "title": "Regulation (EU) 2023/1230, Annex III 4.1.2.5(c): working coefficient of textile-fibre ropes, slings or webbing of lifting accessories, normally 7",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-49d3530850faec79943018a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gebruiksco\u00ebffici\u00ebnt van kabels, stroppen of banden van textielvezel hangt af van het materiaal, de wijze van vervaardiging, de afmetingen en het gebruik. De co\u00ebffici\u00ebnt moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze co\u00ebffici\u00ebnt bedraagt in de regel 7, op voorwaarde dat de gebruikte materialen van een zeer goede, gecontroleerde kwaliteit zijn en dat de wijze van vervaardiging geschikt is voor het beoogde gebruik. Indien zulks niet het geval is, heeft de co\u00ebffici\u00ebnt in het algemeen een hogere waarde om een gelijkwaardig veiligheidsniveau te bieden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb6494963134e48457d868aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bca7cd1444230586cce761ad",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u201cgebruiksco\u00ebffici\u00ebnt\u201d: rekenkundige verhouding tussen de door de fabrikant gegarandeerde last die door een component kan worden gehouden, en de maximale werklast die op de component is aangegeven;"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of lifting accessories or their components made of textile-fibre ropes, slings or webbing (Annex III 4.1.2.5).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Choose the working coefficient of textile-fibre ropes, slings or webbing so that an adequate level of safety is ensured; it depends on the material, method of manufacture, dimensions and use.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The normal value of 7 assumes materials of very good, controlled quality and a method of manufacture suited to the intended use.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Where those quality and manufacture conditions are not met, the coefficient generally has a higher value to give an equivalent level of safety.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "For machinery or related products intended for lifting persons, the working coefficients of points 4.1.2.4 and 4.1.2.5 are not sufficient and must as a rule be doubled (Annex III 6.1.1).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Working coefficient as a rule 7, not an unconditional minimum; the working coefficient is the ratio between the load guaranteed by the manufacturer that the component can hold and the maximum working load marked on it (Annex III 4.1.1(c)).",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "Split on 2026-12-26 from lk-23b12f89-dc46-4603-8cee-d873e3af4329; this record states only the working coefficient of Annex III 4.1.2.5(c); the knots, splices and joins rule of the same point is lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d.",
+          "Point 4.1.2.5 governs lifting accessories and their components; ropes of lifting machinery that directly carry or support the load fall under point 4.1.2.4. Point 4.1.2.5(f) separately requires the manufacturer to carry out or have carried out appropriate tests for each type of component in points a) to d); that duty is not stated here. The person-lifting doubling of Annex III 6.1.1 is also stated in lk-db6083d0-4362-4c6c-8afe-5574611e55eb.",
+          "Regulation (EU) 2023/1230 applies generally from 20 January 2027 (art. 54, second paragraph; earlier dates listed in art. 54 concern other provisions). Under art. 52(1) Member States do not impede the making available of products placed on the market before that date in accordance with Directive 2006/42/EC. Manufacturer duties are not automatically site employer duties.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: working coefficient of textile-fibre ropes, slings or webbing (Annex III 4.1.2.5(c), first to third sentences)."
+          }
+        ]
+      },
+      "lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d",
+        "kind": "prohibition",
+        "title": "Regulation (EU) 2023/1230, Annex III 4.1.2.5(c): no knots, splices or joins in textile-fibre ropes, slings or webbing of lifting accessories, except at the end of the sling or at the joining of an endless sling or loop",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-49d3530850faec79943018a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Kabels, stroppen of banden van textielvezel mogen geen knopen, splitsen of verbindingen hebben, behalve aan het uiteinde van de strop of aan de verbinding van een gesloten strop/lus;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb6494963134e48457d868aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4.1.2.5. Hijs- of hefgereedschappen en de componenten ervan"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of lifting accessories or their components made of textile-fibre ropes, slings or webbing (Annex III 4.1.2.5).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Do not provide knots, splices or joins in textile-fibre ropes, slings or webbing.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Allowed at the end of the sling or at the joining of a closed (endless) sling or loop.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Split on 2026-12-26 from lk-23b12f89-dc46-4603-8cee-d873e3af4329; this record states only the knots, splices and joins rule of Annex III 4.1.2.5(c); the working coefficient of the same point is lk-72f1bc73-57ad-4dca-a50b-771368c78c4a.",
+          "Point 4.1.2.5 governs lifting accessories and their components; ropes of lifting machinery that directly carry or support the load fall under point 4.1.2.4.",
+          "Regulation (EU) 2023/1230 applies generally from 20 January 2027 (art. 54, second paragraph; earlier dates listed in art. 54 concern other provisions). Under art. 52(1) Member States do not impede the making available of products placed on the market before that date in accordance with Directive 2006/42/EC. Manufacturer duties are not automatically site employer duties.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: knots, splices and joins in textile-fibre ropes, slings or webbing (Annex III 4.1.2.5(c), last sentence)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "createdAt": "2026-12-26T04:18:17Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
