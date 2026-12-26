@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a20afefe4b39d40c0c3b8749",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "cf1c232a4296dd136290b3e5bf905b35e72fb019",
+  "startedAt": "2026-12-26T15:56:41Z",
+  "completedAt": "2026-12-26T15:56:41Z",
+  "assigned": [
+    "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+    "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+    "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+      "inputSha256": "d399cc1d0cfddc8368125f37705f2e4968120d2eec72fde901bf6826ae0d4170",
+      "outputSha256": "c4934e6962602e1464b252f3816966bf2219d260f715f27c6c7884346a655628",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 3.1.3.2, comes from Regulation (EU) No 286/2011 (M2, published 30 March 2011). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording. The quoted parts of Art. 4(1) and (6) are original text (mark B).",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+      "inputSha256": "37e28d0867ba2d0527d8c1c7c752ff964a6f830309795a5c734844a91f2743cf",
+      "outputSha256": "03c29a6e47cae2485eb951cbee1fa8a4d0655ee42de0fb2b50d9fe52279bf416",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 3.1.3.2, comes from Regulation (EU) No 286/2011 (M2, published 30 March 2011). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording. The quoted part of Art. 4(4) is original text (mark B).",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+      "inputSha256": "2918bdebcb20c04ad890174ee7e97e265ef75f3cd838ceaaebf425aee47448f1",
+      "outputSha256": "741434fa1966896d6ea7acd2a89bb8c876a4075252a9afbda604202d003f393d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Annex I, point 4.4.4.3, of Regulation (EC) No 1272/2008: mixtures are labelled this way from 1 May 2026 at the latest. For substances the day is 1 May 2025 (point 4.4.4.2). Point 4.4.4.1 covers both, so the later of the two is used. The exemption for substances already on the market before 1 May 2025 ended on 1 November 2026; the one for mixtures on the market before 1 May 2026 runs until 1 May 2028. Section 4.4 was inserted by Delegated Regulation (EU) 2023/707 (M32), so voluntary earlier use is possible. The Dutch hazard statements in table 4.4.1 were corrected in the Official Journal of 18 November 2024 (C15), before this day.",
+          "resolutionEvidence": ["p-7b78ec5238529ccc199054db"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-313858ec-a4ff-4ca1-a103-becb74173c10 and validate.history fr-65b82885-057b-4652-be92-70e800f5ece3",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}
