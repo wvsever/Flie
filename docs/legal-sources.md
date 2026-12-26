@@ -3230,3 +3230,21 @@ Original acquisition: [Actions run 51759607901](https://github.com/wvsever/Flie/
 |---|---|---|---|---|---|---|
 | `be-2011035991-gazette-article` | [Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-12-15&numac=2011035991) | browser | LEGISLATION | VERIFIED | 63653 | `733504de11f98c1203e66325cd2b83ced6c3f32b848bfa2796ef0542c270d218` |
 | `be-2025203331-gazette-article` | [Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-13&numac=2025203331) | browser | LEGISLATION | VERIFIED | 11396 | `6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e` |
+
+## Reviewed acquisition batch 2026-12-26 (run 51925543508)
+
+Original acquisition: [Actions run 51925543508](https://github.com/wvsever/Flie/actions/runs/51925543508). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `common-internal-prevention-service-royal-decree-2024-03-26` | [Royal decree of 26 March 2024 amending the Codex on well-being at work as regards the common internal service for prevention and protection at work (book II, title 2), NUMAC 2024201646, Gazette of 2 May 2024](https://www.ejustice.just.fgov.be/eli/besluit/2024/03/26/2024201646/justel) | browser | LEGISLATION | VERIFIED | 38301 | `a4ee3c0b4c64a6aa882f07a9f24da08438b8c7f07d881aa8771b4b5a3282181b` |
+| `incapacity-act-2023-03-20` | [Act of 20 March 2023 amending the Employment Contracts Act of 3 July 1978 to limit the duration of successive fixed-term and replacement contracts (art. 11quater), NUMAC 2023202193, Justel file 2023-03-20/08, Gazette of 28 April 2023](https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2023032008&table_name=wet) | browser | LEGISLATION | VERIFIED | 15013 | `cf95628fd16fede26075b1cc8fcbfc2acfbf05a221ad447cd8e75b75914f619d` |
+| `procurement-execution-amendment-royal-decree-2017-06-22` | [Royal decree of 22 June 2017 amending the royal decree of 14 January 2013 on the general rules for the execution of public contracts and setting the start date of the act of 16 February 2017, NUMAC 2017012261, Gazette of 27 June 2017; annex 1 (list of services) missing](https://www.ejustice.just.fgov.be/eli/besluit/2017/06/22/2017012261/justel) | browser | LEGISLATION | VERIFIED | 326333 | `0990842d2434828c4247c58e1e892b5012d3882ab5a1cf2190f39f590fdfd2bc` |
+
+## Reviewed acquisition batch 2026-12-26 (run 51928659261)
+
+Original acquisition: [Actions run 51928659261](https://github.com/wvsever/Flie/actions/runs/51928659261). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `incapacity-return-to-work-act-2025-12-19` | [Act of 19 December 2025 implementing a strengthened return-to-work policy in case of incapacity for work, NUMAC 2025009870, Gazette of 30 December 2025, consolidated with the acts of 22 February 2026 and 30 November 2026](https://www.ejustice.just.fgov.be/eli/wet/2025/12/19/2025009870/justel) | browser | LEGISLATION | VERIFIED | 87381 | `dade0606fe7cb415c3d987ea950ced8fcb6c323b721169102096ac83b6855d00` |
