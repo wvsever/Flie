@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b51ba20ad66976748d00299c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e65c8222efd48327bbd848c61e2dc63baffeb2f8",
+  "startedAt": "2026-12-26T12:57:52Z",
+  "completedAt": "2026-12-26T13:08:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+    "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+      "inputSha256": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+      "outputSha256": "c3ade82a1fb46ab60e6baeba6c03f553dff1db7a2b29634faa595f798a639047",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a already states the Annex II point 2.8 EUH208 rule including this exact omission (its evidence e6 is the same quotation and its title states the omission under points 2.4 and 2.5).",
+          "proposedCorrection": "Merge into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (keep lk-f7ac6c0b) and mark this record superseded/merged with a history edge.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Not merged. Verified: lk-f7ac6c0b exception 0 (evidence e6) quotes the same M12 sentence of Annex II, point 2.8, 'Wanneer een mengsel is geëtiketteerd overeenkomstig punt 2.4 of punt 2.5 kan de aanduiding EUH208 worden weggelaten van het etiket voor de desbetreffende stof.', so this record adds no rule of its own. A MERGED lifecycle needs a MERGED_FROM back-edge on the survivor, and lk-f7ac6c0b is outside this package and was not edited; the other review of this round does not treat the pair as a true duplicate. As the alternative, this record now states only the permission (kind exception) with an EXCEPTION_TO edge to lk-f7ac6c0b and a cross-reference limitation. Pair reported to the orchestrator for a merge in a package that holds lk-f7ac6c0b.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-899ba0dd3f34f17e0d10ad56"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f2] The action 'Consult the substance-specific EUH208 omission' is not the legal content; point 2.8 grants a permission ('kan ... worden weggelaten') to omit EUH208 for the substance concerned when the mixture is labelled under point 2.4 or 2.5.",
+          "proposedCorrection": "If retained in any form, state it as a permission of the supplier to omit EUH208 for the substance concerned.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The action now reads as a permission: the supplier may leave EUH208 off the label for the substance concerned when the mixture is labelled under point 2.4 or 2.5 ('kan de aanduiding EUH208 worden weggelaten'); kind changed from reference to exception.",
+          "resolutionEvidence": [
+            "e1",
+            "p-899ba0dd3f34f17e0d10ad56"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[Opus claude-w25-rev-a f1] The omission in Annex II point 2.8, third paragraph, is an exception to the EUH208 labelling duty stated in active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, which also lists this omission among its exceptions. This reference record states only the omission, so it is not a true duplicate, but it has no edge to the duty it qualifies.",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, or a limitation naming it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Added EXCEPTION_TO lk-f7ac6c0b (schema 1.2.0) with evidence e1 (the omission sentence) and new e2, the first paragraph of point 2.8 that sets the EUH208 duty for mixtures not classified as sensitising ('Op het etiket van de verpakking van niet als sensibiliserend ingedeelde mengsels ... wordt de volgende vermelding aangebracht:'), plus a limitation naming the target. The omission concerns the 'aanduiding EUH208', which only the first paragraph imposes; the second paragraph (naming further sensitisers on a sensitising mixture) is a different statement.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-899ba0dd3f34f17e0d10ad56"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex II point 2.8 (text lines 7763-7775): EUH208 duty, naming of further sensitisers, M12 omission sentence"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a": "46c50f6266974235772966f831a3999bc5f84e2cbd4c66336f9c8f8a9f7f6033"
+      },
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "notes": "Possible MERGE into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a left open: survivor not in this package."
+    },
+    {
+      "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+      "inputSha256": "169a53166190c2d2315d9ae79895295384f12b71f2bedf992df6c4924957a2ea",
+      "outputSha256": "a48cc1c0e018e39c47eacb3dab8d52b0e119879677abbdead0a18a8cd8a9bdfe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e2",
+            "e8"
+          ],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 29(2) refers to Annex I point 1.5.2, and point 1.5.2.1.1(15) provides that the hazard statements and precautionary statements linked to specific target organ toxicity after repeated exposure, category 2, need not be applied on packaging of at most 125 ml where the substance or mixture is not supplied to the general public; point 1.5.2.4.1 also lets the Art. 17 label elements be left off inner packaging of at most 10 ml in the listed cases. The record states an unqualified duty to include P314 for categories 1 and 2 and lists Art. 28 exceptions as if complete, so for small professional packs of category 2 products it overstates the duty.",
+          "proposedCorrection": "Add exceptions, with quotations from Art. 29(2) and Annex I points 1.5.2.1.1(15) and 1.5.2.4.1: for STOT RE category 2 not supplied to the general public P314 need not appear on packaging of at most 125 ml; label elements may be left off inner packaging of at most 10 ml in the cases of point 1.5.2.4.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted and verified in the archived consolidation. Art. 29(2): 'Indien niet alle informatie op het etiket kan worden verstrekt zoals in lid 1 is vermeld, mag de informatie op het etiket worden beperkt overeenkomstig bijlage I, afdeling 1.5.2.' Point 1.5.2.1.1 (B text, lines 2577-2611): the art. 17 requirements on hazard and precautionary statements need not be met 'a) bij pakketten met een inhoud van ten hoogste 125 ml' for '15) specifieke doelorgaantoxiciteit bij herhaalde blootstelling, categorie 2, indien de stof of het mengsel niet aan het publiek wordt aangeboden'; added as exception 2 (category 1 not listed). Point 1.5.2.4.1 (M37): for a STOT RE product only case (a) can apply, since (b)(iii) lists STOT RE 'alle categorieën' and (c) excludes the classes of (b); added as exception 3 with 1.5.2.4.2 (product identifier and GHS01/05/06/08 stay) and 1.5.2.5 (not for products under 1107/2009 or 528/2012). Art. 61(7) transitional rule for art. 29 and point 1.5.2.4.1 as applicable on 9 December 2024 added as timing.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-9c820443c607e016e306e9c1",
+            "p-3511dbd00ad5bf8f8be37f67",
+            "p-c859798c1e2c414a4bada513",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a",
+            "p-a9868fb69f7516fdea69d605"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b3355eee7dfeec6b5a7846",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex IV table 6.3 P314 row"
+        },
+        {
+          "passageId": "p-6bc7e291cf9ca9767e659e84",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I 3.9.4.1 and table 3.9.5"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4(4)"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 22(1) and (3)"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 28(1) and (3)"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 29(1) and (2)"
+        },
+        {
+          "passageId": "p-3511dbd00ad5bf8f8be37f67",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I 1.5.2 heading and 1.5.2.1.1 lead-in, (a)"
+        },
+        {
+          "passageId": "p-c859798c1e2c414a4bada513",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "1.5.2.1.1(b)(15); 1.5.2.1.2, 1.5.2.1.3 and 1.5.2.2 do not cover STOT RE"
+        },
+        {
+          "passageId": "p-c106d4462bde3b3b7daf2d45",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "1.5.2.4.1 (a) to (c)"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "1.5.2.4.2 and 1.5.2.5"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 61(7)"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "notes": "Removed the dated limitation line that described the earlier correction; it carried no legal content. Possible twins with the same missing Annex I 1.5.2 small-packaging exemptions (not edited, not verified in depth): lk-938b197c-c68d-42b8-822b-144ee1d31549, lk-bf284f5c-2b18-45f1-bf56-000000000002."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10413 propositions, worktree at main e65c8222efd4 with the corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10413 records, 4850 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-78e1825b-0030-4534-b49d-7a14fd836c53 and validate.history fr-e90b9c22-83d1-4dd0-845a-3cca6d4caf52",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main e65c8222efd4, no errors; all evidence quotations valid; history requires the IMPROVEMENT chains bd4389ba52b5 -> c3ade82a1fb4 and 169a53166190 -> a48cc1c0e018"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-b51ba20ad66976748d00299c, fence 3353 (scope improvement:lp-89ebf13be241287935b2913a), routed by improvement.plan fr-7d005590-64d2-43e5-8fd5-927fa782c775. Findings handled: the two published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (two MAJOR, two MINOR). Resolved: three; open: the MERGE finding on lk-e69b5b1a, because the survivor lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a is outside the package (EXCEPTION_TO edge added instead). No split, no new records."
+}
