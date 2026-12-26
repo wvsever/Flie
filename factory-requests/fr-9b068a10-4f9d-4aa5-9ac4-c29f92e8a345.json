@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9b068a10-4f9d-4aa5-9ac4-c29f92e8a345",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3292,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3ef8d1dbef89e72c1fcf5b98",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "startedAt": "2026-12-26T08:24:49Z",
+      "completedAt": "2026-12-26T08:29:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        },
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        },
+        {
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        }
+      ],
+      "assigned": [
+        "lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001",
+        "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+        "lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007",
+        "lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c",
+        "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
+        "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+        "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+        "lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015",
+        "lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016",
+        "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001",
+          "inputSha256": "030321849793de1c3b6da6d7f41006800ffcd869e9f964ff31170d2f2e28d765",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6bc7e291cf9ca9767e659e84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ddde2d322ae7d5e9a70d0ff",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1cad31b3385f64c2201e3f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "030321849793de1c3b6da6d7f41006800ffcd869e9f964ff31170d2f2e28d765",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "Quote matches Annex I 3.10.1.3 (M19 wording) verbatim; read with 3.10.1.2 (aspiration), 3.10.1.6 and the category 1 criteria in 3.10.2/3.10.3. Regulation (EU) 2024/2865 and 2025/2439 do not amend point 3.10. No other active record defines aspiration hazard."
+        },
+        {
+          "propositionId": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+          "inputSha256": "67072a13dce333172d1710ce3d746971e34288ba816bcfa54e63fc2bd4f46938",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "The note sits in table 3.11.2 of the mixture criteria (3.11.3.1). Point 3.11.3.4 in the cited passage says mixtures are classified under 3.11.3.1-3.11.3.3 from 1 May 2026 at the latest, and mixtures placed on the market before 1 May 2026 need not be until 1 May 2028. The record has no timing entry; the limitation only says to verify transition dates, unlike its sibling label records.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a timing entry quoting point 3.11.3.4 (mixtures from 1 May 2026; mixtures placed on the market before 1 May 2026 until 1 May 2028).",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24414755f55fe4fb69110694",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78eabc3c9c249102542f8d2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "67072a13dce333172d1710ce3d746971e34288ba816bcfa54e63fc2bd4f46938",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "Quote matches note 1 to table 3.11.2 verbatim. Consistent with REACH art. 31(3) (SDS on request for non-classified mixtures), read in the archived REACH consolidation; the record's limitation correctly points to REACH. No duplicate: lk-f7ac6c06 covers the environmental counterpart (table 4.2.2 note 1)."
+        },
+        {
+          "propositionId": "lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007",
+          "inputSha256": "5f5da1c8747501942bf81f43276aed40524144fa855e62a21168a963cfe6edaa",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-78eabc3c9c249102542f8d2e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5da1ef971fb17cf8841a5d9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "5f5da1c8747501942bf81f43276aed40524144fa855e62a21168a963cfe6edaa",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "Quote matches Annex I 4.1.1.1(a) verbatim; read with definitions (b)-(k) and 4.1.1.2-4.1.2.3 (excerpt of p-a5da1ef971fb17cf8841a5d9 only, as bundled). Not amended by 2024/2865 or 2025/2439. No other active record defines it."
+        },
+        {
+          "propositionId": "lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c",
+          "inputSha256": "375d3b4a0cbffe5e77083d726593025d9b0db7e850401b7097a82356c28e8aa8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-38ebcd2024b08b45db52df28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c950b060ede42e4f8eccea9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac73333b91d61249bc65f767",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "375d3b4a0cbffe5e77083d726593025d9b0db7e850401b7097a82356c28e8aa8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "All five quotes match points 4.2.4.1-4.2.4.3 verbatim; dates correctly paired. Regulation 2025/2439 (article 1) only moves 2024/2865 dates for label format, advertising, relabelling and fuel stations and leaves these points untouched. No other active record states the 4.2.4 labelling rule."
+        },
+        {
+          "propositionId": "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
+          "inputSha256": "37e7354debf009354c137b6d97cdde7852d1997033b9e805f64d6890a2a59574",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6897d85eed5ceb3f05afce46",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c068a7f1465d4125135a13c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e29e119da830b4f9823cda8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "37e7354debf009354c137b6d97cdde7852d1997033b9e805f64d6890a2a59574",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "All five quotes match points 4.3.4.1-4.3.4.3 verbatim (EUH440/EUH441, C15 corrigendum wording). Not affected by 2025/2439. lk-e69b5b10 and lk-f7ac6c05 cover classification transitions (4.3.3.2, 4.3.2.5), not labelling; no duplicate."
+        },
+        {
+          "propositionId": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+          "inputSha256": "4050bae4af5fbbe75e72f7b692a71442a4cff24cc3096d9ff5d727a67f26c5b1",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/timing/1",
+              "explanation": "Active record lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 (CLP Annex I 4.4.4.3) states the same rule: mixtures meeting the PMT/vPvM criteria are labelled under point 4.4.4.1 (table 4.4.1) from 1 May 2026, with mixtures placed on the market before 1 May 2026 exempt until 1 May 2028, citing the same passages and the same three quotes (e1, e4, e5 here). This record contains that rule in full, plus the substance dates of 4.4.4.2, so the two records duplicate the mixture labelling rule.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Keep lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (complete 4.4.4.1-4.4.4.3 rule, consistent with sibling records lk-e69b5b0d and lk-e69b5b11) and mark lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 as merged into it, keeping it as history.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7dad0d12521d48082e2d49d8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ab5be143e9220eee8f5cdea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7b78ec5238529ccc199054db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb86ebb53a2fbf949d5983c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "4050bae4af5fbbe75e72f7b692a71442a4cff24cc3096d9ff5d727a67f26c5b1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "Legal content is correct: all five quotes match 4.4.4.1-4.4.4.3 verbatim and the dates are correctly paired; the only blocking point is the duplicate record."
+        },
+        {
+          "propositionId": "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+          "inputSha256": "e3e246c2b58350e0fb904ae538af61de6a978e55d117d7c1d5159e35953dfb09",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action ('consult the specified supplementary hazard information') does not state the rule. Article 25(1) requires a statement in the supplementary information section of the label where substances or mixtures classified as hazardous have the physical or health properties listed in Annex II points 1.1 and 1.2.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that EUH statements of Annex II points 1.1 and 1.2 go in the supplementary information section of the label of classified substances and mixtures having those properties (art. 25(1)).",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7b78ec5238529ccc199054db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb86ebb53a2fbf949d5983c7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "e3e246c2b58350e0fb904ae538af61de6a978e55d117d7c1d5159e35953dfb09",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "Quote matches the Annex II Part 1 introductory sentence verbatim; read with article 25(1) and (6). Annex II Part 1 was not amended by 2024/2865 (which adds Part 3 point 3.4 and replaces Part 5)."
+        },
+        {
+          "propositionId": "lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015",
+          "inputSha256": "e18c0d4459bca31e85eefe58272a2cfaebaae85cd07b3fcf8f252c7b39fa3fe5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Point 1.2.4 assigns EUH066 to substances and mixtures that may cause concern from skin dryness, flaking or cracking but do not meet the skin irritation criteria of Annex I 3.2, based on observations or relevant evidence of predicted skin effects. The record gives only the wording and an internal practice ('preserve where assigned by supplier'), which CLP does not state.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add the 1.2.4 assignment criteria as a condition and present 'preserve the supplier's EUH066' as a recording practice, not a CLP duty.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bb86ebb53a2fbf949d5983c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc0f3590158c7e51d0f438d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "e18c0d4459bca31e85eefe58272a2cfaebaae85cd07b3fcf8f252c7b39fa3fe5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies receive, store and use CLP-labelled products (solvents, coatings, admixtures, cement) and rely on supplier labels and safety data sheets; they are suppliers only where they place such products on the market.",
+            "blind": true
+          },
+          "notes": "Quoted wording of EUH066 is verbatim. No other active record states EUH066 (lk-bf284f5c concerns the historical Annex VII conversion)."
+        },
+        {
+          "propositionId": "lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016",
+          "inputSha256": "edad89aa56b76d2d5e134a8941a541d177e59d6a1c5069af741e0ae8793666fe",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ffc0f3590158c7e51d0f438d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "edad89aa56b76d2d5e134a8941a541d177e59d6a1c5069af741e0ae8793666fe",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies buy and use bagged cement and cement mixtures and rely on the supplier's packaging information; they are suppliers only where they place cement products on the market.",
+            "blind": true
+          },
+          "notes": "Quote matches Annex II 2.3 second paragraph verbatim; Part 2 applies to mixtures under article 25(6). The parallel REACH Annex XVII entry 47(2) duty is a separate instrument with its own exception (lk-8613ef7f), not a duplicate; the limitation correctly points to it. 2024/2865 does not amend point 2.3."
+        },
+        {
+          "propositionId": "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017",
+          "inputSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ffc0f3590158c7e51d0f438d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Consolidated CLP versions after 1 July 2026: not archived; any later amendment of the cited Annex points is unknown.",
+            "Delegated Regulation (EU) 2023/707 (origin of the Annex I 3.11, 4.2-4.4 hazard classes) as a separate original act: not read; the consolidated text was used."
+          ],
+          "attestation": {
+            "propositionSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Belgian construction companies buy and use bagged cement and cement mixtures and rely on the supplier's packaging information; they are suppliers only where they place cement products on the market.",
+            "blind": true
+          },
+          "notes": "Quotes match Annex II 2.3 first paragraph and EUH203 verbatim; threshold (more than 0.0002% of total dry weight of the cement) and H317 exception correctly stated. No other active record states EUH203."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.7,
+          "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.4,
+          "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6"
+        }
+      ],
+      "notes": "Sources read from the archived files on origin/main 9a8a7fd71573b91d9f92bc590c970b10f50406b3: CLP Dutch consolidation of 1 July 2026 (cited Annex I/II points and article 25), Regulation 2025/2439 in full, Regulation 2024/2865 annexes I and II (amendments to CLP annexes) and REACH article 31. Duplicate search over all propositions on that commit."
+    }
+  },
+  "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+  "createdAt": "2026-12-26T08:30:00Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
