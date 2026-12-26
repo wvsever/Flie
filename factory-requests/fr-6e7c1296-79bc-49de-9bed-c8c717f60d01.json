@@ -1,0 +1,898 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6e7c1296-79bc-49de-9bed-c8c717f60d01",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3278,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8000e95ea606acd9511e5ac8",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+      "startedAt": "2026-12-26T07:05:22Z",
+      "completedAt": "2026-12-26T07:05:22Z",
+      "assigned": [
+        "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+        "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+          "inputSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+          "outputSha256": "489c1aea01d00cf4d04ebbedf80a87e18851d3ad5796c1d7698cbc9ca0984f1f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/4",
+              "resolution": "RESOLVED",
+              "explanation": "The record says that a municipal or disability parking card is displayed, without the exemption of art. 23 for electronic checks by number plate.",
+              "resolutionNote": "Exemption added.",
+              "resolutionEvidence": [
+                "p-9f51124a03406ec6396b84fa"
+              ],
+              "evidenceIds": [
+                "e18"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title gave the duty to display a card without the art. 23 exemption.",
+              "resolutionNote": "Exemption added.",
+              "resolutionEvidence": [
+                "p-9f51124a03406ec6396b84fa"
+              ],
+              "evidenceIds": [
+                "e18"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/5",
+              "resolution": "RESOLVED",
+              "explanation": "The exclusion of priority vehicles (art. 48) was missing.",
+              "resolutionNote": "Added.",
+              "resolutionEvidence": [
+                "p-65e16fc07833258e45481ac0"
+              ],
+              "evidenceIds": [
+                "e19"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "resolution": "RESOLVED",
+              "explanation": "The timing did not say from when the rule applies.",
+              "resolutionNote": "1 June 2027 stated.",
+              "resolutionEvidence": [
+                "p-da66ec27b48244ef0bde6917",
+                "p-e76976572aeebbd8240d5fb6"
+              ],
+              "evidenceIds": [
+                "e20",
+                "e21"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+              "resolutionNote": "Future rule, not yet in force: art. 62 of the Flemish Government decree of 19 July 2024 (Flemish traffic regulation) lets arts. 14 to 16, 19, 23 and 48 start on 1 June 2027. Art. 1 of the decree of 26 June 2026 postponed it from 1 September 2026; the Justel header still shows that older date. A further postponement after 10 July 2026 was not checked.",
+              "resolutionEvidence": [
+                "p-da66ec27b48244ef0bde6917",
+                "p-e76976572aeebbd8240d5fb6"
+              ],
+              "evidenceIds": [
+                "e20",
+                "e21"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations",
+              "resolution": "RESOLVED",
+              "explanation": "The dated line described an earlier change.",
+              "resolutionNote": "Replaced by a line on this correction.",
+              "resolutionEvidence": [
+                "p-9f51124a03406ec6396b84fa"
+              ],
+              "evidenceIds": [
+                "e18"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The archived passages that support the correction were not quoted.",
+              "resolutionNote": "Quotes e18, e19, e20, e21 added; existing evidence unchanged.",
+              "resolutionEvidence": [
+                "p-9f51124a03406ec6396b84fa",
+                "p-65e16fc07833258e45481ac0",
+                "p-da66ec27b48244ef0bde6917",
+                "p-e76976572aeebbd8240d5fb6"
+              ],
+              "evidenceIds": [
+                "e18",
+                "e19",
+                "e20",
+                "e21"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9f51124a03406ec6396b84fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-65e16fc07833258e45481ac0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da66ec27b48244ef0bde6917",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e76976572aeebbd8240d5fb6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+          "inputSha256": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+          "outputSha256": "ee5db9f8607276f17262c61b6d4b85f2cac88fc0249f7ced1bf6cd734ba9b1f2",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/1",
+              "resolution": "RESOLVED",
+              "explanation": "The record lets any coordinator or escort direct and stop traffic. Since 1 April 2022 art. 11 requires that they are recognised (type 1 or 2, depending on the convoy).",
+              "resolutionNote": "Recognition added.",
+              "resolutionEvidence": [
+                "p-8db9db0dceb81639ba56fbd9",
+                "p-8f82ff2c749227bbb7adc4ae"
+              ],
+              "evidenceIds": [
+                "e8",
+                "e9",
+                "e11",
+                "e13"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title named the coordinator or escort without the recognition that art. 11 requires.",
+              "resolutionNote": "Recognition added.",
+              "resolutionEvidence": [
+                "p-8db9db0dceb81639ba56fbd9",
+                "p-8f82ff2c749227bbb7adc4ae"
+              ],
+              "evidenceIds": [
+                "e8",
+                "e9",
+                "e11"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/2",
+              "resolution": "RESOLVED",
+              "explanation": "The identification card of art. 11, third paragraph, was missing.",
+              "resolutionNote": "Added.",
+              "resolutionEvidence": [
+                "p-8db9db0dceb81639ba56fbd9"
+              ],
+              "evidenceIds": [
+                "e10"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "resolution": "RESOLVED",
+              "explanation": "The record did not say what is known about its start.",
+              "resolutionNote": "Start of art. 11 stated; start of art. 10 stated as unknown.",
+              "resolutionEvidence": [
+                "p-8f82ff2c749227bbb7adc4ae"
+              ],
+              "evidenceIds": [
+                "e11",
+                "e12"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "resolution": "RESOLVED",
+              "explanation": "It was not clear that the exception for agricultural vehicles also covers the recognition.",
+              "resolutionNote": "Clarified.",
+              "resolutionEvidence": [
+                "p-5735a62f2d011337dc9263ea"
+              ],
+              "evidenceIds": [
+                "e7"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations",
+              "resolution": "RESOLVED",
+              "explanation": "The limitations did not name what is still unknown about recognition and start.",
+              "resolutionNote": "Dated line added.",
+              "resolutionEvidence": [
+                "p-8db9db0dceb81639ba56fbd9",
+                "p-8f82ff2c749227bbb7adc4ae"
+              ],
+              "evidenceIds": [
+                "e8",
+                "e12"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The archived passages that support the correction were not quoted.",
+              "resolutionNote": "Quotes e8, e9, e10, e11, e12, e13 added; existing evidence unchanged.",
+              "resolutionEvidence": [
+                "p-8db9db0dceb81639ba56fbd9",
+                "p-8f82ff2c749227bbb7adc4ae"
+              ],
+              "evidenceIds": [
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8f82ff2c749227bbb7adc4ae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-77293882-cfc5-4ecc-bb0e-705d2bdc2120 and validate.history fr-cbf7e7eb-4dbc-45b0-94fe-81fec31ac9fa",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+    },
+    "propositions": {
+      "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+        "kind": "obligation",
+        "title": "Flemish traffic regulation arts. 14-16 (from 1 June 2027): limited parking time applies only where sign E9 with the parking-disc symbol (M25) is placed, singly or zonally, and unless the signs say otherwise on working days (every day except Sundays and statutory public holidays) from 9:00 to 18:00 for at most two hours; cars and other listed motor vehicles then display a parking disc on the inside of the windscreen (or on the front of the vehicle if there is no windscreen) set to the mark after the arrival time, may not change it or show incorrect indications while parked, and leave when the authorised time expires; art. 16 disapplies these rules where a special parking arrangement exists for holders of a municipal parking card (the card is displayed and replaces the disc), for vehicles used by persons with a disability displaying the disability parking card (only with the holder transported or driving), and for vehicles parked in front of a property entrance whose registration number is legibly displayed at the entrance; where parking is checked electronically by number plate, neither card needs to be displayed (art. 23)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b7cb2155b23c965f37f6604c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 14. De beperkte parkeertijd geldt alleen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b7cb2155b23c965f37f6604c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "op de plaatsen aangeduid door een verkeersbord E9, dat is aangevuld met het symbool van de parkeerschijf (M25);"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b7cb2155b23c965f37f6604c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tenzij afwijkende voorwaarden zijn aangebracht op de signalisatie, geldt de beperkte parkeertijd op werkdagen van 9 uur tot 18 uur en voor een maximum vergunde parkeerduur van twee uur."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b7cb2155b23c965f37f6604c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In het tweede lid wordt verstaan onder werkdag: elke dag, uitgezonderd zondag en de wettelijke feestdagen"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-9edebcbea145579c61781777",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is het parkeren van auto's, vierwielige bromfietsen en drie- en vierwielers met motor alleen toegestaan als op het voertuig een parkeerschijf is aangebracht.\nDe parkeerschijf wordt duidelijk zichtbaar op de binnenkant van de voorruit aangebracht."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-9edebcbea145579c61781777",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "plaatst de bestuurder de pijl van de parkeerschijf op het streepje dat volgt op het tijdstip van aankomst.\nDe aanduidingen van de parkeerschijf mogen niet worden gewijzigd voor het voertuig de parkeerplaats heeft verlaten."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-9edebcbea145579c61781777",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het voertuig verlaat de parkeerplaats uiterlijk bij het verstrijken van de vergunde parkeerduur."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b2ce302adbbd2f976e6f4d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De regels, vermeld in artikel 15, gelden niet als er een bijzondere parkeerregeling is voor personen met een gemeentelijke parkeerkaart."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b2ce302adbbd2f976e6f4d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In het geval, vermeld in het eerste lid, wordt de gemeentelijke parkeerkaart duidelijk zichtbaar op de binnenkant van de voorruit aangebracht."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b2ce302adbbd2f976e6f4d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In het geval, vermeld in het eerste lid, vervangt een gemeentelijke parkeerkaart de parkeerschijf als het gebruik van een parkeerschijf verplicht is."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b2ce302adbbd2f976e6f4d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De regels, vermeld in artikel 15, gelden niet voor de voertuigen die worden gebruikt door personen met een handicap, als een parkeerkaart voor personen met een handicap of het daarmee gelijkgestelde document is aangebracht."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b2ce302adbbd2f976e6f4d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kan een parkeerkaart voor personen met een handicap of het daarmee gelijkgestelde document alleen worden gebruikt als de titularis ervan wordt vervoerd in het voertuig dat wordt geparkeerd of als de titularis ervan zelf dat voertuig bestuurt."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-b2ce302adbbd2f976e6f4d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De regels, vermeld in artikel 15, gelden niet voor voertuigen die geparkeerd staan voor de inrit van eigendommen, als het kenteken van het voertuig leesbaar op de inrit is aangebracht."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-9edebcbea145579c61781777",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als er geen voorruit is, wordt de parkeerschijf op het voorste gedeelte van het voertuig aangebracht."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-9edebcbea145579c61781777",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het is verboden om onjuiste aanduidingen op de parkeerschijf te laten verschijnen."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-908e323813b6c59e95cc188f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de parkeermeter of parkeerautomaat buiten gebruik is, wordt de parkeerschijf gebruikt conform artikel 15."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gemeentelijke parkeerkaart: een kaart die de gemeente uitreikt en die de houder ervan recht geeft op een bijzondere parkeerregeling conform een reglement dat de gemeente vaststelt;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-9f51124a03406ec6396b84fa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij gebruik van een elektronisch toezichtsysteem op basis van het kenteken van het voertuig wordt de bijzondere parkeerregeling voor beperkte parkeertijd, betalend parkeren of parkeren op voorbehouden plaatsen gecontroleerd op basis van de kentekenplaat van het voertuig en hoeft er geen gemeentelijke parkeerkaart, parkeerkaart voor personen met een handicap of het daarmee gelijkgesteld document te worden aangebracht."
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-65e16fc07833258e45481ac0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met uitzondering van artikel 4 en 5 is dit besluit niet van toepassing op prioritaire voertuigen die de blauwe knipperlichten en het speciaal geluidstoestel gebruiken."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+            "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+            "passageId": "p-da66ec27b48244ef0bde6917",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 62.Dit besluit treedt in werking op [1 1 juni 2027]1."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+            "sourceSha256": "1e033cb0c005746b5b58276951c230182a253db87e80460adc4c0a93e5e16a78",
+            "passageId": "p-e76976572aeebbd8240d5fb6",
+            "versionId": "",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "wordt de datum “1 september 2026” vervangen door de datum “1 juni 2027”."
+          }
+        ],
+        "actor": {
+          "text": "Drivers of cars, four-wheeled mopeds and motorised three- and four-wheelers, including company vans parked near a site.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Display a correctly set parking disc on the inside of the windscreen (on the front of the vehicle if there is no windscreen), do not change it or show incorrect indications while parked, and leave by the end of the authorised parking time.",
+          "evidenceIds": [
+            "e5",
+            "e14",
+            "e6",
+            "e15",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only at places or in zones marked by sign E9 with the parking-disc symbol M25.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Art. 19 § 1: at places with parking meters or ticket machines that are out of order, the parking disc is used in accordance with art. 15.",
+            "evidenceIds": [
+              "e16"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Different conditions shown on the signs replace the default hours and duration.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Art. 16 § 1: the art. 15 rules do not apply where there is a special parking arrangement for persons with a municipal parking card (a card issued by the municipality giving its holder a special parking arrangement under a municipal regulation, art. 2, 1°); the card is then displayed on the inside of the windscreen and replaces the disc where a disc is compulsory.",
+            "evidenceIds": [
+              "e8",
+              "e17",
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "Art. 16 § 2: the art. 15 rules do not apply to vehicles used by persons with a disability when the disability parking card or an equivalent document is displayed; it may be used only if its holder is transported in, or drives, the parked vehicle.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "Art. 16 § 3: the art. 15 rules do not apply to vehicles parked in front of the entrance of a property when the vehicle's registration number is legibly displayed at the entrance.",
+            "evidenceIds": [
+              "e13"
+            ]
+          },
+          {
+            "text": "Art. 23: where an electronic system checks the special parking arrangement by number plate, no municipal parking card, disability parking card or equivalent document has to be displayed. The article does not mention the parking disc.",
+            "evidenceIds": [
+              "e18"
+            ]
+          },
+          {
+            "text": "Art. 48: except for arts. 4 and 5, the decree does not apply to priority vehicles using the blue flashing lights and the special sound device.",
+            "evidenceIds": [
+              "e19"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Default: working days (every day except Sundays and statutory public holidays) 9:00-18:00, maximum two hours.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Applies from 1 June 2027 (art. 62).",
+            "evidenceIds": [
+              "e20",
+              "e21"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation (Gazette 20 September 2024, text updated to 10 July 2026; SHA-256 2edd9dd4…). The archived HTML is Latin-1 encoded; quotations follow the decoded extraction. Art. 62, as amended by the decree of 26 June 2026, sets entry into force on 1 June 2027, while the document header still reads 1 September 2026; on 9 December 2026 this rule is read as not yet in force, and the 1975 Road Code applies until then. Not verified against the Belgian Official Gazette.",
+          "Whether a special arrangement for municipal parking-card holders exists, who may hold such a card and whether contractors' vehicles qualify depend on the municipal regulation, which is not covered. Paid parking under arts. 18-20 is not covered beyond the art. 19 § 1 use of the disc when a meter or machine is out of order.",
+          "Under art. 2, second paragraph, terms not defined in art. 2 take the meaning of the federal royal decree of 3 June 2024 on the Code of the public road; that decree is archived (public-road-code-royal-decree-2024, recorded effective from 1 June 2027) but its definitions were not checked for this record.",
+          "LR7 improvement 2026-12-26: the exemption from displaying a card under electronic checks (art. 23), the exclusion of priority vehicles (art. 48) and the start date added.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-06-01",
+            "evidenceIds": [
+              "e20",
+              "e21"
+            ],
+            "note": "Future rule, not yet in force: art. 62 of the Flemish Government decree of 19 July 2024 (Flemish traffic regulation) lets arts. 14 to 16, 19, 23 and 48 start on 1 June 2027. Art. 1 of the decree of 26 June 2026 postponed it from 1 September 2026; the Justel header still shows that older date. A further postponement after 10 July 2026 was not checked."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-26"
+        }
+      },
+      "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+        "kind": "obligation",
+        "title": "Flemish decree of 20 December 2013 on exceptional transport, art. 10: the traffic coordinator or escort, who must be recognised under art. 11 since 1 April 2022, watches over the journey and gives road users the directions needed to protect the road infrastructure and ease the passage of the exceptional transport, and is empowered to stop cross traffic at junctions without traffic lights, keep cross traffic stopped by a red light until the convoy has cleared the junction, stop oncoming traffic and traffic in the direction of travel on public roads with a limit of at most 70 km/h, and prevent following traffic from overtaking",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8eb248211980f1f29b602aba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "op kruispunten waar het verkeer niet geregeld wordt door verkeerslichten, het verkeer in de dwarsstraten stil te leggen;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8eb248211980f1f29b602aba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het verkeer in de dwarsstraten dat door het rode licht is stilgelegd, stilstaand te houden voor de duur die het konvooi nodig heeft om het kruispunt te ontruimen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8eb248211980f1f29b602aba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tegenliggers en het verkeer dat in de rijrichting rijdt, te doen stilstaan op openbare wegen waar de toegelaten maximumsnelheid niet meer dan 70 km per uur bedraagt;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8eb248211980f1f29b602aba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het achteropkomende verkeer dat in dezelfde richting rijdt als het transport, te verhinderen om in te halen of voorbij te steken."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8eb248211980f1f29b602aba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "waakt over het goede verloop van de tocht en geeft aan de weggebruikers de nodige aanwijzingen om de verkeersinfrastructuur te beschermen en om de doortocht van het uitzonderlijk vervoer te vergemakkelijken."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8eb248211980f1f29b602aba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is bevoegd om"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5735a62f2d011337dc9263ea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 7, met uitzondering van paragraaf 2, eerste lid, 5° tot en met 7°, en in afwijking van artikel 8 tot en met 11, mag een landbouwvoertuig alleen door een waarschuwingsvoertuig gesignaleerd worden als het aan de volgende cumulatieve voorwaarden voldoet"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8db9db0dceb81639ba56fbd9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een verkeerscoördinator van een konvooi als vermeld in artikel 7, § 1, van dit besluit, is erkend als begeleider uitzonderlijk vervoer type 1 of type 2 als vermeld in het besluit van de Vlaamse Regering van 30 oktober 2020 houdende de erkenningsvoorwaarden van begeleidingsondernemingen en van begeleiders van uitzonderlijk vervoer en houdende wijziging van het besluit van de Vlaamse Regering van 20 december 2013 betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer, of beschikt over een gelijkwaardige erkenning uit een ander gewest."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8db9db0dceb81639ba56fbd9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een verkeerscoördinator of een begeleider van een ander konvooi dan het konvooi, vermeld in artikel 7, § 1, van dit besluit, is erkend als begeleider uitzonderlijk vervoer type 2, als vermeld in het besluit van de Vlaamse Regering van 30 oktober 2020 houdende de erkenningsvoorwaarden van begeleidingsondernemingen en van begeleiders van uitzonderlijk vervoer en houdende wijziging van het besluit van de Vlaamse Regering van 20 december 2013 betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer, of beschikt over een gelijkwaardige erkenning uit een ander gewest."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8db9db0dceb81639ba56fbd9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een begeleider of verkeerscoördinator als vermeld in het eerste en tweede lid, kan op elk moment een geldige legitimatiekaart voorleggen bij het uitvoeren van zijn activiteiten als begeleider of verkeerscoördinator."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8f82ff2c749227bbb7adc4ae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 11, vervangen bij het besluit van de Vlaamse Regering 30 oktober 2020 houdende de erkenningsvoorwaarden van begeleidingsondernemingen en van begeleiders van uitzonderlijk vervoer en houdende wijziging van het besluit van de Vlaamse Regering van 20 december 2013 betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer, treedt in werking op 1 april 2022."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8f82ff2c749227bbb7adc4ae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op dezelfde datum als het besluit van de Vlaamse Regering betreffende de handhaving inzake de bescherming van de verkeersinfrastructuur in geval van bijzonder wegtransport"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8db9db0dceb81639ba56fbd9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BVR 2020-10-30/20, art. 40, 003; Inwerkingtreding : 01-04-2022>"
+          }
+        ],
+        "actor": {
+          "text": "The traffic coordinator or an escort of the exceptional transport convoy.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Watch over the journey and give road users the necessary directions to protect the road infrastructure and ease the passage.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Powers (not duties) of the coordinator or escort: stop cross traffic at junctions without traffic lights; keep cross traffic stopped by a red light until the convoy has cleared the junction; stop oncoming traffic and traffic in the direction of travel on public roads with a limit of at most 70 km/h; prevent following traffic from overtaking.",
+            "evidenceIds": [
+              "e6",
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Recognition (art. 11, wording since 1 April 2022): the traffic coordinator of a convoy that needs one escort vehicle (art. 7, § 1) is recognised as escort of exceptional transport type 1 or type 2 under the Flemish Government decree of 30 October 2020; the coordinator and the escorts of any other convoy are recognised as type 2. An equivalent recognition from another region also counts.",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e11",
+              "e13"
+            ]
+          },
+          {
+            "text": "The coordinator or escort can show a valid identification card (legitimatiekaart) at any time while doing this work (art. 11, third paragraph).",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 12 § 1: by way of derogation from arts. 8-11 (so also from the recognition of art. 11), an agricultural vehicle meeting the cumulative conditions of art. 12 § 1 may be signalled by a single warning vehicle only.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 11 in its present wording is in force since 1 April 2022 (art. 14, second paragraph). The start of art. 10 is UNKNOWN: art. 14, first paragraph, ties it to a Flemish enforcement decree that is not archived.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3…), text updated to 8 December 2020; the header states entry into force as 'onbepaald' (art. 14 links it to the enforcement decree on special road transport). Whether and since when each article applies, and later amendments, were not verified.",
+          "The designation and duties of the traffic coordinator (arts. 8-9) are in lk-5f1be6f7-c108-483e-bd34-07280ebf60ad. Stopping traffic on roads with a limit above 70 km/h needs police escort under art. 6 § 1, which is not covered here.",
+          "LR7 improvement 2026-12-26: the recognition and identification card of art. 11 were missing and are added. The conditions for recognition are in the Flemish Government decree of 30 October 2020, which is not archived and was not read. No start date is recorded, because the start of art. 10 is not proven in the archive.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "note": "Successor holding the art. 10 duty and powers of the coordinator or escort of the compound original, from the same archived text."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "createdAt": "2026-12-26T07:05:24Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
