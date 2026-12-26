@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2a70dc32961190f4db6f2c62",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-8",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1fc7cbd03f5afac8631eb05ee303206ef6fac9b0",
+  "startedAt": "2026-12-26T05:57:30Z",
+  "completedAt": "2026-12-26T05:57:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    }
+  ],
+  "assigned": ["lk-608832f4-cb9a-47e7-88b2-d4505472b646"],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "bc4f168e5620a63faf16ce5040903c4470e77c131dec79a4ae67ee7ed08cc313",
+      "outputSha256": "aff0ecdc3598cd08e3dbebae7eb197e4454f2a31c4f89b618958966026a63534",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-j f1] The exception for urgent repairs leaves out the conditions on which it rests. It says only that urgent repairs are excluded from the bar on starting and that suitable protective measures must still be taken. Art. 5/1, first paragraph, allows an immediate start in the protected zone only after the contractor (or client) has made sure of the presence of the transporters concerned, has told them by telephone and has consulted them on the working method and safety measures; the notice is confirmed within twenty-four hours by letter, e-mail or the central point, with proof of receipt. Further limits on mechanical means follow (top layer of at most 25 cm, stop until the transporter agrees). A reader could conclude that urgent work next to a transport pipeline may start without contacting the transporter. Neither the limitations nor another record citing art. 5/1 fills the gap.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Add to the exception: \"Such repairs may start at once only after the contractor (or client) has checked which transporters are present, informed them by telephone and consulted them on method and safety measures; the notice is confirmed within twenty-four hours by letter, e-mail or the central point, with proof of receipt (art. 5/1, first paragraph).\" Quote that paragraph from p-e2cbbd99ccae0ae2383355a6 and mention the limits on mechanical means in art. 5/1, or link a separate record on art. 5/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 5/1 for urgent repairs added.",
+          "resolutionEvidence": ["e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-j f2] The record joins the contractor's bar on starting, the trial trenches, the findings document drawn up by the transporter and the upkeep of the marking, and gives no reason for keeping them together. The action also makes the contractor the one who keeps the document consultable on site, while the text is passive (\"is te allen tijde raadpleegbaar\").",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "State why art. 5 is kept in one record, or split off the findings document and the marking; say in the action that the document must be consultable on site, without naming the contractor as its keeper.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 5/1 for urgent repairs added.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}
