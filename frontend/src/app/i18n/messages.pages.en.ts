@@ -3326,8 +3326,6 @@ export const pagesEn = {
   'trips.record': 'Record trip',
   'trips.myTrips': 'My trips',
   'trips.recordedDone': 'Trip recorded: {distance} {unit}.',
-  'trips.offline':
-    'Trips are recorded only with a connection. Nothing was saved; try again when you are online.',
   'trips.reviewLink': 'Trips and mileage export',
   'trips.error.overlapping-trip': 'These readings overlap another trip of this vehicle.',
   'trips.error.reading-out-of-order':

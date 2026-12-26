@@ -2,26 +2,36 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   signal,
+  untracked,
+  type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import { TRIP_PURPOSES, type MyDay, type MyVehicles, type TripPurpose } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { AccountCache } from '../offline/account-cache';
+import { Outbox, type OutboxAction } from '../offline/outbox';
 import { Icon } from '../shared/icon';
 import { afterPaint, holdFocus } from '../shared/focus';
+import { localToday } from '../shared/today';
 import { tripErrorKey } from '../shared/trip-errors';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
+
+const TRIPS_PATH = '/me/trips';
+const CACHE = 'my-vehicles';
 
 /**
  * Today's mileage card (E3, ADR 0021): shown only to a worker who holds a vehicle today. They
  * type the odometer at the start and at the end; nothing reads their position. The start
- * reading is offered from the vehicle's last recorded reading, which they can change. It needs
- * a connection: offline, nothing is kept and the card says so.
+ * reading is offered from the vehicle's last recorded reading, which they can change. Without a
+ * signal a trip waits on the phone, for the vehicles this phone read today.
  */
 @Component({
   selector: 'flie-trip-card',
@@ -44,6 +54,19 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
             <span class="card-icon"><flie-icon name="vehicles" /></span>
             <h2 id="trip-heading">{{ i18n.t('trips.cardTitle') }}</h2>
           </div>
+          @for (one of refused(); track one.id) {
+            <div class="notice notice-error" role="alert" data-refused>
+              <p>{{ refusedText(one) }}</p>
+              <button type="button" class="btn btn-secondary" (click)="throwAway(one)">
+                {{ i18n.t('photos.remove') }}
+              </button>
+            </div>
+          }
+          @for (one of waiting(); track one.id) {
+            <p class="small" data-waiting>
+              {{ describe(one) }} · {{ i18n.t('siteCondition.waiting') }}
+            </p>
+          }
           @if (!entering()) {
             @if (mine.vehicles.length === 1) {
               <p class="vehicle">
@@ -190,9 +213,12 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
     }
   `,
 })
-export class TripCard implements OnInit {
+export class TripCard implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly outbox = inject(Outbox);
+  private readonly cache = inject(AccountCache);
+  private readonly company = inject(CompanyProfile);
   /** Today's sites, to link a trip to one of them. */
   readonly day = input<MyDay | null>(null);
 
@@ -210,6 +236,23 @@ export class TripCard implements OnInit {
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   /** One id per trip being recorded, so a retried send is recognised as the same trip. */
   private mutationId = crypto.randomUUID();
+
+  /** Trips on this phone; the sent ones count until the server's answer includes them. */
+  private readonly own = computed(() =>
+    this.outbox.actions().filter(({ path }) => path === TRIPS_PATH),
+  );
+  private readonly sent = computed(() =>
+    this.outbox.confirmed().filter(({ path }) => path === TRIPS_PATH),
+  );
+  protected readonly waiting = computed(() =>
+    this.own().filter(({ state }) => state === 'pending'),
+  );
+  protected readonly refused = computed(() =>
+    this.own().filter(({ state }) => state === 'rejected'),
+  );
+  private readonly onOnline = (): void => {
+    void this.again();
+  };
 
   protected readonly vehicle = computed(
     () => this.mine()?.vehicles.find((vehicle) => vehicle.id === this.vehicleId()) ?? null,
@@ -268,24 +311,89 @@ export class TripCard implements OnInit {
     });
   });
 
+  constructor() {
+    // Whatever sent the trips, this card or another, the last readings are read again.
+    effect(() => {
+      if (this.sent().length > 0) untracked(() => void this.load());
+    });
+  }
+
   ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
     void this.load();
+    // Opened directly, for example after a restart, nothing else may have read what waits here.
+    void this.outbox
+      .load()
+      .catch(() => undefined)
+      .then(() => {
+        if (this.waiting().length > 0) void this.outbox.sync();
+      });
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+  }
+
+  private async again(): Promise<void> {
+    if (this.waiting().length > 0) await this.outbox.sync();
+    await this.load();
   }
 
   private async load(): Promise<void> {
     try {
+      const included = this.sent();
       const mine = await this.api.get<MyVehicles>('/me/vehicles');
-      this.mine.set(mine);
-      this.date.set(mine.date);
-      const first = mine.vehicles[0];
-      if (first !== undefined && this.vehicle() === null) this.chooseVehicle(first.id);
-    } catch {
-      // Offline or refused: the card stays hidden; trips need a connection.
+      this.show(mine);
+      this.outbox.clearConfirmed(included);
+      await this.cache.put(CACHE, mine);
+    } catch (error: unknown) {
+      // Refused: the card stays as it is. Without a signal: the vehicles this phone read today.
+      if (!(error instanceof ApiError) || error.status !== 0 || this.mine() !== null) return;
+      const kept = await this.cache.get<MyVehicles>(CACHE);
+      if (kept?.date === localToday(this.company.timeZone())) this.show(kept);
     }
+  }
+
+  private show(mine: MyVehicles): void {
+    this.mine.set(mine);
+    // What the worker is typing stays.
+    if (this.entering()) return;
+    this.date.set(mine.date);
+    const chosen = this.vehicle() ?? mine.vehicles[0];
+    if (chosen !== undefined) this.chooseVehicle(chosen.id);
+  }
+
+  /** "Van 1 (demo), 30 Nov 2026: 38 km", from what this phone kept with the trip. */
+  protected describe({ body, meta }: OutboxAction): string {
+    const distance = Number(body['endReading']) - Number(body['startReading']);
+    const day = this.i18n.formatLocalDate(String(body['tripDate']));
+    const length = new Intl.NumberFormat(this.i18n.locale()).format(distance);
+    return `${meta['vehicle'] ?? ''}, ${day}: ${length} ${meta['unit'] ?? ''}`;
+  }
+
+  protected refusedText(action: OutboxAction): string {
+    return this.i18n.t('waste.notSent', {
+      name: this.describe(action),
+      reason: this.i18n.t(tripErrorKey(new ApiError(409, action.reason, null))),
+    });
+  }
+
+  protected throwAway({ id }: OutboxAction): void {
+    void this.outbox.discard(id);
+  }
+
+  /** The highest reading known: the server's, or that of a trip still on this phone. */
+  private lastReading(vehicleId: string): number | null {
+    const stored = this.mine()?.vehicles.find(({ id }) => id === vehicleId)?.lastReading ?? null;
+    const here = [...this.sent(), ...this.waiting()]
+      .filter(({ body }) => body['vehicleId'] === vehicleId)
+      .map(({ body }) => Number(body['endReading']));
+    return stored === null && here.length === 0 ? null : Math.max(stored ?? 0, ...here);
   }
 
   /** Opens the form and moves to the end reading: the start is filled from the last trip. */
   protected open(): void {
+    this.chooseVehicle(this.vehicleId());
     this.entering.set(true);
     this.message.set(null);
     afterPaint(() => {
@@ -301,7 +409,7 @@ export class TripCard implements OnInit {
 
   protected chooseVehicle(id: string): void {
     this.vehicleId.set(id);
-    const last = this.mine()?.vehicles.find((vehicle) => vehicle.id === id)?.lastReading ?? null;
+    const last = this.lastReading(id);
     this.start.set(last === null ? '' : String(last));
     this.end.set('');
   }
@@ -319,38 +427,46 @@ export class TripCard implements OnInit {
     this.busy.set(true);
     this.message.set(null);
     try {
-      await this.api.send('POST', '/me/trips', {
-        id: this.mutationId,
-        vehicleId: vehicle.id,
-        tripDate: this.date(),
-        startReading: readings.start,
-        endReading: readings.end,
-        purpose: this.purpose() === '' ? null : this.purpose(),
-        worksiteId:
-          this.siteId() === '' || this.date() !== this.mine()?.date ? null : this.siteId(),
-      });
+      // Kept on this phone first; a refusal while the worker looks stays in the form.
+      const id = this.mutationId;
+      await this.outbox.add(
+        TRIPS_PATH,
+        {
+          id,
+          vehicleId: vehicle.id,
+          tripDate: this.date(),
+          startReading: readings.start,
+          endReading: readings.end,
+          purpose: this.purpose() === '' ? null : this.purpose(),
+          worksiteId:
+            this.siteId() === '' || this.date() !== this.mine()?.date ? null : this.siteId(),
+        },
+        { vehicle: vehicle.label, unit: vehicle.unit },
+      );
       this.mutationId = crypto.randomUUID();
+      await this.outbox.sync();
+      const left = this.outbox.actions().find((action) => action.id === id);
+      if (left?.state === 'rejected') {
+        await this.outbox.discard(id);
+        throw new ApiError(409, left.reason, null);
+      }
       this.message.set({
-        text: this.i18n.t('trips.recordedDone', {
-          distance: new Intl.NumberFormat(this.i18n.locale()).format(readings.end - readings.start),
-          unit: vehicle.unit,
-        }),
+        text:
+          left === undefined
+            ? this.i18n.t('trips.recordedDone', {
+                distance: new Intl.NumberFormat(this.i18n.locale()).format(
+                  readings.end - readings.start,
+                ),
+                unit: vehicle.unit,
+              })
+            : this.i18n.t('waste.waiting'),
         error: false,
       });
       this.purpose.set('');
       this.siteId.set('');
       this.entering.set(false);
-      await this.load();
-      this.chooseVehicle(vehicle.id);
     } catch (error: unknown) {
-      // A refused trip gets a new id once the worker changes it; a lost answer keeps the id.
-      if (error instanceof ApiError && error.status !== 0) this.mutationId = crypto.randomUUID();
-      this.message.set({
-        text: this.i18n.t(
-          error instanceof ApiError && error.status === 0 ? 'trips.offline' : tripErrorKey(error),
-        ),
-        error: true,
-      });
+      this.message.set({ text: this.i18n.t(tripErrorKey(error)), error: true });
     } finally {
       this.busy.set(false);
       restore();

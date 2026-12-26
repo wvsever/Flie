@@ -3,6 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { MyDay, MyVehicles } from '../api/models';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { Outbox } from '../offline/outbox';
+import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { TripCard } from './trip-card';
 
@@ -38,9 +42,15 @@ describe('TripCard', () => {
 
   async function render(mine: MyVehicles): Promise<void> {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+      ],
     });
     http = TestBed.inject(HttpTestingController);
+    TestBed.inject(Session).user.set({ id: 'u1', displayName: 'Robin (demo)', role: 'employee' });
     fixture = TestBed.createComponent(TripCard);
     fixture.componentRef.setInput('day', DAY);
     fixture.detectChanges();
@@ -109,6 +119,7 @@ describe('TripCard', () => {
     await settle(fixture);
     expect(root.textContent).toContain('Distance: 38 km');
     root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
     const request = http.expectOne({ method: 'POST', url: '/api/v1/me/trips' });
     expect(request.request.body).toMatchObject({
       vehicleId: 'v1',
@@ -143,6 +154,7 @@ describe('TripCard', () => {
     type('#trip-end', '1100');
     await settle(fixture);
     root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
     http
       .expectOne({ method: 'POST', url: '/api/v1/me/trips' })
       .flush({ status: 409, reason: 'overlapping-trip' }, { status: 409, statusText: 'Conflict' });
@@ -152,18 +164,38 @@ describe('TripCard', () => {
     );
   });
 
-  it('keeps nothing offline and says so', async () => {
+  it('keeps a trip on the phone without a signal, and shows why it is refused later', async () => {
     await render(VAN);
     await open();
     type('#trip-end', '1100');
     await settle(fixture);
     root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
-    http
-      .expectOne({ method: 'POST', url: '/api/v1/me/trips' })
-      .error(new ProgressEvent('error'), { status: 0 });
     await settle(fixture);
-    expect(root.querySelector('.notice-error')?.textContent).toContain(
-      'Trips are recorded only with a connection.',
-    );
+    const lost = http.expectOne({ method: 'POST', url: '/api/v1/me/trips' });
+    const { id } = lost.request.body as { id: string };
+    lost.error(new ProgressEvent('error'), { status: 0 });
+    await settle(fixture);
+    expect(root.textContent).toContain('Kept on this phone.');
+    const waiting = () => root.querySelector('[data-waiting]')?.textContent;
+    expect(waiting()).toContain('Van 1 (demo), 30 Nov 2026: 58 km');
+    // The next trip starts where the one still on the phone ended.
+    await open();
+    expect(root.querySelector<HTMLInputElement>('#trip-start')?.value).toBe('1100');
+
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    const again = http.expectOne({ method: 'POST', url: '/api/v1/me/trips' });
+    expect((again.request.body as { id: string }).id).toBe(id);
+    again.flush({ status: 409, reason: 'overlapping-trip' }, { status: 409, statusText: 'x' });
+    await settle(fixture);
+    http.expectOne('/api/v1/me/vehicles').flush(VAN);
+    await settle(fixture);
+    expect(waiting()).toBeUndefined();
+    const refused = root.querySelector('[data-refused]');
+    expect(refused?.textContent).toContain('58 km was not recorded: These readings overlap');
+    refused?.querySelector('button')?.click();
+    await settle(fixture);
+    expect(root.querySelector('[data-refused]')).toBeNull();
+    expect(TestBed.inject(Outbox).actions()).toEqual([]);
   });
 });

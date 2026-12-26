@@ -1,6 +1,12 @@
 import type { APIRequestContext } from '@playwright/test';
 import { expect, test, type Page } from './fixtures';
-import { asAdmin, expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
+import {
+  asAdmin,
+  expectNoAxeViolations,
+  setCompanyChoices,
+  setWorkerScreens,
+  signInAs,
+} from './support';
 
 // ADR 0175 and 0176: what a site can still record without a signal, with the app closed and
 // opened again in between: the diary (BC7), a load of waste with its receipt (BC52), the safety
@@ -70,6 +76,50 @@ test('a supervisor records a toolbox talk without a signal, with the app closed 
   await expect(line).not.toContainText('waiting to be sent', { timeout: 30_000 });
   await page.reload();
   await expect(line).toHaveCount(1);
+});
+
+test('a driver enters a trip without a signal, with the app closed in between', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const label = `Van ${String(Date.now()).slice(-6)} (demo)`;
+  await setWorkerScreens(baseURL, true);
+  await asAdmin(baseURL, async (api, headers) => {
+    const added = await api.post('/api/v1/vehicles', { headers, data: { label, unit: 'km' } });
+    expect(added.ok(), await added.text()).toBe(true);
+    const vehicle = (await added.json()) as { id: string };
+    await office(api, headers, 'POST', `/vehicles/${vehicle.id}/assignments`, {
+      workerId: ROBIN,
+      startsOn: today,
+    });
+  });
+  await signInAs(page, /Robin Worker/);
+  const card = page.getByRole('region', { name: 'Mileage' });
+  await expect(card).toBeVisible();
+  await kept(page);
+  await expect(card).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+  await card.getByRole('button', { name: 'Enter a trip' }).click();
+  // Another test may have left Robin another van: choose this one.
+  const choose = card.getByLabel('Vehicle');
+  if ((await choose.count()) > 0) await choose.selectOption({ label });
+  await card.getByLabel('Odometer at start (km)').fill('1000');
+  await card.getByLabel('Odometer at end (km)').fill('1042');
+  await card.getByRole('button', { name: 'Record trip' }).click();
+  await expect(card.getByRole('status')).toContainText('Kept on this phone.');
+  const waiting = card.locator('[data-waiting]').filter({ hasText: label });
+  await expect(waiting).toContainText('42 km');
+  await expectNoAxeViolations(page);
+  await page.reload();
+  await expect(waiting).toContainText('42 km');
+
+  await signalBack(page);
+  await expect(waiting).toHaveCount(0, { timeout: 30_000 });
+  await card.getByRole('link', { name: 'My trips' }).click();
+  await expect(page.getByRole('listitem').filter({ hasText: label })).toContainText('42 km');
 });
 
 test('a supervisor writes the diary and records waste with its receipt without a signal', async ({
