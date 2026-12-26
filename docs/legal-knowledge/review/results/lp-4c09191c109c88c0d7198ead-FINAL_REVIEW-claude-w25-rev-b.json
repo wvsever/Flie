@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4c09191c109c88c0d7198ead",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4a307a8d53511cb19265449725d05e976f7f1abd",
+  "startedAt": "2026-12-25T23:05:56Z",
+  "completedAt": "2026-12-25T23:12:39Z",
+  "assigned": [
+    "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+    "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+    "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-7eee3320-826f-4df0-a9ef-25df005c4baa",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+    "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14",
+    "lk-f8974110-ec62-46e8-80b9-dbe599716ce6",
+    "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+      "inputSha256": "e365c51ff7b3154771131dae3d4bea4d8168086ed24b1f3f8562d0a3fcc3fd5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds",
+          "explanation": "The register link REG-d6256ca1 (water management and groundwater extraction) does not describe a siting/distance rule for mineral-industry installations; the record itself says so in its limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link an environmental-permit or siting register entry if one exists, or keep the limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc7c775456b8f2dc64fc11f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc786d2a6a49d8e08f51174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8809d6ece6341821f83a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd06f9bf5107679ef9915583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301a03a32f49c17ef70950bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50a5af3cf235ae95b9a869f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 1 subrubric 30.7 classes (only 2 and 3), read in the archived annex JSON"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc": "a7c30f866dbc8c5e102990f681e988540085f303b457b768ef2025ade4d5fa54",
+        "lk-2541596a-90ac-40be-9dcc-7a7965d1447b": "882a427d23862c43e29f87d0e6b06059b5315d7d3f77caa764c6fe08e43f5219",
+        "lk-3856ef2e-f0c2-4ceb-b10f-0e85766febc1": "3633196b173b79746d486042591695a46ba45b9c71a7565f9f26ebc70436cc1f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II art. 5.30.0.2 and of the 2003 amendment (not archived)",
+        "Spatial plans and subdivision permits that delimit residential areas (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e365c51ff7b3154771131dae3d4bea4d8168086ed24b1f3f8562d0a3fcc3fd5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns class 1 rubric 30 installations (building materials, concrete products), which construction-material firms may operate; works tied to actual building, demolition or road works are excluded by art. 5.30.0.1 § 2, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 5.30.0.2 § 1, 2° and § 2, art. 5.30.0.1, art. 5.30.1.1/5.30.1.2, arts. 3.1.1 § 5, 3.2.1.1, 3.2.2.1, 3.2.2.2 and 1.2.2.1 checked in both archived VLAREM II copies (incl. versions in force 13 Dec 2026); wording identical. No other ACTIVE record states the § 1, 2° rule (lk-6dceb359 is the art. 5.30.1.2 exception, lk-a6750baf point 1°). Dependency digests recomputed at the base commit."
+    },
+    {
+      "propositionId": "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+      "inputSha256": "9cf85231a379b061e670fc8100ec3631ff3566d365be47436bd42a68a7dd86fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dae1a769b48a1d947ffd58bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-718fea07-0cac-4ef0-92d0-582f1ce95273": "a685c7f11395c1e14b681f88d836d9a810e715af6c01dba390db37a77fddcb4c"
+      },
+      "unreadSources": [
+        "French text of the decree of 25 January 2018 and of the decree of 14 March 2024",
+        "Amendments after the Justel consolidation of 9 July 2026 other than the decree of 17 September 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "9cf85231a379b061e670fc8100ec3631ff3566d365be47436bd42a68a7dd86fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating or receiving vehicles with foreign number plates in the Brussels LEZ make this registration.",
+        "blind": true
+      },
+      "notes": "Both sentences match art. 6, b) of the decree of 14 March 2024 and the Justel consolidation of art. 9 (note 4, in force 26 March 2024). The decree of 17 September 2026 (arts. 29-30) amends arts. 1 and 7 only, per its archived title. Not a duplicate of lk-718fea07 (duty to register) or lk-aa61d969 (whole art. 9 summary)."
+    },
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "28051223f32d82be857bbf30e65fc54004bb6af072b5477758c6a99c58632f97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the permit-free acts decree (only Justel and Codex consolidations archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "28051223f32d82be857bbf30e65fc54004bb6af072b5477758c6a99c58632f97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "History record (MERGED).",
+        "blind": true
+      },
+      "notes": "MERGED history record. The quoted Justel text of arts. 4.1, 4.2, 4.3 and 4.4 matches the archived Justel consolidation, and the Codex versions from 1 March 2026 carry the same wording; the three ACTIVE successors lk-c17b50d2 (4.1), lk-4c39e6ff (4.2) and lk-31630df3 (4.3) together cover everything this record stated, plus the seaport values. Merge correctly recorded."
+    },
+    {
+      "propositionId": "lk-31630df3-35b1-4391-8b50-b49eca2651cb",
+      "inputSha256": "a67e56cbff0349c00f78bc1b2df071159b9bdbb603ab2b9dc317dc29d0879049",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-038645ef0d7587a8a7c16a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92d55bac1fbdc708b1472888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Spatial plans and seaport delimitations (not archived)",
+        "Belgian Official Gazette text of the decree of 6 February 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "a67e56cbff0349c00f78bc1b2df071159b9bdbb603ab2b9dc317dc29d0879049",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors erect such industrial buildings for clients; whether the exemption applies depends on site facts the record keeps unknown.",
+        "blind": true
+      },
+      "notes": "All ten points of art. 4.3 (Codex version 1539369 from 1 March 2026), art. 4.4 (version from 24 August 2024), art. 1.1 definitions and arts. 1.2-1.6 checked against the archived Codex JSON; art. 8 of the decree of 6 February 2026 replaces point 5°, art. 27 sets 1 March 2026; no future versions listed. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6",
+      "inputSha256": "8b8c43f49eac3b53cfa0a052be87cbbd0c627d411dc3795d2f77dba15dfc39f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-930218ccc00746b9a41c570e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879a98e88594a328ef0a3509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Spatial plans and seaport delimitations (not archived)",
+        "Belgian Official Gazette text of the decree of 6 February 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "8b8c43f49eac3b53cfa0a052be87cbbd0c627d411dc3795d2f77dba15dfc39f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay paving for industrial clients; the exemption conditions are site facts kept unknown.",
+        "blind": true
+      },
+      "notes": "Art. 4.2 (Codex version 1539368 from 1 March 2026) with art. 4.4, art. 1.1 and arts. 1.2-1.6 checked; art. 7 of the decree of 6 February 2026 replaces point 4°. Values 50/30 m, 100 %, 500/200 m², 10 m/3 m correct. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e9"],
+          "explanation": "True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same rule (VLAREBO Annex I, historical rubric 20.3.8, gypsum drying/calcining or plasterboard production with combustion units above 20 MW, category A, operation begun before 1 June 2015) from the same Annex I table; this record even notes 'Count the rule once' but both remain ACTIVE.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep lk-7016b71a-2f4a-42a2-af92-000000000155 (it carries the art. 21 scope and exclusions, footnote 4 and the 2015 VLAREM I row); set lk-889cc951-4068-4c77-9e38-0c8090998d9d to MERGED with this record as successor and add a MERGED_FROM edge here; drop the 'Same rule in another record' limitation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of the VLAREM I classification list of 31 May 2015 (only the unofficial OVAM/EMIS consolidation is archived)",
+        "DABM art. 5.1.1, 10° and 11°, and column 8 of the current classification list (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Historical soil risk-installation classification; relevance to construction companies depends on land transfers and was not assessed.",
+        "blind": true
+      },
+      "notes": "Substance verified: row 20.3.8 'A' in Annex I versions 1540441 and 1356683, art. 21 (version from 12 February 2024) first and second paragraphs, legend A and footnote 4; the 2015 VLAREM I row shows 'Yk' in the remarks column. Only blocking point is the duplicate."
+    },
+    {
+      "propositionId": "lk-7eee3320-826f-4df0-a9ef-25df005c4baa",
+      "inputSha256": "c74ea76fd69613a67330137d4c249dc6cb76a26918bc370a191b69ba65b04f34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energy Decision art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)",
+        "Contents of art. 6.4.1/1 and 6.4.1/5, first paragraph, 2° to 4° (not stated by the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "c74ea76fd69613a67330137d4c249dc6cb76a26918bc370a191b69ba65b04f34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors issue the invoices for the grouped works that investors bundle into one premium application.",
+        "blind": true
+      },
+      "notes": "Both sentences identical in art. 23 of the decree of 4 February 2022 (in force 1 July 2022, art. 50, 2°), Energy Decision version 1527401 and future version 1545978 (from 1 January 2027, art. 69 of the decree of 29 May 2026). Two parallel grouping sentences in one record are acceptable. No other ACTIVE record states the grouping."
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "204df8e640d975a36700028d4adeefa8e84a50702cbcbc912b1f2d13373b6415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energy Decision art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "204df8e640d975a36700028d4adeefa8e84a50702cbcbc912b1f2d13373b6415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects whether clients of renovation contractors can claim a repeat premium for the same works category.",
+        "blind": true
+      },
+      "notes": "Five-year sentence identical in the 2022 wording, version 1527401 and version 1545978; the record ends 31 December 2026 and lk-8048817a holds the 2027 version, so no duplicate. Context claims on 28 February 2026 and the co-owner route verified in the archived JSON."
+    },
+    {
+      "propositionId": "lk-c17b50d2-b4b1-440b-9288-16437ee1fc81",
+      "inputSha256": "1171211d8a6330a0ecc66c46ef851155563938f19f0f9de187d3b56ce44efb29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-774b07d9e24996c05c6ddb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9017d4728cff0c6b69a9ab3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b31f84009fb70ee965ea7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Spatial plans and seaport delimitations (not archived)",
+        "Belgian Official Gazette text of the decree of 6 February 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "1171211d8a6330a0ecc66c46ef851155563938f19f0f9de187d3b56ce44efb29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors place such constructions for industrial clients; site facts stay unknown.",
+        "blind": true
+      },
+      "notes": "Art. 4.1 (Codex version 1539367 from 1 March 2026) with art. 4.4, art. 1.1 and arts. 1.2-1.6 checked; art. 6 of the decree of 6 February 2026 replaces point 5°. Art. 4.1 correctly carries no plan requirement. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14",
+      "inputSha256": "e615537f99fb52d85bb211d0e9cf1f2da42ca0acafa0d8b976ce5ba84d3aa0b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e7", "e8"],
+          "explanation": "'No minors may be present' and 'a P3 or equivalent dust mask is used' are obligations of § 3, second and third sentences, not prerequisites; listed under conditions they read as triggers of the five measures. The title states them correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move both sentences into the action (or a separate obligation record) instead of conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f53da3fd24974226d29faaa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d38640b17427e9fd6422636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8996307ce7db0cae8f6acaeb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II art. 4.7.0.1 (not archived)",
+        "Federal well-being code book VI title 3 (not compared, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "e615537f99fb52d85bb211d0e9cf1f2da42ca0acafa0d8b976ce5ba84d3aa0b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors removing simple asbestos applications within classified installations apply these measures.",
+        "blind": true
+      },
+      "notes": "§§ 2 and 3 of art. 4.7.0.1 (version from 1 March 2009) identical in both archived VLAREM II copies; art. 3.1.1 § 1 scope checked. Not a duplicate of lk-771179e8 (art. 6.4.0.1 § 3, non-classified installations)."
+    },
+    {
+      "propositionId": "lk-f8974110-ec62-46e8-80b9-dbe599716ce6",
+      "inputSha256": "2a64ae8cfe6bf9a02dc15625fdea4cb77ea0f5e18b8ed6985b2093b87c994653",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "explanation": "The record joins four independently amendable rules of art. 5.53.6.1.3 § 2 with different triggers: (1) first subparagraph, a duty for every subrubric 53.2 dewatering to limit the net volume or return it with BAT without flooding third parties; (2) second subparagraph, quality standards for water that is returned, with its own permit derogation and (fourth subparagraph) an eighteen-month transition; (3) third subparagraph, conductivity and chloride limits on returning, with its own permit derogation. The fifth to eighth subparagraphs and every sentence of § 3 are already separate records, so this bundle is out of line with the atomic granularity of the same article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into: (a) § 2, first subparagraph (limit or return, BAT, return wells or infiltration, no flooding); (b) § 2, second and fourth subparagraphs (quality of returned water and the eighteen-month transition for existing installations); (c) § 2, third subparagraph (conductivity above 1600 µS/cm and chloride above 250 mg/l only into equal or higher groundwater, unless the permit states otherwise). Keep the DEPENDS_ON on lk-46f3dd8f in each successor and keep this record as SPLIT history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9": "7e11820edcdba2b7b78c91b19b5355b5d769bf91486316c1e23ebf582cc47f8e"
+      },
+      "unreadSources": [
+        "VLAREM II art. 2.4.1.1 § 2 and VLAREBO annex II values (not read, as the record states)",
+        "Belgian Official Gazette text of the 2025 amendment"
+      ],
+      "attestation": {
+        "propositionSha256": "2a64ae8cfe6bf9a02dc15625fdea4cb77ea0f5e18b8ed6985b2093b87c994653",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-site dewatering of subrubric 53.2 is carried out by or for contractors.",
+        "blind": true
+      },
+      "notes": "Content verified word for word against art. 5.53.6.1.3 § 2 and art. 5.53.6.1.1 (version from 8 April 2025) in both archived VLAREM II copies and annex 1 rubric 53 (version from 3 November 2026); the transition correctly covers only the second subparagraph. Only atomicity blocks."
+    },
+    {
+      "propositionId": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+      "inputSha256": "38c7e2e79afa4cf9596f355351e7f3c2272f3c0b008a9cb8c22b744504119175",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/lifecycle/successorIds",
+          "explanation": "The merge reason names the ten-year successors lk-8dd7889d-af6a-4fb1-a544-18723cc51335 and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd (and lk-8048817a for 2027), but successorIds lists only lk-9f291f8a and lk-7eee3320, so the ten-year bar has no machine-readable successor edge.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the ten-year successor (lk-8dd7889d-af6a-4fb1-a544-18723cc51335) to successorIds, or state why it is omitted."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energy Decision art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "38c7e2e79afa4cf9596f355351e7f3c2272f3c0b008a9cb8c22b744504119175",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "History record (MERGED).",
+        "blind": true
+      },
+      "notes": "MERGED history record; its four quotations match art. 23 (§ 3) and art. 50, 2°, of the decree of 4 February 2022. The successors cover the grouping (lk-7eee3320) and the five-year bar (lk-9f291f8a); the ten-year bar is held by ACTIVE records named in the reason."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a307a8d53511cb19265449725d05e976f7f1abd",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a307a8d53511cb19265449725d05e976f7f1abd",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}
