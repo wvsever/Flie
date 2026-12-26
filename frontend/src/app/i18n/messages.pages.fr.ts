@@ -9500,6 +9500,9 @@ export const pagesFr: PageMessages = {
   'energy.sheetNote':
     'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques nommées ici sont des fichiers dans Flie ; envoyez-les séparément.',
   'energy.photoAlt': 'Photo de {name}, {date}',
+  'energy.siteHint':
+    'Ce que le bureau conserve pour tout le projet sur ce qui a vraiment été utilisé. Si rien n’est encore lié, photographiez le produit et son étiquette dans le bon de travail tant qu’ils sont visibles, et prévenez le bureau. Cette liste ne prouve pas qu’une exigence est respectée.',
+  'energy.siteNone': 'Le bureau ne tient pas de liste pour le projet de ce chantier.',
   'energy.photoTip':
     'Conseil : photographiez l’isolation et son étiquette avant qu’elle soit recouverte. Aucune règle dans Flie ne le demande, mais après, plus personne ne la voit.',
   'energy.workerPhoto':
@@ -12459,6 +12462,9 @@ export const pagesFr: PageMessages = {
   'siteTools.hireEnds': 'Fin de location proche',
   'siteTools.hireEnded': 'Fin de location dépassée',
   'siteTools.inspection': 'Contrôle proche',
+  'siteTools.inspections': 'Ce que disent les rapports de contrôle',
+  'siteTools.inspectionsHint':
+    'Le dernier rapport noté par le bureau pour ce qui a été contrôlé sur ce chantier. N’utilisez pas ce qui est marqué comme à ne pas utiliser. Un équipement sans rapport ici peut quand même devoir être contrôlé.',
   'siteTools.inspectionPast': 'Jour du contrôle dépassé',
   'siteLog.onSite': 'Ce qui est noté sur ce chantier',
   'siteLog.offline':

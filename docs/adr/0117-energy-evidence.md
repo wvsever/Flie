@@ -33,3 +33,12 @@ The parts are a section of the handover dossier ([ADR 0172](0172-links-between-p
 ## Amendment: data sheets as files (24 December 2026)
 
 The page keeps product data sheets, per part or for none in particular, and the printed sheet names them ([ADR 0188](0188-documents-of-a-project.md)). A data sheet does not make a part "present": only a delivery, booked material or a photo does.
+
+## Amendment: what is still missing, for a site's supervisors (26 December 2026)
+
+Accepted by the agent for [BC62](../belgian-construction/bc62.md). No migration and no personal data. It replaces "a supervisor's view" under what is not built.
+
+- While the choice is on and the site's project keeps a list, the site page links to **Energy performance evidence** (`GET /worksites/{id}/energy-evidence`), for administrators and the supervisors who lead that site today. Another site is "not found".
+- Per part it shows the product, the thickness and how many deliveries, booked materials and photos are linked. A part with none is marked. A quotation line is not counted, because it is no proof of use, and neither is a record that is gone.
+- The list is the whole project's, so a part done on another of its sites shows too; the page says so.
+- It is for reading. The supervisor takes the photo on the work order, and the office links it.

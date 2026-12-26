@@ -9252,6 +9252,9 @@ export const pagesEn = {
   'energy.sheetNote':
     'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. The data sheets named here are files in Flie; send them along separately.',
   'energy.photoAlt': 'Photo of {name}, {date}',
+  'energy.siteHint':
+    'What the office keeps for the whole project about what was really used. Where nothing is linked yet, take a photo of the product and its label on the work order while it is still visible, and tell the office. This list does not prove that a requirement is met.',
+  'energy.siteNone': 'The office keeps no such list for this site’s project.',
   'energy.photoTip':
     'Tip: photograph insulation and its label before it is covered. No rule in Flie asks for it, but afterwards nobody can see it.',
   'energy.workerPhoto': 'Does this work cover insulation? Photograph it and its label first.',
@@ -12131,6 +12134,9 @@ export const pagesEn = {
   'siteTools.hireEnds': 'Hire ends soon',
   'siteTools.hireEnded': 'Hire end has passed',
   'siteTools.inspection': 'Inspection soon',
+  'siteTools.inspections': 'What the inspection reports say',
+  'siteTools.inspectionsHint':
+    'The latest report the office recorded for equipment inspected on this site. Do not use what is marked as not to be used. Equipment without a report here may still need an inspection.',
   'siteTools.inspectionPast': 'Inspection day has passed',
   'siteLog.onSite': 'What is kept about this site',
   'siteLog.offline': 'No signal. You see what this phone kept; what you add is sent once later.',

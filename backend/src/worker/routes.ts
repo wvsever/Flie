@@ -178,6 +178,7 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'worksite.equipmentInspections'
   | 'project.acceptance.get'
   | 'project.acceptance.save'
   | 'project.acceptance.remove'
@@ -270,6 +271,7 @@ export type RouteId =
   | 'project.energyEvidence.read'
   | 'project.energyEvidence.save'
   | 'project.energyEvidence.remove'
+  | 'worksite.energyEvidence'
   | 'hazardousProducts.list'
   | 'hazardousProducts.add'
   | 'hazardousProduct.update'
@@ -1135,6 +1137,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/tools/:id', methods: { PUT: 'tool.update', DELETE: 'tool.remove' } },
   { path: '/tools/:id/places', methods: { GET: 'tool.places' } },
   { path: '/worksites/:id/tools', methods: { GET: 'worksite.tools' } },
+  {
+    path: '/worksites/:id/equipment-inspections',
+    methods: { GET: 'worksite.equipmentInspections' },
+  },
+  { path: '/worksites/:id/energy-evidence', methods: { GET: 'worksite.energyEvidence' } },
   { path: '/worker-items', methods: { GET: 'workerItems.list', POST: 'workerItems.add' } },
   { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
   { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },

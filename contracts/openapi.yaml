@@ -10091,6 +10091,56 @@ paths:
                     items: { $ref: '#/components/schemas/SiteTool' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/equipment-inspections:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteEquipmentInspections
+      summary: The latest recorded inspection of the equipment at a site (BC37, ADR 0111).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. Without who inspected it and where the
+        report is kept. Equipment whose latest inspection names another site is not listed.
+      responses:
+        '200':
+          description: Latest first; enabled is false and the list empty while the company choice is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, inspections]
+                properties:
+                  enabled: { type: boolean }
+                  inspections:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteInspection' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/energy-evidence:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSiteEnergyEvidence
+      summary: What is recorded per part for the energy performance declaration of the site's project (BC62, ADR 0117).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. Counts of the linked records Flie still
+        holds, for the whole project; a quotation line is no proof of use and is not counted.
+      responses:
+        '200':
+          description: The parts, or null while the choice is off or the project keeps no list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, parts]
+                properties:
+                  siteLabel: { type: string }
+                  parts:
+                    oneOf:
+                      - type: array
+                        items: { $ref: '#/components/schemas/SiteEnergyPart' }
+                      - type: 'null'
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worker-items:
     get:
       operationId: listWorkerItems
@@ -22304,6 +22354,27 @@ components:
         conformity: { type: string, enum: ['yes', 'no', unknown] }
         conformityPlace: { type: [string, 'null'], maxLength: 100 }
         nextInspectionOn: { type: [string, 'null'], format: date }
+    SiteInspection:
+      type: object
+      required: [id, kind, equipment, identifier, inspectedOn, result, nextOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [lifting, scaffold, fall-protection, electrical, other] }
+        equipment: { type: string }
+        identifier: { type: [string, 'null'] }
+        inspectedOn: { type: string, format: date }
+        result: { type: string, enum: [clear, remarks, out-of-use] }
+        nextOn: { type: [string, 'null'], format: date }
+    SiteEnergyPart:
+      type: object
+      required: [part, product, thicknessMm, deliveries, materials, photos]
+      properties:
+        part: { type: string, description: One of the parts of EnergyFile. }
+        product: { type: [string, 'null'] }
+        thicknessMm: { type: [integer, 'null'] }
+        deliveries: { type: integer, minimum: 0 }
+        materials: { type: integer, minimum: 0 }
+        photos: { type: integer, minimum: 0 }
     SiteTool:
       type: object
       required: [id, kind, name, identifier, placedOn, hireEndsOn, nextInspectionOn]

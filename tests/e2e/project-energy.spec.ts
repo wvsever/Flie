@@ -92,6 +92,18 @@ test('the office collects evidence, and the crew is asked for a photo first', as
       { site: HARBOUR, worker: ROBIN },
     ),
   ).toBe(200);
+  // The site's supervisor sees which part still has nothing that shows it, and records nothing here.
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto(`/sites/${HARBOUR}`);
+  await page.getByRole('link', { name: 'Energy performance evidence' }).click();
+  await expect(page).toHaveURL(new RegExp(`/sites/${HARBOUR}/energy$`));
+  await expect(page.getByRole('listitem').filter({ hasText: 'Insulation' })).toContainText(
+    'Example board (demo)',
+  );
+  await expect(page.getByRole('listitem').filter({ hasText: 'Windows and glazing' })).toContainText(
+    'Nothing linked yet',
+  );
+  await expectNoAxeViolations(page);
   await signInAs(page, /Robin Worker/);
   await expect(page.getByText('Photograph it and its label first')).toBeVisible();
   expect(

@@ -66,6 +66,43 @@ describe('register of equipment inspections', () => {
     expect((await list()).inspections).toHaveLength(1);
   });
 
+  it('shows a supervisor of a site the latest report per piece of equipment', async () => {
+    const path = `/api/v1/worksites/${HARBOUR}/equipment-inspections`;
+    const read = async () =>
+      json<{ enabled: boolean; inspections: Record<string, unknown>[] }>(
+        await call(path, { cookie: supervisor }),
+      );
+    expect(await read()).toEqual({ enabled: false, inspections: [] });
+    await choose(true);
+    const latest = crane({ inspectedOn: addDays(today, -2), result: 'out-of-use' });
+    await post(crane());
+    await post(latest);
+    // Its latest inspection was somewhere else, so it is not here any more.
+    await post(crane({ equipment: 'Hoist', identifier: null }));
+    await post(
+      crane({ equipment: 'hoist', identifier: null, worksiteId: null, inspectedOn: today }),
+    );
+    expect(await read()).toEqual({
+      enabled: true,
+      inspections: [
+        {
+          id: latest.id,
+          kind: 'lifting',
+          equipment: 'Tower crane 2',
+          identifier: 'SYNTH-TC-2',
+          inspectedOn: latest.inspectedOn,
+          result: 'out-of-use',
+          nextOn: latest.nextOn,
+        },
+      ],
+    });
+    expect((await call(path, { cookie: employee })).status).toBe(403);
+    expect((await call(path)).status).toBe(401);
+    await env.DB.prepare("DELETE FROM assignments WHERE site_role = 'supervisor'").run();
+    expect((await call(path, { cookie: supervisor })).status).toBe(404);
+    expect((await call(path, { cookie: admin })).status).toBe(200);
+  });
+
   it('records, replays a repeat, removes, and audits without the text', async () => {
     await choose(true);
     const one = crane();
