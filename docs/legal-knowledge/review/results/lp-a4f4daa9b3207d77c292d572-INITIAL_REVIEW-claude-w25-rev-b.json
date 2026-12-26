@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a4f4daa9b3207d77c292d572",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+  "startedAt": "2026-12-26T11:59:15Z",
+  "completedAt": "2026-12-26T12:00:46Z",
+  "assigned": [
+    "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+    "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+      "inputSha256": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (11/2021), not archived: whether version 07 still applies on 26 December 2026 is unknown, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company installing the internal gas installation in an ORES-connected building of 10 or more separately metered dwellings or shops must end the installation as the sheet requires before ORES connects the meters; this is an operator connection condition, not law.",
+        "blind": true
+      },
+      "notes": "Read the whole archived sheet G-04 v07 (all 3 pages, SHA-256 63b4f71d...4874). Quotations e1-e7 match verbatim; G4/G6 flow rates, 1-inch male threaded steel transition piece, other meter types by agreement at request analysis, and the 1 m limit 'dans les deux cas' are correctly stated. One coherent rule (how and where the installation ends at the meter). Kind 'reference' and TECHNICAL_SPEC with explicit not-law limitation are correct; the limitation about the archived ORES gas connection regulation 2014 (operator prescriptions also apply; III.c.1) matches that text. No active duplicate found: lk-3e463c4f is a compound record on the different sheet G-02 (single meters); the parent lk-f794f3ea is SPLIT. No exceptions or amendments in the sheet."
+    },
+    {
+      "propositionId": "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef",
+      "inputSha256": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (11/2021), not archived: whether version 07 still applies on 26 December 2026 is unknown, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building the meter room for an ORES-connected building of 10 or more separately metered dwellings or shops provides a wall at least 12 cm thick to anchor the meters; this is an operator connection condition, not law.",
+        "blind": true
+      },
+      "notes": "Read the whole archived sheet G-04 v07 (all 3 pages). Quotation e3 matches verbatim; the record states only the 12 cm anchoring-wall minimum (atomic). Sheet scope condition and not-law limitations are accurate; the developer (maître d'ouvrage) is the party the sheet addresses for the meter room. No exception or amendment in the sheet. No active duplicate: the 12 cm wall in lk-3e463c4f comes from the different sheet G-02 for single meters; parent lk-f794f3ea is SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "notes": "Blind initial review. Also read the archived ORES gas connection regulation 2014 locally (sections on applicable texts and III.c.1) to check the legal-force limitation; no passage from it is cited."
+}

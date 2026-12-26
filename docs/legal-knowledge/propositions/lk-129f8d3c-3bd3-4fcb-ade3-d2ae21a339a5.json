@@ -115,11 +115,51 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": ""
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "id": "e12",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "quote": "Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": ""
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "id": "e13",
+      "passageId": "p-4c42de263b20eef7e80a0c15",
+      "quote": "21. Verordening (EU) 2023/1230 van het Europees Parlement en de Raad van 14 juni 2023 betreffende machines",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": ""
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "id": "e14",
+      "passageId": "p-9c31354c79407ae58bee5cbb",
+      "quote": "Aanbieders van AI-systemen met een hoog risico:\na)\nzorgen ervoor dat hun AI-systemen met een hoog risico in overeenstemming zijn met de eisen van afdeling 2;",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": ""
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "id": "e15",
+      "passageId": "p-c5514d32db427c235288039b",
+      "quote": "Voor AI-systemen met een hoog risico als bedoeld in artikel 6, lid 1, kan de toepassing van de specifieke eisen of verplichtingen van de artikelen 9 tot en met 15 en 17 tot en met 25 worden beperkt, indien en voor zover:",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": ""
     }
   ],
   "actor": {
     "text": "Provider of a high-risk AI system preparing the technical documentation under Article 11(1).",
-    "evidenceIds": ["e1", "e2", "e8"]
+    "evidenceIds": ["e1", "e2", "e8", "e14"]
   },
   "action": {
     "text": "Include intended purpose, provider name, system version and relationship to earlier versions, software or firmware versions and applicable update requirements.",
@@ -129,6 +169,10 @@
     {
       "text": "The AI system is a high-risk AI system; the technical documentation is drawn up before the system is placed on the market or put into service and is kept up to date (Article 11(1)).",
       "evidenceIds": ["e8"]
+    },
+    {
+      "text": "Not for AI systems classified as high-risk under Article 6(1) that relate to products covered by the Union harmonisation legislation listed in Annex I, Section B: to those systems only Article 6(1), Article 60a and Articles 102 to 112 apply (Article 2(2)), so Article 11 and Annex IV do not. Annex I, Section B, point 21, lists Regulation (EU) 2023/1230 on machinery. The record therefore covers high-risk AI systems under Article 6(2) and Annex III and Article 6(1) systems related to Annex I, Section A legislation.",
+      "evidenceIds": ["e12", "e13"]
     },
     {
       "text": "The Annex IV elements are required as applicable to the AI system concerned (Annex IV, introductory wording).",
@@ -143,6 +187,10 @@
     {
       "text": "SMEs, including start-ups, and small mid-cap enterprises may provide the Annex IV elements in a simplified manner; if they choose to do so they use the simplified technical documentation form referred to in Article 11(1).",
       "evidenceIds": ["e9", "e10"]
+    },
+    {
+      "evidenceIds": ["e15"],
+      "text": "For high-risk AI systems under Article 6(1), Article 2(13) allows the application of Articles 9 to 15 (including Article 11) to be limited where the Annex I, Section A legislation sets equivalent or higher protection and the overall level of protection is not affected; the Commission adopts delegated acts specifying the scope by 2 August 2027. No such delegated act is archived; whether and how Article 11 or Annex IV is limited for a given system is unknown."
     }
   ],
   "timing": [
@@ -151,8 +199,8 @@
       "evidenceIds": ["e3", "e4"]
     },
     {
-      "text": "They apply from 2 August 2028 for AI systems classified as high-risk under Article 6(1) and Annex I (Article 113, third paragraph, point (c)(ii)).",
-      "evidenceIds": ["e3", "e5"]
+      "text": "They apply from 2 August 2028 for AI systems classified as high-risk under Article 6(1) and Annex I (Article 113, third paragraph, point (c)(ii)); for this obligation that concerns only systems related to Annex I, Section A legislation, because Article 2(2) excludes Annex I, Section B systems from Article 11.",
+      "evidenceIds": ["e3", "e5", "e12"]
     },
     {
       "text": "Providers and deployers of high-risk AI systems intended to be used by public authorities take the necessary steps to comply by 2 August 2030 in any case (Article 111(2), second sentence).",

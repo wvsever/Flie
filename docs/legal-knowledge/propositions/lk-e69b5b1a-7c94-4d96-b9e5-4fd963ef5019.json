@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
-  "kind": "reference",
+  "kind": "exception",
   "title": "CLP Annex II 2.8: EUH208 may be left off the label for the substance concerned when the mixture is labelled under point 2.4 or 2.5",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer een mengsel is geëtiketteerd overeenkomstig punt 2.4 of punt 2.5 kan de aanduiding EUH208 worden weggelaten van het etiket voor de desbetreffende stof."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op het etiket van de verpakking van niet als sensibiliserend ingedeelde mengsels die ten minste één als sensibiliserend ingedeelde stof bevatten in een concentratie gelijk aan of groter dan de in tabel 3.4.6 van bijlage I aangegeven concentratie, wordt de volgende vermelding aangebracht:"
     }
   ],
   "actor": {
@@ -22,7 +32,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Consult the substance-specific EUH208 omission when labelling under point 2.4 or 2.5.",
+    "text": "May leave statement EUH208 off the label for the substance concerned when the mixture is labelled under point 2.4 or point 2.5 of Annex II; a permission, not a duty.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
@@ -30,8 +40,17 @@
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Not a general omission of sensitiser warnings; read full provisions.",
+    "Not a general omission of sensitiser warnings: it qualifies only the EUH208 statement of point 2.8, first paragraph (e2), for the substance concerned, and only when the mixture is labelled under point 2.4 or 2.5.",
+    "The EUH208 duty that this permission qualifies, and its other exceptions, are stated in lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+      "evidenceIds": ["e1", "e2"],
+      "note": "The last paragraph of Annex II, point 2.8, lets EUH208 be left off for the substance concerned where the mixture is labelled under point 2.4 or 2.5; it qualifies the EUH208 label duty of the first paragraph of point 2.8, stated in the target."
+    }
   ],
   "review": null
 }
