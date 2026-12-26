@@ -1,0 +1,1188 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a6a60e71-4bcb-4620-94b5-2eb7c705341b",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3369,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-14fecd010bf4b57d9626aebd",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "d2df53afb6fead07ef2df400852e67676921ab30",
+      "startedAt": "2026-12-26T17:52:29Z",
+      "completedAt": "2026-12-26T17:59:07Z",
+      "assigned": [
+        "lk-114e576b-95e3-44c8-9d69-bb2584b846f1",
+        "lk-1ec25fc7-7832-45f1-b4fd-655390489b0c",
+        "lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38",
+        "lk-33dc535b-f958-4ccc-a8f2-4c1460202898",
+        "lk-3c7f54e5-29ba-4d4e-8608-1b78ec404371",
+        "lk-43d1c2f8-674e-4b72-999b-bc955423dce0",
+        "lk-58fc3037-dff6-4e9a-b62b-33bb70e90b1c",
+        "lk-6ce202fb-cc1a-4c7b-8e9f-61dcf35c16f0",
+        "lk-8b8b2f3b-c3a2-4719-8be3-3fb26d3ff2b0",
+        "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+        "lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3",
+        "lk-b6562e50-16b5-4290-ab82-115fab315151"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-114e576b-95e3-44c8-9d69-bb2584b846f1",
+          "inputSha256": "4c7ef4b117b11d48178f1247106ef46edda65366508979104dc6d97face95f02",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "The record combines art. 13(3)(d) (human oversight measures) and art. 13(3)(f) (log mechanisms, only where applicable), two separate minimum items of the instructions for use. It also lacks the art. 2(2) exclusion of Annex I Section B systems and the art. 2(13) limitation, while its application-date note treats all Annex I systems alike.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Already split into lk-6ce202fb-cc1a-4c7b-8e9f-61dcf35c16f0 (art. 13(3)(d)) and lk-1ec25fc7-7832-45f1-b4fd-655390489b0c (art. 13(3)(f)); both successors carry the art. 2(2) and art. 2(13) scope and pass in this review. Keep this record as SPLIT history only.",
+              "resolutionEvidence": [
+                "p-3bc31c3def1d257afeaf7bcd",
+                "p-a531c8f2edf4c8d07fe9dfdb",
+                "p-c5514d32db427c235288039b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3bc4777ca9ec8fd289f150cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bc31c3def1d257afeaf7bcd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7ba3d47d672815bd23ab72c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "4c7ef4b117b11d48178f1247106ef46edda65366508979104dc6d97face95f02",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": false
+          },
+          "notes": "Retained split original (lifecycle SPLIT); reviewed only to confirm that its successors cover both items. Not to be used as an active rule. Attested non-blind: the member is listed in the prepared response's knownReviewExposure.",
+          "successorIds": [
+            "lk-6ce202fb-cc1a-4c7b-8e9f-61dcf35c16f0",
+            "lk-1ec25fc7-7832-45f1-b4fd-655390489b0c"
+          ]
+        },
+        {
+          "propositionId": "lk-1ec25fc7-7832-45f1-b4fd-655390489b0c",
+          "inputSha256": "cbf2c5f27e45f915c1450ac728dd24685b498a46b87449ebc49a597f949fe36a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb2bbbc00ded8eca79a25f1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bc4777ca9ec8fd289f150cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3bc31c3def1d257afeaf7bcd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7ba3d47d672815bd23ab72c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-82ba88da3531e9da3a7030a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c31354c79407ae58bee5cbb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1aaf89203c2be396e0ded12f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "cbf2c5f27e45f915c1450ac728dd24685b498a46b87449ebc49a597f949fe36a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": true
+          },
+          "notes": "Checked against art. 13(2)-(3)(f), 12, 16(a), 2(2), 2(13), 6, 111(2), 113 third paragraph point (c) and Annex I/III of the archived consolidated text incl. M1 (Reg. 2026/1744). Actor, condition, scope exclusions, staggered dates (2 Dec 2027 Annex III; 2 Aug 2028 Annex I Section A) and transitional rule are correct. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38",
+          "inputSha256": "ebac69153ee99bdeac4187114c3873dc576c6e901e6824e99e7f8f5400290526",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Art. 10(6) as amended by M1 limits to the testing datasets not only art. 10(2) to (4) but also art. 4a(1); the title and action mention only art. 10(2) to (4) / 'the specified provisions'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name art. 4a(1) alongside art. 10(2) to (4) in the title and action."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9ec2b25be323a5c69b79e1f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e646a810cbb6185380a119d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c95c6f70291caf1e55973c9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "ebac69153ee99bdeac4187114c3873dc576c6e901e6824e99e7f8f5400290526",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": false
+          },
+          "notes": "Checked against art. 10(1)-(6), 4a(1), 2(2), 2(13), 16(a), 111(2), 113(c) and Annex I/III. The exception relationship to the art. 10(2) and art. 10(3) records is correct; their current digests were computed with scripts/legal-review.py proposition_digest at the base commit. Attested non-blind: the member is listed in the prepared response's knownReviewExposure.",
+          "dependencyDigests": {
+            "lk-cdaeb6f4-2a51-4a61-bc7d-521946c9dd08": "4914885ba6a8a1965959d0095ea6124027fcbceef46a22b868e3c33c7029e997",
+            "lk-6c5dc037-b705-427f-8f03-b11022e533e9": "823fe4d6ad0f296b8372dbd86d2cf4a0fe80c73a507a93028fdc1e3b10398cca"
+          }
+        },
+        {
+          "propositionId": "lk-33dc535b-f958-4ccc-a8f2-4c1460202898",
+          "inputSha256": "4155e64221285fe5085be66d2ca03136363d4d30f7d226db9496a90b3493a635",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3584ce917fd06725bb032aae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d2d279a1ace58a9a1f4728e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ec2b25be323a5c69b79e1f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "4155e64221285fe5085be66d2ca03136363d4d30f7d226db9496a90b3493a635",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": false
+          },
+          "notes": "Art. 9(8) read in context of art. 9(1)-(10), 2(2), 2(8), 2(13), 16(a), 111(2) and 113(c). Actor (provider via art. 16(a)), action, timing, scope limitations and dates are correct. No duplicate ACTIVE record found. Attested non-blind: the member is listed in the prepared response's knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-3c7f54e5-29ba-4d4e-8608-1b78ec404371",
+          "inputSha256": "98edfd14f1929e83347602d5ece6685723cb00a6c3a3c66cdceb3d64e1fdf78e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Art. 17(3) lets providers subject to sectoral Union quality-management obligations include the art. 17(1) aspects in that system, and art. 17(4) deems the obligation fulfilled (except art. 17(1)(g), (h) and (i)) for financial institutions that meet their financial-services governance rules. Neither is recorded; neither is likely to matter for a construction company.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 17(3) and art. 17(4) as exceptions or limitations with quotations from p-accce67ba9f052c8780ac4f1 or the art. 17 passage."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1aaf89203c2be396e0ded12f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f07ed3fdc290e2c8ed5ad87b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-accce67ba9f052c8780ac4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "98edfd14f1929e83347602d5ece6685723cb00a6c3a3c66cdceb3d64e1fdf78e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": false
+          },
+          "notes": "Art. 17(1) read in full (points a-m) with art. 16(c), 2(2), 2(13), 111(2) and 113(c); the rule, scope and dates are correct. Art. 17(2) proportionality is the separate record lk-8b8b2f3b-c3a2-4719-8be3-3fb26d3ff2b0, not a duplicate. Attested non-blind: the member is listed in the prepared response's knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-43d1c2f8-674e-4b72-999b-bc955423dce0",
+          "inputSha256": "83f164e1283d6f9d580d5fc7b9391439d4bcff01ecddc88533219f5791bbb87d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Art. 19(2) provides that providers that are financial institutions keep the logs as part of the documentation kept under financial-services law; this alternative is not recorded. Not relevant to a construction company.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 19(2) as an exception or limitation."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e1d4c65904881baeaa2683e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4cfa1daa6fa530628ca47eb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea07c7ee4295aafeca91bfb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "83f164e1283d6f9d580d5fc7b9391439d4bcff01ecddc88533219f5791bbb87d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": true
+          },
+          "notes": "Art. 19(1) read with art. 12(1), 16(e), 2(2), 2(13), 111(2) and 113(c): keeping duty for logs under the provider's control, at least six months appropriate to the intended purpose unless Union or national law (in particular data-protection law) provides otherwise. Correct; dates and scope correct. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-58fc3037-dff6-4e9a-b62b-33bb70e90b1c",
+          "inputSha256": "43953dd64faae9d5d7160ebd1aa16d3511a27ac5867dd61f96db60cdc103a1f2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3bc31c3def1d257afeaf7bcd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7ba3d47d672815bd23ab72c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6932832199de00227f990e5a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "43953dd64faae9d5d7160ebd1aa16d3511a27ac5867dd61f96db60cdc103a1f2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": true
+          },
+          "notes": "Art. 14(1) read with art. 14(2)-(5), 16(a), 2(2), 2(13), 111(2) and 113(c). Design-for-oversight rule, actor, scope and dates are correct. Art. 14(4)(d)-(e) and 14(5) have separate records (lk-ee4e19a5-f825-4235-ad51-65e974d3039a, lk-33e253fc-cbd0-4af6-9aa4-c5178a805c80); no duplicate."
+        },
+        {
+          "propositionId": "lk-6ce202fb-cc1a-4c7b-8e9f-61dcf35c16f0",
+          "inputSha256": "5c7ef7005f44fd1f0690df389ba21b507d313e82dfaa8d651bff06978ff9d9f9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb2bbbc00ded8eca79a25f1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bc4777ca9ec8fd289f150cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3bc31c3def1d257afeaf7bcd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7ba3d47d672815bd23ab72c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-82ba88da3531e9da3a7030a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c31354c79407ae58bee5cbb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1aaf89203c2be396e0ded12f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "5c7ef7005f44fd1f0690df389ba21b507d313e82dfaa8d651bff06978ff9d9f9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": true
+          },
+          "notes": "Checked against art. 13(2)-(3)(d), 14, 16(a), 2(2), 2(13), 111(2), 113(c) and Annex I/III. Atomic successor of the split record; rule, actor, scope and dates correct. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-8b8b2f3b-c3a2-4719-8be3-3fb26d3ff2b0",
+          "inputSha256": "54d093e6dcaab5da3cd97a5d039694e098bc98b4711cb4746cd0d9aade9dec47",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f07ed3fdc290e2c8ed5ad87b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-accce67ba9f052c8780ac4f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1d4c65904881baeaa2683e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "54d093e6dcaab5da3cd97a5d039694e098bc98b4711cb4746cd0d9aade9dec47",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": false
+          },
+          "notes": "Art. 17(2) as replaced by M1 read with art. 17(1), (3), (4), 2(2), 2(13), 111(2) and 113(c): proportionate implementation, in particular for SMEs incl. start-ups and small mid-caps, without lowering the required rigour and protection. Correct; dates and scope correct. Attested non-blind: the member is listed in the prepared response's knownReviewExposure."
+        },
+        {
+          "propositionId": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+          "inputSha256": "632a5951e95f97fe54f36e18b0e6c983064b480d6927074de5c13891319abf63",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "applicationFrom is KNOWN 2026-07-01, which is only the date of the archived consolidated version; the note itself says the rule may have applied earlier (the combined statement exists since the original Annex IV and the current wording rests on M12, Regulation (EU) 2016/918). A KNOWN value suggests a start date that the archive does not establish.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e8",
+                "e9"
+              ],
+              "rootCause": "OTHER",
+              "proposedCorrection": "Set applicationFrom to UNKNOWN with the same note, or model the archived version as an interval with boundaryKind HISTORICAL_VERSION."
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Art. 29(3) with Annex II part 5 (M37, applicable from 1 July 2026) provides that ready-mixed cement and concrete in the wet state, offered to the public without packaging, are accompanied by a copy of the label elements of art. 17 instead of a label. This construction-relevant delivery mode is not mentioned, although the record frames the statement as appearing 'on the label'.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition or limitation citing art. 29(3) and Annex II part 5 for unpackaged wet cement and concrete supplied to the public."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-258151f0bea1dd32bd5e8320",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2b3ae4700b06d86d9453d8a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dc5fee5e8938c8fafc83f917",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0f41771cba642cd320a7318",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e8b133d626665d0406ae3b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61cd2a31e9b52b3136954791",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6cae4502e68066d33c1d5a58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2badf32b04757d45c65b3390",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7a0d20632333fecef5936a43",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eaaa084eba524abb879fbe98",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6da3914aba2e8f2ef022249",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe7d606871564549a6b095a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be0633f716eaf9637aada202",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-245c0898b0b47fbb345ce186",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6d19ee175f54fe6a7e9e417",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-405a94abb1020db31e984abe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85de53858830bd1745a1ecdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ae08652bf14fa74f23b7ef7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3511dbd00ad5bf8f8be37f67",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c859798c1e2c414a4bada513",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c106d4462bde3b3b7daf2d45",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a2526581a2cfc5e15500786a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af061e7486246415e5db77f0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of amending Regulations (EU) 2016/918 and 2024/2865 (only the Dutch EUR-Lex consolidated text of 1 July 2026 is archived).",
+            "Application/entry-into-force clause of Regulation (EU) 2016/918 (M12): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "632a5951e95f97fe54f36e18b0e6c983064b480d6927074de5c13891319abf63",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP applies in Belgium; a Belgian construction company is a supplier when it places hazardous substances or mixtures on the market, and as a user it receives labels and safety data sheets carrying this statement for products such as cement, mortar and cleaning agents.",
+            "blind": true
+          },
+          "notes": "Annex IV part 1 row, Annex I tables 3.2.5 and 3.3.5 (note 1), art. 2(26), 4(4), 17, 22, 28, 29 and Annex I 1.5.1-1.5.2.5 read in the archived consolidated text of 1 July 2026 (incl. M37 and the transitional art. 61(7)); Regulation (EU) 2025/2439 checked for the M37 application dates (art. 29 changes apply from 1 July 2026). The statement, its class/category conditions and the small-packaging exceptions are correct. The only other ACTIVE records citing this passage concern P378 and P371; no duplicate."
+        },
+        {
+          "propositionId": "lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3",
+          "inputSha256": "ee0b8d4ca5d2cde33ad55ceb49126cea722b4809aaf73fad8a1ae608077b22c4",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The record combines art. 10(1) (datasets meeting the quality criteria for systems trained with data) and art. 10(2)(b) (data-governance practices), separate paragraphs with their own scope; it also lacks the art. 2(2) exclusion of Annex I Section B systems and the art. 2(13) limitation.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Already split into lk-b6562e50-16b5-4290-ab82-115fab315151 (art. 10(1), passes in this review) and lk-cdaeb6f4-2a51-4a61-bc7d-521946c9dd08 (art. 10(2), outside this package). Keep this record as SPLIT history only.",
+              "resolutionEvidence": [
+                "p-9ec2b25be323a5c69b79e1f6",
+                "p-a531c8f2edf4c8d07fe9dfdb"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d2d279a1ace58a9a1f4728e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ec2b25be323a5c69b79e1f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e646a810cbb6185380a119d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "ee0b8d4ca5d2cde33ad55ceb49126cea722b4809aaf73fad8a1ae608077b22c4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": false
+          },
+          "notes": "Retained split original (lifecycle SPLIT); not to be used as an active rule. Attested non-blind: the member is listed in the prepared response's knownReviewExposure.",
+          "successorIds": [
+            "lk-b6562e50-16b5-4290-ab82-115fab315151",
+            "lk-cdaeb6f4-2a51-4a61-bc7d-521946c9dd08"
+          ]
+        },
+        {
+          "propositionId": "lk-b6562e50-16b5-4290-ab82-115fab315151",
+          "inputSha256": "3d557866dae796e1fb38760de3d6313fe52e83ed3df1ae8d9e1e1b3804a38e96",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d2d279a1ace58a9a1f4728e4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ec2b25be323a5c69b79e1f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1e646a810cbb6185380a119d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-82ba88da3531e9da3a7030a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c31354c79407ae58bee5cbb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1aaf89203c2be396e0ded12f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6f60ca74e8f210cb43997ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 (only the Dutch EUR-Lex consolidated text of 27 July 2026, stated as not legally binding, is archived).",
+            "Commission delegated acts under art. 2(13) of Regulation (EU) 2024/1689 (due by 2 August 2027): not archived, none known."
+          ],
+          "attestation": {
+            "propositionSha256": "3d557866dae796e1fb38760de3d6313fe52e83ed3df1ae8d9e1e1b3804a38e96",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The AI Act applies in Belgium; a Belgian construction company is bound only where it is the provider of a high-risk AI system (for example an Annex III point 4 recruitment or staff-management system it develops and puts into service), which the record correctly does not presume.",
+            "blind": true
+          },
+          "notes": "Art. 10(1) as replaced by M1 read with art. 10(2)-(6), 4a(1), 16(a), 2(2), 2(13), 111(2) and 113(c). Condition (training with data), quality-criteria cross-reference, actor, scope and dates correct. No duplicate ACTIVE record found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at d2df53afb6fead07ef2df400852e67676921ab30",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 15.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at d2df53afb6fead07ef2df400852e67676921ab30",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.9
+        }
+      ],
+      "notes": "Blind attestation false for the six members in knownReviewExposure; true for the others, whose own text shows no earlier review conclusion. All sources read locally from an exported copy of origin/main at the base commit; no source requests were sent."
+    }
+  },
+  "baseCommit": "d2df53afb6fead07ef2df400852e67676921ab30",
+  "createdAt": "2026-12-26T17:59:25Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
