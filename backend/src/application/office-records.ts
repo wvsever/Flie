@@ -2,13 +2,26 @@
  * The office's registers about workers: sick-pay certificates (ADR 0141), yearly leave (BC71,
  * ADR 0142), trainings (BC74, ADR 0143), apprentices (BC75, ADR 0144) and, encrypted (ADR 0153),
  * flexi-jobs, student contracts, written requests (BC89 to BC91, ADRs 0154 to 0156) and the RVA's
- * numbers for bad-weather notices (BC6, ADR 0091). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
+ * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202),
+ * and people at a company (ADR 0203). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
  * changed; a record can still be removed. The browser chooses a record's id, so a repeated request
  * returns the same one, and a change names the version read.
  */
 import type { LocalDate } from '../domain/dates';
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import { readApprentice, type Apprentice } from '../domain/apprentices';
+import {
+  readCompanyContact,
+  readWorkingPartner,
+  type CompanyContact,
+  type WorkingPartner,
+} from '../domain/employer-people';
+import {
+  readDimonaReference,
+  readPermitRenewal,
+  type DimonaReference,
+  type PermitRenewal,
+} from '../domain/engagement-papers';
 import { readFlexiJob, type FlexiJob } from '../domain/flexi-jobs';
 import { isLeaveYear, readLeaveAllowance, type LeaveAllowance } from '../domain/leave-allowances';
 import { isUuid, sameFields, type Body, type ReadFields } from '../domain/office-records';
@@ -63,12 +76,20 @@ export interface Register<F> {
     | 'flexiJobs'
     | 'studentContracts'
     | 'workerRequests'
-    | 'weatherAbsences';
+    | 'weatherAbsences'
+    | 'dimonaReferences'
+    | 'permitRenewals'
+    | 'workingPartners'
+    | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
   /** The workers a record names, and in which field. */
   workers(fields: F): readonly { readonly field: string; readonly ids: readonly string[] }[];
   /** The engagement a record is about: the worker's own, with the company itself. */
   engagement?(fields: F): { readonly workerId: string; readonly engagementId: string };
+  /** Whether that engagement may be with another company too. */
+  readonly anyEmployer?: true;
+  /** The company a record is about; an archived one takes no new record and no change. */
+  employer?(fields: F): string;
   /** Whether two records are about the same thing, where the table itself can't tell. */
   readonly same?: (a: F, b: F) => boolean;
   /** Whether each reading is audited. */
@@ -133,6 +154,33 @@ export const NOTICE_NUMBER_REGISTER: Register<WeatherNoticeNumber> = {
   same: sameNotice,
 };
 
+export const DIMONA_REGISTER: Register<DimonaReference> = {
+  choice: 'dimonaReferences',
+  read: readDimonaReference,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+  anyEmployer: true,
+};
+export const PERMIT_RENEWAL_REGISTER: Register<PermitRenewal> = {
+  choice: 'permitRenewals',
+  read: readPermitRenewal,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+  anyEmployer: true,
+};
+export const WORKING_PARTNER_REGISTER: Register<WorkingPartner> = {
+  choice: 'workingPartners',
+  read: readWorkingPartner,
+  workers: () => [],
+  employer: ({ employerId }) => employerId,
+};
+export const COMPANY_CONTACT_REGISTER: Register<CompanyContact> = {
+  choice: 'companyContacts',
+  read: readCompanyContact,
+  workers: () => [],
+  employer: ({ employerId }) => employerId,
+};
+
 export interface OfficeRecordDeps<F> extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly records: OfficeRecordStore<F>;
 }
@@ -181,18 +229,26 @@ async function checked<F>(
   const refused = register.refuse?.(read.fields, choices, day) ?? null;
   if (refused !== null) return fail({ kind: 'invalid', field: refused[0], reason: refused[1] });
   const named = register.workers(read.fields);
-  const { workers } = await deps.store.crewRecords([...new Set(named.flatMap(({ ids }) => ids))]);
-  const known = new Set(workers.filter((worker) => !worker.erased).map((worker) => worker.id));
-  for (const { field, ids } of named)
-    if (ids.some((id) => !known.has(id)))
-      return fail({ kind: 'invalid', field, reason: 'unknown' });
+  if (named.length > 0) {
+    const { workers } = await deps.store.crewRecords([...new Set(named.flatMap(({ ids }) => ids))]);
+    const known = new Set(workers.filter((worker) => !worker.erased).map((worker) => worker.id));
+    for (const { field, ids } of named)
+      if (ids.some((id) => !known.has(id)))
+        return fail({ kind: 'invalid', field, reason: 'unknown' });
+  }
+  const company = register.employer?.(read.fields);
+  if (company !== undefined && (await deps.store.getEmployer(company))?.state !== 'active')
+    return fail({ kind: 'invalid', field: 'employerId', reason: 'unknown' });
   const about = register.engagement?.(read.fields);
   if (about !== undefined) {
     const engagement = await deps.store.getEngagement(about.engagementId);
     if (engagement?.workerId !== about.workerId)
       return fail({ kind: 'invalid', field: 'engagementId', reason: 'unknown' });
     // An agency or another contractor makes its own contracts.
-    if ((await deps.store.getEmployer(engagement.employerId))?.ownCompany !== true)
+    if (
+      register.anyEmployer !== true &&
+      (await deps.store.getEmployer(engagement.employerId))?.ownCompany !== true
+    )
       return fail({ kind: 'invalid', field: 'engagementId', reason: 'other-employer' });
   }
   return ok(read.fields);

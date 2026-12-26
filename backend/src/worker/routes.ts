@@ -323,6 +323,22 @@ export type RouteId =
   | 'studentContract.update'
   | 'studentContract.remove'
   | 'studentContract.hours'
+  | 'dimonaReferences.list'
+  | 'dimonaReferences.add'
+  | 'dimonaReference.update'
+  | 'dimonaReference.remove'
+  | 'permitRenewals.list'
+  | 'permitRenewals.add'
+  | 'permitRenewal.update'
+  | 'permitRenewal.remove'
+  | 'workingPartners.list'
+  | 'workingPartners.add'
+  | 'workingPartner.update'
+  | 'workingPartner.remove'
+  | 'companyContacts.list'
+  | 'companyContacts.add'
+  | 'companyContact.update'
+  | 'companyContact.remove'
   | 'workerRequests.list'
   | 'workerRequests.add'
   | 'workerRequests.due'
@@ -1347,6 +1363,38 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'studentContract.update', DELETE: 'studentContract.remove' },
   },
   { path: '/student-contracts/:id/hours', methods: { GET: 'studentContract.hours' } },
+  {
+    path: '/dimona-references',
+    methods: { GET: 'dimonaReferences.list', POST: 'dimonaReferences.add' },
+  },
+  {
+    path: '/dimona-references/:id',
+    methods: { PUT: 'dimonaReference.update', DELETE: 'dimonaReference.remove' },
+  },
+  {
+    path: '/permit-renewals',
+    methods: { GET: 'permitRenewals.list', POST: 'permitRenewals.add' },
+  },
+  {
+    path: '/permit-renewals/:id',
+    methods: { PUT: 'permitRenewal.update', DELETE: 'permitRenewal.remove' },
+  },
+  {
+    path: '/working-partners',
+    methods: { GET: 'workingPartners.list', POST: 'workingPartners.add' },
+  },
+  {
+    path: '/working-partners/:id',
+    methods: { PUT: 'workingPartner.update', DELETE: 'workingPartner.remove' },
+  },
+  {
+    path: '/company-contacts',
+    methods: { GET: 'companyContacts.list', POST: 'companyContacts.add' },
+  },
+  {
+    path: '/company-contacts/:id',
+    methods: { PUT: 'companyContact.update', DELETE: 'companyContact.remove' },
+  },
   {
     path: '/worker-requests',
     methods: { GET: 'workerRequests.list', POST: 'workerRequests.add' },

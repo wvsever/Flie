@@ -84,6 +84,7 @@ export const KIND_IDS = [
   'invoices',
   'installed-devices',
   'counterparties',
+  'company-people',
   'bankruptcies',
   'renovation-loans',
   'payment-holds',
@@ -184,6 +185,22 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'schriftelijke vraag over tijdskrediet, voorspelbaarder werk of de redenen van een ontslag: dag, groepsgrootte en dag van het antwoord, zonder motief of reden (versleuteld)',
           fr: 'demande écrite sur le crédit-temps, un travail plus prévisible ou les motifs d’un licenciement : jour, taille de l’entreprise et jour de la réponse, sans motif ni raison (chiffré)',
           en: 'written request about time credit, more predictable work or the reasons of a dismissal: day, size group and day of the answer, without motive or reason (encrypted)',
+        },
+      },
+      {
+        when: 'choice.dimonaReferences',
+        data: {
+          nl: 'kenmerk en dag van de Dimona-aangifte (versleuteld)',
+          fr: 'référence et jour de la déclaration Dimona (chiffré)',
+          en: 'reference and day of the Dimona declaration (encrypted)',
+        },
+      },
+      {
+        when: 'choice.permitRenewals',
+        data: {
+          nl: 'dag waarop de verlenging van een arbeidsvergunning is gevraagd en laatste dag van een tijdelijk document (versleuteld)',
+          fr: 'jour de la demande de renouvellement d’un permis de travail et dernier jour d’un document temporaire (chiffré)',
+          en: 'day the renewal of a work permit was asked for and last day of a temporary paper (encrypted)',
         },
       },
     ],
@@ -930,6 +947,26 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  'company-people': {
+    name: {
+      nl: 'Mensen bij een bedrijf',
+      fr: 'Personnes au sein d’une entreprise',
+      en: 'People at a company',
+    },
+    data: {
+      nl: 'Werkende vennoten en helpers: naam, rol, begin, einde en dag van inschrijving in de KBO; contactpersonen: naam, functie, telefoon en e-mail; alles versleuteld',
+      fr: 'Associés actifs et aidants : nom, rôle, début, fin et jour d’inscription à la BCE ; personnes de contact : nom, fonction, téléphone et e-mail ; le tout chiffré',
+      en: 'Working partners and helpers: name, role, start, end and day of registration in the KBO; contact persons: name, role, phone and e-mail; all encrypted',
+    },
+    purpose: {
+      nl: 'Nakijken of wie meewerkt is ingeschreven, en weten wie te bereiken is',
+      fr: 'Vérifier que les personnes qui collaborent sont inscrites, et savoir qui joindre',
+      en: 'Checking that whoever works along is registered, and knowing whom to reach',
+    },
+    groups: ['traders', 'office'],
+    when: ['choice.workingPartners', 'choice.companyContacts'],
+    periods: [ENDED],
+  },
   bankruptcies: {
     name: {
       nl: 'Dossiers bij een faillissement',
@@ -1373,6 +1410,26 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Schriftelijke vragen van werknemers',
     fr: 'Demandes écrites des travailleurs',
     en: 'Written requests of workers',
+  },
+  'choice.dimonaReferences': {
+    nl: 'Kenmerk van de Dimona-aangifte',
+    fr: 'Référence de la déclaration Dimona',
+    en: 'Reference of the Dimona declaration',
+  },
+  'choice.permitRenewals': {
+    nl: 'Verlenging van arbeidsvergunningen',
+    fr: 'Renouvellement des permis de travail',
+    en: 'Renewal of work permits',
+  },
+  'choice.workingPartners': {
+    nl: 'Werkende vennoten en helpers',
+    fr: 'Associés actifs et aidants',
+    en: 'Working partners and helpers',
+  },
+  'choice.companyContacts': {
+    nl: 'Contactpersonen bij andere bedrijven',
+    fr: 'Personnes de contact d’autres entreprises',
+    en: 'Contact persons at other companies',
   },
   'choice.signRounds': {
     nl: 'Verantwoordelijke, controlerondes en oproepen over signalisatie',

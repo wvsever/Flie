@@ -11600,6 +11600,98 @@ export const pagesNl: PageMessages = {
   'choices.workerRequests.law':
     'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
   'choices.workerRequests.link': 'Open de schriftelijke vragen',
+  'ready.code.dimona-missing':
+    'geen Dimona-kenmerk genoteerd. Dit zegt niet dat de aangifte ontbreekt: kijk ze na en noteer het kenmerk in het dossier. De aangifte moet er zijn ten laatste wanneer het werk begint (koninklijk besluit van 5 november 2002, art. 8).',
+  'ready.code.work-permit-ended':
+    'de arbeidsvergunning in het dossier liep af op {date} en er is geen later document genoteerd. Vraag of er een nieuwe is, en vul die in het dossier in.',
+  'ready.permit.asked': 'De verlenging is gevraagd op {date}.',
+  'officeRecords.error.phone':
+    'Dit telefoonnummer klopt niet. Gebruik cijfers en spaties, met een plus vooraan voor een ander land.',
+  'officeRecords.error.email': 'Dit e-mailadres klopt niet.',
+  'officeRecords.error.length': 'Een tekst is te lang.',
+  'peoplePapers.none': 'Nog niets genoteerd.',
+  'peoplePapers.partners': 'Werkende vennoten en helpers',
+  'peoplePapers.partners.add': 'Een vennoot of helper toevoegen',
+  'peoplePapers.contacts': 'Contactpersonen',
+  'peoplePapers.contacts.add': 'Een contactpersoon toevoegen',
+  'peoplePapers.renewal': 'Verlenging van de arbeidsvergunning',
+  'peoplePapers.renewal.add': 'Verlenging noteren',
+  'peoplePapers.renewal.asked': 'Gevraagd op {date}',
+  'peoplePapers.renewal.noPaper': 'geen tijdelijk document genoteerd',
+  'peoplePapers.renewal.until': 'tijdelijk document tot en met {date}',
+  'peoplePapers.renewal.ended':
+    'Het tijdelijke document is afgelopen. Vraag naar de beslissing en vul de nieuwe vergunning in.',
+  'peoplePapers.dimona': 'Dimona-aangifte',
+  'peoplePapers.dimona.add': 'Dimona-kenmerk noteren',
+  'peoplePapers.dimona.noDay': 'geen dag van de aangifte genoteerd',
+  'peoplePapers.dimona.on': 'aangegeven op {date}',
+  'peoplePapers.dimona.late':
+    'De aangifte is van na het begin van deze tewerkstelling ({date}). Vraag je sociaal secretariaat of dit klopt.',
+  'peoplePapers.role.partner': 'Werkende vennoot',
+  'peoplePapers.role.helper': 'Zelfstandige helper',
+  'peoplePapers.partner.startsOn': 'begonnen op {date}',
+  'peoplePapers.partner.registeredOn': 'ingeschreven op {date}',
+  'peoplePapers.partner.endsOn': 'gestopt op {date}',
+  'peoplePapers.partner.not-registered':
+    'Geen dag van inschrijving in de KBO genoteerd. Wie meewerkt aan werken in onroerende staat, wordt ingeschreven voor hij of zij begint (koninklijk besluit nr. 38, art. 23bis/1 en 23bis/2). Een partner die alleen als meewerkende echtgenoot helpt, valt daar niet onder.',
+  'peoplePapers.partner.registered-late':
+    'Ingeschreven na het begin. De inschrijving moet er zijn voor de activiteit start.',
+  'peoplePapers.partner.report-end':
+    'Meld het einde in de KBO, ten laatste op {date} (binnen vijftien dagen).',
+  'peoplePapers.contact.forPosting': 'verbindingspersoon voor gedetacheerden',
+  'peoplePapers.liaison':
+    'Dit bedrijf detacheert iemand naar België, en er is geen verbindingspersoon genoteerd. Een werkgever die detacheert, duidt die aan voor het werk begint (wet van 5 maart 2002, art. 7/2). Vraag wie het is.',
+  'peoplePapers.field.reference': 'Dimona-kenmerk',
+  'peoplePapers.field.declaredOn': 'Dag van de aangifte',
+  'peoplePapers.field.askedOn': 'Dag waarop de verlenging is gevraagd',
+  'peoplePapers.field.temporaryUntil': 'Laatste dag van het tijdelijke document',
+  'peoplePapers.field.name': 'Naam',
+  'peoplePapers.field.role': 'Rol',
+  'peoplePapers.field.startsOn': 'Begin van de activiteit',
+  'peoplePapers.field.registeredOn': 'Dag van inschrijving in de KBO',
+  'peoplePapers.field.endsOn': 'Einde van de activiteit',
+  'peoplePapers.field.task': 'Functie',
+  'peoplePapers.field.phone': 'Telefoon',
+  'peoplePapers.field.email': 'E-mail',
+  'peoplePapers.field.forPosting': 'Is de verbindingspersoon voor gedetacheerde werknemers',
+  'peoplePapers.hint.temporaryUntil':
+    'Alleen als de overheid een document gaf voor de tijd tot de beslissing.',
+  'peoplePapers.hint.registeredOn': 'Zoals het bedrijf het toont. Noteer geen rijksregisternummer.',
+  'choices.dimonaReferences.title': 'Kenmerk van de Dimona-aangifte',
+  'choices.dimonaReferences.question':
+    'Wil je per tewerkstelling het kenmerk van de Dimona-aangifte noteren, en zien voor wie het ontbreekt?',
+  'choices.dimonaReferences.on': 'Ja, per tewerkstelling',
+  'choices.dimonaReferences.what':
+    'Het kenmerk en de dag van de aangifte. Versleuteld bewaard en altijd te verwijderen. Alleen beheerders zien het. Flie doet zelf geen aangifte.',
+  'choices.dimonaReferences.law':
+    'De aangifte gebeurt ten laatste wanneer het werk begint (koninklijk besluit van 5 november 2002, art. 8). Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.dimonaReferences.link': 'Open het dossier',
+  'choices.permitRenewals.title': 'Verlenging van arbeidsvergunningen',
+  'choices.permitRenewals.question':
+    'Wil je noteren wanneer de verlenging van een arbeidsvergunning is gevraagd, en gewaarschuwd worden als een vergunning is afgelopen?',
+  'choices.permitRenewals.on': 'Ja, per vergunning',
+  'choices.permitRenewals.what':
+    'De dag van de aanvraag en de laatste dag van een tijdelijk document. Versleuteld bewaard en altijd te verwijderen. Geen nationaliteit, reden of kopie. De vergunning zelf en haar einddag blijven bij de documenten in het dossier.',
+  'choices.permitRenewals.law':
+    'In Vlaanderen en Wallonië vraag je de verlenging ten laatste twee maanden voor het einde. Voor Brussel vond Flie geen termijn. Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.permitRenewals.link': 'Open het dossier',
+  'choices.workingPartners.title': 'Werkende vennoten en helpers',
+  'choices.workingPartners.question':
+    'Wil je per bedrijf noteren welke vennoten en helpers meewerken, en of ze in de KBO zijn ingeschreven?',
+  'choices.workingPartners.on': 'Ja, per bedrijf',
+  'choices.workingPartners.what':
+    'Naam, rol, begin, einde en de dag van inschrijving. Versleuteld bewaard en altijd te verwijderen. Geen rijksregisternummer en geen aandelen. Alleen beheerders zien het.',
+  'choices.workingPartners.law':
+    'Sinds 1 juli 2024 worden ze ingeschreven voor ze beginnen, en wordt het einde binnen vijftien dagen gemeld (koninklijk besluit nr. 38, art. 23bis/1 en 23bis/2). Flie schrijft niemand in en houdt niets tegen.',
+  'choices.workingPartners.link': 'Open het dossier',
+  'choices.companyContacts.title': 'Contactpersonen bij andere bedrijven',
+  'choices.companyContacts.question': 'Wil je per onderaannemer noteren wie je kunt bereiken?',
+  'choices.companyContacts.on': 'Ja, per bedrijf',
+  'choices.companyContacts.what':
+    'Naam, functie, telefoon, e-mail en of het de verbindingspersoon voor gedetacheerden is. Versleuteld bewaard en altijd te verwijderen. Alleen beheerders zien het.',
+  'choices.companyContacts.law':
+    'Een werkgever die naar België detacheert, duidt voor het werk begint een verbindingspersoon aan (wet van 5 maart 2002, art. 7/2). Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.companyContacts.link': 'Open het dossier',
   'contract.fact.urgentRepair':
     'Dringende herstelling of dringend onderhoud waarvoor de klant u liet komen',
   'contract.hint.urgentRepair':

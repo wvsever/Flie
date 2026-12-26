@@ -11405,6 +11405,98 @@ export const pagesEn = {
   'choices.workerRequests.law':
     'Time credit, more predictable work and the reasons of a dismissal each have their own answer day (national agreements nos. 103 and 109; Act of 7 October 2022).',
   'choices.workerRequests.link': 'Open the written requests',
+  'ready.code.dimona-missing':
+    'no Dimona reference recorded. This does not mean the declaration is missing: check it and record the reference in the dossier. It must be made at the latest when the work starts (royal decree of 5 November 2002, art. 8).',
+  'ready.code.work-permit-ended':
+    'the work permit in the dossier ended on {date} and no later paper is recorded. Ask whether there is a new one, and record it in the dossier.',
+  'ready.permit.asked': 'The renewal was asked for on {date}.',
+  'officeRecords.error.phone':
+    'This phone number is not right. Use digits and spaces, with a plus in front for another country.',
+  'officeRecords.error.email': 'This e-mail address is not right.',
+  'officeRecords.error.length': 'A text is too long.',
+  'peoplePapers.none': 'Nothing recorded yet.',
+  'peoplePapers.partners': 'Working partners and helpers',
+  'peoplePapers.partners.add': 'Add a partner or helper',
+  'peoplePapers.contacts': 'Contact persons',
+  'peoplePapers.contacts.add': 'Add a contact person',
+  'peoplePapers.renewal': 'Renewal of the work permit',
+  'peoplePapers.renewal.add': 'Record the renewal',
+  'peoplePapers.renewal.asked': 'Asked for on {date}',
+  'peoplePapers.renewal.noPaper': 'no temporary paper recorded',
+  'peoplePapers.renewal.until': 'temporary paper up to and including {date}',
+  'peoplePapers.renewal.ended':
+    'The temporary paper has ended. Ask for the decision and record the new permit.',
+  'peoplePapers.dimona': 'Dimona declaration',
+  'peoplePapers.dimona.add': 'Record the Dimona reference',
+  'peoplePapers.dimona.noDay': 'no day of the declaration recorded',
+  'peoplePapers.dimona.on': 'declared on {date}',
+  'peoplePapers.dimona.late':
+    'The declaration is from after the start of this engagement ({date}). Ask your payroll office whether this is right.',
+  'peoplePapers.role.partner': 'Working partner',
+  'peoplePapers.role.helper': 'Self-employed helper',
+  'peoplePapers.partner.startsOn': 'started on {date}',
+  'peoplePapers.partner.registeredOn': 'registered on {date}',
+  'peoplePapers.partner.endsOn': 'ended on {date}',
+  'peoplePapers.partner.not-registered':
+    'No day of registration in the KBO recorded. Whoever works along on construction work is registered before starting (royal decree no. 38, arts. 23bis/1 and 23bis/2). An assisting spouse is not covered.',
+  'peoplePapers.partner.registered-late':
+    'Registered after the start. The registration comes before the activity starts.',
+  'peoplePapers.partner.report-end':
+    'Report the end in the KBO, by {date} at the latest (within fifteen days).',
+  'peoplePapers.contact.forPosting': 'liaison person for posted workers',
+  'peoplePapers.liaison':
+    'This company posts somebody to Belgium, and no liaison person is recorded. An employer who posts workers names one before the work starts (Act of 5 March 2002, art. 7/2). Ask who it is.',
+  'peoplePapers.field.reference': 'Dimona reference',
+  'peoplePapers.field.declaredOn': 'Day of the declaration',
+  'peoplePapers.field.askedOn': 'Day the renewal was asked for',
+  'peoplePapers.field.temporaryUntil': 'Last day of the temporary paper',
+  'peoplePapers.field.name': 'Name',
+  'peoplePapers.field.role': 'Role',
+  'peoplePapers.field.startsOn': 'Start of the activity',
+  'peoplePapers.field.registeredOn': 'Day of registration in the KBO',
+  'peoplePapers.field.endsOn': 'End of the activity',
+  'peoplePapers.field.task': 'Role',
+  'peoplePapers.field.phone': 'Phone',
+  'peoplePapers.field.email': 'E-mail',
+  'peoplePapers.field.forPosting': 'Is the liaison person for posted workers',
+  'peoplePapers.hint.temporaryUntil':
+    'Only if the authority gave a paper for the time until its decision.',
+  'peoplePapers.hint.registeredOn': 'As the company shows it. Do not record a national number.',
+  'choices.dimonaReferences.title': 'Reference of the Dimona declaration',
+  'choices.dimonaReferences.question':
+    'Do you want to record the reference of the Dimona declaration per engagement, and see for whom it is missing?',
+  'choices.dimonaReferences.on': 'Yes, per engagement',
+  'choices.dimonaReferences.what':
+    'The reference and the day of the declaration. Stored encrypted and always removable. Only administrators see it. Flie makes no declaration itself.',
+  'choices.dimonaReferences.law':
+    'The declaration is made at the latest when the work starts (royal decree of 5 November 2002, art. 8). Flie only warns and blocks nothing.',
+  'choices.dimonaReferences.link': 'Open the dossier',
+  'choices.permitRenewals.title': 'Renewal of work permits',
+  'choices.permitRenewals.question':
+    'Do you want to record when the renewal of a work permit was asked for, and be warned when a permit has ended?',
+  'choices.permitRenewals.on': 'Yes, per permit',
+  'choices.permitRenewals.what':
+    'The day of the request and the last day of a temporary paper. Stored encrypted and always removable. No nationality, reason or copy. The permit itself and its last day stay with the documents in the dossier.',
+  'choices.permitRenewals.law':
+    'In Flanders and Wallonia the renewal is asked for at the latest two months before the end. Flie found no term for Brussels. Flie only warns and blocks nothing.',
+  'choices.permitRenewals.link': 'Open the dossier',
+  'choices.workingPartners.title': 'Working partners and helpers',
+  'choices.workingPartners.question':
+    'Do you want to record per company which partners and helpers work along, and whether they are registered in the KBO?',
+  'choices.workingPartners.on': 'Yes, per company',
+  'choices.workingPartners.what':
+    'Name, role, start, end and the day of registration. Stored encrypted and always removable. No national number and no shares. Only administrators see it.',
+  'choices.workingPartners.law':
+    'Since 1 July 2024 they are registered before they start, and the end is reported within fifteen days (royal decree no. 38, arts. 23bis/1 and 23bis/2). Flie registers nobody and blocks nothing.',
+  'choices.workingPartners.link': 'Open the dossier',
+  'choices.companyContacts.title': 'Contact persons at other companies',
+  'choices.companyContacts.question': 'Do you want to record per subcontractor whom you can reach?',
+  'choices.companyContacts.on': 'Yes, per company',
+  'choices.companyContacts.what':
+    'Name, role, phone, e-mail and whether this is the liaison person for posted workers. Stored encrypted and always removable. Only administrators see it.',
+  'choices.companyContacts.law':
+    'An employer who posts workers to Belgium names a liaison person before the work starts (Act of 5 March 2002, art. 7/2). Flie only warns and blocks nothing.',
+  'choices.companyContacts.link': 'Open the dossier',
   'contract.fact.urgentRepair': 'Urgent repair or maintenance the customer called you for',
   'contract.hint.urgentRepair':
     'For such work there is no right of withdrawal (Economic Law Code, art. VI.73, 8°). The right stays for other work from the same visit, and for goods other than the parts needed. Flie does not judge what is urgent.',

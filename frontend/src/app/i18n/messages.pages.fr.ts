@@ -11709,6 +11709,100 @@ export const pagesFr: PageMessages = {
   'choices.workerRequests.law':
     'Le crédit-temps, un travail plus prévisible et les motifs d’un licenciement ont chacun leur propre délai de réponse (CCT n° 103 et 109 ; loi du 7 octobre 2022).',
   'choices.workerRequests.link': 'Ouvrir les demandes écrites',
+  'ready.code.dimona-missing':
+    'aucune référence Dimona notée. Cela ne veut pas dire que la déclaration manque : vérifiez-la et notez la référence dans le dossier. Elle doit être faite au plus tard au début du travail (arrêté royal du 5 novembre 2002, art. 8).',
+  'ready.code.work-permit-ended':
+    'le permis de travail au dossier a expiré le {date} et aucun document ultérieur n’est noté. Demandez s’il y en a un nouveau et renseignez-le dans le dossier.',
+  'ready.permit.asked': 'Le renouvellement a été demandé le {date}.',
+  'officeRecords.error.phone':
+    'Ce numéro de téléphone n’est pas correct. Utilisez des chiffres et des espaces, avec un plus devant pour un autre pays.',
+  'officeRecords.error.email': 'Cette adresse e-mail n’est pas correcte.',
+  'officeRecords.error.length': 'Un texte est trop long.',
+  'peoplePapers.none': 'Rien de noté pour l’instant.',
+  'peoplePapers.partners': 'Associés actifs et aidants',
+  'peoplePapers.partners.add': 'Ajouter un associé ou un aidant',
+  'peoplePapers.contacts': 'Personnes de contact',
+  'peoplePapers.contacts.add': 'Ajouter une personne de contact',
+  'peoplePapers.renewal': 'Renouvellement du permis de travail',
+  'peoplePapers.renewal.add': 'Noter le renouvellement',
+  'peoplePapers.renewal.asked': 'Demandé le {date}',
+  'peoplePapers.renewal.noPaper': 'aucun document temporaire noté',
+  'peoplePapers.renewal.until': 'document temporaire jusqu’au {date} inclus',
+  'peoplePapers.renewal.ended':
+    'Le document temporaire a expiré. Demandez la décision et renseignez le nouveau permis.',
+  'peoplePapers.dimona': 'Déclaration Dimona',
+  'peoplePapers.dimona.add': 'Noter la référence Dimona',
+  'peoplePapers.dimona.noDay': 'aucun jour de déclaration noté',
+  'peoplePapers.dimona.on': 'déclaré le {date}',
+  'peoplePapers.dimona.late':
+    'La déclaration est postérieure au début de cet engagement ({date}). Demandez à votre secrétariat social si c’est correct.',
+  'peoplePapers.role.partner': 'Associé actif',
+  'peoplePapers.role.helper': 'Aidant indépendant',
+  'peoplePapers.partner.startsOn': 'début le {date}',
+  'peoplePapers.partner.registeredOn': 'inscrit le {date}',
+  'peoplePapers.partner.endsOn': 'fin le {date}',
+  'peoplePapers.partner.not-registered':
+    'Aucun jour d’inscription à la BCE noté. Qui collabore à des travaux immobiliers est inscrit avant de commencer (arrêté royal n° 38, art. 23bis/1 et 23bis/2). Un conjoint aidant n’est pas visé.',
+  'peoplePapers.partner.registered-late':
+    'Inscrit après le début. L’inscription doit précéder l’activité.',
+  'peoplePapers.partner.report-end':
+    'Signalez la fin à la BCE, au plus tard le {date} (dans les quinze jours).',
+  'peoplePapers.contact.forPosting': 'personne de liaison pour les détachés',
+  'peoplePapers.liaison':
+    'Cette entreprise détache quelqu’un en Belgique et aucune personne de liaison n’est notée. L’employeur qui détache la désigne avant le début du travail (loi du 5 mars 2002, art. 7/2). Demandez qui c’est.',
+  'peoplePapers.field.reference': 'Référence Dimona',
+  'peoplePapers.field.declaredOn': 'Jour de la déclaration',
+  'peoplePapers.field.askedOn': 'Jour de la demande de renouvellement',
+  'peoplePapers.field.temporaryUntil': 'Dernier jour du document temporaire',
+  'peoplePapers.field.name': 'Nom',
+  'peoplePapers.field.role': 'Rôle',
+  'peoplePapers.field.startsOn': 'Début de l’activité',
+  'peoplePapers.field.registeredOn': 'Jour d’inscription à la BCE',
+  'peoplePapers.field.endsOn': 'Fin de l’activité',
+  'peoplePapers.field.task': 'Fonction',
+  'peoplePapers.field.phone': 'Téléphone',
+  'peoplePapers.field.email': 'E-mail',
+  'peoplePapers.field.forPosting': 'Est la personne de liaison pour les travailleurs détachés',
+  'peoplePapers.hint.temporaryUntil':
+    'Seulement si l’administration a remis un document en attendant la décision.',
+  'peoplePapers.hint.registeredOn':
+    'Comme l’entreprise le montre. Ne notez pas de numéro de registre national.',
+  'choices.dimonaReferences.title': 'Référence de la déclaration Dimona',
+  'choices.dimonaReferences.question':
+    'Voulez-vous noter la référence de la déclaration Dimona par engagement et voir pour qui elle manque ?',
+  'choices.dimonaReferences.on': 'Oui, par engagement',
+  'choices.dimonaReferences.what':
+    'La référence et le jour de la déclaration. Conservés chiffrés et toujours supprimables. Seuls les administrateurs les voient. Flie ne fait aucune déclaration.',
+  'choices.dimonaReferences.law':
+    'La déclaration est faite au plus tard au début du travail (arrêté royal du 5 novembre 2002, art. 8). Flie avertit seulement et ne bloque rien.',
+  'choices.dimonaReferences.link': 'Ouvrir le dossier',
+  'choices.permitRenewals.title': 'Renouvellement des permis de travail',
+  'choices.permitRenewals.question':
+    'Voulez-vous noter quand le renouvellement d’un permis de travail a été demandé, et être averti quand un permis a expiré ?',
+  'choices.permitRenewals.on': 'Oui, par permis',
+  'choices.permitRenewals.what':
+    'Le jour de la demande et le dernier jour d’un document temporaire. Conservés chiffrés et toujours supprimables. Ni nationalité, ni motif, ni copie. Le permis lui-même et sa date de fin restent parmi les documents du dossier.',
+  'choices.permitRenewals.law':
+    'En Flandre et en Wallonie, le renouvellement se demande au plus tard deux mois avant la fin. Pour Bruxelles, Flie n’a pas trouvé de délai. Flie avertit seulement et ne bloque rien.',
+  'choices.permitRenewals.link': 'Ouvrir le dossier',
+  'choices.workingPartners.title': 'Associés actifs et aidants',
+  'choices.workingPartners.question':
+    'Voulez-vous noter par entreprise quels associés et aidants collaborent, et s’ils sont inscrits à la BCE ?',
+  'choices.workingPartners.on': 'Oui, par entreprise',
+  'choices.workingPartners.what':
+    'Nom, rôle, début, fin et jour d’inscription. Conservés chiffrés et toujours supprimables. Ni numéro de registre national, ni parts. Seuls les administrateurs les voient.',
+  'choices.workingPartners.law':
+    'Depuis le 1er juillet 2024, ils sont inscrits avant de commencer et la fin est signalée dans les quinze jours (arrêté royal n° 38, art. 23bis/1 et 23bis/2). Flie n’inscrit personne et ne bloque rien.',
+  'choices.workingPartners.link': 'Ouvrir le dossier',
+  'choices.companyContacts.title': 'Personnes de contact d’autres entreprises',
+  'choices.companyContacts.question':
+    'Voulez-vous noter par sous-traitant qui vous pouvez joindre ?',
+  'choices.companyContacts.on': 'Oui, par entreprise',
+  'choices.companyContacts.what':
+    'Nom, fonction, téléphone, e-mail et si c’est la personne de liaison pour les détachés. Conservés chiffrés et toujours supprimables. Seuls les administrateurs les voient.',
+  'choices.companyContacts.law':
+    'L’employeur qui détache en Belgique désigne une personne de liaison avant le début du travail (loi du 5 mars 2002, art. 7/2). Flie avertit seulement et ne bloque rien.',
+  'choices.companyContacts.link': 'Ouvrir le dossier',
   'contract.fact.urgentRepair':
     'Réparation ou entretien urgent pour lequel le client vous a appelé',
   'contract.hint.urgentRepair':

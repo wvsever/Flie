@@ -75,6 +75,7 @@ interface Extra {
   readonly checks?: readonly Record<string, unknown>[];
   readonly counterparties?: readonly Record<string, unknown>[];
   readonly projects?: readonly Record<string, unknown>[];
+  readonly choices?: Readonly<Record<string, boolean>>;
 }
 
 async function render(dossier: DossierAnswer, extra: Extra = {}) {
@@ -103,7 +104,7 @@ async function render(dossier: DossierAnswer, extra: Extra = {}) {
     });
   };
   answer();
-  http.expectOne('/api/v1/company-choices').flush({ equipmentRegister: true });
+  http.expectOne('/api/v1/company-choices').flush({ equipmentRegister: true, ...extra.choices });
   // Read once, only to show each subcontractor's latest withholding check.
   http.expectOne('/api/v1/official-identifiers').flush({
     workers: [],
@@ -431,5 +432,177 @@ describe('Dossier', () => {
     expect(root.querySelector<HTMLInputElement>('input[name="limosaSeenOn"]')?.value).toBe(seenOn);
     expect(text()).not.toContain('with no current Limosa');
     expect(text()).toContain('with no current A1');
+  });
+
+  describe('encrypted papers and people (ADRs 0202 and 0203)', () => {
+    const answers = { documents: [], onwardSubcontracting: [] };
+    const card = (root: HTMLElement, name: string): HTMLElement[] => [
+      ...root.querySelectorAll<HTMLElement>(`[data-papers="${name}"]`),
+    ];
+
+    it('asks for nothing while the four choices are off', async () => {
+      const { http, root } = await render(answers);
+      expect(root.querySelector('flie-people-papers')).toBeNull();
+      http.verify();
+    });
+
+    it('records a Dimona reference for an own worker only, and says when it came late', async () => {
+      const { fixture, http, root } = await render(answers, {
+        choices: { dimonaReferences: true },
+        workers: [
+          worker('w1', 'Piotr (synthetic)', SUB.id, 'unknown'),
+          worker('w2', 'Sam (synthetic)', OWN.id, 'unknown'),
+          worker('w3', 'Ines (synthetic)', OWN.id, 'posted'),
+        ],
+      });
+      http.expectOne('/api/v1/dimona-references').flush({ enabled: true, records: [] });
+      await settle(fixture);
+      const cards = card(root, 'dimona');
+      expect(cards).toHaveLength(1);
+      cards[0]?.querySelector<HTMLButtonElement>('button')?.click();
+      await settle(fixture);
+      const input = cards[0]?.querySelector<HTMLInputElement>('input[type=text]');
+      if (input === null || input === undefined) throw new Error('no reference field');
+      input.value = 'SYNTH-DIMONA-1';
+      input.dispatchEvent(new Event('input'));
+      await settle(fixture);
+      cards[0]?.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+      await settle(fixture);
+      const sent = http.expectOne('/api/v1/dimona-references');
+      expect(sent.request.method).toBe('POST');
+      expect(sent.request.body).toMatchObject({
+        workerId: 'w2',
+        engagementId: 'g-w2',
+        reference: 'SYNTH-DIMONA-1',
+        declaredOn: null,
+      });
+      const stored = {
+        ...(sent.request.body as object),
+        declaredOn: '2026-01-02',
+        version: 1,
+      };
+      sent.flush(stored);
+      await settle(fixture);
+      http.expectOne('/api/v1/dimona-references').flush({ enabled: true, records: [stored] });
+      await settle(fixture);
+      const shown = card(root, 'dimona')[0]?.textContent ?? '';
+      expect(shown).toContain('SYNTH-DIMONA-1');
+      expect(shown).toContain('from after the start of this engagement');
+      expect(root.querySelector('[data-papers="dimona"] form')).toBeNull();
+    });
+
+    it('asks about a renewal only beside a work permit', async () => {
+      const { fixture, http, root } = await render(
+        {
+          ...answers,
+          documents: [
+            document({ workerId: 'w1', kind: 'work-permit', validUntil: shiftDays(TODAY, 20) }),
+          ],
+        },
+        { choices: { permitRenewals: true } },
+      );
+      http.expectOne('/api/v1/permit-renewals').flush({
+        enabled: true,
+        records: [
+          {
+            id: 'r1',
+            version: 1,
+            workerId: 'w1',
+            engagementId: 'g-w1',
+            askedOn: shiftDays(TODAY, -90),
+            temporaryUntil: shiftDays(TODAY, -1),
+          },
+        ],
+      });
+      await settle(fixture);
+      expect(card(root, 'renewal')).toHaveLength(1);
+      expect(card(root, 'renewal')[0]?.textContent).toContain('The temporary paper has ended.');
+    });
+
+    it('shows partners at every company, contacts at another one, and asks for a liaison person', async () => {
+      const { fixture, http, root } = await render(answers, {
+        choices: { workingPartners: true, companyContacts: true },
+      });
+      const partner = (id: string, over: object) => ({
+        id,
+        version: 1,
+        employerId: 'e1',
+        name: `${id} (synthetic)`,
+        role: 'partner',
+        startsOn: '2026-02-01',
+        endsOn: null,
+        registeredOn: '2026-01-20',
+        ...over,
+      });
+      http.expectOne('/api/v1/working-partners').flush({
+        enabled: true,
+        records: [
+          partner('Fine', {}),
+          partner('Unregistered', { registeredOn: null }),
+          partner('Late', { registeredOn: '2026-02-02' }),
+          partner('Stopped', { role: 'helper', endsOn: TODAY }),
+        ],
+      });
+      const contact = {
+        id: 'c1',
+        version: 1,
+        employerId: 'e1',
+        name: 'Kim (synthetic)',
+        task: 'Planning',
+        phone: '+32 (0)2 555 01 00',
+        email: 'kim@example.invalid',
+        forPosting: false,
+      };
+      http.expectOne('/api/v1/company-contacts').flush({ enabled: true, records: [contact] });
+      await settle(fixture);
+      expect(card(root, 'partners')).toHaveLength(2);
+      const notes = [...(card(root, 'partners')[0]?.querySelectorAll('.row') ?? [])].map(
+        (row) => row.querySelector('[data-paper-note]')?.textContent ?? '',
+      );
+      expect(notes[0]).toBe('');
+      expect(notes[1]).toContain('No day of registration in the KBO recorded');
+      expect(notes[2]).toContain('Registered after the start');
+      expect(notes[3]).toContain('within fifteen days');
+      expect(card(root, 'contacts')).toHaveLength(1);
+      expect(root.querySelector('a[href="tel:+3225550100"]')).not.toBeNull();
+      expect(root.querySelector('a[href="mailto:kim@example.invalid"]')).not.toBeNull();
+      expect(root.querySelector('[data-liaison]')).not.toBeNull();
+
+      const remove = [
+        ...(card(root, 'contacts')[0]?.querySelectorAll<HTMLButtonElement>('button') ?? []),
+      ].find((button) => button.getAttribute('aria-label')?.startsWith('Remove'));
+      remove?.click();
+      await settle(fixture);
+      [...(card(root, 'contacts')[0]?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+        .find((button) => button.getAttribute('aria-label')?.startsWith('Yes, remove'))
+        ?.click();
+      await settle(fixture);
+      const removed = http.expectOne('/api/v1/company-contacts/c1');
+      expect(removed.request.method).toBe('DELETE');
+      removed.flush({});
+      await settle(fixture);
+      http.expectOne('/api/v1/working-partners').flush({ enabled: true, records: [] });
+      http
+        .expectOne('/api/v1/company-contacts')
+        .flush({ enabled: true, records: [{ ...contact, id: 'c2', forPosting: true }] });
+      await settle(fixture);
+      expect(root.querySelector('[data-liaison]')).toBeNull();
+    });
+
+    it('says once that the installation has no key, and keeps the dossier readable', async () => {
+      const { fixture, http, root, text } = await render(answers, {
+        choices: { dimonaReferences: true },
+      });
+      http
+        .expectOne('/api/v1/dimona-references')
+        .flush(
+          { reason: 'personal-data-key-missing' },
+          { status: 503, statusText: 'Service Unavailable' },
+        );
+      await settle(fixture);
+      expect(root.querySelectorAll('[data-papers-error]')).toHaveLength(1);
+      expect(root.querySelector('flie-people-papers')).toBeNull();
+      expect(text()).toContain('Sam (synthetic)');
+    });
   });
 });

@@ -13973,6 +13973,372 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /dimona-references:
+    get:
+      operationId: listDimonaReferences
+      summary: References of Dimona declarations (administrators, BC11, ADR 0202).
+      description: >-
+        While the company choice dimonaReferences is off, enabled is false and the list is empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, in no given order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/DimonaReference' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addDimonaReference
+      summary: Record one (administrators).
+      description: >-
+        One per engagement with the company itself, otherwise 409 already-there or 422 other-employer. Flie makes no
+        declaration and never says that one exists. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice dimonaReferences is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DimonaReferenceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DimonaReference' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DimonaReference' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /dimona-references/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateDimonaReference
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DimonaReferenceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DimonaReference' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDimonaReference
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /permit-renewals:
+    get:
+      operationId: listPermitRenewals
+      summary: Renewals of work permits (administrators, BC36, ADR 0202).
+      description: >-
+        While the company choice permitRenewals is off, enabled is false and the list is empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, in no given order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PermitRenewal' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPermitRenewal
+      summary: Record one (administrators).
+      description: >-
+        One per engagement, with any company, otherwise 409 already-there. A nationality, reason and copy have no
+        field. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice permitRenewals is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PermitRenewalFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PermitRenewal' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PermitRenewal' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /permit-renewals/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePermitRenewal
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PermitRenewalFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PermitRenewal' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePermitRenewal
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /working-partners:
+    get:
+      operationId: listWorkingPartners
+      summary: Working partners and helpers of a company (administrators, BC4, ADR 0203).
+      description: >-
+        While the company choice workingPartners is off, enabled is false and the list is empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, in no given order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkingPartner' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkingPartner
+      summary: Record one (administrators).
+      description: >-
+        The company must be active, otherwise 422 unknown. A national number has no field. Flie registers nobody. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice workingPartners is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkingPartnerFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkingPartner' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkingPartner' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /working-partners/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkingPartner
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkingPartnerFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkingPartner' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkingPartner
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /company-contacts:
+    get:
+      operationId: listCompanyContacts
+      summary: Contact persons at a company (administrators, BC36, ADR 0203).
+      description: >-
+        While the company choice companyContacts is off, enabled is false and the list is empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, in no given order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompanyContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompanyContact
+      summary: Record one (administrators).
+      description: >-
+        The company must be active, otherwise 422 unknown. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice companyContacts is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyContactFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyContact' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /company-contacts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateCompanyContact
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyContactFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeCompanyContact
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /student-contracts:
     get:
       operationId: listStudentContracts
@@ -16698,6 +17064,10 @@ paths:
                 flexiJobs: { type: boolean }
                 studentContracts: { type: boolean }
                 workerRequests: { type: boolean }
+                dimonaReferences: { type: boolean }
+                permitRenewals: { type: boolean }
+                workingPartners: { type: boolean }
+                companyContacts: { type: boolean }
                 companySize: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
                 paymentHolds: { type: boolean }
                 paymentHoldYears: { type: integer, minimum: 1, maximum: 10 }
@@ -18747,6 +19117,27 @@ paths:
                         devices:
                           type: array
                           items: { type: string, enum: [solar, battery, heat-pump, charging-point] }
+                  dimonaMissing:
+                    type: array
+                    description: >-
+                      Administrators only, and only while the company's choice dimonaReferences is on and the records
+                      can be opened (BC11, ADR 0202): planned workers of the company itself, not posted or exempt, for
+                      whom no Dimona reference is recorded. It does not say that a declaration is missing.
+                    items: { type: string, format: uuid }
+                  permitRenewals:
+                    type: array
+                    description: >-
+                      Administrators only, and only while the company's choice permitRenewals is on and the records can
+                      be opened (BC36, ADR 0202): the recorded renewals of the planned workers. The documents then also
+                      hold their work permits.
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [workerId, askedOn, temporaryUntil]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        askedOn: { type: string, format: date }
+                        temporaryUntil: { type: [string, 'null'], format: date }
                   flexiJobs:
                     type: boolean
                     description: >-
@@ -21894,6 +22285,79 @@ components:
               breakMs: { type: integer, minimum: 0 }
               corrected: { type: boolean, description: The start or end was added by a reviewer. }
         notApproved: { type: integer, minimum: 0 }
+    DimonaReferenceFields:
+      type: object
+      required: [workerId, engagementId, reference]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        reference: { type: string, minLength: 1, maxLength: 40 }
+        declaredOn: { type: [string, 'null'], format: date, description: Not after today. }
+    DimonaReference:
+      allOf:
+        - $ref: '#/components/schemas/DimonaReferenceFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    PermitRenewalFields:
+      type: object
+      required: [workerId, engagementId, askedOn]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        askedOn: { type: string, format: date, description: Not after today. }
+        temporaryUntil: { type: [string, 'null'], format: date, description: Not before askedOn. }
+    PermitRenewal:
+      allOf:
+        - $ref: '#/components/schemas/PermitRenewalFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    WorkingPartnerFields:
+      type: object
+      required: [employerId, name, role]
+      properties:
+        employerId: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        role: { type: string, enum: [partner, helper] }
+        startsOn: { type: [string, 'null'], format: date }
+        endsOn: { type: [string, 'null'], format: date, description: Not before startsOn. }
+        registeredOn: { type: [string, 'null'], format: date, description: Not after today. }
+    WorkingPartner:
+      allOf:
+        - $ref: '#/components/schemas/WorkingPartnerFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    CompanyContactFields:
+      type: object
+      required: [employerId, name]
+      properties:
+        employerId: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        task: { type: [string, 'null'], maxLength: 60 }
+        phone: { type: [string, 'null'], maxLength: 30 }
+        email: { type: [string, 'null'], maxLength: 254 }
+        forPosting:
+          {
+            type: boolean,
+            default: false,
+            description: Named as the liaison person for posted workers.,
+          }
+    CompanyContact:
+      allOf:
+        - $ref: '#/components/schemas/CompanyContactFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     StudentContractFields:
       type: object
       required: [workerId, engagementId]
@@ -24248,6 +24712,10 @@ components:
           flexiJobs,
           studentContracts,
           workerRequests,
+          dimonaReferences,
+          permitRenewals,
+          workingPartners,
+          companyContacts,
           companySize,
           paymentHolds,
           paymentHoldYears,
@@ -24505,6 +24973,18 @@ components:
         workerRequests:
           type: boolean
           description: Whether workers' written requests are recorded, encrypted (BC91, ADR 0156); off by default.
+        dimonaReferences:
+          type: boolean
+          description: Whether an engagement's Dimona reference is recorded, encrypted (BC11, ADR 0202); off by default.
+        permitRenewals:
+          type: boolean
+          description: Whether the days about a work permit's renewal are recorded, encrypted (BC36, ADR 0202); off by default.
+        workingPartners:
+          type: boolean
+          description: Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203); off by default.
+        companyContacts:
+          type: boolean
+          description: Whether contact persons at another company are recorded, encrypted (BC36, ADR 0203); off by default.
         pollutionLog:
           type: boolean
           description: Whether pollution on a site and who was told is recorded (BC84); off by default.
@@ -24806,6 +25286,10 @@ components:
               flexiJobs,
               studentContracts,
               workerRequests,
+              dimonaReferences,
+              permitRenewals,
+              workingPartners,
+              companyContacts,
               companySize,
               paymentHolds,
               inspectionVisits,
@@ -24905,6 +25389,10 @@ components:
             flexiJobs: { $ref: '#/components/schemas/CompanyChoiceChange' }
             studentContracts: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerRequests: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            dimonaReferences: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            permitRenewals: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workingPartners: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            companyContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companySize: { $ref: '#/components/schemas/CompanyChoiceChange' }
             paymentHolds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             inspectionVisits: { $ref: '#/components/schemas/CompanyChoiceChange' }

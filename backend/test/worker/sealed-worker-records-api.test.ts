@@ -7,7 +7,8 @@ import { D1PrivacyStore } from '../../src/worker/adapters/d1-privacy-store';
 import { D1RetentionStore } from '../../src/worker/adapters/d1-retention-store';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
-// ADRs 0153 to 0156: flexi-jobs, student contracts and written requests, stored encrypted. Every
+// ADRs 0153 to 0156 and 0202: flexi-jobs, student contracts, written requests, Dimona references
+// and permit renewals, stored encrypted. Every
 // person and day here is invented.
 const KEY = btoa(String.fromCharCode(...Array.from({ length: 32 }, (_, index) => index + 1)));
 const ZONE = 'Europe/Brussels';
@@ -129,7 +130,41 @@ const noticeNumber = (over: Fields = {}): Fields => ({
   number: 'DEMO-0001',
   ...over,
 });
+const dimona = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  reference: 'DIMONA-1',
+  declaredOn: '2026-01-05',
+  ...over,
+});
+const renewal = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  askedOn: '2026-11-03',
+  temporaryUntil: '2027-02-15',
+  ...over,
+});
 const REGISTERS = [
+  {
+    path: 'dimona-references',
+    choice: 'dimonaReferences',
+    type: 'dimona-reference',
+    section: 'dimonaReferences',
+    make: dimona,
+    change: { reference: 'DIMONA-2' },
+    secret: 'DIMONA-1',
+  },
+  {
+    path: 'permit-renewals',
+    choice: 'permitRenewals',
+    type: 'permit-renewal',
+    section: 'permitRenewals',
+    make: renewal,
+    change: { temporaryUntil: null },
+    secret: '2027-02-15',
+  },
   {
     path: 'flexi-jobs',
     choice: 'flexiJobs',

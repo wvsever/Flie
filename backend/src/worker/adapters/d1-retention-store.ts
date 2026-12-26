@@ -120,6 +120,10 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'student-contract': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'worker-request': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'weather-notice-number': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'dimona-reference': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'permit-renewal': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'working-partner': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
+  'company-contact': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
@@ -357,7 +361,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
      LIMIT ?3)`,
   })),
-  // Encrypted records (ADR 0153): a flexi-job or student contract with its engagement, a written
+  // Encrypted records (ADR 0153): what belongs to an engagement with it, a written
   // request by the end of its year; also while the choice is off.
   {
     sql: `DELETE FROM sealed_worker_records WHERE engagement_id IN (
@@ -369,6 +373,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM sealed_worker_records WHERE id IN (
      SELECT r.id FROM sealed_worker_records r WHERE r.kept_from < ?1 AND ?2 IS NOT NULL
      ORDER BY r.kept_from, r.id LIMIT ?3)`,
+  },
+  // People at a company (ADR 0203): a working partner whose activity ended before the cutoff, and
+  // everybody at a company archived before it.
+  {
+    sql: `DELETE FROM sealed_employer_records WHERE id IN (
+     SELECT r.id FROM sealed_employer_records r JOIN employers e ON e.id = r.employer_id
+     WHERE r.kept_from < ?1 OR (e.state = 'archived' AND e.updated_at < ?2)
+     ORDER BY r.id LIMIT ?3)`,
   },
   {
     count: 'engagements',

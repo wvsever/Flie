@@ -154,6 +154,7 @@ export async function resetDatabase(): Promise<void> {
       'trainings',
       'apprentices',
       'sealed_worker_records',
+      'sealed_employer_records',
       'vehicle_paper_reminders',
       'vehicle_papers',
       'quotation_tenders',
