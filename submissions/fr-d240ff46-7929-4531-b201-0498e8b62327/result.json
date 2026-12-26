@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab1ea594791e5cda125afd68",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T04:07:28Z",
+  "completedAt": "2026-12-26T04:07:28Z",
+  "assigned": [
+    "lk-e5a094e3-91fe-4a62-93a4-846724783c13"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e5a094e3-91fe-4a62-93a4-846724783c13",
+      "inputSha256": "eeb34b8f42066b3df49d34abccd7e247382b4dc9d87979c270e5dd8f568c4c08",
+      "outputSha256": "720248389f451055a84a71a889fccad40692eeba9a07306cae4cbc6c095384a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Starts 2027-06-01: art. 62, as postponed by art. 1 of the decree of 26 June 2026.",
+          "resolutionEvidence": [
+            "p-da66ec27b48244ef0bde6917",
+            "p-e76976572aeebbd8240d5fb6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e76976572aeebbd8240d5fb6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-c90d3088-8f2b-4c81-8bf4-48fea554c988 and validate.history fr-16a93cc8-c174-4e66-a1da-63abed6b737d",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}
