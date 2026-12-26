@@ -3534,6 +3534,7 @@ function productDeps(c: Context): hazardousProducts.HazardousProductDeps {
     ...c.sites,
     choices: new D1CompanyChoicesStore(c.env.DB),
     products: new D1HazardousProductStore(c.env.DB),
+    vehicles: new D1VehicleStore(c.env.DB),
   };
 }
 

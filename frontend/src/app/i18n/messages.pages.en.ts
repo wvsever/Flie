@@ -6786,7 +6786,7 @@ export const pagesEn = {
   'choices.workerScreens.serviceJobs':
     'Workers open the appliance or complaint of their work order, and record the visit or repair',
   'choices.workerScreens.productSheets':
-    'Workers open the safety data sheets of their sites of today',
+    'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
   'choices.workerScreens.note':
     'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
   'crewPermits.until': 'until {date}',
@@ -8830,7 +8830,7 @@ export const pagesEn = {
   'siteProducts.delivered': 'Delivered {date}',
   'siteProducts.archived': 'This site is archived, so nothing is added.',
   'siteProducts.tooMany': 'This site already has as many products as Flie keeps.',
-  'mySheets.title': 'Safety data sheets on your site',
+  'mySheets.title': 'Safety data sheets for today',
   'mySheets.none': 'No sheet recorded: ask your supervisor before you use it.',
   'waste.title': 'Waste removals',
   'waste.hint':

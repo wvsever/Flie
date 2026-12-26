@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   signal,
   type OnDestroy,
@@ -15,11 +16,23 @@ import { Icon } from '../shared/icon';
 import { ProductSheetLinks } from './product-sheet-links';
 import { sheetFile, type ProductSheet } from './product-rules';
 
-type MySheet = ProductSheet & { readonly worksiteLabel: string };
+type MySheet = ProductSheet & {
+  /** Null for a product on board of the reader's vehicle. */
+  readonly worksiteLabel: string | null;
+  readonly onBoard?: {
+    readonly id: string;
+    readonly vehicleLabel: string;
+    readonly packages: number;
+    readonly amountThousandths: number;
+    readonly unit: 'l' | 'kg';
+    readonly countedOn: string;
+    readonly transportLine: string | null;
+  };
+};
 
 /**
- * The safety data sheets of the sites the signed-in person is assigned to today (BC49, ADR 0114),
- * while the company shows them on the phone. Hidden while there are none. The list and
+ * The safety data sheets of the sites the signed-in person is assigned to today (BC49, ADR 0114), and
+ * of what the office recorded on board of the vehicle they drive today (BC78, ADR 0140), while the company shows them on the phone. Hidden while there are none. The list and
  * its PDFs stay on the phone, so they also open without a signal (ADR 0175).
  */
 @Component({
@@ -38,11 +51,24 @@ type MySheet = ProductSheet & { readonly worksiteLabel: string };
           <p class="notice small">{{ i18n.t('mySheets.offline') }}</p>
         }
         <ul class="rows">
-          @for (sheet of sheets(); track sheet.id + sheet.worksiteLabel) {
+          @for (sheet of sheets(); track sheet.onBoard?.id ?? sheet.id + sheet.worksiteLabel) {
             <li class="row">
               <div class="row-main">
                 <span class="row-title">{{ sheet.name }}</span>
-                <span class="row-meta">{{ sheet.worksiteLabel }}</span>
+                @if (sheet.onBoard; as load) {
+                  <span class="row-meta"
+                    >{{ load.vehicleLabel }} · {{ load.packages }} ×
+                    {{ quantity(load.amountThousandths) }} {{ load.unit }} ·
+                    {{
+                      i18n.t('loads.countedShown', { date: i18n.formatLocalDate(load.countedOn) })
+                    }}</span
+                  >
+                  <span class="row-meta">{{
+                    load.transportLine ?? i18n.t('loads.noTransport')
+                  }}</span>
+                } @else {
+                  <span class="row-meta">{{ sheet.worksiteLabel }}</span>
+                }
                 <flie-product-sheet-links
                   [product]="sheet"
                   [kept]="files().get(sheet.id) ?? null"
@@ -54,6 +80,9 @@ type MySheet = ProductSheet & { readonly worksiteLabel: string };
             </li>
           }
         </ul>
+        @if (inVan()) {
+          <p class="muted small">{{ i18n.t('loads.sheetNote') }}</p>
+        }
       </section>
     }
   `,
@@ -64,6 +93,7 @@ export class MyProductSheets implements OnInit, OnDestroy {
   private readonly cache = inject(AccountCache);
   private readonly kept = inject(SheetFiles);
   protected readonly sheets = signal<readonly MySheet[]>([]);
+  protected readonly inVan = computed(() => this.sheets().some(({ onBoard }) => onBoard));
   protected readonly offline = signal(false);
   /** Addresses of the files on this phone, by product. */
   protected readonly files = signal<ReadonlyMap<string, string>>(new Map());
@@ -82,6 +112,12 @@ export class MyProductSheets implements OnInit, OnDestroy {
     this.gone = true;
     window.removeEventListener('online', this.onOnline);
     this.release();
+  }
+
+  protected quantity(thousandths: number): string {
+    return new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 3 }).format(
+      thousandths / 1000,
+    );
   }
 
   private async load(): Promise<void> {

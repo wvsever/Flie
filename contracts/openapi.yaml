@@ -12038,7 +12038,7 @@ paths:
   /me/product-sheets:
     get:
       operationId: listMyProductSheets
-      summary: The safety data sheets of the sites the reader is assigned to today (BC49).
+      summary: The safety data sheets of the reader's sites and of what is on board of their vehicle today (BC49, BC78).
       description: While the company choice workerProductSheets is off, enabled is false and the list is empty.
       responses:
         '200':
@@ -12058,7 +12058,29 @@ paths:
                       properties:
                         id: { type: string, format: uuid }
                         name: { type: string }
-                        worksiteLabel: { type: string }
+                        worksiteLabel:
+                          { type: [string, 'null'], description: Null for a product on board. }
+                        onBoard:
+                          type: object
+                          description: Only for a product the office recorded on board of a vehicle the reader holds today.
+                          required:
+                            [
+                              id,
+                              vehicleLabel,
+                              packages,
+                              amountThousandths,
+                              unit,
+                              countedOn,
+                              transportLine,
+                            ]
+                          properties:
+                            id: { type: string, format: uuid }
+                            vehicleLabel: { type: string }
+                            packages: { type: integer }
+                            amountThousandths: { type: integer }
+                            unit: { type: string, enum: [l, kg] }
+                            countedOn: { $ref: '#/components/schemas/LocalDate' }
+                            transportLine: { type: [string, 'null'] }
                         sheetUrl: { type: [string, 'null'], format: uri }
                         sheetOn:
                           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
