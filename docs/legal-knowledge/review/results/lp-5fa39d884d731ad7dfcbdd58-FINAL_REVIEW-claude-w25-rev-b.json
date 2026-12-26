@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5fa39d884d731ad7dfcbdd58",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a",
+  "startedAt": "2026-12-26T10:55:33Z",
+  "completedAt": "2026-12-26T11:00:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    }
+  ],
+  "assigned": [
+    "lk-0f84b621-94a9-427d-b472-3f1f94746028",
+    "lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0",
+    "lk-1ae83f8e-255f-459c-a603-9016966faed2",
+    "lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492",
+    "lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85",
+    "lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf",
+    "lk-d1f098e2-236a-4b85-8f69-68e364f567cf",
+    "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+    "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef",
+    "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+    "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+    "lk-f794f3ea-34b3-4df2-b3db-c049970dce22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0f84b621-94a9-427d-b472-3f1f94746028",
+      "inputSha256": "9354b2fba42b3e262559e8b13daba7cd39dbc39d74c8718e8f780c5e4c3e6bf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins two separate G-04 bullets, the protection of the meters against weather, damage and corrosion (e3) and their position above any water installations, pipes and water meters (e4). Each can be amended on its own, and the record gives no reason for keeping them together, while every other successor holds one bullet. Both are about protecting the meters and the quotations are exact, so this is non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Either split the position above water installations (e4) into its own successor, or add a limitation explaining why the two bullets are kept together as one meter-protection requirement.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "9354b2fba42b3e262559e8b13daba7cd39dbc39d74c8718e8f780c5e4c3e6bf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotations exact against the archived sheet (SHA-256 63b4f71d…4874, pages 1-3 read in full). Scope sentence, operator-condition framing and kind 'reference' are correct; no duplicate ACTIVE record found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0",
+      "inputSha256": "d76bcca2f9716dd4d2f7b54776c3b79aa9d2a883cc9d41fce12918025c137c5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "d76bcca2f9716dd4d2f7b54776c3b79aa9d2a883cc9d41fce12918025c137c5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotations exact; the non-exhaustive 'etc.' is preserved correctly; no duplicate ACTIVE record found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-1ae83f8e-255f-459c-a603-9016966faed2",
+      "inputSha256": "35638674e38b6a817694806450287961d49d7c4bef6e4b4316c0a9b3c6694f14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "35638674e38b6a817694806450287961d49d7c4bef6e4b4316c0a9b3c6694f14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotations exact; the request wording ('il est demandé') and the agreement with the developer are rendered correctly; no duplicate found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492",
+      "inputSha256": "5aa5b1ccdb3268710a781d8c4939554b0aa126fa8267c6602143d0699fc55942",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "5aa5b1ccdb3268710a781d8c4939554b0aa126fa8267c6602143d0699fc55942",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotation and 2 m quantity exact; operator-condition framing correct. The similar G-02 single-meter rule (lk-3e463c4f) is a different sheet and scope, not a duplicate. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85",
+      "inputSha256": "889ccb272deaf7b66fc30ee96dfe891f4364dc17c6745601ec13e620f296d8d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb06f21f46cc69c17760c92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-303671e15cb9b597212357ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc99e39db68823dbb0240879",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88317978b970e8b8aa6e5467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0fe00dca7551fa38463e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf4d3212c37844268b3a48e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record).",
+        "Any amendment of R.T. Gaz art. 98 after the archived Wallex consolidation: none shown, so whether it has changed since stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "889ccb272deaf7b66fc30ee96dfe891f4364dc17c6745601ec13e620f296d8d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "G-04 quotation exact. The exception matches R.T. Gaz art. 98 § 3 (Section 2.8 on putting an access point into service; art. 2, 25° and 30° define the habilitated installer and approved inspection body). The Wallex text shows one version in force from 21/08/2007 with no later version, and the archived CWaPE register still lists the 2007 decree as the gas technical regulation. ORES connection regulation III.c.3 says the same. The related R.T. Gaz record lk-e8d19deb states the installer's certificate duty, so it is a different rule, not a duplicate. MIXED authority is correct. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf",
+      "inputSha256": "66874db58dbf2defd156c85ce81562c0759590bd0469eea5ad931601a6b6beac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "66874db58dbf2defd156c85ce81562c0759590bd0469eea5ad931601a6b6beac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotation and 70 cm quantity exact; the second sentence of the same bullet is part of the same rule. No duplicate found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-d1f098e2-236a-4b85-8f69-68e364f567cf",
+      "inputSha256": "855157f073c2cc603d1ed5ad668b041eab32072aab4e2e65129094ec19972a4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "855157f073c2cc603d1ed5ad668b041eab32072aab4e2e65129094ec19972a4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotation exact; the record says that the method and the energies are unknown. No duplicate found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+      "inputSha256": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotations exact; one paragraph on how the internal installation ends ('Dans les deux cas' ties the 1 m limit to both meter-type conditions), so it is one rule. The consequence in the next paragraph (ORES connects only if these conditions are met) is context only. No duplicate found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef",
+      "inputSha256": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Quotation and 12 cm quantity exact; no duplicate found. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+      "inputSha256": "218c5f49115d33ec455a346650d1573559e1db0401b9a5bf9023abf18f0f76d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says only 'at the stated concentration'. The threshold, at least 0.1 % of a component classified as a category 2 endocrine disruptor for human health, appears only in quotation e1. Under the general note to table 3.11.2 it is weight percent for solids and liquids and volume percent for gases. The record has no quantities entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ≥ 0.1 % threshold (weight percent for solids and liquids, volume percent for gases, per the table note) in the action or in a quantities entry, and name 'human health' in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eabc3c9c249102542f8d2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24414755f55fe4fb69110694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "REACH Art. 31(1)-(3) in the consolidation of 22 June 2026; confirms that Art. 31(3)(b) does not list category 2 endocrine disruptors for human health."
+        },
+        {
+          "passageId": "p-2e771df0230b297d19153f7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2025/2439 Art. 1 changes only the application dates of Regulation 2024/2865 and does not touch Annex I points 3.11 or 4.4."
+        }
+      ],
+      "unreadSources": [
+        "Amendments of CLP Annex I after the archived Dutch consolidation of 1 July 2026: not archived. Regulation (EU) 2025/2439 was read and leaves these Annex I points unchanged."
+      ],
+      "attestation": {
+        "propositionSha256": "218c5f49115d33ec455a346650d1573559e1db0401b9a5bf9023abf18f0f76d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is bound by this CLP Annex I rule when it acts as a supplier (for example when it supplies a mixture); otherwise it receives the resulting safety data sheets and labels.",
+        "blind": false
+      },
+      "notes": "Note 1 to table 3.11.2 and the 3.11.3.4 dates are quoted exactly. The open question on whether the transition covers note 1, and the REACH Art. 31(3) limitation, are accurate. The environmental counterpart lk-f7ac6c06 (table 4.2.2 note 1) is a different rule, not a duplicate. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+      "inputSha256": "2918bdebcb20c04ad890174ee7e97e265ef75f3cd838ceaaebf425aee47448f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ab5be143e9220eee8f5cdea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dad0d12521d48082e2d49d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb86ebb53a2fbf949d5983c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e771df0230b297d19153f7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2025/2439 does not change the dates in point 4.4.4."
+        }
+      ],
+      "unreadSources": [
+        "Amendments of CLP Annex I after the archived Dutch consolidation of 1 July 2026: not archived. Regulation (EU) 2025/2439 was read and leaves these Annex I points unchanged."
+      ],
+      "attestation": {
+        "propositionSha256": "2918bdebcb20c04ad890174ee7e97e265ef75f3cd838ceaaebf425aee47448f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is bound by this CLP Annex I rule when it acts as a supplier (for example when it supplies a mixture); otherwise it receives the resulting safety data sheets and labels.",
+        "blind": false
+      },
+      "notes": "Point 4.4.4.1 and the substance dates of 4.4.4.2 are quoted exactly. The mixture dates of 4.4.4.3 are held in lk-d2394544, which is ACTIVE and a separate rule (not a duplicate), and the record points to it. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    },
+    {
+      "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+      "inputSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "This composite original is correctly kept as SPLIT history. Its nine successors together cover every requirement it listed (protection and position, 2 m storage, excluded equipment, 70 cm access, 12 cm wall, identification, layout table, end of the installation, validation with the R.T. Gaz exception), and each successor carries a SPLIT_FROM edge.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb06f21f46cc69c17760c92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-303671e15cb9b597212357ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc99e39db68823dbb0240879",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88317978b970e8b8aa6e5467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0fe00dca7551fa38463e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf4d3212c37844268b3a48e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ORES version of sheet G-04 later than version 07 (November 2021): not archived, so whether version 07 still applies on 26 December 2026 stays unknown (stated in the record)."
+      ],
+      "attestation": {
+        "propositionSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator connection condition (not law) that a Belgian construction company meets when it prepares the gas meter room of a building with 10 or more separately metered units on the ORES network in Wallonia.",
+        "blind": false
+      },
+      "notes": "Reviewed as a historical split original. Its quotations match the archive. The stale 9 December 2026 date and the premium wording are history of the old revision and are superseded by the successors. Attested blind false: the record's own limitations carry LR5 improvement notes that state why the earlier revision was changed (an earlier review conclusion). Law verified independently against the archived texts."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.0
+    }
+  ],
+  "notes": "All members are attested non-blind because the digest-bearing limitations contain LR5 improvement rationale. No MAJOR or CRITICAL findings."
+}
