@@ -20,9 +20,18 @@ def http(code, body=b"", headers=None):
 class WorkerCheckoutTests(unittest.TestCase):
     def test_stalled_checkout_cannot_occupy_the_only_worker(self):
         workflow = Path(__file__).resolve().parents[1] / "workflows/merge-queue.yml"
-        checkout = workflow.read_text().split("- uses: actions/checkout@", 1)[1].split("\n      - ", 1)[0]
-        for setting in ("timeout-minutes: 5", "GIT_HTTP_LOW_SPEED_LIMIT: '1000'", "GIT_HTTP_LOW_SPEED_TIME: '60'"):
-            self.assertIn(setting, checkout)
+        steps = workflow.read_text().split("\n    steps:\n", 1)[1].split("\n      - ")
+        first, second = [step for step in steps if "uses: actions/checkout@" in step]
+        for checkout in (first, second):
+            for setting in ("persist-credentials: false", "GIT_HTTP_LOW_SPEED_LIMIT: '1000'",
+                            "GIT_HTTP_LOW_SPEED_TIME: '60'"):
+                self.assertIn(setting, checkout)
+        # Git's limit does not cover opening the connection, so the step limit has to end that wait.
+        for setting in ("id: checkout", "continue-on-error: true", "timeout-minutes: 2"):
+            self.assertIn(setting, first)
+        for setting in ("if: steps.checkout.outcome == 'failure'", "timeout-minutes: 3"):
+            self.assertIn(setting, second)
+        self.assertNotIn("continue-on-error", second)
 
     def test_stalled_checkout_cannot_use_up_a_ci_job(self):
         workflow = Path(__file__).resolve().parents[1] / "workflows/ci.yml"
