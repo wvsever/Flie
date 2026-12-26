@@ -18,6 +18,15 @@ type SiteTool = Pick<
   Tool,
   'id' | 'kind' | 'name' | 'identifier' | 'placedOn' | 'hireEndsOn' | 'nextInspectionOn'
 >;
+interface SiteInspection {
+  readonly id: string;
+  readonly kind: 'lifting' | 'scaffold' | 'fall-protection' | 'electrical' | 'other';
+  readonly equipment: string;
+  readonly identifier: string | null;
+  readonly inspectedOn: string;
+  readonly result: 'clear' | 'remarks' | 'out-of-use';
+  readonly nextOn: string | null;
+}
 interface SiteToolList {
   readonly siteLabel: string;
   readonly today: string;
@@ -27,7 +36,8 @@ interface SiteToolList {
 /**
  * The tools and hired machines the office recorded at a site, for its supervisors (BC72, ADR
  * 0138): what should be there, since when, and the days that come up. Without the hire company,
- * costs or papers. Nothing is recorded here: the office keeps the register.
+ * costs or papers. Below it what the latest inspection reports say, while the company keeps that
+ * register (BC37, ADR 0111). Nothing is recorded here: the office keeps both.
  */
 @Component({
   selector: 'flie-site-tools',
@@ -73,6 +83,34 @@ interface SiteToolList {
             }
           </ul>
         </section>
+        @if (inspections().length > 0) {
+          <section class="card" aria-labelledby="site-inspections">
+            <h2 id="site-inspections">{{ i18n.t('siteTools.inspections') }}</h2>
+            <p class="muted small">{{ i18n.t('siteTools.inspectionsHint') }}</p>
+            <ul class="rows">
+              @for (one of inspections(); track one.id) {
+                <li class="row">
+                  <div class="row-main">
+                    <span class="row-title">{{
+                      one.identifier === null
+                        ? one.equipment
+                        : one.equipment + ' (' + one.identifier + ')'
+                    }}</span>
+                    <span class="row-meta">{{ inspected(one) }}</span>
+                    <span>
+                      <span class="badge" [class.badge-warning]="one.result !== 'clear'">{{
+                        i18n.t(resultKey(one))
+                      }}</span>
+                      @if (nextMark(one.nextOn, list.today); as key) {
+                        <span class="badge badge-warning">{{ i18n.t(key) }}</span>
+                      }
+                    </span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        }
       }
     </div>
   `,
@@ -84,6 +122,7 @@ export default class SiteTools implements OnInit {
   /** The site, from the address. */
   readonly id = input.required<string>();
   protected readonly list = signal<SiteToolList | null>(null);
+  protected readonly inspections = signal<readonly SiteInspection[]>([]);
   protected readonly failed = signal<MessageKey | null>(null);
 
   ngOnInit(): void {
@@ -95,6 +134,38 @@ export default class SiteTools implements OnInit {
         this.failed.set(error instanceof ApiError ? error.messageKey() : 'error.generic');
       },
     );
+    this.api
+      .get<{ inspections: readonly SiteInspection[] }>(
+        `/worksites/${this.id()}/equipment-inspections`,
+      )
+      .then(
+        ({ inspections }) => {
+          this.inspections.set(inspections);
+        },
+        (error: unknown) => {
+          this.failed.set(error instanceof ApiError ? error.messageKey() : 'error.generic');
+        },
+      );
+  }
+
+  protected resultKey(one: SiteInspection): MessageKey {
+    return `equipment.result.${one.result}`;
+  }
+
+  protected inspected(one: SiteInspection): string {
+    const days = [
+      `${this.i18n.t('equipment.inspectedOn')}: ${this.i18n.formatLocalDate(one.inspectedOn)}`,
+      ...(one.nextOn === null
+        ? []
+        : [`${this.i18n.t('tools.nextInspectionOn')}: ${this.i18n.formatLocalDate(one.nextOn)}`]),
+    ];
+    return [this.i18n.t(`equipment.kind.${one.kind}`), ...days].join(' · ');
+  }
+
+  /** Thirty days ahead, as the office's own reminder. */
+  protected nextMark(nextOn: string | null, today: string): MessageKey | null {
+    if (nextOn === null || nextOn > shiftDays(today, 30)) return null;
+    return nextOn < today ? 'siteTools.inspectionPast' : 'siteTools.inspection';
   }
 
   protected facts(tool: SiteTool): string {
@@ -113,10 +184,8 @@ export default class SiteTools implements OnInit {
     const marks: MessageKey[] = [];
     if (tool.hireEndsOn !== null && tool.hireEndsOn <= shiftDays(today, 7))
       marks.push(tool.hireEndsOn < today ? 'siteTools.hireEnded' : 'siteTools.hireEnds');
-    if (tool.nextInspectionOn !== null && tool.nextInspectionOn <= shiftDays(today, 30))
-      marks.push(
-        tool.nextInspectionOn < today ? 'siteTools.inspectionPast' : 'siteTools.inspection',
-      );
+    const inspection = this.nextMark(tool.nextInspectionOn, today);
+    if (inspection !== null) marks.push(inspection);
     return marks;
   }
 }

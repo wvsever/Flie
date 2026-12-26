@@ -30,6 +30,8 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'sites/:id/facilities', loadComponent: () => import('./site-facilities') },
   // The tools the office recorded at the site (BC72, ADR 0138).
   { path: 'sites/:id/tools', loadComponent: () => import('./site-tools') },
+  // What still shows nothing for the energy performance declaration (BC62, ADR 0117).
+  { path: 'sites/:id/energy', loadComponent: () => import('./site-energy') },
   // Pollution, signs and pumping on a site, company choices (BC84, BC87, BC88; ADRs 0150 to 0152).
   { path: 'sites/:id/pollution', loadComponent: () => import('./site-pollution') },
   { path: 'sites/:id/signs', loadComponent: () => import('./site-signs') },

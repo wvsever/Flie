@@ -9417,6 +9417,9 @@ export const pagesNl: PageMessages = {
   'energy.sheetNote':
     'Dit blad geeft weer wat het bedrijf noteerde. Het berekent geen energieprestatie en bewijst niet dat aan een eis voldaan is. De technische fiches die hier staan, zijn bestanden in Flie; stuur ze apart mee.',
   'energy.photoAlt': 'Foto van {name}, {date}',
+  'energy.siteHint':
+    'Wat het kantoor voor het hele project bijhoudt over wat echt gebruikt is. Is er nog niets gelinkt, neem dan bij de werkbon een foto van het product en het etiket zolang het zichtbaar is, en laat het aan het kantoor weten. Deze lijst bewijst niet dat aan een eis is voldaan.',
+  'energy.siteNone': 'Het kantoor houdt voor het project van deze werf geen lijst bij.',
   'energy.photoTip':
     'Tip: fotografeer isolatie en het etiket voor ze bedekt wordt. Geen regel in Flie vraagt het, maar nadien ziet niemand het nog.',
   'energy.workerPhoto': 'Dekt dit werk isolatie af? Fotografeer ze eerst, met het etiket.',
@@ -12343,6 +12346,9 @@ export const pagesNl: PageMessages = {
   'siteTools.hireEnds': 'Huur eindigt binnenkort',
   'siteTools.hireEnded': 'Einde van de huur is voorbij',
   'siteTools.inspection': 'Keuring binnenkort',
+  'siteTools.inspections': 'Wat de keuringsverslagen zeggen',
+  'siteTools.inspectionsHint':
+    'Het laatste verslag dat het kantoor heeft genoteerd voor wat op deze werf is gekeurd. Gebruik niet wat als niet te gebruiken is gemarkeerd. Wat hier zonder verslag staat, kan toch een keuring nodig hebben.',
   'siteTools.inspectionPast': 'Dag van de keuring is voorbij',
   'siteLog.onSite': 'Wat over deze werf wordt bijgehouden',
   'siteLog.offline':

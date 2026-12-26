@@ -10,6 +10,7 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import PumpingYear from './pumping-year';
 import { SignRoundReminder } from './sign-round-reminder';
+import SiteEnergy from './site-energy';
 import SiteFacilities from './site-facilities';
 import { SiteLogLinks } from './site-log-links';
 import SitePublicEvents from './site-public-events';
@@ -494,6 +495,7 @@ describe('SiteTools (BC72)', () => {
     nextInspectionOn: shiftDays(TODAY, -1),
   };
   const path = `/worksites/${SITE}/tools`;
+  const inspections = `/worksites/${SITE}/equipment-inspections`;
 
   it('lists what is there and marks the days that come up', async () => {
     await render(SiteTools, 'supervisor');
@@ -511,6 +513,8 @@ describe('SiteTools (BC72)', () => {
         },
       ],
     });
+    await answer(inspections, { enabled: false, inspections: [] });
+    expect(root.querySelector('#site-inspections')).toBeNull();
     const rows = [...root.querySelectorAll('li')];
     expect(rows[0]?.textContent).toContain('Mini digger (demo) (SYNTH-1)');
     expect(
@@ -522,8 +526,65 @@ describe('SiteTools (BC72)', () => {
   it('says when nothing is recorded, and links the office to its register', async () => {
     await render(SiteTools, 'admin');
     await answer(path, { siteLabel: 'Harbour Lane (demo)', today: TODAY, tools: [] });
+    await answer(inspections, { enabled: true, inspections: [] });
     expect(text('.rows')).toBe('The office recorded no tool at this site.');
     expect(root.querySelector('a[href="/tools"]')).not.toBeNull();
+  });
+
+  it('shows what the inspection reports say, with a mark for what must not be used', async () => {
+    await render(SiteTools, 'supervisor');
+    await answer(path, { siteLabel: 'Harbour Lane (demo)', today: TODAY, tools: [] });
+    const crane = {
+      id: 'i1',
+      kind: 'lifting',
+      equipment: 'Tower crane 2',
+      identifier: 'SYNTH-TC-2',
+      inspectedOn: shiftDays(TODAY, -10),
+      result: 'out-of-use',
+      nextOn: shiftDays(TODAY, 30),
+    };
+    const hoist = { ...crane, id: 'i2', equipment: 'Hoist', result: 'clear', nextOn: null };
+    await answer(inspections, { enabled: true, inspections: [crane, hoist] });
+    const rows = [...root.querySelectorAll('[aria-labelledby="site-inspections"] li')];
+    expect(rows[0]?.textContent).toContain('Tower crane 2 (SYNTH-TC-2)');
+    expect(
+      rows.map((row) => [...row.querySelectorAll('.badge-warning')].map((b) => b.textContent)),
+    ).toEqual([['Not to be used', 'Inspection soon'], []]);
+  });
+});
+
+describe('SiteEnergy (BC62)', () => {
+  const path = `/worksites/${SITE}/energy-evidence`;
+  const none = { product: null, thicknessMm: null, deliveries: 0, materials: 0, photos: 0 };
+
+  it('marks the parts with nothing that shows what was used', async () => {
+    await render(SiteEnergy, 'supervisor');
+    await answer(path, {
+      siteLabel: 'Harbour Lane (demo)',
+      parts: [
+        {
+          ...none,
+          part: 'insulation',
+          product: 'Example board',
+          thicknessMm: 100,
+          deliveries: 1,
+          photos: 2,
+        },
+        { ...none, part: 'glazing' },
+      ],
+    });
+    const rows = [...root.querySelectorAll('li')].map((row) => row.textContent);
+    expect(rows[0]).toContain('Example board · Thickness (mm): 100');
+    expect(rows[0]).toContain('Deliveries: 1 · Work photos: 2');
+    expect(rows[0]).not.toContain('Nothing linked yet');
+    expect(rows[1]).toContain('Product not recorded');
+    expect(rows[1]).toContain('Nothing linked yet');
+  });
+
+  it('says when the project keeps no list', async () => {
+    await render(SiteEnergy, 'supervisor');
+    await answer(path, { siteLabel: 'Harbour Lane (demo)', parts: null });
+    expect(text('.rows')).toBe('The office keeps no such list for this site’s project.');
   });
 });
 
@@ -542,6 +603,14 @@ describe('SiteLogLinks', () => {
       `/sites/${SITE}/pollution`,
       `/sites/${SITE}/pumping`,
     ]);
+  });
+
+  it('links the energy evidence only when the project keeps that list', async () => {
+    await render(SiteLogLinks, 'supervisor', inputs);
+    await answer('/company-choices', { energyEvidence: true });
+    expect(links()).not.toContain(`/sites/${SITE}/energy`);
+    await answer(`/worksites/${SITE}/energy-evidence`, { siteLabel: 'x', parts: [] });
+    expect(links()).toContain(`/sites/${SITE}/energy`);
   });
 
   it('shows a supervisor the tools and facilities while every choice is off, and only tools abroad', async () => {
