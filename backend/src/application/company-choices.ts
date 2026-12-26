@@ -77,6 +77,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerOwnItems: view.workerOwnItems,
   workerOwnTravel: view.workerOwnTravel,
   workerSignRounds: view.workerSignRounds,
+  workerOwnSupplements: view.workerOwnSupplements,
   economicNoticeCount: view.economicNoticeCount,
   economicNoticeAdvice: view.economicNoticeAdvice,
   diaryTemperature: view.diaryTemperature,

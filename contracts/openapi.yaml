@@ -7204,6 +7204,34 @@ paths:
                         siteLabel: { type: string }
                         madeToday: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
+  /me/supplement-hours:
+    get:
+      operationId: getMySupplementHours
+      summary: The signed-in member's own hours with a sector supplement, this month and last month (BC35, ADR 0118).
+      description: >-
+        What the office recorded, last day first. While the company choice workerOwnSupplements is off, or without a
+        worker record, enabled is false and the list is empty. A kind the company no longer records is left out.
+      responses:
+        '200':
+          description: The member's own hours, without an amount.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, hours]
+                properties:
+                  enabled: { type: boolean }
+                  hours:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, supplement, caseNo, minutes]
+                      properties:
+                        date: { type: string, format: date }
+                        supplement: { type: string }
+                        caseNo: { type: integer, minimum: 0 }
+                        minutes: { type: integer, minimum: 1 }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/weather-return:
     get:
       operationId: getMyWeatherReturn
@@ -16631,6 +16659,7 @@ paths:
                 workerOwnItems: { type: boolean }
                 workerOwnTravel: { type: boolean }
                 workerSignRounds: { type: boolean }
+                workerOwnSupplements: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -24183,6 +24212,7 @@ components:
           workerOwnItems,
           workerOwnTravel,
           workerSignRounds,
+          workerOwnSupplements,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -24354,6 +24384,11 @@ components:
           description: >-
             Workers record a round along the signs on a site they are assigned to (BC87, ADR 0151); works only while
             signRounds is on too.
+        workerOwnSupplements:
+          type: boolean
+          description: >-
+            Workers read the hours with a sector supplement the office recorded for them (BC35, ADR 0118); GET
+            /me/supplement-hours lists them only while this is on.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]

@@ -60,6 +60,17 @@ export class D1PayRecordStore implements PayRecordStore {
     return rows.results.map(toHours);
   }
 
+  async hoursOf(workerId: string, from: string): Promise<SupplementHours[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM supplement_hours WHERE worker_id = ? AND work_date >= ?
+         ORDER BY work_date DESC, supplement, case_no LIMIT 500`,
+      )
+      .bind(workerId, from)
+      .all<HoursRow>();
+    return rows.results.map(toHours);
+  }
+
   async getHours(id: string): Promise<SupplementHours | null> {
     const row = await this.db
       .prepare('SELECT * FROM supplement_hours WHERE id = ?')

@@ -6990,6 +6990,8 @@ export const pagesFr: PageMessages = {
     'Les travailleurs voient les kilomètres de trajet que le bureau a notés pour eux',
   'choices.workerScreens.signRounds':
     'Les travailleurs notent le contrôle de la signalisation sur leur propre chantier, dès que des tournées sont notées',
+  'choices.workerScreens.ownSupplements':
+    'Les travailleurs voient les heures avec supplément sectoriel que le bureau a notées pour eux',
   'choices.workerScreens.productSheets':
     'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
@@ -11030,6 +11032,9 @@ export const pagesFr: PageMessages = {
     'Selon ces kilomètres, vous avez droit à un jour de mobilité. Convenez du jour avec votre employeur, au plus tard le 31 mars {next}.',
   'myTravel.hint':
     'Ce que le bureau a noté pour ce mois-ci et le mois dernier, aller et retour. Une erreur ou un oubli ? Dites-le au bureau.',
+  'mySupplements.title': 'Vos heures avec un supplément',
+  'mySupplements.hint':
+    'Ce que le bureau a noté pour ce mois-ci et le mois dernier. Deux lignes d’un même jour peuvent concerner le même temps, et parfois un seul supplément compte alors. Une erreur ou un oubli ? Dites-le au bureau.',
   'myItems.title': 'Ce que vous avez reçu de l’entreprise',
   'myItems.number': 'numéro {number}',
   'myItems.hint':

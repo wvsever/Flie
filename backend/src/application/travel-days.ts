@@ -4,7 +4,7 @@
  * Supervisors are refused; a worker reads their own once the company shows it. No address, route or amount is stored, and nothing is
  * refused because of a value.
  */
-import { localDateIn } from '../domain/dates';
+import { localDateIn, monthBefore } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import { readTravelDay, sameTravelDay, type TravelDay } from '../domain/travel-days';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
@@ -143,14 +143,6 @@ export async function myTravel(
             thresholdKilometres: MOBILITY_DAY_FROM_KM,
           },
   });
-}
-
-/** The first day of the month before a date's. */
-function monthBefore(date: string): string {
-  const [year = 0, month = 0] = date.split('-').map(Number);
-  return month === 1
-    ? `${String(year - 1)}-12-01`
-    : `${String(year)}-${String(month - 1).padStart(2, '0')}-01`;
 }
 
 /** Adds one total. The browser chooses the id, so a repeated request returns the same one. */
