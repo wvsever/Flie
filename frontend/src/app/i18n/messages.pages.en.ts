@@ -12110,7 +12110,6 @@ export const pagesEn = {
     'Add a photo of the repair, then say that it is done. The office sees both.',
   'visitsBy.finish': 'Done',
   'visitsBy.finishNamed': 'Done: {text}',
-  'visitsBy.addPhotoNamed': 'Add a photo: {text}',
   'records.error.notLifted': 'First note when the order to stop the work was lifted.',
   'officeReminder.declaration':
     'The last day to declare what you owe after a creditor’s claim is {day}',

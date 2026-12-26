@@ -2,7 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { Session } from '../session/session.service';
 import { MemoryDeviceStore } from './device-store';
 import { DEVICE_STORE } from './device-store.token';
-import { PHOTO_QUEUE_MAX, PHOTO_UPLOADER, PhotoQueue, type UploadResult } from './photo-queue';
+import {
+  ownedPhotoPath,
+  PHOTO_QUEUE_MAX,
+  PHOTO_UPLOADER,
+  PhotoQueue,
+  type UploadResult,
+} from './photo-queue';
 
 describe('PhotoQueue', () => {
   let device: MemoryDeviceStore;
@@ -62,6 +68,9 @@ describe('PhotoQueue', () => {
   it('sends a photo of a site’s log to the record it belongs to', async () => {
     const { queue } = setUp();
     const owner = '/pollution-events/e1';
+    expect(ownedPhotoPath('/inspection-visits/v1?line=l2', 'p1')).toBe(
+      '/api/v1/inspection-visits/v1/photos/p1?line=l2',
+    );
     const item = await queue.add('', photo(), undefined, undefined, undefined, owner);
     if (item === 'full') throw new Error('full');
     answers = [{ status: 201, body: {} }];

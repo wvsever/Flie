@@ -12321,7 +12321,6 @@ export const pagesNl: PageMessages = {
     'Voeg een foto van de herstelling toe en meld dan dat het gedaan is. Het kantoor ziet beide.',
   'visitsBy.finish': 'Gedaan',
   'visitsBy.finishNamed': 'Gedaan: {text}',
-  'visitsBy.addPhotoNamed': 'Foto toevoegen: {text}',
   'records.error.notLifted': 'Noteer eerst wanneer de stopzetting is opgeheven.',
   'officeReminder.declaration':
     'Beslag bij jou als derde: de laatste dag voor je verklaring is {day}',
