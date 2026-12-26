@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e4033473-426b-4ebe-84d0-1f15062a7cd6",
+  "sessionId": "claude-20261224-lr7-dates-249",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3140,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-53989a44afcbfda8d7927e34",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-249"
+      },
+      "baseCommit": "d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+      "startedAt": "2026-12-26T00:57:44Z",
+      "completedAt": "2026-12-26T01:03:52Z",
+      "assigned": [
+        "lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088",
+        "lk-7016b71a-2f4a-42a2-af92-000000000015",
+        "lk-7016b71a-2f4a-42a2-af92-000000000016",
+        "lk-713c7116-fd45-48bb-9d26-45caa4531473",
+        "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+        "lk-b92de4f0-b63c-48fc-906e-f722a023b1d5",
+        "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+        "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+        "lk-d3f9e0a5-bf0e-40eb-b1ae-f969b8d51c10",
+        "lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994",
+        "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088",
+          "inputSha256": "769d744cf4d064bd765a810209dfdee5019de66c7a085a72a9a7b884e535507d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The improvement note says the record 'stated that the start date of the wording is unknown', while the timing, the limitation before it and legalValidity give a known start of 26 November 2022, which art. 2, 10°, of the decree of 24 June 2022 supports.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Delete that part of the note or say that the start date was later established from the amending decree.",
+              "evidenceIds": [
+                "e6",
+                "e7"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1fa3e0a0ec8802f8a57443a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a97b8d51be813ee378a00cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcbe9ecd1fb5d2229cbb1f0a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48da6d7684e6d9148a1ac489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a58ddaa99651b5ec841901b7",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation"
+          ],
+          "notes": "Definition read in the versions from 3 November, 11 December and 12 December 2026: identical. Art. 2, 10° of the decree of 24 June 2022 adds the same words from 26 November 2022. No transitional rule touches the definition; art. 87 of that decree keeps pending applications under the old classification list, which concerns classification and not this wording. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "769d744cf4d064bd765a810209dfdee5019de66c7a085a72a9a7b884e535507d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Defines the lowering that decides classification and control of construction dewatering for pits and trenches.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+          "inputSha256": "84dc4cd53f55cb17418962af380f5249a4a8449964c541e243a20e3f1ecc78b9",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/1/text",
+              "explanation": "The record says the archived text does not say how § 1 applies to stables built before it took effect. It does. Art. 3.1.1 § 3 sends existing installations to chapter 3.2, and art. 3.2.1.2 § 3 (version from 23 February 2017, archived in flemish-vlarem-ii-1995) makes stricter rules of VLAREM II binding on them from 1 January 1996, and from 1 January 1999 for emission or construction standards prescribed for new installations where no specific arrangement for existing installations is laid down, unless the provision concerned derogates. Art. 1.1.2 defines 'bestaande ingedeelde inrichting' (in essence: permitted or in operation around 1 January 1993, or classified only later while already in use), and art. 3.2.2.1 excludes parts added after 1 January 1993. The operator of an older stable is therefore wrongly told that the text is silent on whether the building standard binds it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the sentence: state the general transition of arts. 3.1.1 § 3, 3.2.1.2 § 3 and 3.2.2.1 with the definition of existing installation, quoting p-2b72bd972693470267f7b5a0 to p-5b539a484b5d330c5db0b562 and p-b9a42b4b6ac6d8f803830a7d, and say that whether art. 5.9.10.1, which lists only § 3 of art. 5.9.2.1, is a derogating or specific arrangement for § 1 is a reading the text does not settle.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "VLAREM II arts. 3.1.1 § 3, 3.2.1.2 § 3 and 3.2.2.1 and the definition of existing classified installation in art. 1.1.2 (archived in flemish-vlarem-ii-1995, not cited)"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The record says that the article names no code of good practice. Art. 1.1.2 defines the term and lists what always counts as one (Belgian legislation, Belgian standards, CEN, VITO and ISO standards, rules of recognised inspection bodies and experts, rules of manufacturers), with an order of precedence. That definition decides when only the rules of good workmanship apply.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the definition of 'code van goede praktijk' in art. 1.1.2 as a condition, with its order of precedence.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9706b9a81ae8469647d98d50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e441ea997c66d07e30e989d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-177ef3b38459a606f3451472",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88ce722e096d2f1c8205818f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b72bd972693470267f7b5a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-231bb9ab807d78c21f35c16c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d26ed08da7f0a08e7467395",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation",
+            "Content of art. 5.9.1.2 (archived only as '...')"
+          ],
+          "notes": "Read arts. 5.9.1.1, 5.9.1.2, 5.9.2.1, 5.9.10.1, 3.1.1, 3.2.1.2 and 3.2.2.1, the exceptions of rubric 28.2 and the definitions. Materials, the six qualifications, the purpose, the scope and the safe start date are right. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "84dc4cd53f55cb17418962af380f5249a4a8449964c541e243a20e3f1ecc78b9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a contractor that builds stables for a classified livestock farm; the duty itself rests on the farm's operator.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+          "inputSha256": "2ea8b2a504a920a95e8cc6aa9f581860e33a4bc4d0fa229c946ef12dcd6c5058",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/1/text",
+              "explanation": "The record says the archived text does not say how § 2 applies to stables built before it took effect. It does. Art. 3.1.1 § 3 sends existing installations to chapter 3.2, and art. 3.2.1.2 § 3 (version from 23 February 2017, archived in flemish-vlarem-ii-1995) makes stricter rules of VLAREM II binding on them from 1 January 1996, and from 1 January 1999 for emission or construction standards prescribed for new installations where no specific arrangement for existing installations is laid down, unless the provision concerned derogates. Art. 1.1.2 defines 'bestaande ingedeelde inrichting' (in essence: permitted or in operation around 1 January 1993, or classified only later while already in use), and art. 3.2.2.1 excludes parts added after 1 January 1993. The operator of an older stable is therefore wrongly told that the text is silent on whether the floor standard binds it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the sentence: state the general transition of arts. 3.1.1 § 3, 3.2.1.2 § 3 and 3.2.2.1 with the definition of existing installation, quoting p-2b72bd972693470267f7b5a0 to p-5b539a484b5d330c5db0b562 and p-b9a42b4b6ac6d8f803830a7d, and say that whether art. 5.9.10.1, which lists only § 3 of art. 5.9.2.1, is a derogating or specific arrangement for § 2 is a reading the text does not settle.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "VLAREM II arts. 3.1.1 § 3, 3.2.1.2 § 3 and 3.2.2.1 and the definition of existing classified installation in art. 1.1.2 (archived in flemish-vlarem-ii-1995, not cited)"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e441ea997c66d07e30e989d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-177ef3b38459a606f3451472",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d8611463e548640f87050fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c8828b4eef2965779fa72f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e032e7321bad36f5c8cb80d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88ce722e096d2f1c8205818f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b72bd972693470267f7b5a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-231bb9ab807d78c21f35c16c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b539a484b5d330c5db0b562",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d26ed08da7f0a08e7467395",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation",
+            "Content of art. 5.9.1.2 (archived only as '...')"
+          ],
+          "notes": "Read arts. 5.9.1.1, 5.9.1.2, 5.9.2.1, 5.9.10.1, 3.1.1, 3.2.1.2 and 3.2.2.1, the exceptions of rubric 28.2 and the definition of manure-tight (identical in the versions from 3 November and 12 December 2026). Floor requirements, scope and the safe start date are right. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "2ea8b2a504a920a95e8cc6aa9f581860e33a4bc4d0fa229c946ef12dcd6c5058",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a contractor that builds stable floors for a classified livestock farm; the duty itself rests on the farm's operator.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-713c7116-fd45-48bb-9d26-45caa4531473",
+          "inputSha256": "a7ce43595aadf981bc4bef13c02f2f652d4830a5bcda4e776ef0fae7efaf4f79",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/2/text",
+              "explanation": "The record states that the permit can allow higher limits (art. 5.3.2.4 § 3) but not the opposite: under § 2 the permit imposes limits stricter than the general or sector conditions where the quality standards of the receiving surface water require it, and sets the limits for parameters marked 'v.g.t.g.'; § 5 allows limits for parameters without a general or sector limit. A reader could take the general values as the most that can be required. The limitations do say that permit conditions were not read.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 5.3.2.4 §§ 2 and 5 (passages p-769507f84b034630248afc91 and p-a2fad665bb2bae1c33e1731e) and say that the permit must be checked for stricter limits.",
+              "evidenceIds": [
+                "e19",
+                "e20"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/2",
+              "explanation": "Art. 5.3.2.2 separately requires pre-treatment of industrial wastewater before discharge into the public sewer, without prejudice to the emission limits. It is not mentioned.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally name art. 5.3.2.2 (p-dbb91123f49de3b3af9b78c6) as a separate duty.",
+              "evidenceIds": [
+                "e10"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f3c31035d6bd16f1f0309ea1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-15128e1911ae8518f0c7f65f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c6590ee880f7a94eb9e9b61",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-878ac20ba193d46bbf327089",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ade900fb6d850442a939c75",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e6602274ca4bd4c996879389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c26d8e280186c83daef79937",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-447ba3d0307c36d2eeb1000f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-345a438ed7400b87dc66780e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7731d5b223eff5621f830f7f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b40130dc14432f85fcc2b473",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7febc7834c3e5e2f2a09cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a21df2a304171c44103cddb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-feb5ff32856e85da5a15671c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d3453c245856b65012f9482",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1d3508299b3281f11d303abd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-769507f84b034630248afc91",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2fad665bb2bae1c33e1731e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbb91123f49de3b3af9b78c6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation",
+            "Annexes 2C, 2.3.1 and 5.3.2 of VLAREM II (contents not checked against activities)"
+          ],
+          "notes": "Read arts. 4.2.1.1 to 4.2.1.3, 4.2.2.1, 4.2.2.1.1, 4.2.2.3.1 to 4.2.2.3.3, 5.3.2.2, 5.3.2.4, 3.1.1 and 3.2.1.2, rubric 3 with its introduction and notes, and the wastewater definitions. All values, zones and the transition of the 29th month are right. Subsection 4.2.2.2 is repealed. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "a7ce43595aadf981bc4bef13c02f2f652d4830a5bcda4e776ef0fae7efaf4f79",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A contractor with a classified discharge from a yard or workshop into the sewer falls under it; unclassified discharges and dewatering water do not.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+          "inputSha256": "5f9dc640ea7b391b3f7db96260785bd7166b8f3b48cbed69406aed2607b86d32",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-878ac20ba193d46bbf327089",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c26d8e280186c83daef79937",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ade900fb6d850442a939c75",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7731d5b223eff5621f830f7f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1313a067a5d2c7e6b91dfc78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b40130dc14432f85fcc2b473",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7febc7834c3e5e2f2a09cc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f7cbb6acb8603031a222b6b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c6590ee880f7a94eb9e9b61",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a21df2a304171c44103cddb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-feb5ff32856e85da5a15671c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8786652f7f162a1500019892",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1d3508299b3281f11d303abd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-29d2d7beb1c19ebd1607500f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b1ad2f235ecee5f845fb190",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9594fc4aefe84d6c98cbbaec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d3453c245856b65012f9482",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec7d9c56113851331edd2d20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-070110455d009df6ac93da7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05b9c306ade37ffa09c11006",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-769507f84b034630248afc91",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a2fad665bb2bae1c33e1731e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0e10f44d8d991926264bdb4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d112a522461e64f6d17efe1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-038ce67f10dff6c94c3455a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7cc766fe0a4334822966952c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-447ba3d0307c36d2eeb1000f",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation",
+            "Annexes 2C, 2.3.1 and 5.3.2 of VLAREM II (contents not checked against activities)"
+          ],
+          "notes": "Read arts. 4.2.1.1 to 4.2.1.3, 4.2.2.1, 4.2.2.1.1, 4.2.2.3.1 to 4.2.2.3.3, 4.2.3.1, 4.2.4.1, 4.2.9.1, 5.3.2.4 and 6.2.2.1.2, rubric 3 with its introduction and notes, and the definitions. Sector limits, stricter and higher permit limits, the drain prohibition and the transition are stated correctly; the dates match the archived versions.",
+          "attestation": {
+            "propositionSha256": "5f9dc640ea7b391b3f7db96260785bd7166b8f3b48cbed69406aed2607b86d32",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A contractor with a classified industrial wastewater discharge in an individually to-be-optimised area falls under it.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b92de4f0-b63c-48fc-906e-f722a023b1d5",
+          "inputSha256": "a46cfd535aa87de688d478e50253dea2ff42d09d2cc9df0d7cf3f2e455fd76f1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The archived Codex copies, including the one of 13 December 2026, also list art. 5.55.3 (31/03/2012 - ..., p-ae87d41d94e601bf7b6b8bc4 and p-76713dbd6851f7cf03da0ecb) without an end date. It has the same sealing duty and adds that taking out of service a boring deeper than 50 m is reported to the groundwater division of the Flemish Environment Agency (VMM). It is probably a remnant of the text replaced on 31 March 2012 by section 5.55.1, but the archive does not say so and the record does not mention it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention art. 5.55.3 and its notice for borings deeper than 50 m, and state that its force next to art. 5.55.1.3 is unresolved until the decree of 23 December 2011 (art. 138) has been read.",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "missingSource": "Flemish Government decree of 23 December 2011, art. 138 (replacement of chapter 5.55), not archived"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/timing/0/text",
+              "explanation": "26 November 2022 is the start of the article version. Art. 36 of the decree of 24 June 2022, which produced it, only replaced one word in § 3, so the wording of § 1 is older. Non-classified borings: art. 6.9.1.1, first paragraph, also reserves taking a boring out of service to a recognised drilling company from 1 January 2015; the record mentions that rule only for classified borings (art. 5.55.1.2).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that the article version starts on 26 November 2022 and that § 1 was not changed then; optionally add the recognised-company rule of art. 6.9.1.1.",
+              "evidenceIds": [
+                "e1",
+                "e9"
+              ],
+              "rootCause": "STALE_VERSION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7381abcb682cd388c348ec47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b006366cb1108faae43652c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7d06dd26fbb65b7964bf56f8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6834de3be56f462fcd8ba52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-846bb2ff64bc429ad8f7c223",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4f719620cb1b8ebb3676a11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ae87d41d94e601bf7b6b8bc4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76713dbd6851f7cf03da0ecb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation",
+            "Flemish Government decree of 23 December 2011, art. 138 (not archived)"
+          ],
+          "notes": "Read arts. 5.55.1.1 to 5.55.1.3, 5.55.3, 5.55.2.9, 5.53.5.1, 6.9.1.1 to 6.9.1.3, rubric 55 in full with its exceptions (versions of 3 November 2026 and 26 September 2027). The duty, the operator and the exceptions match the text. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "a46cfd535aa87de688d478e50253dea2ff42d09d2cc9df0d7cf3f2e455fd76f1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a company that operates a classified boring, for example for geothermal probes or deeper soil investigation in a protection zone; foundation borings are excepted.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+          "inputSha256": "3826d1c9e3a445dcb109dbf0af73f39a83e2221211429965b152a403577e4e73",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b1ad2f235ecee5f845fb190",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fa5f1909fafb810eaaf34cf6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ed299257eba36b99343b7ab7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48da6d7684e6d9148a1ac489",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation"
+          ],
+          "notes": "All four definitions checked word for word in the three archived versions of art. 1.1.2; they are identical. The industrial-emissions and air-quality decrees of 1 October 2026 do not touch them. The safe start date of 3 November 2026 and the note that the wording is older are right. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "3826d1c9e3a445dcb109dbf0af73f39a83e2221211429965b152a403577e4e73",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction sites that discharge dewatering, rain or waste water choose between these routes.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+          "inputSha256": "1036bbf6e6ca741eeecd18281c1c7594629e571f9899ad75f1763bb235396ae7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-17ee8dc7a007885350b9db94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f389c90800b415a2062c326b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5105981344cd985ee9aa7db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e82c354fc99b52790dd7b76f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-026bb255a560453825cf219a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c71c1ef07d662b2559e980e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cf4220667155f539c1545c86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5915d93bf1f422629071057a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616080d736b9a0de54f47319",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation"
+          ],
+          "notes": "Read arts. 5.53.1.1, 5.53.4.1, 5.53.4.2, 5.53.4.3, 5.53.4.5, 5.53.4.6, 5.53.6.2.1, 5.53.6.2.5 and 5.53.6.2.6, the introduction to rubric 53 and rubrics 53.1 to 53.12, and the scope change by the decree of 21 June 2024 (in force 8 April 2025). First-class limits, the counting rule, the automatic-recording derogation and the dates are right. The annex version from 26 September 2027 repeats the quoted parts. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "1036bbf6e6ca741eeecd18281c1c7594629e571f9899ad75f1763bb235396ae7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a company with its own first-class groundwater extraction; construction dewatering of rubric 53.2 is outside this section.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-d3f9e0a5-bf0e-40eb-b1ae-f969b8d51c10",
+          "inputSha256": "a466807d16b07b0f94738f56abfe0048879dfc90185210d46d6172559fe6b8c9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d3f9e0a5bf0e10eb91aef969",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24c934246efdd847667575d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8b83401d97fa00c81dfe5af",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f5c36cd1fcec142f7ef44543",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c608d367eeaccc16ad48542e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68ca1dfd2e8d66f27330c037",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cd80f0ade0773ec46a574d8a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4b39dd5f777c1d214d91bc8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6518232bcec7a36ed158dfcb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ad806de9b3d556aa9cc9dd4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4bc47cd66237cba60e49a3bd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a21df2a304171c44103cddb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f37a045ffd60f80f30ffa8c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a141c62ce520c22f5603ea60",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0b74376fdcf3c78108c966e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cfef7a8f2323413e87bfb5a1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10f8f76dfc275523d7cd707a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-624daf98c9489a69537fac4b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-55fb1f2f63dc6b839fae3466",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45dc20f17f0d1c3ad87eb4dc",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation"
+          ],
+          "notes": "Read arts. 5.2.4.0.1 to 5.2.4.0.3, 5.2.4.5.4, 5.2.4.6.1, 5.2.4.6.5, 5.2.4.6.6 and 5.2.5.1.1, rubrics 2.3.6, 2.3.7, 2.4 (introduction) and 2.4.4 and the landfill definitions. The transition for landfills permitted before 16 July 2001, the 30-year aftercare and the overlap of rubrics are supported, and the readings are marked as readings. Rubric 2.3.6, c), 4° (underground storage of hazardous waste) is not named, but the record does not claim a complete list of subrubrics.",
+          "attestation": {
+            "propositionSha256": "a466807d16b07b0f94738f56abfe0048879dfc90185210d46d6172559fe6b8c9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies only to a company that operates a landfill, for example for inert waste or bonded asbestos; depositing waste at another operator's landfill does not make a contractor the addressee.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994",
+          "inputSha256": "7f7f7caf67550f27cc68339ac20dbff0a4000227963d0085070df11a2cc1c32f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The record says that later amendments of annex 5.53.1 were not checked and points only to the Gazette scan of 2009. The amendments are archived as text in flemish-vlarem-ii-1995 (annex 5.53.1, version from 1 October 2019): chapter 3, point 3 requires borings for borehole thermal energy storage to be filled from bottom to top with a filling pipe, with a frost-resistant material of attested permeability below 10-8 m/s, and point 2.3 of chapter 2 reserves filling abandoned extractions to a recognised drilling company from 1 January 2015. The record thus understates what is available on how the filling is done.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name the archived amendments of annex 5.53.1 and, as far as applicable to filling, state or link the method; keep the caveat for the 2009 scan.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/timing/0/text",
+              "explanation": "26 November 2022 is the start of the article version. Art. 36 of the decree of 24 June 2022 only replaced one word in § 3, so the wording of § 2 is older. The Codex also still lists art. 5.55.3 § 2 (from 31 March 2012, no end date) with the same filling duty. Non-classified borings: art. 6.9.1.1, first paragraph, also reserves taking a boring out of service to a recognised drilling company from 1 January 2015; the record mentions that rule only for classified borings (art. 5.55.1.2).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that § 2 was not changed on 26 November 2022, and mention art. 5.55.3 § 2.",
+              "evidenceIds": [
+                "e1",
+                "e9"
+              ],
+              "rootCause": "STALE_VERSION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7381abcb682cd388c348ec47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b006366cb1108faae43652c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-292b8c8bc6effe3f6e6bd3ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6834de3be56f462fcd8ba52",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-846bb2ff64bc429ad8f7c223",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4f719620cb1b8ebb3676a11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3891b22d79b716bd4e93370d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bbcf76ae00590ab9f90026ce",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation",
+            "Annex 5.53.1, Gazette scan of 27 January 2009 (filling method of chapter 2 not read)"
+          ],
+          "notes": "Read arts. 5.55.1.1 to 5.55.1.3, 5.55.3, 5.55.2.9, 5.53.5.1, 6.9.1.1 to 6.9.1.3, rubric 55 in full with its exceptions, and the archived amendments of annex 5.53.1. The filling duty and its condition (potential danger to groundwater quality) match the text. Blind is false: the record's own improvement note says what an earlier correction added, removed or found missing. No review result was opened.",
+          "attestation": {
+            "propositionSha256": "7f7f7caf67550f27cc68339ac20dbff0a4000227963d0085070df11a2cc1c32f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a company that operates a classified boring; foundation borings are excepted.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20",
+          "inputSha256": "cdd3ebed108408229fd7d53dbb054504ff16f524944d070400a3ac7e2bfddb17",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e8e9ccdbc3482429f339e048",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b41eed069b5a47e27bb2daf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37c7ca19bfb27e376a197f9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5ca982197ccde158177b23f",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees other than those archived",
+            "Permit conditions of any specific installation"
+          ],
+          "notes": "Read arts. 5.4.1.1, 5.4.3.1.1, 5.4.3.2.1 to 5.4.3.2.3, 5.4.3.2.5 and 5.59.1.1, rubric 4 with its introduction and rubric 4.3 and rubric 59 with its introduction and rubric 59.3. Scope, both exclusions and the without-prejudice clause are right. Art. 5.4.3.2.5 only delayed art. 5.4.3.2.3 § 4 to 1 January 2010 and does not affect this scope rule.",
+          "attestation": {
+            "propositionSha256": "cdd3ebed108408229fd7d53dbb054504ff16f524944d070400a3ac7e2bfddb17",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a company that spray-coats its vehicles or trailers in its own classified workshop; painting buildings is excepted from rubric 4.3.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.4
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+          "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43"
+        },
+        {
+          "sourceId": "flemish-vlarem-amendment-2022-06-24",
+          "sourceSha256": "7588e0ba5fa2ff5d5a58365e645e3c4189c7a8c1e9f0c24ced8da2aac86b1877"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+          "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03",
+          "sourceSha256": "d42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+          "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+          "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+          "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03",
+          "sourceSha256": "1a8f075d2bb912ebce8687e2823570d3809128d0644bcae86c1ef35d91aa6d66"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-11",
+          "sourceSha256": "aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+          "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+          "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+        }
+      ]
+    }
+  },
+  "baseCommit": "d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+  "createdAt": "2026-12-26T01:03:53Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
