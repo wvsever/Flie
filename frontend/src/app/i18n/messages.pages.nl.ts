@@ -6921,7 +6921,7 @@ export const pagesNl: PageMessages = {
   'choices.workerScreens.serviceJobs':
     'Werknemers openen het toestel of de klacht van hun werkbon, en registreren het bezoek of de herstelling',
   'choices.workerScreens.productSheets':
-    'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag',
+    'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':
     'Elke keuze staat standaard uit. Uitzetten verbergt ze op de telefoon en weigert niets: een bonnetje, rit, aanvraag of opleverpunt dat al op een telefoon staat, wordt nog aanvaard, en de bonnetjes van een werknemer die op een beslissing wachten of geweigerd zijn en zijn recente verlofaanvragen blijven zichtbaar. Ploegbazen en beheerders houden alle kaarten.',
   'crewPermits.until': 'tot {date}',
@@ -8997,8 +8997,8 @@ export const pagesNl: PageMessages = {
   'siteProducts.delivered': 'Geleverd op {date}',
   'siteProducts.archived': 'Deze werf is gearchiveerd, dus er komt niets bij.',
   'siteProducts.tooMany': 'Deze werf heeft al het hoogste aantal producten.',
-  'mySheets.title': 'Veiligheidsinformatiebladen op uw werf',
-  'mySheets.none': 'Geen blad geregistreerd: vraag het aan uw werfleider voor u het gebruikt.',
+  'mySheets.title': 'Veiligheidsinformatiebladen voor vandaag',
+  'mySheets.none': 'Geen blad geregistreerd: vraag het aan je werfleider voor je het gebruikt.',
   'waste.title': 'Afvalafvoer',
   'waste.hint':
     'Eén lijn per container of bestelwagen. Laat leeg wat u niet weet; het ontvangstbewijs kan later volgen.',

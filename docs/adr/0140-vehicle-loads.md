@@ -26,4 +26,12 @@ The points calculation of the transport agreement, which waits for its text; rea
 
 A company keeps the training history of workers trained for dangerous goods at least five years (royal decree of 28 June 2009, art. 16; repealed for Brussels since 27 October 2022), which the hint at the retention period for ended records says.
 
-Not built: totals against limits, the written instructions and equipment a van may need, and a driver's view. For a specialist: all of these, once the 2027 text is saved.
+Not built: totals against limits, the written instructions and equipment a van may need, and at first a driver's view (built since, see the amendment). For a specialist: the rest of these, once the 2027 text is saved.
+
+## Amendment: for the driver of the van (26 December 2026)
+
+Accepted by the agent for [BC78](../belgian-construction/bc78.md). No migration and no new personal data. It replaces "administrators only" above for reading.
+
+- **Safety data sheets for today** on Today also lists what the office recorded on board of the vehicles the reader holds that day: the van, the amounts, the day they were counted and the transport line, or that it was not copied. The sheet opens like those of a site, also without a signal ([ADR 0175](0175-site-records-without-a-signal.md)).
+- **The existing company choice** for sheets on the phone (`worker_product_sheets`, off by default) covers it, and its text now says so. The server checks the choice and today's vehicle for the list and for each file.
+- The driver changes nothing. The card says that it is not a transport document and is compared with no limit, as the printed list does.

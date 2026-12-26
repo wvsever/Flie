@@ -150,6 +150,43 @@ describe('MyProductSheets', () => {
     const root = await show([{ ...foam, worksiteLabel: 'Harbour' }]);
     expect(root.textContent).toContain('Harbour');
     expect(root.textContent).toContain('ask your supervisor');
+    expect(root.textContent).not.toContain('Not a transport document');
+  });
+
+  it('shows what is on board of the van the reader drives (BC78)', async () => {
+    providers();
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(MyProductSheets);
+    fixture.detectChanges();
+    const onBoard = {
+      id: 'l1',
+      vehicleLabel: 'Van 1 (demo)',
+      packages: 6,
+      amountThousandths: 750,
+      unit: 'l',
+      countedOn: '2026-12-23',
+      transportLine: null,
+    };
+    http.expectOne('/api/v1/me/product-sheets').flush({
+      enabled: true,
+      products: [
+        { ...foam, worksiteLabel: null, onBoard },
+        {
+          ...foam,
+          worksiteLabel: null,
+          onBoard: { ...onBoard, id: 'l2', transportLine: 'UN 1950' },
+        },
+      ],
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const rows = [...root.querySelectorAll('li')].map((row) =>
+      row.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(rows[0]).toContain('Van 1 (demo) · 6 × 0.75 l · counted on 23 Dec 2026');
+    expect(rows[0]).toContain('Transport line not copied from the sheet');
+    expect(rows[1]).toContain('UN 1950');
+    expect(root.textContent).toContain('Not a transport document');
   });
 
   it('keeps the PDFs on the phone, opens them without a signal and fetches a newer one (ADR 0175)', async () => {

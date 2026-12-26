@@ -1,5 +1,6 @@
 import type {
   HazardousProductStore,
+  ProductOnBoard,
   SiteDelivery,
   SiteProduct,
   StoredSheet,
@@ -217,6 +218,43 @@ export class D1HazardousProductStore implements HazardousProductStore {
       deliveredOn: row.delivered_on,
       inUse: row.in_use === 1,
       fileStoredAt: row.stored_at,
+    }));
+  }
+
+  async onBoard(vehicleIds: readonly string[]): Promise<ProductOnBoard[]> {
+    if (vehicleIds.length === 0) return [];
+    const rows = await this.db
+      .prepare(
+        `SELECT p.*, l.id AS load_id, l.packages, l.amount_thousandths, l.unit, l.counted_on,
+           v.label AS vehicle_label
+         FROM vehicle_loads l
+         JOIN hazardous_products p ON p.id = l.product_id
+         JOIN vehicles v ON v.id = l.vehicle_id
+         WHERE l.vehicle_id IN (SELECT value FROM json_each(?))
+         ORDER BY v.label COLLATE NOCASE, v.id, p.name COLLATE NOCASE, l.id`,
+      )
+      .bind(JSON.stringify(vehicleIds))
+      .all<
+        Row & {
+          load_id: string;
+          packages: number;
+          amount_thousandths: number;
+          unit: 'l' | 'kg';
+          counted_on: string;
+          vehicle_label: string;
+        }
+      >();
+    return rows.results.map((row) => ({
+      ...toProduct(row),
+      fileStoredAt: row.stored_at,
+      load: {
+        id: row.load_id,
+        vehicleLabel: row.vehicle_label,
+        packages: row.packages,
+        amountThousandths: row.amount_thousandths,
+        unit: row.unit,
+        countedOn: row.counted_on,
+      },
     }));
   }
 
