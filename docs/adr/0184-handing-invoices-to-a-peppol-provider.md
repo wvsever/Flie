@@ -33,3 +33,7 @@ An AI reading; no lawyer checked it. The Dutch and French texts need a native sp
 - **Building the file on the server.** Its rules live in the browser, where the office answers what the invoice lacks; a second copy could differ. The server's comparison is small and enough to stop a wrong file.
 - **Sending when issued.** One press fewer, but a send cannot be taken back.
 - **Marking an outage as failed.** The office would then send the invoice again by hand, perhaps a second time.
+
+## Amendment, 26 December 2026
+
+Real providers can now be connected by the company's administrator: [ADR 0205](0205-every-peppol-provider.md). An unanswered send is offered again only where the provider takes a repeat once; elsewhere the office records what it found there.

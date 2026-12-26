@@ -1589,7 +1589,7 @@ paths:
                       required: [label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn]
                       properties:
                         label: { type: string }
-                        receivedOn: { type: string, format: date }
+                        receivedOn: { type: [string, 'null'], format: date }
                         recordOn: { type: [string, 'null'], format: date }
                         invoiceOn: { type: [string, 'null'], format: date }
                         suspendedDays: { type: integer }
@@ -14796,14 +14796,20 @@ paths:
       summary: What was handed to the company's Peppol provider for an issued invoice (administrators).
       responses:
         '200':
-          description: The configured provider, or null, and the sends, newest first.
+          description: The chosen provider, or null, and the sends, newest first.
           content:
             application/json:
               schema:
                 type: object
                 required: [provider, sends]
                 properties:
-                  provider: { type: [string, 'null'] }
+                  provider:
+                    type: [object, 'null']
+                    required: [label, kind, test]
+                    properties:
+                      label: { type: string }
+                      kind: { type: string, enum: [api, mail, hand, mock] }
+                      test: { type: boolean, description: The provider's test environment. }
                   sends:
                     type: array
                     items: { $ref: '#/components/schemas/InvoiceSend' }
@@ -14813,7 +14819,7 @@ paths:
       operationId: sendInvoice
       summary: Hand an issued invoice's structured file to the company's Peppol provider (administrators).
       description: >-
-        The file must state the invoice as issued. An invoice goes out once: 409 already-sent unless the earlier send was refused, switched-off without a provider.
+        The file must state the invoice as issued. An invoice goes out once, and once more to a provider's test environment: 409 already-sent unless the earlier send of that sort was refused, switched-off without a provider.
       requestBody:
         required: true
         content:
@@ -14846,7 +14852,7 @@ paths:
       operationId: followUpInvoiceSend
       summary: Offer an unconfirmed send again with the same file, or ask what became of one (administrators).
       description: >-
-        409 switched-off without a provider, other-provider when another one is configured now.
+        409 switched-off without a provider, other-provider when another one is chosen now, look-first when a repeat could send it twice or this provider cannot say what happened.
       requestBody:
         required: true
         content:
@@ -14860,6 +14866,142 @@ paths:
               schema: { $ref: '#/components/schemas/InvoiceSend' }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /invoice-sends/{id}/settle:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: settleInvoiceSend
+      summary: Record what the office found at the provider where Flie cannot find out (administrators, ADR 0205).
+      description: >-
+        sent only for a send whose next step is check; refused for one whose next step is check or return, after which the invoice can be sent again. 409 not-open otherwise.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [outcome]
+              properties:
+                outcome: { type: string, enum: [sent, refused] }
+      responses:
+        '200':
+          description: The send as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSend' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /e-invoice-connection:
+    get:
+      operationId: getEInvoiceConnection
+      summary: The company's Peppol provider and those Flie knows by name (administrators, ADR 0205).
+      responses:
+        '200':
+          description: Never holds a key or password, only which are stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EInvoiceConnectionView' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveEInvoiceConnection
+      summary: Choose the company's Peppol provider (administrators, ADR 0205, ADR 0206).
+      description: >-
+        A key left out or empty stays as stored while the address it was typed for is the same; otherwise 422 required. 409 stale when somebody else saved, no-mail when the installation sends no e-mail, demo in a demonstration. 503 personal-data-key-missing when the installation has no encryption key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provider, version]
+              properties:
+                provider:
+                  {
+                    type: string,
+                    description: 'The id of a known provider, or other, mail or hand.',
+                  }
+                label:
+                  {
+                    type: string,
+                    maxLength: 80,
+                    description: "The provider's name, for other, mail and hand.",
+                  }
+                test:
+                  {
+                    type: boolean,
+                    description: 'Use its test environment; for a known provider and other.',
+                  }
+                values: { type: object, additionalProperties: { type: string, maxLength: 200 } }
+                secrets: { type: object, additionalProperties: { type: string, maxLength: 4000 } }
+                address:
+                  {
+                    type: string,
+                    maxLength: 200,
+                    description: 'Where the provider takes files by e-mail, for mail.',
+                  }
+                api: { $ref: '#/components/schemas/EInvoiceOtherApi' }
+                version: { type: integer, minimum: 0, description: 0 when none is stored. }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EInvoiceConnectionView' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeEInvoiceConnection
+      summary: Stop using the provider and forget its keys (administrators, ADR 0206).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Removed; what was sent and received stays recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EInvoiceConnectionView' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /e-invoice-connection/check:
+    post:
+      operationId: checkEInvoiceConnection
+      summary: Try the stored keys by reading the provider's inbox; sends nothing (administrators, ADR 0205).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: What the provider answered, or cannot-check when it has no inbox to read.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [outcome]
+                properties:
+                  outcome:
+                    type: string
+                    enum: [reached, cannot-check, unauthorized, rate-limited, unavailable]
+                  waiting: { type: integer, minimum: 0, description: Only when reached. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
   /invoice-sends/{id}/file:
     parameters:
@@ -19796,9 +19938,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [invoices, truncated, years, provider]
+                required: [invoices, truncated, years, provider, providerLabel, providerTest]
                 properties:
                   provider: { type: [string, 'null'] }
+                  providerLabel: { type: [string, 'null'] }
+                  providerTest: { type: boolean }
                   invoices:
                     type: array
                     items: { $ref: '#/components/schemas/SupplierInvoice' }
@@ -22738,11 +22882,17 @@ components:
         replayed: { type: boolean }
     InvoiceSend:
       type: object
-      required: [id, invoiceId, provider, state, failure, createdAt, updatedAt]
+      required: [id, invoiceId, provider, test, state, failure, createdAt, updatedAt, next]
       properties:
         id: { type: string, format: uuid }
         invoiceId: { type: string, format: uuid }
         provider: { type: string }
+        test: { type: boolean, description: It went to a test environment. }
+        next:
+          type: [string, 'null']
+          enum: [retry, ask, check, return, null]
+          description: >-
+            retry offers it again and ask asks the provider, both with follow-up. check and return are for a person who looked at the provider, with settle.
         state:
           type: string
           enum: [unconfirmed, sent, delivered, refused]
@@ -22752,6 +22902,62 @@ components:
           enum: [rejected, unknown-receiver, unauthorized, rate-limited, unavailable, null]
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+    EInvoiceOtherApi:
+      type: object
+      description: A provider's interface as its administrator describes it (ADR 0205). Every field is a text; an absent one is empty.
+      required: [baseUrl, sendPath]
+      additionalProperties: { type: string }
+      properties:
+        baseUrl: { type: string, format: uri }
+        auth: { type: string, enum: [bearer, headers, basic, oauth] }
+        sendPath: { type: string }
+        body: { type: string, enum: [xml, json, json-base64, multipart] }
+        documentIn: { type: string, enum: [body, field, base64, link] }
+        doneMethod: { type: string, enum: [POST, PUT, PATCH] }
+    EInvoiceConnectionView:
+      type: object
+      required: [known, connection, canKeepKeys, canMail, demo]
+      properties:
+        known:
+          type: array
+          items:
+            type: object
+            required: [id, label, docs, fields, asks, receives, repeatSafe, sameAddress, note]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              docs: { type: string, format: uri }
+              fields:
+                type: array
+                items:
+                  type: object
+                  required: [name, secret]
+                  properties:
+                    name: { type: string }
+                    secret: { type: boolean }
+              asks: { type: boolean, description: Flie can ask what became of an invoice. }
+              receives: { type: boolean, description: Flie can read its inbox. }
+              repeatSafe: { type: boolean, description: It takes a repeated request once. }
+              sameAddress:
+                { type: boolean, description: Its test environment has the same address. }
+              note: { type: [string, 'null'] }
+        connection:
+          type: [object, 'null']
+          required: [provider, label, test, values, secrets, usable, version, updatedAt]
+          properties:
+            provider: { type: string }
+            label: { type: string }
+            test: { type: boolean }
+            values: { type: object, additionalProperties: { type: string } }
+            address: { type: string }
+            api: { $ref: '#/components/schemas/EInvoiceOtherApi' }
+            secrets: { type: array, items: { type: string }, description: Which keys are stored. }
+            usable: { type: boolean, description: False when the stored keys no longer open. }
+            version: { type: integer, minimum: 1 }
+            updatedAt: { type: string, format: date-time }
+        canKeepKeys: { type: boolean }
+        canMail: { type: boolean }
+        demo: { type: boolean }
     InvoiceSendResult:
       type: object
       required: [send, replayed]

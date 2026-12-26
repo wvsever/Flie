@@ -44,6 +44,9 @@ export interface SupplierInvoiceDeps {
   readonly years: { counterpartyPaymentYears(): Promise<number> };
   /** The name of the configured Peppol provider, or null. */
   readonly provider: string | null;
+  /** What people call it, and whether it is a test environment. */
+  readonly providerLabel: string | null;
+  readonly providerTest: boolean;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -64,6 +67,8 @@ export interface SupplierInvoiceListing {
   readonly years: number;
   /** The Peppol provider whose inbox can be read, or null. */
   readonly provider: string | null;
+  readonly providerLabel: string | null;
+  readonly providerTest: boolean;
 }
 
 export async function listSupplierInvoices(
@@ -81,6 +86,8 @@ export async function listSupplierInvoices(
     truncated: invoices.length > SUPPLIER_INVOICES_LIMIT,
     years,
     provider: deps.provider,
+    providerLabel: deps.providerLabel,
+    providerTest: deps.providerTest,
   });
 }
 

@@ -111,6 +111,7 @@ export class Settings implements OnInit {
   /** The pages that belong to Settings, linked in one place at the top. */
   protected readonly pages: readonly { path: string; title: MessageKey; hint: MessageKey }[] = [
     { path: '/settings/choices', title: 'choices.title', hint: 'choices.linkHint' },
+    { path: '/settings/peppol', title: 'peppol.title', hint: 'peppol.linkHint' },
     { path: '/settings/working-time', title: 'arrangements.title', hint: 'arrangements.linkHint' },
     { path: '/settings/work-rules', title: 'workRules.title', hint: 'workRules.linkHint' },
     { path: '/settings/joint-committee', title: 'committees.title', hint: 'committees.linkHint' },

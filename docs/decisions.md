@@ -181,3 +181,5 @@
 | [D-0cdcccba-5c45-4c74-927d-14e8b5072258](decisions/d-0cdcccba-5c45-4c74-927d-14e8b5072258.md#d-0cdcccba-5c45-4c74-927d-14e8b5072258) | Weeks marked as given to payroll (BC53) |
 | [D-e2ab258f-3076-46be-8dd6-7ca3e82b48ef](decisions/d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef.md#d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef) | Notes about apprentices for supervisors (BC75) |
 | [D-f13a8f37-638a-4690-b5d1-e450381a8685](decisions/d-f13a8f37-638a-4690-b5d1-e450381a8685.md#d-f13a8f37-638a-4690-b5d1-e450381a8685) | The owner agrees to recording permit renewals, partners, contacts and a Dimona reference |
+| [D-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45](decisions/d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45.md#d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45) | BC38: every Peppol provider |
+| [D-f641961e-d3eb-4984-9149-522c8507e2aa](decisions/d-f641961e-d3eb-4984-9149-522c8507e2aa.md#d-f641961e-d3eb-4984-9149-522c8507e2aa) | A supervisor enters an accident, damage or theft from the site (BC37, BC73) |
