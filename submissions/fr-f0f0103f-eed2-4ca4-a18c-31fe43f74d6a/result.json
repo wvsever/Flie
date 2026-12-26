@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9060f0e792007377ec7c4f9f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "294836ef50624f0016cb77cae3044624e968c30a",
+  "startedAt": "2026-12-26T00:55:22Z",
+  "completedAt": "2026-12-26T01:03:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-f8974110-ec62-46e8-80b9-dbe599716ce6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f8974110-ec62-46e8-80b9-dbe599716ce6",
+      "inputSha256": "2a64ae8cfe6bf9a02dc15625fdea4cb77ea0f5e18b8ed6985b2093b87c994653",
+      "outputSha256": "85f8a4bf467148294be2ad8e70ba93c6d9234a184ea2bc7bd8c81e71c283472a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins four independently amendable rules of art. 5.53.6.1.3 § 2 with different triggers: (1) first subparagraph, a duty for every subrubric 53.2 dewatering to limit the net volume or return it with BAT without flooding third parties; (2) second subparagraph, quality standards for water that is returned, with its own permit derogation and (fourth subparagraph) an eighteen-month transition; (3) third subparagraph, conductivity and chloride limits on returning, with its own permit derogation. The fifth to eighth subparagraphs and every sentence of § 3 are already separate records, so this bundle is out of line with the atomic granularity of the same article.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into: (a) § 2, first subparagraph (limit or return, BAT, return wells or infiltration, no flooding); (b) § 2, second and fourth subparagraphs (quality of returned water and the eighteen-month transition for existing installations); (c) § 2, third subparagraph (conductivity above 1600 µS/cm and chloride above 250 mg/l only into equal or higher groundwater, unless the permit states otherwise). Keep the DEPENDS_ON on lk-46f3dd8f in each successor and keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports it. Art. 5.53.6.1.3 § 2 (version from 8 April 2025, p-fb9904cf6cac8210dfd71c00, unchanged in the 13 December 2026 Codex copy) has a first subparagraph without a permit reservation (limit or return the net extracted volume with BAT, return wells or infiltration, no flooding for third parties), a second subparagraph with its own reservation on the quality of returned water, a third subparagraph with its own reservation on conductivity and chloride, and a fourth subparagraph whose eighteen-month transition refers only to 'een nieuwe, strengere waarde als vermeld in het tweede lid'. Split into lk-707a7f2f-9298-4a3f-8453-3b50557c2269 (first subparagraph), lk-0e5b654e-d75d-4e72-8dcf-62f8bd5145aa (second and fourth subparagraphs) and lk-5e7b0a5a-b7cb-45e6-874f-7a0f26179dd8 (third subparagraph); each keeps the DEPENDS_ON on lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9, the art. 5.53.6.1.1 scope and rubric 53 exception d, and carries SPLIT_FROM to the original, which is marked SPLIT with these successorIds. The other reviewer passed the record without findings; the split changes no statement of content.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-fb9904cf6cac8210dfd71c00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9": "7e11820edcdba2b7b78c91b19b5355b5d769bf91486316c1e23ebf582cc47f8e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidations.",
+        "VLAREM II art. 2.4.1.1 § 2 standards and VLAREBO annex II groundwater guide values: not read for values."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split by subparagraph into lk-707a7f2f-9298-4a3f-8453-3b50557c2269 (§ 2, first subparagraph), lk-0e5b654e-d75d-4e72-8dcf-62f8bd5145aa (§ 2, second and fourth subparagraphs) and lk-5e7b0a5a-b7cb-45e6-874f-7a0f26179dd8 (§ 2, third subparagraph); original marked SPLIT. Quotations re-checked in flemish-vlarem-ii-1995 and in the 13 December 2026 Codex copy (identical wording).",
+      "successorIds": [
+        "lk-707a7f2f-9298-4a3f-8453-3b50557c2269",
+        "lk-0e5b654e-d75d-4e72-8dcf-62f8bd5145aa",
+        "lk-5e7b0a5a-b7cb-45e6-874f-7a0f26179dd8"
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+      "reason": "Not edited in this package: its merge with lk-889cc951 is handled in a separate merge package that holds both records, so its open MERGE findings stay with that package."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10330 propositions in a worktree at main 294836ef5062 with the split original and 3 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 4747 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-3a9d86db-da7f-4c1f-8380-fefaa7c58045 and validate.history fr-944e6256-375c-474f-addc-cdc41c092127",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main d0edce4dbbd2, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 2a64ae8cfe6b -> 85f8a4bf4671"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-9060f0e792007377ec7c4f9f, fence 3136 (scope improvement:lp-4c09191c109c88c0d7198ead), routed by improvement.plan fr-8846232e-a40e-47f4-9c5f-65eca50c5e16. Findings handled: the published FINAL_REVIEW results claude-w25-rev-a (PASS, no findings) and claude-w25-rev-b (SPLIT, f1 MAJOR ATOMICITY, resolved). lk-f8974110 split into lk-707a7f2f-9298-4a3f-8453-3b50557c2269, lk-0e5b654e-d75d-4e72-8dcf-62f8bd5145aa and lk-5e7b0a5a-b7cb-45e6-874f-7a0f26179dd8 (review null, no secondOpinions). No typed edge in the corpus points to lk-f8974110; it is named only in limitation text of lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c and lk-4d20ec79-f562-4588-93fe-8b6808ce782e (not edited, outside the package). Twin not edited (outside the package): lk-3c508680-2e09-480e-82db-6d233f9e828b (art. 5.53.6.1/1.3 § 3, subrubric 53.5) joins the return preference, the quality requirements, the conductivity and chloride rule and the eighteen-month transition in one record. lk-7016b71a-2f4a-42a2-af92-000000000155 is listed as blocked and left unchanged."
+}
