@@ -12797,6 +12797,9 @@ export const pagesFr: PageMessages = {
   'pumping.startedOn': 'Pompage commencé le',
   'pumping.stoppedOn': 'Pompage arrêté le',
   'pumping.consentOn': 'Accord de déversement donné le',
+  'pumping.open.today': 'Pompage sur {site}, {job} : aucun relevé du compteur aujourd’hui.',
+  'pumping.open.week': 'Pompage sur {site}, {job} : aucun relevé du compteur cette semaine.',
+  'pumping.openMore': 'Et encore {count} pompages sans relevé.',
   'pumping.asked.today':
     'Pas de relevé aujourd’hui. Il en faut un à chacun des cinq premiers jours ouvrables après le début.',
   'pumping.asked.week':

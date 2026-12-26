@@ -3338,6 +3338,10 @@ const SITE_LOG_HANDLERS = {
     (c) => siteLogs.removeFromLog(logDeps(c), { store: pumpingStores(c).readings }, c.actor, id(c)),
     (value) => value,
   ),
+  'runningPumps.list': siteRead(
+    (c) => siteLogs.runningPumps(logDeps(c), pumpingStores(c), c.actor),
+    (value) => value,
+  ),
   'pumpingYear.get': siteRead(
     (c) =>
       siteLogs.readPumpingYear(

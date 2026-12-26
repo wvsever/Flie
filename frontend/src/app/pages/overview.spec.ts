@@ -184,6 +184,7 @@ describe('Overview', () => {
       // Today's obligations per site are a section of the overview and load once.
       http.expectOne('/api/v1/compliance');
       http.expectOne('/api/v1/missing-sign-rounds');
+      http.expectOne('/api/v1/running-pumps');
       http.expectNone('/api/v1/office-reminders');
       http.expectOne('/api/v1/site-reminders');
       // The ready-to-start count reads today and tomorrow (BC11).

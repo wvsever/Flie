@@ -12677,6 +12677,9 @@ export const pagesNl: PageMessages = {
   'pumping.startedOn': 'Bemaling gestart op',
   'pumping.stoppedOn': 'Bemaling gestopt op',
   'pumping.consentOn': 'Toelating om te lozen gegeven op',
+  'pumping.open.today': 'Bemaling op {site}, {job}: vandaag nog geen meterstand genoteerd.',
+  'pumping.open.week': 'Bemaling op {site}, {job}: deze week nog geen meterstand genoteerd.',
+  'pumping.openMore': 'En nog {count} bemalingen zonder meterstand.',
   'pumping.asked.today':
     'Vandaag geen meterstand. Op elk van de eerste vijf werkdagen na de start wordt er een gevraagd.',
   'pumping.asked.week':

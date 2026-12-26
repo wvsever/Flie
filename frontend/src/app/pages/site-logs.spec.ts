@@ -9,6 +9,7 @@ import { Session } from '../session/session.service';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import PumpingYear from './pumping-year';
+import { PumpingReminder } from './pumping-reminder';
 import { SignRoundReminder } from './sign-round-reminder';
 import SiteEnergy from './site-energy';
 import SiteFacilities from './site-facilities';
@@ -333,6 +334,56 @@ describe('SignRoundReminder', () => {
     await render(SignRoundReminder, 'admin', {});
     await answer('/missing-sign-rounds', { sites: [] });
     expect(root.querySelector('[data-sign-rounds]')).toBeNull();
+  });
+});
+
+describe('PumpingReminder', () => {
+  const monday = '2027-02-15';
+  const pump = (id: string, fields: object = {}) => ({
+    id,
+    label: `Job ${id}`,
+    worksiteId: 's1',
+    siteLabel: 'Quay (demo)',
+    acknowledgedOn: null,
+    startedOn: '2027-02-01',
+    stoppedOn: null,
+    lastReadOn: '2027-02-08',
+    ...fields,
+  });
+
+  it('asks what the site’s own page asks, per job', async () => {
+    await render(PumpingReminder, 'supervisor', {});
+    await answer('/running-pumps', {
+      today: monday,
+      jobs: [
+        pump('a'),
+        pump('b', { lastReadOn: monday }),
+        pump('c', { startedOn: '2027-02-12', lastReadOn: null }),
+        pump('d', { startedOn: monday, lastReadOn: null }),
+      ],
+    });
+    const lines = [...root.querySelectorAll('li')].map(({ textContent }) => textContent.trim());
+    expect(lines).toEqual([
+      'Pumping at Quay (demo), Job a: no meter reading this week yet.',
+      'Pumping at Quay (demo), Job c: no meter reading today yet.',
+    ]);
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('/sites/s1/pumping');
+  });
+
+  it('names five jobs and counts the others', async () => {
+    await render(PumpingReminder, 'admin', {});
+    await answer('/running-pumps', {
+      today: monday,
+      jobs: ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => pump(id)),
+    });
+    expect(root.querySelectorAll('li')).toHaveLength(6);
+    expect(root.textContent).toContain('And 2 more jobs that pump without a reading.');
+  });
+
+  it('shows nothing when every meter was read', async () => {
+    await render(PumpingReminder, 'admin', {});
+    await answer('/running-pumps', { today: monday, jobs: [pump('b', { lastReadOn: monday })] });
+    expect(root.querySelector('[data-pumping]')).toBeNull();
   });
 });
 

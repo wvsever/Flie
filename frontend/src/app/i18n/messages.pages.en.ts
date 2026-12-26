@@ -12460,6 +12460,9 @@ export const pagesEn = {
   'pumping.startedOn': 'Pumping started on',
   'pumping.stoppedOn': 'Pumping stopped on',
   'pumping.consentOn': 'Consent to discharge given on',
+  'pumping.open.today': 'Pumping at {site}, {job}: no meter reading today yet.',
+  'pumping.open.week': 'Pumping at {site}, {job}: no meter reading this week yet.',
+  'pumping.openMore': 'And {count} more jobs that pump without a reading.',
   'pumping.asked.today':
     'No reading today. One is asked on each of the first five working days after the start.',
   'pumping.asked.week':

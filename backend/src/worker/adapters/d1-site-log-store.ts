@@ -11,6 +11,7 @@ import type {
   PhotoOwner,
   PollutionStores,
   PumpingStores,
+  RunningJob,
   ReadingFields,
   ShownRecord,
   SignStores,
@@ -185,6 +186,25 @@ export function d1PumpingStores(db: D1Database): PumpingStores {
         })),
         readings: (read?.results ?? []).map((row) => readings.shown(row)),
       };
+    },
+    async running(scope, day) {
+      const own = scope === 'active' ? '' : 'AND s.id IN (SELECT value FROM json_each(?2))';
+      const { results } = await db
+        .prepare(
+          `SELECT j.id, j.label, s.id AS worksiteId, s.label AS siteLabel,
+             j.acknowledged_on AS acknowledgedOn, j.started_on AS startedOn,
+             j.stopped_on AS stoppedOn,
+             (SELECT max(r.read_on) FROM pumping_readings r
+              WHERE r.job_id = j.id AND r.read_on <= ?1) AS lastReadOn
+           FROM pumping_jobs j JOIN worksites s ON s.id = j.worksite_id
+           WHERE j.started_on <= ?1 AND (j.stopped_on IS NULL OR j.stopped_on >= ?1)
+             AND s.state = 'active' AND s.country = 'BE' AND coalesce(s.region, 'flanders') = 'flanders'
+             ${own}
+           ORDER BY s.label, j.started_on, j.id`,
+        )
+        .bind(day, ...(scope === 'active' ? [] : [JSON.stringify(scope)]))
+        .all<RunningJob>();
+      return results;
     },
   };
 }

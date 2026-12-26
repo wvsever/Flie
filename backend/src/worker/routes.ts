@@ -397,6 +397,7 @@ export type RouteId =
   | 'pumpingJob.addReading'
   | 'pumpingReading.remove'
   | 'pumpingYear.get'
+  | 'runningPumps.list'
   | 'worksite.condition.get'
   | 'worksite.condition.addRound'
   | 'conditionRound.update'
@@ -1325,6 +1326,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/pumping-jobs/:id/readings', methods: { POST: 'pumpingJob.addReading' } },
   { path: '/pumping-readings/:id', methods: { DELETE: 'pumpingReading.remove' } },
   { path: '/pumping-years', methods: { GET: 'pumpingYear.get' } },
+  { path: '/running-pumps', methods: { GET: 'runningPumps.list' } },
   { path: '/worksites/:id/condition', methods: { GET: 'worksite.condition.get' } },
   {
     path: '/worksites/:id/condition-rounds',
