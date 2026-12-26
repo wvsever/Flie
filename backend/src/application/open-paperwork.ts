@@ -98,6 +98,9 @@ export interface PaperworkFound {
   readonly holds: Readonly<Record<string, boolean>>;
 }
 
+/** What a supervisor of the site can complete. */
+export type SitePaperwork = Pick<PaperworkFound, 'wasteReceipts' | 'wasteRegister' | 'pollution'>;
+
 export interface OpenPaperwork extends Omit<PaperworkFound, 'draft' | 'holds'> {
   /** Whether a setting changed since the company last kept a draft; false without a draft. */
   readonly privacySettingsChanged: boolean;

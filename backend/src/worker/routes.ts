@@ -138,6 +138,7 @@ export type RouteId =
   | 'inspectionVisitPhoto.remove'
   | 'worksite.inspectionRepairs'
   | 'officeReminders.read'
+  | 'siteReminders.read'
   | 'invoice.vat.confirm'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
@@ -1005,6 +1006,7 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // Counts for the Overview about invoices, quotations and claims (ADRs 0133 to 0136).
   { path: '/office-reminders', methods: { GET: 'officeReminders.read' } },
+  { path: '/site-reminders', methods: { GET: 'siteReminders.read' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
   { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },

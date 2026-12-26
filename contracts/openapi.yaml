@@ -14894,6 +14894,35 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /site-reminders:
+    get:
+      operationId: readSiteReminders
+      summary: Open waste papers and pollution to report on the sites a supervisor leads today (ADR 0171).
+      description: >-
+        Supervisors only; administrators read every site in /office-reminders. The same rules per list. What belongs to
+        a company choice that is off is empty.
+      responses:
+        '200':
+          description: The lists.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [wasteReceipts, wasteRegister, pollution]
+                properties:
+                  wasteReceipts: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
+                  wasteRegister: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
+                  pollution:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, happenedOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        happenedOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /office-reminders:
     get:
       operationId: readOfficeReminders
@@ -14914,6 +14943,8 @@ paths:
                     supplierInvoicesDue,
                     claimDays,
                     plannedSites,
+                    receiptsToRepay,
+                    starters,
                     undeclaredHolds,
                     maintainedAppliances,
                     inspectionDay,
@@ -14940,6 +14971,11 @@ paths:
                   lateInvoices: { type: integer, minimum: 0 }
                   quotationsToAsk: { type: integer, minimum: 0 }
                   supplierInvoicesDue: { type: integer, minimum: 0 }
+                  receiptsToRepay: { type: integer, minimum: 0 }
+                  starters:
+                    type: integer
+                    minimum: 0
+                    description: Active workers whose first wage category is I or I A, begun in the last 28 months.
                   claimDays: { type: array, items: { type: string, format: date } }
                   inspectionDay:
                     type: [string, 'null']
@@ -28964,6 +29000,13 @@ components:
       properties:
         request: { $ref: '#/components/schemas/PurchaseRequest' }
         replayed: { type: boolean }
+    SiteCount:
+      type: object
+      required: [worksiteId, worksiteLabel, count]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        worksiteLabel: { type: string }
+        count: { type: integer, minimum: 1 }
     PurchaseOrderResult:
       type: object
       required: [order, replayed]

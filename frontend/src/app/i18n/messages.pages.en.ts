@@ -12441,6 +12441,12 @@ export const pagesEn = {
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',
+  'officeReminder.repay': '{count} approved receipts without a recorded repayment',
+  'officeReminder.repay.one': '1 approved receipt without a recorded repayment',
+  'officeReminder.starter':
+    '{count} dates about a worker’s wage category, if they are starting out in the trade. The first: {day}.',
+  'officeReminder.starter.one':
+    '1 date about a worker’s wage category, if they are starting out in the trade: {day}.',
   'officeReminder.pumping':
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':

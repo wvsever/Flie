@@ -354,7 +354,8 @@ import { photoSealer } from './adapters/photo-cipher';
 import { D1InspectionVisitStore } from './adapters/d1-inspection-visit-store';
 import * as bankruptcyFiles from '../application/bankruptcy-files';
 import { D1BankruptcyStore } from './adapters/d1-bankruptcy-store';
-import { readOfficeReminders } from '../application/office-reminders';
+import { readOfficeReminders, readSiteReminders } from '../application/office-reminders';
+import { readSitePaperwork } from './adapters/d1-open-paperwork';
 import { D1OfficeReminderStore } from './adapters/d1-office-reminder-store';
 import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
@@ -4120,6 +4121,18 @@ const OFFICE_MONEY_HANDLERS = {
             photos: c.sites.photos,
             services: connectedServices(c.env, providersOffered(c).length > 0),
           },
+        },
+        c.actor,
+      ),
+    (value) => value,
+  ),
+  'siteReminders.read': siteRead(
+    (c) =>
+      readSiteReminders(
+        {
+          ...c.sites,
+          choices: new D1CompanyChoicesStore(c.env.DB),
+          sitePaperwork: (day, sites) => readSitePaperwork(c.env.DB, day, sites),
         },
         c.actor,
       ),

@@ -12785,6 +12785,12 @@ export const pagesFr: PageMessages = {
   'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
   'officeReminder.receiptsMore':
     'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',
+  'officeReminder.repay': '{count} tickets approuvés sans remboursement enregistré',
+  'officeReminder.repay.one': '1 ticket approuvé sans remboursement enregistré',
+  'officeReminder.starter':
+    '{count} dates sur la catégorie salariale d’un travailleur, s’il débute dans le métier. La première : {day}.',
+  'officeReminder.starter.one':
+    '1 date sur la catégorie salariale d’un travailleur, s’il débute dans le métier : {day}.',
   'officeReminder.pumping':
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':
