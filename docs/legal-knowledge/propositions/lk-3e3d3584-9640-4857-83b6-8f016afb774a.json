@@ -125,6 +125,26 @@
       "versionStart": "2024-06-22",
       "versionEnd": "",
       "quote": "3° financiële zekerheden heeft gesteld tot waarborg van de uitvoering van de verbintenis, vermeld in 2°."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-56ac02be5f2ddfd7f989d7f0",
+      "versionId": "1505131",
+      "versionStart": "2024-06-22",
+      "versionEnd": "",
+      "quote": "§ 3. Als de bodemverontreiniging omwille van haar bijzondere aard niet aan bodemsaneringsnormen kan worden getoetst, zijn de bepalingen van dit artikel van overeenkomstige toepassing als er een ernstige bodemverontreiniging aanwezig is."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-375d1fa3b9c06c13f44911e4",
+      "versionId": "1505131",
+      "versionStart": "2024-06-22",
+      "versionEnd": "",
+      "quote": "§4. Met behoud van de toepassing van artikel 105 zijn de bepalingen van dit artikel niet van toepassing voor de verontreiniging van de waterbodem die op de over te dragen grond tot stand gekomen is en voor de bodemverontreiniging op gronden ingevolge de verspreiding van de betreffende waterbodemverontreiniging."
     }
   ],
   "actor": {
@@ -143,6 +163,10 @@
     {
       "text": "OVAM is of the opinion, on the land's file or on the reasoned position of the transferor or mandatary, that the contamination did not arise on the land to be transferred.",
       "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Art. 104 applies correspondingly to serious contamination that by its special nature cannot be tested against the standards (§ 3). It does not apply to waterbed contamination that arose on the land to be transferred, or to soil contamination from its spread; art. 105 stays applicable (§ 4).",
+      "evidenceIds": ["e13", "e14"]
     }
   ],
   "exceptions": [
@@ -164,6 +188,7 @@
     "Construction relevance: concerns a construction company that transfers risk land affected by new contamination (for example selling or granting rights on a yard or depot).",
     "LR5 improvement 2026-12-16: after Opus reviews run-lr5-opus-w17-77f3-a and -b, the art. 105, § 2 counter-exception (legal predecessor caused the contamination or it arose during a predecessor's operation, use or ownership) is added as an exception with evidence, the art. 104 new-contamination scope is anchored, and the title names the risk-land transfer with new contamination.",
     "LR5 improvement 2026-12-24: after initial reviews claude-w25-rev-a and -b (package lp-06545a4367fe482f5a2e4969), the art. 104 condition now covers § 2 (standards exceeded) as well as § 1, quoting § 2 with its points 1° to 3° (e7, e10 to e12), and a timing entry states the implementing procedure of VLAREBO arts. 143 (sixty-day decision on the reasoned position, e8) and 144 (transfer once OVAM has communicated its decision, e9). After final review lp-a7092bf7c001ab4d56fa0cdc the applicationFrom note says that arts. 104 and 105 are archived in one version only; the value is unchanged.",
+    "LR5 improvement 2026-12-26: art. 104 §§ 3 and 4 and the link to the transfer rule added.",
     "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null,
@@ -179,5 +204,13 @@
       "note": "The archived Codex version shows no end date; later amendments not checked."
     },
     "verifiedOn": "2026-12-24"
-  }
+  },
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395",
+      "evidenceIds": ["e1", "e7"],
+      "note": "Art. 105 § 1 releases the transferor from the requirements of art. 104 § 2 stated there."
+    }
+  ]
 }

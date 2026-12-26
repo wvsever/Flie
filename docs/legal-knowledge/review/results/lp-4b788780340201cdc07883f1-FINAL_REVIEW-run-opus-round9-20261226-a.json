@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b788780340201cdc07883f1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:27:47Z",
+  "completedAt": "2026-12-26T05:34:18Z",
+  "assigned": [
+    "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+    "lk-e444775a-755b-4395-b6bf-274d1e920f87",
+    "lk-7710ef61-015a-4fb2-be14-de71231966e1",
+    "lk-ab6ec5ae-a6b2-4323-8644-3af7074ffa97",
+    "lk-6b00cb7f-90e8-40eb-baa6-ff6ab218d957",
+    "lk-fe56980c-06a5-413e-b617-f2e78240fda6",
+    "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+    "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+    "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd",
+    "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+    "lk-c4294ced-f022-4061-a427-399d68f06bed",
+    "lk-22b34796-4318-404c-a5fb-31834c94cec4",
+    "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+    "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+    "lk-77a36117-0d2f-419c-a52a-656cd544325f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+      "inputSha256": "fd6d375ed31a7687d520ffa913bcc301450b713ef19429f3aa0ad8641b73dbdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation points to lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31 for the 45 euro fee, but that record has been split; the day-pass fee is now held in lk-0d7638cf-46a8-4963-8bd3-efc28064f58a, which also states that the amount excludes VAT.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace the reference by lk-0d7638cf-46a8-4963-8bd3-efc28064f58a and write \"45 euro, excluding VAT (art. 1)\".",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5f702dbe38a0f589df5ad3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8133de885031ad9e15c7c310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Antwerp fee regulation that applied before 1 January 2026: not archived"],
+      "attestation": {
+        "propositionSha256": "fd6d375ed31a7687d520ffa913bcc301450b713ef19429f3aa0ad8641b73dbdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that bought an Antwerp LEZ day pass for a van or lorry can be the applicant or plate holder who asks for the refund.",
+        "blind": true
+      },
+      "notes": "Whole regulation read. Persons, three alternative grounds, both time limits, proof rules and withdrawal match art. 8; arts. 2.1 and 2.2, 1° and 2° of the LEZ regulation checked."
+    },
+    {
+      "propositionId": "lk-e444775a-755b-4395-b6bf-274d1e920f87",
+      "inputSha256": "979aa34a937d99bd587d75b7cfb9f96950b7a9b17f46ee7398434651570bc160",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3367abac23e995b395d3ab57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3d1c47aa5313afa583b4d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ae6a0d12dcbaf57ba7e93ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea1fb4337703c7a8a84c0742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fc40376c422faa2f6e736c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decree under Economic Law Code art. III.31 (public display of KBO data): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "979aa34a937d99bd587d75b7cfb9f96950b7a9b17f46ee7398434651570bc160",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Preparatory-work history of the KBO register of working partners and helpers; it puts no duty on a construction company, the report describes mandataries while the binding duty is in royal decree no. 38 arts. 23bis/1 and 23bis/2.",
+        "blind": false
+      },
+      "notes": "Minister statements, member question and the contrast with the enacted text (actor, works, deadline, 1 July 2024) verified in both languages of the report and in the decree. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-7710ef61-015a-4fb2-be14-de71231966e1",
+      "inputSha256": "36625e090609f629b4b5448f6d1ca94b52f6c318874a3248aa423bba39cb72f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28253fe061a8c8c6475fb8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cf67fc89b737043e8628596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-359061c3372783ba8179e3ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a5d8e96e71529b7ece7db74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c83d87bf8b9a7f4a7eb2a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f861203debf6a589c6288b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd19196207bd85e22342d353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fc40376c422faa2f6e736c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any royal decree fixing an earlier date under art. 77 of the Programme Act of 22 December 2023: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "36625e090609f629b4b5448f6d1ca94b52f6c318874a3248aa423bba39cb72f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Preparatory-work history of the KBO register of working partners and helpers; it puts no duty on a construction company, and the transitional deadline of art. 78 it describes expired on 31 December 2024.",
+        "blind": false
+      },
+      "notes": "Bill arts. 77 and 78 compared with the enacted articles: same wording. Semester ending 31 December 2024 is correctly labelled as computed. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-ab6ec5ae-a6b2-4323-8644-3af7074ffa97",
+      "inputSha256": "b111a3814ba8f164953d94e23b38a30de67a0085af772e0afee59cc91b6ad16e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76d2cd3d0cd051c1162c635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b111a3814ba8f164953d94e23b38a30de67a0085af772e0afee59cc91b6ad16e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Preparatory-work history of the KBO register of working partners and helpers; it puts no duty on a construction company, and only records the bill version of the working-partner definition now in art. 23bis/1, last paragraph.",
+        "blind": false
+      },
+      "notes": "All definition elements (one share, personal real activity in Belgium, no employee declaration at the time of the activity) match bill and enacted text. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-6b00cb7f-90e8-40eb-baa6-ff6ab218d957",
+      "inputSha256": "e61b5d673630515bcc2e7cf767b41a83e9c8aa504431c0c4f71a0ac171f7d64b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2cfcaadcc3d49bcbb04a31d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f4bdd9392af3329b2d451f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fc40376c422faa2f6e736c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e61b5d673630515bcc2e7cf767b41a83e9c8aa504431c0c4f71a0ac171f7d64b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Preparatory-work history of the KBO register of working partners and helpers; it puts no duty on a construction company, and describes the draft duty of self-employed contractors for their helpers, now binding through art. 23bis/2.",
+        "blind": false
+      },
+      "notes": "Bill art. 70 compared with art. 23bis/2; arts. 6, 7 and 7bis of royal decree no. 38 read for the helper definition and its exclusions. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-fe56980c-06a5-413e-b617-f2e78240fda6",
+      "inputSha256": "21423df59495f6f7e04613ac6ba59567745c895c2ebc6b1202d01ad18ddc0de3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28cf8876ac1e46a8a49d04d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0801c7195259c6d75e663d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76d2cd3d0cd051c1162c635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-536d0a6cfaa8e770563d03f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72ed6544ba41ac1713236255",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c83d87bf8b9a7f4a7eb2a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f861203debf6a589c6288b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28253fe061a8c8c6475fb8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea1fb4337703c7a8a84c0742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "21423df59495f6f7e04613ac6ba59567745c895c2ebc6b1202d01ad18ddc0de3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Preparatory-work history of the KBO register of working partners and helpers; it puts no duty on a construction company, and describes the draft duty of companies for their working partners, now binding through art. 23bis/1.",
+        "blind": false
+      },
+      "notes": "Bill art. 69 compared with art. 23bis/1; fines of art. 17bis, §§ 1ter and 1quater (500 to 4,000 euro) checked in the archived decree. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+      "inputSha256": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The bare title suggests that the record holds all premium conditions, but it states only art. 11.10.3 with the art. 11.10.1 exclusions and the art. 87 transition. The premium also depends on available budget (art. 11.10.2), an application within 120 days of the acknowledgement (art. 11.10.8) and a maximum of one premium per compulsory investigation (art. 11.10.6), and the record points to none of them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: \"Heritage Government Decree art. 11.10.3 (version from 1 January 2023): eligibility conditions for the premium for preliminary archaeological research with soil intervention\". Add a limitation naming art. 11.10.2 and linking lk-a2964e6e-d022-412f-928d-96ac4a6fbb2b (120 days) and lk-37df5a05-969a-4bbd-a102-567a13a80d21 (one premium).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da58d345204887cdccd5510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8a636701-8aee-4a95-962b-656af14e6cf8": "1ff6ab051b6eee200e91f31e5dfb9bd535c40f7993d991211cae54c36b4ee02a"
+      },
+      "unreadSources": [
+        "Text of arts. 11.10.1 to 11.10.3 as in force before 1 January 2023: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that commissions and pays for compulsory intrusive preliminary archaeological research can be the premium taker, unless an art. 11.10.1 exclusion applies (for example a real-estate client).",
+        "blind": false
+      },
+      "notes": "Arts. 11.10.1 to 11.10.10 and art. 87 of the decree of 2 September 2022 read; conditions, ten-year period, exclusions and transition are correct. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+      "inputSha256": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record says that a significant relief change or landscape alteration may never start without the heritage authorisation, subject only to the listed exemptions. It omits the condition of the parent provision, Heritage Decree art. 6.4.4, § 1 (passage p-c8a4a3d264a87226098f1907): the authorisation is required only for listed acts for which no environmental permit and no permit, authorisation, exemption or derogation under the forest decree or the nature decree is required. If such a permit is required, the permitting authority asks the heritage agency for advice within that procedure (§ 2, p-17d70a887ea9bba5ba202708; § 3, p-100455ed9a8bc7a3a0d9da3e). This is the usual case here: VCRO art. 4.2.1, 4° (vcro-codex, p-1c01df35d7561232e5f5922f) makes a significant change of the relief of the soil that changes the nature or function of the land subject to a permit. A construction company would be told to obtain a separate authorisation that the decree does not require. The sibling record lk-381c19f8-e092-4d90-8f78-8058529949c4 does state the art. 6.4.4 split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a condition: \"No environmental permit is required for the act, and no permit, authorisation, exemption or derogation under the forest decree of 13 June 1990 or the nature decree of 21 October 1997 (Heritage Decree art. 6.4.4, § 1). Where one is required, there is no separate heritage authorisation: the permitting authority asks the heritage agency for advice (§§ 2 and 3).\" Quote p-c8a4a3d264a87226098f1907 and p-17d70a887ea9bba5ba202708, adapt the action (\"where no such permit is required\"), name art. 6.2.3 in the title, and mention VCRO art. 4.2.1, 4° as the typical overlap. Also qualify the regular-maintenance exemption with Heritage Decree art. 6.4.2 (p-649ffaad829a831d3891eec7): special rules in the protection decision prevail.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbfab584d3e0c34ec645c751",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7723abab06467df0af05d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-365b2b3df60c98bd525e365a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25031aee02581756effd238e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7286bd402b1b79438f205a89",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1630428b25bdd5e30024f680",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fd3df827c718ed3bbcfbb248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c3fbcd1070b220773e85f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00944a7b917bb42dc35ae62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b4cc0b156fd1fcdc9231c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Individual protection decisions and approved management plans of protected goods: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or client carrying out earthworks on or in a protected monument, cultural-historical landscape or archaeological site falls under art. 6.2.3, if no other permit absorbs the heritage check.",
+        "blind": false
+      },
+      "notes": "Arts. 6.1.2 to 6.1.4, 6.2.1 to 6.2.3, 6.2.7 and 2, 24° of the government decree and arts. 6.4.1 to 6.4.4 of the Heritage Decree read. The listed exemptions themselves are correct. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "3453b9bb2d2a2b73ee67fba40b10772091525c17dad29d1643ea8f4b6c1433ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title places the Q2 adjustment request under questions 13 and 14. In the form that sentence stands with question 12 (discharge not classified in rubric 3.8) and is repeated under question 15 (discharge classified in 3.8), so it applies to both kinds of discharge.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"addendum R53B questions 12 to 15 ...\"; add to the Q2 condition that the form prints the request under question 12 and again under question 15 (p-1f971b702be55614b33177a4).",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd": "fe024807e451dc194919051393b0a7a4e9e9481619b6908be5b9bd70ef2e0919"
+      },
+      "unreadSources": ["Act that introduced the form version of 3 November 2026: not archived"],
+      "attestation": {
+        "propositionSha256": "3453b9bb2d2a2b73ee67fba40b10772091525c17dad29d1643ea8f4b6c1433ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor who applies for or notifies a construction-site dewatering with discharge fills in addendum R53B.",
+        "blind": true
+      },
+      "notes": "Whole addendum R53B in the archive read, with the question lists per rubric. The conditions for questions 13 and 14 are correct; the VLAREM II record holds the ban."
+    },
+    {
+      "propositionId": "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+      "inputSha256": "6b55a920e3e0868dee972632ee0a71c68900e9a78951bcba8fb6ea8e71cf4217",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says without condition that the same buildings are now permit-free under arts. 4.3 and 4.4. That holds only if they meet those articles, which add conditions the old art. 5 did not have (industrial area, no ecological infrastructure network zone, no rainwater drained off the site), as the limitations explain. The title also drops the exception for park areas from the 30 m distance to spatially vulnerable areas (art. 5 § 3, 6°, a).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Write \"such buildings are now permit-free only if they meet arts. 4.3 and 4.4 of the permit-free acts decree\" and \"30 m from residential areas and from spatially vulnerable areas other than park areas\".",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record links to lk-72979cee-72b3-41bc-a522-72c4120461fc and lk-fda7d3ee-533a-48b4-973b-f492ba8f0040 (split) and lk-2e8a6068-877a-4b31-9d1f-92be269b39e1 (merged), which are no longer current; the last is also named in the lifecycle reason.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Point to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df (repeal), lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3 with 4.4, seaport and other areas) and lk-30176799-236d-4fc3-9e1a-a75e5bc21060 / lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (addenda B35 and B36).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0dc845b480bb675770c833f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-835d28c738e15d3690a9b325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387ffbe2e5bac6820dc98615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c20d1af119d7e54a2d30c57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 July 1994 on fire prevention, as referred to by the form: not opened"
+      ],
+      "attestation": {
+        "propositionSha256": "6b55a920e3e0868dee972632ee0a71c68900e9a78951bcba8fb6ea8e71cf4217",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The seaport notification route ended on 1 March 2026; the record only matters for files notified before that date.",
+        "blind": false
+      },
+      "notes": "All nine conditions of § 3, the four of § 4, art. 6 exclusions, repeal and transitional rule verified. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd",
+      "inputSha256": "880e8de234e53fc3a4cc56c809f7aa2925893434231b3b14387ce9adbb55d62f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-12614894-70fe-418c-9987-c4ed10580a42": "fcb425111fd85ffe0d4aba5fc4b07701247b99ef0d1dbeddaf2b9e59f02faa76"
+      },
+      "unreadSources": [
+        "Code of companies and associations (partial demerger treated as a split): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "880e8de234e53fc3a4cc56c809f7aa2925893434231b3b14387ce9adbb55d62f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a building in Flanders and takes part in a partial demerger is a legal person in the situation the circular describes.",
+        "blind": false
+      },
+      "notes": "Guidance is labelled as such, the statutory basis (§ 1, third paragraph) is quoted, and a running obligation is kept through the linked record. Start date is that of the archived article version and is explained. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+      "inputSha256": "7af036c4b5a996781e55168c246ce69d18c4bdf9111df8240305d3c1945b1fed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The statutory exemption for a building right or long lease on the roof limits the headline reading (creation falls within the obligation) but stands only in a limitation, and that limitation links lk-adc709ec-f8de-4d08-825a-a480efe9a538, which has been split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Move the roof exemption (Energiebesluit arts. 9.3.2 and 9.3.5, third paragraphs) to exceptions, with a quotation, and link lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68 for the residential side.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7af036c4b5a996781e55168c246ce69d18c4bdf9111df8240305d3c1945b1fed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can grant, take over or extend a building right or long lease on a building in Flanders.",
+        "blind": false
+      },
+      "notes": "Circular point 3.1, both pages and arts. 9.3.1, 9.3.2, 9.3.4 and 9.3.5 read; arts. 43, 45 and 69 of the decree of 29 May 2026 and arts. 74 and 76 of the decree of 12 December 2025 confirm the date and six-year notes. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "inputSha256": "62dc98f67d61b11d8c19749ec2cd3f4f11aee109de07cf414bad4d6b1202cc68",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition states as fact that a buy-out between heirs \"is a sale of part of the full ownership\". No cited passage says so: the residential page (e5) only says it is no longer an inheritance and that the other types of transfer must be considered. How a buy-out that ends the undivided ownership is classified depends on the deed. The non-residential page, which the title also covers, says that no obligation applies to notarial deeds with declaratory effect (p-449b15b4d242690870e003f8 and p-c2f308e27cda6bcac8716eac; recorded in lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7). The same page (p-c2f308e27cda6bcac8716eac) also says that leaving undivided ownership triggers the obligation once full ownership is transferred by notarial deed, so the guidance points both ways and does not settle the case. By fixing the classification as a sale and then saying that the co-owner exception does not reach non-residential buildings, the record implies that every such buy-out of business premises triggers the obligation, and leaves out the guidance that can lead to the opposite result.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Replace \"Such a buy-out is a sale of part of the full ownership:\" by \"If the buy-out is a sale, exchange or gift of part of the full ownership, ...\". Add: \"According to the non-residential page, deeds with declaratory effect do not trigger the obligation, while leaving undivided ownership with a transfer of full ownership does (lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7); whether a buy-out between heirs has that effect depends on the deed and is not settled by the archived texts.\" Quote both non-residential passages.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title attributes the statement on the buy-out between heirs to both VEKA pages; only the residential page contains it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write \"...; the residential page adds that a buy-out between heirs is no longer an inheritance and is judged as another type of transfer\".",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7812c760-17a2-479d-919d-3921be09d27c": "e227610deeec45d34f435ea88157d64050bc3a2cb5e519dce758707c83a31c2c"
+      },
+      "unreadSources": [
+        "Civil Code rules on the effect of partition between co-owners: not opened for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "62dc98f67d61b11d8c19749ec2cd3f4f11aee109de07cf414bad4d6b1202cc68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns heirs and legatees as natural persons, not a construction company as such; it matters only for an owner family of business premises.",
+        "blind": false
+      },
+      "notes": "The inheritance reading itself, the statutory paragraph numbers and the passing of a running obligation are correct. Both pages read in full. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-22b34796-4318-404c-a5fb-31834c94cec4",
+      "inputSha256": "130a6c7a71e7bf141d3671c3cc140500af29b337a696568965134a1b46604820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040af99ade28440742236ad6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7272f128589dc8e07b0445f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc73c9266de8d92c73dd1553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8387e0db2304f7b2e170da4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76be2f9b6b5921836e87a65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-977b991269fdb33a9884f033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b26fc459ce7cdc5cd230500",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-03bcf20b7265bf527b3f20c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77c250263c1fb2133e3aa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of Soil Decree art. 5: not read",
+        "Decree of 22 December 2023 on the Vastgoedinformatieplatform: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "130a6c7a71e7bf141d3671c3cc140500af29b337a696568965134a1b46604820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that transfers land in Flanders needs the certificate before it concludes the agreement and depends on this OVAM term.",
+        "blind": false
+      },
+      "notes": "Art. 5 § 2, art. 4 § 1, art. 101 § 1 and VLAREBO arts. 17 and 18 read. Terms, starting point, register condition and inadmissibility rule are correct; unknowns are stated. Art. 17, second paragraph (zero-fee certificates requested at OVAM) is not in the summary note but is held in the linked record. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+      "inputSha256": "3593c9e1b6dc130962d62634b995d51d449b6a9c17b061771fa3d53fa4f321f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4178dc85b1f1addb25eeefc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7e0e4a2354de8ca182a79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38afe03527504390fc5d4617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "9d2fef044f62b1e9cb9212a7fdcde6b285556803ab9bca8497d1828734cf7e0f",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "8242241f3b571e153259109d8be068b3f922579a9d8c18db29c9739a33f57a69"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text and the act behind the future version of art. 11: not archived",
+        "Cooperation agreement of 25 July 2018: not opened"
+      ],
+      "attestation": {
+        "propositionSha256": "3593c9e1b6dc130962d62634b995d51d449b6a9c17b061771fa3d53fa4f321f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer that owns land in Flanders can be the owner under art. 11, 3° when no operator or user bears the duty.",
+        "blind": false
+      },
+      "notes": "Arts. 2, 9, 11, 12, 27, 82bis to 82quater, 119 and 132 read, and the future art. 11 compared: 3° is identical. Partial exemption of the owner (art. 12 § 2, second paragraph) and the term OVAM may set (art. 11, second paragraph) are not mentioned, but do not change the rule; the first is in lk-f2ccf404-3331-4d71-bf3f-8a85a503de04. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+      "inputSha256": "d636cf132cec31d034652763130cc8e8f89dc1e1ead6434a0d8b60eb7e2b8c56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31db5d01b7746f20ac2ad78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b87cdec89e56e0a08bd82462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f68074c5652d1ca3cea9755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96ad39b76af3009d5e3c281",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREBO annex 1 (list of risk installations): not opened for this review"],
+      "attestation": {
+        "propositionSha256": "d636cf132cec31d034652763130cc8e8f89dc1e1ead6434a0d8b60eb7e2b8c56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that sells or otherwise transfers a yard or plot on which a risk installation is or was established is the transferor under arts. 29 and 102.",
+        "blind": false
+      },
+      "notes": "Arts. 2, 13° and 18°, 29, 30, 31, 102, 102bis, 115, 123 and 145 and VLAREBO art. 64 read. Definition, exclusions, responsible person and the merger exception match the text. Not attested blind: the record text itself reports findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+      "inputSha256": "d3977706413fba2108be1e17f054914cdb88273eed7c8b311aa7fb24924bd034",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "9d2fef044f62b1e9cb9212a7fdcde6b285556803ab9bca8497d1828734cf7e0f",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "b8bf100586116d268b28b94a9bb7d90d342f98fe48f482af87b6221fc3bf956f",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "8242241f3b571e153259109d8be068b3f922579a9d8c18db29c9739a33f57a69"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text and the act behind the future version of art. 12: not archived",
+        "Decree of 17 May 2024 that amended art. 2: not opened"
+      ],
+      "attestation": {
+        "propositionSha256": "d3977706413fba2108be1e17f054914cdb88273eed7c8b311aa7fb24924bd034",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that took over a yard by merger, split or transfer of a branch of activity can lose the art. 12 exemption through its legal predecessor.",
+        "blind": false
+      },
+      "notes": "Art. 12 §§ 1 to 4 (current and future) and art. 2, 27° read; the two alternative grounds, the burden on OVAM and the derogation from both §§ 1 and 2 are correct. Not attested blind: the record text itself reports findings of earlier reviews."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 40.4,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 11.5,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}

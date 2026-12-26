@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e5c8be7448c1b11ef1d0d92e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-1",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:28:12Z",
+  "completedAt": "2026-12-26T05:36:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    },
+    {
+      "sourceId": "flemish-notification-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985"
+    },
+    {
+      "sourceId": "flemish-notification-acts-decree-2010-07-16",
+      "sourceSha256": "4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-renovation-obligation-circular-omg-veka-2022-1",
+      "sourceSha256": "10be3f3d18c2fd2030ddcb1e102a6459ac88a7e87713c603ce41406cae9c06ae"
+    },
+    {
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ],
+  "assigned": [
+    "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+    "lk-c4294ced-f022-4061-a427-399d68f06bed",
+    "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+    "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+    "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+      "inputSha256": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+      "outputSha256": "6fe7a68b74d6e440e242402bb4fe51144556f785ce8e3b4685532c04a810edcf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The record says that a significant relief change or landscape alteration may never start without the heritage authorisation, subject only to the listed exemptions. It omits the condition of the parent provision, Heritage Decree art. 6.4.4, § 1 (passage p-c8a4a3d264a87226098f1907): the authorisation is required only for listed acts for which no environmental permit and no permit, authorisation, exemption or derogation under the forest decree or the nature decree is required. If such a permit is required, the permitting authority asks the heritage agency for advice within that procedure (§ 2, p-17d70a887ea9bba5ba202708; § 3, p-100455ed9a8bc7a3a0d9da3e). This is the usual case here: VCRO art. 4.2.1, 4° (vcro-codex, p-1c01df35d7561232e5f5922f) makes a significant change of the relief of the soil that changes the nature or function of the land subject to a permit. A construction company would be told to obtain a separate authorisation that the decree does not require. The sibling record lk-381c19f8-e092-4d90-8f78-8058529949c4 does state the art. 6.4.4 split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a condition: \"No environmental permit is required for the act, and no permit, authorisation, exemption or derogation under the forest decree of 13 June 1990 or the nature decree of 21 October 1997 (Heritage Decree art. 6.4.4, § 1). Where one is required, there is no separate heritage authorisation: the permitting authority asks the heritage agency for advice (§§ 2 and 3).\" Quote p-c8a4a3d264a87226098f1907 and p-17d70a887ea9bba5ba202708, adapt the action (\"where no such permit is required\"), name art. 6.2.3 in the title, and mention VCRO art. 4.2.1, 4° as the typical overlap. Also qualify the regular-maintenance exemption with Heritage Decree art. 6.4.2 (p-649ffaad829a831d3891eec7): special rules in the protection decision prevail.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The condition of art. 6.4.4 § 1 that no other permit is required, and the advice procedure of §§ 2 and 3, added.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbfab584d3e0c34ec645c751",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd3df827c718ed3bbcfbb248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c01df35d7561232e5f5922f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-649ffaad829a831d3891eec7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "inputSha256": "62dc98f67d61b11d8c19749ec2cd3f4f11aee109de07cf414bad4d6b1202cc68",
+      "outputSha256": "18e2ecf2fad39bc639d305ca58e265468fc3cadcb594a246a5316f71081d845c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The condition states as fact that a buy-out between heirs \"is a sale of part of the full ownership\". No cited passage says so: the residential page (e5) only says it is no longer an inheritance and that the other types of transfer must be considered. How a buy-out that ends the undivided ownership is classified depends on the deed. The non-residential page, which the title also covers, says that no obligation applies to notarial deeds with declaratory effect (p-449b15b4d242690870e003f8 and p-c2f308e27cda6bcac8716eac; recorded in lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7). The same page (p-c2f308e27cda6bcac8716eac) also says that leaving undivided ownership triggers the obligation once full ownership is transferred by notarial deed, so the guidance points both ways and does not settle the case. By fixing the classification as a sale and then saying that the co-owner exception does not reach non-residential buildings, the record implies that every such buy-out of business premises triggers the obligation, and leaves out the guidance that can lead to the opposite result.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Replace \"Such a buy-out is a sale of part of the full ownership:\" by \"If the buy-out is a sale, exchange or gift of part of the full ownership, ...\". Add: \"According to the non-residential page, deeds with declaratory effect do not trigger the obligation, while leaving undivided ownership with a transfer of full ownership does (lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7); whether a buy-out between heirs has that effect depends on the deed and is not settled by the archived texts.\" Quote both non-residential passages.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The classification of a buy-out between heirs left open; both statements of the non-residential page quoted.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-a f2] The title attributes the statement on the buy-out between heirs to both VEKA pages; only the residential page contains it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write \"...; the residential page adds that a buy-out between heirs is no longer an inheritance and is judged as another type of transfer\".",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The classification of a buy-out between heirs left open; both statements of the non-residential page quoted.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+      "inputSha256": "fd6d375ed31a7687d520ffa913bcc301450b713ef19429f3aa0ad8641b73dbdd",
+      "outputSha256": "e947939ef14f0accdfede6299f50e80324b6b63b351183ea988b9091d19c643b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The limitation points to lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31 for the 45 euro fee, but that record has been split; the day-pass fee is now held in lk-0d7638cf-46a8-4963-8bd3-efc28064f58a, which also states that the amount excludes VAT.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace the reference by lk-0d7638cf-46a8-4963-8bd3-efc28064f58a and write \"45 euro, excluding VAT (art. 1)\".",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The reference to the fee record updated.",
+          "resolutionEvidence": [
+            "p-8133de885031ad9e15c7c310",
+            "p-6a022cc548459e00d17749a7",
+            "p-48b447cdbbf192925474d73d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8133de885031ad9e15c7c310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+      "inputSha256": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+      "outputSha256": "213ad167fce0473c08a744fa48e09122f8e8f3c993a9e25c2889250d526a6927",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The bare title suggests that the record holds all premium conditions, but it states only art. 11.10.3 with the art. 11.10.1 exclusions and the art. 87 transition. The premium also depends on available budget (art. 11.10.2), an application within 120 days of the acknowledgement (art. 11.10.8) and a maximum of one premium per compulsory investigation (art. 11.10.6), and the record points to none of them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: \"Heritage Government Decree art. 11.10.3 (version from 1 January 2023): eligibility conditions for the premium for preliminary archaeological research with soil intervention\". Add a limitation naming art. 11.10.2 and linking lk-a2964e6e-d022-412f-928d-96ac4a6fbb2b (120 days) and lk-37df5a05-969a-4bbd-a102-567a13a80d21 (one premium).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The title names the article and the related premium records are listed.",
+          "resolutionEvidence": [
+            "p-021d499dd05e11edb897b204",
+            "p-ce46be4facd1c609f4b68412",
+            "p-50ec3d7bdd948fc56bdb34e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "3453b9bb2d2a2b73ee67fba40b10772091525c17dad29d1643ea8f4b6c1433ab",
+      "outputSha256": "6130846762fc331e8122d3e7e4485305ad4f700b58674f2a0995f04f8efa6187",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The title places the Q2 adjustment request under questions 13 and 14. In the form that sentence stands with question 12 (discharge not classified in rubric 3.8) and is repeated under question 15 (discharge classified in 3.8), so it applies to both kinds of discharge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"addendum R53B questions 12 to 15 ...\"; add to the Q2 condition that the form prints the request under question 12 and again under question 15 (p-1f971b702be55614b33177a4).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The place of the Q2 request in the form corrected.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+      "inputSha256": "6b55a920e3e0868dee972632ee0a71c68900e9a78951bcba8fb6ea8e71cf4217",
+      "outputSha256": "919e07a3b261de6a6840474883a6a6ac5666c9e882055ca504f7e053cd7714c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The title says without condition that the same buildings are now permit-free under arts. 4.3 and 4.4. That holds only if they meet those articles, which add conditions the old art. 5 did not have (industrial area, no ecological infrastructure network zone, no rainwater drained off the site), as the limitations explain. The title also drops the exception for park areas from the 30 m distance to spatially vulnerable areas (art. 5 § 3, 6°, a).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Write \"such buildings are now permit-free only if they meet arts. 4.3 and 4.4 of the permit-free acts decree\" and \"30 m from residential areas and from spatially vulnerable areas other than park areas\".",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The present exemption worded as conditional, the park-area exception added and references to split or merged records updated.",
+          "resolutionEvidence": [
+            "p-e85be1157b0ea4657f16c6c1",
+            "p-835d28c738e15d3690a9b325",
+            "p-387ffbe2e5bac6820dc98615"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-opus-round9-20261226-a f2] The record links to lk-72979cee-72b3-41bc-a522-72c4120461fc and lk-fda7d3ee-533a-48b4-973b-f492ba8f0040 (split) and lk-2e8a6068-877a-4b31-9d1f-92be269b39e1 (merged), which are no longer current; the last is also named in the lifecycle reason.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Point to lk-25165a94-d2ef-4f27-bdb1-3edc581a73df (repeal), lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3 with 4.4, seaport and other areas) and lk-30176799-236d-4fc3-9e1a-a75e5bc21060 / lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc (addenda B35 and B36).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The present exemption worded as conditional, the park-area exception added and references to split or merged records updated.",
+          "resolutionEvidence": [
+            "p-e85be1157b0ea4657f16c6c1",
+            "p-835d28c738e15d3690a9b325",
+            "p-387ffbe2e5bac6820dc98615"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-835d28c738e15d3690a9b325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387ffbe2e5bac6820dc98615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+      "inputSha256": "7af036c4b5a996781e55168c246ce69d18c4bdf9111df8240305d3c1945b1fed",
+      "outputSha256": "3e8a180b815a5fb1f42525d0151dfe884e4a87e37f89c230b92221ebabd5f2cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-opus-round9-20261226-a f1] The statutory exemption for a building right or long lease on the roof limits the headline reading (creation falls within the obligation) but stands only in a limitation, and that limitation links lk-adc709ec-f8de-4d08-825a-a480efe9a538, which has been split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Move the roof exemption (Energiebesluit arts. 9.3.2 and 9.3.5, third paragraphs) to exceptions, with a quotation, and link lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68 for the residential side.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The exemption for rights on the roof moved to the exceptions with its text.",
+          "resolutionEvidence": ["e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6129 none existed for these records. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

@@ -1,0 +1,1429 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c131b6ef16eaf101331d2c72",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:27:50Z",
+  "completedAt": "2026-12-26T05:31:39Z",
+  "assigned": [
+    "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+    "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+    "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+    "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+    "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+    "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+    "lk-34370481-46ae-4766-975a-19b841a024ea",
+    "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+    "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+    "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+    "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+    "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+    "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+    "lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916",
+    "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+    "lk-8496503d-1101-4a38-9c7b-6dce029309aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+      "inputSha256": "2d89a1c26d9978ec65465d4b94a13d0af5c85be27b7cf90f05e18ccf0f7a3ac7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition that explains when art. 104 applies states §§ 1 and 2 only. Art. 104, § 3 applies the article correspondingly where the contamination cannot be tested against remediation standards and is serious, and § 4 takes waterbed contamination that arose on the land, and soil contamination from its spread, out of the article while keeping art. 105.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Add to the condition or a limitation: under art. 104, § 3 the article applies correspondingly to serious contamination that cannot be tested against the standards; under § 4 it does not apply to waterbed contamination that arose on the transferred land or to soil contamination caused by its spread, without prejudice to art. 105.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record is an exception to the transfer duties of art. 104, but it has no relationship, while lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395 states art. 104, § 2 and lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a the VLAREBO art. 143 procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add EXCEPTION_TO lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395 (evidence e1, e7) and mention lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a in the limitations as the procedural record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f02d650f177625ccc07565eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65ed5a9624097630a8dc00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8c64e199667b75fc2b93c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c7dcb6c51ce0a8740627f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56ac02be5f2ddfd7f989d7f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2558b6b1938b7455993fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ba0f57b52d11631920c9c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f20b21dea9a08b99e90694a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees"
+      ],
+      "attestation": {
+        "propositionSha256": "2d89a1c26d9978ec65465d4b94a13d0af5c85be27b7cf90f05e18ccf0f7a3ac7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that sells a yard or depot on risk land, or grants a real right on it, is the transferor to whom arts. 104 and 105 are addressed.",
+        "blind": false
+      },
+      "notes": "Arts. 104, 105, 106, 107 and VLAREBO arts. 143 to 146 read. The three grounds, the § 2 counter-exception, the sixty days and the § 3 deadline limited to grounds 2° and 3° are correct. Excluded scenario: contamination that arose on the transferred land itself does not meet ground 1°."
+    },
+    {
+      "propositionId": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+      "inputSha256": "ab5aae742f0e6cadced0c729c126335771909d5a0e0469ed04fa46a276f9825f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-11c05d700f7ac597955bb054",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0798d89d8a13ee7be884807b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65be883ebcd3d01db3c601e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-042b4e28206a62b404f4cf03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5651067fbc59410c534e19c1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dc7cfd615ce622bd871e9032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1201da82d6428ea64171a09a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c0ebb620835b426f75a4ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0c6410395d5f29797c851f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83d5f8b683a96fb93e7be36d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c6bb15ae4cf71fe39368198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1e9889991d2ea5fa1c5623",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees",
+        "Implementing provisions adopted under arts. 48, 51, 58, § 2 and 66 as applied to waterbeds"
+      ],
+      "attestation": {
+        "propositionSha256": "ab5aae742f0e6cadced0c729c126335771909d5a0e0469ed04fa46a276f9825f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that carries out or has to pay for waterbed remediation works along a watercourse, within or outside the five-metre strip.",
+        "blind": false
+      },
+      "notes": "Table of contents checked: chapters V and VI belong to title III, and art. 135 is chapter XII, section III. The two readings of the proviso are disclosed. Excluded scenario: remediation of dry land is not covered by art. 135."
+    },
+    {
+      "propositionId": "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+      "inputSha256": "1f7eeb8a3eab27f2fa0c018c3b8fdfaaf2f3a41f9f1d43e12a21bcaf52d8c0f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 16 stands in title III, chapter III, section I (Nieuwe bodemverontreiniging) and refers to art. 12, which belongs to the same section. Title, action and conditions speak of soil contamination in general; only a limitation shows, by pointing to art. 25, § 2, that historical contamination has another rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"new soil contamination (arising after 28 October 1995)\" in the title and add it as a condition, noting that art. 16 stands in section I on new contamination.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00f315c45b74f019ecac6e33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935bc585d513ad41f4d0e95d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c906e22c66b096a7057ac557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c548b93771d98526c76d439c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-538201fd0ff013232e300e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees"
+      ],
+      "attestation": {
+        "propositionSha256": "1f7eeb8a3eab27f2fa0c018c3b8fdfaaf2f3a41f9f1d43e12a21bcaf52d8c0f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns, operates on or rents contaminated land it did not contaminate can be sued as mere owner or custodian of that land, which is the liability capped here.",
+        "blind": false
+      },
+      "notes": "Art. 16, §§ 1 to 3, both versions of art. 12 and art. 25, § 2 read. Cumulative conditions and the amount of the cap are correct. Excluded scenario: the person that caused the contamination has no cap.",
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "9d2fef044f62b1e9cb9212a7fdcde6b285556803ab9bca8497d1828734cf7e0f",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "b8bf100586116d268b28b94a9bb7d90d342f98fe48f482af87b6221fc3bf956f",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "8242241f3b571e153259109d8be068b3f922579a9d8c18db29c9739a33f57a69"
+      }
+    },
+    {
+      "propositionId": "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+      "inputSha256": "8aabd39f3b0b01921f2178ec44975aaec904bd1327049fc5cd5a81b400a7f25a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees"
+      ],
+      "attestation": {
+        "propositionSha256": "8aabd39f3b0b01921f2178ec44975aaec904bd1327049fc5cd5a81b400a7f25a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The split decides which regime governs mixed contamination on land that a construction company owns, uses or transfers, although the duty itself lies with the expert and OVAM.",
+        "blind": false
+      },
+      "notes": "Current art. 27 (1248593) and future version (1429113) compared: the first two sentences of § 1 are the same and the appeal sentence is gone; future arts. 153 to 155 contain only dots. Excluded scenario: contamination wholly from after 28 October 1995 needs no split."
+    },
+    {
+      "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+      "inputSha256": "aa38eb8552c4e5236195d993c28193ab9e2c090072091989d05f7ee69e2e6aa8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"Government sets eligible measures\" is not quite what art. 168 says. The Government lays down the rules under which an administrative authority can claim a subsidy, the conditions that the measures must meet to be subsidised, the award procedure and the regional contribution to the cost.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace by: \"The Flemish Government lays down the rules under which an administrative authority can claim a subsidy for soil protection measures, the conditions those measures must meet, the award procedure and the contribution of the Flemish Region to their cost; subsidies are awarded within the budget credits provided.\"",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2ea9e77462a2832e051d214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a972ab9258959726d2fe08a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e032c4aef3e1b9ef8840276a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees",
+        "Implementing rules of the Flemish Government on soil protection subsidies"
+      ],
+      "attestation": {
+        "propositionSha256": "aa38eb8552c4e5236195d993c28193ab9e2c090072091989d05f7ee69e2e6aa8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only an administrative authority can claim the art. 168 subsidy; a private construction company is not a possible beneficiary, as the record says.",
+        "blind": false
+      },
+      "notes": "Arts. 167 to 169 read in context; art. 169 (support for soil users) is a separate scheme. Excluded scenario: a private contractor asking for the subsidy."
+    },
+    {
+      "propositionId": "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+      "inputSha256": "7b1337623b01a36ae62e661cd60d4c0a4594a020454cb4fc5d492d683f1cdd9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e798684dbd816210e1a15012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51ed21f3af3d19725177c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf8cd445b5793ef34ccfdc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c6bb15ae4cf71fe39368198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1e9889991d2ea5fa1c5623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b06ad5ea768b87c0b27ffc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01db6e6f5e3b37041b7d4428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94111334c6b96bccb6b2b89b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b73e47a5baa06e2deda8505b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-268a926d5ed17ad29ad4e22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b626190e0ed247c9d1224a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a32f04c7e54d98cff270adaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81d62e577ed243d5f0959153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a65c9fa6445f9a26a5102a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4904b2337effea02cafe27ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92b8e6603f8519790c870847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8387e0db2304f7b2e170da4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76be2f9b6b5921836e87a65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b0036224c24fe3e46cd17d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c05d700f7ac597955bb054",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10f70e7be6b9885a127dbaf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1af062c4eecd6482b8862f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c384dca2577112959bf4efd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees",
+        "Standard procedure for aftercare",
+        "Any Flemish Government decision granting derogations under arts. 97, § 3 or 164"
+      ],
+      "attestation": {
+        "propositionSha256": "7b1337623b01a36ae62e661cd60d4c0a4594a020454cb4fc5d492d683f1cdd9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that has to carry out aftercare on its own remediated land can be asked by OVAM for this security; a contractor that only does the works is not.",
+        "blind": false
+      },
+      "notes": "Both versions of art. 71, arts. 92, 97, 104, 109, 115, 122, 135, 161bis and 164, and VLAREBO arts. 8 to 12 read; every cross-reference holds. The bundle shows no legalValidity for this record; the start dates are stated in the title and limitations. Excluded scenario: aftercare without a request of OVAM.",
+      "dependencyDigests": {
+        "lk-17685048-6e38-4b93-b391-935ea8d267dc": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+        "lk-df50f958-d21b-4b53-8ddb-1e20a6504e10": "d04c572d7bf9471afcd7c6a713d578d581cab226ba9a1450e5def8840556bbef"
+      }
+    },
+    {
+      "propositionId": "lk-34370481-46ae-4766-975a-19b841a024ea",
+      "inputSha256": "788a21f234826c3699646844c3491e850a42fbb81f59fd975f963cef0e34ab79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54328e26f8c5f5eeced4336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2f5cc5dee46a43a8444b11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d8792084093fbbea00f789",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees and of VLAREBO",
+        "Implementing rules other than VLAREBO art. 211 that might prescribe further attachments"
+      ],
+      "attestation": {
+        "propositionSha256": "788a21f234826c3699646844c3491e850a42fbb81f59fd975f963cef0e34ab79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be an interested party that appeals a conformity declaration or the conditions and term set for remediation works on or near its land.",
+        "blind": false
+      },
+      "notes": "Arts. 146 to 148, 153 and 154 and both versions of VLAREBO art. 211 read; the limitation reports art. 211 correctly. Excluded scenario: an appeal against an aftercare decision follows arts. 153 to 155."
+    },
+    {
+      "propositionId": "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+      "inputSha256": "2fc77921945f7a1fbc2d49451776d1a58a8f3b39eac757a62bc284dbc561b384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-292473e84b99ea6b00d6bbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees"
+      ],
+      "attestation": {
+        "propositionSha256": "2fc77921945f7a1fbc2d49451776d1a58a8f3b39eac757a62bc284dbc561b384",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a construction company only where it owns, uses or operates land inside a site that OVAM has established; the other decree duties then continue.",
+        "blind": false
+      },
+      "notes": "Art. 145 and the table of contents read: chapter XIV is headed Sites and section IV Site versus grond. The second paragraph is held in another record. Excluded scenario: land outside an established site."
+    },
+    {
+      "propositionId": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+      "inputSha256": "64fa2039e462ac5bde21d9d5eae31982f9997c2408912c6a4d628a3e21389fa0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f94e5b10442cf446831f0690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9609ae75e2d9cce960765652",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-671db25c4b4906867304aacf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees",
+        "DABM annex I",
+        "Standard procedure for the soil remediation project"
+      ],
+      "attestation": {
+        "propositionSha256": "64fa2039e462ac5bde21d9d5eae31982f9997c2408912c6a4d628a3e21389fa0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company submits, or works under, a soil remediation project with activities that need a project-m.e.r. screening.",
+        "blind": false
+      },
+      "notes": "Art. 47bis, §§ 1 to 3, art. 47ter and both versions of art. 57 (the later one from 6 December 2026) read. Decision moment, publication and the consequence of incompleteness are correct. Excluded scenario: a project without activities under DABM art. 4.3.3, § 1, 2°."
+    },
+    {
+      "propositionId": "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+      "inputSha256": "531f9954d979d95b434afc9edf505de82c50dd5527dbd54bffdf1dd17862b6c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de6bbf06a80c74fe81ddaa29",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cae5b4346306e9a63ed4371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Soil Decree and its amending decrees",
+        "VLAREBO rules on the municipal inventory"
+      ],
+      "attestation": {
+        "propositionSha256": "531f9954d979d95b434afc9edf505de82c50dd5527dbd54bffdf1dd17862b6c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on municipalities; a construction company has no duty under this sentence and only meets the inventory through data on its land.",
+        "blind": false
+      },
+      "notes": "Art. 7, §§ 1 to 3 and art. 2, 13° read. Excluded scenario: land on which no risk installation is or was established."
+    },
+    {
+      "propositionId": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+      "inputSha256": "e41e58db4556f60b0788d4ab8609759b3cfc62c455cb3d706eb422e470fff507",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5.6.1.3.17, § 4, 2° expressly exempts existing tanks from the rules on \"de bouw en de vloeistofdichtheid van de inkuiping van tankenparken\", which is the very subject of this record. The exceptions field leaves this out and says that the text (of § 2) does not name the bund. A limitation says that § 4 was read and is not claimed, and then that the text only suggests, without saying so expressly, that existing tanks in a tank park are not bound. For the construction and tightness of the bund that is wrong: § 4, 2° says it expressly, and § 8 assumes existing tank parks without a liquid-tight bund.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add to the first exception, quoting passage p-ccc2a32aaa60b4b0a82f8207: \"Under § 4, 2°, the chapter's rules on the construction and liquid-tightness of the bund of tank parks do not apply to existing tanks; § 6 derogates only for existing tanks that are not part of a tank park.\" Correct the limitation: the exemption is express for the construction and tightness of the bund, and only for the other rules of art. 5.6.1.3.6 does it follow from reading §§ 2, 4 and 6 together.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"Has a bund that resists ...\" reads as a duty to have a bund. Art. 5.6.1.3.6, § 3 only sets the quality of the bund. The duty to have one is in art. 5.6.1.3.1, which exempts double-walled tanks with a permanent leak-detection system and lets the permit allow equivalent collection systems.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Word the action as \"Ensures that the bund, where one is used, resists ...\" and refer to lk-09ecf265-ff63-4319-a40d-d952b59e93e8 for the duty to have a bund and its exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of VLAREM II and its amending decrees"],
+      "attestation": {
+        "propositionSha256": "e41e58db4556f60b0788d4ab8609759b3cfc62c455cb3d706eb422e470fff507",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with a classified above-ground store of flammable liquids at its yard, for example diesel without the GHS02 pictogram, falls under section 5.6.1.",
+        "blind": false
+      },
+      "notes": "Arts. 3.2.3.1 to 3.2.3.3, 5.6.1.1.1, 5.6.1.3.1, 5.6.1.3.6 to 5.6.1.3.8, 5.6.1.3.17 and 5.6.1.3.18 read; text compared with the archived copy of 13 December 2026. Excluded scenario: a store below 200 l is not in rubric 6.4.",
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+      "inputSha256": "6c9304a867401d8747fefe0a04523af0b7b8074e00dbacb3863be5f026223b3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5.6.1.3.17, § 4, 2° exempts existing tanks from the rules on the construction and liquid-tightness of the bund of tank parks. Whether § 5 on pipe penetrations is such a rule is not said expressly, but it is likely because it protects the tightness of the bund. The exemption appears only in a limitation as read and not claimed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the first exception, quoting passage p-ccc2a32aaa60b4b0a82f8207, that § 4, 2° excludes the rules on the construction and liquid-tightness of the bund of existing tank parks, and that its application to § 5 is an interpretation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of VLAREM II and its amending decrees"],
+      "attestation": {
+        "propositionSha256": "6c9304a867401d8747fefe0a04523af0b7b8074e00dbacb3863be5f026223b3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company runs pipes through the bund of its classified above-ground store of flammable liquids, or has this done.",
+        "blind": false
+      },
+      "notes": "Same provisions read as for the other two art. 5.6.1.3.6 records, separately compared with § 5. Excluded scenario: pipes led over the edge of the bund do not pass through it.",
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+      "inputSha256": "5a3923545ca9722c61d456bd72ee9cef9c54e8ef1e6989d6ee084d39a873d08d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The transitional rule of art. 3.2.3.3 is missing, while the sibling records on §§ 3 and 5 state it. Art. 5.6.1.3.6, § 2 is not among the provisions listed there for 1 June 2018, so for existing storage with less strict running conditions the general date of 1 June 2016 is the relevant one, unless the provisions concerned derogate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry quoting art. 3.2.3.3 (passage p-893ab63fd4143c759914c6dc): for storage that existed on 1 June 2015 with less strict running conditions, the stricter CLP-adaptation provisions not listed there, including art. 5.6.1.3.6, § 2, apply from 1 June 2016, unless the provisions concerned derogate; refer to lk-529e9ceb-240d-444e-a6df-5309e187cd00.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of VLAREM II and its amending decrees"],
+      "attestation": {
+        "propositionSha256": "5a3923545ca9722c61d456bd72ee9cef9c54e8ef1e6989d6ee084d39a873d08d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company places a fixed above-ground tank in a classified store of flammable liquids; the stability study matters only from 50,000 l.",
+        "blind": false
+      },
+      "notes": "§§ 1 and 2 read together: the expert list and the inclusive 50,000 l boundary (vanaf) are correct. For existing tanks, § 2 of art. 5.6.1.3.17 already covers construction and placement. Excluded scenario: movable containers are not fixed tanks.",
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916",
+      "inputSha256": "010b12ce2e019b4cd0f2f28f3fe3f8a175d50ff7033f4e47c35e680c8db5f63e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1ca23c8a38977fa17a37636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-992db88cff6442d32d8578d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a0550df67653b66af3af60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f1f87fd5bc828d5778de587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51a6fd85118adc36bc342b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6203fe4f2bb2927a5cc598fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and of the decree of 3 May 2019"
+      ],
+      "attestation": {
+        "propositionSha256": "010b12ce2e019b4cd0f2f28f3fe3f8a175d50ff7033f4e47c35e680c8db5f63e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that operates its own permitted installation for storing and treating non-hazardous waste, such as a sorting or crushing yard.",
+        "blind": false
+      },
+      "notes": "Arts. 5.2.2.4.1, 5.2.2.4.2 and 5.2.2.4bis.1 to 5.2.2.4bis.10 and art. 48 of the 2019 decree read; the wording is identical. The permission is not turned into a prohibition. Excluded scenario: an installation whose permit does not mention the processing."
+    },
+    {
+      "propositionId": "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+      "inputSha256": "bbc0db444312d6dd11e1e41a46938bcc3a168bc6a93ddd88c300d4f3fdf6fa38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da0bde13ea778195a906182b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b963a2e0f165614e34f7f6c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724aea24b1ab0d0541fd04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521422fd200c1c2bbc84c1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2300d3a73ff4ef366d18961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and of the decree of 6 September 2024",
+        "Annex 5.17.2 of VLAREM II as it applied before 1 January 2025"
+      ],
+      "attestation": {
+        "propositionSha256": "bbc0db444312d6dd11e1e41a46938bcc3a168bc6a93ddd88c300d4f3fdf6fa38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant when a construction company wants to use a tank without construction control or documents, built from 1 January 2025, as a classified tank at its yard.",
+        "blind": false
+      },
+      "notes": "Points 1, 2.1 to 2.3.4 and 6 of the annex, arts. 5.6.1.1.10 and 5.17.4.1.16 and arts. 68 and 72 of the 2024 decree read. The alternatives of the first paragraph and the limit to tanks built from 2025 are correct. Excluded scenario: a repair of a tank follows point 2.3.2."
+    },
+    {
+      "propositionId": "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+      "inputSha256": "13f9e5a68661894618a476cdc57488b67cb0eee5df019885ee572f80add50dc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The next line of the sheet is left out: doors or sliding windows that separate the main dwelling from an annex do not count, except where the annex is a veranda. The archived windows and doors guidance page explains that windows and doors of the facade opening into the veranda do count. Without it, the veranda exclusion can be read as covering them too.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add, quoting passage p-694bd42d193569c5c8132947: \"According to the sheet, doors or sliding windows separating the main dwelling from an annex are not eligible either, except where the annex is a veranda; joinery between the dwelling and a veranda is therefore not caught by the veranda exclusion.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-694bd42d193569c5c8132947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7c9fee2e9b01a0c8fd64f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a406d1bd14a95be82359259",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3a09ca4e7b7fb470e58d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5128848340b187c20b1d3ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e0b6d661ac71f55aced834b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030ef521b0b7da8f4b2f681b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Any version of the information sheet later than 1 June 2026"],
+      "attestation": {
+        "propositionSha256": "13f9e5a68661894618a476cdc57488b67cb0eee5df019885ee572f80add50dc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressed to contractors that place windows and doors and draw up quotes and invoices for customers who apply for Mijn VerbouwPremie or Mijn VerbouwLening.",
+        "blind": false
+      },
+      "notes": "Sheet, windows and doors guidance page, 2022 decree arts. 1 and 5, 2026 decree arts. 1, 3 and 6 and BVCW art. 5.189, § 2 read. Guidance and binding text are kept apart, and grilles and separate pricing do not occur in the ministerial decrees as eligibility rules. Excluded scenario: glazing in an unheated garage."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 40.4,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 11.5,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 41
+  }
+}
