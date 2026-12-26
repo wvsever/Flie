@@ -1,0 +1,1559 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-95c60639-5077-4438-8101-e97c15223f55",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3307,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-175c40c2216c38ceb3839788",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+      "startedAt": "2026-12-26T08:56:43Z",
+      "completedAt": "2026-12-26T09:06:59Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+        "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+        "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+        "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+        "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+        "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+        "lk-e2d38c9a-dc13-432d-a9a8-459adf9236c2",
+        "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+        "lk-e3d63e1f-b8d4-47e7-9e83-a1b1b1031c4d",
+        "lk-e3d8acb4-b999-4572-9f52-34a580171162"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10398 propositions, worktree at main ffaf1406659d with 6 changed records (2 split originals) and 4 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10398 records, 4834 edges: 0 errors, 65 warnings, 0 dependency cycles"
+        },
+        {
+          "command": "Factory validate.proposition fr-a83441a8-2016-46ba-a1c9-e67d8e36aa77 and validate.history fr-4fd2c35f-b3fe-4477-94b3-ae92cab9f0c2",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 10 records at main daddd966a29b, 0 errors, 0 warnings in validate.proposition (INFO DIFFERS_FROM_MAIN and BASE_COMMIT_NOT_MAIN only), all evidence valid, expectedDigests matched; history requires the IMPROVEMENT chains used here, successors are new records"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-175c40c2216c38ceb3839788, fence 3307 (scope improvement:lp-5ffcb803c31c71d5b5793945), routed by improvement.plan fr-e1c907c9-12a1-4646-8c73-be446ddb7aa0. Findings handled from the published INITIAL_REVIEW results of claude-w25-rev-a, claude-w25-rev-b and chatgpt-20261217-lr7-machinery-10; all MAJOR and MINOR findings resolved on the archived text; INFO relevance classifications left open for a human decision. No record has a typed edge to either split original. Twins: lk-5965eec3-508b-4d70-84a4-d927fb335478 (Directive 2006/42 main and emergency braking, unassigned) joins the same two rules; lk-e87132dc-5295-4211-8674-9c2fe451b7af (Directive noise uncertainty) already holds the displacement exception.",
+      "items": [
+        {
+          "propositionId": "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+          "inputSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
+          "outputSha256": "08edc70cf5eed75d44a7b840c41c3ed1eb1e36f29c92864a0a3bb5f29cd79ef4",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Annex III 1.7.4.2(1) lists the content 'indien van toepassing' (where applicable) and point (c) mirrors the art. 10(8) alternative (accompany the machinery with the declaration, or give its internet address/code in the instructions). The record is correct but could state this link more clearly.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Mention that point 1.7.4.2(1)(c) applies 'where applicable' and implements the art. 10(8) choice between an accompanying declaration and an address or machine-readable code.",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted on the text: point 1.7.4.2(1) opens 'De gebruiksaanwijzing moet, indien van toepassing, ten minste de volgende informatie bevatten:' and Article 10(8) lets the manufacturer have the declaration accompany the product 'of zij vermelden, als alternatief, het internetadres ... in de gebruiksaanwijzing'. Both are now conditions with quotations e2 and e3; the action names point 1.7.4.2(1)(c).",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-fc0343e1d78d56eeb3976817",
+                "p-ba72fc77938e68cf91a9bcc3"
+              ]
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Annex III 1.7.4.2(1) lists the contents 'indien van toepassing' (where applicable), and Art. 10(8) makes the in-instructions reference an alternative to the declaration itself accompanying the product; the record omits both nuances.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add that point (c) applies where applicable and that under Art. 10(8) the manufacturer may instead have the declaration accompany the product.",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted, same correction: 'where applicable' (e2) and the Article 10(8) alternative of an accompanying declaration (e3) are stated as conditions.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-fc0343e1d78d56eeb3976817",
+                "p-ba72fc77938e68cf91a9bcc3"
+              ]
+            },
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment conformity-document access, with supply responsibility remaining on the manufacturer.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f3",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5bb257bcd368534227ab6449",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc0343e1d78d56eeb3976817",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "LR5 improvement 2026-12-26: 'where applicable' and the Article 10(8) choice stated as conditions with quotations. The relevance classification question stays open."
+        },
+        {
+          "propositionId": "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+          "inputSha256": "298e8e4df4e24fbeff026bab571e29c4404db2fa67888867631bb11e1d24162d",
+          "outputSha256": "17e63a4ef81c626effc6720495b22fd986211741d7a6721559a4b74645db0f20",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f1] The same point 1.7.4.2(1)(u) ends: where specific Union legal acts lay down other requirements for measuring sound pressure or sound power levels, those acts apply and the corresponding provisions of this point do not apply. The record states the uncertainty and measurement-description duty without this displacement rule, which matters for construction plant covered by specific EU outdoor-noise legislation.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception quoting the last paragraph of point (u): where specific Union acts set other measuring requirements, those acts apply and the corresponding provisions of point (u) do not; keep the specific act's content UNKNOWN until archived.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted on the text: the last paragraph of point 1.7.4.2(1)(u) reads 'Indien in specifieke rechtshandelingen van de Unie andere voorschriften zijn neergelegd voor het meten van het geluidsdruk- of geluidsvermogenniveau, moeten die rechtshandelingen worden toegepast en zijn de desbetreffende bepalingen van dit punt niet van toepassing;'. Added as exception with quotation e2; the specific acts are not named in the point and were not read, so their content stays unknown (limitation and unreadSources).",
+              "resolutionEvidence": [
+                "e2",
+                "p-1937bddb8e8c74f656aabbc8"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f2] The duty is part of the required content of the instructions (Annex III 1.7.4.2(1)(u), airborne noise information) and is triggered where sound emission values are indicated; the actor/action text does not say it concerns the instructions.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the manufacturer gives this information in the instructions under Annex III 1.7.4.2(1)(u).",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: actor and action now place the rule in the airborne noise information of the instructions (point 1.7.4.2(1) opening, e3, and point (u) opening, e4), and the trigger 'Indien geluidsemissiewaarden worden vermeld' is a condition.",
+              "resolutionEvidence": [
+                "e1",
+                "e3",
+                "e4",
+                "p-fc0343e1d78d56eeb3976817",
+                "p-5af4c5c150d1626611860be8"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-b f1] Annex III 1.7.4.2(1)(u) ends: where specific Union acts lay down other requirements for measuring sound pressure or sound power level, those acts apply and the corresponding provisions of this point do not apply. The record states the uncertainty and measurement-description duty without this derogation, which is material for construction equipment covered by specific noise legislation.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception: where specific Union legal acts lay down other requirements for measuring sound pressure or sound power levels, those acts apply and the corresponding provisions of point 1.7.4.2(1)(u) do not apply; mark the specific acts as not read.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted, same correction as the other MAJOR finding: exception from the last paragraph of point (u) added with quotation e2; the specific Union acts stay unread and unknown.",
+              "resolutionEvidence": [
+                "e2",
+                "p-1937bddb8e8c74f656aabbc8"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f2] The duty sits in the instructions content (1.7.4.2(1)(u)); 1.7.5 requires sales literature describing performance to contain the same emission data. The action does not say where the values are stated.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the requirement concerns noise information in the instructions (and, via 1.7.5, sales literature).",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted for the instructions: actor and action now say the values are those in the instructions (e3, e4). Point 1.7.5 ('Verkoopdocumentatie waarin de prestatiekenmerken ... worden beschreven, moet dezelfde gegevens over emissies bevatten als de gebruiksaanwijzing') is a separate rule with its own trigger; a limitation says it is not covered here rather than folding it into this record.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "p-fc0343e1d78d56eeb3976817",
+                "p-5af4c5c150d1626611860be8",
+                "p-ecb8fc99edac259e8dd3db0b"
+              ]
+            },
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturer noise documentation and procurement; distinguish specific Union measurement rules.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f5",
+              "resolution": "OPEN"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Uncertainty factors and operating conditions and measurement methods must be described. The record omits the express displacement of applicable provisions where specific Union legal acts prescribe other sound pressure or power measurement requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f6",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the displacement where specific Union acts prescribe other measurement requirements is now an exception quoting the last paragraph of point (u) (e2).",
+              "resolutionEvidence": [
+                "e2",
+                "p-1937bddb8e8c74f656aabbc8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1937bddb8e8c74f656aabbc8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc0343e1d78d56eeb3976817",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5af4c5c150d1626611860be8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ecb8fc99edac259e8dd3db0b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Specific Union legal acts laying down other requirements for measuring sound pressure or sound power levels (referred to in Annex III point 1.7.4.2(1)(u)): not identified in the point and not read."
+          ],
+          "notes": "LR5 improvement 2026-12-26: displacement by specific Union measuring rules added as exception; rule placed in the instructions with its trigger as condition. The relevance classification question stays open."
+        },
+        {
+          "propositionId": "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+          "inputSha256": "69817d93ea1150300fdd8fea4001dfecc772694c0d048f8813a0746308995fb6",
+          "outputSha256": "c6a44064ccb56c92f835ca573fedf8dd517272502f17a21b7b07aa2783a1423c",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction hoists and other machinery serving fixed landings.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The substantive requirement is accurate, but the actor and action do not expressly limit the rule to lifting machinery serving fixed landings. The title alone identifies the scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: actor and a condition now limit the rule to machinery serving fixed landings ('4.1.2.8. Machines die vaste stopplaatsen bedienen', e2) within chapter 4 (e3).",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-b3ad709470042de5f5b142d1",
+                "p-f37b26ad2cd5044b3162bb03"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The requirement sits in Annex III 4.1.2.8.2 (access to the carrier) of machinery serving fixed landings, in chapter 4 (machinery presenting hazards due to lifting operations) and, per general principle 2, applies where the hazard exists. The actor text only says 'within the scope of the cited provision'.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the scope: manufacturers of lifting machinery serving fixed landings (Annex III 4.1.2.8.2).",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the actor names manufacturers of lifting machinery serving fixed landings (Annex III, chapter 4, point 4.1.2.8.2), with the heading of point 4.1.2.8 (e2) and the opening of chapter 4 (e3) quoted.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-b3ad709470042de5f5b142d1",
+                "p-f37b26ad2cd5044b3162bb03"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The rule is Annex III 4.1.2.8.2 for machinery serving fixed landings in Chapter 4 (lifting hazards); only the title says so, the actor and a condition do not.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a condition: machinery with lifting hazards serving fixed landings (Annex III 4.1.2.8).",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: a condition states machinery serving fixed landings within chapter 4 (hazards due to lifting operations), quotations e2 and e3.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-b3ad709470042de5f5b142d1",
+                "p-f37b26ad2cd5044b3162bb03"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "LR5 improvement 2026-12-26: scope (machinery serving fixed landings, chapter 4) stated in actor and condition. The relevance classification question stays open."
+        },
+        {
+          "propositionId": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+          "inputSha256": "b24249b5c316019208cad33adcf6ca978c981371ce83b82b1abf05182ad5374a",
+          "outputSha256": "b29ffb2518b3384dcd64e05693ca51f26935d9bc0f184b4c17bdd6b9a05fe27e",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to specifications for self-propelled site machinery; not a periodic operator testing requirement.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Main and emergency braking are separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: split into lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6 (main braking) and lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7 (emergency braking).",
+              "resolutionEvidence": [
+                "e1",
+                "p-eb2dacab1225dd1cdf18d9f5"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f1] Point 3.3.3 opens 'without prejudice to road traffic regulations' and applies to self-propelled machinery and their trailers within chapter 3 (machinery presenting hazards due to mobility); the record does not mention the road-traffic saving clause.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add that point 3.3.3 applies without prejudice to road traffic rules.",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted on the text: point 3.3.3 opens 'Onverminderd de reglementering inzake het wegverkeer, moeten machines met eigen aandrijving en de aanhangers daarvan ...'. Both successors lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6 and lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7 carry this reservation and the chapter 3 scope as a condition with quotations; road traffic rules were not read.",
+              "resolutionEvidence": [
+                "p-20dcd5e1902bd61cb845a859",
+                "p-e0997c81a3bb7aaf14b72f41"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable requirements of Annex III 3.3.3: an unconditional main braking mechanism enabling the driver to slow and stop self-propelled machinery, and, only where necessary for safety, an emergency device with a fully independent, easily accessible control for when the main brake fails or lacks energy. They have different triggers.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) main braking mechanism for speed reduction and stopping, and (2) emergency braking device with independent control where necessary for safety on main brake failure or lack of energy; keep lk-e1ab3585 for the parking brake.",
+              "rootCause": "COMPOUND",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted on the text, against a PASS that raised no atomicity point: the first sentence ('De bestuurder moet snelheidsvermindering en het tot stilstand brengen ... door middel van een hoofdremmechanisme kunnen bewerkstelligen.') is unconditional, while the second applies only 'Voor zover dat in verband met de veiligheid nodig is' and for failure of or lack of energy for the main brake. The original is marked SPLIT and keeps its text; successors lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6 (main braking mechanism) and lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7 (emergency device with fully independent, easily accessible control) each carry SPLIT_FROM. The parking brake stays in lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1.",
+              "resolutionEvidence": [
+                "e1",
+                "p-eb2dacab1225dd1cdf18d9f5"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f2] 3.3.3 applies 'without prejudice to road traffic regulations' to self-propelled machinery and its trailers within Chapter 3 (mobility hazards); not stated.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Mention the road-traffic reservation and Chapter 3 scope.",
+              "id": "f5",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the road-traffic reservation and chapter 3 scope are a condition of both successors lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6 and lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7, quoting the opening of point 3.3.3 and of chapter 3.",
+              "resolutionEvidence": [
+                "p-20dcd5e1902bd61cb845a859",
+                "p-e0997c81a3bb7aaf14b72f41"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20dcd5e1902bd61cb845a859",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0997c81a3bb7aaf14b72f41",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "successorIds": [
+            "lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6",
+            "lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7"
+          ],
+          "unreadSources": [
+            "Road traffic regulations referred to in Annex III point 3.3.3 ('Onverminderd de reglementering inzake het wegverkeer'): not read."
+          ],
+          "notes": "LR5 improvement 2026-12-26: split into lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6 and lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7; new records carry review null and no secondOpinions. No record has a typed edge to this record. The relevance classification question stays open."
+        },
+        {
+          "propositionId": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+          "inputSha256": "0719cb4808490807e98545a4d6ba0f6da7921c8d34ab931ba6deccd48af9645d",
+          "outputSha256": "7111fc658ea6a87caba1db980cf4072f6025c1fcec1013801db618bf53c0599f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to procurement and manufacturer verification of person-lifting equipment.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: split into lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e (doubled coefficients) and lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65 (carrier suspension or support).",
+              "resolutionEvidence": [
+                "e1",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate requirements of Annex III 6.1.1: (1) for machinery for lifting persons, the component working coefficients of 4.1.2.4 and 4.1.2.5 are insufficient and must as a rule be doubled (a quantitative rule); (2) machinery for lifting persons or persons and goods must have a carrier suspension or support system preventing the carrier from falling (a design requirement with a different scope wording). They have different conditions and are amended and applied separately.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (a) a threshold record for the doubled working coefficients for person-lifting machinery, linked to the 4.1.2.5 coefficient records that cite it, and (b) an obligation record for the carrier suspension/support system preventing the carrier falling (machinery for lifting persons or persons and goods).",
+              "rootCause": "COMPOUND",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted on the text of point 6.1.1, second paragraph: the first sentence doubles 'in de regel' the coefficients of points 4.1.2.4 and 4.1.2.5 for machinery 'bestemd ... voor het heffen of hijsen van personen'; the second requires a carrier suspension or support system for machinery 'bestemd ... voor het heffen van personen of personen en goederen'. The original is marked SPLIT; successors lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e (threshold) and lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65 (obligation) carry SPLIT_FROM. No typed edge to the 4.1.2.4/4.1.2.5 coefficient records was added: the text refers to those points as a whole, which several records cover; lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e names the points in its action and limitation.",
+              "resolutionEvidence": [
+                "e1",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            },
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Annex III 6.1.1 contains two distinct requirements: working coefficients of 4.1.2.4 and 4.1.2.5 must as a rule be doubled for machinery intended for lifting persons, and machinery for lifting persons or persons and goods must have a carrier suspension or support system preventing the carrier from falling. The record merges them and applies the second rule's scope condition ('persons or persons and goods') to the doubling rule, which the text ties to lifting persons.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) threshold: component working coefficients of 4.1.2.4/4.1.2.5 as a rule doubled for machinery intended for lifting or hoisting persons; (2) obligation: suspension or support system for the carrier for machinery lifting persons or persons and goods, ensuring an adequate overall safety level and preventing the carrier from falling.",
+              "rootCause": "COMPOUND",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted, same split; the scope of each successor follows its own sentence, so the 'persons or persons and goods' wording is no longer applied to the doubling rule (lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e: lifting or hoisting persons; lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65: lifting persons or persons and goods).",
+              "resolutionEvidence": [
+                "e1",
+                "p-f35c1dd7ba5047ff85262872"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "successorIds": [
+            "lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e",
+            "lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65"
+          ],
+          "notes": "LR5 improvement 2026-12-26: split into lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e and lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65; new records carry review null and no secondOpinions. No record has a typed edge to this record; lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4, lk-72f1bc73-57ad-4dca-a50b-771368c78c4a and lk-b2b131dd-91a6-437b-b967-167a7c216195 (unassigned) name it in text only. The relevance classification question stays open."
+        },
+        {
+          "propositionId": "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+          "inputSha256": "f8196efa3903772da9d7fbc13962669377f49e10fcdbce79f4daaab8276d4440",
+          "outputSha256": "900db94fce10de71a36ceffd439a58dcad3778e8f5c878e338f617f50460bb76",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to mobile plant design and equipment checks, depending on risks and manufacturer scope.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-a f1] Point 3.3.3 concerns self-propelled machinery (and their trailers), not all mobile machinery; the 'exception' entry is a permission to combine the parking brake with a device of the second paragraph (the main/emergency braking devices) if purely mechanical, not an exception to the duty.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Retitle as self-propelled machinery parking brake and express the combination as a permission referring to the braking devices of the second paragraph of 3.3.3.",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted on the text: point 3.3.3 applies to 'machines met eigen aandrijving en de aanhangers daarvan' (e2). Title and actor now say self-propelled machinery, and 'Deze inrichting mag gecombineerd worden met een van de in de tweede alinea bedoelde inrichtingen indien zij louter mechanisch werkt' is stated in the action as a permission referring to the main braking mechanism or emergency device of the second paragraph (e4); the exceptions entry was removed.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e4",
+                "p-20dcd5e1902bd61cb845a859",
+                "p-eb2dacab1225dd1cdf18d9f5"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus claude-w25-rev-b f1] The text applies to self-propelled machinery (3.3.3), not all mobile machinery, and the combination with 'one of the devices referred to in the second paragraph' (main brake or emergency device) is a permission rather than an exception to the duty.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Say self-propelled machinery in the title and recast the combination as a permission with the main or emergency braking device.",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted, same correction: self-propelled machinery in title and actor; the combination is a permission in the action, naming the main braking mechanism or the emergency device of the second paragraph.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e4",
+                "p-20dcd5e1902bd61cb845a859",
+                "p-eb2dacab1225dd1cdf18d9f5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20dcd5e1902bd61cb845a859",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0997c81a3bb7aaf14b72f41",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Road traffic regulations referred to in Annex III point 3.3.3 ('Onverminderd de reglementering inzake het wegverkeer'): not read."
+          ],
+          "notes": "LR5 improvement 2026-12-26: self-propelled machinery scope with road-traffic reservation; combination stated as a permission. The relevance classification question stays open."
+        },
+        {
+          "propositionId": "lk-e2d38c9a-dc13-432d-a9a8-459adf9236c2",
+          "inputSha256": "49cffaea97e5ba9bfade6b6cf7e4a8c4c7aadfe901fdf77cebff1e1f77dc279f",
+          "outputSha256": "49cffaea97e5ba9bfade6b6cf7e4a8c4c7aadfe901fdf77cebff1e1f77dc279f",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers and integrators reviewing technical files; not a general contractor documentation duty.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+        },
+        {
+          "propositionId": "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+          "inputSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+          "outputSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Useful for equipment provenance and manufacturer contact records, not an independent duty for every operator.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+        },
+        {
+          "propositionId": "lk-e3d63e1f-b8d4-47e7-9e83-a1b1b1031c4d",
+          "inputSha256": "2d83315a80fec1fca5983325a106e6371cfc06fb9f74cbec74b5eefc0f15c590",
+          "outputSha256": "2d83315a80fec1fca5983325a106e6371cfc06fb9f74cbec74b5eefc0f15c590",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to transport planning and machinery procurement across construction and logistics.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-472c57b10992a9fb2c851595",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+        },
+        {
+          "propositionId": "lk-e3d8acb4-b999-4572-9f52-34a580171162",
+          "inputSha256": "1249d5451d8c4d942d669e443e3ed4485e1edc4c8df09c7c17c434fc437bad0b",
+          "outputSha256": "1249d5451d8c4d942d669e443e3ed4485e1edc4c8df09c7c17c434fc437bad0b",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Useful for lifting and maintenance planning, with direct marking responsibility on the manufacturer.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fc0343e1d78d56eeb3976817",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+        }
+      ]
+    },
+    "propositions": {
+      "lk-cda889da-1bfd-4bf1-952b-3b6695262713": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+        "kind": "obligation",
+        "title": "Regulation: declaration of conformity access in instructions",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-5bb257bcd368534227ab6449",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de EU-conformiteitsverklaring of het internetadres of de machineleesbare code waar de EU-conformiteitsverklaring kan worden geraadpleegd, overeenkomstig artikel 10, lid 8;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fc0343e1d78d56eeb3976817",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. De gebruiksaanwijzing moet, indien van toepassing, ten minste de volgende informatie bevatten:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ba72fc77938e68cf91a9bcc3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De fabrikanten zorgen ervoor dat de machine of het verwante product vergezeld gaat van de in bijlage V, deel A, beschreven EU-conformiteitsverklaring of zij vermelden, als alternatief, het internetadres waarop of de machineleesbare code waarmee die EU-conformiteitsverklaring kan worden geraadpleegd in de gebruiksaanwijzing en de informatie als bepaald in bijlage III."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Include in the instructions, as part of their minimum content under Annex III, point 1.7.4.2(1)(c), the EU declaration of conformity or the internet address or machine-readable code where it can be consulted, in accordance with Article 10(8).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Point 1.7.4.2(1) lists the minimum content of the instructions 'where applicable' ('indien van toepassing').",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Article 10(8) gives the manufacturer a choice: the machinery or related product is accompanied by the EU declaration of conformity described in Annex V, Part A, or, as an alternative, the internet address or machine-readable code where it can be consulted is given in the instructions and the information set out in Annex III.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the action now names point 1.7.4.2(1)(c) of Annex III as part of the minimum instruction content 'where applicable', and a condition states the Article 10(8) choice between an accompanying declaration and an address or code given in the instructions; quotations added from point 1.7.4.2(1) and Article 10(8)."
+        ],
+        "review": null
+      },
+      "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+        "kind": "obligation",
+        "title": "Regulation: sound emission uncertainty",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-1937bddb8e8c74f656aabbc8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien geluidsemissiewaarden worden vermeld, moeten de onzekerheidsfactoren in verband met deze waarden worden gespecificeerd. De bedrijfsomstandigheden van de machine of het verwante product tijdens de metingen en de voor de metingen gebruikte methoden moeten worden beschreven."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-1937bddb8e8c74f656aabbc8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien in specifieke rechtshandelingen van de Unie andere voorschriften zijn neergelegd voor het meten van het geluidsdruk- of geluidsvermogenniveau, moeten die rechtshandelingen worden toegepast en zijn de desbetreffende bepalingen van dit punt niet van toepassing;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fc0343e1d78d56eeb3976817",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. De gebruiksaanwijzing moet, indien van toepassing, ten minste de volgende informatie bevatten:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-5af4c5c150d1626611860be8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de volgende informatie over de emissie van luchtgeluid:"
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products, for the airborne noise information in the instructions (Annex III, point 1.7.4.2(1)(u)).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Where sound emission values are indicated in the instructions, specify the uncertainty factors relating to these values and describe the operating conditions of the machinery or related product during measurement and the measuring methods used.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Sound emission values are indicated.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Where specific Union legal acts lay down other requirements for measuring sound pressure or sound power levels, those acts apply and the corresponding provisions of point 1.7.4.2(1)(u) do not apply. Which acts these are, and their content, is not stated in this point and is not established here.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the record now places the rule in the airborne noise information of the instructions (Annex III, point 1.7.4.2(1)(u)), states the trigger as a condition and adds the last paragraph of point (u) as an exception: specific Union acts with other measuring requirements apply instead. Those acts were not read; their content stays unknown. Point 1.7.5 (sales literature describing performance contains the same emission data as the instructions) is a separate rule not covered here."
+        ],
+        "review": null
+      },
+      "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+        "kind": "obligation",
+        "title": "Regulation: fixed landing carrier level difference",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-b3ad709470042de5f5b142d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De machine moet zodanig ontworpen en gebouwd zijn dat het niveauverschil tussen de drager en de stopplaats geen risico voor struikelen oplevert."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-b3ad709470042de5f5b142d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4.1.2.8. Machines die vaste stopplaatsen bedienen"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f37b26ad2cd5044b3162bb03",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines of verwante producten waaraan risico\u2019s in verband met hijs- of hefverrichtingen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products presenting hazards due to lifting operations that serve fixed landings (Annex III, chapter 4, point 4.1.2.8.2).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Design and build machinery so the difference in level between the carrier and landing does not present a tripping risk.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Machinery serving fixed landings, within Annex III chapter 4 (machinery or related products presenting hazards due to lifting operations), which must meet all relevant requirements of that chapter.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the actor and a condition now name the scope of Annex III, point 4.1.2.8.2: machinery serving fixed landings under chapter 4 (hazards due to lifting operations); quotations added from the heading of point 4.1.2.8 and the opening of chapter 4."
+        ],
+        "review": null
+      },
+      "lk-d64187a3-71a3-4436-9895-8431b75c5b7b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+        "kind": "obligation",
+        "title": "Regulation: self-propelled machinery braking redundancy",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bestuurder moet snelheidsvermindering en het tot stilstand brengen van een machine met eigen aandrijving door middel van een hoofdremmechanisme kunnen bewerkstelligen. Voor zover dat in verband met de veiligheid nodig is, moet het, indien het hoofdremmechanisme defect raakt of als er niet de benodigde energie is om dit mechanisme in werking te stellen, mogelijk zijn de machine met behulp van een noodinrichting met een volledig onafhankelijk gemakkelijk bereikbaar bedieningsorgaan af te remmen en te stoppen."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of self-propelled machinery",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Enable speed reduction and stopping via main brake; where safety requires, provide an independent readily accessible emergency control enabling braking and stopping if main brake fails or lacks energy.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Independent emergency braking control required where necessary for safety, when main brake fails or lacks the energy required to operate.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split by rule, because the second paragraph of Annex III, point 3.3.3, sets two requirements with different triggers: the main braking mechanism (lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6) and, where necessary for safety, the emergency braking device with a fully independent control (lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7). The parking brake of the same point is in lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1. The original text is kept for history."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record: Annex III, point 3.3.3, second paragraph, of Regulation (EU) 2023/1230 sets two rules with different triggers: an unconditional main braking mechanism, and an emergency braking device with an independent control only where necessary for safety, for failure of or lack of energy for the main brake. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6",
+            "lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7"
+          ]
+        }
+      },
+      "lk-db6083d0-4362-4c6c-8afe-5574611e55eb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+        "kind": "threshold",
+        "title": "Person-lifting component working coefficients and carrier support",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld. Machines en verwante producten die bestemd zijn voor het heffen van personen of personen en goederen, moeten voorzien zijn van een ophangings- of ondersteuningsinrichting voor de drager die zodanig is ontworpen en gebouwd dat een aanvaardbaar algemeen veiligheidsniveau wordt gegarandeerd en dat wordt voorkomen dat de drager valt."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Normally double component working coefficients specified in points 4.1.2.4 and 4.1.2.5; provide carrier suspension or support with acceptable overall safety and prevention of carrier fall.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Machinery for lifting persons or persons and goods.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Normally twice the specified component coefficients.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split by rule, because Annex III, point 6.1.1, second paragraph, sets two requirements with different scope wording: the doubled component working coefficients for machinery intended for lifting or hoisting persons (lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e) and the carrier suspension or support system for machinery intended for lifting persons or persons and goods (lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65). The original text is kept for history."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record: Annex III, point 6.1.1, of Regulation (EU) 2023/1230 sets two rules with different scope wording: the doubling as a rule of the component working coefficients of points 4.1.2.4 and 4.1.2.5 for machinery intended for lifting or hoisting persons, and the carrier suspension or support system for machinery intended for lifting persons or persons and goods. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e",
+            "lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65"
+          ]
+        }
+      },
+      "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+        "kind": "obligation",
+        "title": "Self-propelled machinery parking brake",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor zover nodig in verband met de veiligheid, moet de stilstand van de machine met behulp van een parkeerrem worden voorzien. Deze inrichting mag gecombineerd worden met een van de in de tweede alinea bedoelde inrichtingen indien zij louter mechanisch werkt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-20dcd5e1902bd61cb845a859",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onverminderd de reglementering inzake het wegverkeer, moeten machines met eigen aandrijving en de aanhangers daarvan voldoen aan de eisen betreffende snelheidsvermindering, stoppen, remmen, en in parkeerstand zetten waarbij de veiligheid onder alle voorziene bedrijfsomstandigheden, belastingen, snelheden, bodemtoestanden en hellingen, verzekerd wordt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-e0997c81a3bb7aaf14b72f41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan risico\u2019s in verband met de mobiliteit verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bestuurder moet snelheidsvermindering en het tot stilstand brengen van een machine met eigen aandrijving door middel van een hoofdremmechanisme kunnen bewerkstelligen. Voor zover dat in verband met de veiligheid nodig is, moet het, indien het hoofdremmechanisme defect raakt of als er niet de benodigde energie is om dit mechanisme in werking te stellen, mogelijk zijn de machine met behulp van een noodinrichting met een volledig onafhankelijk gemakkelijk bereikbaar bedieningsorgaan af te remmen en te stoppen."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of self-propelled machinery",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Where necessary for safety, provide a parking brake to keep the machinery stationary. The parking brake may be combined with one of the devices referred to in the second paragraph of point 3.3.3 (the main braking mechanism or the emergency braking device) if it is purely mechanical.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Where necessary for safety.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Self-propelled machinery and their trailers within Annex III chapter 3 (machinery or related products presenting hazards due to mobility); point 3.3.3 applies without prejudice to road traffic regulations.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the title and actor now name self-propelled machinery (Annex III, point 3.3.3, chapter 3), a condition states the road-traffic reservation, and the combination with a device of the second paragraph of point 3.3.3, if purely mechanical, is stated in the action as a permission rather than as an exception to the duty; quotations added from the opening of point 3.3.3, the opening of chapter 3 and the second paragraph."
+        ],
+        "review": null
+      },
+      "lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 3.3.3: the driver of self-propelled machinery must be able to slow down and stop it by means of a main braking mechanism",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bestuurder moet snelheidsvermindering en het tot stilstand brengen van een machine met eigen aandrijving door middel van een hoofdremmechanisme kunnen bewerkstelligen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-20dcd5e1902bd61cb845a859",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onverminderd de reglementering inzake het wegverkeer, moeten machines met eigen aandrijving en de aanhangers daarvan voldoen aan de eisen betreffende snelheidsvermindering, stoppen, remmen, en in parkeerstand zetten waarbij de veiligheid onder alle voorziene bedrijfsomstandigheden, belastingen, snelheden, bodemtoestanden en hellingen, verzekerd wordt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-e0997c81a3bb7aaf14b72f41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan risico\u2019s in verband met de mobiliteit verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of self-propelled machinery",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Design the machinery so that the driver can slow down and stop it by means of a main braking mechanism.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Self-propelled machinery and their trailers within Annex III chapter 3 (machinery or related products presenting hazards due to mobility); point 3.3.3 applies without prejudice to road traffic regulations.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex III, point 3.3.3, second paragraph, first sentence, only. The emergency braking device is in lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7; the parking brake in lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1. Road traffic regulations, which point 3.3.3 leaves unaffected, were not read.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-d64187a3-71a3-4436-9895-8431b75c5b7b; one rule of Annex III, point 3.3.3, of Regulation (EU) 2023/1230 per record, quotations re-checked against the archived text.",
+          "Research proposition, not validated; archived wording only (EUR-Lex consolidated text, not the authentic Official Journal text). Verify scope, role, applicable version and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: main braking mechanism."
+          }
+        ],
+        "review": null
+      },
+      "lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 3.3.3: where necessary for safety, self-propelled machinery must be able to brake and stop by an emergency device with a fully independent, easily accessible control if the main brake fails or lacks energy",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor zover dat in verband met de veiligheid nodig is, moet het, indien het hoofdremmechanisme defect raakt of als er niet de benodigde energie is om dit mechanisme in werking te stellen, mogelijk zijn de machine met behulp van een noodinrichting met een volledig onafhankelijk gemakkelijk bereikbaar bedieningsorgaan af te remmen en te stoppen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-20dcd5e1902bd61cb845a859",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onverminderd de reglementering inzake het wegverkeer, moeten machines met eigen aandrijving en de aanhangers daarvan voldoen aan de eisen betreffende snelheidsvermindering, stoppen, remmen, en in parkeerstand zetten waarbij de veiligheid onder alle voorziene bedrijfsomstandigheden, belastingen, snelheden, bodemtoestanden en hellingen, verzekerd wordt."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-e0997c81a3bb7aaf14b72f41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan risico\u2019s in verband met de mobiliteit verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of self-propelled machinery",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Make it possible to brake and stop the machinery by means of an emergency device with a fully independent and easily accessible control if the main braking mechanism fails or there is not the energy needed to operate it.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Where this is necessary for safety.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The emergency device serves the case where the main braking mechanism fails or there is not the energy needed to operate it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Self-propelled machinery and their trailers within Annex III chapter 3 (machinery or related products presenting hazards due to mobility); point 3.3.3 applies without prejudice to road traffic regulations.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex III, point 3.3.3, second paragraph, second sentence, only. The main braking mechanism is in lk-0a31ac50-a95b-4998-bca9-e698cf9e27b6; the parking brake in lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1. The text does not say who decides or how it is established that the device is necessary for safety. Road traffic regulations, which point 3.3.3 leaves unaffected, were not read.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-d64187a3-71a3-4436-9895-8431b75c5b7b; one rule of Annex III, point 3.3.3, of Regulation (EU) 2023/1230 per record, quotations re-checked against the archived text.",
+          "Research proposition, not validated; archived wording only (EUR-Lex consolidated text, not the authentic Official Journal text). Verify scope, role, applicable version and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: emergency braking device where necessary for safety."
+          }
+        ],
+        "review": null
+      },
+      "lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e",
+        "kind": "threshold",
+        "title": "Regulation (EU) 2023/1230, Annex III point 6.1.1: for machinery intended for lifting or hoisting persons, the component working coefficients of points 4.1.2.4 and 4.1.2.5 are insufficient and must as a rule be doubled",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan specifieke risico\u2019s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products intended for lifting or hoisting persons",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Apply component working coefficients that are as a rule double those specified in points 4.1.2.4 and 4.1.2.5, which are not sufficient for this machinery.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Machinery or related products intended for lifting or hoisting persons, within Annex III chapter 6 (specific hazards due to lifting persons), which must meet all relevant requirements of that chapter.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "As a rule twice the component working coefficients specified in points 4.1.2.4 and 4.1.2.5.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Annex III, point 6.1.1, second paragraph, first sentence, only. The carrier suspension or support system is in lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65. The coefficients being doubled are those of points 4.1.2.4 and 4.1.2.5, recorded separately. 'As a rule' ('in de regel') is not defined; when a different factor is acceptable is not stated in this point and stays unknown.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-db6083d0-4362-4c6c-8afe-5574611e55eb; one rule of Annex III, point 6.1.1, of Regulation (EU) 2023/1230 per record, quotations re-checked against the archived text.",
+          "Research proposition, not validated; archived wording only (EUR-Lex consolidated text, not the authentic Official Journal text). Verify scope, role, applicable version and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: doubled component working coefficients for lifting persons."
+          }
+        ],
+        "review": null
+      },
+      "lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 6.1.1: machinery intended for lifting persons or persons and goods must have a carrier suspension or support system that ensures an adequate overall level of safety and prevents the carrier from falling",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten die bestemd zijn voor het heffen van personen of personen en goederen, moeten voorzien zijn van een ophangings- of ondersteuningsinrichting voor de drager die zodanig is ontworpen en gebouwd dat een aanvaardbaar algemeen veiligheidsniveau wordt gegarandeerd en dat wordt voorkomen dat de drager valt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan specifieke risico\u2019s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products intended for lifting persons or persons and goods",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Equip the machinery with a suspension or support system for the carrier, designed and constructed so as to ensure an adequate overall level of safety and to prevent the carrier from falling.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Machinery or related products intended for lifting persons or persons and goods, within Annex III chapter 6 (specific hazards due to lifting persons), which must meet all relevant requirements of that chapter.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Annex III, point 6.1.1, second paragraph, second sentence, only. The doubled component working coefficients are in lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e; the rule of at least two independent ropes or chains for a suspended carrier (third paragraph) is recorded separately. 'Adequate overall level of safety' is not quantified in this point.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: split from lk-db6083d0-4362-4c6c-8afe-5574611e55eb; one rule of Annex III, point 6.1.1, of Regulation (EU) 2023/1230 per record, quotations re-checked against the archived text.",
+          "Research proposition, not validated; archived wording only (EUR-Lex consolidated text, not the authentic Official Journal text). Verify scope, role, applicable version and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: carrier suspension or support system."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+  "createdAt": "2026-12-26T09:07:13Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
