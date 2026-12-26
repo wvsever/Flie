@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6c8f1cc06602f7248043926a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "startedAt": "2026-12-26T07:00:09Z",
+  "completedAt": "2026-12-26T07:08:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+      "inputSha256": "9aa4dc7cdf61adcb694761f10f7c12c0acaf908ecc09d6a860d01ac8bbfb164b",
+      "outputSha256": "5180f3377dd5488583f8834a0f684dc9ec7e1a0ae8fb1bbc3e915e8e1478742e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III point 6.2, third paragraph, requires hold-to-run for 'de bedieningsorganen voor de in de eerste alinea bedoelde bewegingen', i.e. the control devices for the movements referred to in the first paragraph (raising, lowering and, where appropriate, other movements of the carrier). Unlike the second paragraph ('deze bedieningsorganen'), it does not limit the requirement to the control devices located inside the carrier. The record's action and condition restrict the hold-to-run rule to 'the controls inside the carrier', which narrows the binding text without support and could be read as exempting other control devices for the same carrier movements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "State the rule as: the control devices for the carrier movements referred to in point 6.2, first paragraph (raising, lowering and, where appropriate, other movements of the carrier) must be of the hold-to-run type, except where the carrier is fully enclosed; do not limit it to controls inside the carrier (or, if a narrower reading is kept, mark it as an unresolved interpretation rather than as the text).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. The archived Dutch text of Annex III point 6.2 (p-f35c1dd7ba5047ff85262872) reads in its third paragraph 'De bedieningsorganen voor de in de eerste alinea bedoelde bewegingen moeten van het “hold-to-run”-type ... zijn, behalve indien de drager volledig omsloten is': the control devices are identified by the movements of the first paragraph (raising, lowering and, where appropriate, other movements of the carrier), not by their location, whereas only the second paragraph uses 'deze bedieningsorganen'. The title, action and condition 1 now state the rule for the control devices for those movements without limiting it to controls inside the carrier; both exceptions are unchanged. The other final review (PASS) raised no finding on this point.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-f35c1dd7ba5047ff85262872"
+          ]
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-26: hold-to-run rule stated for the control devices for the movements of point 6.2, first paragraph, without location limit."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main 87711119d5b3 with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10356 records, 4779 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-14d684cf-338e-4c49-9109-c1ef7de28ab5 and validate.history fr-303754ca-122a-483a-b861-f92b6048bb94",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 87711119d5b3, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 9aa4dc7cdf61 -> 5180f3377dd5"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-6c8f1cc06602f7248043926a, fence 3265 (scope improvement:lp-bb4e95c1850ea34e15d6c669), routed by improvement.plan fr-1fc1c53d-a3ac-4820-920e-43fa2048af44. Findings handled: the published FINAL_REVIEW results claude-w25-rev-a (PASS) and claude-w25-rev-b (CORRECT, MAJOR f1 resolved). No split or merge. REMARKS records lk-579a8425 and lk-9d5d86bd left unchanged (MINOR remarks only, not misleading about a duty). Twin lk-9c0eb2be-5132-44b7-9330-a1b68c7ba8a1 (Directive 2006/42 point 6.2) does not carry the location limit."
+}
