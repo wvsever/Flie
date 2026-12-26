@@ -75,3 +75,11 @@ export function starterTerms(
     secondA: monthsAfter(first.startsOn, 24),
   };
 }
+
+/** The days of those terms, for a reminder. */
+export function starterDates(values: readonly DatedWageCategory[], today: string): string[] {
+  const terms = starterTerms(values, today);
+  if (terms === null) return [];
+  if (terms.kind === 'assess') return [terms.by];
+  return [...(terms.second === null ? [] : [terms.second]), terms.secondA];
+}

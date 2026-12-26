@@ -12662,6 +12662,12 @@ export const pagesNl: PageMessages = {
   'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
   'officeReminder.receiptsMore':
     'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',
+  'officeReminder.repay': '{count} goedgekeurde bonnetjes zonder geregistreerde terugbetaling',
+  'officeReminder.repay.one': '1 goedgekeurd bonnetje zonder geregistreerde terugbetaling',
+  'officeReminder.starter':
+    '{count} datums over de looncategorie van een werknemer, als die in het vak begint. De eerste: {day}.',
+  'officeReminder.starter.one':
+    '1 datum over de looncategorie van een werknemer, als die in het vak begint: {day}.',
   'officeReminder.pumping':
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':

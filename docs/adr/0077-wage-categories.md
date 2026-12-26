@@ -87,3 +87,7 @@ Accepted by the agent; no migration, no new route and nothing new is stored. It 
 - The browser sends one request per person, so each has an own record and audit event, and can be corrected alone.
 - Somebody who already has such an entry that day keeps it; the page names them. Another failure stops the row, and the page says for whom it was recorded. Trying again adds only who is missing.
 - The ticks stay for the next day.
+
+## Amendment, 26 December 2026: a reminder of those dates
+
+The Overview now names the dates of the 24 December amendment to administrators, which replaces "sends no reminder" there ([ADR 0171](0171-open-paperwork-reminders.md#amendment-26-december-2026-supervisors-receipts-to-pay-back-and-starters)).
