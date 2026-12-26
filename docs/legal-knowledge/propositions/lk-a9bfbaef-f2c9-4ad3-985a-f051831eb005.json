@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a9bfbaef-f2c9-4ad3-985a-f051831eb005",
   "kind": "deadline",
   "title": "REACH Article 66(1) — ECHA notification for upstream-authorised use",
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Downstreamgebruikers die een stof overeenkomstig artikel 56, lid 2, gebruiken, stellen het Agentschap daarvan binnen drie maanden na de eerste levering van de stof op de hoogte."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4de4660094ecec83326dbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De titels II, III, V, VI, VII, XI en XII, alsmede de artikelen 128 en 136, zijn van toepassing vanaf 1 juni 2008."
     }
   ],
   "actor": {
@@ -43,14 +53,18 @@
     "Verify the substance, upstream authorisation, authorised use, conditions and first-delivery date. Distinct from Article 38 reporting.",
     "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "beb9951f985b551b9b3c4501d446dd0f7f40f3a5aaef734918c983e44c60f531",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 66 read; a downstream user that uses a substance under an authorisation granted upstream (Article 56(2)) must notify the Agency within three months of first delivery, which can reach a company using such a substance."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2008-06-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Art. 66 is in Title VII of REACH, which applies since 1 June 2008 (Art. 141(2)). Art. 66(1) and Art. 56(2), to which it refers, carry no later amendment marker in the archived consolidation. The duty arises only once a substance is delivered for a use under an authorisation granted earlier in the supply chain."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 22 June 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }
