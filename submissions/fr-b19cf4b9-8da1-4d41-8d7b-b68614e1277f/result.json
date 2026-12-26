@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7eeeb5711755bab8c66af505",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:47Z",
+  "completedAt": "2026-12-26T04:14:37Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-313791f8-55f8-4d16-b1a3-2c22894d4380",
+    "lk-338d4f1b-e969-48de-9332-ccf1bb0b4a5d",
+    "lk-33a45f7b-7694-4f4b-bc5a-ac9337cae63d",
+    "lk-341b9466-a601-443e-9f40-148c1c495a88",
+    "lk-37c57e63-615c-4ddf-b4f3-781cc1b4e973",
+    "lk-3a7289ac-2347-46b9-9b80-8d75c913b7d0",
+    "lk-3d3ce188-7d39-47bb-b4b2-0b19f9188023",
+    "lk-3f9961ee-cf11-4cf3-8ef5-6d3c7c476efd",
+    "lk-4643e0f7-3729-460d-ae2a-71817fdfd129",
+    "lk-4c3a49fa-9f7b-4e31-b75c-dab234fb2e70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-313791f8-55f8-4d16-b1a3-2c22894d4380",
+      "inputSha256": "bf7c5e599d241323d6d95375f42a4eed32d4753d8ef730e6ae9724582436f1ed",
+      "outputSha256": "d2ee21893a29b02ffc06011a358f2ec581f54e1527d3515a7c4f3e385dba7698",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III Part B point 2 makes the essential requirement apply only where the hazard concerned is present when the product is used as intended or in foreseeable abnormal conditions, and point 3 allows the objective to be pursued as far as possible where the state of the art does not permit it. The record states neither.",
+          "proposedCorrection": "Add a condition or limitation citing Annex III Part B points 2 and 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted (e2, e3) and stated as a condition and an exception.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7"
+          ]
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to suppliers of machinery controls and equipment audit trails; not general employee monitoring.",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408fbc5a955f22c12f08ff08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. The single-sentence requirement is not split; the atomicity remark and the relevance classification stay open."
+    },
+    {
+      "propositionId": "lk-338d4f1b-e969-48de-9332-ccf1bb0b4a5d",
+      "inputSha256": "03da983ddf2ce937f5ae95ae0f561bf9954e30d071fa68d2218853ccee8429bf",
+      "outputSha256": "03da983ddf2ce937f5ae95ae0f561bf9954e30d071fa68d2218853ccee8429bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers of sensor-controlled and autonomous plant, indirectly to purchasers.",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "No change: the only finding is an industry-relevance classification (INFO) left open for a human decision; the record already limits itself to the manufacturer duty and says manufacturer duties are not automatically site employer duties."
+    },
+    {
+      "propositionId": "lk-33a45f7b-7694-4f4b-bc5a-ac9337cae63d",
+      "inputSha256": "00e4e51436e4dfd5ba863cbe1c5dab206278fede76f3a2284f7e5eaf8b6c9cf4",
+      "outputSha256": "350ff25261f55af7f9d1b2be560395198f19cf8b12466871cbad5215db6dbc5c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III Part B point 2 makes the essential requirement apply only where the hazard concerned is present when the product is used as intended or in foreseeable abnormal conditions, and point 3 allows the objective to be pursued as far as possible where the state of the art does not permit it. The record states neither.",
+          "proposedCorrection": "Add a condition or limitation citing Annex III Part B points 2 and 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted (e2, e3) and stated as a condition and an exception.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7"
+          ]
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment selection and maintenance planning where people must enter machinery. The manufacturer access-design requirement does not replace the employer rescue plan.",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. The relevance classification stays open for a human decision."
+    },
+    {
+      "propositionId": "lk-341b9466-a601-443e-9f40-148c1c495a88",
+      "inputSha256": "c9ae9fa8ca2452b395e0d8fe173bb21bcc71b00cd79638b070d72845fffe908e",
+      "outputSha256": "604d1482749bdfc1507d75a0d75d981bf8ef882cb573463e9e14522f7a0784ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III Part B point 2 makes the essential requirement apply only where the hazard concerned is present when the product is used as intended or in foreseeable abnormal conditions, and point 3 allows the objective to be pursued as far as possible where the state of the art does not permit it. The record states neither.",
+          "proposedCorrection": "Add a condition or limitation citing Annex III Part B points 2 and 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted (e2, e3) and stated as a condition and an exception.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7"
+          ]
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery cybersecurity and safe procurement; not a blanket software security obligation for every contractor.",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e139bcc71681255357b6a11",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. The single-sentence requirement is not split; the atomicity remark and the relevance classification stay open."
+    },
+    {
+      "propositionId": "lk-37c57e63-615c-4ddf-b4f3-781cc1b4e973",
+      "inputSha256": "60e81d92da199f7ce9b7e67755b92ecc7f22c9f8d43813ed01042623b3325aaa",
+      "outputSha256": "6068cd6db4f1e6e0678c7483e7bfe175817d5750f9ac4003a3bb39cefb92c5ae",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to crane layout and procurement for overlapping working areas; site coordination is a separate operator duty.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Point 4.1.2.6 b) sits in Annex III chapter 4, which applies to machinery presenting hazards due to lifting operations (chapter 4 introduction; Part B point 4). The title says lifting machines but actor and conditions do not state that scope.",
+          "proposedCorrection": "Add a condition: 'Machinery or related products presenting hazards due to lifting operations (Annex III chapter 4).'",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The chapter 4 introduction (passage p-f37b26ad2cd5044b3162bb03) applies the chapter to machinery or related products presenting hazards due to lifting operations; quoted as e4 and stated in the actor and a condition.",
+          "resolutionEvidence": [
+            "p-f37b26ad2cd5044b3162bb03",
+            "p-49d3530850faec79943018a5"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III Part B point 2 makes the essential requirement apply only where the hazard concerned is present when the product is used as intended or in foreseeable abnormal conditions, and point 3 allows the objective to be pursued as far as possible where the state of the art does not permit it. The record states neither.",
+          "proposedCorrection": "Add a condition or limitation citing Annex III Part B points 2 and 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted (e2, e3) and stated as a condition and an exception.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Point 4.1.2.6(b) sits in Annex III chapter 4, which applies only to machinery or related products presenting risks from lifting operations; the actor text omits that scope, and 'adjacent' in the title is not in the text.",
+          "proposedCorrection": "State in the actor or a condition that the rule applies to machinery with lifting-operation risks (Annex III chapter 4) and drop 'adjacent' from the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Chapter 4 scope quoted (e4, passage p-f37b26ad2cd5044b3162bb03) and stated in the actor and a condition; the title now reads 'fixed or rail-mounted lifting machinery', matching point 4.1.2.6 b) ('verscheidene vaste of op rails voortbewogen machines'), without 'adjacent'.",
+          "resolutionEvidence": [
+            "p-f37b26ad2cd5044b3162bb03",
+            "p-49d3530850faec79943018a5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f37b26ad2cd5044b3162bb03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception; chapter 4 (lifting operations) scope stated in actor, condition and title. Open findings on relevance left for a human decision."
+    },
+    {
+      "propositionId": "lk-3a7289ac-2347-46b9-9b80-8d75c913b7d0",
+      "inputSha256": "35fc03c6b1581fbfb94d007cab4de267c0c4dd7bd6d04b6e04e9bc4b48cd7c75",
+      "outputSha256": "4965884421cf06d4c6e634fe139b0814cb96cb70b851c1b90bfc914d1d9ed29b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III Part B point 2 makes the essential requirement apply only where the hazard concerned is present when the product is used as intended or in foreseeable abnormal conditions, and point 3 allows the objective to be pursued as far as possible where the state of the art does not permit it. The record states neither.",
+          "proposedCorrection": "Add a condition or limitation citing Annex III Part B points 2 and 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted (e2, e3) and stated as a condition and an exception.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7"
+          ]
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment design and acceptance and maintenance planning, with indirect benefit to ordinary construction equipment users.",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. The relevance classification stays open for a human decision."
+    },
+    {
+      "propositionId": "lk-3d3ce188-7d39-47bb-b4b2-0b19f9188023",
+      "inputSha256": "86450c122b882b6879d98411d4989f6c6bba9dfcc5f0d4baaa72a9820e30718b",
+      "outputSha256": "86450c122b882b6879d98411d4989f6c6bba9dfcc5f0d4baaa72a9820e30718b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Useful for lifting equipment documentation and maintenance administration. The direct obligation belongs to the manufacturer.",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "No change: the only finding is an industry-relevance classification (INFO) left open for a human decision; the record already limits itself to the manufacturer duty and says manufacturer duties are not automatically site employer duties."
+    },
+    {
+      "propositionId": "lk-3f9961ee-cf11-4cf3-8ef5-6d3c7c476efd",
+      "inputSha256": "c0b3733098e9ad5291742496f1d60dd1e8cf2cb7a74c83d6de31ca658c65c58f",
+      "outputSha256": "dfdd4ba44791527be43f719ca00ec77dcbc308b6a26ff0e1428398775daca970",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery guarding and procurement checks; manufacturer design duty.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III Part B point 2 makes the essential requirement apply only where the hazard concerned is present when the product is used as intended or in foreseeable abnormal conditions, and point 3 allows the objective to be pursued as far as possible where the state of the art does not permit it. The record states neither.",
+          "proposedCorrection": "Add a condition or limitation citing Annex III Part B points 2 and 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted (e2, e3) and stated as a condition and an exception.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. The relevance classification stays open for a human decision."
+    },
+    {
+      "propositionId": "lk-4643e0f7-3729-460d-ae2a-71817fdfd129",
+      "inputSha256": "3507e03b266e688138b840c43b5757dec1ba176ec5933bc93eb6b54f6d78c0d4",
+      "outputSha256": "96feab92e18e1a7807155c2789332e488772ebf3496da5323f53c97a6e9ec3b5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex IV Part A point b)(ii) requires the risk-assessment documentation to include the description of the protective measures 'en, in voorkomend geval, informatie over de restrisico’s in verband met de machine of het verwante product'. Quote e3 stops before that clause and the action omits it, so the record understates the mandatory content of point b).",
+          "proposedCorrection": "Extend e3 to the full point b)(ii) text and the action to: '... the protective measures implemented to meet all applicable essential health and safety requirements and, where applicable, information on the residual risks associated with the machinery or related product.'",
+          "rootCause": "EXTRACTION",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex IV Part A point b)(ii) (passage p-099f6435f87df3156bc8e3cc) reads 'de beschrijving van de beschermende maatregelen die zijn uitgevoerd om aan alle toepasselijke gezondheids- en veiligheidseisen te voldoen en, in voorkomend geval, informatie over de restrisico’s in verband met de machine of het verwante product;'. Quotation e3 now covers that whole point, the action includes residual-risk information where applicable, and a condition states the 'in voorkomend geval' qualification.",
+          "resolutionEvidence": [
+            "e3",
+            "p-099f6435f87df3156bc8e3cc"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex IV Part A point (b)(ii) requires the risk-assessment documentation to describe the protective measures 'en, in voorkomend geval, informatie over de restrisico's'. Quote e3 stops before that clause and the action lists only procedure, applicable requirements and protective measures, so a required content element (residual-risk information where appropriate) is left out of the stated obligation.",
+          "proposedCorrection": "Extend e3 to the full point (b)(ii) wording and add 'and, where appropriate, information on residual risks' to the action.",
+          "rootCause": "EXTRACTION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex IV Part A point b)(ii) (passage p-099f6435f87df3156bc8e3cc) reads 'de beschrijving van de beschermende maatregelen die zijn uitgevoerd om aan alle toepasselijke gezondheids- en veiligheidseisen te voldoen en, in voorkomend geval, informatie over de restrisico’s in verband met de machine of het verwante product;'. Quotation e3 now covers that whole point, the action includes residual-risk information where applicable, and a condition states the 'in voorkomend geval' qualification.",
+          "resolutionEvidence": [
+            "e3",
+            "p-099f6435f87df3156bc8e3cc"
+          ]
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers and technical file review by construction equipment purchasers.",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Procedure, applicable requirements and protective measures are correct, but point (ii) also requires residual-risk information where applicable. A broad statement of the documentation contents omits that qualification.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex IV Part A point b)(ii) (passage p-099f6435f87df3156bc8e3cc) reads 'de beschrijving van de beschermende maatregelen die zijn uitgevoerd om aan alle toepasselijke gezondheids- en veiligheidseisen te voldoen en, in voorkomend geval, informatie over de restrisico’s in verband met de machine of het verwante product;'. Quotation e3 now covers that whole point, the action includes residual-risk information where applicable, and a condition states the 'in voorkomend geval' qualification.",
+          "resolutionEvidence": [
+            "e3",
+            "p-099f6435f87df3156bc8e3cc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-099f6435f87df3156bc8e3cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: quotation e3 extended to the whole of Annex IV Part A point b)(ii); action and a condition now include residual-risk information where applicable."
+    },
+    {
+      "propositionId": "lk-4c3a49fa-9f7b-4e31-b75c-dab234fb2e70",
+      "inputSha256": "36ac212c15878fda199a400e249e493f55fdf685b5b95ea6205a735b3194cadd",
+      "outputSha256": "36ac212c15878fda199a400e249e493f55fdf685b5b95ea6205a735b3194cadd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to technical-file traceability and conformity verification.",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "No change: the only finding is an industry-relevance classification (INFO) left open for a human decision; the record already limits itself to the manufacturer duty and says manufacturer duties are not automatically site employer duties."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10330 propositions, worktree at main 380015697522 with the seven corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 4747 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-e5f5fd86-5b20-4479-a83a-d561c49d576a and validate.history fr-8f15ff1b-1c05-4dc6-9d1f-90821f4d547a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 7 records at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-7eeeb5711755bab8c66af505, fence 3208 (scope improvement:lp-4ab2aebe31f9c8dfd29487ff), routed by improvement.plan fr-1b029685-6494-4516-b26d-87a0f9da92e9. Findings handled: the two blind Opus INITIAL_REVIEW results of lp-4ab2aebe31f9c8dfd29487ff and the earlier GPT-6.2 results named in the plan. All MAJOR findings and all Opus MINOR findings resolved; GPT-6.2 INFO relevance findings and two MINOR atomicity remarks left OPEN (human classification; no split). Seven records corrected, three unchanged; no split, merge or supersession. All ten records are Regulation (EU) 2023/1230 records, so the Machinery Directive end-of-application note does not apply."
+}
