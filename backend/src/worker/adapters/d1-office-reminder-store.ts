@@ -3,10 +3,14 @@ import {
   type OfficeReminderStore,
   type PlannedSite,
 } from '../../application/office-reminders';
-import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
-import { UNANSWERED } from './d1-follow-up-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
-import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
+import {
+  CLAIMS_DUE,
+  LATE_INVOICES,
+  QUOTATIONS_TO_ASK,
+  RECEIPTS_TO_REPAY,
+  SUPPLIER_INVOICES_DUE,
+} from './money-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
@@ -41,23 +45,13 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       this.db
         .prepare(
           `SELECT
-           (SELECT count(*) FROM invoices i LEFT JOIN invoice_collections c ON c.invoice_id = i.id
-            WHERE i.kind = 'invoice' AND i.state = 'issued' AND i.due_on < ?1
-              AND i.issued_on >= ?2 AND c.disputed_since IS NULL
-              AND ${OPEN_INVOICE_CENTS} > ${HELD_INVOICE_CENTS}) AS lateInvoices,
-           (SELECT count(*) FROM quotation_follow_ups f
-            JOIN quotation_revisions r ON r.id = f.revision_id
-            WHERE f.ask_again_on <= ?1 AND r.state = 'in-review' AND ${UNANSWERED})
-             AS quotationsToAsk,
-           (SELECT count(*) FROM supplier_invoices d
-            WHERE d.kind = 'invoice' AND d.due_on <= ?3 AND ${OPEN_DOCUMENT_CENTS} > 0)
-             AS supplierInvoicesDue,
-           (SELECT json_group_array(b.claim_by ORDER BY b.claim_by) FROM bankruptcy_files b
-            WHERE b.claim_by <= ?4 AND b.entered_on IS NULL AND b.closed_on IS NULL) AS claimDays,
+           ${LATE_INVOICES} AS lateInvoices,
+           ${QUOTATIONS_TO_ASK} AS quotationsToAsk,
+           ${SUPPLIER_INVOICES_DUE} AS supplierInvoicesDue,
+           (SELECT json_group_array(b.claim_by ORDER BY b.claim_by) FROM ${CLAIMS_DUE}) AS claimDays,
            ${PUMPING_RETURNS_DUE} AS pumpingReturns,
            (SELECT count(*) FROM maintained_appliances) AS maintainedAppliances,
-           (SELECT count(*) FROM expense_receipts e WHERE e.state = 'approved'
-              AND e.repaid_on IS NULL AND e.repayment_not_needed = 0) AS receiptsToRepay,
+           ${RECEIPTS_TO_REPAY} AS receiptsToRepay,
            (SELECT count(*) FROM wage_categories c JOIN workers w ON w.id = c.worker_id
             WHERE w.active = 1 AND c.category IN ('I', 'I-A')
               AND c.starts_on BETWEEN date(?1, '-28 months') AND ?1
@@ -67,7 +61,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${PUBLIC_LETTERS_DUE} AS publicLetters,
            ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`,
         )
-        .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil),
+        .bind(days.today, days.invoicesSince),
       ...paperworkStatements(this.db, days.today),
     ]);
     const row = money?.results[0] as

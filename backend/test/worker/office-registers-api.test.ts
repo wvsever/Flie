@@ -389,7 +389,8 @@ describe('company papers and the office year', () => {
   });
 
   it('also counts dossier documents, equipment inspections and recognitions, by the days the pages use', async () => {
-    const counts = async () => (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts;
+    const counts = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts;
     const before = await counts();
     const document = (kind: string, until: string, from = '2020-01-01', withdrawn = false) =>
       env.DB.prepare(
@@ -448,7 +449,7 @@ describe('company papers and the office year', () => {
   it('counts letters still to send on public works, near their last day or a month past it', async () => {
     const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
     const count = async () =>
-      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicLetters;
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.publicLetters;
     const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
       method: 'PUT',
       cookie: admin,
@@ -498,7 +499,7 @@ describe('company papers and the office year', () => {
   it('counts an advance asked for 30 days ago that did not come', async () => {
     const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
     const count = async () =>
-      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicAdvances;
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.publicAdvances;
     const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
       method: 'PUT',
       cookie: admin,

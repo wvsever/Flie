@@ -18,7 +18,7 @@ Supplier invoices ([ADR 0080](0080-supplier-invoices.md)), payments and withhold
 
 ## Not in this slice
 
-A payment file for the bank (added the same day, see below), a link made from the payment screen (added on 26 December 2026, see below), and an e-mailed reminder.
+A payment file for the bank (added the same day, see below), a link made from the payment screen (added on 26 December 2026, see below), and an e-mailed reminder (counted in the weekly office e-mail since 26 December 2026, [ADR 0137](0137-office-registers.md)).
 
 ## Alternatives considered
 

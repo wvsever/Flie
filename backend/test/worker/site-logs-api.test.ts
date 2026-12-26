@@ -597,7 +597,7 @@ describe('pumping (BC88)', () => {
 
     // The weekly office e-mail counts the same jobs.
     const mailed = async (): Promise<number> =>
-      (await new D1OfficeMailLog(env.DB).open(DAY, DAY)).counts.pumping;
+      (await new D1OfficeMailLog(env.DB).open(DAY, DAY, DAY)).counts.pumping;
     expect(await mailed()).toBe(1);
     // Asked from 1 January until 14 March only.
     const due = DAY.slice(5) < '03-15' ? 1 : 0;

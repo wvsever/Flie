@@ -32,7 +32,7 @@ A letter posted on Wednesday 23 December 2026 gives a term from 28 December to 1
 
 ## Not in this slice
 
-Working out interest and costs (art. XIX.4; the law on late payment between businesses), reading a bank file, sending the reminder, asking a customer for proof of what they withheld, and an e-mailed reminder to the office. The Dutch and French texts need a native speaker's review.
+Working out interest and costs (art. XIX.4; the law on late payment between businesses), reading a bank file, sending the reminder, and asking a customer for proof of what they withheld. The weekly office e-mail counts late invoices since 26 December 2026 ([ADR 0137](0137-office-registers.md)). The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

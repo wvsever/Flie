@@ -16,6 +16,7 @@ import { letterWaits, tenderDatesDue } from '../domain/office-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
 import { addDays } from '../domain/timesheets';
+import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
@@ -39,8 +40,11 @@ export interface OfficeMailOpen {
 
 /** The log, by the Monday of the week. */
 export interface OfficeMailLog extends ReminderMailLog<LocalDate, LoggedReminder> {
-  /** The week's e-mail, when there is one, and what asks for a look today, in one read. */
-  open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen>;
+  /**
+   * The week's e-mail, when there is one, and what asks for a look today, in one read. Customer
+   * invoices issued before `invoicesSince` are no longer followed.
+   */
+  open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen>;
 }
 
 export interface OfficeMailDeps {
@@ -75,12 +79,14 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
   const company = await deps.company();
   const today = localDateIn(new Date(deps.clock.now()), company?.timezone ?? 'Europe/Brussels');
   const week = weekStart(today);
-  const found = await deps.log.open(week, today);
+  const found = await deps.log.open(week, today, checkCutoffDay(today, choices.paymentYears));
   const { before } = found;
   if (before?.state === 'sent') return { run: 'sent-this-week' };
   const counts: OfficeCounts = {
     ...found.counts,
     ...paperworkCounts(await openPaperwork(found.paperwork, choices, deps.paperworkSources)),
+    lateInvoices: choices.customerPayments ? found.counts.lateInvoices : 0,
+    claims: choices.bankruptcyFiles ? found.counts.claims : 0,
     pumping: choices.pumpingLog && pumpingSeason(today) ? found.counts.pumping : 0,
     tenders: found.tenders.reduce((sum, tender) => sum + tenderDatesDue(tender, today), 0),
     letters: choices.vehicleLetters

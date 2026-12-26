@@ -63,12 +63,12 @@ describe('recording events', () => {
   it('runs a full day: start, break, resume, stop', async () => {
     const cookie = await signIn(DEMO.employee);
     // One base instant, so the expected durations are exact. A finished session counts on the
-    // day it started, so shortly after local midnight the same day is played in seconds.
+    // day it started, so shortly after local midnight the same day is played faster.
     const base = Date.now();
     const midnight = Date.parse(
       startOfLocalDay(localDateIn(new Date(base), 'Europe/Brussels'), 'Europe/Brussels'),
     );
-    const unit = base - midnight > 250 * 60_000 ? 60_000 : 1000;
+    const unit = Math.min(60_000, Math.max(1, Math.floor((base - midnight) / 250)));
     for (const [type, units] of [
       ['start', 240],
       ['break', 120],

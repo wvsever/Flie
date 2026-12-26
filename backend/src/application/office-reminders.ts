@@ -83,8 +83,6 @@ export interface OfficeReminderStore {
     readonly today: LocalDate;
     /** Customer invoices issued before this day are no longer followed. */
     readonly invoicesSince: LocalDate;
-    readonly dueUntil: LocalDate;
-    readonly claimsUntil: LocalDate;
   }): Promise<
     Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
       readonly paperwork: PaperworkFound;
@@ -112,8 +110,6 @@ export async function readOfficeReminders(
   const { paperwork, ...found } = await deps.officeReminders.read({
     today: day,
     invoicesSince: checkCutoffDay(day, choices.paymentYears),
-    dueUntil: addDays(day, DUE_WITHIN_DAYS),
-    claimsUntil: addDays(day, CLAIM_WITHIN_DAYS),
   });
   const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
   return ok({

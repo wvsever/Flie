@@ -371,7 +371,7 @@ describe('open paperwork in the weekly office e-mail', () => {
       requestType: 'access',
       who: 'Jan (demo)',
     });
-    const { paperwork } = await new D1OfficeMailLog(env.DB).open(weekStart(today), today);
+    const { paperwork } = await new D1OfficeMailLog(env.DB).open(weekStart(today), today, today);
     const open = await openPaperwork(
       paperwork,
       await currentChoices(new D1CompanyChoicesStore(env.DB)),
