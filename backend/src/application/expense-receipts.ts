@@ -185,6 +185,11 @@ export interface ExpenseReceiptStore {
    * audit event, in one batch. False when it is no longer rejected at `expectedVersion`.
    */
   resubmit(change: ResubmissionChange): Promise<boolean>;
+  /**
+   * Turns a waiting receipt that was never rejected back into a reservation the nightly sweep may
+   * remove at once, and deletes its audit events, in one batch. False when it changed meanwhile.
+   */
+  withdraw(id: string, expectedVersion: number): Promise<boolean>;
   /** Reservations created before the instant, oldest first. */
   staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]>;
   deleteReservation(id: string): Promise<void>;
@@ -854,6 +859,34 @@ export async function resubmitReceipt(
 }
 
 /** The sites a person may file a receipt for, by day, over the days a receipt may cover. */
+/**
+ * Takes back a receipt sent by mistake, while nobody has decided about it (ADR 0037 amendment of
+ * 26 December 2026). The receipt, its photo and its audit events go. One that was rejected before
+ * stays, since its history says what somebody decided. Only the person who sent it.
+ */
+export async function withdrawReceipt(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ readonly withdrawn: true }>> {
+  const found = await visibleReceipt(deps, actor, id);
+  if (!found.ok) return found;
+  const { receipt, relation } = found.value;
+  if (!relation.owner) return fail({ kind: 'forbidden' });
+  const version = asBody(raw)['version'];
+  if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 1)
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  if (!decidable(receipt.state) || receipt.rejections.length > 0)
+    return fail({ kind: 'conflict', reason: 'already-decided' });
+  // From here nobody can decide about it any more, so the photo of a decided receipt never goes.
+  if (!(await deps.expenseReceipts.withdraw(receipt.id, version)))
+    return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  if (receipt.objectKey !== null) await deps.objects.delete(receipt.objectKey);
+  await deps.expenseReceipts.deleteReservation(receipt.id);
+  return ok({ withdrawn: true });
+}
+
 export interface ReceiptSites {
   readonly from: LocalDate;
   readonly to: LocalDate;

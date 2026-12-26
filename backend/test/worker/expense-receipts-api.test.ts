@@ -556,6 +556,56 @@ describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
     expect(rounds).toBe(1);
   });
 
+  it('takes back a waiting receipt with its photo, and never one somebody decided about', async () => {
+    const withdraw = (cookie: string, { id, version }: Pick<Receipt, 'id' | 'version'>) =>
+      call(`/api/v1/expense-receipts/${id}/withdrawal`, {
+        method: 'POST',
+        cookie,
+        body: { version },
+      });
+    const objects = async () => (await env.FILES.list({ prefix: 'receipts/' })).objects.length;
+    const rows = async (id: string) =>
+      (
+        await env.DB.prepare(
+          `SELECT (SELECT count(*) FROM expense_receipts WHERE id = ?1)
+             + (SELECT count(*) FROM audit_events WHERE resource_id = ?1) AS n`,
+        )
+          .bind(id)
+          .first<{ n: number }>()
+      )?.n;
+    const before = await objects();
+    const waiting = await created(await submit(robin));
+    expect(await rows(waiting.id)).toBe(2);
+    expect((await withdraw('', waiting)).status).toBe(401);
+    expect((await withdraw(lee, waiting)).status).toBe(404);
+    expect((await withdraw(sam, waiting)).status).toBe(403);
+    expect((await withdraw(admin, waiting)).status).toBe(403);
+    expect((await withdraw(robin, { ...waiting, version: 0 })).status).toBe(422);
+    expect(await reason(await withdraw(robin, { ...waiting, version: 2 }))).toBe(
+      'version-mismatch',
+    );
+    expect(await rows(waiting.id)).toBe(2);
+    expect(await objects()).toBe(before + 1);
+
+    expect((await withdraw(robin, waiting)).status).toBe(200);
+    expect(await rows(waiting.id)).toBe(0);
+    expect(await objects()).toBe(before);
+    expect((await withdraw(robin, waiting)).status).toBe(404);
+    expect((await decide(sam, waiting, 'approve')).status).toBe(404);
+
+    const approved = await created(await submit(robin));
+    await decide(sam, approved, 'approve');
+    expect(await reason(await withdraw(robin, { ...approved, version: 2 }))).toBe(
+      'already-decided',
+    );
+    // Sent again after a rejection: the history stays.
+    const rejected = await rejectedReceipt();
+    expect(await reason(await withdraw(robin, rejected))).toBe('already-decided');
+    const again = (await json<Outcome>(await resubmit(robin, rejected))).receipt;
+    expect(again.state).toBe('submitted');
+    expect(await reason(await withdraw(robin, again))).toBe('already-decided');
+  });
+
   it('only the submitter, only from rejected and only on the version they saw', async () => {
     const rejected = await rejectedReceipt();
     // Another worker cannot see it; a reviewer who sees it may not change it.

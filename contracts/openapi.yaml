@@ -8658,6 +8658,41 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/{id}/withdrawal:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: withdrawExpenseReceipt
+      summary: Take back a waiting receipt sent by mistake (its submitter; BC14, ADR 0037 amendment).
+      description: >-
+        Deletes the receipt with its photo and audit events. Only the person who submitted it (a reviewer who sees it
+        gets 403, anyone else 404), at the version they saw (409 version-mismatch), and only while nobody ever decided
+        about it: 409 already-decided for an approved or rejected receipt and for one sent again after a rejection. A
+        repeat answers 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The receipt no longer exists.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [withdrawn]
+                properties:
+                  withdrawn: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /expense-receipts/{id}/resubmission:
     parameters:
       - $ref: '#/components/parameters/Id'

@@ -10,7 +10,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Api } from '../api/api';
+import { Api, ApiError } from '../api/api';
 import {
   EXPENSE_CATEGORIES,
   type ExpenseCategory,
@@ -371,6 +371,21 @@ const KNOWN_REFUSALS = [
                     <span class="row-meta">{{ history(rejection) }}</span>
                   }
                 </div>
+                @if (withdrawable(receipt)) {
+                  <div class="row-actions">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-label]="
+                        i18n.t('expenseReceipts.withdraw') + ': ' + shortLine(receipt)
+                      "
+                      (click)="withdraw(receipt)"
+                    >
+                      {{ i18n.t('expenseReceipts.withdraw') }}
+                    </button>
+                  </div>
+                }
                 @if (receipt.state === 'rejected' && !correctionWaiting(receipt.id)) {
                   <div class="row-actions">
                     <button
@@ -595,6 +610,44 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
   /** A correction of this receipt already waits on the phone: it is not offered twice. */
   protected correctionWaiting(id: string): boolean {
     return this.waiting().some((action) => action.path === resubmissionPath(id));
+  }
+
+  /**
+   * Waiting and never decided about. Not while the phone may still send it again: a repeat would
+   * bring it back.
+   */
+  protected withdrawable(receipt: ExpenseReceipt): boolean {
+    return (
+      receipt.state === 'submitted' &&
+      receipt.rejections.length === 0 &&
+      !this.waiting().some(({ id }) => id === receipt.id)
+    );
+  }
+
+  protected shortLine(receipt: ExpenseReceipt): string {
+    return `${this.i18n.formatLocalDate(receipt.spentOn)} · ${this.euro(receipt.amountCents)}`;
+  }
+
+  /** Takes back a receipt sent by mistake; needs a connection. */
+  protected async withdraw(receipt: ExpenseReceipt): Promise<void> {
+    const line = this.shortLine(receipt);
+    if (!window.confirm(this.i18n.t('expenseReceipts.withdrawConfirm', { receipt: line }))) return;
+    this.busy.set(true);
+    try {
+      await this.api.send('POST', `${RECEIPTS_PATH}/${receipt.id}/withdrawal`, {
+        version: receipt.version,
+      });
+      this.message.set({ text: this.i18n.t('expenseReceipts.withdrawn'), error: false });
+    } catch (error: unknown) {
+      const key =
+        !(error instanceof ApiError) || error.status === 409
+          ? 'expenseReceipts.withdrawLate'
+          : error.messageKey();
+      this.message.set({ text: this.i18n.t(key), error: true });
+    } finally {
+      this.busy.set(false);
+    }
+    await this.loadMine();
   }
 
   protected pickDay(day: string): void {
