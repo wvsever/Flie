@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-603b77c3-2903-4e5b-a568-c29430573f54",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3353,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b51ba20ad66976748d00299c",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "e65c8222efd48327bbd848c61e2dc63baffeb2f8",
+      "startedAt": "2026-12-26T12:57:52Z",
+      "completedAt": "2026-12-26T13:08:24Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        }
+      ],
+      "assigned": [
+        "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+        "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+          "inputSha256": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+          "outputSha256": "c3ade82a1fb46ab60e6baeba6c03f553dff1db7a2b29634faa595f798a639047",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/evidence/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a already states the Annex II point 2.8 EUH208 rule including this exact omission (its evidence e6 is the same quotation and its title states the omission under points 2.4 and 2.5).",
+              "proposedCorrection": "Merge into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (keep lk-f7ac6c0b) and mark this record superseded/merged with a history edge.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "resolutionNote": "Not merged. Verified: lk-f7ac6c0b exception 0 (evidence e6) quotes the same M12 sentence of Annex II, point 2.8, 'Wanneer een mengsel is ge\u00ebtiketteerd overeenkomstig punt 2.4 of punt 2.5 kan de aanduiding EUH208 worden weggelaten van het etiket voor de desbetreffende stof.', so this record adds no rule of its own. A MERGED lifecycle needs a MERGED_FROM back-edge on the survivor, and lk-f7ac6c0b is outside this package and was not edited; the other review of this round does not treat the pair as a true duplicate. As the alternative, this record now states only the permission (kind exception) with an EXCEPTION_TO edge to lk-f7ac6c0b and a cross-reference limitation. Pair reported to the orchestrator for a merge in a package that holds lk-f7ac6c0b.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-899ba0dd3f34f17e0d10ad56"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-b f2] The action 'Consult the substance-specific EUH208 omission' is not the legal content; point 2.8 grants a permission ('kan ... worden weggelaten') to omit EUH208 for the substance concerned when the mixture is labelled under point 2.4 or 2.5.",
+              "proposedCorrection": "If retained in any form, state it as a permission of the supplier to omit EUH208 for the substance concerned.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The action now reads as a permission: the supplier may leave EUH208 off the label for the substance concerned when the mixture is labelled under point 2.4 or 2.5 ('kan de aanduiding EUH208 worden weggelaten'); kind changed from reference to exception.",
+              "resolutionEvidence": [
+                "e1",
+                "p-899ba0dd3f34f17e0d10ad56"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The omission in Annex II point 2.8, third paragraph, is an exception to the EUH208 labelling duty stated in active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, which also lists this omission among its exceptions. This reference record states only the omission, so it is not a true duplicate, but it has no edge to the duty it qualifies.",
+              "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, or a limitation naming it.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Added EXCEPTION_TO lk-f7ac6c0b (schema 1.2.0) with evidence e1 (the omission sentence) and new e2, the first paragraph of point 2.8 that sets the EUH208 duty for mixtures not classified as sensitising ('Op het etiket van de verpakking van niet als sensibiliserend ingedeelde mengsels ... wordt de volgende vermelding aangebracht:'), plus a limitation naming the target. The omission concerns the 'aanduiding EUH208', which only the first paragraph imposes; the second paragraph (naming further sensitisers on a sensitising mixture) is a different statement.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "p-899ba0dd3f34f17e0d10ad56"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex II point 2.8 (text lines 7763-7775): EUH208 duty, naming of further sensitisers, M12 omission sentence"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a": "46c50f6266974235772966f831a3999bc5f84e2cbd4c66336f9c8f8a9f7f6033"
+          },
+          "unreadSources": [
+            "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+          ],
+          "notes": "Possible MERGE into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a left open: survivor not in this package."
+        },
+        {
+          "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+          "inputSha256": "169a53166190c2d2315d9ae79895295384f12b71f2bedf992df6c4924957a2ea",
+          "outputSha256": "a48cc1c0e018e39c47eacb3dab8d52b0e119879677abbdead0a18a8cd8a9bdfe",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e2",
+                "e8"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 29(2) refers to Annex I point 1.5.2, and point 1.5.2.1.1(15) provides that the hazard statements and precautionary statements linked to specific target organ toxicity after repeated exposure, category 2, need not be applied on packaging of at most 125 ml where the substance or mixture is not supplied to the general public; point 1.5.2.4.1 also lets the Art. 17 label elements be left off inner packaging of at most 10 ml in the listed cases. The record states an unqualified duty to include P314 for categories 1 and 2 and lists Art. 28 exceptions as if complete, so for small professional packs of category 2 products it overstates the duty.",
+              "proposedCorrection": "Add exceptions, with quotations from Art. 29(2) and Annex I points 1.5.2.1.1(15) and 1.5.2.4.1: for STOT RE category 2 not supplied to the general public P314 need not appear on packaging of at most 125 ml; label elements may be left off inner packaging of at most 10 ml in the cases of point 1.5.2.4.1.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted and verified in the archived consolidation. Art. 29(2): 'Indien niet alle informatie op het etiket kan worden verstrekt zoals in lid 1 is vermeld, mag de informatie op het etiket worden beperkt overeenkomstig bijlage I, afdeling 1.5.2.' Point 1.5.2.1.1 (B text, lines 2577-2611): the art. 17 requirements on hazard and precautionary statements need not be met 'a) bij pakketten met een inhoud van ten hoogste 125 ml' for '15) specifieke doelorgaantoxiciteit bij herhaalde blootstelling, categorie 2, indien de stof of het mengsel niet aan het publiek wordt aangeboden'; added as exception 2 (category 1 not listed). Point 1.5.2.4.1 (M37): for a STOT RE product only case (a) can apply, since (b)(iii) lists STOT RE 'alle categorie\u00ebn' and (c) excludes the classes of (b); added as exception 3 with 1.5.2.4.2 (product identifier and GHS01/05/06/08 stay) and 1.5.2.5 (not for products under 1107/2009 or 528/2012). Art. 61(7) transitional rule for art. 29 and point 1.5.2.4.1 as applicable on 9 December 2024 added as timing.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "e14",
+                "e15",
+                "e16",
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "p-9c820443c607e016e306e9c1",
+                "p-3511dbd00ad5bf8f8be37f67",
+                "p-c859798c1e2c414a4bada513",
+                "p-c106d4462bde3b3b7daf2d45",
+                "p-a2526581a2cfc5e15500786a",
+                "p-a9868fb69f7516fdea69d605"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a0b3355eee7dfeec6b5a7846",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex IV table 6.3 P314 row"
+            },
+            {
+              "passageId": "p-6bc7e291cf9ca9767e659e84",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I 3.9.4.1 and table 3.9.5"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 4(4)"
+            },
+            {
+              "passageId": "p-fe7d606871564549a6b095a3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 22(1) and (3)"
+            },
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 28(1) and (3)"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 29(1) and (2)"
+            },
+            {
+              "passageId": "p-3511dbd00ad5bf8f8be37f67",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I 1.5.2 heading and 1.5.2.1.1 lead-in, (a)"
+            },
+            {
+              "passageId": "p-c859798c1e2c414a4bada513",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "1.5.2.1.1(b)(15); 1.5.2.1.2, 1.5.2.1.3 and 1.5.2.2 do not cover STOT RE"
+            },
+            {
+              "passageId": "p-c106d4462bde3b3b7daf2d45",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "1.5.2.4.1 (a) to (c)"
+            },
+            {
+              "passageId": "p-a2526581a2cfc5e15500786a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "1.5.2.4.2 and 1.5.2.5"
+            },
+            {
+              "passageId": "p-a9868fb69f7516fdea69d605",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 61(7)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+          ],
+          "notes": "Removed the dated limitation line that described the earlier correction; it carried no legal content. Possible twins with the same missing Annex I 1.5.2 small-packaging exemptions (not edited, not verified in depth): lk-938b197c-c68d-42b8-822b-144ee1d31549, lk-bf284f5c-2b18-45f1-bf56-000000000002."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10413 propositions, worktree at main e65c8222efd4 with the corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10413 records, 4850 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-78e1825b-0030-4534-b49d-7a14fd836c53 and validate.history fr-e90b9c22-83d1-4dd0-845a-3cca6d4caf52",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main e65c8222efd4, no errors; all evidence quotations valid; history requires the IMPROVEMENT chains bd4389ba52b5 -> c3ade82a1fb4 and 169a53166190 -> a48cc1c0e018"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-b51ba20ad66976748d00299c, fence 3353 (scope improvement:lp-89ebf13be241287935b2913a), routed by improvement.plan fr-7d005590-64d2-43e5-8fd5-927fa782c775. Findings handled: the two published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (two MAJOR, two MINOR). Resolved: three; open: the MERGE finding on lk-e69b5b1a, because the survivor lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a is outside the package (EXCEPTION_TO edge added instead). No split, no new records."
+    },
+    "propositions": {
+      "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+        "kind": "exception",
+        "title": "CLP Annex II 2.8: EUH208 may be left off the label for the substance concerned when the mixture is labelled under point 2.4 or 2.5",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-899ba0dd3f34f17e0d10ad56",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer een mengsel is ge\u00ebtiketteerd overeenkomstig punt 2.4 of punt 2.5 kan de aanduiding EUH208 worden weggelaten van het etiket voor de desbetreffende stof."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-899ba0dd3f34f17e0d10ad56",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op het etiket van de verpakking van niet als sensibiliserend ingedeelde mengsels die ten minste \u00e9\u00e9n als sensibiliserend ingedeelde stof bevatten in een concentratie gelijk aan of groter dan de in tabel 3.4.6 van bijlage I aangegeven concentratie, wordt de volgende vermelding aangebracht:"
+          }
+        ],
+        "actor": {
+          "text": "Supplier responsible for mixture labels.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May leave statement EUH208 off the label for the substance concerned when the mixture is labelled under point 2.4 or point 2.5 of Annex II; a permission, not a duty.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Not a general omission of sensitiser warnings: it qualifies only the EUH208 statement of point 2.8, first paragraph (e2), for the substance concerned, and only when the mixture is labelled under point 2.4 or 2.5.",
+          "The EUH208 duty that this permission qualifies, and its other exceptions, are stated in lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a.",
+          "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "The last paragraph of Annex II, point 2.8, lets EUH208 be left off for the substance concerned where the mixture is labelled under point 2.4 or 2.5; it qualifies the EUH208 label duty of the first paragraph of point 2.8, stated in the target."
+          }
+        ],
+        "review": null
+      },
+      "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+        "kind": "reference",
+        "title": "CLP Annex IV: P314 response statement for STOT RE categories 1 and 2",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-a0b3355eee7dfeec6b5a7846",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij onwel voelen een arts raadplegen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-a0b3355eee7dfeec6b5a7846",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "P314 | Bij onwel voelen een arts raadplegen. | Specifieke doelorgaantoxiciteit bij herhaalde blootstelling (afdeling 3.9) | 1, 2"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-6bc7e291cf9ca9767e659e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor stoffen en mengsels die aan de criteria voor indeling in deze gevarenklasse voldoen, worden de in tabel 3.9.5 vermelde etiketteringselementen gebruikt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-6bc7e291cf9ca9767e659e84",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voorzorgsmaatregelen i.v.m. reactie | P314 | P314"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een stof of mengsel als gevaarlijk is ingedeeld, zorgen de leveranciers ervoor dat die stof of dat mengsel ge\u00ebtiketteerd en verpakt wordt overeenkomstig de titels III en IV voordat zij het in de handel brengen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-fe7d606871564549a6b095a3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op het etiket worden de toepasselijke veiligheidsaanbevelingen vermeld."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-fe7d606871564549a6b095a3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De veiligheidsaanbevelingen worden gekozen aan de hand van de criteria in bijlage IV, deel 1, met inachtneming van de gevarenaanduidingen en de beoogde of ge\u00efdentificeerde vormen van gebruik van de stof of het mengsel."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-d146310f1f6688d219cf0aa9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de keuze van de veiligheidsaanbevelingen ertoe leidt dat bepaalde veiligheidsaanbevelingen duidelijk overbodig dan wel voor de stof, het mengsel of de verpakking in kwestie duidelijk onnodig zijn, worden die veiligheidsaanbevelingen niet op het etiket vermeld."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-d146310f1f6688d219cf0aa9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op het etiket worden niet meer dan zes veiligheidsaanbevelingen vermeld, tenzij dat nodig is om de aard en de ernst van de gevaren aan te geven."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-9c820443c607e016e306e9c1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2. Indien niet alle informatie op het etiket kan worden verstrekt zoals in lid 1 is vermeld, mag de informatie op het etiket worden beperkt overeenkomstig bijlage I, afdeling 1.5.2."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-3511dbd00ad5bf8f8be37f67",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1.5.2.1.1. De in artikel 17 bedoelde voorschriften inzake etiketteringselementen behoeven wat betreft de gevarenaanduidingen en de voorzorgsmaatregelen verbonden aan de volgende gevarencategorie\u00ebn niet te worden nageleefd:"
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-3511dbd00ad5bf8f8be37f67",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) bij pakketten met een inhoud van ten hoogste 125 ml, wanneer"
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-c859798c1e2c414a4bada513",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15) specifieke doelorgaantoxiciteit bij herhaalde blootstelling, categorie 2, indien de stof of het mengsel niet aan het publiek wordt aangeboden;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-c106d4462bde3b3b7daf2d45",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1.5.2.4.1. De in artikel 17 voorgeschreven etiketteringselementen hoeven niet op de binnenverpakking te staan wanneer de binnenverpakking niet meer dan 10 ml bevat en een of meer van de volgende zaken van toepassing is:"
+          },
+          {
+            "id": "e15",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-c106d4462bde3b3b7daf2d45",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de stof of het mengsel wordt in de handel gebracht voor levering aan een distributeur of een downstreamgebruiker voor wetenschappelijk onderzoek en wetenschappelijke ontwikkeling of voor analyses ten behoeve van kwaliteitscontrole en de binnenverpakking zit in een buitenverpakking die aan de voorschriften van artikel 17 voldoet;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-c106d4462bde3b3b7daf2d45",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "iii) specifieke doelorgaantoxiciteit bij herhaalde blootstelling, alle categorie\u00ebn;"
+          },
+          {
+            "id": "e17",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-c106d4462bde3b3b7daf2d45",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) de stof of het mengsel moet overeenkomstig de delen 1 of 2 van bijlage II worden ge\u00ebtiketteerd, maar is niet ingedeeld in een van de in punt b) van dit punt bedoelde gevarenklassen en -categorie\u00ebn, en heeft een binnenverpakking die in een buitenverpakking zit die voldoet aan de voorschriften van artikel 17."
+          },
+          {
+            "id": "e18",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-a2526581a2cfc5e15500786a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1.5.2.4.2. Niettegenstaande de punten 1.5.1.2 en 1.5.2.4.1 moet(en) de productidentificatie en in voorkomend geval de gevarenpictogrammen \u201eGHS01\u201d, \u201eGHS05\u201d, \u201eGHS06\u201d en/of \u201eGHS08\u201d op het etiket van de binnenverpakking staan."
+          },
+          {
+            "id": "e19",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-a2526581a2cfc5e15500786a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1.5.2.5. | Punt 1.5.2.4 is niet van toepassing op stoffen of mengsels die onder Verordeningen (EG) nr. 1107/2009 of (EU) nr. 528/2012 vallen."
+          },
+          {
+            "id": "e20",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-a9868fb69f7516fdea69d605",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7. Voor stoffen en mengsels die zijn ingedeeld, ge\u00ebtiketteerd en verpakt overeenkomstig artikel 5, artikel 6, leden 3 en 4, artikel 9, leden 3 en 4, artikel 10, artikel 25, lid 3, artikel 29, en punt 1.5.1.2 van bijlage I, punt 1.5.2.4.1 van bijlage I, zoals van toepassing op9 december 2024, en die in de handel zijn gebracht v\u00f3\u00f3r 1 juli 2026 is niet vereist dat zij worden ingedeeld, ge\u00ebtiketteerd en verpakt overeenkomstig deze verordening zoals gewijzigd door Verordening (EU) 2024/2865 van het Europees Parlement en de Raad ( 7 ) tot 1 juli 2028."
+          }
+        ],
+        "actor": {
+          "text": "Supplier who labels a substance or mixture classified as hazardous before placing it on the market (CLP art. 4(4)).",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Include P314 \"Bij onwel voelen een arts raadplegen.\" among the applicable precautionary statements on the label, chosen per Annex IV, Part 1, table 6.3 and Annex I, table 3.9.5 (CLP art. 22(1) and (3)).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e6",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The substance or mixture is classified for specific target organ toxicity after repeated exposure (Annex I, section 3.9), category 1 or 2.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "A precautionary statement that is clearly superfluous or clearly unnecessary for the substance, mixture or packaging concerned is not put on the label (CLP art. 28(1)).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "The label carries no more than six precautionary statements unless more are needed to show the nature and severity of the hazards (CLP art. 28(3)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "Packaging of at most 125 ml, as part of the limited labelling that art. 29(2) allows when not all information can be given on the label as art. 29(1) states: for a substance or mixture classified for specific target organ toxicity after repeated exposure, category 2, that is not supplied to the general public, the art. 17 requirements on the hazard statements and precautionary statements linked to that category, and so P314, need not be met (Annex I, point 1.5.2.1.1(a) and (b)(15)). Category 1 is not listed there.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "Inner packaging of at most 10 ml, under the same art. 29(2): the label elements of art. 17, and so P314, need not be on the inner packaging where the substance or mixture is placed on the market for supply to a distributor or downstream user for scientific research and development or quality-control analysis and the inner packaging sits in an outer packaging that meets art. 17 (Annex I, point 1.5.2.4.1(a)). Cases (b) and (c) of that point do not cover a product classified for specific target organ toxicity after repeated exposure, which point (b)(iii) lists for all categories. The product identifier and, where they apply, pictograms GHS01, GHS05, GHS06 and GHS08 stay on the inner label (point 1.5.2.4.2). Point 1.5.2.4 does not apply to substances or mixtures under Regulations (EC) No 1107/2009 or (EU) No 528/2012 (point 1.5.2.5).",
+            "evidenceIds": [
+              "e10",
+              "e14",
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Substances and mixtures labelled under art. 29 and Annex I, point 1.5.2.4.1, as they applied on 9 December 2024, and placed on the market before 1 July 2026, need not be labelled under the text as amended by Regulation (EU) 2024/2865 until 1 July 2028 (art. 61(7)).",
+            "evidenceIds": [
+              "e20"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Not a diagnosis or substitute for emergency medical advice.",
+          "The labelling duty rests on the supplier. For a company that only uses labelled products, P314 is label wording to recognise and record from supplier labels and safety data sheets; this record states no duty for that company.",
+          "Label wording may deviate slightly from the Annex IV text (for example spelling variants or synonyms) where this aids communication and does not weaken the safety advice (Annex IV introduction).",
+          "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "e65c8222efd48327bbd848c61e2dc63baffeb2f8",
+  "createdAt": "2026-12-26T13:08:35Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
