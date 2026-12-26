@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
   "kind": "obligation",
-  "title": "Regulation: person-lifting hold-to-run controls and exceptions",
+  "title": "Regulation (EU) 2023/1230, Annex III point 6.2: hold-to-run controls in the carrier of person-lifting machinery and exceptions",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
   "evidence": [
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De bedieningsorganen voor de in de eerste alinea bedoelde bewegingen moeten van het “hold-to-run”-type (waarbij de bediening moet worden aangehouden) zijn, behalve indien de drager volledig omsloten is. Indien er geen risico bestaat dat personen of voorwerpen op de drager botsen of vallen en er geen andere risico’s verbonden zijn het laten stijgen en dalen van de drager, mogen bedieningsorganen die bewegingen met automatische stilstand op van tevoren ingestelde posities mogelijk maken, worden gebruikt in plaats van bedieningsorganen van het “hold-to-run”-type."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de veiligheidseisen niet verplichten tot andere oplossingen, moet de drager in de regel zodanig zijn ontworpen en gebouwd dat de personen in de drager beschikken over bedieningsorganen om de drager te laten stijgen en dalen en in voorkomend geval andere verplaatsingen te laten uitvoeren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Machines en verwante producten waaraan specifieke risico’s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essentiële veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
     }
   ],
   "actor": {
@@ -22,18 +42,26 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Use hold-to-run controls for the movements referred to in the preceding provision, except when the carrier is fully enclosed; preset automatic stop controls may replace hold-to-run where the specified collision, falling and other movement risks are absent.",
+    "text": "Make the controls inside the carrier for its raising, lowering and other movements of the hold-to-run type, except when the carrier is fully enclosed; controls with automatic stops at preset positions may be used instead where there is no risk of persons or objects on the carrier colliding or falling and no other risk from raising and lowering the carrier.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Movements referred to in preceding provision.",
-      "evidenceIds": ["e1"]
+      "text": "Machinery or related product presenting specific hazards due to the lifting of persons (Annex III chapter 6).",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The controls are those inside the carrier with which the persons in it raise and lower the carrier and, where appropriate, make it perform other movements, which point 6.2, first paragraph, requires as a rule where the safety requirements do not impose other solutions.",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [
     {
-      "text": "Fully enclosed carrier; preset automatic stops permitted where specified collision, falling and other raising/lowering risks are absent.",
+      "text": "Fully enclosed carrier: hold-to-run not required.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Controls with automatic stops at preset positions may replace hold-to-run controls where there is no risk of persons or objects on the carrier colliding or falling and no other risk from raising and lowering the carrier.",
       "evidenceIds": ["e1"]
     }
   ],
@@ -41,16 +69,8 @@
   "quantities": [],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: the movements covered are stated (controls inside the carrier for raising, lowering and other carrier movements, Annex III point 6.2, first paragraph) and the chapter 6 scope is added; the two exceptions are stated separately."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "a7ce46825629310093070ea00386d82f6abdedbbdf7eecf1fec202d2f906bf00",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex III point 6.2 of Regulation (EU) 2023/1230 was read in full and supports the hold-to-run rule and both exceptions; relevant to person-lifting machines such as work platforms the company buys or substantially modifies (Art. 18)."
-  }
+  "review": null
 }

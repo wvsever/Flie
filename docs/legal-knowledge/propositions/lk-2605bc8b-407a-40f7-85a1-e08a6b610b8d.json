@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
   "kind": "prohibition",
   "title": "Brussels Code of the public road arts. 6 and 21 (from 1 June 2027): road users must take all measures to avoid damaging the road, if necessary by reducing speed or load or following another route, and vehicles with metal tracks may not drive on the public road",
@@ -63,7 +63,8 @@
     "Archived Justel consolidation of the Brussels government decree of 29 August 2024 on the Brussels Code of the public road, text updated to 29 June 2026 (SHA-256 064b1486…, source status FUTURE_EFFECTIVE). The Justel copy replaces accented characters with a placeholder character, which the quotations keep. Amendments after 29 June 2026 were not verified.",
     "Under its art. 26 the decree enters into force on 1 June 2027 (art. 24 earlier); until then the corresponding rules of the royal decree of 1 December 1975 apply in Brussels (not verified here). It applies together with the federal Code of the public road (royal decree of 3 June 2024), whose definitions it adopts (art. 1).",
     "Whether a tracked machine working within a fenced works zone on the public road under a works permit is 'driving on the public road' is not settled by this text; check the works permit and the road manager's conditions.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-26: split by article into lk-9f70318f-8524-420c-a700-af037c945d54 (art. 6, duty to avoid damaging the road) and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38 (art. 21, metal-track ban with the armed-forces exception), because the two articles have different actors, modality and exceptions; use the successors, not this text."
   ],
   "secondOpinions": [
     {
@@ -73,14 +74,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
-    "propositionSha256": "3713b8e6704a9e357f8fe29a17cb156a14440219401fd47807cde9474a5cc138",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 6, 21 and 26 of the Brussels Code of the public road; the duty to avoid road damage and the metal-track ban with its military exception are quoted as written. Not in force before 1 June 2027 (art. 26); it applies to company vehicles on Brussels public roads from then."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independent rules of the Brussels Code of the public road: art. 6 (every road user's duty to avoid damaging the road) and art. 21 (ban on vehicles with metal tracks, with an armed-forces exception). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9f70318f-8524-420c-a700-af037c945d54",
+      "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
   "kind": "obligation",
-  "title": "AREI conforming periodic control report records renewed endorsement of plans",
+  "title": "AREI Book 1 subsection 6.5.7.2, point b.6 (from 1 November 2026): for a domestic low or very low voltage installation found conforming, the control visit report also states that the single-line diagram(s) and location plan(s) were endorsed again by the recognised body",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"],
   "evidence": [
@@ -35,11 +35,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Publicatie: 15 september 2026"
+    },
+    {
+      "id": "e4",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-48e6942bf0559854d641bdca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onderafdeling 6.5.7.2. Inhoud van het verslag van het controlebezoek voor huishoudelijke installaties"
+    },
+    {
+      "id": "e5",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-d3b099b675dac0b0abb0c1ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Na het controlebezoek moet een verslag opgesteld worden overeenkomstig hetzij onderafdeling 6.5.7.2. voor\nhuishoudelijke installaties hetzij onderafdeling 6.5.7.3. voor niet-huishoudelijke installaties."
+    },
+    {
+      "id": "e6",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-37e1fc6b7ea2f85b64338d0f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onderafdeling 6.5.7.3. Inhoud van het verslag van het controlebezoek voor niet-huishoudelijke installaties\nDe Ministers die respectievelijk Energie en het welzijn van de werknemers bij de uitvoering van hun werk onder\nhun bevoegdheid hebben, kunnen, ieder voor wat hem betreft, nadere regels vaststellen met betrekking tot de\nvorm en de inhoud van het verslag."
     }
   ],
   "actor": {
-    "text": "Recognised inspection body and control visit report issuer.",
-    "evidenceIds": ["e1"]
+    "text": "Recognised body (erkend organisme) drawing up the control visit report for a domestic low or very low voltage electrical installation.",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
     "text": "State in the control visit report that the single-line diagram(s) and location plan(s) were endorsed again by the recognised body.",
@@ -47,7 +77,11 @@
   },
   "conditions": [
     {
-      "text": "Installation is conforming under the amended subsection 6.5.7.2(b.6).",
+      "text": "The installation is a domestic low or very low voltage installation: subsection 6.5.7.2 governs the content of the control visit report for domestic installations; for non-domestic installations subsection 6.5.7.3 applies, under which the ministers for Energy and for well-being at work may set further rules on the form and content of the report.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    },
+    {
+      "text": "The installation is found conforming (amended second paragraph of point b.6).",
       "evidenceIds": ["e1"]
     }
   ],
@@ -60,18 +94,10 @@
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-1238360db2061f1fd71666f843056d6e; archived Royal Decree of 13 August 2026, NUMAC 2026006432. Article 4 and archived publication metadata indicate 1 November 2026; verify authentic publication, later changes, transition and current consolidated Book 1 before operational use.",
+    "Research package rq-1238360db2061f1fd71666f843056d6e; archived Royal Decree of 13 August 2026, NUMAC 2026006432. Article 4 and archived publication metadata indicate 1 November 2026; the authentic Belgian Official Gazette copy is not archived. The archived FOD Economie coordinated Book 1 (version 07) carries the amended wording in point b.6 of 6.5.7.2 and its version table lists the decree as applying from 1 November 2026 (publisher note, not law); later changes and transition were not verified.",
     "The Report to the King is interpretive context, not independently binding wording. No executable rule. Empty collections do not imply absence.",
-    "Verify scope and the other reporting requirements of subsection 6.5.7.2. Does not itself prescribe the inspection interval."
+    "Scope and subsection headings are read in the FOD Economie coordinated Book 1 (version 07), not in an official consolidation. The other reporting requirements of subsection 6.5.7.2 are not stated here. Ministerial rules under 6.5.7.3 for non-domestic installations are not archived and are UNKNOWN. Does not itself prescribe the inspection interval.",
+    "LR5 improvement 2026-12-26: limited to domestic installations (subsection 6.5.7.2 heading and the 6.5.7.1 split between 6.5.7.2 and 6.5.7.3), quoted from the archived coordinated Book 1. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7",
-    "propositionSha256": "25e2fd02492c042e5a0a687f23ecead18a4451133bd35a503b8abdbe4a316079",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read arts. 1 to 4, the header and the Report to the King of the royal decree of 13 August 2026 amending AREI Book 1; art. 3 says the conforming control-visit report states that the diagrams and plans were endorsed again, in force 1 November 2026, which matters for the inspection records of an electrical installer's sites."
-  }
+  "review": null
 }
