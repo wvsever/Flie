@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-878bcffbb48aefcb88922ff5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "startedAt": "2026-12-26T10:04:35Z",
+  "completedAt": "2026-12-26T10:14:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+    "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+    "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+      "inputSha256": "2936cb38b267e32b434d034303f7bbee00d1c40f81e43cad306b9eb2ad4baf44",
+      "outputSha256": "0f80191c433187b58e92794fc23bb26eb71153b57209fcc18c12fe1ced67577a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I 3.1.3.2 contains two distinct rules joined in one action: (a) for the classification of a mixture, where relevant data indicate acute toxicity by more than one route, classification is based on all applicable routes (otherwise one route suffices if followed for all ingredients); (b) the pictogram and signal word are chosen on the basis of the most severe hazard category and all applicable hazard statements are used. (a) is a classification rule, (b) a label-element selection rule with a different action and consequence; they need separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into (1) a classification record citing e1 (plus the preceding single-route sentence) with the condition that the mixture is classified for acute toxicity and relevant data indicate toxicity by several routes, and (2) a labelling record citing e2: choose pictogram and signal word by the most severe acute-toxicity category and use all applicable hazard statements.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Annex I point 3.1.3.2 (archived consolidation, p-3efd81747f64b514160325d5) contains a classification rule ('Zijn er wel relevante gegevens die duiden op toxiciteit via meerdere blootstellingsroutes, dan wordt de indeling gebaseerd op alle toepasselijke blootstellingsroutes.') and a label-element rule ('Het pictogram en het signaalwoord worden gekozen op basis van de ernstigste gevarencategorie en alle toepasselijke gevarenaanduidingen moeten worden gebruikt.'). Split into lk-1c0f7031-d78f-44a1-a8cd-89196b940e06 (classification by exposure route, with the single-route allowance as exception) and lk-4b64ca25-66e1-4051-abcb-200758f78a60 (pictogram, signal word and hazard statements); the original is SPLIT with both successors, each carrying SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-3efd81747f64b514160325d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] Point 3.1.3.2 sits under 3.1.3 'Indelingscriteria voor mengsels' and starts 'Voor de indeling van mengsels'; the record has no condition and its action reads as applying to any classification, including substances.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition: applies to the acute-toxicity classification of mixtures (Annex I 3.1.3).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Point 3.1.3.2 opens 'Voor de indeling van mengsels op basis van hun acute toxiciteit wordt elke blootstellingsroute in aanmerking genomen; slechts één blootstellingsroute is echter noodzakelijk, mits ...' and sits under 3.1.3 'Indelingscriteria voor mengsels'. Both successors state the mixture scope in title and conditions and cite that opening sentence; lk-1c0f7031-d78f-44a1-a8cd-89196b940e06 carries the single-route allowance as an exception.",
+          "resolutionEvidence": [
+            "p-3efd81747f64b514160325d5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines two independently amendable consequences of Annex I 3.1.3.2: (a) the acute-toxicity classification of a mixture is based on all applicable exposure routes when relevant data indicate toxicity by more than one route (e1), and (b) the pictogram and signal word follow the most severe hazard category while all applicable hazard statements are used (e2), which is a separate labelling rule.",
+          "proposedCorrection": "Split into two records: one for the multi-route classification basis of mixtures (e1, with the single-route allowance as the non-triggering case), one for selection of pictogram/signal word by the most severe category and use of all applicable hazard statements (e2). Keep successor edges.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex I point 3.1.3.2 (archived consolidation, p-3efd81747f64b514160325d5) contains a classification rule ('Zijn er wel relevante gegevens die duiden op toxiciteit via meerdere blootstellingsroutes, dan wordt de indeling gebaseerd op alle toepasselijke blootstellingsroutes.') and a label-element rule ('Het pictogram en het signaalwoord worden gekozen op basis van de ernstigste gevarencategorie en alle toepasselijke gevarenaanduidingen moeten worden gebruikt.'). Split into lk-1c0f7031-d78f-44a1-a8cd-89196b940e06 (classification by exposure route, with the single-route allowance as exception) and lk-4b64ca25-66e1-4051-abcb-200758f78a60 (pictogram, signal word and hazard statements); the original is SPLIT with both successors, each carrying SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-3efd81747f64b514160325d5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f2] Point 3.1.3.2 opens \"Voor de indeling van mengsels op basis van hun acute toxiciteit\" and so applies only to mixtures; it also states the condition under which a single exposure route suffices (that route followed for all ingredients and no relevant data indicating acute toxicity by more than one route). Title, actor and action omit the mixture scope and the single-route condition, so the record reads as a general rule for substances and mixtures.",
+          "proposedCorrection": "State in title, actor and action that the rule applies to the classification of mixtures for acute toxicity, add the single-route allowance as condition/negative scenario, and cite the opening sentence of 3.1.3.2 as evidence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Point 3.1.3.2 opens 'Voor de indeling van mengsels op basis van hun acute toxiciteit wordt elke blootstellingsroute in aanmerking genomen; slechts één blootstellingsroute is echter noodzakelijk, mits ...' and sits under 3.1.3 'Indelingscriteria voor mengsels'. Both successors state the mixture scope in title and conditions and cite that opening sentence; lk-1c0f7031-d78f-44a1-a8cd-89196b940e06 carries the single-route allowance as an exception.",
+          "resolutionEvidence": [
+            "p-3efd81747f64b514160325d5"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f3] Classification is a duty of manufacturers, importers and downstream users (Art. 4(1)); \"supplier\" also covers distributors who need not classify.",
+          "proposedCorrection": "Name the classifier as manufacturer, importer or downstream user classifying a mixture.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4(1) (p-d96e06a8aeaa6bdf07a449d1) reads 'Fabrikanten, importeurs en downstreamgebruikers delen stoffen en mengsels in overeenkomstig titel II alvorens zij ze in de handel brengen.' lk-1c0f7031-d78f-44a1-a8cd-89196b940e06 names manufacturer, importer or downstream user as classifier and adds Art. 4(6) (downstream users may use a supply-chain classification without changing composition); lk-4b64ca25-66e1-4051-abcb-200758f78a60 keeps the supplier as the labelling actor per Art. 4(4).",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-3efd81747f64b514160325d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae97b754e397babd9922e77b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+        "lk-4b64ca25-66e1-4051-abcb-200758f78a60"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than the archived consolidation of 1 July 2026 (including any 1 January 2027 consolidation): not archived, not read; currency after that date is unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-1c0f7031-d78f-44a1-a8cd-89196b940e06 and lk-4b64ca25-66e1-4051-abcb-200758f78a60; new records carry review null and no secondOpinions. No record has a typed edge to the split original."
+    },
+    {
+      "propositionId": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+      "inputSha256": "3547893c23d5b1f4e75806105c76f31de3c7f8e51b842570389f01931ea5789d",
+      "outputSha256": "4bf1920e70df2e7b766a281195ae30d04bf46c1a4bdb560b40b19d61114acabd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 29(4 bis) (M21) lets the submitter that creates a UFI choose not to put it in the supplementary label information but to indicate it in another way allowed by Annex VIII Part A point 5, and Part A point 5.3 lists those ways (with the other label elements on the inner packaging, on the outer packaging if the inner packaging is too small, on the SDS or the Art. 29(3) copy for unpackaged mixtures, on the SDS for packaged mixtures supplied for use at industrial sites). The record states placement in the supplementary label information as unconditional and lists these derogations only as further reading in limitations, with an empty exceptions array.",
+          "proposedCorrection": "Add an exception citing Art. 29(4 bis) and Annex VIII Part A point 5.3 (or an EXCEPTION_TO edge from the existing record lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3 with its digest) and say that Art. 25(7) applies unless the submitter uses one of those alternatives.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived text. Art. 29(4 bis) (p-9c820443c607e016e306e9c1): 'Wanneer de indiener krachtens bijlage VIII een unieke formule-identificatie creëert, kan de indiener ervoor kiezen deze niet op te nemen in de aanvullende informatie op het etiket, maar op een andere manier te vermelden die op grond van deel A, punt 5, van die bijlage is toegestaan.' Annex VIII Part A point 5.3 (p-9e3dfd11e100fe82dab3ff41) lists inner packaging, outer packaging where the inner packaging is too small or so shaped, the SDS or the Art. 29(3) copy for unpackaged mixtures, and the SDS for packaged mixtures supplied for use at industrial sites. Added as evidence e2-e6 and four exceptions; the action now says 'unless the submitter indicates it in another way permitted by that point'. The other review passed the record without findings; the binding text supports the exception. No EXCEPTION_TO edge added: it would sit on the unassigned lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3, which is cross-referenced in limitation 0.",
+          "resolutionEvidence": [
+            "p-9c820443c607e016e306e9c1",
+            "p-9e3dfd11e100fe82dab3ff41",
+            "p-5a02a2746f02d8be13946bee"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than the archived consolidation of 1 July 2026 (including any 1 January 2027 consolidation): not archived, not read; currency after that date is unknown.",
+        "Annex VIII Part A points 1 to 4 (scope and sector provisions of Annex VIII) not re-read for this item."
+      ]
+    },
+    {
+      "propositionId": "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9",
+      "inputSha256": "3a31bdd7ea7a1199a8642331eb99375cf994f0cdf1258fdc715e0bbd79ab6618",
+      "outputSha256": "3a31bdd7ea7a1199a8642331eb99375cf994f0cdf1258fdc715e0bbd79ab6618",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: active record lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (CLP Annex I 4.4.4.1: PMT and vPvM label elements) already states the same rule with identical quotes from the same passage p-7b78ec5238529ccc199054db (its e4, e5): mixtures are labelled according to 4.4.4.1 from 1 May 2026 at the latest, and mixtures placed on the market before 1 May 2026 need not be so labelled until 1 May 2028. This record adds no condition, actor or exception beyond that.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Merge into lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (keep it) and mark this record as replaced. If the maintainers instead split lk-e69b5b14 for atomicity (label elements versus substance and mixture timing), this record could become the mixture-timing successor; in either case only one active record should carry the 4.4.4.3 rule.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Left OPEN (finding confirmed, not dismissed). Re-read: lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (unassigned, ACTIVE on main 95304fcc) quotes from p-7b78ec5238529ccc199054db 'Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.4.4.1 geëtiketteerd.' and 'Mengsels die vóór 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet te worden geëtiketteerd overeenkomstig punt 4.4.4.1.' and from p-1ab5be143e9220eee8f5cdea the table 4.4.1 label-element sentence, i.e. all three quotations of this record, with the same mixture timing; this record adds no condition, actor or exception, so there is nothing to narrow to. MERGED needs a MERGED_FROM back-edge on lk-e69b5b14 (graph rule LIFECYCLE_MISMATCH), which is outside this package; record unchanged and the pair reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-7b78ec5238529ccc199054db",
+            "p-1ab5be143e9220eee8f5cdea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the existing record lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (CLP Annex I 4.4.4.1: PMT and vPvM label elements) states the same rule, mixtures labelled under 4.4.4.1 from 1 May 2026 and mixtures placed on the market before 1 May 2026 not until 1 May 2028, with the same quotes from the same passages (p-7b78ec5238529ccc199054db, p-1ab5be143e9220eee8f5cdea). This record adds no condition or exception beyond it.",
+          "proposedCorrection": "MERGE into lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (keep lk-e69b5b14) and record the replacement edge; keep this record as history.",
+          "resolution": "OPEN",
+          "resolutionNote": "Left OPEN (finding confirmed, not dismissed). Re-read: lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (unassigned, ACTIVE on main 95304fcc) quotes from p-7b78ec5238529ccc199054db 'Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.4.4.1 geëtiketteerd.' and 'Mengsels die vóór 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet te worden geëtiketteerd overeenkomstig punt 4.4.4.1.' and from p-1ab5be143e9220eee8f5cdea the table 4.4.1 label-element sentence, i.e. all three quotations of this record, with the same mixture timing; this record adds no condition, actor or exception, so there is nothing to narrow to. MERGED needs a MERGED_FROM back-edge on lk-e69b5b14 (graph rule LIFECYCLE_MISMATCH), which is outside this package; record unchanged and the pair reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-7b78ec5238529ccc199054db",
+            "p-1ab5be143e9220eee8f5cdea"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-1ab5be143e9220eee8f5cdea",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated versions of 02008R1272 later than the archived consolidation of 1 July 2026 (including any 1 January 2027 consolidation): not archived, not read; currency after that date is unknown."
+      ],
+      "notes": "Unchanged. True duplicate of the ACTIVE record lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013 (outside this package); the MERGE needs a MERGED_FROM back-edge on that record and is reported to the orchestrator. No record has a typed edge to this record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10404 propositions, worktree at main 95304fcc8aef with the split original, the corrected lk-c8d19b0f and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10404 records, 4840 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-7ac27a37-f46a-44f7-bacf-445db5e446d5 and validate.history fr-05e8e013-b1fd-4273-815e-7d50f3f787dd",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 4c676817fecd, all evidence valid, expectedDigests matched (2 INFO DIFFERS_FROM_MAIN); history requires IMPROVEMENT chains 2936cb38b267 -> 0f80191c4331 and 3547893c23d5 -> 4bf1920e70df, successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-878bcffbb48aefcb88922ff5, fence 3327 (scope improvement:lp-a2b3eefe53b38df99c639d6f), routed by improvement.plan fr-c548d9ff-b86c-4325-9a8b-838be7b87e04. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b. lk-c47f390a split (both reviews agree; text supports). lk-c8d19b0f: rev-b MAJOR exception finding accepted against Art. 29(4 bis) and Annex VIII Part A 5.3 although rev-a passed it. lk-d2394544: duplicate of unassigned ACTIVE lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013, left unchanged and reported (survivor outside package). lk-c47f390d-5a92-4b74-b7c3-6db941cd3e0c (3.1.4.2, unassigned) refers to 3.1.3.2 label elements in text only, no typed edge."
+}
