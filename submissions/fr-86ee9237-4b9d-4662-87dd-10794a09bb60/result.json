@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db30dbff6de1a92f823efa68",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:48Z",
+  "completedAt": "2026-12-26T04:13:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+    "lk-1c3ba560-9811-4adf-95ee-117bf4c507fa",
+    "lk-21b93f65-7073-4f69-a052-f746e9b33a11",
+    "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+    "lk-3ae14b2d-6154-4f3e-af0b-9db0d23fcb2f",
+    "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
+    "lk-3f8602f0-b49e-470f-81be-25d5a076e2db",
+    "lk-407cd7be-6c77-43fa-9236-dd635e59e8a7",
+    "lk-4148199d-e014-42e5-86ef-931f2553e7d2",
+    "lk-4250f5ad-0a7d-4c64-85ae-fd11e4ff0ae2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+      "inputSha256": "56dac4f1b9ffc197b7ae7d99fef1c022f85b4928a36edc6c7a41185be4df5794",
+      "outputSha256": "4e52bc812cf99aea52dffd834e8dcc6105302cf5aa27afd55f298843fa95786b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add a limitation naming the measurement displacement by specific directives in point 1.7.4.2(u), last paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] Point 1.7.4.2(u) also says that where specific Community directives lay down other requirements for measuring sound pressure or sound power levels, those directives apply and the corresponding provisions of point (u) do not. This concerns measurement, not the duty to state the value, and the record does not mention it. Point 1.7.4.3 also requires sales literature describing performance to contain the same emission data.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the last paragraph of point 1.7.4.2(u) reads 'Als specifieke richtlijnen van de Gemeenschap andere voorschriften geven voor het meten van het geluidsdruk- of geluidsvermogenniveau, moeten deze richtlijnen worden toegepast en zijn de desbetreffende bepalingen van dit punt niet van toepassing;'. Added as an exception with that quotation, stated as displacing the measurement provisions, not the duty to state the value; point 1.7.4.3 (sales literature with the same emission data) is named in a limitation.",
+          "resolutionEvidence": [
+            "p-a8cf2320dd6bf00fd05b0266"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of the Directive and transition added; measurement displacement of point 1.7.4.2(u), last paragraph, added as an exception; point 1.7.4.3 named in a limitation. Schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-1c3ba560-9811-4adf-95ee-117bf4c507fa",
+      "inputSha256": "379aeedbc3be4e46bd4860f1124c760d2ea10a101b7580020e48e2f4489751e7",
+      "outputSha256": "b76ba904f58bcf2958aa22d12c3b1d6cb12be9a299856c5b38ae4d74c3e72557",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into one record for point 1.7.4.2(r) (evidence e1) and one for point 1.7.4.2(s) (evidence e2), each with its own title; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separately listed, independently amendable content items of Annex I point 1.7.4.2: (r) a description of the adjustment and maintenance operations the user should carry out and the preventive maintenance measures, and (s) instructions for safe adjustment and maintenance including protective measures. The corpus records other items of the same list one per item (q, t, k), and the title covers only (s).",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as a split. The reviewers differ on severity (MAJOR split versus optional MINOR); the text supports a split: Annex I, point 1.7.4.2 lists (r) 'de beschrijving van de afstellings- en onderhoudswerkzaamheden die de gebruiker moet verrichten alsook de in acht te nemen voorkomingsmaatregelen;' and (s) 'instructies met het oog op een veilig afstellen en onderhoud, met inbegrip van de daarbij te nemen beschermingsmaatregelen;' as separately lettered items. Successor lk-620aff2c-ff0e-48a6-bae6-846909bee75e holds item (r), lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b holds item (s), each with SPLIT_FROM and its own quotation; the original is SPLIT with both successorIds.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-71d07508087de5c8675431d7"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f2] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. The SPLIT original keeps its content; both successors lk-620aff2c-ff0e-48a6-bae6-846909bee75e and lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b carry the end of application, and lk-620aff2c-ff0e-48a6-bae6-846909bee75e names lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037 (the Regulation's corresponding item) as a related record.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Optionally split into one record for item (r) and one for item (s), or state in the action that both are distinct mandatory items of the instructions under 1.7.4.2.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines two separately lettered instruction-content items of Annex I 1.7.4.2: (r) description of user adjustment/maintenance work and preventive measures, and (s) instructions for safe adjustment and maintenance including protective measures. Same actor, trigger and consequence, so not blocking, but they are independently amendable (the Regulation 2023/1230 counterpart reworded item r).",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as a split. The reviewers differ on severity (MAJOR split versus optional MINOR); the text supports a split: Annex I, point 1.7.4.2 lists (r) 'de beschrijving van de afstellings- en onderhoudswerkzaamheden die de gebruiker moet verrichten alsook de in acht te nemen voorkomingsmaatregelen;' and (s) 'instructies met het oog op een veilig afstellen en onderhoud, met inbegrip van de daarbij te nemen beschermingsmaatregelen;' as separately lettered items. Successor lk-620aff2c-ff0e-48a6-bae6-846909bee75e holds item (r), lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b holds item (s), each with SPLIT_FROM and its own quotation; the original is SPLIT with both successorIds.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-71d07508087de5c8675431d7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split by item of Annex I, point 1.7.4.2 into lk-620aff2c-ff0e-48a6-bae6-846909bee75e (item r) and lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b (item s); original marked SPLIT, content unchanged; schema 1.2.0; review null.",
+      "successorIds": [
+        "lk-620aff2c-ff0e-48a6-bae6-846909bee75e",
+        "lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b"
+      ]
+    },
+    {
+      "propositionId": "lk-21b93f65-7073-4f69-a052-f746e9b33a11",
+      "inputSha256": "784a027dc61f5bc4bcdd8d0be6e0f85afaaa68e59aad6d41664f1024d5f51353",
+      "outputSha256": "e2c68e9af9a047ae75b172625037d48641a54761be236d9d90f7ec038afd5c7f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of Directive 2006/42/EC (Regulation (EU) 2023/1230 arts. 51(2), 54) and the art. 52(1) transitional rule added with quotations; schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+      "inputSha256": "33e87afcda86ba6655a9d81a58803d41959af38d165d4e1d1a4f54f0f9842f89",
+      "outputSha256": "1d44c3f7a25980020416d75f85326a4b7ca85a87b8322e0ffbb2683fc4564dd4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of Directive 2006/42/EC (Regulation (EU) 2023/1230 arts. 51(2), 54) and the art. 52(1) transitional rule added with quotations; schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-3ae14b2d-6154-4f3e-af0b-9db0d23fcb2f",
+      "inputSha256": "cccbb21e5fc6824689cf3190b14601735ccd42e772fbe15ab92b586f8af9ddce",
+      "outputSha256": "646dbb1916564128a3d464dcc2188788c354c6d8835eeff9c2a3eda21e30f52c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation naming the Art. 1(2)(e) exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 1(2)(e) excludes agricultural and forestry tractors (except machinery mounted on them) and type-approved motor vehicles from the Directive, so the rollover duty does not reach those self-propelled vehicles; the record says only 'verify scope'.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; Article 1(2) 'Deze richtlijn is niet van toepassing op:' and point (e) list agricultural and forestry tractors ('met uitzondering van uitrustingsstukken die op deze voertuigen zijn aangebracht') and motor vehicles and trailers under Directive 70/156/EEC ('met uitzondering van machines die op deze voertuigen zijn aangebracht'). Added as an exception with these quotations; the full Article 1(2) list is not restated.",
+          "resolutionEvidence": [
+            "p-3a09de13039dee41d7ffe552",
+            "p-d5f0a35611b6aad363fac146"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application and transition added; Article 1(2)(e) exclusions added as an exception. Schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
+      "inputSha256": "8c2f1c65c33fe3e915420b2e4725720f7a5c901772a226972090b79305cc7689",
+      "outputSha256": "171652927ebc08723b9b0afd876e47692f07139172e081f54257b30668f22ccf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of Directive 2006/42/EC (Regulation (EU) 2023/1230 arts. 51(2), 54) and the art. 52(1) transitional rule added with quotations; schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-3f8602f0-b49e-470f-81be-25d5a076e2db",
+      "inputSha256": "adf92914ea5a8925e9812aa8bd99917749a15d66193ccefff3bdd4e5c392b50b",
+      "outputSha256": "12c012a5097074133deacc219a1d3a2e0caa58947d6318d3e532f225fa371173",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of Directive 2006/42/EC (Regulation (EU) 2023/1230 arts. 51(2), 54) and the art. 52(1) transitional rule added with quotations; schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-407cd7be-6c77-43fa-9236-dd635e59e8a7",
+      "inputSha256": "93a4b9a61f0db41dfd3cf2a1dd6abe232e60fb89f23646323d07dee0a6446762",
+      "outputSha256": "bdd588a756d63b48d9db711d3ee757d464504de1cef9faf1fc0789b591c2d416",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of Directive 2006/42/EC (Regulation (EU) 2023/1230 arts. 51(2), 54) and the art. 52(1) transitional rule added with quotations; schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-4148199d-e014-42e5-86ef-931f2553e7d2",
+      "inputSha256": "4eaa60b74a6a336719f4f185e4125e3f042ab18ade914aa1a83809a41adf422c",
+      "outputSha256": "a81d29e82556716a7cfb5cbf0e1ff20e8626a289fadaaad7828088ea2b6a5f87",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Say 'whose movable tools can have a travel exceeding 6 mm and a speed exceeding 30 mm/s'.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] Annex IV item 9 lists presses whose moving tools 'can have' a travel above 6 mm and a speed above 30 mm/s (capability); the action reads as actual tool travel and speed. Both conditions are cumulative and exclusive (more than).",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; Annex IV, point 9 reads 'de beweegbare werktuigen een slaglengte kunnen hebben van meer dan 6 mm en een snelheid van meer dan 30 mm/s'. Action and quantity now say the movable tools can have a travel exceeding 6 mm and a speed exceeding 30 mm/s, both conditions.",
+          "resolutionEvidence": [
+            "e1",
+            "p-9013f8c77a19a98c1a4d2aba"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9013f8c77a19a98c1a4d2aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application and transition added; action and quantity follow the 'can have' wording of Annex IV, point 9. Schema 1.2.0; review null."
+    },
+    {
+      "propositionId": "lk-4250f5ad-0a7d-4c64-85ae-fd11e4ff0ae2",
+      "inputSha256": "3db6739ee0999fec58be1d6d9f0b82a955dd6865cd91a368077da36e04c87a02",
+      "outputSha256": "7317ac282c635e4f0081c57860deb088e71884c72b0d38aaa14673201ad67194",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add to the title or limitations: applies to machinery placed on the market or put into service until 19 January 2027 (Directive repealed from 20 January 2027 by Regulation (EU) 2023/1230 Art. 51(2); transitional rule Art. 52(1)); link the successor Regulation record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f1] Regulation (EU) 2023/1230 Art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and Art. 54 applies the Regulation from that date; Art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record does not state that the rule applies only to machinery placed on the market or put into service until 19 January 2027; its limitations only say to check the transition.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived Dutch consolidated text of Regulation (EU) 2023/1230: Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35), Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄', and Article 52(1) on products placed on the market under the Directive before 20 January 2027. The record now has timing entries for these three rules and legalValidity.applicationUntil KNOWN 2027-01-20 (exclusive per the 1.2.0 schema; last day 19 January 2027) with the Article 52(1) transitional rule; the stale review block was set to null. A cross-reference to a corresponding Regulation record was not added: no counterpart record was verified for this item in this pass.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived, not read.",
+        "Later amendments of Regulation (EU) 2023/1230 after the archived consolidation: unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-26: end of application of the Directive and transition added; the same point 1.7.4.2(u) measurement displacement as its twin lk-1ae9a6bc added as an exception (same passage, same defect); point 1.7.4.3 named in a limitation. Schema 1.2.0; review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10332 propositions; no error and no warning on the changed or new records; worktree at main 380015697522 with the corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10332 records, 4749 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-10d8a081-5d54-46de-91d7-8f74617b2a39 and validate.history fr-b103132b-a1f9-4fdb-99ab-28bb03851d89",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 12 records at main 380015697522, 0 errors, 0 warnings in validate.proposition (10 INFO DIFFERS_FROM_MAIN); expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-db30dbff6de1a92f823efa68, fence 3202 (scope improvement:lp-f4e65916210686d579c372ad), routed by improvement.plan fr-0a762216-6f19-4593-b487-009204d23ef9. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; the MAJOR finding and all MINOR findings resolved, none dismissed. lk-1c3ba560-9811-4adf-95ee-117bf4c507fa split into lk-620aff2c-ff0e-48a6-bae6-846909bee75e (point 1.7.4.2(r)) and lk-71df37ec-c79f-4c95-b9e3-c92a4ada452b (point 1.7.4.2(s)) (review null, no secondOpinions); nine records corrected. No typed edge in the corpus points to lk-1c3ba560-9811-4adf-95ee-117bf4c507fa. All ten records now carry the end of application of Directive 2006/42/EC; applicationUntil is recorded as 2027-01-20 because the 1.2.0 schema defines applicationUntil as exclusive (last day 19 January 2027), matching the 44 corpus records that already carry this end date. Twin handled in the package: lk-4250f5ad got the same point 1.7.4.2(u) measurement exception as lk-1ae9a6bc. Twins outside the package, not edited: lk-ea8a7c63-ec21-426a-b6e8-90d8f4ea6131 (point 1.7.4.2(u), 70 dB(A) item) lacks the same measurement exception; 73 other ACTIVE records citing Directive 2006/42/EC have no legalValidity.applicationUntil."
+}
