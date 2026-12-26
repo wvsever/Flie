@@ -3389,6 +3389,8 @@ export const pagesFr: PageMessages = {
   'trips.scopeSupervisor':
     'Vos propres trajets, et ceux liés à un chantier que vous supervisez ce jour-là.',
   'trips.scopeOwn': 'Vos propres trajets.',
+  'trips.ownCorrections':
+    'Vous pouvez corriger vos propres trajets jusqu’à 7 jours en arrière. Ce que vous aviez noté reste visible.',
   'trips.period': 'Période',
   'trips.from': 'Du',
   'trips.to': 'Au',
@@ -3447,6 +3449,8 @@ export const pagesFr: PageMessages = {
   'trips.missedReason': 'Pourquoi il est enregistré maintenant',
   'trips.missedSaved': 'Trajet enregistré pour {name}.',
   'trips.recordedLate': 'Enregistré plus tard par un administrateur : {reason}',
+  'trips.error.office-trip':
+    'Le bureau a enregistré ou corrigé ce trajet. Demandez à un administrateur de le modifier.',
   'trips.error.no-worker': 'Votre compte n’est pas lié à une fiche de travailleur.',
   'trips.error.before-start': 'Le relevé d’arrivée est inférieur au relevé de départ.',
   'trips.error.too-long': 'Plus de 2 000 en un trajet. Vérifiez les relevés.',
@@ -6990,6 +6994,8 @@ export const pagesFr: PageMessages = {
     'Les travailleurs notent le contrôle de la signalisation sur leur propre chantier, dès que des tournées sont notées',
   'choices.workerScreens.ownSupplements':
     'Les travailleurs voient les heures avec supplément sectoriel que le bureau a notées pour eux',
+  'choices.workerScreens.tripCorrections':
+    'Les conducteurs corrigent eux-mêmes un trajet mal saisi, jusqu’à 7 jours en arrière',
   'choices.workerScreens.productSheets':
     'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':

@@ -1217,6 +1217,8 @@ export interface TripList {
   readonly to: string;
   readonly complete: boolean;
   readonly trips: readonly Trip[];
+  /** The reader's own trips they may correct themselves (ADR 0021, 26 December 2026). */
+  readonly correctable?: readonly string[];
 }
 
 /** A site's configured place of work for official registrations (ADR 0019). */

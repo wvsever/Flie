@@ -62,6 +62,14 @@ test('an administrator assigns a van, the worker records a trip from odometer re
   await expect(worker.getByRole('heading', { level: 1, name: 'Trips' })).toBeVisible();
   const trip = worker.getByRole('listitem').filter({ hasText: label });
   await expect(trip).toContainText('42 km');
+  // The company lets drivers put a mistyped reading of their own right (ADR 0021).
+  await trip.getByRole('button', { name: /Correct the readings/ }).click();
+  await trip.getByLabel('End reading').fill('1041');
+  await trip.getByLabel('Reason').fill('Read it wrong');
+  await expectNoAxeViolations(worker);
+  await trip.getByRole('button', { name: 'Save correction' }).click();
+  await expect(trip).toContainText('Recorded as 1,000 to 1,042');
+  await expect(trip).toContainText('Corrected by Robin Worker (demo): Read it wrong');
   await expectNoAxeViolations(worker);
   // The CSV is for the office: a worker's Trips page offers none (6 December 2026).
   await expect(worker.getByRole('button', { name: 'Download CSV' })).toHaveCount(0);

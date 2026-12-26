@@ -3359,6 +3359,8 @@ export const pagesNl: PageMessages = {
   'trips.scopeSupervisor':
     'Je eigen ritten en die gekoppeld aan een werf waar je die dag toezicht houdt.',
   'trips.scopeOwn': 'Je eigen ritten.',
+  'trips.ownCorrections':
+    'Je kunt je eigen ritten tot 7 dagen terug verbeteren. Wat je eerst noteerde, blijft zichtbaar.',
   'trips.period': 'Periode',
   'trips.from': 'Van',
   'trips.to': 'Tot',
@@ -3416,6 +3418,8 @@ export const pagesNl: PageMessages = {
   'trips.missedReason': 'Waarom hij nu geregistreerd wordt',
   'trips.missedSaved': 'Rit geregistreerd voor {name}.',
   'trips.recordedLate': 'Later geregistreerd door een beheerder: {reason}',
+  'trips.error.office-trip':
+    'Het kantoor heeft deze rit geregistreerd of verbeterd. Vraag een beheerder om ze te wijzigen.',
   'trips.error.no-worker': 'Je account is niet aan een werknemer gekoppeld.',
   'trips.error.before-start': 'De eindstand is lager dan de beginstand.',
   'trips.error.too-long': 'Meer dan 2.000 in één rit. Controleer de standen.',
@@ -6932,6 +6936,8 @@ export const pagesNl: PageMessages = {
     'Werknemers noteren de controle van de signalisatie op hun eigen werf, zodra rondes genoteerd worden',
   'choices.workerScreens.ownSupplements':
     'Werknemers zien de uren met een sectortoeslag die het kantoor voor hen noteerde',
+  'choices.workerScreens.tripCorrections':
+    'Bestuurders verbeteren zelf een verkeerd ingetikte rit, tot 7 dagen terug',
   'choices.workerScreens.productSheets':
     'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':

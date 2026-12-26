@@ -230,6 +230,7 @@ export interface VehicleDeps {
     | 'listAssignmentsForWorker'
     | 'listEngagements'
   >;
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
   readonly clock: Clock;
   readonly random: Random;
   readonly companyTimeZone: () => Promise<string>;
@@ -700,9 +701,28 @@ export async function recordMissedTrip(
   return stored === null ? fail({ kind: 'not-found' }) : ok({ trip: stored, replayed: false });
 }
 
+/** Whether the company lets drivers correct their own trips (ADR 0021, 26 December 2026). */
+const driversCorrect = async (deps: VehicleDeps): Promise<boolean> =>
+  (await deps.choices.get())?.workerTripCorrections === true;
+
 /**
- * Corrects a trip's readings with a reason; administrators only. What was recorded is kept, and
- * every correction is its own row. The client chooses the correction's id, so a replay is safe.
+ * Why a driver may not correct their own trip: older than the days they may record, or already
+ * the office's, because an administrator recorded or corrected it. Null when they may.
+ */
+function ownCorrectionProblem(
+  trip: TripView,
+  userId: string,
+  today: LocalDate,
+): 'too-old' | 'office-trip' | null {
+  if (trip.recordedBy !== userId || trip.corrections.some((one) => one.correctedBy !== userId))
+    return 'office-trip';
+  return trip.tripDate < addDays(today, -TRIP_BACKDATE_DAYS) ? 'too-old' : null;
+}
+
+/**
+ * Corrects a trip's readings with a reason: an administrator any trip, and once the company chose
+ * it a driver their own recent ones. What was recorded is kept, and every correction is its own
+ * row. The client chooses the correction's id, so a replay is safe.
  */
 export async function correctTrip(
   deps: VehicleDeps,
@@ -710,8 +730,17 @@ export async function correctTrip(
   tripId: string,
   raw: unknown,
 ): Promise<Result<{ trip: TripView; replayed: boolean }>> {
-  const allowed = admin(actor);
-  if (!allowed.ok) return allowed;
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const office = hasPermission(actor.role, 'sites:manage');
+  if (!office) {
+    if (!hasPermission(actor.role, 'assignments:read-own') || !(await driversCorrect(deps)))
+      return fail({ kind: 'forbidden' });
+    const worker = await activeWorker(deps, actor);
+    if (!worker.ok) return worker;
+    // Somebody else's trip and an unknown one look the same.
+    if ((await deps.vehicles.getTrip(tripId))?.workerId !== worker.value.id)
+      return fail({ kind: 'not-found' });
+  }
   const body = asBody(raw);
   const id = body['id'];
   if (typeof id !== 'string' || !UUID.test(id)) return invalid('id', 'uuid');
@@ -736,6 +765,10 @@ export async function correctTrip(
   }
   const trip = await deps.vehicles.getTrip(tripId);
   if (trip === null) return fail({ kind: 'not-found' });
+  if (!office) {
+    const problem = ownCorrectionProblem(trip, actor.userId, await todayIn(deps));
+    if (problem !== null) return fail({ kind: 'conflict', reason: problem });
+  }
   if (trip.version !== version) return fail({ kind: 'conflict', reason: 'version-mismatch' });
   if (trip.startReading === readings.startReading && trip.endReading === readings.endReading)
     return fail({ kind: 'conflict', reason: 'nothing-to-correct' });
@@ -752,7 +785,7 @@ export async function correctTrip(
       previousEndReading: trip.endReading,
       ...readings,
       reason,
-      correctedBy: allowed.value.userId,
+      correctedBy: actor.userId,
       correctedAt: nowIso(deps),
     },
     version,
@@ -799,6 +832,8 @@ export interface TripList {
   /** True when the reader sees every trip; false for a supervisor's or worker's own scope. */
   readonly complete: boolean;
   readonly trips: readonly TripView[];
+  /** The reader's own trips they may correct themselves; an administrator may correct every trip. */
+  readonly correctable: readonly string[];
 }
 
 /**
@@ -818,7 +853,7 @@ export async function listTrips(
   if (addDays(from, EXPORT_MAX_DAYS - 1) < to) return invalid('to', 'range');
   const scope = await scopeFor(deps, actor, from, to);
   if (scope.kind === 'some' && scope.workerId === null && scope.sitesByDay.size === 0)
-    return ok({ from, to, complete: false, trips: [] });
+    return ok({ from, to, complete: false, trips: [], correctable: [] });
   const filter =
     scope.kind === 'all'
       ? null
@@ -828,11 +863,20 @@ export async function listTrips(
         };
   const trips = await deps.vehicles.listTrips(from, to, filter, EXPORT_MAX_TRIPS + 1);
   if (trips.length > EXPORT_MAX_TRIPS) return fail({ kind: 'conflict', reason: 'too-many-trips' });
+  const visible = trips.filter((trip) => inScope(scope, trip));
+  const own = scope.kind === 'all' ? [] : visible.filter((t) => t.workerId === scope.workerId);
+  const today = own.length > 0 && (await driversCorrect(deps)) ? await todayIn(deps) : null;
   return ok({
     from,
     to,
     complete: scope.kind === 'all',
-    trips: trips.filter((trip) => inScope(scope, trip)),
+    trips: visible,
+    correctable:
+      today === null
+        ? []
+        : own
+            .filter((trip) => ownCorrectionProblem(trip, actor.userId, today) === null)
+            .map(({ id }) => id),
   });
 }
 

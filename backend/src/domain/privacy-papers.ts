@@ -94,6 +94,7 @@ export const PRIVACY_CHOICES = {
   workerOwnTravel: false,
   workerSignRounds: false,
   workerOwnSupplements: false,
+  workerTripCorrections: false,
   wasteRegister: false,
   sickPaySize: false,
   sickPaySizeOn: false,

@@ -22,7 +22,8 @@ import { tripErrorKey } from '../shared/trip-errors';
  * Trips over a period, as far as the reader may see them (E3, ADR 0021): every trip for
  * administrators, their own and their sites' for supervisors, their own for workers. Totals and
  * the CSV file are made here, on the device, from what the server returned. Administrators
- * correct readings with a reason; what was recorded stays visible. They also record a trip a
+ * correct readings with a reason, and drivers their own recent trips once the company chose it;
+ * what was recorded stays visible. Administrators also record a trip a
  * worker missed, for that worker, with a reason (ADR 0021, amendment of 4 December 2026).
  */
 @Component({
@@ -34,6 +35,9 @@ import { tripErrorKey } from '../shared/trip-errors';
       <header class="page-header">
         <h1>{{ i18n.t('trips.title') }}</h1>
         <p class="muted">{{ i18n.t(scopeHint()) }}</p>
+        @if (correctable().size > 0) {
+          <p class="muted small">{{ i18n.t('trips.ownCorrections') }}</p>
+        }
         @if (session.isAdmin()) {
           <p>
             <a routerLink="/vehicles">{{ i18n.t('vehicles.title') }}</a>
@@ -262,7 +266,7 @@ import { tripErrorKey } from '../shared/trip-errors';
                     }
                   }
                 </div>
-                @if (session.isAdmin()) {
+                @if (session.isAdmin() || correctable().has(trip.id)) {
                   <div class="row-actions">
                     @if (editing()?.id === trip.id) {
                       <form class="form" (submit)="correct($event, trip)">
@@ -367,6 +371,7 @@ export class Trips implements OnInit {
   protected readonly to = signal(this.today);
   protected readonly trips = signal<readonly Trip[]>([]);
   protected readonly loaded = signal<TripList | null>(null);
+  protected readonly correctable = computed(() => new Set(this.loaded()?.correctable ?? []));
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly editing = signal<Trip | null>(null);
