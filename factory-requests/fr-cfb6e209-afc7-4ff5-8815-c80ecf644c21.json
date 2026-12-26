@@ -1,0 +1,596 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-cfb6e209-afc7-4ff5-8815-c80ecf644c21",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3169,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-438e919bc0488cc263c498cc",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "startedAt": "2026-12-26T02:43:48Z",
+      "completedAt": "2026-12-26T02:47:29Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-tachograph-regulation-165-2014",
+          "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+        },
+        {
+          "sourceId": "tachograph-royal-decree-2016",
+          "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+        }
+      ],
+      "assigned": [
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0007",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0011",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0012",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0014",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0018",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0019",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001a",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001b",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001c"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0007",
+          "inputSha256": "08a91ab692bccfeb60814e88bb7e5f11fc20dd823cf761fe80cb614c7634530d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Art. 29(4) first sentence is quoted exactly. For a card issued in Belgium, Royal decree of 17 October 2016 art. 32 \u00a7 1 adds a national step: loss or theft is declared to the police and the police certificate is attached to the replacement request. The record only says national procedures need verification.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation (or a linked record) naming RD 17 October 2016 art. 32 \u00a7 1: for loss or theft of a Belgian-issued card, the police certificate accompanies the replacement request.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0af81d151156b3b8cc50725d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f04403be525c3644a10137e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb35fc2bfdd4e111b4f3931b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "08a91ab692bccfeb60814e88bb7e5f11fc20dd823cf761fe80cb614c7634530d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 29(4) verified against the archived 31.12.2024 consolidation; text unmarked (\u25bcB). Separate records cover the 8-working-day issuing deadline (cc0008) and theft/loss reports (cc0006); no duplicate found."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+          "inputSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "Art. 29(5) itself sets only the 15-calendar-day limit (longer if needed to return to the undertaking) and the demonstrable inability to present or use the card. Art. 35(2) is a separate driver obligation that applies whenever the card is damaged, defective, lost or stolen. The condition summary also leaves out part of art. 35(2)(b): at the end of the journey the driver records all other work, availability and rest times since the first printout that the tachograph did not record, and the driver also records the art. 34(5)(b)(ii)-(iv) times on the first printout.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Move the art. 35(2) printout duty into its own obligation record and link it, or complete the condition so that it states art. 35(2)(a) and (b) in full.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0af81d151156b3b8cc50725d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec7c391134630582e6f1f026",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f04403be525c3644a10137e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df2db74d0b8b34e1e274e169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-74dceaf0e2e68304a6702714",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 29(5) and 35(2) verified; quotations exact. No other active record states the art. 29(5) rule or the art. 35(2) printouts."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0011",
+          "inputSha256": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Art. 26(2) opens with 'In dit artikel' (in this article): the definition is formally scoped to art. 26 (issue of the card). The record's action says 'generally means' without that scope, and the deeming rule in the second subparagraph of art. 26(2) (a person with personal and occupational ties in different Member States is deemed resident where the personal ties are, if they return there regularly, a condition that falls away for a fixed-duration assignment) appears only as a limitation. 'kennelijk sterke banden' is closer to 'manifestly strong personal ties' than 'close personal ties'.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that the definition applies for the purposes of art. 26, render the ties as 'manifestly strong personal ties', and add the second-subparagraph deeming rule as a condition or as a linked record.",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-93c49f6942fd4bcef9ac5fa6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88d6af229c06efae5dd03e33",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37ce49504010cb6081c1cbc4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 26(2) first subparagraph verified exactly (185 days per calendar year). No duplicate found."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0012",
+          "inputSha256": "dee0adca0d3754db2aca2af51ff77784366433d7a8c19e4f3ce6b6d75db03c03",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Art. 29(2) sets no deadline for returning the card. Art. 35(1) requires the driver to keep a damaged driver card together with any replacement sheet. For Belgium, RD 17 October 2016 art. 34 \u00a7 4 requires the card data to be downloaded before the card is returned for replacement. The record does not mention these neighbouring rules.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation stating that no return deadline is set, and cite art. 35(1) (keeping a damaged card) and RD 2016 art. 34 \u00a7 4 (download before return) as related rules.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0af81d151156b3b8cc50725d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec7c391134630582e6f1f026",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f04403be525c3644a10137e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a47c1ac003ea0cf438b398c5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "dee0adca0d3754db2aca2af51ff77784366433d7a8c19e4f3ce6b6d75db03c03",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 29(2) first sentence verified exactly. Theft and loss reporting is covered by cc0006; no duplicate found."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0014",
+          "inputSha256": "97eb6b81bc75a776fb7be7ba0b80f5d9e4ae9542dabec847c57a7431d44a4450",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9d59b55bd15f713238df5fbe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37ce49504010cb6081c1cbc4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "97eb6b81bc75a776fb7be7ba0b80f5d9e4ae9542dabec847c57a7431d44a4450",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 27(1) verified exactly. The operative consequences in art. 27(2) are in cc0004, a distinct rule, not a duplicate."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0018",
+          "inputSha256": "562c27fb4684b2f6351e3f0ffd3a3b97d5207981cb280462183132ba54950f6c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81ea1865bb480c5a06a73166",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5dd9dcbd9d05f24e844b3013",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "562c27fb4684b2f6351e3f0ffd3a3b97d5207981cb280462183132ba54950f6c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 32(1) verified exactly; \u25bcB text. Art. 32(3) and (4) are separate records (lk-f9011f22-\u2026b5/b6)."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0019",
+          "inputSha256": "400dc97b92f6bba97de2ea2a56104a386c6038ec03514ae7c2aa8a26e1af6b81",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Art. 33(1), second subparagraph, requires undertakings to 'supply' (verstrekken) only approved-model sheets suitable for the installed equipment. 'use only approved models' wrongly suggests a duty on the undertaking to use the sheets.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace 'use only approved models' with 'supply only record sheets of an approved model suitable for the installed equipment'.",
+              "rootCause": "MISREAD_TEXT",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5dd9dcbd9d05f24e844b3013",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d381903e3d2e080597308407",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "400dc97b92f6bba97de2ea2a56104a386c6038ec03514ae7c2aa8a26e1af6b81",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 33(1) second subparagraph verified exactly. Training and checks (first subparagraph) is in lk-4e72a1b6; no duplicate found."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001a",
+          "inputSha256": "5499ef52340fe5643072fc3439357f6f65d6f901df558e92075e733835e00983",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-5dd9dcbd9d05f24e844b3013",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d381903e3d2e080597308407",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "5499ef52340fe5643072fc3439357f6f65d6f901df558e92075e733835e00983",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 33(1) third subparagraph verified exactly; no duplicate found."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001b",
+          "inputSha256": "3d0f0d5d0712815e1c86c0b6c2421e57a7d9d9ded060655c436ce681fb17547b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d381903e3d2e080597308407",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5dd9dcbd9d05f24e844b3013",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df90a8facb09d087c9dd5b32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ec7c391134630582e6f1f026",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "3d0f0d5d0712815e1c86c0b6c2421e57a7d9d9ded060655c436ce681fb17547b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 34(2) verified exactly; \u25bcB, not changed by M1. It overlaps with art. 27(2) (no defective card, cc0004) but is a distinct rule."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001c",
+          "inputSha256": "f49fc917fe0248cde118c95dc986fb8d0620b05012db0c13ce329f0b2f4accc0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d381903e3d2e080597308407",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5dd9dcbd9d05f24e844b3013",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df90a8facb09d087c9dd5b32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04bc9560e46f9ed37d21638d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-driving-times-regulation-561-2006: archived but not read for this review (art. 2-4 scope and definitions of driver and transport undertaking, art. 13 national derogations); whether a given construction vehicle or journey is in scope stays a limitation of the record",
+            "Regulation (EU) No 165/2014 versions after the archived Dutch consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230 included): not archived; no later amendment of the cited article was verified"
+          ],
+          "attestation": {
+            "propositionSha256": "f49fc917fe0248cde118c95dc986fb8d0620b05012db0c13ce329f0b2f4accc0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds Belgian construction undertakings and their drivers only for vehicles within Regulation 165/2014 art. 3 (vehicles subject to Regulation 561/2006, e.g. own-account goods vehicles not exempted); the record keeps that scope as a limitation.",
+            "blind": true
+          },
+          "notes": "Art. 34(4) first subparagraph verified exactly. The analogue counterpart is cc001d; no duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.7
+        }
+      ],
+      "notes": "Read Regulation 165/2014 (archived NL consolidation 31.12.2024) chapters I, V and VI (arts. 1-4 and 26-37) in full, and Royal decree 17 October 2016 arts. 29-35. No MAJOR or CRITICAL findings."
+    }
+  },
+  "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+  "createdAt": "2026-12-26T02:47:54Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
