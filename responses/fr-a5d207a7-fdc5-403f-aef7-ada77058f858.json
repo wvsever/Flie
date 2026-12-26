@@ -1,0 +1,186 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T04:10:45Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "cd1dc250c8af30fdddedd522540c350d9106d39f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 156035631,
+   "processPeakRssBytes": 1015164928,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 156035057,
+   "waitedChildCpuNanoseconds": 3275000,
+   "waitedChildPeakRssBytes": 1015164928
+  },
+  "runAttempt": "1",
+  "runId": "51894697067",
+  "startedAt": "2026-12-26T04:10:45Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a5d207a7-fdc5-403f-aef7-ada77058f858",
+ "requestSha256": "c410b92be89ca77888362bdd480e5f4f8c82709db9adfcb59efb31c43b733f4c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "79cb7d352b21749bf5aebd358feeea3fe74860afe55e1880a359b5bdd8559133",
+   "digestVersion": "2",
+   "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "mainCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "propositionDigests": {
+    "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3": "46b10388d8296b12fb656b7cf88cb648a39e1344e3a9fb7a4b44a215b9efa94c",
+    "lk-8c6312ab-355e-40c3-839f-f29e2bed2636": "329c7383572336a31643fd5a6cc1a211f4849cfa9217cebe8da4860de50f60a3",
+    "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9": "2fcf6822e0b23ccf9c6ef630e7f74e83d13d51b63409621fa5e9e6a374e48ca1"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "45b3a5ce8206c1eaf322509fc836130f74c8eed1d1050ef42a22e067e08c319a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "aff6f9bb20e20055453cf6546b3906e412ecc7aaaecdffc1f5d65149c722fe61",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aff6f9bb20e2; this record has 46b10388d829",
+      "propositionId": "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "46b10388d8296b12fb656b7cf88cb648a39e1344e3a9fb7a4b44a215b9efa94c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-77bddf82d72443804e719841",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-817127f1b6d13ffc79ccd89e",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3",
+    "valid": true
+   },
+   {
+    "currentDigest": "91e6cdcc1bf2c2139e8b31185da40cc611e32f9588a9f560f6a967af62bf2d7d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 91e6cdcc1bf2; this record has 329c73835723",
+      "propositionId": "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "329c7383572336a31643fd5a6cc1a211f4849cfa9217cebe8da4860de50f60a3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5cfd5955a831fa874906bf0e",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5cfd5955a831fa874906bf0e",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+    "valid": true
+   },
+   {
+    "currentDigest": "ed34b6fed7618a1ba75c5237fc3cae6032d9012774fc6a792c3099dc4c735aa6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ed34b6fed761; this record has 2fcf6822e0b2",
+      "propositionId": "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2fcf6822e0b23ccf9c6ef630e7f74e83d13d51b63409621fa5e9e6a374e48ca1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7e7a58aef811847b5e2bde20",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-554cb1fd2c55719410786eea",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fb3129196997b68653a6d98c",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
