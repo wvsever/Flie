@@ -1,0 +1,1694 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T02:20:29Z",
+  "executorCommit": "39a6e83e67a0faea98cf7b8f1114a4ece98fab16",
+  "requestCommit": "f2efaeef30fcd9502f5f9a70cfbbcd106a41c897",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9855629605,
+   "processPeakRssBytes": 1019244544,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9855629575,
+   "waitedChildCpuNanoseconds": 1594811000,
+   "waitedChildPeakRssBytes": 1019244544
+  },
+  "runAttempt": "1",
+  "runId": "51882996003",
+  "startedAt": "2026-12-26T02:20:16Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-681c3c91-e4e1-4875-a023-2f20e495bb57",
+ "requestSha256": "75e64ed3134b2e59caa8fc058860a631ee270062abcc2e7d9854e9bb560d8ec7",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "7022bd1059e167acc5d2a36f7f99f9a98899d2c9ffeffb5972db3bf28af4fde9",
+   "digestVersion": "2",
+   "executorCommit": "39a6e83e67a0faea98cf7b8f1114a4ece98fab16",
+   "mainCommit": "39a6e83e67a0faea98cf7b8f1114a4ece98fab16",
+   "propositionDigests": {
+    "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2": "f2d323ee49118764826f7bc3f183ff651b3f21913f1e9f6b71ff9290b0cb09de",
+    "lk-8751857c-1324-44b2-ab4f-0d3d19aea378": "db96ea0eed350c8144446927b0f86b76af132a1bd849d388439a00d87a4b0e5f",
+    "lk-8d665199-220d-43fd-bb11-31e554e87cd8": "ddb973ef8528d04452e7b1e5a5d40d6a05e489b424cf02ebd12ea9057fb0d415",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217": "2a41e3fe8728e3030fb976249d2554a2b6a5a4f142ae50147687be3552db9ef8"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "5fbe9cb7ac51ead9843743d03732ae2f9297108b62dd06d104536ee5e6d1859c",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 47d8a3ab1db2; this record has db96ea0eed35",
+      "propositionId": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "db96ea0eed350c8144446927b0f86b76af132a1bd849d388439a00d87a4b0e5f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b6870d6ae7d8452326ccb70",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b670569378bf5169617d2c78",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-56b1af6a0d609d6b5c4022f2",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-46afd83410b5a3d2fc87313c",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-366ffa492b817df8c66ea865",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c14017dfad418b0fa86ae148",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-84b6c25ce6ec732945340123",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9c980ec94c6b85f69c3db011",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20-last-version",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-e184a5b1c8e5234db390731e",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e59",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e60",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e61",
+      "passageId": "p-8737384beab149d8bd673e1c",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e62",
+      "passageId": "p-8737384beab149d8bd673e1c",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e63",
+      "passageId": "p-8737384beab149d8bd673e1c",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e64",
+      "passageId": "p-8737384beab149d8bd673e1c",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e65",
+      "passageId": "p-4bd7238da36d2fdc080c179c",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e66",
+      "passageId": "p-83be7406a5bafaf5da70f3f8",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e67",
+      "passageId": "p-83be7406a5bafaf5da70f3f8",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e68",
+      "passageId": "p-686931ac24f2021a5a9fbb07",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e69",
+      "passageId": "p-1697e59ffd9b2af88223e8f9",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e70",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e71",
+      "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e72",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+    "valid": true
+   },
+   {
+    "currentDigest": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4c22f1617d16; this record has ddb973ef8528",
+      "propositionId": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ddb973ef8528d04452e7b1e5a5d40d6a05e489b424cf02ebd12ea9057fb0d415",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b300ee527a0f6db5ae8b17b9",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-93a40dcfd65f01503833296d",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-3d3c499c64e49a15a3e8d0d0",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-87a40191172b92bfbd487d15",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-542f259396ebc80ab4022127",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-fec7157511f2ca759a3d25ba",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-4cff94df0f62584029a25609",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-781e64e75e9b60e55f455f5c",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-781e64e75e9b60e55f455f5c",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-c89aff7b2fd61f0b81d33df1",
+      "sourceId": "mvp-guidance-heat-pump",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-ea8a47e9bfa7b5c31b0f0cbc",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e55",
+      "passageId": "p-5a8c7078833d5d8bc1947762",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e56",
+      "passageId": "p-5a8c7078833d5d8bc1947762",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e57",
+      "passageId": "p-c1bb121e812a192479522f44",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e58",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "sourceId": "mvp-guidance-outer-wall",
+      "valid": true
+     },
+     {
+      "evidenceId": "e59",
+      "passageId": "p-7d58df3e39354d818e41cebc",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e60",
+      "passageId": "p-f93bc197723d722760ce2cd6",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e61",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e62",
+      "passageId": "p-64acc00a6cb6cabdeb957933",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e63",
+      "passageId": "p-5a70408ba277ba7fcefa3b02",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e64",
+      "passageId": "p-323910925b8c4d43a9782584",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e65",
+      "passageId": "p-7e3376ce720750c15229d546",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e66",
+      "passageId": "p-7d58df3e39354d818e41cebc",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e67",
+      "passageId": "p-8df5cffd76635044c13ceb83",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e68",
+      "passageId": "p-8df5cffd76635044c13ceb83",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e69",
+      "passageId": "p-cd8986e39e69cf8f96d9bad2",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e70",
+      "passageId": "p-c74da19f7d08e35c0cc05983",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e71",
+      "passageId": "p-45779266db614dbeccc59c88",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e72",
+      "passageId": "p-7663b6b1b853ccb496f6e27b",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e73",
+      "passageId": "p-f93bc197723d722760ce2cd6",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e74",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e75",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e76",
+      "passageId": "p-513ce14a605cc44ec0284e2d",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e77",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e78",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e79",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e80",
+      "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e81",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e82",
+      "passageId": "p-80f5a5893488f50f5bd450a2",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e83",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e84",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e85",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e86",
+      "passageId": "p-a036445ffee946cadd2507e3",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e87",
+      "passageId": "p-8df5cffd76635044c13ceb83",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e88",
+      "passageId": "p-80f5a5893488f50f5bd450a2",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e89",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e90",
+      "passageId": "p-b51dce9c47e1c882511a81b6",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e91",
+      "passageId": "p-4450aeb3965c931ea249e7d5",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e92",
+      "passageId": "p-37402126d82b6829ca13f4fc",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e93",
+      "passageId": "p-46afd83410b5a3d2fc87313c",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e94",
+      "passageId": "p-366ffa492b817df8c66ea865",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e95",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e96",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e97",
+      "passageId": "p-b670569378bf5169617d2c78",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e98",
+      "passageId": "p-ee0484c0498aadce75e02a4a",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e99",
+      "passageId": "p-ee0484c0498aadce75e02a4a",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+    "valid": true
+   },
+   {
+    "currentDigest": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 39fcf7ade2fa; this record has f2d323ee4911",
+      "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f2d323ee49118764826f7bc3f183ff651b3f21913f1e9f6b71ff9290b0cb09de",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5ab7db4e0789ee47e0ddde69",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9cfea8d849d31da31e8a450b",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-617bd647639864e56b3e205a",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-80f5a5893488f50f5bd450a2",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-64acc00a6cb6cabdeb957933",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5a8c7078833d5d8bc1947762",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5a8c7078833d5d8bc1947762",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c1bb121e812a192479522f44",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "sourceId": "mvp-guidance-outer-wall",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-7d58df3e39354d818e41cebc",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f93bc197723d722760ce2cd6",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-5a70408ba277ba7fcefa3b02",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-323910925b8c4d43a9782584",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-7e3376ce720750c15229d546",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-7d58df3e39354d818e41cebc",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-8df5cffd76635044c13ceb83",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-8df5cffd76635044c13ceb83",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-cd8986e39e69cf8f96d9bad2",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-c74da19f7d08e35c0cc05983",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-45779266db614dbeccc59c88",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-7663b6b1b853ccb496f6e27b",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-f93bc197723d722760ce2cd6",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-513ce14a605cc44ec0284e2d",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+    "valid": true
+   },
+   {
+    "currentDigest": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c1708b2467ee; this record has 2a41e3fe8728",
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2a41e3fe8728e3030fb976249d2554a2b6a5a4f142ae50147687be3552db9ef8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8c948d8513502838dffde146",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8c948d8513502838dffde146",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8c948d8513502838dffde146",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e91",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-77222a28c81c9cf7420abd61",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-1459c0367d2506cff31218ce",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-f207a6a863ab948fe1dcd86f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-9bce90d1d83e76fdcab6ad29",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-e9aeaad294d0285faeac63b4",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-9cfea8d849d31da31e8a450b",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e92",
+      "passageId": "p-648b5d0470274538d4c83dad",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e93",
+      "passageId": "p-1dead1df2975673193cba4d0",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e94",
+      "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e95",
+      "passageId": "p-0022a405b68319ea46e11655",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e96",
+      "passageId": "p-2a6a4f4d9a382749bbaf7847",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e97",
+      "passageId": "p-77222a28c81c9cf7420abd61",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e98",
+      "passageId": "p-77222a28c81c9cf7420abd61",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e99",
+      "passageId": "p-d7afa8c9e794645a045f69bf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e100",
+      "passageId": "p-323910925b8c4d43a9782584",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e101",
+      "passageId": "p-45779266db614dbeccc59c88",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e102",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e103",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e104",
+      "passageId": "p-5a8c7078833d5d8bc1947762",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e105",
+      "passageId": "p-5a8c7078833d5d8bc1947762",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e106",
+      "passageId": "p-c1bb121e812a192479522f44",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e107",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "sourceId": "mvp-guidance-outer-wall",
+      "valid": true
+     },
+     {
+      "evidenceId": "e108",
+      "passageId": "p-7d58df3e39354d818e41cebc",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e109",
+      "passageId": "p-f93bc197723d722760ce2cd6",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e110",
+      "passageId": "p-46afd83410b5a3d2fc87313c",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e111",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e112",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e113",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e114",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
