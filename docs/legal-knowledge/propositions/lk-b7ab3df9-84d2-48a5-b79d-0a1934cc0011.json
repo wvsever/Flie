@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0011",
   "kind": "definition",
   "title": "Ordinary residence for driver card",
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In dit artikel wordt onder „gewone verblijfplaats” verstaan, de plaats waar een natuurlijke persoon gewoonlijk, dat wil zeggen ten minste 185 dagen per kalenderjaar, verblijft omdat hij daar persoonlijk en beroepsmatig mee verbonden is, of omdat hij er niet beroepsmatig mee verbonden is, doch wel in persoonlijk opzicht kennelijk sterke banden mee heeft."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-93c49f6942fd4bcef9ac5fa6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De gewone verblijfplaats van een natuurlijke persoon die beroepsmatig verbonden is met een andere plaats dan die waar hij in persoonlijk opzicht mee verbonden is en die dientengevolge afwisselend in twee of meer lidstaten verblijft, wordt geacht de plaats te zijn waarmee hij in persoonlijk opzicht verbonden is, op voorwaarde dat hij er regelmatig terugkeert. Deze laatste voorwaarde vervalt ingeval de betrokkene in een lidstaat verblijft om een opdracht van bepaalde duur te vervullen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-667c3011a2b3a46e4605904e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is, onder voorbehoud van de in artikel 46 bedoelde overgangsmaatregelen, van toepassing met ingang van 2 maart 2016."
     }
   ],
   "actor": {
@@ -22,26 +42,36 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Ordinary residence generally means the place where the person normally lives for at least 185 days per calendar year because of personal and occupational ties, or close personal ties where occupational ties are absent.",
+    "text": "Ordinary residence means the place where a person usually lives, that is at least 185 days per calendar year, because of personal and occupational ties or, for a person without occupational ties there, because of clearly close personal ties.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "A person whose occupational ties are in a different place from their personal ties, and who therefore lives alternately in two or more Member States, is deemed to reside at the place of the personal ties, provided that they return there regularly. That last condition falls away if the person stays in a Member State to carry out an assignment of fixed duration.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Archived Dutch consolidation of 31 December 2024. Verify current law, Regulation 561/2006 scope, national procedures, derogations and cross-references; does not establish a specific construction journey is in scope.",
-    "Article 26(2) also contains a special rule for people whose personal and professional ties are in different places; read the following paragraph.",
-    "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions."
+    "Read in the archived Dutch consolidation of Regulation (EU) No 165/2014 of 31 December 2024, which is not the authentic text; later amendments are not archived and were not read. The English wording is a translation.",
+    "Art. 26(2) gives this meaning for Article 26 (issue of the card). Arts. 28 and 29 use the same term without their own definition. Art. 26(4), on a temporary card for a driver without ordinary residence in a Member State or AETR state, is not stated here.",
+    "Research proposition, not validated. Empty arrays do not establish absence of other conditions or exceptions.",
+    "LR7 improvement 2026-12-26: special rule for people with ties in different Member States added; dated."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
-    "propositionSha256": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 26(2) of Regulation 165/2014 was read in full; the quoted definition is exact and the special rule for split personal and work ties is flagged in the limitations. It tells a company where its drivers apply for a driver card."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2016-03-02",
+      "evidenceIds": ["e3"],
+      "note": "Art. 48 of Regulation (EU) No 165/2014 makes the Regulation apply from 2 March 2016, subject to the transitional measures of Art. 46. The consolidation marks Art. 26(2) as original text (▼B). An earlier regulation, (EEC) No 3821/85, may have held a similar rule before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; changes after the consolidation of 31 December 2024 not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }

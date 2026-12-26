@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { hoursLabel } from '../shared/absences';
+import { crewNotice, CrewPicker, recordForEach } from '../shared/crew';
 import { holdFocus } from '../shared/focus';
 import {
   approvedNote,
@@ -74,7 +75,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-supplement-hours',
-  imports: [RouterLink, AgreementLinks],
+  imports: [RouterLink, AgreementLinks, CrewPicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -201,6 +202,12 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 i18n.t('payRecords.timeHint')
               }}</span>
             </div>
+            <flie-crew-picker
+              [workers]="active()"
+              [first]="workerId()"
+              [hint]="i18n.t('payRecords.crewHint')"
+              (crewChange)="crew.set($event)"
+            />
             <button type="submit" class="btn btn-primary" [disabled]="busy()">
               {{ i18n.t('wageCategories.add') }}
             </button>
@@ -294,6 +301,8 @@ export class SupplementHoursPage implements OnInit {
   protected readonly today = signal('');
   protected readonly month = signal('');
   protected readonly workerId = signal('');
+  /** The others of a crew, by id; the person chosen above may be among them. */
+  protected readonly crew = signal<ReadonlySet<string>>(new Set());
   protected readonly date = signal('');
   protected readonly kind = signal('');
   protected readonly caseNo = signal(0);
@@ -424,20 +433,34 @@ export class SupplementHoursPage implements OnInit {
       caseNo: this.caseNo(),
       minutes,
     };
-    // The day, work and time stay, so the next person of the same crew takes one choice.
-    await this.run(value.date.slice(0, 7), async () => {
-      await this.api.send('POST', '/payroll/supplement-hours', value);
-      return this.i18n.t('wageCategories.added', {
-        name: worker.displayName,
-        value: this.dated(value),
-      });
-    });
+    const crew = [
+      worker,
+      ...this.active().filter((one) => one.id !== worker.id && this.crew().has(one.id)),
+    ];
+    // Everything typed stays, so the next day or person takes one change.
+    await this.run(value.date.slice(0, 7), async () =>
+      crewNotice(
+        this.i18n,
+        await recordForEach(crew, 'kind-taken', ({ id }) =>
+          this.api.send('POST', '/payroll/supplement-hours', {
+            ...value,
+            id: crypto.randomUUID(),
+            workerId: id,
+          }),
+        ),
+        this.dated(value),
+        (error) => this.i18n.t(this.errorKey(error)),
+      ),
+    );
   }
 
   protected async remove(name: string, value: SupplementHours): Promise<void> {
     await this.run(this.month(), async () => {
       await this.api.send('DELETE', `/payroll/supplement-hours/${value.id}`);
-      return this.i18n.t('wageCategories.removed', { name, value: this.dated(value) });
+      return {
+        text: this.i18n.t('wageCategories.removed', { name, value: this.dated(value) }),
+        error: false,
+      };
     });
   }
 
@@ -464,11 +487,14 @@ export class SupplementHoursPage implements OnInit {
     return this.names().get(workerId) ?? this.i18n.t('wageCategories.unknownWorker');
   }
 
-  private async run(month: string, action: () => Promise<string>): Promise<void> {
+  private async run(
+    month: string,
+    action: () => Promise<{ text: string; error: boolean }>,
+  ): Promise<void> {
     const restore = holdFocus(() => document.getElementById('supplement-hours-notice'));
     this.busy.set(true);
     try {
-      this.notice.set({ text: await action(), error: false });
+      this.notice.set(await action());
     } catch (error: unknown) {
       this.fail(error);
     } finally {
@@ -478,9 +504,12 @@ export class SupplementHoursPage implements OnInit {
     restore();
   }
 
+  private errorKey(error: unknown): MessageKey {
+    if (!(error instanceof ApiError)) return 'error.generic';
+    return REFUSALS[error.reason ?? ''] ?? error.messageKey();
+  }
+
   private fail(error: unknown): void {
-    let key: MessageKey = 'error.generic';
-    if (error instanceof ApiError) key = REFUSALS[error.reason ?? ''] ?? error.messageKey();
-    this.notice.set({ text: this.i18n.t(key), error: true });
+    this.notice.set({ text: this.i18n.t(this.errorKey(error)), error: true });
   }
 }

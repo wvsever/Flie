@@ -14,12 +14,14 @@ import {
   premiumEntries,
   premiumNotes,
   PREMIUM_RULES_VERSION,
+  quotedGaps,
   siteOf,
   type ChoiceField,
   type PremiumContent,
   type PremiumEntry,
   type PremiumField,
   type PremiumForm,
+  type PremiumLine,
   type PremiumNote,
   type PremiumSection,
   type PremiumSheet,
@@ -63,6 +65,22 @@ function groupText(i18n: I18n, groups: readonly (readonly PremiumField[])[]): st
       group.map((field) => i18n.t(`premium.field.${field}`)).join(` ${i18n.t('premium.or')} `),
     )
     .join('; ');
+}
+
+/** What a quotation line's premium facts still lack, one sentence each (ADR 0166). */
+export function quotedGapTexts(i18n: I18n, line: PremiumLine, squareMetres: boolean): string[] {
+  const { groups, limits } = quotedGaps(line, squareMetres);
+  return [
+    ...(groups.length === 0
+      ? []
+      : [i18n.t('quotes.premium.open', { fields: groupText(i18n, groups) })]),
+    ...limits.map(({ field, min, max }) =>
+      i18n.t(min === undefined ? 'quotes.premium.high' : 'quotes.premium.low', {
+        field: i18n.t(`premium.field.${field}`),
+        limit: decimalText(i18n, String(min ?? max ?? 0)),
+      }),
+    ),
+  ];
 }
 
 export function noteText(i18n: I18n, note: PremiumNote): string {

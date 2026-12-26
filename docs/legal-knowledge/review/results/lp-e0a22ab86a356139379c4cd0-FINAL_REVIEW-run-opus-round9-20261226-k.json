@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e0a22ab86a356139379c4cd0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-k",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2eeb160028cac7a4d3e7250df35ac8558fea603f",
+  "startedAt": "2026-12-26T05:58:08Z",
+  "completedAt": "2026-12-26T05:58:54Z",
+  "assigned": [
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-cbb03225-601b-494d-9d84-41969acb02c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "aff0ecdc3598cd08e3dbebae7eb197e4454f2a31c4f89b618958966026a63534",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action makes the contractor keep the findings document consultable on site. Art. 5, fourth paragraph, only says in the passive that the document is consultable there at all times, and the record's own limitation says that the text does not name who keeps it available. The title is neutral and correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write in the action: \"signs the on-site findings document drawn up by the transporter, which must be consultable on site at all times\".",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French and German texts and the authentic Gazette text of the royal decree of 22 April 2019 (not archived)",
+        "Any amendment after the archived consolidation of 9 May 2019 (not archived)",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "aff0ecdc3598cd08e3dbebae7eb197e4454f2a31c4f89b618958966026a63534",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1, 1° and 4° cover any contractor whose building, demolition, earthworks over 50 cm deep, drilling or piling can harm transport installations, so a construction company working in a protected zone is covered unless its client falls under chapter III.",
+        "blind": true
+      },
+      "notes": "Arts. 1 to 6/4 read in the archived consolidation. Scope against chapter III, the urgent repair exception, the limited waiver, the 15 m zone and the 1 July 2019 date agree with the text. Not triggered: works outside the protected zone, or works for a recognised utility operator (arts. 6/2 to 6/4)."
+    },
+    {
+      "propositionId": "lk-cbb03225-601b-494d-9d84-41969acb02c5",
+      "inputSha256": "baef04b8463455e9818cb8d9478e4430cc6ad26867ddc08cf112fc72dd008dd6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record says that urgent repair works are \"not defined in the cited passage\" and gives no criterion. The same decree defines the term in art. 1, 10° (passage p-e306bcb22b1291ec6570a257): any intervention in response to an incident that endangers the safety of persons or goods, or to maintain the public service, with examples (a leak in a water or gas pipe, interruption of a network, an electrical incident, the imminent risk of an incident on a cable or pipe, subsidence of the road). This definition decides who may use the exception to the bar in art. 5. Without it a reader takes the trigger to be undefined and may start ordinary hurried repairs under art. 5/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from art. 1, 10° (\"elke interventie als reactie op een incident dat de veiligheid van personen of goederen in het gedrang brengt, of voor het behoud van de openbare dienstverlening\") and a condition that states this definition and its non-exhaustive examples. Delete the sentence \"What counts as urgent repair works is not defined in the cited passage\" and keep the second sentence of that limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents mechanical removal of up to 25 cm as generally allowed. The text allows it only where manual work is not possible and following the instructions the transporter gave beforehand; the condition in the body is correct. Art. 1, 11° also defines manual work (no tools driven by an external energy source; a suction excavator with a soft head counts as manual), which the record does not mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Title: \"where manual work is not possible, mechanical means may remove a top layer of at most 25 cm under the transporter's prior instructions, unless the transporter allows more\". Add the art. 1, 11° definition to the related condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-608832f4-cb9a-47e7-88b2-d4505472b646": "aff0ecdc3598cd08e3dbebae7eb197e4454f2a31c4f89b618958966026a63534"
+      },
+      "unreadSources": [
+        "French and German texts and the authentic Gazette text of the royal decree of 22 April 2019 (not archived)",
+        "Any amendment after the archived consolidation of 9 May 2019 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "baef04b8463455e9818cb8d9478e4430cc6ad26867ddc08cf112fc72dd008dd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5/1 addresses the contractor or the client directly, so a construction company doing urgent repairs within a protected zone is covered when its client does not fall under chapter III; art. 6/4 applies otherwise.",
+        "blind": true
+      },
+      "notes": "Art. 5/1 read with arts. 1, 2, 5, 6 and 6/4. Actors, the telephone notice, the twenty-four hour confirmation (eight days only under art. 6/4), the 25 cm limit, the stop and the joint staking out agree with the text. The steps belong to one procedure, so no split is asked. Not triggered: a planned repair without an incident as meant in art. 1, 10°."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.7,
+      "detail": "run once by the orchestrator at 2eeb160028cac7a4d3e7250df35ac8558fea603f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 12.2,
+      "detail": "run once by the orchestrator at 2eeb160028cac7a4d3e7250df35ac8558fea603f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

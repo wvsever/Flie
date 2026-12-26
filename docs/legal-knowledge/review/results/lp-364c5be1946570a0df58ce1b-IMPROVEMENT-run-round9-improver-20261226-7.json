@@ -1,0 +1,835 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-364c5be1946570a0df58ce1b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-7",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "94d6753e934d94316f470f6d364d0adedbbc5323",
+  "startedAt": "2026-12-26T05:52:00Z",
+  "completedAt": "2026-12-26T05:52:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "ores-gas-meter-location-g02",
+      "sourceSha256": "74cee3a4b91233240e86358ad7a0770135aff46b975ac5aa99069d5e8c14fa8c"
+    },
+    {
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874"
+    },
+    {
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "sourceSha256": "e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf"
+    },
+    {
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca"
+    },
+    {
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005-fr",
+      "sourceSha256": "8eaa76e5382ba08eb6bd0313f96add6c8393dadac6492528a8c248766091d20f"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558",
+    "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
+    "lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380",
+    "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+    "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+    "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
+    "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
+    "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+    "lk-73f26f21-e7e8-4d39-b795-82b525c9b610",
+    "lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d",
+    "lk-c9fd8c4d-96a9-4839-bd58-6a246e793643",
+    "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+    "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
+    "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1",
+    "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+    "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558",
+      "inputSha256": "1e65162870c9be5546e1c5cd2bb3f65c3dfa0d51c41ac8950fdcfc033b4031a9",
+      "outputSha256": "ab82bcf692437f367cb9c61f92f4c98738b42a4dc7a58bf5aebc1b75dc98f497",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The record presents the ban on interconnecting installations on separate connections as absolute. The binding R.T. Gaz, which section III.c.4 leaves unaffected and which prevails under section II of the same regulation, art. 58, forbids it only without the prior written agreement of the GRD ('si ce n'est avec l'accord écrit préalable du GRD'). The record itself says the R.T. Gaz prevails in a conflict, but neither names art. 58 nor its derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception, with a quotation from R.T. Gaz art. 58 (walloon-gas-distribution-technical-regulation-2007): 'Under the binding R.T. Gaz art. 58, installations fed by separate connections may be connected to each other with the prior written agreement of the GRD.' Adapt the title accordingly ('may not be interconnected; the binding R.T. Gaz art. 58 allows it with the GRD's prior written agreement').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception of R.T. Gaz art. 58 and the consultation of art. 56, § 3 added.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-h f2] For installations that disturb the network, R.T. Gaz art. 56, § 3 requires the GRD to consult the URD on the strictly necessary changes and the periods; the record states only that the GRD sets requirements and deadlines.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition citing R.T. Gaz art. 56, § 3 (consultation; only strictly necessary changes).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception of R.T. Gaz art. 58 and the consultation of art. 56, § 3 added.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-897e1d06ef435e5357b60362",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd01eb1b05553e1f3ac72fe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
+      "inputSha256": "ce3bfd390291b39157ea9bb096f4dc177a9d1e5fcb83b4fbf8c28e16e0a2e42f",
+      "outputSha256": "de856bc6d3be160b19a1c2bfc60ea7192588223fa2d1ca92f2cb37eddf6cdca3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The improvement note says that the repeal of the 1971 royal decree in Flanders was added, but no limitation in this record states it, and the source limitation still presents art. 48 of that decree as the frame. The archived Flemish decree of 29 May 2026 (in force 26 July 2026) repeals the 1971 decree (art. 77). Its art. 72 leaves the conditions for opening a meter of a new or partly new installation, and for reopening after a leak, works or another intervention, to special technical provisions (art. 75, 11°). Those are exactly the subjects of the thresholds recorded here for the whole of Belgium.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e11", "e12"],
+          "proposedCorrection": "Add the limitation used in the sibling records and extend it: 'The document rests on art. 48 of the royal decree of 28 June 1971, repealed in Flanders by art. 77 of the Flemish Government decree of 29 May 2026 (in force 26 July 2026). Art. 72 of the new decree leaves the conditions for opening and reopening a meter to special technical provisions; whether these keep the G6/02 leak limits was not checked.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The repeal of the 1971 royal decree in Flanders now stated; the previous change named it but did not add it.",
+          "resolutionEvidence": [
+            "p-04c73b56961cd00a279b1ae2",
+            "p-be88ce99dafee85cbc7f0da5",
+            "p-2a5d222d6901ef7fc57122b1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04c73b56961cd00a279b1ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be88ce99dafee85cbc7f0da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5d222d6901ef7fc57122b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71634a99c6cda591ab3512ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380",
+      "inputSha256": "4c5ea21d76cd5d86a2539a843ee974df4e23db16d5bb2faf5d44d4cee4d8682c",
+      "outputSha256": "3e6964318c812f78a9b4ecf6955c4ab5876d9c5a111a526e5ad0ad89b76c81cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The record says § 6.4 is phrased as an expectation and not as a duty. That holds only for the Dutch edition. The French edition of the same version 04/2005, archived as synergrid-g6-02-gas-non-conformity-2005-fr, says the finder 'a comme devoir de signaler cette infraction au GRD' and, in immediate danger, 'doit prendre les dispositions nécessaires' and inform the GRD at once. For a Belgium-wide record on what an installer must do, the modality is the central claim, and the two editions conflict. The French text also names only the GRD, not the end user, as the person to inform.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add evidence from the French edition § 6.4 and state both: 'is expected (Dutch edition) or has a duty (French edition) to report...; in immediate danger informs the network operator and, in the Dutch edition, also the end user at once'. Replace the limitation by one saying that the two editions differ in modality and recipients, that neither is law, and that the difference is not reconciled.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The French edition read and its different wording stated.",
+          "resolutionEvidence": ["e9", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-h f2] The heading of § 6.4 limits it to persons who do not act on behalf of the network operator; the record says 'anyone', although the operator's agent follows §§ 6.1-6.2 instead.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Actor: 'Anyone not acting for the network operator who finds ...'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The French edition read and its different wording stated.",
+          "resolutionEvidence": ["e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d81896e12bf4d8bfea7f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626a684e32273016ac7bf252",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+      "inputSha256": "46967cb45985de2caa0b479a354eaf6eb6438050bfa00a1d3d8723b86f97e40c",
+      "outputSha256": "6097a4e7b4e194e893f68fbfcfbbdc463d3f4b35c8000919f56063d2421229c2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The record gives only the operator rule. The binding R.T. Gaz has its own rules on the same subject, not mentioned: art. 10, § 2 (the URD tells the GRD immediately of any change to its installations that requires earlier information to be adapted) and art. 103 (the GRD may impose a connection request and modify the connection where major changes occur in the offtake profile or installations functionally part of the network are adapted).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation or condition naming R.T. Gaz art. 10, § 2 and art. 103 as the binding counterparts, with their narrower trigger ('modifications majeures').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The binding rules of R.T. Gaz arts. 10 and 103 added.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1477f30d22ccc14c50cab5a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a744600f7d05cd998042faa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28d8f3dedce10c2ec689fd0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f86c2c5b027451d99f680926",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+      "inputSha256": "960ac4102d6d483f0a861eab1f936463c7c1aa2831e41131c96cd6043637f881",
+      "outputSha256": "3bbc88eefa0d1e825d3217babdd7e0875d5ad5419683b54ca3510cceffcff1ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The 15-day payment deadline is used without its starting point or scope. Section IX.c (cited passage p-2b1a42446c288b18d374092c) says that invoices other than the connection invoice are payable within 15 days of receipt, with the operator's account credited in that period; connection costs are normally paid before the works (or before commissioning).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "State: 'within 15 days of receipt, for invoices other than the one for the connection itself (section IX.c)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The start and scope of the 15-day payment period added.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f78d698e2e965780998131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26a90002650e434b19cfd856",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
+      "inputSha256": "2c332474749b185514d24036f7f8f7f510293ffb06cc11f7c86cf1082d663456",
+      "outputSha256": "506c928bab7817af992c5c1a157d5e921af352e05b79c2c42bb7d8c5b0319268",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The prohibition is addressed to everyone but the GRD ('Le GRD peut seul...'), so the network user itself is covered too; the actor names only installers and others acting for the URD.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Actor: 'Anyone other than the GRD (for the meter: or its agent), in particular the URD, installers and others acting for it.'",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The addressees and the possible derogation in the connection contract added.",
+          "resolutionEvidence": ["e12"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-h f2] The cited passage p-45609e31677f25db33cc06f2 also says that specific operating agreements may be laid down in particular connection conditions; R.T. Gaz art. 55, § 3 likewise lets the connection contract contain derogating provisions. The record omits this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add: 'Particular connection conditions may contain specific operating agreements (VIII.a; see also R.T. Gaz art. 55, § 3).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The addressees and the possible derogation in the connection contract added.",
+          "resolutionEvidence": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4276deaaa47d68c54e39d02e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45609e31677f25db33cc06f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da55b381e591320d46b5d46b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
+      "inputSha256": "8b17ff85b187c776d266159d899ed802c870eb25d15f61d3dfb24edc630ecee0",
+      "outputSha256": "b249b0427654630141201468e1717a40839875e5c1f9e12b033752474e6152f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The same safety paragraph (passage p-c5da4925239df7309a251fef) also requires materials that can easily cause sparks or feed a fire to be kept away from the meter; the record leaves this out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add: 'materials that can easily cause sparks or feed a fire are also kept away (no distance stated)'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The rule on materials that cause sparks or feed a fire added.",
+          "resolutionEvidence": ["e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5da4925239df7309a251fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d1e49c4e937c5a3093eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+      "inputSha256": "5780f863413be6f64a203ab3e2e5b671991a98991a7ce98cadd787a30cb3c214",
+      "outputSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The first entry under exceptions is a prohibition (storage within 2 m; shared space with a boiler, transformer, compressor, fridge or freezer), not a derogation from the action. A reader or tool that treats exceptions as relief would misread it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Move this entry to conditions, as was done in the sister record on sheet G-02.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The prohibitions moved to the conditions.",
+          "resolutionEvidence": [
+            "p-bee87e466dc14756a786af95",
+            "p-be827efa44a5df5c853cedc6",
+            "p-a20c0c94d6f8a565594134e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-73f26f21-e7e8-4d39-b795-82b525c9b610",
+      "inputSha256": "588ae2a188ac5f4313f55249303b145d2941dee22e003575b89d6f3cd0379e55",
+      "outputSha256": "97c9e5ed2ffb529483839aca72e903238af5e978a93c0860228e61ff03566c80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] The Flanders note says art. 72 of the decree of 29 May 2026 holds the conformity certificate, but not that it changes the person: there the distribution network user, not the installer, submits the certificate to the operator before a new or partly new installation is put into service.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Extend the limitation: 'under art. 72 the distribution network user, not the installer, submits the certificate to the operator'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Who submits the certificate in Flanders added.",
+          "resolutionEvidence": [
+            "p-4462ad511af91de7850f27a5",
+            "p-9f4039d044ce83b72872e5d2",
+            "p-eacf5d5bd19ccc041968e7ec"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4462ad511af91de7850f27a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4039d044ce83b72872e5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eacf5d5bd19ccc041968e7ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d",
+      "inputSha256": "7e52fd3e697e22ad0f9aece16a4ada2ee23d0f575f307b5281caa1589d31c5be",
+      "outputSha256": "9b45c644298fbe06d9493f23563b4b7c9e301218e5f10b0a182d2864874b5617",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-opus-round9-20261226-h f1] For a level 2 defect of an appliance, air supply or flue the passage also orders that the meter valve is not closed and that a 'GEVAAR' sticker or card is put on the appliance; the record names the marking only for level 1 and does not say that the meter valve stays open.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to the level 2 condition: 'the meter valve is not closed and the appliance is marked GEVAAR'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The open meter valve and the marking at level 2 added.",
+          "resolutionEvidence": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3613b00fa08e0194093fc2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58af830fe038bdae778e2a8a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c9fd8c4d-96a9-4839-bd58-6a246e793643",
+      "inputSha256": "d1b1aee47da1061e84933c1c7fd8e88068159123bd637b7364ddbd3c93e7bdd1",
+      "outputSha256": "9c806991821fb47e03150ff6866f2492656c21b1f18fda1bb7c5c40d88554cd7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-i f1] Art. 69 of the same decree holds a second certificate duty: after a gas smell report or incident, supply is restored only if, following renewal of the installation, a fire, an explosion or a shut-off ordered by the emergency services, the network user has and submits a conformity certificate for the parts renewed or affected. The record does not mention it, and it has no link to the scope record of the decree, unlike the records on arts. 14 and 33.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming the certificate of art. 69, and a DEPENDS_ON relationship to lk-3815d626-9f17-492c-8b30-f806dd52f618.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The definition of the network user, art. 69 and the scope record added.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-i f2] 'Normally the owner or occupant of the building' is not in the quoted text. Art. 2, 13° defines the distribution network user as the network user of the Energy Decree who injects gas into or takes gas from a distribution network.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Word the actor by the definition of art. 2, 13° (p-63b97ce200a8237d7528ffbd) and mark the owner or occupant as an example that is inferred.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The definition of the network user, art. 69 and the scope record added.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round9-20261226-i f3] The note says the quotations avoid degree signs because the extraction replaced them, but e3 quotes '1°' and the archived page holds no replaced characters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Delete the sentence on U+FFFD.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The definition of the network user, art. 69 and the scope record added.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b13646de338eab8b82ed33c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63b97ce200a8237d7528ffbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+      "inputSha256": "c35ce27d3df3f78ff0ca11ae13fe1c152438b1bb93c230d4e4ccf7939793bc33",
+      "outputSha256": "9564513b7b710b8a5a695307918b56f37d0edf6721b7beb04bad5a96a78c630e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-i f1] Art. 15, second and third paragraphs, attach conditions to two of the deviations: additional measures from the special technical provisions in the technical or economic case, and return of the service pipe to the art. 14 depth as close to the wall entry as possible. The record gives them only in a limitation, for the reason that the sentences contain replaced characters. That reason no longer holds: the passage shows them intact.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e11", "e12"],
+          "proposedCorrection": "Add both conditions to the exception with quotations from p-5de30bf068699ea96e66a910, and delete the notes on replaced characters.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The conditions attached to the deviations of art. 15 quoted.",
+          "resolutionEvidence": ["e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a718193bf9291b4549621cc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d4db045e2f51231c3d332d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bff387588df5961ecfb7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de30bf068699ea96e66a910",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b18340795e56ad625a163684",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d",
+      "inputSha256": "b2985f6098f9548c8a72a4db90b7de690eef3bac3b03afadc07b69292b25dee6",
+      "outputSha256": "4acd50d5645ba017c7d3bf1af29cc3a2ed0df57943b50da7045d390cdd8788b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round9-20261226-i f1] The note says the extraction replaced degree and section signs with U+FFFD. The passages now show these signs correctly and the archived HTML holds no U+FFFD.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Delete that sentence at the next edit.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. An outdated remark on replaced characters removed.",
+          "resolutionEvidence": [
+            "p-214bc29bacd39da90b1cfae4",
+            "p-a3bff387588df5961ecfb7b0",
+            "p-42ee725443127d536fc8cda7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-214bc29bacd39da90b1cfae4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bff387588df5961ecfb7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ee725443127d536fc8cda7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1",
+      "inputSha256": "a2e037f5edd6e198e6e20f873089011cd54d16b97588d630f6dec643581a68a0",
+      "outputSha256": "d4e4c16f3b31381a9af9f398946e41466480b924163093b3d1c21ce2c426028a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-opus-round9-20261226-i f1] Art. 85 § 1 of the new Code (passage p-bfbcceeb26912ed24f025c9f) deems the road signs of the 1975 regulation, which include road markings (art. 56), to keep the same meaning as the corresponding signs of the Code until 1 January 2045. The record states only the end of the 1975 rule, so a reader could conclude that orange markings already in place lose their meaning on 1 June 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add to the timing: after 1 June 2027 markings of the 1975 regulation are deemed until 1 January 2045 to have the same meaning as the corresponding markings of the Code (art. 85 § 1); whether new orange markings may still be placed then is not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule of art. 85, § 1 added.",
+          "resolutionEvidence": ["e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round9-20261226-i f2] The note says that of the 1975 regulation only arts. 2.2, 73.1 and 78 were read, while e15 quotes art. 73.4 and the title rests on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Name arts. 73.1 to 73.4 as read.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule of art. 85, § 1 added.",
+          "resolutionEvidence": ["e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-174e657f5f5b2d1a65501433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186b5b51ba86cadcc7612ea6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfbcceeb26912ed24f025c9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+      "inputSha256": "1061fc0e09264ee0e00472f506b7d046283c58a93170a2b9349e1097126adabe",
+      "outputSha256": "ecdaedf1146183a389606a39136c229c55b8ae31534fb6704d0c46bed1c56215",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-opus-round9-20261226-i f1] The title and the action state the C3 disc or the red light as equipment. The only quotation on the disc is the explanatory report (e10), and no quotation covers the red light. The rule itself is in art. 5 § 3, 1°, in the cited passage p-c34b042a516085d211394907.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e10"],
+          "proposedCorrection": "Add the quotation of art. 5 § 3, 1° on the disc, its model and the red light, and cite it for the title and the action.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The rule on the disc and the red light quoted from art. 5, § 3 itself.",
+          "resolutionEvidence": ["e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c34b042a516085d211394907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-625220546926f686841918c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-179d4bbb17da0e07f23a2add",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-983e1c4129ba1de1cc6c6be4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc",
+      "inputSha256": "87cd83d78f62866017f9b4006f80c35326f98c13ac7d6fc106747c79e6e00639",
+      "outputSha256": "938b016c3f18262618374c578f8650a95f13611b6ee8d2c843ed37ae73a1c131",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-opus-round9-20261226-i f1] The first sentence ('The two cases of § 1 are listed as 1° and 2° without a connecting word ...') is about art. 46 of the new Code, left over from the record that was split. This record states the 1975 text, which itself links the two cases with 'of', so the note casts doubt where there is none. The reference to '§ 2' has the same origin.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Delete that sentence and refer to art. 32.2 and 32.3 of the 1975 regulation instead of § 2.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. A remark on the new Code removed and the compulsory lights quoted.",
+          "resolutionEvidence": ["e17", "e18"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-i f2] The condition that the lights are compulsory for tow trucks, tractors and some other vehicles cites e12, which holds only the restriction on use.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add a quotation from art. 32.2, second and fourth paragraphs, or art. 32.3 in p-e203cc77dc0cc85c61220747.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. A remark on the new Code removed and the compulsory lights quoted.",
+          "resolutionEvidence": ["e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e203cc77dc0cc85c61220747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

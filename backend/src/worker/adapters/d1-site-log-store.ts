@@ -390,6 +390,18 @@ export const d1SignStores = (
         .first<LogLinks>(),
     remove: (id, actorId, at) => removeSign(db, id, actorId, at),
   },
+  async lastRounds(worksiteIds) {
+    // A round's period counts from the day it was made.
+    const rows = await db
+      .prepare(
+        `SELECT worksite_id AS site, MAX(counts_from) AS day FROM sign_records
+         WHERE kind = 'round' AND worksite_id IN (SELECT value FROM json_each(?))
+         GROUP BY worksite_id`,
+      )
+      .bind(JSON.stringify(worksiteIds))
+      .all<{ site: string; day: string }>();
+    return new Map(rows.results.map(({ site, day }) => [site, day]));
+  },
   async ids(worksiteId) {
     const rows = await db
       .prepare('SELECT id FROM sign_records WHERE worksite_id = ?')

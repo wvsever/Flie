@@ -183,6 +183,9 @@ describe('Overview', () => {
       http.expectNone('/api/v1/rate-limit-alerts');
       // Today's obligations per site are a section of the overview and load once.
       http.expectOne('/api/v1/compliance');
+      http.expectOne('/api/v1/missing-sign-rounds');
+      http.expectNone('/api/v1/office-reminders');
+      http.expectOne('/api/v1/site-reminders');
       // The ready-to-start count reads today and tomorrow (BC11).
       expect(http.match((r) => r.url.startsWith('/api/v1/ready-check?date='))).toHaveLength(2);
       expect(http.match((r) => r.url.startsWith('/api/v1/compliance?date='))).toHaveLength(2);

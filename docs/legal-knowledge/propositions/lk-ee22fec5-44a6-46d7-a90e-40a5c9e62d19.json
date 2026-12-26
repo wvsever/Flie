@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-ee22fec5-44a6-46d7-a90e-40a5c9e62d19",
   "kind": "reference",
-  "title": "Ambient immission measurement reference standard",
+  "title": "VLAREM II art. 1.3.4.3 (section 1.3.4 on government laboratories, version from 1 January 2011): for the ambient-air immission measurements of the measuring networks that art. 1.3.4.1 recognises the air entity of the Vlaamse Milieumaatschappij (VMM) to run, the calibration bench of the VMM and of the Interregional Environment Unit (IRCEL) are the reference standard",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,77 @@
       "versionStart": "2011-01-01",
       "versionEnd": "",
       "quote": "Als referentiestandaard voor immissiemetingen als vermeld in artikel 1.3.4.1, gelden de ijkbank van de Vlaamse Milieumaatschappij en de Intergewestelijke Cel voor Leefmilieu (IRCEL)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ee22fec544a676d7a90e40a5",
+      "versionId": "",
+      "versionStart": "2011-01-01",
+      "versionEnd": "",
+      "quote": "ART. 1.3.4.3. (vanaf 2011-01-01)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7646939b05d6272458b94219",
+      "versionId": "",
+      "versionStart": "2021-06-24",
+      "versionEnd": "",
+      "quote": "De entiteit van de Vlaamse Milieumaatschappij die bevoegd is voor lucht, wordt erkend voor het uitbouwen en exploiteren van meetnetten voor het meten van de verontreiniging van de omgevingslucht en het bewaken van de luchtkwaliteit als vermeld in artikel 2.2.6 en 10.2.4 van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-6fdffee3acd140b4d9c426fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[Afdeling 1.3.4. Overheidslaboratoria]"
     }
   ],
   "actor": {
-    "text": "Party conducting immission measurements under article 1.3.4.1",
-    "evidenceIds": ["e1"]
+    "text": "The entity of the Vlaamse Milieumaatschappij competent for air, for the ambient-air immission measurements of the measuring networks it is recognised to develop and run under art. 1.3.4.1 (section 1.3.4, government laboratories). The article imposes nothing on companies or on private recognised experts.",
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "action": {
-    "text": "Use the calibration bench of VMM and IRCEL as reference standard.",
+    "text": "The calibration bench of the VMM and of IRCEL is the reference standard for those immission measurements.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only immission measurements 'als vermeld in artikel 1.3.4.1', that is, measurements of ambient-air pollution in the measuring networks of the VMM air entity listed in that article.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Article version from 1 January 2011; art. 1.3.4.1 in its version from 24 June 2021.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Draft archived reading only; verify original, applicable version, sector scope, references, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995): art. 1.3.4.3 in its version from 1 January 2011 and art. 1.3.4.1 in its version from 24 June 2021, both without end date; the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 shows both with the same wording and versions. The authentic Belgian Official Gazette text and arts. 2.2.6 and 10.2.4 of the decree of 5 April 1995 were not checked. Empty arrays are not findings of absence. No executable rule.",
+    "Internal rule for a government laboratory; not relevant to a construction company's own compliance.",
+    "LR5 improvement 2026-12-25: article and version named; the scope (section 1.3.4, measuring networks of the VMM air entity under art. 1.3.4.1) and the actor stated instead of an open 'party conducting immission measurements'; applicability note added."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-06-24",
+      "evidenceIds": ["e3", "e2", "e1"],
+      "note": "Latest start among the quoted parts: art. 1.3.4.1 of VLAREM II, which lists the measuring networks, is archived in the version from 24 June 2021. The reference standard itself, art. 1.3.4.3, starts on 1 January 2011, so it probably applied earlier."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

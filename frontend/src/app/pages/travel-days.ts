@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { AgreementLinks } from './agreement-links';
 import { I18n } from '../i18n/i18n.service';
+import { crewNotice, CrewPicker, recordForEach } from '../shared/crew';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 import {
@@ -55,7 +56,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-travel-days',
-  imports: [RouterLink, TravelYearCard, AgreementLinks],
+  imports: [RouterLink, TravelYearCard, AgreementLinks, CrewPicker],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -135,6 +136,12 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
             />
             <span id="travel-km-hint" class="muted small">{{ i18n.t('travelDays.kmHint') }}</span>
           </div>
+          <flie-crew-picker
+            [workers]="active()"
+            [first]="workerId()"
+            [hint]="i18n.t('travelDays.crewHint')"
+            (crewChange)="crew.set($event)"
+          />
           <button type="submit" class="btn btn-primary" [disabled]="busy()">
             {{ i18n.t('wageCategories.add') }}
           </button>
@@ -239,6 +246,8 @@ export class TravelDays implements OnInit {
   protected readonly revision = signal(0);
   protected readonly nameOfWorker = (id: string): string => this.nameOf(id);
   protected readonly workerId = signal('');
+  /** The others of a crew, by id; the person chosen above may be among them. */
+  protected readonly crew = signal<ReadonlySet<string>>(new Set());
   protected readonly date = signal('');
   protected readonly role = signal<TravelRole>('passenger');
   protected readonly kilometres = signal('');
@@ -339,20 +348,34 @@ export class TravelDays implements OnInit {
       role: this.role(),
       kilometres,
     };
-    // The day, role and distance stay, so the next person of the same crew takes one choice.
-    await this.run(value.date.slice(0, 7), async () => {
-      await this.api.send('POST', '/payroll/travel-days', value);
-      return this.i18n.t('wageCategories.added', {
-        name: worker.displayName,
-        value: this.dated(value),
-      });
-    });
+    const crew = [
+      worker,
+      ...this.active().filter((one) => one.id !== worker.id && this.crew().has(one.id)),
+    ];
+    // Everything typed stays, so the next day or person takes one change.
+    await this.run(value.date.slice(0, 7), async () =>
+      crewNotice(
+        this.i18n,
+        await recordForEach(crew, 'role-taken', ({ id }) =>
+          this.api.send('POST', '/payroll/travel-days', {
+            ...value,
+            id: crypto.randomUUID(),
+            workerId: id,
+          }),
+        ),
+        this.dated(value),
+        (error) => this.i18n.t(this.errorKey(error)),
+      ),
+    );
   }
 
   protected async remove(name: string, value: TravelDay): Promise<void> {
     await this.run(this.month(), async () => {
       await this.api.send('DELETE', `/payroll/travel-days/${value.id}`);
-      return this.i18n.t('wageCategories.removed', { name, value: this.dated(value) });
+      return {
+        text: this.i18n.t('wageCategories.removed', { name, value: this.dated(value) }),
+        error: false,
+      };
     });
   }
 
@@ -375,11 +398,14 @@ export class TravelDays implements OnInit {
     return this.names().get(workerId) ?? this.i18n.t('wageCategories.unknownWorker');
   }
 
-  private async run(month: string, action: () => Promise<string>): Promise<void> {
+  private async run(
+    month: string,
+    action: () => Promise<{ text: string; error: boolean }>,
+  ): Promise<void> {
     const restore = holdFocus(() => document.getElementById('travel-days-notice'));
     this.busy.set(true);
     try {
-      this.notice.set({ text: await action(), error: false });
+      this.notice.set(await action());
       this.revision.update((n) => n + 1);
     } catch (error: unknown) {
       this.fail(error);
@@ -390,9 +416,12 @@ export class TravelDays implements OnInit {
     restore();
   }
 
+  private errorKey(error: unknown): MessageKey {
+    if (!(error instanceof ApiError)) return 'error.generic';
+    return REFUSALS[error.reason ?? ''] ?? error.messageKey();
+  }
+
   private fail(error: unknown): void {
-    let key: MessageKey = 'error.generic';
-    if (error instanceof ApiError) key = REFUSALS[error.reason ?? ''] ?? error.messageKey();
-    this.notice.set({ text: this.i18n.t(key), error: true });
+    this.notice.set({ text: this.i18n.t(this.errorKey(error)), error: true });
   }
 }

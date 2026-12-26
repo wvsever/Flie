@@ -23,11 +23,15 @@ const FIXED = ['01-01', '05-01', '07-21', '08-15', '11-01', '11-11', '12-25'];
 /** Easter Monday, Ascension and Whit Monday, in days after Easter Sunday. */
 const AFTER_EASTER = [1, 39, 50];
 
+export function isPublicHoliday(date: LocalDate): boolean {
+  if (FIXED.includes(date.slice(5))) return true;
+  const easter = easterSunday(Number(date.slice(0, 4)));
+  return AFTER_EASTER.some((days) => addDays(easter, days) === date);
+}
+
 function isWorkingDay(date: LocalDate): boolean {
   const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
-  if (weekday === 0 || weekday === 6 || FIXED.includes(date.slice(5))) return false;
-  const easter = easterSunday(Number(date.slice(0, 4)));
-  return !AFTER_EASTER.some((days) => addDays(easter, days) === date);
+  return weekday !== 0 && weekday !== 6 && !isPublicHoliday(date);
 }
 
 /** The day of the event does not count; an end on a day off moves to the next working day. */

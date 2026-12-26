@@ -34,6 +34,9 @@ describe('company choices', () => {
       workerEnergyPhoto: false,
       workerProductSheets: false,
       workerServiceJobs: false,
+      workerOwnItems: false,
+      workerOwnTravel: false,
+      workerSignRounds: false,
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
@@ -125,6 +128,7 @@ describe('company choices', () => {
       publicSiteEvents: false,
       workerCatchUp: false,
       weatherReturn: false,
+      apprenticeSiteNotes: false,
       recoveryYearJuly: false,
     });
   });
@@ -153,6 +157,7 @@ describe('company choices', () => {
       'publicSiteEvents',
       'workerCatchUp',
       'weatherReturn',
+      'apprenticeSiteNotes',
       'recoveryYearJuly',
     ];
     const older = Object.fromEntries(
@@ -164,6 +169,7 @@ describe('company choices', () => {
       publicSiteEvents: true,
       workerCatchUp: true,
       weatherReturn: true,
+      apprenticeSiteNotes: true,
       recoveryYearJuly: true,
     };
     expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
@@ -177,6 +183,7 @@ describe('company choices', () => {
       'publicSiteEvents',
       'workerCatchUp',
       'weatherReturn',
+      'apprenticeSiteNotes',
       'recoveryYear',
     ]);
   });

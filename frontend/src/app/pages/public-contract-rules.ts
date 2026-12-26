@@ -10,6 +10,15 @@
 import { lastDayAfter, workingDay } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 
+/**
+ * Who buys the works, as the contract documents say. `undertaking`: a public undertaking in water,
+ * energy, transport or postal services, for which arts. 69 and 95 do not apply (art. 6, § 4).
+ * `exempt`: a holder of special or exclusive rights, or a public undertaking outside its public
+ * service, for which nearly the whole decree does not (art. 6, § 1, 7°, and § 2).
+ */
+export const BUYERS = ['unknown', 'authority', 'undertaking', 'exempt'] as const;
+export type Buyer = (typeof BUYERS)[number];
+
 export interface PublicContract {
   readonly projectId: string;
   readonly authority: string;
@@ -28,6 +37,7 @@ export interface PublicContract {
   readonly guaranteePostedOn: string | null;
   /** A separate checking period before 60 days of payment, for health care (art. 9, § 3/1). */
   readonly verificationDays: number | null;
+  readonly buyer: Buyer;
   readonly version: number;
 }
 export interface PublicClaim {
@@ -59,9 +69,15 @@ const DECREE_FROM_CENTS = 3_000_000;
 const E_INVOICE_ABOVE_CENTS = 300_000;
 const E_INVOICE_FROM = '2024-03-01';
 
-/** Whether the decree applies to a contract of this estimate; `unknown` without one. */
-export const decreeApplies = (estimatedValueCents: number | null): 'yes' | 'no' | 'unknown' =>
-  estimatedValueCents === null ? 'unknown' : estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
+/** Whether the decree applies to a contract of this buyer and estimate; `unknown` without one. */
+export function decreeApplies({
+  estimatedValueCents,
+  buyer,
+}: Pick<PublicContract, 'estimatedValueCents' | 'buyer'>): 'yes' | 'no' | 'unknown' {
+  if (buyer === 'exempt') return 'no';
+  if (estimatedValueCents === null) return 'unknown';
+  return estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
+}
 
 const daysBetween = (from: string, to: string): number =>
   Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);

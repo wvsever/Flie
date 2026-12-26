@@ -135,6 +135,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "L’installation intérieure doit être conforme aux normes en vigueur et validée par un organisme de contrôle agréé."
+    },
+    {
+      "id": "e14",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-be827efa44a5df5c853cedc6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Au cas ou l'installation est réalisée par un « installateur habilité », celle-ci est présumée conforme aux prescriptions des normes en vigueur et la validation par un « organisme de contrôle agréé » ne sera pas demandée par le GRD."
+    },
+    {
+      "id": "e15",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a20c0c94d6f8a565594134e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "validation réalisée par un organisme de contrôle agréé n’est pas requise par le GRD."
     }
   ],
   "actor": {
@@ -149,12 +169,16 @@
     {
       "text": "G4 and G6 meters: installation ends with a 1-inch male threaded steel gas transition piece.",
       "evidenceIds": ["e11"]
+    },
+    {
+      "text": "Prohibited: storing easily flammable, toxic or corrosive products within 2 m of the meters; placing the meters in the same space as appliances such as a boiler, power transformer, compressor, fridge or freezer (the list ends with \"etc.\").",
+      "evidenceIds": ["e3", "e4", "e5"]
     }
   ],
   "exceptions": [
     {
-      "text": "Prohibited: storing easily flammable, toxic or corrosive products within 2 m of the meters; placing the meters in the same space as a boiler, power transformer, compressor, fridge or freezer.",
-      "evidenceIds": ["e3", "e4", "e5"]
+      "text": "No validation by an inspection body is required where a habilitated (CERGA) installer did the work (binding R.T. Gaz art. 98, § 3; ORES connection regulation, section III.c.3). The sheet itself does not mention this.",
+      "evidenceIds": ["e14", "e15"]
     }
   ],
   "timing": [],
@@ -166,6 +190,8 @@
   ],
   "limitations": [
     "Source: ORES (Walloon distribution system operator) technical sheet G-04 'Préparation du local technique pour 10 compteurs et plus', version 07 of November 2021, as archived (SHA-256 63b4f71d…4874); a network operator's connection requirement, not law (TECHNICAL_SPEC). It applies, as far as it applies at all, to connections to the ORES gas distribution network, not to Flanders, Brussels or other Walloon operators. Whether this version is still the one ORES applies on 9 December 2026 was not verified; ORES may impose other or additional measures.",
+    "LR5 improvement 2026-12-26: the exception for habilitated installers added from the binding R.T. Gaz.",
+    "LR5 improvement 2026-12-26: the prohibitions moved to the conditions.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [

@@ -9,12 +9,15 @@ import { Session } from '../session/session.service';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import PumpingYear from './pumping-year';
+import { SignRoundReminder } from './sign-round-reminder';
+import SiteEnergy from './site-energy';
 import SiteFacilities from './site-facilities';
 import { SiteLogLinks } from './site-log-links';
 import SitePublicEvents from './site-public-events';
 import SitePollution from './site-pollution';
 import SitePumping from './site-pumping';
 import SiteSigns from './site-signs';
+import SiteTools from './site-tools';
 
 // BC80, BC84, BC87 and BC88 (ADRs 0149 to 0152). Every site, person and number is invented.
 const TODAY = localToday('Europe/Brussels');
@@ -309,6 +312,30 @@ describe('SiteSigns', () => {
   });
 });
 
+describe('SignRoundReminder', () => {
+  it('names five sites with their last round, counts the others, and is quiet without any', async () => {
+    await render(SignRoundReminder, 'supervisor', {});
+    const one = (n: number) => ({
+      worksiteId: `s${String(n)}`,
+      siteLabel: `Site ${String(n)} (demo)`,
+      lastOn: n === 1 ? null : '2026-12-01',
+    });
+    await answer('/missing-sign-rounds', { sites: [1, 2, 3, 4, 5, 6, 7].map(one) });
+    const lines = [...root.querySelectorAll('li')].map(({ textContent }) => textContent.trim());
+    expect(lines).toHaveLength(6);
+    expect(lines[0]).toBe('Signs at Site 1 (demo): no round recorded yet, also not for today.');
+    expect(lines[1]).toContain('Last round: 1 Dec 2026.');
+    expect(lines[5]).toBe('And 2 more sites without a round today.');
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('/sites/s1/signs');
+  });
+
+  it('shows nothing when no site is without a round', async () => {
+    await render(SignRoundReminder, 'admin', {});
+    await answer('/missing-sign-rounds', { sites: [] });
+    expect(root.querySelector('[data-sign-rounds]')).toBeNull();
+  });
+});
+
 describe('SitePumping', () => {
   const path = `/worksites/${SITE}/pumping`;
   const job = {
@@ -431,6 +458,18 @@ describe('SiteFacilities', () => {
     expect(text('article')).toContain('Main contractor');
   });
 
+  it('shows a supervisor who provides what, and nothing to fill in', async () => {
+    await render(SiteFacilities, 'supervisor');
+    const toilets = { by: 'main-contractor', from: '2027-03-01', paper: 'Site binder (demo)' };
+    const card = { otherWorkers: 6, showerWork: null, items: { ...items, toilets }, version: 1 };
+    await answer(path, { ...page, committee: null, planned: [], card });
+    expect(text('[data-provided="toilets"] .row-meta')).toBe(
+      'Main contractor · From 1 Mar 2027 · Where the written agreement is kept: Site binder (demo)',
+    );
+    expect(text('[data-provided="taps"] .row-meta')).toBe('Not agreed yet');
+    expect(root.querySelectorAll('form, button, article, [data-not-counted]')).toHaveLength(0);
+  });
+
   it('gives no numbers under another committee, and says so when nobody is planned', async () => {
     await render(SiteFacilities, 'admin');
     await answer(path, { ...page, committee: '149.01' });
@@ -445,6 +484,110 @@ describe('SiteFacilities', () => {
   });
 });
 
+describe('SiteTools (BC72)', () => {
+  const tool = {
+    id: 't1',
+    kind: 'machine',
+    name: 'Mini digger (demo)',
+    identifier: 'SYNTH-1',
+    placedOn: TODAY,
+    hireEndsOn: shiftDays(TODAY, 7),
+    nextInspectionOn: shiftDays(TODAY, -1),
+  };
+  const path = `/worksites/${SITE}/tools`;
+  const inspections = `/worksites/${SITE}/equipment-inspections`;
+
+  it('lists what is there and marks the days that come up', async () => {
+    await render(SiteTools, 'supervisor');
+    await answer(path, {
+      siteLabel: 'Harbour Lane (demo)',
+      today: TODAY,
+      tools: [
+        tool,
+        {
+          ...tool,
+          id: 't2',
+          identifier: null,
+          hireEndsOn: shiftDays(TODAY, 8),
+          nextInspectionOn: shiftDays(TODAY, 31),
+        },
+      ],
+    });
+    await answer(inspections, { enabled: false, inspections: [] });
+    expect(root.querySelector('#site-inspections')).toBeNull();
+    const rows = [...root.querySelectorAll('li')];
+    expect(rows[0]?.textContent).toContain('Mini digger (demo) (SYNTH-1)');
+    expect(
+      rows.map((row) => [...row.querySelectorAll('.badge')].map((b) => b.textContent)),
+    ).toEqual([['Hire ends soon', 'Inspection day has passed'], []]);
+    expect(root.querySelector('a[href="/tools"]')).toBeNull();
+  });
+
+  it('says when nothing is recorded, and links the office to its register', async () => {
+    await render(SiteTools, 'admin');
+    await answer(path, { siteLabel: 'Harbour Lane (demo)', today: TODAY, tools: [] });
+    await answer(inspections, { enabled: true, inspections: [] });
+    expect(text('.rows')).toBe('The office recorded no tool at this site.');
+    expect(root.querySelector('a[href="/tools"]')).not.toBeNull();
+  });
+
+  it('shows what the inspection reports say, with a mark for what must not be used', async () => {
+    await render(SiteTools, 'supervisor');
+    await answer(path, { siteLabel: 'Harbour Lane (demo)', today: TODAY, tools: [] });
+    const crane = {
+      id: 'i1',
+      kind: 'lifting',
+      equipment: 'Tower crane 2',
+      identifier: 'SYNTH-TC-2',
+      inspectedOn: shiftDays(TODAY, -10),
+      result: 'out-of-use',
+      nextOn: shiftDays(TODAY, 30),
+    };
+    const hoist = { ...crane, id: 'i2', equipment: 'Hoist', result: 'clear', nextOn: null };
+    await answer(inspections, { enabled: true, inspections: [crane, hoist] });
+    const rows = [...root.querySelectorAll('[aria-labelledby="site-inspections"] li')];
+    expect(rows[0]?.textContent).toContain('Tower crane 2 (SYNTH-TC-2)');
+    expect(
+      rows.map((row) => [...row.querySelectorAll('.badge-warning')].map((b) => b.textContent)),
+    ).toEqual([['Not to be used', 'Inspection soon'], []]);
+  });
+});
+
+describe('SiteEnergy (BC62)', () => {
+  const path = `/worksites/${SITE}/energy-evidence`;
+  const none = { product: null, thicknessMm: null, deliveries: 0, materials: 0, photos: 0 };
+
+  it('marks the parts with nothing that shows what was used', async () => {
+    await render(SiteEnergy, 'supervisor');
+    await answer(path, {
+      siteLabel: 'Harbour Lane (demo)',
+      parts: [
+        {
+          ...none,
+          part: 'insulation',
+          product: 'Example board',
+          thicknessMm: 100,
+          deliveries: 1,
+          photos: 2,
+        },
+        { ...none, part: 'glazing' },
+      ],
+    });
+    const rows = [...root.querySelectorAll('li')].map((row) => row.textContent);
+    expect(rows[0]).toContain('Example board · Thickness (mm): 100');
+    expect(rows[0]).toContain('Deliveries: 1 · Work photos: 2');
+    expect(rows[0]).not.toContain('Nothing linked yet');
+    expect(rows[1]).toContain('Product not recorded');
+    expect(rows[1]).toContain('Nothing linked yet');
+  });
+
+  it('says when the project keeps no list', async () => {
+    await render(SiteEnergy, 'supervisor');
+    await answer(path, { siteLabel: 'Harbour Lane (demo)', parts: null });
+    expect(text('.rows')).toBe('The office keeps no such list for this site’s project.');
+  });
+});
+
 describe('SiteLogLinks', () => {
   const inputs = { siteId: SITE, country: 'BE', region: 'flanders' };
   const links = (): (string | null)[] =>
@@ -455,15 +598,27 @@ describe('SiteLogLinks', () => {
     await answer('/company-choices', { pollutionLog: true, signRounds: true, pumpingLog: true });
     await answer(`/site-permits?worksiteId=${SITE}`, { permits: [] });
     expect(links()).toEqual([
+      `/sites/${SITE}/tools`,
       `/sites/${SITE}/facilities`,
       `/sites/${SITE}/pollution`,
       `/sites/${SITE}/pumping`,
     ]);
   });
 
-  it('shows a supervisor nothing while every choice is off', async () => {
+  it('links the energy evidence only when the project keeps that list', async () => {
+    await render(SiteLogLinks, 'supervisor', inputs);
+    await answer('/company-choices', { energyEvidence: true });
+    expect(links()).not.toContain(`/sites/${SITE}/energy`);
+    await answer(`/worksites/${SITE}/energy-evidence`, { siteLabel: 'x', parts: [] });
+    expect(links()).toContain(`/sites/${SITE}/energy`);
+  });
+
+  it('shows a supervisor the tools and facilities while every choice is off, and only tools abroad', async () => {
     await render(SiteLogLinks, 'supervisor', inputs);
     await answer('/company-choices', {});
-    expect(root.querySelector('section')).toBeNull();
+    expect(links()).toEqual([`/sites/${SITE}/tools`, `/sites/${SITE}/facilities`]);
+    fixture.componentRef.setInput('country', 'NL');
+    await settle(fixture);
+    expect(links()).toEqual([`/sites/${SITE}/tools`]);
   });
 });

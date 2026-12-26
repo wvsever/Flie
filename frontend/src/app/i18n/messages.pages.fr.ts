@@ -1128,6 +1128,11 @@ export const pagesFr: PageMessages = {
     'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
   'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
   'quotes.premium.title': 'Données pour une prime à la rénovation',
+  'quotes.premium.open': 'Encore ouvert pour la fiche de prime : {fields}.',
+  'quotes.premium.low':
+    '{field} est inférieure à {limit}, la valeur minimale acceptée par la région selon les règles actuelles dans Flie.',
+  'quotes.premium.high':
+    '{field} est supérieure à {limit}, la valeur maximale acceptée par la région selon les règles actuelles dans Flie.',
   'quotes.premium.hint':
     'Facultatif. La fiche de prime de la facture les reprend. Elles ne figurent pas sur l’exemplaire du client.',
   'quotes.plan.tag': 'prévention',
@@ -1642,6 +1647,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.kind.item': 'Poste du métré',
   'claimStatement.kind.order': 'Travaux supplémentaires sur ordre écrit',
   'claimStatement.kind.proposed': 'Travaux à un prix proposé, pas encore accepté',
+  'claimStatement.kind.revision': 'Révision des prix',
+  'claimStatement.revisionHint':
+    'Uniquement si votre marché contient une clause de révision. Indiquez le coefficient p que donne sa formule ; Flie n’a pas d’indices et ne vérifie pas si une révision est due.',
+  'claimStatement.revisionFactor': 'Coefficient de révision (par exemple 1,0345)',
+  'claimStatement.revisionBase':
+    'Montant concerné (€), si ce n’est pas le total des lignes ci-dessus',
+  'claimStatement.revisionCalculator':
+    'Ouvrir le calculateur de révision des prix dans un nouvel onglet',
+  'claimStatement.revisionLine': 'Révision des prix de {base} au coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unité',
   'claimStatement.price': 'Prix unitaire hors TVA (€)',
@@ -1680,6 +1694,19 @@ export const pagesFr: PageMessages = {
   'claimStatement.signature': 'Nom et signature de l’entrepreneur :',
   'claimStatement.source':
     'Arrêté royal du 14 janvier 2013, art. 95, § 1er ; aucun spécialiste n’a vérifié ceci. L’autorité vérifie l’état et peut le corriger. Vos documents du marché peuvent demander une autre forme.',
+  'claimAccepted.title': 'Ce que l’autorité a accepté',
+  'claimAccepted.hint':
+    'L’autorité peut corriger votre état. Son procès-verbal mentionne les travaux qu’elle accepte et le montant qu’elle estime dû ; elle vous demande une facture de ce montant (arrêté royal du 14 janvier 2013, art. 95, § 2). Indiquez seulement les lignes corrigées, hors TVA. Votre déclaration et son document restent inchangés.',
+  'claimAccepted.line': '{name} : demandé {amount}, accepté (€)',
+  'claimAccepted.bad': 'Indiquez un montant, par exemple 1250,00.',
+  'claimAccepted.less': '{amount} de moins que demandé',
+  'claimAccepted.more': '{amount} de plus que demandé',
+  'claimAccepted.same': 'autant que demandé',
+  'claimAccepted.none': 'Aucune correction notée.',
+  'claimAccepted.total':
+    'Avec les autres lignes telles que demandées, {amount} est accepté : {difference}. Comparez avec le montant du procès-verbal.',
+  'claimAccepted.save': 'Enregistrer les corrections',
+  'claimAccepted.saved': 'Corrections enregistrées ; la déclaration elle-même reste à {amount}.',
   'tender.title': 'Marché public : la soumission',
   'tender.intro':
     'Pour un devis que vous remettez à une autorité publique. Recopiez les jours de l’invitation et des lettres, et Flie calcule le dernier jour pour chaque étape. Flie ne dépose aucune offre, n’envoie rien et ne dit d’aucun prix qu’il est normal.',
@@ -1698,11 +1725,13 @@ export const pagesFr: PageMessages = {
   'tender.field.authority': 'Autorité',
   'tender.field.reference': 'Sa référence (facultatif)',
   'tender.field.procedure': 'Procédure',
+  'tender.field.specialSectors':
+    'Secteurs spéciaux (eau, énergie, transports, poste) ? Voir l’avis',
   'tender.field.closesOn': 'Dernier jour pour remettre l’offre',
   'tender.field.estimateCents': 'Valeur estimée hors TVA (€)',
   'tender.field.bindingDays': 'Jours pendant lesquels votre prix vous engage',
   'tender.field.priceCheck':
-    'Les documents appliquent-ils l’article 36 sur les questions de prix ?',
+    'Les documents appliquent-ils l’article 36 (secteurs spéciaux : 44) sur les questions de prix ?',
   'tender.field.priceQuestionOn': 'Date de la lettre qui interroge un prix',
   'tender.field.priceAnswerDays': 'Jours que cette lettre vous donne',
   'tender.field.priceAnsweredOn': 'Répondu le',
@@ -1712,7 +1741,8 @@ export const pagesFr: PageMessages = {
   'tender.field.reasonsSentOn': 'Date de la lettre avec les motifs',
   'tender.procedure.open': 'Procédure ouverte',
   'tender.procedure.restricted': 'Procédure restreinte',
-  'tender.procedure.competitive-negotiated': 'Procédure concurrentielle avec négociation',
+  'tender.procedure.competitive-negotiated':
+    'Procédure concurrentielle avec négociation (secteurs spéciaux : négociée avec appel préalable)',
   'tender.procedure.simplified-negotiated': 'Procédure négociée directe avec publication préalable',
   'tender.procedure.negotiated-without-notice': 'Procédure négociée sans publication préalable',
   'tender.procedure.unknown': 'Inconnue',
@@ -1725,11 +1755,11 @@ export const pagesFr: PageMessages = {
   'tender.date.reasons': 'Demandez les motifs au plus tard le',
   'tender.date.suspension': 'Demandez la suspension au juge au plus tard le',
   'tender.source.errors':
-    'Arrêté royal du 18 avril 2017, art. 81. Signalez une erreur dès que vous la trouvez.',
+    'Arrêté royal du 18 avril 2017, art. 81 ; secteurs spéciaux : du 18 juin 2017, art. 79. Signalez une erreur dès que vous la trouvez.',
   'tender.source.bound':
-    'Arrêté royal du 18 avril 2017, art. 58. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
+    'Arrêté royal du 18 avril 2017, art. 58 ; secteurs spéciaux : du 18 juin 2017, art. 64. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
   'tender.source.price':
-    'Arrêté royal du 18 avril 2017, art. 36, § 2, compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
+    'Arrêté royal du 18 avril 2017, art. 36, § 2 ; secteurs spéciaux : du 18 juin 2017, art. 44, § 2. Compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
   'tender.source.reasons':
     'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
   'tender.source.suspension':
@@ -1738,16 +1768,18 @@ export const pagesFr: PageMessages = {
     'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
   'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
   'tender.missing.procedure-unknown': 'inconnu ; choisissez la procédure.',
+  'tender.missing.sector-unknown':
+    'inconnu ; indiquez si ce marché relève des secteurs spéciaux, où le montant légal est différent.',
   'tender.missing.negotiated': 'pas de date légale pour cette procédure ; lisez les documents.',
   'tender.missing.documents':
-    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36. Répondez dans les jours de la lettre.',
+    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36 (secteurs spéciaux : 44). Répondez dans les jours de la lettre.',
   'tender.missing.estimate-unknown': 'inconnu ; indiquez la valeur estimée.',
   'tender.missing.award-unknown': 'inconnu ; indiquez le montant attribué.',
   'tender.missing.amounts-unknown':
     'inconnu ; les montants légaux de cette année ne sont pas dans Flie.',
   'tender.missing.low-value': 'pas de date légale, car l’estimation est inférieure à 30.000 €.',
   'tender.missing.comes-with-letter':
-    'rien à demander. Au-dessus de 140.000 €, l’autorité envoie elle-même ses motifs.',
+    'rien à demander. Au-dessus de 140.000 €, ou de 432.000 € dans les secteurs spéciaux, l’autorité envoie elle-même ses motifs.',
   'tender.missing.no-reasons': 'le délai commence quand l’autorité a donné ses motifs.',
   'tender.contest':
     'Voulez-vous contester la décision ? Appelez un avocat maintenant. Les délais sont courts et Flie ne connaît pas votre dossier.',
@@ -1762,10 +1794,14 @@ export const pagesFr: PageMessages = {
   'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
   'tender.before.ownDebts':
     'Votre propre entreprise : vérifiez qu’aucune dette de plus de 3 000 € n’est ouverte pour la sécurité sociale, ni pour les impôts, sauf délai de paiement strictement respecté. L’autorité le consulte elle-même ; après son avis, vous avez une seule fois cinq jours ouvrables pour régulariser (loi du 17 juin 2016, art. 68 ; arrêté royal du 18 avril 2017, art. 62 et 63).',
+  'tender.before.special':
+    'Secteurs spéciaux : un pouvoir public doit vous écarter pour de telles dettes ; un autre acheteur le peut, si ses documents le prévoient. Une entreprise privée avec des droits spéciaux ou exclusifs ne relève pas de l’article sur l’agréation (arrêté royal du 18 juin 2017, art. 71, § 5).',
   'tender.before.safety':
     'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
   'tender.counting':
     'Le jour de la lettre ne compte pas. Un dernier jour qui tombe un samedi, un dimanche ou un jour férié passe au jour ouvrable suivant ; un jour compté à rebours ne bouge pas. Aucun spécialiste n’a vérifié ces dates.',
+  'tender.special.buyer':
+    'Secteurs spéciaux : ces dates valent si l’acheteur est un pouvoir public, ou une entreprise publique qui achète pour son service public. Pour une entreprise privée avec des droits spéciaux ou exclusifs, les autres marchés d’une entreprise publique et la production d’électricité, la loi ne les impose qu’à partir de 5.404.000 €. En dessous, suivez les documents.',
   'tender.letters': 'Lettres à imprimer',
   'tender.letter.errors': 'Erreurs dans les documents du marché',
   'tender.letter.price': 'Justification des prix',
@@ -1778,8 +1814,12 @@ export const pagesFr: PageMessages = {
   'tender.letter.sign': 'Nom et signature :',
   'tender.opening.errors':
     'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 avril 2017, art. 81).',
+  'tender.opening.errors.special':
+    'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 juin 2017, art. 79).',
   'tender.opening.price':
     'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 avril 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 juin 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'Par votre lettre du {date}, vous nous avez dit que notre offre n’était pas choisie. Nous vous demandons la décision motivée ou, si notre offre a été écartée, les motifs de cette décision (loi du 17 juin 2013, art. 29/1, § 1er). La loi vous donne quinze jours à partir de la réception de cette demande.',
   'tender.price.choose': 'Postes sur lesquels l’autorité pose des questions',
@@ -2134,6 +2174,8 @@ export const pagesFr: PageMessages = {
   'publicEvents.intro':
     'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
   'publicEvents.none': 'Rien de noté.',
+  'publicEvents.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 6, § 1er, 7°) : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.belowDecree':
     'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.add': 'Noter un événement',
@@ -2318,6 +2360,21 @@ export const pagesFr: PageMessages = {
     'L’autorité vérifie la déclaration de créance au plus tard le {day} ; ensuite commencent ses 60 jours de paiement.',
   'publicContract.badCheck':
     'Un délai de vérification distinct n’est possible qu’avec un délai de paiement de 60 jours.',
+  'publicContract.field.buyer': 'Type d’acheteur',
+  'publicContract.buyer.unknown': 'Non enregistré',
+  'publicContract.buyer.authority': 'Autorité publique, comme une commune ou l’État',
+  'publicContract.buyer.undertaking':
+    'Entreprise publique dans l’eau, l’énergie, les transports ou les services postaux',
+  'publicContract.buyer.exempt':
+    'Entreprise avec des droits spéciaux ou exclusifs dans ces secteurs, ou entreprise publique hors de son service public',
+  'publicContract.buyerMissing':
+    'Choisissez le type d’acheteur : pour certains acheteurs de l’eau, de l’énergie, des transports et des services postaux, une partie de l’arrêté royal du 14 janvier 2013 ne s’applique pas (art. 6).',
+  'publicContract.undertaking':
+    'Pour une entreprise publique dans l’eau, l’énergie, les transports ou les services postaux, les règles de l’arrêté royal du 14 janvier 2013 sur les créances, le paiement et les intérêts ne s’appliquent pas (art. 6, § 4). Les jours de paiement ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office, sauf quelques règles sur les modifications, les sous-traitants et la résiliation du marché (art. 6, § 1er, 7°, et § 2). Les délais ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.siteUndertaking':
+    'Pour cet acheteur, les jours de paiement ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
   'publicContract.siteNoDecree':
     'L’arrêté royal du 14 janvier 2013 ne s’applique pas d’office à ce marché. Les délais ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
   'publicContract.postBy':
@@ -6035,10 +6092,14 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.openNamed': 'Lier {number} à une commande',
   'invoiceOrder.title': 'Facture et commande',
   'invoiceOrder.hint':
-    'Choisissez la commande de ce document et ce qu’il facture. Flie le compare avec ce qui est arrivé et avec les prix de la commande. Approuver ne paie et ne comptabilise rien.',
+    'Choisissez la commande de ce document et ce qu’il facture. Pour une facture mensuelle, ajoutez les autres commandes. Flie le compare avec ce qui est arrivé et avec les prix commandés. Approuver ne paie et ne comptabilise rien.',
   'invoiceOrder.back': 'Retour aux factures de fournisseurs',
   'invoiceOrder.toPurchases': 'Achats',
   'invoiceOrder.choose': 'Commande',
+  'invoiceOrder.chooseNext': 'Commande {number}',
+  'invoiceOrder.add': 'Ajouter une commande',
+  'invoiceOrder.remove': 'Retirer la commande {number}',
+  'invoiceOrder.amountMatches': 'Le montant correspond aux prix commandés.',
   'invoiceOrder.none': 'Choisissez une commande',
   'invoiceOrder.sameSupplier': 'Commandes à ce fournisseur',
   'invoiceOrder.others': 'Autres commandes',
@@ -6056,9 +6117,9 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.approvedBy': 'Approuvée par {name}, {date}',
   'invoiceOrder.excess': '{item} : {invoiced} facturés au total, {received} livrés',
   'invoiceOrder.amount':
-    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix de la commande.',
+    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix commandés.',
   'invoiceOrder.noPrice':
-    'La commande n’a pas de prix pour chaque ligne ; le montant n’a donc pas été comparé.',
+    'Chaque ligne n’a pas un prix sur sa commande ; le montant n’a donc pas été comparé.',
   'invoiceOrder.matches': 'Les quantités et le montant correspondent.',
   'invoiceOrder.quantitiesMatch': 'On n’a pas facturé plus que ce qui est arrivé.',
   'invoiceOrder.otherDocuments': 'Autres documents de cette commande',
@@ -6066,7 +6127,7 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
   'invoiceOrder.approve': 'Approuver',
   'invoiceOrder.reopen': 'Retirer l’approbation',
-  'invoiceOrder.clear': 'Détacher de cette commande',
+  'invoiceOrder.clear': 'Détacher des commandes',
   'invoiceOrder.saved': 'Enregistré.',
   'deliveries.title': 'Livraisons',
   'deliveries.cardHint':
@@ -6193,19 +6254,28 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.reject': 'Refuser',
   'expenseReceipts.nothingToDecide': 'Rien à décider.',
   'expenseReceipts.repaidOn': 'Remboursé le {date}',
-  'expenseReceipts.repay.title': 'À rembourser sur cette période',
+  'expenseReceipts.repay.title': 'À rembourser',
   'expenseReceipts.repay.intro':
-    'Tickets approuvés sans remboursement enregistré, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ceux payés avec la carte de l’entreprise.',
+    'Tickets approuvés de toute période pour lesquels rien n’est enregistré sur un remboursement, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ce qui n’est pas concerné et choisissez Aucun remboursement nécessaire pour ce que l’entreprise a payé elle-même, par exemple avec sa carte.',
   'expenseReceipts.repay.day': 'Remboursé le',
   'expenseReceipts.repay.record': 'Enregistrer comme remboursé',
   'expenseReceipts.repay.recordFor': 'Enregistrer comme remboursé à {name} : {amount}',
-  'expenseReceipts.repay.none': 'Rien à rembourser sur cette période.',
-  'expenseReceipts.repay.done': 'Remboursés sur cette période ({count})',
+  'expenseReceipts.repay.none': 'Rien à rembourser.',
+  'expenseReceipts.repay.done':
+    'Remboursés ou sans remboursement, pour les dépenses de cette période ({count})',
   'expenseReceipts.repay.line': '{name} : {amount} du {spent}, remboursé le {date}',
+  'expenseReceipts.repay.notNeeded': 'Aucun remboursement nécessaire',
+  'expenseReceipts.repay.notNeededFor': 'Aucun remboursement nécessaire pour {name} : {amount}',
+  'expenseReceipts.repay.lineNotNeeded':
+    '{name} : {amount} du {spent}, aucun remboursement nécessaire',
+  'expenseReceipts.repay.skipped':
+    'Enregistré qu’aucun remboursement n’est nécessaire pour {name} : {amount}.',
+  'expenseReceipts.repay.more':
+    'Il y a plus de tickets que cette liste ne peut en montrer. Les plus anciens viennent en premier.',
   'expenseReceipts.repay.undo': 'Annuler',
   'expenseReceipts.repay.undoFor': 'Annuler : {receipt}',
   'expenseReceipts.repay.recorded': 'Enregistré comme remboursé à {name} : {amount}.',
-  'expenseReceipts.repay.undone': 'Le remboursement est effacé.',
+  'expenseReceipts.repay.undone': 'Effacé : le ticket est de nouveau à rembourser.',
   'expenseReceipts.repay.dayMissing': 'Indiquez le jour du remboursement.',
   'expenseReceipts.repay.beforeExpense':
     'Ce jour précède une des dépenses. Choisissez un jour ultérieur.',
@@ -6325,6 +6395,8 @@ export const pagesFr: PageMessages = {
   'travelDays.on': '{value}, le {date}',
   'travelDays.empty': 'Aucun déplacement enregistré pour ce mois.',
   'travelDays.download': 'Télécharger ce mois (CSV)',
+  'travelDays.crewHint':
+    'Ne cochez que ceux qui se sont déplacés de la même façon et sur la même distance.',
   'travelDays.roleTaken':
     'Ce travailleur a déjà des kilomètres pour ce jour et ce mode de déplacement. Supprimez-les d’abord pour les corriger.',
   'travelDays.future':
@@ -6906,8 +6978,14 @@ export const pagesFr: PageMessages = {
     'Les conducteurs voient jusqu’à quand le certificat de contrôle de leur véhicule est valable (sur la carte des trajets)',
   'choices.workerScreens.serviceJobs':
     'Les travailleurs ouvrent l’appareil ou la plainte de leur bon de travail, et notent la visite ou la réparation',
+  'choices.workerScreens.ownItems':
+    'Les travailleurs voient ce que l’entreprise leur a remis, dès que le bureau le note',
+  'choices.workerScreens.ownTravel':
+    'Les travailleurs voient les kilomètres de trajet que le bureau a notés pour eux',
+  'choices.workerScreens.signRounds':
+    'Les travailleurs notent le contrôle de la signalisation sur leur propre chantier, dès que des tournées sont notées',
   'choices.workerScreens.productSheets':
-    'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour',
+    'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
     'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
   'crewPermits.until': 'jusqu’au {date}',
@@ -7162,6 +7240,9 @@ export const pagesFr: PageMessages = {
   'payRecords.badTime': 'Indiquez le temps en heures, comme 1:30 ou 1,5, 24 au maximum.',
   'payRecords.future':
     'Choisissez aujourd’hui ou un jour passé : seul le temps réellement presté compte.',
+  'payRecords.crew': 'Idem pour d’autres de l’équipe ({count} choisis)',
+  'payRecords.crewHint': 'Ne cochez que ceux qui ont fait le même travail pendant le même temps.',
+  'payRecords.crewTaken': 'Pas enregistré pour {names} : il y a déjà quelque chose pour ce jour.',
   'payRecords.kindTaken':
     'Cet ouvrier a déjà un temps pour ce travail ce jour-là. Supprimez-le d’abord pour le corriger.',
   'payRecords.value': '{time} heures, {percent} : {work}',
@@ -7768,6 +7849,8 @@ export const pagesFr: PageMessages = {
   'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
   'weatherStop.recordAbsent': 'Enregistrer la journée',
   'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'timesheets.weatherDay':
+    'Enregistré comme non travaillé à cause des intempéries : {days}. Du temps est aussi enregistré ce jour-là. Vérifiez avant d’approuver.',
   'weatherStop.absentHint':
     'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
   'weatherStop.error.choiceOff':
@@ -7850,6 +7933,17 @@ export const pagesFr: PageMessages = {
   'priceRevision.weights': 'Les deux poids dépassent 1 ensemble. Vérifiez-les dans votre contrat.',
   'priceRevision.incomplete':
     'Indiquez le prix, les deux poids et les valeurs des indices qui comptent.',
+  'priceRevision.line.link': 'Calculer une révision de prix pour cette facture',
+  'priceRevision.line.title': 'L’ajouter au projet de facture',
+  'priceRevision.line.notDraft': 'Ce n’est plus un projet de facture : rien ne peut y être ajouté.',
+  'priceRevision.line.nothing':
+    'Dès que le calcul donne une différence, vous pouvez l’ajouter ici.',
+  'priceRevision.line.amount': 'Ligne à ajouter : {amount}, hors TVA',
+  'priceRevision.line.hint':
+    'Ajoute une seule ligne avec la différence. Le prix lui-même doit déjà figurer sur cette facture ou sur une précédente. Vérifiez ensuite la TVA sur la facture.',
+  'priceRevision.line.add': 'Ajouter au projet',
+  'priceRevision.line.text': 'Révision de prix : {worked}',
+  'priceRevision.line.short': 'Révision de prix selon le contrat',
   'priceRevision.note.contract':
     'Seul votre contrat dit si le prix est révisé, avec quelle formule et à quelles dates. Une autre formule donne un autre résultat. Le prix révisé est arrondi une seule fois, au cent ; votre contrat peut arrondir autrement.',
   'priceRevision.note.public':
@@ -8989,7 +9083,7 @@ export const pagesFr: PageMessages = {
   'siteProducts.delivered': 'Livré le {date}',
   'siteProducts.archived': 'Ce chantier est archivé : rien n’est ajouté.',
   'siteProducts.tooMany': 'Ce chantier a déjà le nombre maximal de produits.',
-  'mySheets.title': 'Fiches de données de sécurité de votre chantier',
+  'mySheets.title': 'Fiches de données de sécurité du jour',
   'mySheets.none': 'Aucune fiche enregistrée : demandez à votre chef avant de l’utiliser.',
   'waste.title': 'Évacuations de déchets',
   'waste.hint':
@@ -9412,6 +9506,9 @@ export const pagesFr: PageMessages = {
   'energy.sheetNote':
     'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques nommées ici sont des fichiers dans Flie ; envoyez-les séparément.',
   'energy.photoAlt': 'Photo de {name}, {date}',
+  'energy.siteHint':
+    'Ce que le bureau conserve pour tout le projet sur ce qui a vraiment été utilisé. Si rien n’est encore lié, photographiez le produit et son étiquette dans le bon de travail tant qu’ils sont visibles, et prévenez le bureau. Cette liste ne prouve pas qu’une exigence est respectée.',
+  'energy.siteNone': 'Le bureau ne tient pas de liste pour le projet de ce chantier.',
   'energy.photoTip':
     'Conseil : photographiez l’isolation et son étiquette avant qu’elle soit recouverte. Aucune règle dans Flie ne le demande, mais après, plus personne ne la voit.',
   'energy.workerPhoto':
@@ -9922,6 +10019,9 @@ export const pagesFr: PageMessages = {
   'followUps.validUntil': 'Le prix vaut jusqu’au',
   'followUps.askAgainOn': 'Relancer le',
   'followUps.askIn': 'Dans {days} jours',
+  'followUps.holdsFor': 'Prix valable {days} jours après l’envoi',
+  'followUps.lostHint':
+    'Les montants sont TVA comprise et comptent la dernière version de chaque devis.',
   'followUps.reason': 'Pourquoi a-t-il été perdu ?',
   'followUps.reason.none': 'Aucune raison indiquée',
   'followUps.reason.price': 'Prix',
@@ -10750,6 +10850,14 @@ export const pagesFr: PageMessages = {
   'companyPapers.noticeShown': 'résilier au plus tard le {date}',
   'companyPapers.keptShown': 'se trouve : {place}',
   'companyPapers.sentShown': 'Copie envoyée à {to} le {date}',
+  'companyPapers.sentToHint': 'L’entreprise ou le bureau suffit ; pas d’adresse privée.',
+  'companyPapers.sentNoDay': 'Copie envoyée à {to}',
+  'companyPapers.hadOld':
+    'Avait le document précédent : {to}. Aucune copie de celui-ci n’est encore notée.',
+  'companyPapers.sentToday': 'Envoyée aujourd’hui',
+  'companyPapers.sentTodayTo': 'Copie envoyée aujourd’hui à {to}',
+  'companyPapers.addCopy': 'Noter une copie',
+  'companyPapers.removeCopy': 'Supprimer la copie envoyée à {to}',
   'companyPapers.copies': 'Qui demande une copie de votre assurance',
   'companyPapers.copies.tenYear':
     'Logements avec responsabilité décennale : l’attestation va au client et à l’architecte avant le début des travaux.',
@@ -10854,6 +10962,20 @@ export const pagesFr: PageMessages = {
   'tools.hireSoon': 'La location se termine bientôt',
   'tools.inspectionPassed': 'Jour de contrôle passé',
   'tools.inspectionSoon': 'Contrôle proche',
+  'tools.siteClosed': 'Encore sur un chantier clôturé',
+  'tools.places': 'Où il était',
+  'tools.places.one': 'Où était {name}',
+  'tools.places.since': '{place}, depuis le {date}',
+  'tools.places.recorded': '{place}, saisi le {date}',
+  'tools.places.hint':
+    'Le plus récent d’abord, 50 lieux au plus. La liste montre les chantiers et véhicules saisis par le bureau, jamais qui l’a déplacé.',
+  'tools.check.title': 'Vérifier ce qui s’y trouve',
+  'tools.check.hint':
+    'Une liste par chantier ou véhicule à imprimer et à cocher sur place. Corrigez ensuite le registre ; ce que vous cochez sur papier ne change rien dans Flie.',
+  'tools.check.choose': 'Choisissez un lieu',
+  'tools.check.sheet': '{company} : {place}, {date}',
+  'tools.check.there': 'Présent',
+  'tools.check.remark': 'Remarque',
   'tools.hireShown': 'la location se termine le {date}',
   'tools.inspectionShown': 'contrôle au plus tard le {date}',
   'workerItems.title': 'Matériel remis aux travailleurs',
@@ -10890,6 +11012,22 @@ export const pagesFr: PageMessages = {
   'workerItems.sign': 'Date et signature : ……………………………',
   'workerItems.source':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Flie ne calcule aucune retenue sur le salaire. Non vérifié par un spécialiste.',
+  'mySigns.title': 'Contrôle de la signalisation',
+  'mySigns.hint':
+    'Regardez les panneaux, lampes et barrières autour du travail, puis touchez ce que vous avez vu. Un danger ? Appelez tout de suite votre chef de chantier. Votre nom est conservé avec le contrôle, pas votre position.',
+  'mySigns.waiting': 'Conservé sur ce téléphone. Envoyé dès qu’il y a du réseau.',
+  'mySigns.at': '{answer} : {site}',
+  'myTravel.title': 'Vos kilomètres de trajet',
+  'myTravel.month': '{month} : {km} km',
+  'myTravel.year': 'Compte pour un jour de mobilité en {year} : {km} sur {limit} km.',
+  'myTravel.reached':
+    'Selon ces kilomètres, vous avez droit à un jour de mobilité. Convenez du jour avec votre employeur, au plus tard le 31 mars {next}.',
+  'myTravel.hint':
+    'Ce que le bureau a noté pour ce mois-ci et le mois dernier, aller et retour. Une erreur ou un oubli ? Dites-le au bureau.',
+  'myItems.title': 'Ce que vous avez reçu de l’entreprise',
+  'myItems.number': 'numéro {number}',
+  'myItems.hint':
+    'C’est ce que le bureau a noté. Une erreur, ou l’avez-vous déjà rendu ? Dites-le au bureau.',
   'damage.title': 'Dommages et vols',
   'damage.hint':
     'Un dossier par événement, avec ce que l’assureur demande : les faits, les montants et des photos.',
@@ -10925,12 +11063,17 @@ export const pagesFr: PageMessages = {
   'damage.paid': 'Payé par l’assureur',
   'damage.closedOn': 'Clôturé le',
   'damage.term': 'Compter le délai de votre police',
-  'damage.termDays': 'Jours dans la police',
+  'damage.termDays': 'Durée du délai dans la police',
   'damage.termFrom': 'Le jour où il commence',
   'damage.termEnds': 'Dernier jour : {date}',
   'damage.termUse': 'Mettre dans le formulaire',
+  'damage.termUnit': 'Compté en',
+  'damage.termUnit.days': 'Jours',
+  'damage.termUnit.hours': 'Heures',
+  'damage.termAt': 'L’heure où il commence',
+  'damage.termEndsAt': 'Se termine à {time} le {date}',
   'damage.termHint':
-    'Jours calendrier, le premier non compté. Votre police fixe la manière de compter, et certains délais sont en heures.',
+    'Un délai en jours compte les jours calendrier, le premier non compté. Un délai en heures compte chaque heure, aussi la nuit et les jours de repos. Le formulaire ne garde que le jour : retenez l’heure vous-même. La police fixe la manière de compter et le début du délai.',
   'damage.list': 'Dossiers',
   'damage.none': 'Aucun dossier.',
   'damage.noPolicy': 'pas de police',
@@ -10950,6 +11093,29 @@ export const pagesFr: PageMessages = {
   'damage.summary': 'Résumé pour l’assureur',
   'damage.summaryHint':
     'Établi d’après ce que le bureau a saisi. Vérifiez-le avant de l’envoyer : Flie n’envoie rien.',
+  'damage.letter.report': 'Lettre : déclaration à l’assureur',
+  'damage.letter.ask': 'Lettre : question sur le sinistre',
+  'damage.letterHint':
+    'Un projet établi d’après ce que vous avez saisi dans ce dossier. Complétez les pointillés et comparez avec votre police. Flie n’envoie rien.',
+  'damage.doc.to': 'À : {name}',
+  'damage.doc.policy': 'Numéro de police : {number}',
+  'damage.doc.claim': 'Numéro du sinistre : {number}',
+  'damage.doc.report': 'Nous vous déclarons ce qui suit. {what} : {happened}.',
+  'damage.doc.items': 'Sont concernés : {names}.',
+  'damage.doc.police': 'Numéro du procès-verbal : {number}.',
+  'damage.doc.estimated':
+    'Nous estimons les dommages à {amount}. Il s’agit d’une première estimation.',
+  'damage.doc.photos': 'Photos jointes : {count}.',
+  'damage.doc.confirm':
+    'Veuillez confirmer la réception de cette déclaration et nous communiquer le numéro du sinistre ainsi que ce qu’il vous faut encore de notre part.',
+  'damage.doc.told': 'Le {date}, nous vous avons déclaré ce qui suit. {what} : {happened}.',
+  'damage.doc.askNumber':
+    'Nous n’avons pas encore de numéro de sinistre. Veuillez nous le communiquer.',
+  'damage.doc.askDecision':
+    'Veuillez nous dire où en est le dossier, ce qu’il vous faut encore de notre part et quand nous pouvons attendre votre décision.',
+  'damage.doc.askRest':
+    'Vous avez payé {amount}. Veuillez nous dire comment vous avez calculé ce montant et si un autre paiement suivra.',
+  'damage.doc.sign': 'Pour l’entreprise :',
   'loads.title': 'Produits dangereux dans la camionnette',
   'loads.hint': 'Ce qui se trouve dans chaque véhicule, avec une liste à imprimer et à y garder.',
   'loads.never':
@@ -10987,7 +11153,7 @@ export const pagesFr: PageMessages = {
   'choices.workerItems.off': 'Non : le bureau le tient ailleurs',
   'choices.workerItems.on': 'Oui : le bureau le note par travailleur',
   'choices.workerItems.what':
-    'Par objet : le travailleur, le type, un nom et un numéro, combien, et les jours de remise et de retour. Seuls les administrateurs le voient. Cela fait partie de l’export et de l’effacement des données d’un travailleur. Si vous choisissez Non plus tard, les lignes sont masquées, pas supprimées.',
+    'Par objet : le travailleur, le type, un nom et un numéro, combien, et les jours de remise et de retour. Les administrateurs le voient ; les travailleurs ne voient leurs propres lignes que si vous l’activez aussi sous ce que montre le téléphone d’un travailleur. Cela fait partie de l’export et de l’effacement des données d’un travailleur. Si vous choisissez Non plus tard, les lignes sont masquées, pas supprimées.',
   'choices.workerItems.law':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Nous n’avons trouvé aucun texte qui demande cette liste. Non vérifié par un spécialiste.',
   'choices.workerItems.link': 'Ouvrir la liste',
@@ -11907,6 +12073,7 @@ export const pagesFr: PageMessages = {
   'publicAdvance.answer.due': 'La loi impose une avance.',
   'publicAdvance.answer.documents': 'Seulement si les documents du marché le prévoient.',
   'publicAdvance.answer.missing': 'Pas encore connu : une donnée manque.',
+  'publicAdvance.answer.higher': 'L’autorité vous a accordé une avance plus élevée.',
   'publicAdvance.notDue.authority':
     'L’obligation vaut pour l’État, les régions, les communautés et les autorités locales, et pour les organismes qu’ils financent principalement et contrôlent (art. 12/1).',
   'publicAdvance.notDue.kind':
@@ -11931,7 +12098,8 @@ export const pagesFr: PageMessages = {
   'publicAdvance.amountWithVat': 'Avec {rate} de TVA : {percentage} de {reference} font {amount}.',
   'publicAdvance.reverse':
     'La loi compte toutes les taxes. On ne sait pas comment cela s’applique quand l’autorité déclare elle-même la TVA ; demandez-le-lui.',
-  'publicAdvance.capped': 'Plafonné à 225 000 € (art. 12/1).',
+  'publicAdvance.capped':
+    'Plafonné à 225 000 € (art. 12/1), sauf si l’autorité accorde une avance plus élevée pour de grands investissements.',
   'publicAdvance.noAmount':
     '{percentage} s’applique. Remplissez la valeur et la durée pour voir le montant.',
   'publicAdvance.documentsNone': 'Aucun pourcentage des documents n’est rempli.',
@@ -11960,7 +12128,8 @@ export const pagesFr: PageMessages = {
   'publicAdvance.durationHint':
     'Une décimale est permise, comme 1,5. Sans les tranches conditionnelles ni les reconductions.',
   'publicAdvance.documents': 'Pourcentage dans les documents (facultatif)',
-  'publicAdvance.documentsHint': 'Au maximum 20 %. Laissez vide si les documents n’en citent pas.',
+  'publicAdvance.documentsHint':
+    'Au maximum 20 %. Laissez vide si les documents n’en citent pas ; une avance plus élevée s’indique plus bas.',
   'publicAdvance.vat': 'TVA sur le marché',
   'publicAdvance.vat.21': '21 %',
   'publicAdvance.vat.12': '12 %',
@@ -11969,6 +12138,19 @@ export const pagesFr: PageMessages = {
   'publicAdvance.vat.reverse': 'Autoliquidation par l’autorité',
   'publicAdvance.excluded': 'Financement, leasing, location, assurance ou abonnement ?',
   'publicAdvance.ownSetOff': 'Les documents fixent-ils eux-mêmes la récupération de l’avance ?',
+  'publicAdvance.higher':
+    'L’autorité a-t-elle accordé une avance plus élevée pour de grands investissements ?',
+  'publicAdvance.higherHint':
+    'Seulement pour des investissements préalables très importants, destinés uniquement à ce marché (art. 12/4, § 2). L’autorité peut l’accorder mais n’y est pas tenue. Consultez les documents du marché, ou demandez-le avant de remettre votre prix.',
+  'publicAdvance.higherRate': 'Pourcentage de l’avance plus élevée (facultatif)',
+  'publicAdvance.higherRateHint': 'Du montant initial du marché, au maximum 50 %.',
+  'publicAdvance.higher.law':
+    'Elle sert à des investissements préalables très importants, uniquement pour ce marché. La taille de votre entreprise et la durée ne jouent aucun rôle (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted': '{percentage} du montant initial du marché, hors TVA : {amount}.',
+  'publicAdvance.higher.limit':
+    'Au maximum la moitié de ce montant : {amount}. Le plafond de 225 000 € ne s’applique pas. Nous lisons la loi comme un montant hors TVA ; demandez à l’autorité de le confirmer.',
+  'publicAdvance.higher.noValue':
+    'Au maximum la moitié du montant initial du marché. Indiquez la valeur du marché pour voir le montant.',
   'publicAdvance.no': 'Non',
   'publicAdvance.yes': 'Oui',
   'publicAdvance.askedOn': 'Demandée le',
@@ -11976,7 +12158,7 @@ export const pagesFr: PageMessages = {
   'publicAdvance.receivedOn': 'Reçue le',
   'publicAdvance.received': 'Montant reçu (€)',
   'publicAdvance.badValue':
-    'Vérifiez la durée (une décimale au plus), le pourcentage (20 au plus) et le montant.',
+    'Vérifiez la durée (une décimale au plus), les pourcentages (20 au plus, ou 50 pour une avance plus élevée) et le montant.',
   'publicAdvance.confirmRemove': 'Supprimer les données sur cette avance ?',
   'publicAdvance.setOff': 'Quand elle est récupérée',
   'publicAdvance.setOff.hint':
@@ -11992,6 +12174,8 @@ export const pagesFr: PageMessages = {
     'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, hors TVA : {taken} de l’avance est récupéré.',
   'publicAdvance.setOff.own':
     'Les documents du marché fixent leur propre rythme. Consultez-les avant de réclamer un paiement plus bas.',
+  'publicAdvance.setOff.higher':
+    'Les étapes habituelles à 30 % et 60 % ne sont pas écrites pour une avance plus élevée. Les conditions de l’autorité disent quand elle est récupérée ; si elles se taisent, demandez-le par écrit avant de planifier votre trésorerie.',
   'publicAdvance.setOff.noValue':
     'Remplissez la valeur dans l’étendue du projet pour voir les montants.',
   'publicAdvance.letter': 'La demande',
@@ -12293,6 +12477,17 @@ export const pagesFr: PageMessages = {
   'sites.offline': 'Pas de réseau. Voici les chantiers que ce téléphone a lus en dernier.',
   'sites.offlineSite':
     'Pas de réseau. Voici ce que vous pouvez encore noter ; le reste de cette page demande du réseau.',
+  'siteTools.title': 'Outils sur ce chantier',
+  'siteTools.hint':
+    'Ce que le bureau a noté sur ce chantier. Prévenez le bureau s’il manque quelque chose, ou si quelque chose est ici sans être dans la liste.',
+  'siteTools.none': 'Le bureau n’a noté aucun outil sur ce chantier.',
+  'siteTools.hireEnds': 'Fin de location proche',
+  'siteTools.hireEnded': 'Fin de location dépassée',
+  'siteTools.inspection': 'Contrôle proche',
+  'siteTools.inspections': 'Ce que disent les rapports de contrôle',
+  'siteTools.inspectionsHint':
+    'Le dernier rapport noté par le bureau pour ce qui a été contrôlé sur ce chantier. N’utilisez pas ce qui est marqué comme à ne pas utiliser. Un équipement sans rapport ici peut quand même devoir être contrôlé.',
+  'siteTools.inspectionPast': 'Jour du contrôle dépassé',
   'siteLog.onSite': 'Ce qui est noté sur ce chantier',
   'siteLog.offline':
     'Pas de réseau. Vous voyez ce que ce téléphone a gardé ; vos ajouts seront envoyés une seule fois plus tard.',
@@ -12367,6 +12562,11 @@ export const pagesFr: PageMessages = {
   'signs.round': 'Tournée',
   'signs.madeToday': 'Une tournée est notée aujourd’hui.',
   'signs.noneToday': 'Aucune tournée notée aujourd’hui.',
+  'signs.missing':
+    'Signalisation sur {site} : aucune tournée notée aujourd’hui. Dernière tournée : {day}.',
+  'signs.missingFirst':
+    'Signalisation sur {site} : aucune tournée notée jusqu’ici, ni aujourd’hui.',
+  'signs.missingMore': 'Et encore {count} chantiers sans tournée aujourd’hui.',
   'signs.noPermitToday': 'Aucune autorisation ne couvre ce jour : aucune tournée n’est demandée.',
   'signs.reason': 'Pourquoi',
   'signs.reason.daily': 'Tournée quotidienne',
@@ -12490,6 +12690,8 @@ export const pagesFr: PageMessages = {
   'facilities.title': 'Toilettes, lavabos, réfectoire et premiers secours',
   'facilities.hint':
     'Ce que la convention du secteur demande pour les personnes planifiées ensemble, et qui le fournit. Planifier reste possible, quoi qu’il manque.',
+  'facilities.supervisorHint':
+    'Qui fournit quoi sur ce chantier, comme le bureau l’a noté. Si quelque chose est faux ou manque, demandez au bureau.',
   'facilities.numbers': 'Les nombres',
   'facilities.otherCommittee':
     'Vos ouvriers ne relèvent pas de la commission paritaire 124. L’arrêté royal du 25 janvier 2001 demande des toilettes, des lavabos et un endroit pour manger, sans nombres. Consultez la convention de votre secteur.',
@@ -12611,10 +12813,20 @@ export const pagesFr: PageMessages = {
   'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
   'officeReminder.receiptsMore':
     'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',
+  'officeReminder.repay': '{count} tickets approuvés sans remboursement enregistré',
+  'officeReminder.repay.one': '1 ticket approuvé sans remboursement enregistré',
+  'officeReminder.starter':
+    '{count} dates sur la catégorie salariale d’un travailleur, s’il débute dans le métier. La première : {day}.',
+  'officeReminder.starter.one':
+    '1 date sur la catégorie salariale d’un travailleur, s’il débute dans le métier : {day}.',
   'officeReminder.pumping':
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':
     '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.publicAdvances':
+    '{count} avances sur des marchés publics ont été demandées il y a 30 jours ou plus et ne sont pas reçues',
+  'officeReminder.publicAdvances.one':
+    '1 avance sur un marché public a été demandée il y a 30 jours ou plus et n’est pas reçue',
   'officeReminder.publicLetters':
     '{count} lettres pour des marchés publics doivent partir bientôt, ou sont en retard',
   'officeReminder.publicLetters.one':
@@ -13154,4 +13366,15 @@ export const pagesFr: PageMessages = {
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',
   'followUps.mailSubject': 'Notre devis : {title}',
+  'apprentices.siteNote':
+    'Ceci est une aide basée sur le planning publié, pour vos chantiers uniquement. Convenez avec le bureau de ce qu’il faut changer.',
+  'choices.apprenticeSiteNotes.title': 'Remarques sur les apprentis pour les chefs de chantier',
+  'choices.apprenticeSiteNotes.question':
+    'Les chefs de chantier peuvent-ils voir les remarques sur les apprentis et les jeunes travailleurs de leurs propres chantiers ?',
+  'choices.apprenticeSiteNotes.on': 'Oui, pour aujourd’hui et demain',
+  'choices.apprenticeSiteNotes.what':
+    'Rien de nouveau. Dans le contrôle Prêt à commencer, un chef de chantier voit uniquement la remarque, par exemple un jour d’école, pas de tuteur sur le chantier ou des heures trop longues pour un mineur. Une remarque peut révéler qu’une personne est mineure. L’anniversaire, les jours d’école, le tuteur et le contrat restent au bureau. Cela ne fonctionne que si vous notez les apprentis.',
+  'choices.apprenticeSiteNotes.law':
+    'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
 };

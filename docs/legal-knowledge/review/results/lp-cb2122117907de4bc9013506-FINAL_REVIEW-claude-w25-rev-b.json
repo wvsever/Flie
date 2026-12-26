@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cb2122117907de4bc9013506",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "cea28460b93238cbbde80fa9907391b6da27369f",
+  "startedAt": "2026-12-25T11:49:00Z",
+  "completedAt": "2026-12-25T11:55:18Z",
+  "assigned": [
+    "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+    "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+    "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602",
+    "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+      "inputSha256": "dc3e70367cd6a1ba5a8f3e8b8c57c1d09faa7e5594c9f3cefefc002a348d1e48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that any transitional rule choosing the applicable version 'was not read'. Title 9 of the archived decree (arts. 95-101) contains no transitional rule for arts. 53-61, art. 102 puts the decree into force on 1 January 2019, and art. 94, 11° repeals the ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements, the predecessor regime. The unknown for files from 1 January 2015 to 31 December 2018 is correctly kept but could be stated more precisely.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 95-101 contain no transitional rule for art. 58, that the decree entered into force on 1 January 2019 (art. 102) and repealed the ministerial decree of 29 March 2013 (art. 94, 11°), which is not archived, so the rules for files from 2015 to 2018 stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 58: trigger, categories, points 1°-5° verified verbatim"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 53 ventilation exemption, matches"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 54, matches"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 1, 4°, 5°, 15°, 18° (from 1 January 2024), matches"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 61, declarant, matches"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sibling article with a separate trigger"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sibling article with a separate trigger"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1cf240bbdbc69cf70923f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a95db33ddb36e0d082c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92cced5dc829154bafc7e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b58453eb8c686c55832dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7455ff9e00bd2309bc8d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e872d8ecbc7e79402bb5611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b34bd46300b8600df683eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4147fb1f09183bf1e5f87a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "90acc7e0a028343500b9a7b3bd0c29b8c90c5f52d32a5ed7c8fef9e8552f59a9"
+      },
+      "unreadSources": [
+        "Energy Decree of 19 November 2010, annexes VII and X: values referred to by arts. 58-60 not checked (the records do not state them).",
+        "Ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements (repealed by art. 94, 11° of the 2018 decree from 1 January 2019): not archived; rules for files from 1 January 2015 before 2019 stay unknown.",
+        "Versions of art. 1 of the 2018 decree before 1 January 2024: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "dc3e70367cd6a1ba5a8f3e8b8c57c1d09faa7e5594c9f3cefefc002a348d1e48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building, renovating or converting agricultural buildings of these categories in Flanders carries out works that must meet these EPB-derogating requirements of the declarant's file.",
+        "blind": false
+      },
+      "notes": "Art. 58 read in full in the archived Codex consolidation (c6b1c52a…), version from 1 January 2019 with no end date; quotes, U-value 0.40 W/m²K, covered elements, art. 53 exemption, art. 54 inapplicability via art. 1, 15° and the art. 1 definitions are correct. One rule per record; no other ACTIVE record states art. 58 (lk-d182e25c and lk-fd82c7a6 cite it only for Energy Decree rules). DEPENDS_ON target lk-412d894f digest verified on origin/main. Attestation blind false: the record's own limitations name an earlier review conclusion (the Opus final review claude-w25-rev-a of package lp-1c7b389a08241a7e236c2eac found that arts. 58, 59 and 60 have separate triggers)."
+    },
+    {
+      "propositionId": "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+      "inputSha256": "9d1e2b9e16d13df82ad2251609a576d653060734bfd4180b59a44f8bb5790f07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that any transitional rule choosing the applicable version 'was not read'. Title 9 of the archived decree (arts. 95-101) contains no transitional rule for arts. 53-61, art. 102 puts the decree into force on 1 January 2019, and art. 94, 11° repeals the ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements, the predecessor regime. The unknown for files from 1 January 2015 to 31 December 2018 is correctly kept but could be stated more precisely.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 95-101 contain no transitional rule for art. 59, that the decree entered into force on 1 January 2019 (art. 102) and repealed the ministerial decree of 29 March 2013 (art. 94, 11°), which is not archived, so the rules for files from 2015 to 2018 stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 59: trigger, categories, points 1°-6° verified verbatim"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 53 ventilation exemption, matches"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 54, matches"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 1, 4°, 5°, 15°, 18° (from 1 January 2024), matches"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 61, declarant, matches"
+        },
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sibling article with a separate trigger"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sibling article with a separate trigger"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1cf240bbdbc69cf70923f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a95db33ddb36e0d082c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92cced5dc829154bafc7e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b58453eb8c686c55832dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7455ff9e00bd2309bc8d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e872d8ecbc7e79402bb5611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b34bd46300b8600df683eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4147fb1f09183bf1e5f87a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "90acc7e0a028343500b9a7b3bd0c29b8c90c5f52d32a5ed7c8fef9e8552f59a9"
+      },
+      "unreadSources": [
+        "Energy Decree of 19 November 2010, annexes VII and X: values referred to by arts. 58-60 not checked (the records do not state them).",
+        "Ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements (repealed by art. 94, 11° of the 2018 decree from 1 January 2019): not archived; rules for files from 1 January 2015 before 2019 stay unknown.",
+        "Versions of art. 1 of the 2018 decree before 1 January 2024: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "9d1e2b9e16d13df82ad2251609a576d653060734bfd4180b59a44f8bb5790f07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building, renovating or converting agricultural buildings of these categories in Flanders carries out works that must meet these EPB-derogating requirements of the declarant's file.",
+        "blind": false
+      },
+      "notes": "Art. 59 read in full in the archived Codex consolidation (c6b1c52a…), version from 1 January 2019 with no end date; quotes, U-value 0.40 W/m²K, covered elements, art. 53 exemption, art. 54 inapplicability via art. 1, 15° and the art. 1 definitions are correct. One rule per record; no other ACTIVE record states art. 59 (lk-d182e25c and lk-fd82c7a6 cite it only for Energy Decree rules). DEPENDS_ON target lk-412d894f digest verified on origin/main. Attestation blind false: the record's own limitations name an earlier review conclusion (the Opus final review claude-w25-rev-a of package lp-1c7b389a08241a7e236c2eac found that arts. 58, 59 and 60 have separate triggers)."
+    },
+    {
+      "propositionId": "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602",
+      "inputSha256": "cdfb5df093bfc0b90a41cc2c7150b63d0b96dcbe040094a6f6bee970f5c50e88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that any transitional rule choosing the applicable version 'was not read'. Title 9 of the archived decree (arts. 95-101) contains no transitional rule for arts. 53-61, art. 102 puts the decree into force on 1 January 2019, and art. 94, 11° repeals the ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements, the predecessor regime. The unknown for files from 1 January 2015 to 31 December 2018 is correctly kept but could be stated more precisely.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 95-101 contain no transitional rule for art. 60, that the decree entered into force on 1 January 2019 (art. 102) and repealed the ministerial decree of 29 March 2013 (art. 94, 11°), which is not archived, so the rules for files from 2015 to 2018 stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 60: trigger, categories, points 1°-6° verified verbatim"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 53 ventilation exemption, matches"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 54, matches"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 1, 4°, 5°, 15°, 18° (from 1 January 2024), matches"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 61, declarant, matches"
+        },
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sibling article with a separate trigger"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sibling article with a separate trigger"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1cf240bbdbc69cf70923f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a95db33ddb36e0d082c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92cced5dc829154bafc7e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b58453eb8c686c55832dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7455ff9e00bd2309bc8d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e872d8ecbc7e79402bb5611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b34bd46300b8600df683eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4147fb1f09183bf1e5f87a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "90acc7e0a028343500b9a7b3bd0c29b8c90c5f52d32a5ed7c8fef9e8552f59a9"
+      },
+      "unreadSources": [
+        "Energy Decree of 19 November 2010, annexes VII and X: values referred to by arts. 58-60 not checked (the records do not state them).",
+        "Ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements (repealed by art. 94, 11° of the 2018 decree from 1 January 2019): not archived; rules for files from 1 January 2015 before 2019 stay unknown.",
+        "Versions of art. 1 of the 2018 decree before 1 January 2024: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "cdfb5df093bfc0b90a41cc2c7150b63d0b96dcbe040094a6f6bee970f5c50e88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building, renovating or converting agricultural buildings of these categories in Flanders carries out works that must meet these EPB-derogating requirements of the declarant's file.",
+        "blind": false
+      },
+      "notes": "Art. 60 read in full in the archived Codex consolidation (c6b1c52a…), version from 1 January 2019 with no end date; quotes, U-value 0.40 W/m²K, covered elements, art. 53 exemption, art. 54 inapplicability via art. 1, 15° and the art. 1 definitions are correct. One rule per record; no other ACTIVE record states art. 60 (lk-d182e25c and lk-fd82c7a6 cite it only for Energy Decree rules). DEPENDS_ON target lk-412d894f digest verified on origin/main. Attestation blind false: the record's own limitations name an earlier review conclusion (the Opus final review claude-w25-rev-a of package lp-1c7b389a08241a7e236c2eac found that arts. 58, 59 and 60 have separate triggers)."
+    },
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "25ec11cd0e2a9b19e7bb0b4f795edde2c19fa5ab185e15f53eee50cc71aa7ec5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 53 ventilation exemption, matches"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 54, matches"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 1, 4°, 5°, 15°, 18° (from 1 January 2024), matches"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 61, declarant, matches"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1cf240bbdbc69cf70923f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9a95db33ddb36e0d082c828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92cced5dc829154bafc7e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b58453eb8c686c55832dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7455ff9e00bd2309bc8d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e872d8ecbc7e79402bb5611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b34bd46300b8600df683eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4147fb1f09183bf1e5f87a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "90acc7e0a028343500b9a7b3bd0c29b8c90c5f52d32a5ed7c8fef9e8552f59a9"
+      },
+      "unreadSources": [
+        "Energy Decree of 19 November 2010, annexes VII and X: values referred to by arts. 58-60 not checked (the records do not state them).",
+        "Ministerial decree of 29 March 2013 on general derogations and exemptions from EPB requirements (repealed by art. 94, 11° of the 2018 decree from 1 January 2019): not archived; rules for files from 1 January 2015 before 2019 stay unknown.",
+        "Versions of art. 1 of the 2018 decree before 1 January 2024: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "25ec11cd0e2a9b19e7bb0b4f795edde2c19fa5ab185e15f53eee50cc71aa7ec5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company building, renovating or converting agricultural buildings of these categories in Flanders carries out works that must meet these EPB-derogating requirements of the declarant's file.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT, successors lk-1c4e5013, lk-3785ab8c, lk-67d5c8ad, which together cover arts. 58, 59 and 60). Its content matches the archived text; the compound form is resolved by the split and the record says it should not be used on its own; the title's 'heating-related' wording is superseded by the art. 60 successor. Attestation blind false: the record's limitations name earlier review conclusions, including reviews by session claude-w25-rev-b, the name of this session."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at cea28460b93238cbbde80fa9907391b6da27369f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at cea28460b93238cbbde80fa9907391b6da27369f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Verified against the archived Codex consolidation of the ministerial decree of 28 December 2018 (legal-sources/flemish-energy-ministerial-decision.html, unchanged between the base commit and origin/main 6fab345e), including arts. 1, 52-61, 94-102.",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-energy-performance-ministerial-amendment-2022-07-18",
+      "sourceSha256": "313ce90afffcdff4c090fa3fd036123c5a3579b36a52a31c463db3e3954ed3c5"
+    },
+    {
+      "sourceId": "flemish-epb-ministerial-decree-2024-10-29-gazette",
+      "sourceSha256": "206b840a3e9624211fb76f9df315549c65ce65209f473747fc660e3ac895e165"
+    }
+  ]
+}

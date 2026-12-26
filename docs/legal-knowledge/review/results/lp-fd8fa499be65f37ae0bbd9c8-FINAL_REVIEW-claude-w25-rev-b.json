@@ -1,0 +1,922 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fd8fa499be65f37ae0bbd9c8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+  "startedAt": "2026-12-25T18:06:07Z",
+  "completedAt": "2026-12-25T18:13:54Z",
+  "assigned": [
+    "lk-30176799-236d-4fc3-9e1a-a75e5bc21060",
+    "lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc",
+    "lk-5f9540d1-5d9c-4dbb-a9d2-85a4c9e62d15",
+    "lk-666b5097-fc2d-4bff-a635-05ed3fb5aa20",
+    "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+    "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+    "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+    "lk-7016b71a-2f4a-42a2-af92-000000000008",
+    "lk-7016b71a-2f4a-42a2-af92-000000000012",
+    "lk-7016b71a-2f4a-42a2-af92-000000000013",
+    "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+    "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-30176799-236d-4fc3-9e1a-a75e5bc21060",
+      "inputSha256": "cd675832eddae1656588a4ed413dd4e4c326d35b2b4660b3fd4f414cd9c5e2e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The conditions of old art. 5, §§ 1 and 4, are taken from the extract printed in addendum B35 (version from 3 November 2026); the binding text of art. 5 of the notification decree in its version before the 1 March 2026 repeal is not archived (the archived Justel text shows only 'Opgeheven'), and the record does not say so.",
+          "proposedCorrection": "Add a limitation that the original text of art. 5 (as replaced on 15 July 2016) in force until 28 February 2026 was not archived or compared, so the conditions rest on the form's extract.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5dacc4afd2541b163b4e696f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88a64c4a9ca61c7bc4baa5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e8f44ff7cf038b07219e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3251a060db8bd37f70862c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de682da48f662371f2f96359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish notification decree of 16 July 2010, art. 5 as replaced by the Flemish Government decree of 15 July 2016 (version in force until 28 February 2026): not archived; the archived Justel text (updated to 26 February 2026) shows only 'Opgeheven', so the conditions rest on the extract printed in the Omgevingsvergunningsbesluit addendum"
+      ],
+      "attestation": {
+        "propositionSha256": "cd675832eddae1656588a4ed413dd4e4c326d35b2b4660b3fd4f414cd9c5e2e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical notification route for constructions in Flemish seaport areas, relevant to a construction company only for acts notified before 1 March 2026; the current exemption route is correctly pointed to arts. 4.1 and 4.4 of the permit-free acts decree, which I read in the archived Codex version.",
+        "blind": true
+      },
+      "notes": "Checked against addendum B35 text, the 6 February 2026 amending decree (arts. 2 to 4), the Justel text of the notification decree (art. 5 repealed, art. 6 exclusions) and arts. 4.1 and 4.4 of the permit-free acts decree; one route per record; no ACTIVE duplicate found (B37 buildings and arts. 4.1/4.2 exemptions are separate records)."
+    },
+    {
+      "propositionId": "lk-5dde66aa-8c74-4075-ae8a-8186a18c84dc",
+      "inputSha256": "4973890d79690610cadf03ba7062e041bb98c455aa8edf0ddb540c3a56bd3e2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The conditions of old art. 5, §§ 2 and 4, are taken from the extract printed in addendum B36 (version from 3 November 2026); the binding text of art. 5 of the notification decree in its version before the 1 March 2026 repeal is not archived (the archived Justel text shows only 'Opgeheven'), and the record does not say so.",
+          "proposedCorrection": "Add a limitation that the original text of art. 5 (as replaced on 15 July 2016) in force until 28 February 2026 was not archived or compared, so the conditions rest on the form's extract.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3251a060db8bd37f70862c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de682da48f662371f2f96359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee9afad90facb1f3318e1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0dc845b480bb675770c833f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish notification decree of 16 July 2010, art. 5 as replaced by the Flemish Government decree of 15 July 2016 (version in force until 28 February 2026): not archived; the archived Justel text (updated to 26 February 2026) shows only 'Opgeheven', so the conditions rest on the extract printed in the Omgevingsvergunningsbesluit addendum"
+      ],
+      "attestation": {
+        "propositionSha256": "4973890d79690610cadf03ba7062e041bb98c455aa8edf0ddb540c3a56bd3e2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical notification route for paving in Flemish seaport areas, relevant to a construction company only for acts notified before 1 March 2026; the current exemption route is correctly pointed to arts. 4.2 and 4.4 of the permit-free acts decree, which I read in the archived Codex version.",
+        "blind": true
+      },
+      "notes": "Checked against addendum B36 text, the 6 February 2026 amending decree, the Justel text of the notification decree (art. 6) and arts. 4.2 and 4.4 of the permit-free acts decree; figures 50 m, 500 m², 100%, 10 m, 3 m match; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-5f9540d1-5d9c-4dbb-a9d2-85a4c9e62d15",
+      "inputSha256": "83e80b8a16abcf85aeba800d6015ec9c254d381b183b7061680ad6ee3cc72efa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca7f21a152c058004e5ce48e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f9540d15d9cedbbc9d285a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2813122220ef653add589ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87dba1673d142c76dea8391f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "83e80b8a16abcf85aeba800d6015ec9c254d381b183b7061680ad6ee3cc72efa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operating duty for Flemish installations of subrubric 2.2.3, d) (storage and pretreatment of cuttings), which a contractor managing verges may operate; scope art. 5.2.2.3bis.1 and annex 1 confirmed.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.2.3bis.4 (version from 25 July 2009) identical in the 13 December 2026 Codex copy; subsection scope and annex 1 subrubric 2.2.3 d) checked; no amendment to this subsection found in the archived 2024-2026 amending decrees; no duplicate."
+    },
+    {
+      "propositionId": "lk-666b5097-fc2d-4bff-a635-05ed3fb5aa20",
+      "inputSha256": "c713b81a81774079be83eb14541af611d6e138c25c75d586f60568ac3c38c06a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "The record joins two rules of art. 5.53.6.1.5 with different triggers and duties: the unconditional first paragraph (the groundwater lowering is not kept longer than needed for the current project phase) and the second paragraph (only after an unforeseen standstill of more than four weeks, the dewatering is adjusted on the basis of an expert-approved action plan that is kept available to the supervisor, without prejudice to art. 6 of the permit decree). The corpus states neighbouring paragraphs of the same subsection (e.g. art. 5.53.6.1.4) as separate records.",
+          "proposedCorrection": "Split into (a) art. 5.53.6.1.5, first paragraph: phase-duration limit of the groundwater lowering; and (b) art. 5.53.6.1.5, second paragraph: on an unforeseen standstill of more than four weeks, judicious adjustment on the basis of an expert-approved action plan kept available to the supervisor, without prejudice to art. 6 of the decree of 25 April 2014. Keep the subrubric 53.2 scope and the rubric 53 exception d in both.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e7"],
+          "explanation": "Rubric 53 exception d also states that useful use of up to 5000 m³ of dewatering water per year is included in the exception; the record's paraphrase omits that sentence.",
+          "proposedCorrection": "Add: useful use of up to 5000 m³ of dewatering water per year is included in this exception.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de0cff12491d34fb83946353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79a42471fc7c487230ef0303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "c713b81a81774079be83eb14541af611d6e138c25c75d586f60568ac3c38c06a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-site dewatering of subrubric 53.2 is a core construction activity in Flanders; scope art. 5.53.6.1.1, annex 1 rubric 53 (2026-11-03 and identical 2027-09-26 versions) and art. 6 of the permit decree confirmed.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.53.6.1.5 (version from 8 April 2025) verified in the 13 December 2026 Codex copy; content correct, but two rules in one record. No ACTIVE duplicate of art. 5.53.6.1.5 found."
+    },
+    {
+      "propositionId": "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+      "inputSha256": "69086881bce61b681cf46e203a39f3572b1067a29b3cf82c4ab8368ef854b4fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947e30ebf4b0082cb93a782a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37a045ffd60f80f30ffa8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "69086881bce61b681cf46e203a39f3572b1067a29b3cf82c4ab8368ef854b4fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General management duty for Flemish extractive-waste facilities of rubric 2.3.11; scope art. 5.2.6.0.1 § 1 confirmed; a construction company is covered only if it operates such a facility.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.6.1.1 (version from 25 August 2008) identical in the 13 December 2026 Codex copy; art. 5.2.6.0.1 § 2 and art. 5.2.6.10.1 § 3 do not disapply it (checked); the 2026 industrial-emissions amendment touches art. 5.2.6.3.2 only; no duplicate."
+    },
+    {
+      "propositionId": "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+      "inputSha256": "07e2ed263a57b28a6112a6d4e57da4419a5debc9f8e599c0b11e43243d7371c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88d50218094b45b687def22d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1991621b8bbbadb164d30096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bc6914fb616f546c4d46ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-977d0bb92564b6a656f2c82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "07e2ed263a57b28a6112a6d4e57da4419a5debc9f8e599c0b11e43243d7371c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Financial-security adjustment for Flemish extractive-waste facilities of rubric 2.3.11; scope and exclusions (art. 5.2.6.0.1 § 2 both paragraphs, art. 5.2.6.10.1 § 3) confirmed in the archived text.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.6.8.1 §§ 1 and 4 verified in the 13 December 2026 Codex copy; exclusions quoted correctly; the reading of 'artikel 5.2.6.8' as 5.2.6.8.1 is flagged as a reading; exception records exist separately and are referenced, not duplicated."
+    },
+    {
+      "propositionId": "lk-6dceb359-6d94-45eb-be46-82adb8d51c00",
+      "inputSha256": "c2e35053613078af26598b1725ee6bb46f22d627b668aeecbf6cea87dcf34439",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c05e259734733020e3ca5643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dceb3596d9425eb3e4682ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f11dbeca1cf713857882727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89c82018280a6de0ff658e82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6942fb1a66f21d939c13b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-490c1a0244a3d3f030797452",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2459b341-61ec-4221-8c61-a9434a0eebd4": "8327f13111da98652c1752542474f339368cfbe67448b44099ff468e483d59d2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "c2e35053613078af26598b1725ee6bb46f22d627b668aeecbf6cea87dcf34439",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permit deviation from the 100 m distance rule for Flemish installations of subrubrics 20.3.5, 30.2.1° and 30.9 (ceramic and similar products); scope art. 5.30.1.1, art. 5.30.0.2 and the chapter scope art. 5.30.0.1 (held in the EXCEPTION_TO target) confirmed.",
+        "blind": true
+      },
+      "notes": "Arts. 5.30.1.1, 5.30.1.2, 5.30.0.1 and 5.30.0.2 verified in the 13 December 2026 Codex copy; EXCEPTION_TO target lk-2459b341 read (digest bound). The target also lists this deviation among its exceptions; an exception record beside the rule is not a duplicate. The open question on subrubric 20.3.5 and class 1 is correctly left unsettled."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000008",
+      "inputSha256": "5546dfad99ccbb8a78124c4f6eb33eff66a4b518bcce25add4b78974b7f64353",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5140be6ee69c7640a2aee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc20f27e612dd841b7d38e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3308133f00125722077959d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-430f24d433e7ee5afaa98390",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c6c787eed1d70c7bacdfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ce722e096d2f1c8205818f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c1bbf6014d643693cbe8dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-771c269725015a8a314a71e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6526b84d86a4bdf6d2a8afd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c102f23fcde897b56dab7d1f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "5546dfad99ccbb8a78124c4f6eb33eff66a4b518bcce25add4b78974b7f64353",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General siting rule for Flemish class 3 installations, which construction companies commonly operate (e.g. storage, small installations at yards); part 4 scope art. 4.1.0.1 and the siting exemptions of arts. 3.1.1 § 5, 3.2.1.1 and 3.2.2.2 confirmed.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.1.1 and arts. 3.1.1 § 5, 3.2.1.1, 3.2.2.2 verified in the 13 December 2026 Codex copy. The minister's individual deviation power (art. 1.2.2.1) is not mentioned; not a blocking omission. No duplicate."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000012",
+      "inputSha256": "3e9f2140f589cdd790f27b824789fb078068abd3c21a6cdc93886868a3ddec38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d0f8751ab16284b58f536996",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd4ee618825e515070a40fb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f53d399332bc46ddc64a3cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f3aa5cf59605956421f68a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4889078d61a81e4103043f63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd79acb8b16ec50968d6c9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0649d6b6fa10acd6ef4d3a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad806de9b3d556aa9cc9dd4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e9f2140f589cdd790f27b824789fb078068abd3c21a6cdc93886868a3ddec38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Preparatory-works duty for Flemish category 3 (inert-waste) landfills of rubric 2.3.6; scope art. 5.2.4.0.1 and § 1 limitation to category 3 confirmed; category 1 and 2 rule art. 5.2.4.3.3 correctly kept apart.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.4.3.4 §§ 1 to 3 verified in the 13 December 2026 Codex copy; no duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000013",
+      "inputSha256": "e059c7bf4e1580ebcc8e499113e85a06e196bf1f4c557d37de5dec7b3df466d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97120ba53f3d710efb9274d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01beb889e46389217186c73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbb91123f49de3b3af9b78c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337827fe9dae6d188f07784f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01029e15d16140f16eb77eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be04d3b20dba75e729fa86ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d850d575a5309bdf13ea51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd145bacb30f3341b9b5ba3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690ddb1a389381c4c106eca6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "e059c7bf4e1580ebcc8e499113e85a06e196bf1f4c557d37de5dec7b3df466d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Design and operating duty for Flemish wastewater treatment installations of subrubric 3.6; chapter scope art. 5.3.0.1 and section heading confirmed; a construction company is covered only if it operates such an installation.",
+        "blind": true
+      },
+      "notes": "Art. 5.3.1.2 verified in the 13 December 2026 Codex copy; the section 5.3.1 heading versus subrubric 3.6 question is correctly left open; no duplicate."
+    },
+    {
+      "propositionId": "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+      "inputSha256": "507826e14ba04a448fcf0fe135754eeffc674d80d5fb6e52047f63fbabb83415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it was not verified whether art. 11 (version from 23 October 2020) is still in force on 9 December 2026. The archived Codex consolidation of the Omgevingsvergunningsbesluit (which holds versions up to 3 November 2026) lists that version without an end date, and art. 17 of the decree of 25 April 2014 is archived as version from 1 September 2019 to 2999-12-31, so the note is stale.",
+          "proposedCorrection": "State that the archived consolidation shows art. 11 in its version from 23 October 2020 as current (no end date) and drop the 'not verified' remark.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a39630564231c3c48a68b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8671cdd393691dcf5bedd2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b305f72801aa9e877a501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953d71056089535ed79a5b0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "21819d9528987ca27617e027b14c199afd8d80c253bdc17943b72f13779d03db"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "507826e14ba04a448fcf0fe135754eeffc674d80d5fb6e52047f63fbabb83415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Procedure choice for Flemish environmental permit applications, including limited changes and temporary installations that construction companies apply for; art. 11 with arts. 12, 14 and art. 17 §§ 2 to 4 of the decree of 25 April 2014 confirmed.",
+        "blind": false
+      },
+      "notes": "Art. 11, art. 14 and art. 12 verified in the archived Codex consolidation; art. 17 §§ 3 and 4 verified; DEPENDS_ON target lk-03196a07 read (digest bound). lk-409a84c2 (art. 13 read with art. 11, 2°) overlaps only partly, not a duplicate. Blind false: member listed in knownReviewExposure and its text states it was reviewed by Fable."
+    },
+    {
+      "propositionId": "lk-fda7d3ee-533a-48b4-973b-f492ba8f0040",
+      "inputSha256": "c388277fd6c4491a6f470a4577981d91609ec721b01c54567827b364877c4531",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5dacc4afd2541b163b4e696f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88a64c4a9ca61c7bc4baa5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e8f44ff7cf038b07219e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3251a060db8bd37f70862c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de682da48f662371f2f96359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee9afad90facb1f3318e1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0dc845b480bb675770c833f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish notification decree of 16 July 2010, art. 5 as replaced by the Flemish Government decree of 15 July 2016 (version in force until 28 February 2026): not archived; the archived Justel text (updated to 26 February 2026) shows only 'Opgeheven', so the conditions rest on the extract printed in the Omgevingsvergunningsbesluit addendum",
+        "Belgian Official Gazette text not compared (Codex Vlaanderen consolidation used)"
+      ],
+      "attestation": {
+        "propositionSha256": "c388277fd6c4491a6f470a4577981d91609ec721b01c54567827b364877c4531",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical split original covering addenda B35 and B36 (seaport notification routes ended 1 March 2026); kept as history with lifecycle SPLIT and successors lk-30176799 and lk-5dde66aa, which together cover both routes.",
+        "blind": false
+      },
+      "notes": "Split original reviewed as history: the split into the constructions route (B35) and the paving route (B36) is correct and complete; the successors add the 'mainly permitted or deemed-permitted' and park-area qualifiers that this original paraphrase omits. No further edit of the history record is proposed. Blind false: member listed in knownReviewExposure and its text states it was reviewed by Fable."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "notes": "Blind final review of 12 changed or split records against the archived Codex Vlaanderen VLAREM II copy of 13 December 2026, annex 1 versions from 3 November 2026 (and 26 September 2027 for rubric 53), the Omgevingsvergunningsbesluit and permit decree consolidations, the notification decree (Justel) and its 6 February 2026 amending decree, and the permit-free acts decree (Codex). Records were read at main 376927c8d937e166d9cd1a67866e0d504c5fc6ea; all member digests equal the prepared digests and no relevant source or record changed since the base commit. Attestation blind is false for the two members in knownReviewExposure."
+}

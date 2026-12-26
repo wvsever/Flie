@@ -12,6 +12,7 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { Session } from '../session/session.service';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { PrintPaper } from '../shared/print-paper';
@@ -46,9 +47,10 @@ const draftOf = (card: FacilityCard | null): Draft => ({
 });
 
 /**
- * Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149), for administrators: the
+ * Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149). For administrators the
  * numbers the sector agreement asks for the people planned together, who provides what, and an
- * agreement with a subcontractor to print. All of it is advice; planning stays possible.
+ * agreement with a subcontractor to print; the site's supervisors read who provides what. All of it
+ * is advice; planning stays possible.
  */
 @Component({
   selector: 'flie-site-facilities',
@@ -81,10 +83,28 @@ const draftOf = (card: FacilityCard | null): Draft => ({
       <header class="page-header">
         <h1>{{ i18n.t('facilities.title') }}</h1>
         <p class="muted">{{ page()?.siteLabel }}</p>
-        <p class="muted">{{ i18n.t('facilities.hint') }}</p>
+        <p class="muted">
+          {{ i18n.t(session.isAdmin() ? 'facilities.hint' : 'facilities.supervisorHint') }}
+        </p>
       </header>
       <flie-run-message [run]="run" />
-      @if (page(); as page) {
+      @if (!session.isAdmin()) {
+        @if (page(); as page) {
+          <section class="card" aria-labelledby="facility-read">
+            <h2 id="facility-read">{{ i18n.t('facilities.who') }}</h2>
+            <ul class="rows">
+              @for (item of items; track item) {
+                <li class="row" [attr.data-provided]="item">
+                  <div class="row-main">
+                    <span class="row-title">{{ i18n.t(itemKey(item)) }}</span>
+                    <span class="row-meta">{{ provided(page.card?.items?.[item]) }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      } @else if (page(); as page) {
         <section class="card" aria-labelledby="facility-numbers">
           <h2 id="facility-numbers">{{ i18n.t('facilities.numbers') }}</h2>
           @if (!sector()) {
@@ -266,6 +286,7 @@ const draftOf = (card: FacilityCard | null): Draft => ({
 export default class SiteFacilities implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
+  protected readonly session = inject(Session);
   private readonly api = inject(Api);
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
@@ -321,6 +342,20 @@ export default class SiteFacilities implements OnInit {
   protected provider(item: FacilityItem): string {
     const by = this.page()?.card?.items[item].by ?? null;
     return by === null ? this.dots : this.i18n.t(`facilities.by.${by}`);
+  }
+
+  /** Who provides it, from which day and where the agreement is, in one line. */
+  protected provided(answer: FacilityAnswer | undefined): string {
+    if (!answer?.by) return this.i18n.t('facilities.by.nobody');
+    return [
+      this.i18n.t(`facilities.by.${answer.by}`),
+      answer.from === null
+        ? null
+        : `${this.i18n.t('facilities.from')} ${this.i18n.formatLocalDate(answer.from)}`,
+      answer.paper === null ? null : `${this.i18n.t('facilities.kept')}: ${answer.paper}`,
+    ]
+      .filter(Boolean)
+      .join(' · ');
   }
 
   protected set(change: Partial<Draft>): void {

@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ba7a22bbca1a412a208f0a2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-215"
+  },
+  "baseCommit": "e521f059922a6b845ccb90e8ddfcf14d31ac8333",
+  "startedAt": "2026-12-25T11:27:57Z",
+  "completedAt": "2026-12-25T11:34:39Z",
+  "assigned": [
+    "lk-135bcd7f-c9d4-4341-a3f6-3d41e36d3970",
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "lk-274e00f0-1385-4895-a30e-8c483fb61c21",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "lk-7b939e0d-1574-4b2f-9426-507c8913376f",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-b616b826-2441-4851-b39f-0743e4257166",
+    "lk-b7347284-c73d-41ed-95bc-f87935637dc9",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+    "lk-fc118191-f2d9-475f-9930-09d04bffe484"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-135bcd7f-c9d4-4341-a3f6-3d41e36d3970",
+      "inputSha256": "54afc872bc9b8c6a2ed5ac487dd2d5df4b9b280dc35b3eea84d550d39a35b892",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "'The date of the notification or permit application decides' has no reservation for art. 9.1.1 of the Energiebesluit (p-16488804c1df152158ee3dab): a changed permit without added EPB units follows the requirements of the original application (third paragraph), and a regularisation of a building offence follows the requirements in force when the works started (fourth paragraph). How art. 68 of the decree of 29 May 2026 and that rule combine for a regularisation applied for from 2027 is not addressed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that changed permits and regularisation applications follow art. 9.1.1, second to fourth paragraphs, and that their combination with art. 68 was not settled.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a724682977772969e0e18a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1085d87ca519276362ad19d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decisions of 4 April 2014 and 10 December 2021 that amended art. 9.1.22 (not archived)"
+      ],
+      "notes": "Read art. 9.1.22 (Codex version 1545997 from 20 July 2026, and the 7 January 2027 consolidation), arts. 37, 68 and 69 of the decree of 29 May 2026 and art. 9.1.1. Art. 37 deletes only the words ', tenzij het gebouw een zorgwoning bevat'; art. 68 names art. 37 among the articles that apply exclusively to files notified or applied for from 1 January 2027. So 2027-01-01 is the right start for the wording without the care-dwelling exception, not the Codex date of 20 July 2026, which the record explains. 'Minder dan 50 m2' is rendered as strictly under. Open end holds: the 2027 consolidation shows no end. The title limits itself to files from 2027, so nothing future is presented as current. Only the absolute sentence on the deciding date needs a reservation for regularisations and changed permits.",
+      "attestation": {
+        "propositionSha256": "54afc872bc9b8c6a2ed5ac487dd2d5df4b9b280dc35b3eea84d550d39a35b892",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that builds a detached building under 50 m² under a file from 1 January 2027 needs to know whether EPB requirements apply.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "inputSha256": "fca8afdcf28f1efb8cde11e7ff319a7314deccf0131c773a668a072429c51706",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The pre-2006 building condition (connected to the distribution network, or first used, before 1 January 2006) is stated only for the loan (MVL). Art. 5.189, § 7 of the Besluit Vlaamse Codex Wonen (p-9f221693726ca0ee2ecfbe0e) sets the same condition for the MVP allowance, and Energiebesluit art. 6.4.1/6, § 2 (p-3f251584f34cf0615c8f2f3f) for the art. 6.4.1/1 premiums. For floor works the record states it with art. 7.9.2/0/12 only. The record only disclaims further conditions 'for the applicant', so a reader can infer that MVP has no building-age condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that for MVP too the dwelling must have been connected to the electricity network before 1 January 2006 or first used before that date (art. 5.189, § 7).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701346fbc2d0336d4f08d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935d6ecb506116c88a83fd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f04ab4c63b1255d2da98e5bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c55b9d9fcc004167f51b3c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8475f82e7225f793621610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1aff9734c9f45fb6bd18567",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision designating the related works for associations of co-owners from 1 January 2027 (not archived)",
+        "Current web version of the information sheet"
+      ],
+      "notes": "Read the floor section of the sheet (page 6/9 with footnote 5), art. 6.4.1/1, § 1, 5°, art. 5.189, § 2, 4°, a) to d) and § 3, and art. 7.9.2/0/12 in the 2026 and 2027 versions. Rd at least 2 m²K/W for the new layer holds in sheet and law. The graded treatment of related works is right: load-bearing floor and screed are listed only 'samen met' a); foundation works need a) for MVP (§ 3) but for the loan may follow insulation already at level (last paragraph, 4°). Intermediate floors fall under category 8°, which gives no right. The conflict on a layer below Rd 2 is put correctly: point 5° of art. 7.9.2/0/12 finances extra insulation 'om te komen tot' the minimum. Dates: the three article versions start on 1 January 2026, the co-owner paragraph on 1 January 2027 and is announced as such; the 28 February 2026 closing of the premium rows and the loan end of 31 July 2032 match. Missing: the pre-2006 condition for MVP.",
+      "attestation": {
+        "propositionSha256": "fca8afdcf28f1efb8cde11e7ff319a7314deccf0131c773a668a072429c51706",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor placing floor or basement-ceiling insulation for a customer who applies for MVP or MVL is the actor of the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-274e00f0-1385-4895-a30e-8c483fb61c21",
+      "inputSha256": "bcc1b111dd8b076bb1831f7a86f342a1fdfc08b2cc1e9e837b4599548bb3e59f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record says only that payment was requested from the electricity distribution system operator. Since 1 July 2025 art. 6.4.1/6, § 1 of the Energiebesluit (p-e27e703488a684083de6f732) says the premiums of art. 6.4.1/1/4, among others, can be applied for only through the single desk ('uniek loket').",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the request ran through the single desk under art. 6.4.1/6, § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ede9f1f7c2dd305722d99ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30158154461be38e14223f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac55ea6b76eaaa0d60342e72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cf81c80075861fa8b37649b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dec4f426eea355038b59452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dda06e328736e0f20ec97cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3d9a55f22243775d9f06ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886b53ddda773f4987b49279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27e703488a684083de6f732",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Art. 6.4.1/1/4 as in force on 1 January 2025 (not archived)"],
+      "notes": "Read art. 6.4.1/1/4, §§ 1, 2, 4 and 5 (version 1536094 from 1 January 2026), its 2027 copy, art. 12.3.39 and arts. 14 and 50 of the decree of 4 February 2022. § 1, fifth paragraph holds the twelve months after the five-year term; § 5 closes applications on 30 June 2026. The arithmetic is right: the earliest term starts on 1 January 2021, so twelve months after it always ends after 30 June 2026 and § 5 was decisive. That § 5 covers the payment request is an inference, which the record labels; § 1, sixth paragraph calls that request the only 'aanvraag'. 2026-07-01 as exclusive end fits 'tot en met 30 juni 2026', and the title says historical. Art. 14, 1° dates from 1 July 2022 under art. 50, 2° (exceptions name arts. 11 and 21, not 14). Missing is only the filing channel of art. 6.4.1/6, § 1.",
+      "attestation": {
+        "propositionSha256": "bcc1b111dd8b076bb1831f7a86f342a1fdfc08b2cc1e9e837b4599548bb3e59f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The request was open to holders of a real right in the dwelling and closed after 30 June 2026; no construction company can still act on it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "inputSha256": "fdfacd7e238468c16a39367ed2109a1a38f5a7bc8b259dfe85c078c88294dbda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The pre-2006 building condition (connected to the distribution network, or first used, before 1 January 2006) is stated only for the loan (MVL). Art. 5.189, § 7 of the Besluit Vlaamse Codex Wonen (p-9f221693726ca0ee2ecfbe0e) sets the same condition for the MVP allowance, and Energiebesluit art. 6.4.1/6, § 2 (p-3f251584f34cf0615c8f2f3f) for the art. 6.4.1/1 premiums. For roof works the record mentions it only in the exception on an additional layer, although art. 7.9.2/0/12 sets it for all investments of 1° too. The record only disclaims further conditions 'for the applicant', so a reader can infer that MVP has no building-age condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that for MVP too the dwelling must have been connected to the electricity network before 1 January 2006 or first used before that date (art. 5.189, § 7).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701346fbc2d0336d4f08d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04ab4c63b1255d2da98e5bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c55b9d9fcc004167f51b3c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8475f82e7225f793621610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1aff9734c9f45fb6bd18567",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision designating the related works for associations of co-owners from 1 January 2027 (not archived)",
+        "Current web version of the information sheet"
+      ],
+      "notes": "Read the roof section of the sheet (page 5/9), footnote 3 on page 2/9, art. 6.4.1/1, § 1, 1°, art. 5.189, § 2, 1°, a) to g) and § 3, and art. 7.9.2/0/12 (2026 and 2027). Rd at least 4.5 m²K/W for the new layer holds. On roof domes the record is right against the footnote: art. 5.189, § 2, 1°, f) puts Ug at most 1.0 in the list itself, and that list feeds both the allowance and, through art. 7.9.2/0/12, 1°, the loan. It rightly leaves open whether the value also binds roof windows, since the relative clause follows 'lichtkoepels'. Works b) to g) need a) or, for the loan only, a dwelling already at level (last paragraph, 1°). The overlay-roof exclusion is limited to asbestos roofing, as in the sheet. Dates: article versions from 1 January 2026; the 8 euro row closes on 28 February 2026; the 2027 paragraph for co-owners is dated. Missing: the pre-2006 condition for MVP and for ordinary roof works under the loan.",
+      "attestation": {
+        "propositionSha256": "fdfacd7e238468c16a39367ed2109a1a38f5a7bc8b259dfe85c078c88294dbda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor placing roof or attic-floor insulation for a customer who applies for MVP or MVL is the actor of the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7b939e0d-1574-4b2f-9426-507c8913376f",
+      "inputSha256": "dd44bc377ba94e16ba0e279337660ed8722ca5fd273a2931ed4b33bb15c72861",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says art. 12.3.39 does not say with whom the request is filed and stops there. Art. 6.4.1/6, § 1 of the Energiebesluit (p-e27e703488a684083de6f732 until 31 December 2026, p-e7148795b0f4d77300ec59b0 from 1 January 2027) lets the premiums of art. 6.4.1/1/4 be applied for only through the single desk. For a window still open until 2030 this is useful to the applicant.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to art. 6.4.1/6, § 1 (single desk), noting that its application to files under the pre-2025 procedure was not established.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3d9a55f22243775d9f06ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886b53ddda773f4987b49279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d8f0eac7c9b368da6b28cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-276c9d92dfb5324d130d20cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b0d27c44800991c99f9c18b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27e703488a684083de6f732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7148795b0f4d77300ec59b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 112 of the Flemish Government decree of 16 June 2023",
+        "Art. 6.4.1/1/4 as in force on 31 December 2024"
+      ],
+      "notes": "Read art. 12.3.39 (version 1536101 from 1 January 2026) and its unchanged text in the 2027 consolidation, plus art. 6.4.1/1/4, § 5. All parts of the one long sentence are in the record: activation before 1 January 2025, the old procedure still applying under art. 112 of the decree of 16 June 2023, six months after five years from the date of the EPC used for activation, and the outer limit of 30 June 2030. The two limits are cumulative ('en niet later dan'), so 'too late also when before 30 June 2030' is correct. The exclusive end 2030-07-01 matches. 2026-01-01 is the start of this transitional article itself, not of an older premium article. The contrast with the closed window of § 5 is right. The record admits that the 2024 text was not read, so a deviating start for older EPCs stays open.",
+      "attestation": {
+        "propositionSha256": "dd44bc377ba94e16ba0e279337660ed8722ca5fd273a2931ed4b33bb15c72861",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only for a holder of a real right in a dwelling whose label premium was activated before 1 January 2025; a construction company normally meets it through its customers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "c171bcb540d39e511ffbe8f6559ac8a481f474a335b1ea4e546e18838ba07fe6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "'One difference for this category' reads as the only one. Besides dropping NBN B 62-002, arts. 3, 2° and 6, 2° of the decree of 25 February 2026 also drop item 11) of the 2025 list, the floor plan for buildings other than dwellings and residential buildings: their lists end with the declaration on heated spaces.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name both differences: NBN B 62-002 and the floor plan of item 11).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e10", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacfb937ffb253147e8ab90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caf03d8689a4368b86adcbd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1 and the royal decree of 1 February 2018",
+        "Amendments, if any, to the ministerial decree of 26 June 2025 before its repeal"
+      ],
+      "notes": "Read art. 1, art. 2, 2°, a) to i) with items 1) to 11), and arts. 6 to 8 of the ministerial decree of 26 June 2025, and arts. 3, 2°, 6, 2°, 7, 8 and 9 of the decree of 25 February 2026. Every technical criterion matches: 50 mm, full filling, lambda at most 0.065, NBN/ETA/CE route, uninsulated cavities, heated spaces, no shared walls, STS without point 5.5. All eleven file items are in the action. Dates hold: art. 8 starts the decree on 1 July 2025, art. 7 leaves older applications to the 2022 decree; the 2026 decree repeals it on 1 March 2026 (arts. 7, 9) and art. 8 keeps it for applications before that day. The criterion is the application date, which title and action say, and the record is marked historical. The Factory lists the 2025 passages as PASSAGE_UNVERIFIED; I matched all quotes literally to the archived text. Only the comparison with 2026 is incomplete.",
+      "attestation": {
+        "propositionSha256": "c171bcb540d39e511ffbe8f6559ac8a481f474a335b1ea4e546e18838ba07fe6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only for cavity-wall files with a premium application from 1 July 2025 to 28 February 2026; the insulation contractor signed the attestation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b616b826-2441-4851-b39f-0743e4257166",
+      "inputSha256": "c3cc42a655154689ad98b3600733b6ec9bbf0de6e7263136e863e3c1620d3467",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9b24f30d92ecdaa254f108b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-365da706bb21bf99ad62338b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1085d87ca519276362ad19d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 68, second paragraph of the decree of 25 April 2014 on the environmental permit (its cases of limited-duration permits)"
+      ],
+      "notes": "Read art. 9.1.21 in version 1285886 (from 23 February 2017) and the identical text in the 7 January 2027 consolidation, headed '( 23/02/2017 - ... )'. Both cumulative conditions are kept: a permit for urban-development acts of limited duration under art. 68, second paragraph of the decree of 25 April 2014, and a total duration of not more than two years ('twee jaar niet overschrijdt', so exactly two years is inside). The start date is that of this very article version, whose wording refers to the omgevingsvergunning, and the decree of 29 May 2026 amends arts. 9.1.20, 9.1.22 and 9.1.23 but not 9.1.21, so the open end holds. The record does not stretch the rule to every temporary construction and leaves that UNKNOWN, which is right: the article speaks only of the permit's duration.",
+      "attestation": {
+        "propositionSha256": "c3cc42a655154689ad98b3600733b6ec9bbf0de6e7263136e863e3c1620d3467",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can build or place buildings under a permit of limited duration, for example temporary offices or accommodation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b7347284-c73d-41ed-95bc-f87935637dc9",
+      "inputSha256": "32597bd14cfdf397fb914146703f6f6493f0f51efeafa2cb798438171c6ebe15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "'The date of the notification or permit application decides, not the date of the works' is too absolute. Art. 9.1.1, fourth paragraph of the Energiebesluit (p-16488804c1df152158ee3dab) subjects a regularisation of a building offence to the EPB requirements that applied when the works started, and the third paragraph keeps the requirements of the original application for a changed permit without added EPB units.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop 'not the date of the works' or add the regularisation and changed-permit rules of art. 9.1.1, second to fourth paragraphs.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a724682977772969e0e18a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1085d87ca519276362ad19d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The version of art. 9.1.22 in force before 20 July 2026 and the decisions of 4 April 2014 and 10 December 2021 (not archived)"
+      ],
+      "notes": "Read the present art. 9.1.22 together with arts. 37 and 68 of the decree of 29 May 2026. The care-dwelling exception is reconstructed from the words art. 37 deletes, which is sound because the amending text quotes them literally, and the limitation says the full older wording is not archived. Because art. 68 keeps art. 37 away from files before 1 January 2027, files of 20 July to 31 December 2026 still fall under the exception although the Codex no longer prints it; the record says so. applicationFrom UNKNOWN is correct: art. 37 names two amending decisions without showing which one brought the zorgwoning words. applicationUntil 2027-01-01 is exclusive by file date and matches art. 68. The one defect is 'not the date of the works', which art. 9.1.1, fourth paragraph contradicts for regularisations.",
+      "attestation": {
+        "propositionSha256": "32597bd14cfdf397fb914146703f6f6493f0f51efeafa2cb798438171c6ebe15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's detached buildings under 50 m² with a file up to and including 31 December 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The pre-2006 building condition (connected to the distribution network, or first used, before 1 January 2006) is stated only for the loan (MVL). Art. 5.189, § 7 of the Besluit Vlaamse Codex Wonen (p-9f221693726ca0ee2ecfbe0e) sets the same condition for the MVP allowance, and Energiebesluit art. 6.4.1/6, § 2 (p-3f251584f34cf0615c8f2f3f) for the art. 6.4.1/1 premiums. For outer walls the record states it with art. 7.9.2/0/12 only. The record only disclaims further conditions 'for the applicant', so a reader can infer that MVP has no building-age condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that for MVP too the dwelling must have been connected to the electricity network before 1 January 2006 or first used before that date (art. 5.189, § 7).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it is unclear which application rows the STS condition and the architect or certificate condition cover. The archived Codex table of art. 6.4.1/1, § 1, 2° and 4° settles this: both 'bijkomende voorwaarden' cells have rowspan=2 and cover the applications before 1 July 2025 as well as those from 1 July 2025 to 28 February 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the two uncertainty sentences by: the condition cell covers both application rows in the archived table.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e12", "e15"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The route in which a contractor without a certificate has the work validated by a certificate holder is given without a date. For applications from 1 March 2026 arts. 3, 4°, f) and 6, 4°, l) of the ministerial decree of 25 February 2026 require a declaration of architect supervision or of a certificate held by the contractor's manager or an employee; they offer no validation declaration. Whether validation alone still suffices is therefore not established.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the declarations required from 1 March 2026 name only the architect or the contractor's own certificate, so that the validation route is uncertain for those applications.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701346fbc2d0336d4f08d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e872d6c02bd59a51b7e71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935d6ecb506116c88a83fd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f04ab4c63b1255d2da98e5bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c55b9d9fcc004167f51b3c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8475f82e7225f793621610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1aff9734c9f45fb6bd18567",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1",
+        "Ministerial decision designating the related works for associations of co-owners from 1 January 2027 (not archived)",
+        "Current web version of the information sheet"
+      ],
+      "notes": "Read the outer-wall section of the sheet (pages 5/9 and 6/9), art. 6.4.1/1, § 1, 2° to 4° with its table markup, art. 8.5.1, § 1, 8°, art. 5.189, § 2, 2° and § 3, art. 7.9.2/0/12 (2026 and 2027) and the inside-wall rules of the decree of 25 February 2026. Rd 2 inside and 3 outside hold, and reading 'Rd 3 ≥' as at least 3 is confirmed by point 3°. The record rightly notes that point 5° of art. 7.9.2/0/12 names 1°, 3°, 4° and 5° and so not cavity filling (2°). Facade finishing is tied to outside insulation b) only and wall replacement to a), b) or c), as in the text. Versions start on 1 January 2026; the co-owner paragraph is correctly dated 2027. Three smaller points remain: the pre-2006 condition for MVP, an uncertainty about the table that the archived markup resolves, and the undated validation route for contractors without a certificate.",
+      "attestation": {
+        "propositionSha256": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor placing cavity, inside or outside wall insulation for a customer who applies for MVP or MVL is the actor of the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fc118191-f2d9-475f-9930-09d04bffe484",
+      "inputSha256": "b6176fd38218e434c280009726e4b3d9e0a96aa7e5c9121325c54e073bbd2220",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-158fb67c86e039bc42fb7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f515228711689769dde7cf2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending decree behind the version of 9 April 2022"
+      ],
+      "notes": "Read the whole of art. 11.1.4 of the Energy Decree (version 1445195 from 9 April 2022): opening words 'De Vlaamse Regering kan vrijstellingen of afwijkingen toestaan', points 1° to 9° and the closing paragraph. Points 6° ('tijdelijke constructies') and 7° (detached buildings under 50 m2) are quoted correctly, and the modality is a power, not an exemption. The closing paragraph concerns only point 3° (no architect required), so nothing that qualifies 6° or 7° is missing. Point 9° (non-residential parts up to 50 m2) is a different ground and rightly left out. That a builder can rely only on arts. 9.1.21 and 9.1.22 of the Energiebesluit follows from 'kan'. 9 April 2022 is the start of this article version; no later version is archived.",
+      "attestation": {
+        "propositionSha256": "b6176fd38218e434c280009726e4b3d9e0a96aa7e5c9121325c54e073bbd2220",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 11.1.4 is addressed to the Flemish Government; it gives a construction company no exemption by itself and serves as the basis for arts. 9.1.21 and 9.1.22.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run by the remote factory executor at e521f059922a6b845ccb90e8ddfcf14d31ac8333"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.9,
+      "detail": "run by the remote factory executor at e521f059922a6b845ccb90e8ddfcf14d31ac8333"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ]
+}

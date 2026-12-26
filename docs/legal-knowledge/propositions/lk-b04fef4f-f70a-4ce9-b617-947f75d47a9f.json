@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
   "kind": "obligation",
   "title": "Flemish Environmental Permit Government Decree 2015, art. 62 (version from 1 December 2025): the competent authority makes the decision available by secure delivery within ten days of the decision (or of the expiry of the decision period) to the applicant, any appellant and, on request, the supervising architect for urban-planning works, digitally to listed authorities, and sends it to further bodies, including the operator of the public water distribution network and the sewer manager when the permit concerns demolition of buildings (VCRO art. 4.2.1, 1°, c))",
@@ -65,6 +65,16 @@
       "versionStart": "2025-12-01",
       "versionEnd": "",
       "quote": "Het bevoegde bestuur stelt de beslissing met een digitale zending uiterlijk tien dagen na de datum waarop de beslissing is genomen of de beslissingstermijn is verstreken, ter beschikking van de volgende instanties :\n1° het college van burgemeester en schepenen;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-9e47b445e92103a209ba90d0",
+      "versionId": "1533857",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "Onder rioolbeheerder moet worden verstaan de exploitant van een openbaar waterdistributienetwerk wanneer hij de sanering, zoals bedoeld in artikel 2.1.2, 23° van het decreet van 18 juli 2003 betreffende het integraal waterbeleid, gecoördineerd op 15 juni 2018, zelf organiseert of de derde entiteit waarop de exploitant van het openbaar waterdistributienetwerk beroep doet om de sanering uit te voeren;"
     }
   ],
   "actor": {
@@ -81,14 +91,14 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "The water distribution operator and the sewer manager receive the decision when the application concerns demolition of buildings within VCRO art. 4.2.1, 1°, c).",
-      "evidenceIds": ["e4"]
+      "text": "The water distribution operator and the sewer manager receive the decision when the application concerns demolition of buildings within VCRO art. 4.2.1, 1°, c). 'Sewer manager' means the operator of a public water distribution network where it organises the sanitation of art. 2.1.2, 23°, of the integrated water policy decree itself, or the third entity on which that operator relies to carry out the sanitation.",
+      "evidenceIds": ["e4", "e7"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "At the latest ten days after the date of the decision or the expiry of the decision period (tacit decision).",
+      "text": "At the latest ten days after the date on which the decision was taken or on which the decision period expired.",
       "evidenceIds": ["e1", "e6", "e3"]
     }
   ],
@@ -96,6 +106,7 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 62 is shown in its version from 1 December 2025. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "The first part of art. 62 (passage p-860da2b5…) was read as context outside the assigned passages. VCRO art. 4.2.1 was not checked, nor what the water and sewer operators do with the decision; nothing here creates a duty for the contractor.",
+    "LR5 improvement 2026-12-25: the recipient list is selective, not complete: of the digital recipients (second paragraph, 2° to 8°) only the college of mayor and aldermen is named, and of the bodies of the third paragraph only 1° and 4° are named; the others (for example OVAM, the VMM divisions, Aquafin and the VLM for listed classification rubrics) are in passages p-860da2b5… and p-9e47b445…. Art. 62 sets only when the decision is made available; the legal effect of the expiry of the decision period is not stated here (the earlier wording 'tacit decision' was removed). Added the definition of sewer manager from the fourth point of the third paragraph. The notification duty is the authority's; nothing here creates a duty for the applicant or a contractor.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -112,14 +123,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "3000c57eb51ff8730d21793ee28aecb097158ebee06bb23afa9f368b76697e5b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 62 in full; delivery within ten days to the applicant, an appellant and on request the supervising architect, digital delivery to the listed authorities and sending to the water and sewer operators for demolition are as stated. Added first: the quote for the digital delivery. It applies to a company as applicant; the delivery is the authority's task."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-01",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+      "note": "Start of the archived version of art. 62 of the Flemish government decree of 27 November 2015. An earlier wording may have applied before this date. A decision here is an express or tacit decision on a permit application (art. 55)."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

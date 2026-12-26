@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff",
+  "kind": "financial",
+  "title": "Ghent LEZ fee regulation, art. 8 (as amended by the council in September 2023, in force 1 October 2023; consolidated to 17 December 2025): where a reminder is needed for an unpaid LEZ fee, it is sent by registered letter and EUR 20 administrative costs are charged; the full amount owed is recovered by a writ of execution under art. 177, second paragraph, of the Local Government Decree of 22 December 2017 or, where applicable, through the courts",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een aanmaning vereist is, wordt deze aangetekend verstuurd en worden 20 euro\nadministratiekosten aangerekend. Het volledig verschuldigde bedrag zal ingevorderd worden via\ndwangbevel overeenkomstig artikel 177, tweede lid van het Decreet Lokaal Bestuur van 22\ndecember 2017, of in voorkomend geval langs gerechtelijke weg"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inning [gewijzigd gemeenteraad september 2023; treedt in werking 01/10/2023]"
+    }
+  ],
+  "actor": {
+    "text": "The City of Ghent as the authority levying the fee, collecting an unpaid LEZ fee; art. 8 is worded in the passive voice and does not name the sender of the reminder.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Any required reminder is sent by registered letter with EUR 20 administrative costs charged, and the full amount owed is recovered by writ of execution (art. 177, second paragraph, Local Government Decree of 22 December 2017) or, where applicable, through the courts.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The registered reminder and its costs apply where a reminder is needed.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Art. 8 as amended by the council in September 2023 applies from 1 October 2023.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "EUR 20 administrative costs for a registered reminder.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: Ghent municipal fee regulation for the low-emission zone (Retributiereglement voor een lage-emissiezone (LEZ) in Gent), consolidated PDF as amended up to the council decision of 17 December 2025 (published 18 December 2025), archived with SHA-256 c45b921a…; PDF text extracted by Poppler, table columns not visually re-checked against the PDF.",
+    "Art. 177 of the Local Government Decree of 22 December 2017 was not read; the writ procedure is only referred to here. Amendments of art. 8 after 17 December 2025 and force on the review date were not verified.",
+    "LR5 improvement 2026-12-25: split from the compound record lk-2584fe2e-9903-42fb-af36-060dfa8471bd by article; this record states only the collection rule of art. 8. Quotations re-read against the archived text.",
+    "Research proposition, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original: reminder costs and recovery (art. 8), from the same archived text."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-10-01",
+      "evidenceIds": ["e2"],
+      "note": "Art. 8 of the Ghent LEZ fee regulation, as changed by the council in September 2023, applies from this day. An earlier wording applied before and is not archived. The regulation indexes its tariffs every year from 2027; it does not say that the EUR 20 costs are such a tariff. Art. 177 of the Local Government Decree, to which art. 8 refers, was not dated."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the text amended up to the council of 17 December 2025; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

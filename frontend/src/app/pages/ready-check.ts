@@ -17,7 +17,7 @@ import { localToday, shiftDays } from '../shared/today';
 import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
 import { mentorFor, type Apprentice } from './apprentice-rules';
-import { loadReadyCheck } from './ready-check-load';
+import { loadReadyCheck, type LoadedReadyCheck } from './ready-check-load';
 import {
   A1_POSTING_MONTHS,
   isNewcomer,
@@ -166,6 +166,15 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
               </li>
             }
           </ul>
+          @if (apprenticeNotes().length > 0) {
+            <h3>{{ i18n.t('apprentices.title') }}</h3>
+            <ul class="small notes" data-apprentice-notes>
+              @for (note of apprenticeNotes(); track note.key) {
+                <li [attr.data-note]="note.kind">{{ note.text }}</li>
+              }
+            </ul>
+            <p class="small muted">{{ i18n.t('apprentices.siteNote') }}</p>
+          }
           @if (flexiJobs()) {
             <flie-flexi-day [date]="check.date" />
           }
@@ -305,6 +314,16 @@ export class ReadyCheckSection {
   });
   /** The office's list of apprentices, for the mentor (BC75, ADR 0180); never read by others. */
   private readonly apprentices = signal<readonly Apprentice[]>([]);
+  private readonly notes = signal<LoadedReadyCheck['apprenticeNotes']>([]);
+  /** A supervisor's, in words; the office reads its own beside the plan. */
+  protected readonly apprenticeNotes = computed(() => {
+    const dates = this.i18n.formatLocalDate(this.check()?.date ?? '');
+    return this.notes().map(({ workerId, kind }) => ({
+      key: `${workerId} ${kind}`,
+      kind,
+      text: this.i18n.t(`apprentices.note.${kind}`, { name: this.nameOf(workerId), dates }),
+    }));
+  });
   private open = false;
   /** Counts the reads, so an answer that arrives after a later one's request is dropped. */
   private reads = 0;
@@ -341,6 +360,7 @@ export class ReadyCheckSection {
       this.unpublished.set(loaded.unpublished);
       this.starts.set(loaded.starts);
       this.flexiJobs.set(loaded.flexiJobs);
+      this.notes.set(loaded.apprenticeNotes);
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
       if (loaded.apprentices && this.newcomers().some((entry) => entry.record === null))

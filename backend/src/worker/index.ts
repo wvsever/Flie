@@ -354,7 +354,8 @@ import { photoSealer } from './adapters/photo-cipher';
 import { D1InspectionVisitStore } from './adapters/d1-inspection-visit-store';
 import * as bankruptcyFiles from '../application/bankruptcy-files';
 import { D1BankruptcyStore } from './adapters/d1-bankruptcy-store';
-import { readOfficeReminders } from '../application/office-reminders';
+import { readOfficeReminders, readSiteReminders } from '../application/office-reminders';
+import { readSitePaperwork } from './adapters/d1-open-paperwork';
 import { D1OfficeReminderStore } from './adapters/d1-office-reminder-store';
 import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
@@ -1162,6 +1163,10 @@ const SITE_HANDLERS = {
   ),
   'me.catchUpRest': siteRead(
     (c) => myCatchUpRest(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.workerItems': siteRead(
+    (c) => officeRegisters.myWorkerItems(officeDeps(c), c.actor),
     (value) => value,
   ),
   'me.weatherReturn': siteRead(
@@ -2044,6 +2049,7 @@ const SITE_PERMIT_HANDLERS = {
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
+          apprentices: apprenticeStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2406,6 +2412,7 @@ const damageDeps = (c: Context): damagePhotos.DamagePhotoDeps => ({
 });
 
 const companyPapersRoutes = registerRoutes(REGISTERS.companyPapers);
+const paperCopiesRoutes = registerRoutes(REGISTERS.paperCopies);
 const officeTasksRoutes = registerRoutes(REGISTERS.officeTasks);
 const officeTicksRoutes = registerRoutes(REGISTERS.officeTicks);
 const toolsRoutes = registerRoutes(REGISTERS.tools);
@@ -2419,6 +2426,10 @@ const OFFICE_HANDLERS = {
   'companyPapers.add': companyPapersRoutes.add,
   'companyPaper.update': companyPapersRoutes.update,
   'companyPaper.remove': companyPapersRoutes.remove,
+  'paperCopies.list': paperCopiesRoutes.list,
+  'paperCopies.add': paperCopiesRoutes.add,
+  'paperCopy.update': paperCopiesRoutes.update,
+  'paperCopy.remove': paperCopiesRoutes.remove,
   'officeTasks.list': officeTasksRoutes.list,
   'officeTasks.add': officeTasksRoutes.add,
   'officeTask.update': officeTasksRoutes.update,
@@ -2429,6 +2440,14 @@ const OFFICE_HANDLERS = {
   'officeTick.remove': officeTicksRoutes.remove,
   'tools.list': toolsRoutes.list,
   'tools.add': toolsRoutes.add,
+  'tool.places': siteRead(
+    (c) => officeRegisters.listToolPlaces(officeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.tools': siteRead(
+    (c) => officeRegisters.listSiteTools(officeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'tool.update': toolsRoutes.update,
   'tool.remove': toolsRoutes.remove,
   'workerItems.list': workerItemsRoutes.list,
@@ -2960,6 +2979,10 @@ const SITE_SAFETY_RECORD_HANDLERS = {
     (c) => equipmentInspections.listEquipmentInspections(equipmentDeps(c), c.actor),
     (value) => value,
   ),
+  'worksite.equipmentInspections': siteRead(
+    (c) => equipmentInspections.listSiteInspections(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'equipmentInspections.add': (c) =>
     withJson(c, async (body) => {
       const result = await equipmentInspections.addEquipmentInspection(
@@ -3163,7 +3186,7 @@ const SITE_LOG_HANDLERS = {
   }),
   'worksite.signs.addRound': added(async (c, b) => {
     const deps = await signDeps(c);
-    return siteLogs.addToLog(deps, siteLogs.signLogs(deps).round, c.actor, id(c), b);
+    return siteLogs.addSignRound(deps, c.actor, id(c), b);
   }),
   'worksite.signs.addCall': added(async (c, b) => {
     const deps = await signDeps(c);
@@ -3173,6 +3196,14 @@ const SITE_LOG_HANDLERS = {
     const deps = await signDeps(c);
     return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).contact, c.actor, id(c), b);
   }),
+  'me.signRounds': siteRead(
+    async (c) => siteLogs.mySignSites(await signDeps(c), c.actor),
+    (value) => value,
+  ),
+  'signRounds.missing': siteRead(
+    async (c) => siteLogs.missingRounds(await signDeps(c), c.actor),
+    (value) => value,
+  ),
   'signRound.update': siteMutation(async (c, b) => {
     const deps = await signDeps(c);
     return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).round, c.actor, id(c), b);
@@ -3500,6 +3531,10 @@ const ENERGY_EVIDENCE_HANDLERS = {
     (c) => energyEvidence.removeEnergyEvidence(energyDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'worksite.energyEvidence': siteRead(
+    (c) => energyEvidence.readSiteEnergyEvidence(energyDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 function productDeps(c: Context): hazardousProducts.HazardousProductDeps {
@@ -3507,6 +3542,7 @@ function productDeps(c: Context): hazardousProducts.HazardousProductDeps {
     ...c.sites,
     choices: new D1CompanyChoicesStore(c.env.DB),
     products: new D1HazardousProductStore(c.env.DB),
+    vehicles: new D1VehicleStore(c.env.DB),
   };
 }
 
@@ -4107,6 +4143,18 @@ const OFFICE_MONEY_HANDLERS = {
       ),
     (value) => value,
   ),
+  'siteReminders.read': siteRead(
+    (c) =>
+      readSiteReminders(
+        {
+          ...c.sites,
+          choices: new D1CompanyChoicesStore(c.env.DB),
+          sitePaperwork: (day, sites) => readSitePaperwork(c.env.DB, day, sites),
+        },
+        c.actor,
+      ),
+    (value) => value,
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
@@ -4522,6 +4570,10 @@ function travelDayDeps(c: Context): travelDays.TravelDayDeps {
 const TRAVEL_DAY_HANDLERS = {
   'travelDays.list': siteRead(
     (c) => travelDays.listTravelDays(travelDayDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
+  'me.travel': siteRead(
+    (c) => travelDays.myTravel(travelDayDeps(c), c.actor),
     (value) => value,
   ),
   'travelYear.read': siteRead(
@@ -4999,6 +5051,10 @@ const EXPENSE_RECEIPT_HANDLERS = {
         c.url.searchParams.get('from'),
         c.url.searchParams.get('to'),
       ),
+    (list) => list,
+  ),
+  'expenseReceipts.toRepay': siteRead(
+    (c) => expenseReceipts.receiptsToRepay(c.sites, c.actor),
     (list) => list,
   ),
   'expenseReceipts.invoices': siteRead(

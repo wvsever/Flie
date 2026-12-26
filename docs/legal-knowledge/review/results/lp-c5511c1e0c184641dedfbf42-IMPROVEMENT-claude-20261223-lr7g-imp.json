@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c5511c1e0c184641dedfbf42",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+  "startedAt": "2026-12-25T11:12:14Z",
+  "completedAt": "2026-12-25T11:12:14Z",
+  "assigned": [
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "inputSha256": "e1d4aa716518517fd6180bc149cade2b9088dcd9161d01b371420fa07b441b4f",
+      "outputSha256": "fca8afdcf28f1efb8cde11e7ff319a7314deccf0131c773a668a072429c51706",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave the premium and the loan side by side without saying that the premium closed for most applicants after 28 February 2026, or that the loan rule changes on 1 January 2027.",
+          "resolutionNote": "Added who can still apply for the premium and the new loan rule for associations of co-owners.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-77222a28c81c9cf7420abd61"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "A contractor could tell any customer that the insulation counts for the premium. The premiums of art. 6.4.1/1 stop with applications of 28 February 2026; later only two income categories, landlords to a housing company and common parts remain.",
+          "resolutionNote": "Stated who can still apply, with the four provisions quoted.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-b0fc5d43d00c7b7d45d39a2e",
+            "p-0022a405b68319ea46e11655",
+            "p-2a6a4f4d9a382749bbaf7847"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no date for the new paragraph of art. 7.9.2/0/12 on associations of co-owners and mentioned it only as part of the text valid on 7 January 2027.",
+          "resolutionNote": "Added the version dates, the new rule from 1 January 2027 and the last application day of the general loan scheme.",
+          "resolutionEvidence": ["p-77222a28c81c9cf7420abd61", "p-d7afa8c9e794645a045f69bf"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period.",
+          "resolutionNote": "Start 2026-01-01 from the archived versions; open end, because the version from 1 January 2027 repeats the parts used here.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-b8964b8e3f7dc529049cf371",
+            "p-77222a28c81c9cf7420abd61"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Limitations described earlier reviews, and the new version of art. 7.9.2/0/12 stood there without its start date.",
+          "resolutionNote": "Removed the review remarks, gave the start date and stated as unknown which related works the minister designates.",
+          "resolutionEvidence": ["p-77222a28c81c9cf7420abd61"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The added rules had no quotation.",
+          "resolutionNote": "Added e92 to e99; existing evidence is unchanged.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-b0fc5d43d00c7b7d45d39a2e",
+            "p-0022a405b68319ea46e11655",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-77222a28c81c9cf7420abd61",
+            "p-d7afa8c9e794645a045f69bf"
+          ],
+          "evidenceIds": ["e14", "e92", "e93", "e94", "e95", "e96", "e97", "e98", "e99"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+      "inputSha256": "e7f2805492d850fa6e7a6b4605aaf5883989f164961921966572d41b0f393c25",
+      "outputSha256": "e7f2805492d850fa6e7a6b4605aaf5883989f164961921966572d41b0f393c25",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-fc118191-f2d9-475f-9930-09d04bffe484",
+        "lk-b616b826-2441-4851-b39f-0743e4257166",
+        "lk-b7347284-c73d-41ed-95bc-f87935637dc9",
+        "lk-135bcd7f-c9d4-4341-a3f6-3d41e36d3970"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record joined the power of the Government with two exemptions that have other actors and other periods (from 2022, from 2017, and a change for files from 1 January 2027).",
+          "resolutionNote": "Four records, each with one rule and its own period.",
+          "resolutionEvidence": [
+            "p-8bc2c9b2c1a2e315278cdd43",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-219aadcb147b3ad7a79603f3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "That a building with a care dwelling is not exempt in files before 1 January 2027 stood only in the timing, while the exemption itself was stated without that exception.",
+          "resolutionNote": "The rule for files up to 31 December 2026 now has the exception; the rule for later files does not.",
+          "resolutionEvidence": ["p-2c69bcfac4e2ce5aec1af5dc", "p-219aadcb147b3ad7a79603f3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "inputSha256": "a0b84823461ad6b27bc67c2386cc9499911dcbdcf6d0c745ae018b82ef5281f9",
+      "outputSha256": "fdfacd7e238468c16a39367ed2109a1a38f5a7bc8b259dfe85c078c88294dbda",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave the premium and the loan side by side without saying that the premium closed for most applicants after 28 February 2026, or that the loan rule changes on 1 January 2027.",
+          "resolutionNote": "Added who can still apply for the premium and the new loan rule for associations of co-owners.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-77222a28c81c9cf7420abd61"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "A contractor could tell any customer that the insulation counts for the premium. The premiums of art. 6.4.1/1 stop with applications of 28 February 2026; later only two income categories, landlords to a housing company and common parts remain.",
+          "resolutionNote": "Stated who can still apply, with the four provisions quoted.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-b0fc5d43d00c7b7d45d39a2e",
+            "p-0022a405b68319ea46e11655",
+            "p-2a6a4f4d9a382749bbaf7847"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no date for the new paragraph of art. 7.9.2/0/12 on associations of co-owners and mentioned it only as part of the text valid on 7 January 2027.",
+          "resolutionNote": "Added the version dates, the new rule from 1 January 2027 and the last application day of the general loan scheme.",
+          "resolutionEvidence": ["p-77222a28c81c9cf7420abd61", "p-d7afa8c9e794645a045f69bf"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period.",
+          "resolutionNote": "Start 2026-01-01 from the archived versions; open end, because the version from 1 January 2027 repeats the parts used here.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-b8964b8e3f7dc529049cf371",
+            "p-77222a28c81c9cf7420abd61"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Limitations described earlier reviews, and the new version of art. 7.9.2/0/12 stood there without its start date.",
+          "resolutionNote": "Removed the review remarks, gave the start date and stated as unknown which related works the minister designates.",
+          "resolutionEvidence": ["p-77222a28c81c9cf7420abd61"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The added rules had no quotation.",
+          "resolutionNote": "Added e92 to e99; existing evidence is unchanged.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-b0fc5d43d00c7b7d45d39a2e",
+            "p-0022a405b68319ea46e11655",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-77222a28c81c9cf7420abd61",
+            "p-d7afa8c9e794645a045f69bf"
+          ],
+          "evidenceIds": ["e34", "e92", "e93", "e94", "e95", "e96", "e97", "e98", "e99"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "f340d170b36b64fb37b150ca1dbcc2bd2916b2939bc751b62bb1d033002a738b",
+      "outputSha256": "c171bcb540d39e511ffbe8f6559ac8a481f474a335b1ea4e546e18838ba07fe6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period, although the decree covers only premium applications from 1 July 2025 up to and including 28 February 2026.",
+          "resolutionNote": "Added the start 2025-07-01, the exclusive end 2026-03-01, the repeal and the transitional rule; the schema version is raised to 1.2.0 because this field needs it.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave the window but not that the decree is repealed.",
+          "resolutionNote": "Added the repeal from 1 March 2026.",
+          "resolutionEvidence": ["p-5a4c2e1b8e259c7b110d8d88", "p-2c44e5eada698716c7a4b1b3"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action described the duty in the present tense without the period.",
+          "resolutionNote": "The action now starts by saying that this is a past rule and for which applications.",
+          "resolutionEvidence": ["p-785b981678b3fbf508619d1c"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The entry into force of the repealing decree was not quoted.",
+          "resolutionNote": "Named art. 9 of the 2026 decree and cited it.",
+          "resolutionEvidence": ["p-2c44e5eada698716c7a4b1b3"]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Limitations described earlier reviews, and one said that the 2026 decree was not compared while the record points to the 2026 rule.",
+          "resolutionNote": "Removed the review remarks and stated the one difference found in the 2026 text (NBN B 62-002 no longer named).",
+          "resolutionEvidence": ["p-785b981678b3fbf508619d1c"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The date on which the repeal takes effect had no quotation.",
+          "resolutionNote": "Added e18, art. 9 of the 2026 decree; existing evidence is unchanged.",
+          "resolutionEvidence": ["p-2c44e5eada698716c7a4b1b3"],
+          "evidenceIds": ["e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+      "inputSha256": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+      "outputSha256": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-274e00f0-1385-4895-a30e-8c483fb61c21",
+        "lk-7b939e0d-1574-4b2f-9426-507c8913376f"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "One record held two payment deadlines for different applicants and with different periods: one closed after 30 June 2026, the other runs until 30 June 2030. One pair of dates cannot cover both.",
+          "resolutionNote": "One record per deadline, each with its own start and exclusive end.",
+          "resolutionEvidence": ["p-dd23119c211f2b63494b31fe", "p-c7dbdbb58b2a29136d983994"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title said that the current § 1 keeps the twelve-month rule, so an applicant could think that payment can still be requested in 2026 or 2027.",
+          "resolutionNote": "The first successor says in its title that the rule is past and that 30 June 2026 was the last day; the second says until when its window is open.",
+          "resolutionEvidence": ["p-dd23119c211f2b63494b31fe", "p-4392e24cce9dc9abb9732827"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "babec8932df15c6f8e5c89375ef4d8186efb63b9810a6f204cc755107d51a465",
+      "outputSha256": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave the premium and the loan side by side without saying that the premium closed for most applicants after 28 February 2026, or that the loan rule changes on 1 January 2027.",
+          "resolutionNote": "Added who can still apply for the premium and the new loan rule for associations of co-owners.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-77222a28c81c9cf7420abd61"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "A contractor could tell any customer that the insulation counts for the premium. The premiums of art. 6.4.1/1 stop with applications of 28 February 2026; later only two income categories, landlords to a housing company and common parts remain.",
+          "resolutionNote": "Stated who can still apply, with the four provisions quoted.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-b0fc5d43d00c7b7d45d39a2e",
+            "p-0022a405b68319ea46e11655",
+            "p-2a6a4f4d9a382749bbaf7847"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no date for the new paragraph of art. 7.9.2/0/12 on associations of co-owners and mentioned it only as part of the text valid on 7 January 2027.",
+          "resolutionNote": "Added the version dates, the new rule from 1 January 2027 and the last application day of the general loan scheme.",
+          "resolutionEvidence": ["p-77222a28c81c9cf7420abd61", "p-d7afa8c9e794645a045f69bf"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period.",
+          "resolutionNote": "Start 2026-01-01 from the archived versions; open end, because the version from 1 January 2027 repeats the parts used here.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-b8964b8e3f7dc529049cf371",
+            "p-77222a28c81c9cf7420abd61"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "Limitations described earlier reviews, and the new version of art. 7.9.2/0/12 stood there without its start date.",
+          "resolutionNote": "Removed the review remarks, gave the start date and stated as unknown which related works the minister designates.",
+          "resolutionEvidence": ["p-77222a28c81c9cf7420abd61"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The added rules had no quotation.",
+          "resolutionNote": "Added e92 to e99; existing evidence is unchanged.",
+          "resolutionEvidence": [
+            "p-648b5d0470274538d4c83dad",
+            "p-1dead1df2975673193cba4d0",
+            "p-b0fc5d43d00c7b7d45d39a2e",
+            "p-0022a405b68319ea46e11655",
+            "p-2a6a4f4d9a382749bbaf7847",
+            "p-77222a28c81c9cf7420abd61",
+            "p-d7afa8c9e794645a045f69bf"
+          ],
+          "evidenceIds": ["e24", "e92", "e93", "e94", "e95", "e96", "e97", "e98", "e99"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7afa8c9e794645a045f69bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-e609e958-47a4-4722-8ca8-881e379701ac and validate.history fr-7696a016-8692-48c0-87ec-d39f62420791",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

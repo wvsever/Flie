@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-800a9b4627f1e804b0e65a05",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-226"
+  },
+  "baseCommit": "7af0f307c027db97ebf94c2d997fabf9b4083058",
+  "startedAt": "2026-12-25T17:14:44Z",
+  "completedAt": "2026-12-25T17:26:37Z",
+  "assigned": [
+    "lk-34606cdb-b111-4e1d-be49-3f07b8d51c09",
+    "lk-34725717-2d4f-45f5-94cb-e624b4b4c92a",
+    "lk-350ba6c9-6e8c-4f9c-a3be-0ff0a7c49b12",
+    "lk-424e3239-52cb-479e-a040-67eba7c49b19",
+    "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+    "lk-6e25512e-09a6-47ef-bcbf-6ef2b8d51c0e",
+    "lk-7016b71a-2f4a-42a2-af92-000000000019",
+    "lk-71ab2027-9cc1-4dbe-a380-faa6c9e62d03",
+    "lk-7275746f-5db5-4080-bd8b-5c69d900fcef",
+    "lk-77429acd-ab90-4d1a-ae5f-00cda7c49b17",
+    "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+    "lk-db025104-4dc2-417c-93c0-69111e7fc95d",
+    "lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6",
+    "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-34606cdb-b111-4e1d-be49-3f07b8d51c09",
+      "inputSha256": "11596a1a8994ac4363ec94bec053070bc4474c58c061f1ff4edbbf5132e86273",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Art. 11 of the Flemish government decree of 21 March 2008 (read in the official Codex open data, not archived) let the authorities continue under part I of annex 2.3.3 where measures under part II were practically impossible; art. 7 with art. 13 repealed part I only on 31 December 2014. The note does not mention this fallback. The reference itself did apply from 15 May 2008.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the note: until part I of annex 2.3.3 was repealed on 31 December 2014, art. 11 of the decree of 21 March 2008 allowed part I to be followed where measures under part II were practically impossible.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "Flemish government decree of 21 March 2008 amending VLAREM II (bathing water), arts. 2, 6, 7, 11 and 13"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2293900996539bbe83f3d79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34606cdbb1116e1d5e493f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-500f6e1054418e7bb69b7397",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read VLAREM II art. 2.3.3.1 (vanaf 2008-05-15) and annex 2.3.3 part II arts. 1-3 (vanaf 2023-06-01). In the official Codex open data, art. 2 of the decree of 21 March 2008 (Gazette 5 May 2008) replaced art. 2.3.3.1 with exactly the quoted wording; art. 13 fixes entry into force on the tenth day after publication, 15 May 2008. Part II of the annex was added with effect from 24 March 2008 (art. 6), so the reference had a target on the start date. The date holds; the art. 11 fallback to part I is only a minor omission. No end date in the archive copy of 13 December 2026.",
+      "attestation": {
+        "propositionSha256": "11596a1a8994ac4363ec94bec053070bc4474c58c061f1ff4edbbf5132e86273",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Bathing-water quality assessment by the Flemish Environment Agency; no duty on a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-34725717-2d4f-45f5-94cb-e624b4b4c92a",
+      "inputSha256": "ab1662a0c2173f26be14bd9093691072076b05d6ed33cfdca8cabc8f1439bce2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1bf77ef008f2f82df17f6226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbea27a63f47bcc5017927a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039d3ab2eaf3bd103798e7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd2704d28b682aa1e1e65a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a413dd2758d44d81a87b0b85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61024d043895033e445838ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read VLAREM II art. 6.2.2.5.1 (vanaf 2014-10-04), the scope in art. 6.2.2.1.1 § 1 (also vanaf 2014-10-04) and art. 513 of the decree of 16 May 2014, which adds only the sentence on refusal of a load. Art. 513 has no deferral wording, unlike neighbouring articles that start with \"Vanaf 1 juni 2015\"; the decree prints no general commencement clause, so the general rule of ten days after the Gazette of 24 September 2014 gives 4 October 2014, as the archive markers for the same decree state. The refusal exception is part of the record, so the 2014 date and not the 2008 one is right for this wording. Not blind: the limitations say an earlier Opus review took place.",
+      "attestation": {
+        "propositionSha256": "ab1662a0c2173f26be14bd9093691072076b05d6ed33cfdca8cabc8f1439bce2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to whoever operates, maintains or empties a septic tank or other individual pre-treatment installation, which can include a construction or sewer contractor.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-350ba6c9-6e8c-4f9c-a3be-0ff0a7c49b12",
+      "inputSha256": "ebe201cfb081fb453caeaa5eaa3168e5091367ef8a5f3c6df95f3d2c338140d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says that 1 May 2014 is the last of the transitional dates and is right for every facility. Art. 5.2.6.10.1 § 1 goes on, directly after the words quoted in e3, with a third group: the cyanide ponds of art. 5.2.6.7.1 § 4 must comply within the terms stated there, and those steps run to 1 May 2018. Those steps set only cyanide concentrations and start from the entry into force of the section, so they do not clearly postpone the record-keeping duty, but the statement in the note is too absolute and the quotation stops without showing the third group.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the end of art. 5.2.6.10.1 § 1 and write that the terms of art. 5.2.6.7.1 § 4 (steps to 1 May 2018) concern cyanide concentrations in ponds; delete \"so that the date is right for every facility\" or limit it to the other two groups.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ca2c8ed58b8d8878a5262a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-350ba6c96e8c7f9c43be0ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de2a19ac784b853f319af85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ad7574fb2ac926baa9965df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 5.2.6.9.1 § 2 (vanaf 2008-08-25), the whole of art. 5.2.6.10.1 §§ 1-3 and art. 5.2.6.7.1 § 4. The records duty started on 25 August 2008 (art. 16 of the decree of 6 June 2008: day of publication, read in the official Codex open data). For facilities permitted or operating on 1 May 2008 the terms are 1 May 2012 and, for those with financial security under art. 5.2.6.8.1 § 1, 1 May 2014. The date 1 May 2014 is not too early for the records duty and does not hide the rule today. § 3 does not exempt art. 5.2.6.9.1. The cyanide group is missing from the note (minor).",
+      "attestation": {
+        "propositionSha256": "ebe201cfb081fb453caeaa5eaa3168e5091367ef8a5f3c6df95f3d2c338140d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to operators of extractive waste facilities (rubric 2.3.11), not to ordinary construction activity.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-424e3239-52cb-479e-a040-67eba7c49b19",
+      "inputSha256": "607e0970687075446e7c693f60f1e02435a729e03651c1ce65f38368b649404d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b6664667a3b6df1bce17d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 5.2.2.3bis.2 (class 3: no weighbridge, green screen or waste register) and its scope article 5.2.2.3bis.1 (rubric 2.2.3 d), both vanaf 2009-03-01. In the official Codex open data both come from art. 57 of the decree of 19 September 2008 (Gazette 27 January 2009), and art. 227 sets the start on the first day of the second month after publication: 1 March 2009. The archived rubric 2.2.3 d) still covers storage and pre-treatment of clippings, class 3 up to 1000 m3. The later change of 25 July 2009 concerns art. 5.2.2.3bis.4 only. The date holds for this wording.",
+      "attestation": {
+        "propositionSha256": "607e0970687075446e7c693f60f1e02435a729e03651c1ce65f38368b649404d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that stores verge clippings up to 1000 m3 (rubric 2.2.3 d 1°, class 3) can use this exemption.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+      "inputSha256": "77c63929cb8fb3e436ea29211b1030654ef2158d74ac38ecb7cd09857b8a87c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record gives these limits for every operator that discharges dewatering water into a public sewer. Art. 4.2.9.1 § 1, second paragraph, limits the article to discharges of rubric 3.8 (see also art. 4.2.1.1). Rubric 3.8 leaves many usual building-site discharges unclassified, for example water that is not potentially contaminated, up to 1000 m3 per day, for a dewatering of at most six months. For an unclassified discharge art. 6.2.2.1.2 § 5 sets stricter limits: pH 6.5 to 9, BOD5 at most 25 mg/l and suspended solids at most 60 mg/l, instead of pH 6 to 9.5 and 1 g/l. Neither the conditions nor the limitations mention rubric 3.8, so a contractor would rely on limits that are too loose.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition, with a quotation of art. 4.2.9.1 § 1 (passage p-9594fc4aefe84d6c98cbbaec): applies only to dewatering discharges classified in rubric 3.8 of the classification list and allowed by the dewatering cascade. State that unclassified discharges fall under art. 6.2.2.1.2 § 5 (lk-7b940a3b-d70e-4225-92d9-29eb66c0892e) with stricter limits, and narrow the actor and title in the same way.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note discusses § 4 and art. 68 of the decree of 21 June 2024 but not art. 67: the earlier art. 6.2.2.1.2 § 5 stays applicable to dewatering discharges of that article that started before art. 47 entered into force. That is part 6, not art. 4.2.9.1, so the start date does not change, but a reader with a running discharge needs it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one sentence on art. 67 to the note.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5f2a076f03a6212de1d3216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b40eeb92da65d11056e702dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-677b74fb8a6b48494d761b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a3fb60fe89dd5c6e405aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03d03ed9b84c24281111724f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39a341ae24ee37e217d2396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-822db08c92b0ec348d5a46bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4396a3fdaa7e9fac50b3c3c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Date: read the header of art. 4.2.9.1 (vanaf 2025-04-08), § 1, § 3 points 3° a-e and § 4; art. 7 of the decree of 21 June 2024 (adds section 4.2.9), arts. 65, 67 and 68; and the ministerial decree of 30 September 2024, whose list \"artikel 3 tot en met 10\" includes art. 7 and sets 8 April 2025. The start date is right, and § 4 indeed concerns only the test values of § 3, 4°. Scope: the missing restriction to rubric 3.8 (§ 1) is a major defect in the rest of the record, because unclassified discharges have stricter limits. Not blind: the limitations mention an earlier Fable review.",
+      "attestation": {
+        "propositionSha256": "77c63929cb8fb3e436ea29211b1030654ef2158d74ac38ecb7cd09857b8a87c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dewatering of building pits is a construction activity, but these limits bind only discharges classified in rubric 3.8.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6e25512e-09a6-47ef-bcbf-6ef2b8d51c0e",
+      "inputSha256": "2077b56a87e14d2b62f606d5574eabb0384dfd66eb41e411b53cbbc1f051fa27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7cbfd33fa9bc79295ae7154c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e25512e09a647ef3cbf6ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09caff0e076eecc56ebe028c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 2.3.7.6.1 (vanaf 2008-05-15). The stray bracket after \"Milieumaatschappij\" could have pointed to a later change of actor, so I checked: in the official Codex open data, art. 3 of the decree of 21 March 2008 added section 2.3.7 with this article in the same words, including the bracket, and no later amendment is listed. Art. 13 of that decree starts it on the tenth day after publication on 5 May 2008. So 15 May 2008 is right and there is no earlier wording of this article; the note leaves that open, which is harmless.",
+      "attestation": {
+        "propositionSha256": "2077b56a87e14d2b62f606d5574eabb0384dfd66eb41e411b53cbbc1f051fa27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of the competent authorities and the Flemish Environment Agency, not of a company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000019",
+      "inputSha256": "db1c399ce507ad1a6bbad5b745818287eded9b99fec13f71495e043e91eacb30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is later than necessary. In the official Codex open data, art. 41 of the decree of 1 October 2026, which produced the annex version of 3 November 2026, only added the code M2 in column 6 of rubric 16.4, 1° and replaced rubric 16.9. The description of rubric 16.4 that the record quotes was not changed then. The note already says that the date is later than strictly necessary, and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the date, or trace the wording of rubric 16.4 (annex 1 to VLAREM II since 23 February 2017) and use its own start.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e2"],
+          "missingSource": "Earlier versions of rubric 16.4 in annex 1 to VLAREM II"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b69f0973f014722afc544290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c0d9e370c39e0b3a60adb8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 5.16.4.1.1, printed \"(vanaf )\" and listed as \"(... - ...)\" in the copy of 13 December 2026, so the article itself gives no date. Read rubrics 16.4 and 16.9 in annex 1, version 1553166 from 3 November 2026. The chosen date is that annex version. It is not earlier than any wording quoted, so it is safe, but it is later than needed. Not blind: a limitation refers to an earlier independent review and lists what was corrected after it.",
+      "attestation": {
+        "propositionSha256": "db1c399ce507ad1a6bbad5b745818287eded9b99fec13f71495e043e91eacb30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope rule for operators that fill movable gas containers or supply vehicles with gas non-domestically; relevant only to a company with such an installation.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-71ab2027-9cc1-4dbe-a380-faa6c9e62d03",
+      "inputSha256": "e8b2bc9695cf385e07557ed8c3dfef45840331bf71c7384019e7bed9ff90cf6d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e874801a24d931b5a507af4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2028f61479d1caa06b6fd320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59c7dd957a403bd65679a653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 19 January 1999, art. 299 and its commencement clause: not archived; the date rests on the Codex markers.",
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read annex 5.17.5 from its header \"(vanaf )\" to the end of chapter 3, with point 3.2.2. Its only amendment markers are the table-of-contents heading (verv. BVR 19 januari 1999, art. 299, I: 1 mei 1999) and the insertion mark of point 2.4 with the same act and date. The CLP decree of 16 May 2014 changes annexes 5.17.2 and 5.17.6, not 5.17.5. So the archived text applies at the latest from 1 May 1999, as the note carefully says. The guidance wording \"normaliter\" is preserved. The archive label of the passage is indeed wrong.",
+      "attestation": {
+        "propositionSha256": "e8b2bc9695cf385e07557ed8c3dfef45840331bf71c7384019e7bed9ff90cf6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Technical guidance for whoever designs cathodic protection of buried tanks and pipes, which can be a specialised contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7275746f-5db5-4080-bd8b-5c69d900fcef",
+      "inputSha256": "ea052e7aec86bc10927cc196af896898c2b0a957a48421c0048ef95b402be72f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31b7ab6d363acf80ccda1764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32262db3542f347964d8c3da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e7f74a6cd2f2505845c108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5827a8f6bf7b56dbb1edacc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read the amendment note at the end of annex 5.53.1 and art. 209, 3° of the decree of 3 May 2019, which replaces two sentences in chapter 2, point 2.3 with the quoted one. Art. 306 starts the decree on 1 October 2019; the list deferred to 1 January 2020 in art. 304 does not contain art. 209. The date 1 January 2015 inside the sentence does not backdate this wording. The contents list of 13 December 2026 still shows annex 5.53.1 from 1 October 2019, so no later version. Art. 6.9.1.1 contains a parallel rule with the same 2015 date. Not blind: the limitations mention an earlier Fable review.",
+      "attestation": {
+        "propositionSha256": "ea052e7aec86bc10927cc196af896898c2b0a957a48421c0048ef95b402be72f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to an owner or operator who has an abandoned groundwater well backfilled, for example on a building site.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-77429acd-ab90-4d1a-ae5f-00cda7c49b17",
+      "inputSha256": "e33d72a564cb274ce82081aec8f0e19ab3f4cf44af275895b952b905b295ec99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 5.2.2.3.4 (compost diary) and the scope article 5.2.2.3.1 (rubrics 2.2.3 a, b and c), both vanaf 2009-03-01. In the official Codex open data art. 56 of the decree of 19 September 2008 is the source of both: it inserted art. 5.2.2.3.4 and changed art. 5.2.2.3.1; art. 227 of that decree gives 1 March 2009. The new heading of the subsection from 4 October 2014 did not change either article. The class 3 exemption in art. 5.2.2.3.2 concerns the waste register, not the diary. The date holds.",
+      "attestation": {
+        "propositionSha256": "e33d72a564cb274ce82081aec8f0e19ab3f4cf44af275895b952b905b295ec99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to operators of classified composting facilities, not to construction work as such.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+      "inputSha256": "50cb1aa1eadade3bd50af5474d687e095bafde32dfca3d741d83c5b345810e5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is later than necessary for the assessment duty itself, and the note leaves this open. In the official Codex open data, art. 43 of the decree of 21 September 2018 already contained art. 180, second paragraph, 18° in the same words from 1 April 2019. Art. 3 of the decree of 2 May 2025 changed only the first paragraph, mainly by adding that the report is submitted (\"en ingediend\"). The record also states that submission, so 2 June 2025 is right for its full wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that point 18° has applied since 1 April 2019 and that 2 June 2025 is the start of the changed first paragraph; archive art. 3 and art. 16 of the decree of 2 May 2025.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3", "e5"],
+          "missingSource": "Flemish government decree of 2 May 2025 amending VLAREBO, arts. 3 and 16; decree of 21 September 2018, art. 43"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4613ac0cc13557defaa4b94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f6596f4517a004d3865321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf45410f94ed1d44358ad3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0f61b35826dae2b9e41d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b8318dac3173ea2343bd56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 180 version 1526757 (from 2 June 2025), arts. 173, 175 and 159 (from 1 April 2019). The amending decree of 2 May 2025 is not archived; I read it in the official Codex open data. Art. 16: in force ten days after publication (23 May 2025), first applied from 18 August 2025 except, among others, art. 3, and art. 3 is the change to art. 180. So the later first-application date does not affect this record and 2 June 2025 holds. It has no exemption for reports in progress. Not blind: a limitation states the findings of earlier GPT-6.2 and Opus reviews.",
+      "attestation": {
+        "propositionSha256": "50cb1aa1eadade3bd50af5474d687e095bafde32dfca3d741d83c5b345810e5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the initiator of earthworks above the 2500 m3 threshold for which a technical report is required.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "d43f93564e3fa4691db7ec17dd811cbae6adabdda7ee29e1d9e820af04f3f398"
+      }
+    },
+    {
+      "propositionId": "lk-db025104-4dc2-417c-93c0-69111e7fc95d",
+      "inputSha256": "10171668e3ff7aa51b2165e04b347574b5182b125a9a4bfea371e04315db1ee3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says that the amending decree behind the version of 1 January 2025 is not archived. That decree (26 January 2024) is now archived and quoted as e14 and e15, so the limitation contradicts the evidence and the note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace it with: the amending decree of 26 January 2024 is archived and has no transitional rule for applications filed before 1 January 2025.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642c44062755c9113d630f8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d03c028596980b0e05e7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-309eca52900eac55d13d1278",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d85a25ffd9d9fa1db257ab0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b46b3f9647532652a5577d88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a4480a463f13e5e58a425f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74a9fbdaae7fddcb9c0e821d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e31ae60f514888982721c73e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 11.2.18 (version 1497984 from 1 January 2025) and art. 11.2.12 §§ 1-2 (from 15 December 2020). Art. 6 of the decree of 26 January 2024 replaced only point 6° (current church policy plan, Roman Catholic worship); art. 10 starts arts. 1 and 5 to 9 on 1 January 2025. I compared the other points with art. 11.2.18 in the decree of 11 December 2020: same wording, in force on publication, 15 December 2020. The amending decrees of 12 December 2025, 3 April 2026 and 16 October 2026 do not name this article. The date holds because point 6° in its new form is part of the record. Not blind: a limitation cites an earlier review and what was added after it.",
+      "attestation": {
+        "propositionSha256": "10171668e3ff7aa51b2165e04b347574b5182b125a9a4bfea371e04315db1ee3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a premium applicant for works on protected heritage; a contractor normally only supplies the estimate and description.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6",
+      "inputSha256": "eeaa3d279c60ddb5ec369c49816e86b14d90427a2e734d8cc9eab8622e98924b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d5d00cf930189d65e9caa435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d3fc0bc3a7ad6aa5254d4c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9041a7f8773f3425b1fdf8e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c0161bffb97475ff4daa88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96448493b6489d8db891761d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9a2cba640566331b10c008a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc720d16bdf288ec3e83d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef22941f26e87e0ccd86ac9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4e0a5aac38050c91ea89027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on the application file (art. 11.11.6): not archived.",
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 11.11.7 (window of 120 days), arts. 11.11.2, 11.11.3 and 11.11.6, and in the decree of 2 September 2022 art. 78 (adds section 11), art. 88 (fieldwork after 1 January 2023) and art. 94. Art. 94 defers arts. 11-18 and 46-54 to 2026 and arts. 80-84 to ten days after publication; arts. 78 and 88 are in neither list, so 1 January 2023 is right. The fieldwork condition delays the first possible application, not the start of the rule, and the note says so. Art. 5.4.21 of the Heritage Decree is older (version from 1 April 2019). Not blind: a limitation cites an earlier review and what was added after it.",
+      "attestation": {
+        "propositionSha256": "eeaa3d279c60ddb5ec369c49816e86b14d90427a2e734d8cc9eab8622e98924b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the applicant who bore an archaeological excavation with human inhumation remains, which can be a building developer.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+      "inputSha256": "022b7c256555ba087032c66d8f614087b60112bfc76339b7fe3581d96ea2a4c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is later than necessary because an unrelated point was amended. In the official Codex open data, art. 2 of the decree of 22 December 2023, which produced the version of art. 158 from 1 September 2024, replaced only point 5° (cadastral work zone). Point 10°, the definition of the works contractor that the record quotes, has the same words in art. 43 of the decree of 21 September 2018, in force on 1 April 2019, like the duty itself. The rule is not hidden today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the date to 1 April 2019 and archive art. 2 of the decree of 22 December 2023 as proof that point 10° did not change.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e3"],
+          "missingSource": "Flemish government decree of 22 December 2023 amending VLAREBO, art. 2; decree of 21 September 2018, art. 43"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic text) of the acts cited: not consulted; Codex Vlaanderen archive and, where the notes say so, the official Codex open-data service were read instead."
+      ],
+      "notes": "Read art. 173/1 § 1, second paragraph, and §§ 2-3 (version 1356545 from 1 April 2019), arts. 159 and 173 (same date) and art. 158 (version 1494947 from 1 September 2024) with points 5° and 10°. The declaration duty has the same words in the 2018 decree. The recorded 1 September 2024 comes only from the definitions article. It is safe but five years later than the rule; the note admits that it is later than strictly necessary. Not blind: the limitations describe the severity and subject of earlier reviews.",
+      "attestation": {
+        "propositionSha256": "022b7c256555ba087032c66d8f614087b60112bfc76339b7fe3581d96ea2a4c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the contractor that carries out earthworks for which no technical report is mandatory.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "d43f93564e3fa4691db7ec17dd811cbae6adabdda7ee29e1d9e820af04f3f398"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.9,
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.3,
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-heritage-amendment-2024-01-26",
+      "sourceSha256": "ee2eff93ea5d820b573a476c6a55bcd7f674567ba2c801d3239013f0d2e2f210"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "sourceSha256": "74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ]
+}

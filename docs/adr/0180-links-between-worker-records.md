@@ -15,7 +15,7 @@ The office records student contracts, apprentices, trainings, qualifications, we
 
 ## Limits
 
-- **No notes for supervisors about apprentices.** That would show data on minors to more people, which is for the owner to decide.
+- **No notes for supervisors about apprentices.** That would show data on minors to more people. The owner allowed it on 25 December 2026 as a setting ([ADR 0144 amendment](0144-apprentices.md#amendment-notes-for-supervisors-25-december-2026)).
 - A student contract without an end counts until its engagement ends. The links know dates, not hours.
 - Whether a course renews a qualification is the office's judgement.
 - Nothing is refused or blocked. An AI reading; no lawyer checked it, and no native speaker the Dutch and French.

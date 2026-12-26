@@ -1,0 +1,646 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec016c0cbbbdd49fbe04f55a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:17:32Z",
+  "completedAt": "2026-12-25T15:33:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "ghent-lez-regulation-2026",
+      "sourceSha256": "9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d"
+    }
+  ],
+  "assigned": [
+    "lk-13053c65-d842-4bc4-9978-221868590f3e",
+    "lk-2c80ae49-f89a-4f71-99ff-42d7eda4b6ef",
+    "lk-59242c86-0f8a-45a3-943b-0dcd0b8ea561",
+    "lk-5e2de610-1e99-4e6b-9ce9-e69ca39ed22b",
+    "lk-a9e81582-7d38-498e-83f4-49d23330be89",
+    "lk-af2562de-94e3-4296-9389-7013a199709a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10176 propositions, worktree at main 633ef812752d with the 6 split originals and 14 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10176 records, 4537 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-0d60e496-34f9-434c-a893-e4da0ba23d80 and validate.history fr-315d4ff7-e5c9-4599-8d06-2059ab3b3063",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 20 records at main 633ef812752d, 0 errors, 0 warnings in validate.proposition (6 INFO DIFFERS_FROM_MAIN), all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests, successors are new records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13053c65-d842-4bc4-9978-221868590f3e",
+      "inputSha256": "b6115e433fb6dcf3c0bcfab874e8266c1d8f260b2fd6b7aedc8f353bc8444a81",
+      "outputSha256": "505740d09199e853e7c6c90529d2e8e963865d17e3432d11d879d059e4127af6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines two provisions with different legal effects: art. 3.6.3 (future law) gives end-of-waste status to aggregates/soils meeting chapters 8 or 9 and takes it away when they are not used as the batch management report says; amended art. 3.6.2 § 4 (art. 1.16 of the 2024 decree) exempts those streams from the rubric 178 authorisation. Waste status and the permit requirement are separate rules that are inserted by separate amending articles (1.15 and 1.16).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into (a) art. 3.6.3 § 1-§ 2 end-of-waste status and its loss, and (b) amended art. 3.6.2 § 4 exemption from the rubric 178 authorisation, each with its own future-law timing (13 August 2027).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 3.6.3 ('heeft een einde-afvalfase bereikt'; § 2 'verliezen de einde-afvalfase', note art. 1.15) and the paragraph added to art. 3.6.2 § 4 ('is de toelating zoals bepaald in paragraaf 1 niet nodig', note art. 1.16) are separate provisions with different effects. Split into lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2 (art. 3.6.3 §§ 1-2) and lk-63333a69-0608-496f-94d4-5ae0e00934e0 (amended art. 3.6.2 § 4), each with the 13 August 2027 entry into force. The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "p-bcf65fbedcc451d840b1e4ab",
+            "p-da344e4a8db687faaa2292fa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus claude-w25-rev-a f2] kind \"definition\" fits poorly: art. 3.6.3 states a legal consequence (end-of-waste status), and art. 3.6.2 § 4 an exemption.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use a status/exemption kind in the successors.",
+          "resolutionNote": "Accepted for the exemption: lk-63333a69-0608-496f-94d4-5ae0e00934e0 has kind 'exception' (exception to the § 1 authorisation duty). lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2 keeps kind 'definition': art. 3.6.3 § 1 states when a material 'heeft een einde-afvalfase bereikt', a classification rule, and the schema has no status kind; § 2 is stated as an exception (loss of the status).",
+          "resolutionEvidence": ["e1", "e2", "e5", "p-bcf65fbedcc451d840b1e4ab"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three rules of two articles with different legal effects: art. 3.6.3 § 1 (when recycled aggregates and soil reach end-of-waste status), art. 3.6.3 § 2 (loss of that status when not used per the batch's management report) and the new paragraph of art. 3.6.2 § 4 (no rubric 178 authorisation for streams meeting chapter 8 or 9). The title and action also carry the temporary-use exclusion of art. 3.6.3 § 1, 1° over to the authorisation exemption, which art. 3.6.2 § 4 does not contain (it exempts 'a recycled aggregate or a soil' meeting chapter 8 without that exclusion).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into (1) art. 3.6.3 end-of-waste attainment and loss (§§ 1-2) and (2) art. 3.6.2 § 4 new paragraph exempting chapter 8/9 streams from the rubric 178 authorisation, each keeping the 13 August 2027 entry into force; do not attach the temporary-use exclusion to the authorisation exemption.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Split as above. lk-63333a69-0608-496f-94d4-5ae0e00934e0 states the exemption for 'een gerecycleerd granulaat of een grond die voldoet aan de bepalingen van hoofdstuk 8 van titel IV' without the temporary-use exclusion, which appears only in art. 3.6.3 § 1, 1 ('met uitzondering van een gerecycleerd granulaat in een tijdelijke toepassing'); lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2 keeps that exclusion.",
+          "resolutionEvidence": [
+            "e2",
+            "e5",
+            "p-bcf65fbedcc451d840b1e4ab",
+            "p-da344e4a8db687faaa2292fa"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 4.8.1 § 5 (in force since 1 August 2025) allows temporary worksite use only if the aggregates meet sections 4 and 5 of chapter 8, use is functionally necessary and described in the permit or site authorisation, limited to the worksite and at most three years, and the aggregates are fully removed; the limitation could cite § 5 as the evident target of the '§ 4' reference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the art. 4.8.1 § 5 conditions as context for the temporary-use exclusion while keeping the cross-reference discrepancy as stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2 quotes art. 4.8.1 § 5 (temporary worksite use: sections 4 and 5 of chapter 8 met, functionally necessary and described in the permit or worksite authorisation application, at most three non-renewable years, full removal) and its 1 August 2025 note, and keeps the § 4/§ 5 cross-reference discrepancy as a limitation.",
+          "resolutionEvidence": ["p-988c73ae428f0b4152ed934a", "p-88fa75306343117f24b960be"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[FINAL_REVIEW claude-20261223-fr-rq1a f1] The title carries the exclusion of temporary use over to the rubric 178 exemption, but art. 3.6.2 § 4 does not contain it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the exclusion in the title to the rule that contains it.",
+          "resolutionNote": "Accepted. The title of lk-63333a69-0608-496f-94d4-5ae0e00934e0 carries no temporary-use exclusion; the exclusion is stated only in lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2, the rule that contains it.",
+          "resolutionEvidence": ["e2", "e5", "p-bcf65fbedcc451d840b1e4ab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a1be1822388dd69201c618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf65fbedcc451d840b1e4ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2",
+        "lk-63333a69-0608-496f-94d4-5ae0e00934e0"
+      ],
+      "unreadSources": [
+        "brussels-waste-ordinance-2012 art. 9 (archived, not re-read for this improvement)",
+        "Brussels classified-installations list of 4 March 1999, rubric 178 (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-0a8296f4-2a87-4504-8d39-fce2d8dd72e2 (art. 3.6.3 §§ 1-2) and lk-63333a69-0608-496f-94d4-5ae0e00934e0 (amended art. 3.6.2 § 4); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-2c80ae49-f89a-4f71-99ff-42d7eda4b6ef",
+      "inputSha256": "19672f2426c7cd422bcfeda56ecdfe1f9fa2b4e1218b3e30d07939b85f540ba3",
+      "outputSha256": "19ddc1570f1ea16dddb8be32bdd0d01e80e584ab35218635f4b09cdd277796d3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Three independent definitions (48° public road, 49° construction, 50° batch) of unrelated terms are packed into one record; each is used by different provisions (e.g. batch by chapters 8 and 9, construction by art. 1.1, 52° and 4.9.1, 2°) and has its own dependency (48° on a not-archived 2008 ordinance).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "One record per defined term: art. 1.1, 48°; art. 1.1, 49°; art. 1.1, 50° (with the 5,000-tonne maximum), each with the 1 August 2025 entry-into-force note (marker [5).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 1.1, 48°, 49° and 50° define unrelated terms. Split into lk-80cdabf4-f7fd-468a-80d4-d51bf520a30c ('openbare weg', with the not-archived 2008 ordinance as unknown), lk-799edebd-327a-4146-a430-7ccc104f5993 ('constructie') and lk-e17396d5-a6f0-44fa-8238-f3a9174af54b ('partij', at most 5,000 tonnes), each with the note (5) entry into force of 1 August 2025.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-9c7ce398cca557a3ad03f919",
+            "p-38a13eac793df7410662e636"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says in-force status on 9 December 2026 was not verified, yet the archived note (5) gives entry into force 1 August 2025 and the consolidation shows no later repeal; the record can say \"in force since 1 August 2025 per the archived consolidation (updated to 13 February 2025)\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Accepted with a narrower wording: each successor states entry into force on 1 August 2025 per note (5), that the consolidated text (tekstbijwerking tot 13-02-2025) shows no later change to the point, and that the only later amending act in the archived list (decree of 17 September 2026, published 30 November 2026) amends arts. 3.8.7 and 3.8.10-3.8.12 only; an amendment not listed in the archived copy would not appear in it.",
+          "resolutionEvidence": ["e4", "p-38a13eac793df7410662e636"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Three unrelated definitions (48° public road, 49° construction, 50° batch) in one record; acceptable for a definitions record, but a per-term record would link more cleanly to the chapter 8 and 9 rules that use 'partij'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the same split into lk-80cdabf4-f7fd-468a-80d4-d51bf520a30c, lk-799edebd-327a-4146-a430-7ccc104f5993 and lk-e17396d5-a6f0-44fa-8238-f3a9174af54b.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-9c7ce398cca557a3ad03f919"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ce398cca557a3ad03f919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38a13eac793df7410662e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2132c9a6196180a0d2af90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8400a532ee589c8ceca2d5a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-80cdabf4-f7fd-468a-80d4-d51bf520a30c",
+        "lk-799edebd-327a-4146-a430-7ccc104f5993",
+        "lk-e17396d5-a6f0-44fa-8238-f3a9174af54b"
+      ],
+      "unreadSources": [
+        "Brussels ordinance of 3 July 2008 on worksites on the public road (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-80cdabf4-f7fd-468a-80d4-d51bf520a30c (48°), lk-799edebd-327a-4146-a430-7ccc104f5993 (49°) and lk-e17396d5-a6f0-44fa-8238-f3a9174af54b (50°); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-59242c86-0f8a-45a3-943b-0dcd0b8ea561",
+      "inputSha256": "b33747bb013a8344e91bf76bc50331b91da7b6ea9c6f9fa2e4b3f5207cc6c4d5",
+      "outputSha256": "7e0185953a2b822bf306d1af2482fd49ebe7ea433c620f550261ef1e1840cc11",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The late registration of art. 4, § 2, b, 3) and d, 2) is a separate rule with its own trigger (notice of the administrative fine), its own term (the 30-calendar-day defence period), its own channel (dedicated e-counter) and a retribution, whereas the main rule is the timely, free registration by the day after entry (art. 4, § 2, a, b 1)-2), d 1)). Combining them merges two triggers and two cost regimes in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Split into (a) the registration duty, its lapse, deadline, channel, proof and free of charge, and (b) late registration within the 30-day defence period against a retribution.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 4, § 2, b 3) (late registration 'binnen de geldende verweertermijn van 30 kalenderdagen na de kennisgeving van de administratieve geldboete', against a retribution, via a dedicated e-counter) has its own trigger, term, channel and cost. Split into lk-d47c3c61-802b-43e1-b15d-64c72a44be21 (a, b 1)-2), d 1): by the calendar day after entry, free) and lk-428bbdb2-2450-442b-aa2f-c5e4789219d9 (b 3), d 2), with the art. 2 definition of 'laattijdige registratie').",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "p-3dfc1bb7ebb86b24626f77af",
+            "p-ff75d65b2c46d4343b1809e8",
+            "p-38f3f0581f323f662a4330c8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4 § 2 b) 1)-2) (timely registration at the latest the calendar day after entry, free of charge, with proof of category) and art. 4 § 2 b) 3) with § 2 d) 2) (late registration within the 30-calendar-day defence period after notice of the administrative fine, against a retribution, through a dedicated e-counter or the counter) are separate rules with a different trigger, term, channel and cost.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7", "e8"],
+          "proposedCorrection": "Split into the timely LEZ registration duty (art. 4 § 2 a, b 1-2, d 1) and the late-registration route (art. 4 § 2 b 3, d 2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the same split into lk-d47c3c61-802b-43e1-b15d-64c72a44be21 and lk-428bbdb2-2450-442b-aa2f-c5e4789219d9.",
+          "resolutionEvidence": [
+            "e4",
+            "e7",
+            "e8",
+            "p-09474fae78369be42f8722ff",
+            "p-3dfc1bb7ebb86b24626f77af"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The art. 2 definition of LEZ-registratie also covers registration to correct the emission norm, category or fuel type under LEZ-besluit art. 2 § 5 (handled in art. 4 § 6); the record could say that only the first kind is covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. lk-d47c3c61-802b-43e1-b15d-64c72a44be21 quotes both indents of the art. 2 definition of 'LEZ-registratie' and a limitation states that the record covers the registration duty of art. 4, § 2, a, not the adjustment registration of art. 2, § 5 of the LEZ-besluit.",
+          "resolutionEvidence": ["e1", "p-3bbfd3e14c9f560ae45554c7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8beee6ec9ab61f9a8c635c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bbfd3e14c9f560ae45554c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f3f0581f323f662a4330c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9661e9ce4d5372a45f7a01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09474fae78369be42f8722ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dfc1bb7ebb86b24626f77af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff75d65b2c46d4343b1809e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd080e9fa467cbcbbe8da822",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-d47c3c61-802b-43e1-b15d-64c72a44be21",
+        "lk-428bbdb2-2450-442b-aa2f-c5e4789219d9"
+      ],
+      "unreadSources": [
+        "flemish-lez-government-decree-2016 arts. 2 and 4 (not read)",
+        "ghent-lez-price-regulation-2025-12-17 (retribution amounts, not read)",
+        "Ghent LEZ regulation art. 6, § 3 (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-d47c3c61-802b-43e1-b15d-64c72a44be21 (timely registration) and lk-428bbdb2-2450-442b-aa2f-c5e4789219d9 (late registration); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-5e2de610-1e99-4e6b-9ce9-e69ca39ed22b",
+      "inputSha256": "ea50ac0bd6bba8507f2ede0b41941633d3e31ab59a4700df8f3dc63ec08bcfa7",
+      "outputSha256": "ee6afbcf28c83ac9ea1278e49f2ca019e8012100a127f1393bb60770e9384a9b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] \"Entering before formally obtaining the permit is at one's own risk\" is not an exception to the application duty; it is a consequence statement and fits better as a limitation or condition.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. In lk-0226fd8c-ded8-43fc-ac0d-ff16faecda1c the statement of b 5) ('Het betreden van de lage-emissiezone alvorens het formeel bekomen van de LEZ-toelating gebeurt op eigen risico') is listed as a condition, not as an exception to the application duty.",
+          "resolutionEvidence": ["e6", "p-c09e05cc83d7de450a0261d7"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines the applicant's duty (apply from 4 months before to the calendar day after entry, with proof of category and the fee paid) with separate city-side rules binding a different party (decision within 14 calendar days after receipt of payment; refusal of incomplete or wrong applications and refund within 30 calendar days after the bank details) and the own-risk statement for entry before approval.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (1) the applicant's application window and validity requirements (art. 4 § 3 b 1-2, with b 5 as context) and (2) the city's processing, decision term and refusal/refund (art. 4 § 3 b 3-4).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. b 3)-4) bind the City of Ghent ('zal de Stad Gent binnen een termijn van 14 kalenderdagen aan de aanvrager meedelen'; refusal and refund), b 1)-2) the applicant. Split into lk-0226fd8c-ded8-43fc-ac0d-ff16faecda1c (application window and validity requirements, with b 5)) and lk-7b5ff43e-f091-440e-bd14-183269f11029 (processing from receipt of the fee, 14-day decision, refusal and refund within 30 days).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-960dfd1afa66b9dd98d32923",
+            "p-c09e05cc83d7de450a0261d7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff75d65b2c46d4343b1809e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-960dfd1afa66b9dd98d32923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09e05cc83d7de450a0261d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac1284ad4d8438556e7d510",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-0226fd8c-ded8-43fc-ac0d-ff16faecda1c",
+        "lk-7b5ff43e-f091-440e-bd14-183269f11029"
+      ],
+      "unreadSources": [
+        "flemish-lez-government-decree-2016 arts. 2 and 4 (not read)",
+        "ghent-lez-price-regulation-2025-12-17 (fee amounts, not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-0226fd8c-ded8-43fc-ac0d-ff16faecda1c (application) and lk-7b5ff43e-f091-440e-bd14-183269f11029 (city processing and refund); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-a9e81582-7d38-498e-83f4-49d23330be89",
+      "inputSha256": "d39e8d980dc0b561d53338b162d5763dcebab8b9fd7f122c2fdb5cfc583109f4",
+      "outputSha256": "311bc6fb7cc9bf54370542e8e56e879a6263e374227859e474ba546ec0f3e273",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4, § 3, c holds separate rules with different triggers and parties: when a permit becomes definitive and its validity period (city approval), the available durations, the limited transferability (plate theft or compulsory replacement; death of the holder, each with proof), and the holder's duty to report vehicle changes within 30 calendar days with withdrawal without refund. The record's action is only the reporting duty, while the title and conditions/exceptions carry the others.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split at least into (a) permit validity and duration (c 1)-2)), (b) transferability (c 3), with art. 7 transitional application), and (c) the 30-day change-reporting duty and withdrawal without refund (c 4)-5)).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 4, § 3, c holds rules with different actors and triggers. Split into lk-57422733-5b05-41f9-b3ab-6fbe1c113c32 (c 1)-2): definitive only on the city's express written approval, validity never beyond eligibility, week/month/four months/year), lk-636f7c24-ed0a-4219-bf08-3df708b81f4a (c 3): transfer in two cases with proof, plus the art. 7 transitional rule, now quoted) and lk-49b21dd1-0da1-4313-bd16-247d28ec5aa5 (c 5): 30-day written change report and withdrawal without refund, with c 4) refunds as context).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-c09e05cc83d7de450a0261d7",
+            "p-6ac1284ad4d8438556e7d510",
+            "p-af5d8bf570f91c4e82604648"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4 § 3 c contains distinct rules with different actors and triggers: when the permit becomes definitive and its maximum validity (c 1-2, city), the limited transferability on plate theft/replacement or death of the holder (c 3, entitlement on request with proof), refunds only per the retribution regulation (c 4), and the holder's or applicant's duty to report vehicle changes in writing within 30 calendar days with withdrawal without refund (c 5). The action states only the reporting duty while the title states all of them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (1) permit definitiveness and validity (c 1-2), (2) transferability (c 3, with the art. 7 transitional application), and (3) the 30-day change-report duty and withdrawal without refund (c 5), with c 4 as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the same split into lk-57422733-5b05-41f9-b3ab-6fbe1c113c32, lk-636f7c24-ed0a-4219-bf08-3df708b81f4a and lk-49b21dd1-0da1-4313-bd16-247d28ec5aa5.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e6",
+            "p-c09e05cc83d7de450a0261d7",
+            "p-6ac1284ad4d8438556e7d510",
+            "p-af5d8bf570f91c4e82604648"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-960dfd1afa66b9dd98d32923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09e05cc83d7de450a0261d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac1284ad4d8438556e7d510",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af5d8bf570f91c4e82604648",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-57422733-5b05-41f9-b3ab-6fbe1c113c32",
+        "lk-636f7c24-ed0a-4219-bf08-3df708b81f4a",
+        "lk-49b21dd1-0da1-4313-bd16-247d28ec5aa5"
+      ],
+      "unreadSources": [
+        "flemish-lez-government-decree-2016 arts. 2 and 4 (not read)",
+        "ghent-lez-price-regulation-2025-12-17 (refund cases, not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-57422733-5b05-41f9-b3ab-6fbe1c113c32 (approval and validity), lk-636f7c24-ed0a-4219-bf08-3df708b81f4a (transferability) and lk-49b21dd1-0da1-4313-bd16-247d28ec5aa5 (change report and refunds); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-af2562de-94e3-4296-9389-7013a199709a",
+      "inputSha256": "840c4bff05bea3220bc19d0904c3d5d0a97a9f55e4493e05284524aef9982a3b",
+      "outputSha256": "4dc84b8c97a13b4856353ed978a8dba2e6e01731e47dd32135261e54e4b017c9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states that \"each batch\" of recycled aggregates for use in Brussels must meet these criteria, without the chapter 8 scope: art. 4.8.1 § 1 limits chapter 8 to aggregates bound in another material or not mixing with the soil, and art. 4.8.1 § 6 excludes section 4, subsection 1 (arts. 4.8.7-4.8.8) for aggregates applied under chapter 9 (in or on the soil, art. 4.9.1 § 3, 2°), which instead follow arts. 4.9.4-4.9.5. As written, the record over-applies the annex 22 limits to in-soil uses.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that art. 4.8.7 applies to recycled aggregates within art. 4.8.1 § 1 and not to aggregates applied in or on the soil under chapter 9 (art. 4.8.1 § 6); link the art. 4.8.1 scope record lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Both successors lk-3b057a62-00fa-4777-a522-1529e3062cdf and lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 now state the scope: art. 4.8.7 sits in chapter 8, section 4, subsection 1 ('Kwaliteits- en gebruikscriteria tot het bekomen van de einde-afvalfase van gerecycleerde granulaten'); chapter 8 applies to recycled aggregates applied durably 'verwerkt ... met behulp van een bindmiddel' or that 'zich niet vermengen met de bodem' (art. 4.8.1 § 1); aggregates applied under chapter 9 meet chapter 8 'met uitzondering van onderafdeling 1 van afdeling 4' (art. 4.8.1 § 6). The scope is cross-referenced to the active art. 4.8.1 §§ 1-3 record lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (lk-b87d920d is SPLIT); no typed edge was added.",
+          "resolutionEvidence": [
+            "e2",
+            "p-988c73ae428f0b4152ed934a",
+            "p-e9c3a053333f978c381ad1ee",
+            "p-88fa75306343117f24b960be"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The mixing prohibition of § 1 is a separate prohibition from the cumulative quality thresholds of § 2 and the groundwater derogation of § 3 (the corpus keeps the chapter 9 mixing ban, art. 4.9.2, separate from the chapter 9 quality conditions).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the § 1 mixing prohibition and (b) the § 2 quality thresholds with the § 3 groundwater derogation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. § 1 is a prohibition ('Het is verboden om een partij gerecycleerde granulaten te mengen'), § 2 sets cumulative conditions ('voldoet aan de volgende cumulatieve voorwaarden') and § 3 a derogation. Split into lk-3b057a62-00fa-4777-a522-1529e3062cdf (§ 1, kind prohibition) and lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 (§§ 2-3 with the § 4 ministerial power, kind threshold). The view that the two may stay together because § 1 only protects § 2 was weighed; a different modality that can be breached on its own gets its own record.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-9479798557988f5e681afbaa"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f3] Art. 4.9.7 (in force since 1 August 2025) applies the art. 4.8.7 conditions to soils processed into another material, while art. 4.8.7 itself enters into force on 13 August 2027; worth noting as a cross-reference (record lk-cd03147d-da9a-4044-b917-e2375c56dcfd).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 notes art. 4.9.7 (in force from 1 August 2025, record lk-cd03147d-da9a-4044-b917-e2375c56dcfd): soil processed into another material may be used under the conditions of art. 4.8.7, which itself enters into force on 13 August 2027; how that reference applies before then is left unresolved.",
+          "resolutionEvidence": ["p-d9808de8cebaeba70cb310f4", "p-9479798557988f5e681afbaa"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor and action apply art. 4.8.7 to every batch of recycled aggregates 'for use in the Brussels-Capital Region'. Art. 4.8.1 § 1 limits chapter 8 to aggregates applied durably either bound in another material or not mixing with the soil, and art. 4.8.1 § 6 expressly excludes subsection 1 of section 4 (arts. 4.8.7 and 4.8.8) for aggregates applied under chapter 9 (use in or on the soil), which follow art. 4.9.5 instead. The record omits this scope limit and exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that art. 4.8.7 applies to recycled aggregates within the chapter 8 scope of art. 4.8.1 § 1 (bound or non-soil-mixing durable use) and not to aggregates used in or on the soil under chapter 9 (art. 4.8.1 § 6); note that art. 4.9.7 applies the art. 4.8.7 conditions to soil processed into another material.",
+          "rootCause": "OVERGENERALISED",
+          "missingSource": "brussels-brudalex-2016 art. 4.8.1 §§ 1 and 6",
+          "resolutionNote": "Accepted. Both successors lk-3b057a62-00fa-4777-a522-1529e3062cdf and lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 now state the scope: art. 4.8.7 sits in chapter 8, section 4, subsection 1 ('Kwaliteits- en gebruikscriteria tot het bekomen van de einde-afvalfase van gerecycleerde granulaten'); chapter 8 applies to recycled aggregates applied durably 'verwerkt ... met behulp van een bindmiddel' or that 'zich niet vermengen met de bodem' (art. 4.8.1 § 1); aggregates applied under chapter 9 meet chapter 8 'met uitzondering van onderafdeling 1 van afdeling 4' (art. 4.8.1 § 6). The scope is cross-referenced to the active art. 4.8.1 §§ 1-3 record lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (lk-b87d920d is SPLIT); no typed edge was added. The art. 4.9.7 cross-reference is noted in lk-3badba59-a773-4b64-94e0-c53dcd0a4c98.",
+          "resolutionEvidence": [
+            "e2",
+            "p-988c73ae428f0b4152ed934a",
+            "p-e9c3a053333f978c381ad1ee",
+            "p-d9808de8cebaeba70cb310f4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The anti-dilution mixing ban of § 1 is a separate prohibition from the § 2 quality thresholds; acceptable together because § 1 only protects the § 2 criteria, but a split would match kind 'threshold' more cleanly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the split into lk-3b057a62-00fa-4777-a522-1529e3062cdf (§ 1) and lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 (§§ 2-3).",
+          "resolutionEvidence": ["e1", "e2", "p-9479798557988f5e681afbaa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2132c9a6196180a0d2af90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8400a532ee589c8ceca2d5a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9808de8cebaeba70cb310f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-3b057a62-00fa-4777-a522-1529e3062cdf",
+        "lk-3badba59-a773-4b64-94e0-c53dcd0a4c98"
+      ],
+      "unreadSources": [
+        "Brudalex annex 22 limit table (not read)",
+        "Brussels soil ordinance of 5 March 2009 intervention and remediation standards (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-3b057a62-00fa-4777-a522-1529e3062cdf (§ 1 mixing prohibition) and lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 (§§ 2-3 quality conditions); new records carry review null and no secondOpinions."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ec016c0cbbbdd49fbe04f55a, fence 2947 (scope improvement:lp-aab4ab0e9ee4a5d51655484f), routed by improvement.plan fr-dbb43810-eff3-4249-a546-3d19af171b74. Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and the FINAL_REVIEW claude-20261223-fr-rq1a remark on lk-13053c65; all resolved, none dismissed. Six records split into 14 successors (one rule or defined term per successor). No other proposition has a typed edge to, or names, a split original. Twin: lk-424a1d22-cd37-4249-bc75-9a5a863f8d3f (art. 4.8.8, REMARKS, not assigned) states the chapter 8 scope without the explicit art. 4.8.1 § 6 exclusion; not edited."
+}

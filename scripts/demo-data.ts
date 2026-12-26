@@ -1458,6 +1458,7 @@ async function schoolOrder(): Promise<void> {
   await api('admin', 'PUT', `/projects/${projectIds.school}/public-contract`, {
     version: 0,
     authority: text.town,
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -1547,6 +1548,7 @@ async function publicContract(): Promise<void> {
     version: 0,
     authority: text.town,
     reference: 'SYNTH-PUB-2026-01',
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -1651,7 +1653,8 @@ async function publicContract(): Promise<void> {
     amountCents: 3_250_000,
     lines: [
       { ...gutter, quantityThousandths: 100_000 },
-      { ...scaffold, quantityThousandths: 1_000 },
+      // The authority's record accepted a little less for the scaffold.
+      { ...scaffold, quantityThousandths: 1_000, acceptedCents: 700_000 },
     ],
   });
   await api('admin', 'PUT', `/public-claims/${open}/statement`, {
@@ -2498,11 +2501,15 @@ async function purchases(): Promise<number> {
     vatCents: 2_778,
   });
   await api('admin', 'PUT', `/supplier-invoices/${invoice}/order`, {
-    orderId: boardOrder,
     version: 0,
-    lines: [
-      { orderLine: 1, quantityThousandths: 10_000 },
-      { orderLine: 2, quantityThousandths: 2_000 },
+    orders: [
+      {
+        orderId: boardOrder,
+        lines: [
+          { orderLine: 1, quantityThousandths: 10_000 },
+          { orderLine: 2, quantityThousandths: 2_000 },
+        ],
+      },
     ],
   });
   const pipe = line(words.pipe, 12, 'metre');
@@ -3068,6 +3075,10 @@ async function companyChoices(): Promise<{
     workerProductSheets: true,
     // And a technician notes the visit on the work order of an appliance or a complaint (BC57, BC64).
     workerServiceJobs: true,
+    // And workers read what the company handed to them (BC72).
+    workerOwnItems: true,
+    // And their daily travel, as the office recorded it (BC35).
+    workerOwnTravel: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
@@ -3156,6 +3167,7 @@ async function companyChoices(): Promise<{
     leaveBalance: true,
     trainingRecords: true,
     apprentices: true,
+    apprenticeSiteNotes: true,
     version: 0,
   });
 }
@@ -4980,6 +4992,19 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     await api('admin', 'POST', path, { id, ...line });
     return id;
   };
+  const renewedId = await add('/company-papers', {
+    kind: 'insurance',
+    name: words.policy,
+    otherParty: words.insurer,
+    startsOn: addDays(today, -530),
+    endsOn: addDays(today, -166),
+  });
+  for (const sentTo of [words.architect, words.bank])
+    await add('/company-paper-copies', {
+      paperId: renewedId,
+      sentTo,
+      sentOn: addDays(today, -520),
+    });
   const paperId = await add('/company-papers', {
     kind: 'insurance',
     name: words.policy,
@@ -4989,6 +5014,12 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     endsOn: addDays(today, 200),
     noticeBy: addDays(today, 110),
     keptAt: words.binder,
+    replacesId: renewedId,
+  });
+  await add('/company-paper-copies', {
+    paperId,
+    sentTo: words.architect,
+    sentOn: addDays(today, -160),
   });
   await add('/company-papers', {
     kind: 'lease',
@@ -5027,7 +5058,19 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     name: words.drill,
     identifier: 'SYNTH-DRILL-1',
     ownership: 'own',
+    worksiteId: siteIds.mechelen,
+    placedOn: addDays(today, -30),
+    conformity: 'unknown',
+  });
+  // It went to the van last week, so the page shows where it was (ADR 0138).
+  await api('admin', 'PUT', `/tools/${toolId}`, {
+    version: 1,
+    kind: 'tool',
+    name: words.drill,
+    identifier: 'SYNTH-DRILL-1',
+    ownership: 'own',
     vehicleId,
+    placedOn: addDays(today, -7),
     conformity: 'unknown',
   });
   const handed = { workerId: workerOf('e3'), quantity: 1, givenOn: addDays(today, -60) };

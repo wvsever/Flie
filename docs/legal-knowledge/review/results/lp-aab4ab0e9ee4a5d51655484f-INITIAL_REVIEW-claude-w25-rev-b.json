@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aab4ab0e9ee4a5d51655484f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:20:42Z",
+  "completedAt": "2026-12-25T10:26:18Z",
+  "assigned": [
+    "lk-13053c65-d842-4bc4-9978-221868590f3e",
+    "lk-2c80ae49-f89a-4f71-99ff-42d7eda4b6ef",
+    "lk-424a1d22-cd37-4249-bc75-9a5a863f8d3f",
+    "lk-59242c86-0f8a-45a3-943b-0dcd0b8ea561",
+    "lk-5e2de610-1e99-4e6b-9ce9-e69ca39ed22b",
+    "lk-a9e81582-7d38-498e-83f4-49d23330be89",
+    "lk-af2562de-94e3-4296-9389-7013a199709a",
+    "lk-cadcb50e-2cd2-43a4-baee-409c6adfcd6e",
+    "lk-dc6594b5-4e6a-4e1f-af50-79eee058d9bc",
+    "lk-e111ae95-133e-4990-b6aa-bcce9030130f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13053c65-d842-4bc4-9978-221868590f3e",
+      "inputSha256": "b6115e433fb6dcf3c0bcfab874e8266c1d8f260b2fd6b7aedc8f353bc8444a81",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three rules of two articles with different legal effects: art. 3.6.3 § 1 (when recycled aggregates and soil reach end-of-waste status), art. 3.6.3 § 2 (loss of that status when not used per the batch's management report) and the new paragraph of art. 3.6.2 § 4 (no rubric 178 authorisation for streams meeting chapter 8 or 9). The title and action also carry the temporary-use exclusion of art. 3.6.3 § 1, 1° over to the authorisation exemption, which art. 3.6.2 § 4 does not contain (it exempts 'a recycled aggregate or a soil' meeting chapter 8 without that exclusion).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into (1) art. 3.6.3 end-of-waste attainment and loss (§§ 1-2) and (2) art. 3.6.2 § 4 new paragraph exempting chapter 8/9 streams from the rubric 178 authorisation, each keeping the 13 August 2027 entry into force; do not attach the temporary-use exclusion to the authorisation exemption.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 4.8.1 § 5 (in force since 1 August 2025) allows temporary worksite use only if the aggregates meet sections 4 and 5 of chapter 8, use is functionally necessary and described in the permit or site authorisation, limited to the worksite and at most three years, and the aggregates are fully removed; the limitation could cite § 5 as the evident target of the '§ 4' reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the art. 4.8.1 § 5 conditions as context for the temporary-use exclusion while keeping the cross-reference discrepancy as stated.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a1be1822388dd69201c618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf65fbedcc451d840b1e4ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4.8.1 (chapter 8 scope), prefetched in the bundle"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "brussels-waste-ordinance-2012 art. 9 (archived, not re-read; only cited by reference)",
+        "Brussels classified-installations list of 4 March 1999, rubric 178 (consolidated list not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6115e433fb6dcf3c0bcfab874e8266c1d8f260b2fd6b7aedc8f353bc8444a81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rules on recycled aggregates bind contractors, demolition firms and clients using crushed rubble on Brussels worksites.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Brudalex consolidation (header: text updated to 13-02-2025); arts. 3.6.2 (current and future versions), 3.6.3 and 4.8.1 read in full."
+    },
+    {
+      "propositionId": "lk-2c80ae49-f89a-4f71-99ff-42d7eda4b6ef",
+      "inputSha256": "19672f2426c7cd422bcfeda56ecdfe1f9fa2b4e1218b3e30d07939b85f540ba3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Three unrelated definitions (48° public road, 49° construction, 50° batch) in one record; acceptable for a definitions record, but a per-term record would link more cleanly to the chapter 8 and 9 rules that use 'partij'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ce398cca557a3ad03f919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38a13eac793df7410662e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5c30a57414b56fb17ec0c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels ordinance of 3 July 2008 on worksites on the public road (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "19672f2426c7cd422bcfeda56ecdfe1f9fa2b4e1218b3e30d07939b85f540ba3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rules on recycled aggregates bind contractors, demolition firms and clients using crushed rubble on Brussels worksites.",
+        "blind": true
+      },
+      "notes": "Wording of 48°-50° and the [5 marker dated by the art. 1.1 note (BESL 2024-10-24/16, art. 1.1, in force 01-08-2025) match the archived text; § 2 adds the definitions of the environmental-permit, waste and soil ordinances."
+    },
+    {
+      "propositionId": "lk-424a1d22-cd37-4249-bc75-9a5a863f8d3f",
+      "inputSha256": "4fc28cb50f275df0bc910231b269009d1bdbb3a3f769c28b0ba0e96bf1c98c23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.8.1 § 1 limits chapter 8 to durable bound or non-soil-mixing uses, and § 6 excludes subsection 1 of section 4 (arts. 4.8.7-4.8.8) for aggregates applied under chapter 9; the actor says 'under chapter 8' and the limitation points to art. 4.9.5 § 2, so the scope is right, but the § 6 exclusion could be stated explicitly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that art. 4.8.8 does not apply to aggregates used in or on the soil under chapter 9 (art. 4.8.1 § 6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196625405a71e5e6ddee906f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4.8.1 (chapter 8 scope), prefetched in the bundle"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 29 March 2018 on intervention and remediation standards, annex 3 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "4fc28cb50f275df0bc910231b269009d1bdbb3a3f769c28b0ba0e96bf1c98c23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rules on recycled aggregates bind contractors, demolition firms and clients using crushed rubble on Brussels worksites.",
+        "blind": true
+      },
+      "notes": "Art. 4.8.8 §§ 1-2 and the entry-into-force note (13-08-2027) match; annex 3 of the decree of 29 March 2018 not read."
+    },
+    {
+      "propositionId": "lk-59242c86-0f8a-45a3-943b-0dcd0b8ea561",
+      "inputSha256": "b33747bb013a8344e91bf76bc50331b91da7b6ea9c6f9fa2e4b3f5207cc6c4d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 4 § 2 b) 1)-2) (timely registration at the latest the calendar day after entry, free of charge, with proof of category) and art. 4 § 2 b) 3) with § 2 d) 2) (late registration within the 30-calendar-day defence period after notice of the administrative fine, against a retribution, through a dedicated e-counter or the counter) are separate rules with a different trigger, term, channel and cost.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7", "e8"],
+          "proposedCorrection": "Split into the timely LEZ registration duty (art. 4 § 2 a, b 1-2, d 1) and the late-registration route (art. 4 § 2 b 3, d 2).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The art. 2 definition of LEZ-registratie also covers registration to correct the emission norm, category or fuel type under LEZ-besluit art. 2 § 5 (handled in art. 4 § 6); the record could say that only the first kind is covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8beee6ec9ab61f9a8c635c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bbfd3e14c9f560ae45554c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f3f0581f323f662a4330c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9661e9ce4d5372a45f7a01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09474fae78369be42f8722ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dfc1bb7ebb86b24626f77af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff75d65b2c46d4343b1809e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-960dfd1afa66b9dd98d32923",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "flemish-lez-government-decree-2016 arts. 2 and 4 as amended (archived, not read for this record)",
+        "ghent-lez-price-regulation-2025-12-17 (retribution amounts, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b33747bb013a8344e91bf76bc50331b91da7b6ea9c6f9fa2e4b3f5207cc6c4d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent LEZ rules apply to company vans and lorries (categories M and N) of a construction company entering the Ghent zone.",
+        "blind": true
+      },
+      "notes": "Read the full archived Ghent coordinated regulation (all 10 pages)."
+    },
+    {
+      "propositionId": "lk-5e2de610-1e99-4e6b-9ce9-e69ca39ed22b",
+      "inputSha256": "ea50ac0bd6bba8507f2ede0b41941633d3e31ab59a4700df8f3dc63ec08bcfa7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the applicant's duty (apply from 4 months before to the calendar day after entry, with proof of category and the fee paid) with separate city-side rules binding a different party (decision within 14 calendar days after receipt of payment; refusal of incomplete or wrong applications and refund within 30 calendar days after the bank details) and the own-risk statement for entry before approval.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (1) the applicant's application window and validity requirements (art. 4 § 3 b 1-2, with b 5 as context) and (2) the city's processing, decision term and refusal/refund (art. 4 § 3 b 3-4).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff75d65b2c46d4343b1809e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-960dfd1afa66b9dd98d32923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09e05cc83d7de450a0261d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac1284ad4d8438556e7d510",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ghent-lez-price-regulation-2025-12-17 (fee amounts, not read)"],
+      "attestation": {
+        "propositionSha256": "ea50ac0bd6bba8507f2ede0b41941633d3e31ab59a4700df8f3dc63ec08bcfa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent LEZ rules apply to company vans and lorries (categories M and N) of a construction company entering the Ghent zone.",
+        "blind": true
+      },
+      "notes": "Text of art. 4 § 3 b 1)-5) matches the archived coordinated regulation (section marked amended with effect from 1 January 2026)."
+    },
+    {
+      "propositionId": "lk-a9e81582-7d38-498e-83f4-49d23330be89",
+      "inputSha256": "d39e8d980dc0b561d53338b162d5763dcebab8b9fd7f122c2fdb5cfc583109f4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 4 § 3 c contains distinct rules with different actors and triggers: when the permit becomes definitive and its maximum validity (c 1-2, city), the limited transferability on plate theft/replacement or death of the holder (c 3, entitlement on request with proof), refunds only per the retribution regulation (c 4), and the holder's or applicant's duty to report vehicle changes in writing within 30 calendar days with withdrawal without refund (c 5). The action states only the reporting duty while the title states all of them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (1) permit definitiveness and validity (c 1-2), (2) transferability (c 3, with the art. 7 transitional application), and (3) the 30-day change-report duty and withdrawal without refund (c 5), with c 4 as context.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-960dfd1afa66b9dd98d32923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09e05cc83d7de450a0261d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac1284ad4d8438556e7d510",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19493dac4206f7a233a5b8ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ghent-lez-price-regulation-2025-12-17 (refund cases, not read)"],
+      "attestation": {
+        "propositionSha256": "d39e8d980dc0b561d53338b162d5763dcebab8b9fd7f122c2fdb5cfc583109f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent LEZ rules apply to company vans and lorries (categories M and N) of a construction company entering the Ghent zone.",
+        "blind": true
+      },
+      "notes": "All quoted wording matches the archived text; art. 7 transitional rule for transfers confirmed."
+    },
+    {
+      "propositionId": "lk-af2562de-94e3-4296-9389-7013a199709a",
+      "inputSha256": "840c4bff05bea3220bc19d0904c3d5d0a97a9f55e4493e05284524aef9982a3b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor and action apply art. 4.8.7 to every batch of recycled aggregates 'for use in the Brussels-Capital Region'. Art. 4.8.1 § 1 limits chapter 8 to aggregates applied durably either bound in another material or not mixing with the soil, and art. 4.8.1 § 6 expressly excludes subsection 1 of section 4 (arts. 4.8.7 and 4.8.8) for aggregates applied under chapter 9 (use in or on the soil), which follow art. 4.9.5 instead. The record omits this scope limit and exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that art. 4.8.7 applies to recycled aggregates within the chapter 8 scope of art. 4.8.1 § 1 (bound or non-soil-mixing durable use) and not to aggregates used in or on the soil under chapter 9 (art. 4.8.1 § 6); note that art. 4.9.7 applies the art. 4.8.7 conditions to soil processed into another material.",
+          "rootCause": "OVERGENERALISED",
+          "missingSource": "brussels-brudalex-2016 art. 4.8.1 §§ 1 and 6"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The anti-dilution mixing ban of § 1 is a separate prohibition from the § 2 quality thresholds; acceptable together because § 1 only protects the § 2 criteria, but a split would match kind 'threshold' more cleanly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96bfe3910bfccad5f3425b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4.8.1 (chapter 8 scope), prefetched in the bundle"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brudalex annex 22 (limit-value table, not read)",
+        "Brussels soil ordinance of 5 March 2009 intervention and remediation standards (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "840c4bff05bea3220bc19d0904c3d5d0a97a9f55e4493e05284524aef9982a3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region rules on recycled aggregates bind contractors, demolition firms and clients using crushed rubble on Brussels worksites.",
+        "blind": true
+      },
+      "notes": "Thresholds (5.0 cm3/kg, 1.0 %, 2.0 %), the PAH and mineral-oil rule and the § 3 groundwater derogation match; annex 22 not read."
+    },
+    {
+      "propositionId": "lk-cadcb50e-2cd2-43a4-baee-409c6adfcd6e",
+      "inputSha256": "33ad6f8d9bac9cfd87cfffba202eff9918bccf633fd14d75033649f418889aa6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ceecd8acae1980b3ce55af06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66dcca1b39b6625165058dc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce130ffeb94d659eb42916d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "33ad6f8d9bac9cfd87cfffba202eff9918bccf633fd14d75033649f418889aa6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent LEZ rules apply to company vans and lorries (categories M and N) of a construction company entering the Ghent zone.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 7 wording and insertion note (council December 2023, in force 27/04/2024) match the archived coordinated text."
+    },
+    {
+      "propositionId": "lk-dc6594b5-4e6a-4e1f-af50-79eee058d9bc",
+      "inputSha256": "86623b2e1c0a5711ea1463e56150191600bd9e5d8f0369f8ed71b745ddba2d3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e71109fe32c97219fea69c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899123ec4736f127739e6ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9661e9ce4d5372a45f7a01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f3f0581f323f662a4330c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d300aa4e02604a7fa5b310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add39ae0d4a652f71496b682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a696bec69b476ff02baaccee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d327ddd4d30a6a30ab737e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548b95fe74676b4d2f762508",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ghent-lez-annex-1-area (map, not read)"],
+      "attestation": {
+        "propositionSha256": "86623b2e1c0a5711ea1463e56150191600bd9e5d8f0369f8ed71b745ddba2d3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent LEZ rules apply to company vans and lorries (categories M and N) of a construction company entering the Ghent zone.",
+        "blind": true
+      },
+      "notes": "Art. 3 wording, the May 2025 amendment note and the M/N/T definitions match; the city page is labelled guidance and the exact effective day of the Verapaz change is kept unknown. Annex 1 map not read."
+    },
+    {
+      "propositionId": "lk-e111ae95-133e-4990-b6aa-bcce9030130f",
+      "inputSha256": "7745acedc61fb5454f2aa0833062b3b65fbb92450930e226e5e52754c3a8cf72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3dfc1bb7ebb86b24626f77af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff75d65b2c46d4343b1809e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-960dfd1afa66b9dd98d32923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09e05cc83d7de450a0261d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d300aa4e02604a7fa5b310",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-add39ae0d4a652f71496b682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e71109fe32c97219fea69c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bbfd3e14c9f560ae45554c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f3f0581f323f662a4330c8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Council of State judgment of 1 February 2022 annulling art. 4 § 3 a 2) (b) (not archived)",
+        "ghent-lez-price-regulation-2025-12-17 (fees, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "7745acedc61fb5454f2aa0833062b3b65fbb92450930e226e5e52754c3a8cf72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent LEZ rules apply to company vans and lorries (categories M and N) of a construction company entering the Ghent zone.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 3 a 1)-2) (a)-(d) wording and the 1 January 2026 amendment note match; the 2022 Council of State annulment and the specially-equipped factual test are kept as limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.9,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

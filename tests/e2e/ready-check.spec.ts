@@ -56,6 +56,39 @@ test("a supervisor checks their own sites on Obligations, and cannot read the of
   await expectNoAxeViolations(page);
 });
 
+// ADR 0144 amendment: the server sends the note alone; the choice is off for the seeded company.
+test('a supervisor reads a note about an apprentice at their site', async ({ page }) => {
+  await signInAs(page, /Sam Supervisor/);
+  await page.route('**/api/v1/ready-check?date=*', async (route) => {
+    const response = await route.fetch();
+    const answer = (await response.json()) as Record<string, unknown>;
+    expect(answer).not.toHaveProperty('apprenticeNotes');
+    const workerId = '11111111-1111-4111-8111-111111111111';
+    await route.fulfill({
+      response,
+      json: {
+        ...answer,
+        shifts: [
+          {
+            workerId,
+            workerName: 'Noa Example (demo)',
+            worksiteId: '22222222-2222-4222-8222-222222222222',
+            worksiteLabel: 'Harbour (demo)',
+          },
+        ],
+        apprenticeNotes: [{ workerId, kind: 'mentor-absent' }],
+      },
+    });
+  });
+  await page.goto('/obligations');
+  const section = page.getByRole('region', { name: 'Ready to start' });
+  await section.getByText('Ready to start').click();
+  await expect(section.locator('[data-apprentice-notes]')).toContainText(
+    'Noa Example (demo): the mentor is not planned on the same site',
+  );
+  await expectNoAxeViolations(page);
+});
+
 test('a worker reads nothing of the check', async ({ page }) => {
   await signInAs(page, /Robin Worker/);
   const status = await page.evaluate(async () => {

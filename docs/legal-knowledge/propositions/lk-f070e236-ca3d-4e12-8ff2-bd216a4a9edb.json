@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb",
+  "kind": "obligation",
+  "title": "Flemish LEZ decree of 27 November 2015, art. 8/1 §§ 1-2 (version from 27 June 2019): when a LEZ offence is committed and the driver is not identified when it is found, the number-plate holder is presumed to have committed it, until proof to the contrary by all legal means; a natural person contesting the presumption must give the identity of the driver at the time of the facts unless he can prove theft, fraud or force majeure; a legal person contesting it, or the natural persons who represent it in law, must give the identity of the driver at the time or, if they do not know it, of the person who has the vehicle, unless theft, fraud or force majeure is proven; that person, if not the driver, must in turn give the driver's identity",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-1fd46cc0655e93b789af9ea0",
+      "versionId": "1376174",
+      "versionStart": "2019-06-27",
+      "versionEnd": "",
+      "quote": "§ 1. Als een overtreding van de LEZ-reglementering is begaan en de bestuurder bij de vaststelling van de overtreding niet geïdentificeerd wordt, wordt vermoed dat de overtreding is begaan door de titularis van de nummerplaat. Dat vermoeden geldt tot het bewijs van het tegendeel, dat door alle wettelijke bewijsmiddelen kan worden geleverd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-8fa3481456d24e5def462c39",
+      "versionId": "1376174",
+      "versionStart": "2019-06-27",
+      "versionEnd": "",
+      "quote": "§ 2. Bij betwisting van het vermoeden, vermeld in paragraaf 1, door een natuurlijke persoon is die persoon ertoe gehouden om de identiteit van de bestuurder op het ogenblik van de feiten in kwestie mee te delen, behalve als hij diefstal, fraude of overmacht kan bewijzen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-8fa3481456d24e5def462c39",
+      "versionId": "1376174",
+      "versionStart": "2019-06-27",
+      "versionEnd": "",
+      "quote": "Bij betwisting van het vermoeden, vermeld in paragraaf 1, door een rechtspersoon, is de rechtspersoon of zijn de natuurlijke personen die de rechtspersoon in rechte vertegenwoordigen, verplicht om de identiteit mee te delen van de bestuurder op het ogenblik van de feiten in kwestie of, als ze die niet kennen, de identiteit van de persoon die het voertuig onder zich heeft, behalve bij bewijs van diefstal, fraude of overmacht."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-8fa3481456d24e5def462c39",
+      "versionId": "1376174",
+      "versionStart": "2019-06-27",
+      "versionEnd": "",
+      "quote": "Als de persoon die het voertuig onder zich heeft niet de bestuurder is op het ogenblik van de feiten, deelt hij de identiteit mee van de bestuurder op het ogenblik van de feiten in kwestie, behalve als hij diefstal, fraude of overmacht kan bewijzen."
+    }
+  ],
+  "actor": {
+    "text": "The number-plate holder of a vehicle with which a LEZ offence is committed (a natural person, or a legal person and the natural persons who represent it in law), and the person who has the vehicle.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "A holder who contests the presumption gives the identity of the driver at the time of the facts; a legal person that does not know the driver gives the identity of the person who has the vehicle, who in turn gives the driver's identity if he was not the driver.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The presumption that the plate holder committed the offence applies when the driver was not identified when the offence was found, and can be rebutted by all legal means of proof.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No identity need be given where theft, fraud or force majeure is proven.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Art. 8/1 version from 27 June 2019.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish decree of 27 November 2015 on low-emission zones (SHA-256 fe615328…); the article versions quoted carry no end date in the copy. Whether they are still the versions in force on 9 December 2026, and any amendment after the copy was made, was not verified.",
+    "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
+    "Art. 8/1 itself sets no time limit for giving the identity; art. 10 § 4 refers to a holder who named the driver in accordance with art. 8/1 § 2 in the defences, which art. 10 § 3 requires within thirty days of the fine notice (lk-af9c3288-70c6-4d26-984e-f1eacc185779, lk-afc4c797-d2c3-4232-990b-f0dd612abe0b).",
+    "Flie must not name a driver to an authority on its own; any record of who drove a vehicle is the company's own data, to be checked by the company.",
+    "LR5 improvement 2026-12-25: split from the compound record lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7; this record states only the presumption against the plate holder and the duty to identify the driver (art. 8/1 §§ 1-2), which has its own actor and trigger, separate from the fine procedure of art. 10. Adds the rule for natural persons and for the person who has the vehicle (e2, e4). Quotations re-checked against the archived Codex text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 8/1 §§ 1-2 (presumption and identification duty)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-06-27",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 8/1 of the LEZ decree of 27 November 2015. The act that inserted or last changed art. 8/1 is not archived; earlier wording may have applied to earlier facts."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

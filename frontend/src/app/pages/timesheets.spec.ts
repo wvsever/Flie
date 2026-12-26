@@ -118,6 +118,40 @@ describe('Timesheets', () => {
     const supervisor = await render('supervisor', [ROW]);
     expect(supervisor.root.querySelector('a[download]')).toBeNull();
   });
+
+  it('names a day recorded as not worked because of the weather that also has time', async () => {
+    const kim = { ...ROW, workerId: 'w2', workerName: 'Kim Roofer' };
+    const { http, fixture, root } = await render('supervisor', [ROW, kim]);
+    const request = http.expectOne((one) => one.url.startsWith('/api/v1/weather-stops?from='));
+    const monday = /from=([\d-]+)/.exec(request.request.url)?.[1] ?? '';
+    const time = [{ startedAt: `${monday}T06:00:00.000Z`, endedAt: null, here: true }];
+    const stop = (kind: string, workerId: string, recorded: typeof time) => ({
+      id: crypto.randomUUID(),
+      worksiteId: 's1',
+      siteLabel: 'Harbour Lane 12',
+      date: monday,
+      kind,
+      weather: 'frost',
+      withdrawn: false,
+      workers: [{ workerId, workerName: 'x', employerName: null, planned: [], recorded }],
+    });
+    // Kim's day has no time, and a stop after the work had started is no contradiction.
+    request.flush({
+      stops: [
+        stop('told-not-to-come', 'w1', time),
+        stop('could-not-start', 'w2', []),
+        stop('stopped', 'w2', time),
+      ],
+    });
+    await settle(fixture);
+    const hints = [...root.querySelectorAll('[data-testid="weather-day-hint"]')];
+    expect(hints).toHaveLength(1);
+    expect(hints[0]?.closest('li')?.textContent).toContain('Robin Worker');
+    expect(hints[0]?.textContent).toContain('not worked because of the weather');
+    // Advice only: both weeks can still be approved.
+    expect(root.textContent).toContain('Approve all ready weeks (2)');
+  });
+
   it('opens the week named in a link from the overview', async () => {
     TestBed.configureTestingModule({
       imports: [Timesheets],

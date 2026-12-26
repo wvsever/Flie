@@ -90,6 +90,9 @@ export const PRIVACY_CHOICES = {
   installerNoticeYears: true,
   workerProductSheets: false,
   workerServiceJobs: false,
+  workerOwnItems: false,
+  workerOwnTravel: false,
+  workerSignRounds: false,
   wasteRegister: false,
   sickPaySize: false,
   sickPaySizeOn: false,
@@ -157,6 +160,7 @@ export const PRIVACY_CHOICES = {
   publicSiteEvents: false,
   workerCatchUp: false,
   weatherReturn: false,
+  apprenticeSiteNotes: true,
   recoveryYearJuly: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 

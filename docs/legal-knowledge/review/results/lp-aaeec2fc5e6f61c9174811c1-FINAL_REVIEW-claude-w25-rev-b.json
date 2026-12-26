@@ -1,0 +1,700 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aaeec2fc5e6f61c9174811c1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "a1e375f364ef201d015b6f6a1c66078b04528960",
+  "startedAt": "2026-12-25T16:14:13Z",
+  "completedAt": "2026-12-25T16:18:41Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ],
+  "assigned": [
+    "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+    "lk-38e4f0f7-36a8-4e65-b837-f57575ef2c0f",
+    "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+    "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+    "lk-5a5fff11-acd7-456a-a4a3-deae62d18378",
+    "lk-98d52685-15c2-439f-ae59-63b42699ae2f",
+    "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+    "lk-ad220bef-ecc8-4694-83ad-5763ff18a250",
+    "lk-fed8c22b-f362-4d88-a6cc-41aec3abc573"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+      "inputSha256": "a948ba2c4ec3052a27f1cecd666bc490acba0a8f66e42ab14d1b164109efae0f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The condition (and the exceptions list) says every rubric-53 groundwater extraction except one worked only by a hand, foot or nose pump must have a measuring device under art. 5.53.3.1. Art. 5.53.6.1/2.3 (version from 6 October 2024, inserted by BVR 21 June 2024) derogates from art. 5.53.3.1: the measuring-device obligation does not apply to drainages of subrubric 53.3. So the record overstates who is bound. This is a derogation in the same chapter, and it matters for construction because subrubric 53.3 covers drainage that keeps land or sites usable.",
+          "proposedCorrection": "Add as an exception (with evidence from p-64c0d467e1dd4c0c24f6dcdb): under art. 5.53.6.1/2.3 drainages of subrubric 53.3 need no measuring device, in derogation from art. 5.53.3.1. Rephrase the condition so it no longer says that only hand, foot or nose pumps are exempt."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The limitation says the content of art. 5.53.3.2 § 2 is unknown because the archived text shows only '...'. Art. 19, 2° of BVR 21 June 2024 (archived as flemish-vlarem-ii-water-amendment-decree-2024-06-21, version from 6 October 2024) repealed § 2, and the same article inserted the 'unless the permit states otherwise' clause in § 1.",
+          "proposedCorrection": "State that § 2 was repealed by art. 19, 2° of BVR 21 June 2024 (from 6 October 2024), and cite p-d84b8e628dc600f92183834c."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0d19b57d60b06f9c4398ba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-428476a844aaeede9f702335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.53.6.1/2.3: derogation from art. 5.53.3.1 for drainages of subrubric 53.3 (finding f1)."
+        },
+        {
+          "passageId": "p-d84b8e628dc600f92183834c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 19 BVR 21 June 2024: inserts the permit clause in § 1 and repeals § 2 of art. 5.53.3.2 (finding f2)."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a948ba2c4ec3052a27f1cecd666bc490acba0a8f66e42ab14d1b164109efae0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering and other groundwater extractions on sites are rubric-53 activities that construction companies operate, so the meter-type rule applies to them.",
+        "blind": true
+      },
+      "notes": "Meter types and the permit exception match art. 5.53.3.2 § 1 (from 6 October 2024; same in the 2026-12-13 Codex copy). The drainage derogation is missing."
+    },
+    {
+      "propositionId": "lk-38e4f0f7-36a8-4e65-b837-f57575ef2c0f",
+      "inputSha256": "33b7d8fbf946d55c2cfbce472a8d040892aee8053962cef2bb2a0f162a574239",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.9.0.1: chapter 6.9 covers non-classified borings, so art. 6.9.1.1 is the route by which annex 5.53.1 binds unclassified geotechnical borings."
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rubric 55.1 (annex 1): geotechnical borings down to 2.5 m, and deeper ones outside protection zone type III, are not classified, which confirms that the binding route depends on classification, as the record says."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "33b7d8fbf946d55c2cfbce472a8d040892aee8053962cef2bb2a0f162a574239",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical ground-stability borings are commissioned or carried out for construction projects, so this requirement applies to construction work.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 ch. 4 point 5 (sketch, digital photo and technical sheet) matches the archived text. Chapter 4 was inserted from 4 October 2014, and the 2017 and 2019 amendment notes do not touch it. The binding route through arts. 5.55.1.2 and 6.9.1.1 (with 6.9.0.1) is correct, and the record is atomic. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+      "inputSha256": "9d573d02d6a49265b3e27c7b624700f288965337495c054115ee46a7ab18459c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The chapter scope article, art. 4.2.1.1 (version from 8 April 2025), limits chapter 4.2 to discharges of rubrics 3.2 and 3.4 to 3.8, and art. 4.2.2.1 defines the company wastewater covered by section 4.2.2. Neither is stated. This does not change the transition rule.",
+          "proposedCorrection": "Add a condition naming the chapter 4.2 scope (art. 4.2.1.1: classified discharges of rubrics 3.4, 3.5, 3.7 and 3.8) and the meaning of wastewater without dangerous substances (art. 4.2.2.1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd52f5af161c5e386c953b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6590ee880f7a94eb9e9b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89e4683ae3557a04d5534fc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca218ef03b41c02d4bdccda2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3c31035d6bd16f1f0309ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babac1b7475ab9c097dcd10e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4.2.1.1: scope of chapter 4.2 (finding f1)."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)",
+        "Dates on which municipal zoning plans were finally adopted (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9d573d02d6a49265b3e27c7b624700f288965337495c054115ee46a7ab18459c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate a classified discharge of company wastewater into a public sewer, for example from a yard or workshop, so this transition rule can apply.",
+        "blind": true
+      },
+      "notes": "Quotation, subsection heading and arts. 4.2.2.3.1 to 4.2.2.3.3 checked against the archived text and the 2026-12-13 Codex copy; all versions are open-ended. Reading the rule as a running transition is supported."
+    },
+    {
+      "propositionId": "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+      "inputSha256": "075917ca97e2435e40855c5c02d3fbfa026ebdfcbe4677d7cbbb354eda15c008",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0d19b57d60b06f9c4398ba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5829ddef002ea86939b960f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380d3c87ca72fe574fc7b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e1b946640b58900f7538e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.53.6.1/2.3: derogation from art. 5.53.3.1 for drainages of subrubric 53.3 (finding f1)."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "075917ca97e2435e40855c5c02d3fbfa026ebdfcbe4677d7cbbb354eda15c008",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering is a rubric-53 groundwater extraction.",
+        "blind": false
+      },
+      "notes": "SPLIT history record: the original text is kept and lifecycle SPLIT names successors lk-0c201edd and lk-ad220bef, each with a SPLIT_FROM edge. Splitting by article is correct (the two articles have different permit-clause structures). The successors carry the substantive rules and are assessed separately. Attested non-blind: the record is listed in knownReviewExposure, and its own limitations say it was 'reviewed by Fable', which shows an earlier review."
+    },
+    {
+      "propositionId": "lk-5a5fff11-acd7-456a-a4a3-deae62d18378",
+      "inputSha256": "3e351178590ab90eed55531a96fe90df360760ca4e5bf9116e3e4d7fe3143999",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.9.0.1: chapter 6.9 covers non-classified borings, so art. 6.9.1.1 is the route by which annex 5.53.1 binds unclassified geotechnical borings."
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rubric 55.1 (annex 1): geotechnical borings down to 2.5 m, and deeper ones outside protection zone type III, are not classified, which confirms that the binding route depends on classification, as the record says."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e351178590ab90eed55531a96fe90df360760ca4e5bf9116e3e4d7fe3143999",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical borings are carried out for construction projects.",
+        "blind": false
+      },
+      "notes": "SPLIT history record: the original text is kept and lifecycle SPLIT names four successors (points 5 and 6 of annex 5.53.1 ch. 4), each with a SPLIT_FROM edge. Splitting by requirement and deadline is correct. The successors carry the substantive rules. Attested non-blind: the record is listed in knownReviewExposure, and its own limitations say it was 'reviewed by Fable', which shows an earlier review."
+    },
+    {
+      "propositionId": "lk-98d52685-15c2-439f-ae59-63b42699ae2f",
+      "inputSha256": "f80f619bfee23e234d961364211c0431f0dc9c0f694709ae2d2520adf85643e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.9.0.1: chapter 6.9 covers non-classified borings, so art. 6.9.1.1 is the route by which annex 5.53.1 binds unclassified geotechnical borings."
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rubric 55.1 (annex 1): geotechnical borings down to 2.5 m, and deeper ones outside protection zone type III, are not classified, which confirms that the binding route depends on classification, as the record says."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)",
+        "DOV XML guidelines on dov.vlaanderen.be (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f80f619bfee23e234d961364211c0431f0dc9c0f694709ae2d2520adf85643e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical ground-stability borings are commissioned or carried out for construction projects, so this requirement applies to construction work.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 ch. 4 point 6, last paragraph (DOV data delivery) matches the archived text. Chapter 4 was inserted from 4 October 2014, and the 2017 and 2019 amendment notes do not touch it. The binding route through arts. 5.55.1.2 and 6.9.1.1 (with 6.9.0.1) is correct, and the record is atomic. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+      "inputSha256": "5dabe723479f124308f1f72aaf821b30d1989f482da18dbd7bcbff94a44628ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.9.0.1: chapter 6.9 covers non-classified borings, so art. 6.9.1.1 is the route by which annex 5.53.1 binds unclassified geotechnical borings."
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rubric 55.1 (annex 1): geotechnical borings down to 2.5 m, and deeper ones outside protection zone type III, are not classified, which confirms that the binding route depends on classification, as the record says."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5dabe723479f124308f1f72aaf821b30d1989f482da18dbd7bcbff94a44628ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical ground-stability borings are commissioned or carried out for construction projects, so this requirement applies to construction work.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 ch. 4 point 6, first sentence (field boring log) matches the archived text. Chapter 4 was inserted from 4 October 2014, and the 2017 and 2019 amendment notes do not touch it. The binding route through arts. 5.55.1.2 and 6.9.1.1 (with 6.9.0.1) is correct, and the record is atomic. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-ad220bef-ecc8-4694-83ad-5763ff18a250",
+      "inputSha256": "a90405f65064e5c0ff81d170971064981326af30a3649bf190c7c6c9eaf775d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The condition (and the exceptions list) says every rubric-53 groundwater extraction except one worked only by a hand, foot or nose pump must have a measuring device under art. 5.53.3.1. Art. 5.53.6.1/2.3 (version from 6 October 2024, inserted by BVR 21 June 2024) derogates from art. 5.53.3.1: the measuring-device obligation does not apply to drainages of subrubric 53.3. So the record overstates who is bound. This is a derogation in the same chapter, and it matters for construction because subrubric 53.3 covers drainage that keeps land or sites usable.",
+          "proposedCorrection": "Add as an exception (with evidence from p-64c0d467e1dd4c0c24f6dcdb): under art. 5.53.6.1/2.3 drainages of subrubric 53.3 need no measuring device, in derogation from art. 5.53.3.1. Rephrase the condition so it no longer says that only hand, foot or nose pumps are exempt."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0d19b57d60b06f9c4398ba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5829ddef002ea86939b960f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380d3c87ca72fe574fc7b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e1b946640b58900f7538e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-428476a844aaeede9f702335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.53.6.1/2.3: derogation from art. 5.53.3.1 for drainages of subrubric 53.3 (finding f1)."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a90405f65064e5c0ff81d170971064981326af30a3649bf190c7c6c9eaf775d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering and other groundwater extractions on sites are rubric-53 activities that construction companies operate, so the meter-function rule applies to them.",
+        "blind": true
+      },
+      "notes": "Action matches art. 5.53.3.3 § 2 (from 6 October 2024, amended by BVR 21 June 2024 art. 20, which did not change § 2). Treating the sealing sentence as a power of the officials is correct. The drainage derogation is missing."
+    },
+    {
+      "propositionId": "lk-fed8c22b-f362-4d88-a6cc-41aec3abc573",
+      "inputSha256": "b9c532e2cdafb2028e8ee5b4556cb542b5b9532a303a11b21171cd46ff4282d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.9.0.1: chapter 6.9 covers non-classified borings, so art. 6.9.1.1 is the route by which annex 5.53.1 binds unclassified geotechnical borings."
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rubric 55.1 (annex 1): geotechnical borings down to 2.5 m, and deeper ones outside protection zone type III, are not classified, which confirms that the binding route depends on classification, as the record says."
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgisch Staatsblad publication of the VLAREM II consolidation (only the Codex Vlaanderen consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b9c532e2cdafb2028e8ee5b4556cb542b5b9532a303a11b21171cd46ff4282d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical ground-stability borings are commissioned or carried out for construction projects, so this requirement applies to construction work.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 ch. 4 point 6, second sentence and list (campaign report) matches the archived text. Chapter 4 was inserted from 4 October 2014, and the 2017 and 2019 amendment notes do not touch it. The binding route through arts. 5.55.1.2 and 6.9.1.1 (with 6.9.0.1) is correct, and the record is atomic. No active duplicate found in propositions/."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.9
+    }
+  ],
+  "notes": "Blind final review of the current revisions against the archived VLAREM II Codex text (flemish-vlarem-ii-1995, checked against the 2026-12-13 copy) and BVR 21 June 2024. Two records lack the art. 5.53.6.1/2.3 drainage derogation."
+}

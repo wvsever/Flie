@@ -1,0 +1,699 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8a364598ec5494718f751c1f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:20:42Z",
+  "completedAt": "2026-12-25T10:24:15Z",
+  "assigned": [
+    "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+    "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+    "lk-177535e9-511c-4845-8301-6906772d0081",
+    "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+    "lk-42149d7f-d83b-403c-b737-44f91e0ad9c7",
+    "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+    "lk-76fc1da8-663a-4987-a20d-08fe75007586",
+    "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d",
+    "lk-9e4b67ca-f379-45c0-adfe-97fb8b864aea",
+    "lk-9ef87052-acda-43e7-a6da-e50195bb3a26"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+      "inputSha256": "dac4985dcb4f8cd3ac11283fd9f276bee7ecab9647828e2ea7d8dd7fbc510f56",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules with different triggers: art. 22 § 2 (shell/finished width of every access or door opening, with the reduced width for art. 5 unit and room doors) and art. 23 (an alternative non-revolving access for every revolving door, unless it has mechanisms guaranteeing use by persons with a disability). Each article was separately replaced by the decree of 18 February 2011 (arts. 17 and 18).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record for art. 22 § 2 (105/90 cm; 100/85 cm for the art. 5, first to third subparagraph access doors) and one for art. 23 (revolving-door alternative and its exception), with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a1f926ff3dc7c40f21ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef0e44ff55c68c369ffa050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d217b58a290960f84f697ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Text verified against arts. 5, 22 and 23 of the consolidated decree: figures, the art. 5 reference and the art. 23 exception are correct. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources)."
+    },
+    {
+      "propositionId": "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+      "inputSha256": "55e97a050020b06d8aecd2224ccdb6b109f1cd556b87da4002eb7cca0fbcf52f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record holds six separate art. 1 definitions (13° multi-family dwelling, 10° rebuilding, 15° publicly accessible, 20° technical room, 22° total publicly accessible area, 25° renovating, 27° free and level turning space). Each term is independently amendable (art. 1 was amended in 2011 and 2023) and is the DEFINES target of different rules (e.g. 22° for art. 3 thresholds, 27° for arts. 12, 19, 24), so a change to one definition invalidates unrelated dependants.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one definition record per term (at least 15° with 20°, 22°, 10°/25°, 27°, 13°), each with SPLIT_FROM edges, and link them by DEFINES to the records using them.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "All quoted definitions match art. 1 (version from 1 January 2024) of the consolidated decree. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources)."
+    },
+    {
+      "propositionId": "lk-177535e9-511c-4845-8301-6906772d0081",
+      "inputSha256": "c790b43f684b5f48db571a1f4d2b8c2746c88075189bf9fb262f7d38f2055900",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 9 (duty to guarantee a compliant access during extension or renovation when the existing non-compliant access is not worked on, with its deviation route) and art. 10 (extension of the regulation to at least one access path from the public domain and, where there is own parking, from that parking) are separate rules with different triggers: art. 10 § 1 also applies whenever works are done on the existing access, independently of art. 9, and § 2 depends on own parking.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into an art. 9 record and an art. 10 §§ 1-2 record (the latter may reference art. 9 as one of its triggers), with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The hotel example from the 2009 explanatory report is listed as a condition; it is guidance explaining a former wording (art. 12 § 2), not an operative condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the example to limitations, labelled as explanatory-report illustration.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2444e9624e1a0c87e4110dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3fdeaa6fc535c96101b8f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90f8705c877880c34acf2e13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c73fd46a998767f32527b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd18d83ac8d215753e56ce20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2044f0c61efd9cf1de57ad8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c923d2bd9794f11c6fff6787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-517bff10f93c16423852002a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b699fd74a56cb3538681a80a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Arts. 9 and 10 wording, the deviation clause and the 1997 pedestrian-ways exclusion verified in the consolidated decree. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources)."
+    },
+    {
+      "propositionId": "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+      "inputSha256": "ad73a9f8f8a7c44831d3859fac11316843872cf2d1a4e8a1689004acaf702bb2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines art. 4 §§ 1 and 3 (more than ten accommodations: common parts and the 4% share of each accommodation form), art. 4 § 2 (at most ten accommodations: consumption spaces over 150 m² with their sanitary facilities and route) and art. 32 (sanitary fittings of an adapted accommodation and the adapted parking space at a holiday home). These are distinct triggers and independently amendable consequences in two articles.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into at least: art. 4 §§ 1 and 3 (>10 accommodations), art. 4 § 2 (<=10 accommodations), and art. 32 (adapted accommodation sanitary facilities and holiday-home parking), with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e3", "e4", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 18, fourth subparagraph, allows (via arts. 33 and 34 § 1) a deviation from the lift obligation for tourist accommodation buildings with at most two storeys and at most ten accommodations after the works; this linked derogation is relevant to the art. 4 § 2 tier but is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or EXCEPTION_TO link to the art. 18 lift derogation for small tourist accommodation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed61e8530f5bd640a702a7b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Arts. 4 and 32 wording and figures verified in the consolidated decree. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources)."
+    },
+    {
+      "propositionId": "lk-42149d7f-d83b-403c-b737-44f91e0ad9c7",
+      "inputSha256": "77cd17d215f4eae984df80a7249ff50fa3e993be8d5c9a98baa1b4661bc96c28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Arts. 31 and 31/1 are kept together: art. 31/1 states when a shower room is adapted and is applied together with art. 31, 1° and 3° by art. 29/2; a justified non-split.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-993e580853760d429472f999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3e0fbc118e1d505e72d175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-321419fc5d1224222f694006",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e80ad55e8e5882f8b41f70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9508f0af3289a1784984b243",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932e41df9e6488cd285feb01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c76b3c25d6654fc2586c7e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "bundle excerpt only; operative amendment text read in the archived amendment decree JSON"
+        },
+        {
+          "passageId": "p-e946f55b3ff9fb51d4302c9e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "bundle excerpt only; operative amendment text read in the archived amendment decree JSON"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "All art. 31 dimensions, the 2011 replacement of 3° g) (45-55 cm, verified in art. 25 of the amending decree) and art. 31/1 verified. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources).",
+      "attestation": {
+        "propositionSha256": "77cd17d215f4eae984df80a7249ff50fa3e993be8d5c9a98baa1b4661bc96c28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regional urban-planning regulation (consolidated Codex text in force on 7 December 2026) setting design norms for works by construction companies on publicly accessible buildings in Flanders whose permit falls within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+      "inputSha256": "8414484639cc3c2f93021526167745d06374ce0dd00dcb74628f287021c06b02",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 28 (fixed reception elements: turning space and lowered part with knee space) and art. 29 (reserved wheelchair spaces in rooms with fixed seating for performances) have different triggers, actors' tasks and consequences and are separately amendable articles (amended by arts. 22 and 23 of the 2011 decree).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one art. 28 record and one art. 29 record, with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Arts. 28 and 29 wording and figures verified; the 2-spaces-below-50 and one more per further group of 50 reading matches the text. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources)."
+    },
+    {
+      "propositionId": "lk-76fc1da8-663a-4987-a20d-08fe75007586",
+      "inputSha256": "f23c278214c2c41386d292efa338e5f34820927632af429a37f65e06283442f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'art. 19 §§ 1-6' but states nothing of § 2 (combination of ramps: 120 x 150 cm landing at the transition, 150 x 150 cm at a change of direction), which is only mentioned in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'art. 19 §§ 1 and 3-6' in the title or add § 2.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "§ 1, 1° sets 10% for level differences up to 10 cm or, in outdoor spaces, from 2 to 10 cm (consistent with art. 18, under which outdoor differences up to 2 cm need no ramp); the quantity summary drops the outdoor wording although the quote contains it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'outdoors: 2 to 10 cm' to the 10% band.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fc6d698147274b9ffa259d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e901ca6de65d3720504d90cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0c2ed5a4484493760d1af9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d12777cea291e64fd03e54b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be11a7ec360ddb31e76f1558",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff468d1449966fa5a17721d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6644d00d5e8080bfa1aef829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6432ef009f6f7db2fb976c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3fe57da0147dcb09d52659d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bda3afa5dcc2f4aaaf814674",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6664929ddefdac58ac2a747a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cfeb4f89b4d15a620c09e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb101dc13d8ffd1a32f2aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895be6171eb9902b27b7f7cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a320bb2363c1e9799ab548",
+          "outcome": "CONTEXT_ONLY",
+          "note": "bundle excerpt only; operative amendment text read in the archived amendment decree JSON"
+        },
+        {
+          "passageId": "p-42a7b46ac1307b435ce22da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "§§ 1 and 3-6 verified; § 4 and § 3 are the wording substituted by art. 14 of the decree of 18 February 2011 (checked in the amendment JSON), § 1 unchanged. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources).",
+      "attestation": {
+        "propositionSha256": "f23c278214c2c41386d292efa338e5f34820927632af429a37f65e06283442f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regional urban-planning regulation (consolidated Codex text in force on 7 December 2026) setting design norms for works by construction companies on publicly accessible buildings in Flanders whose permit falls within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d",
+      "inputSha256": "3870ad0b01e8c7b199cd586efe6a0edf79a857cde01031866b963a0fc7131d93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 6 derogates from arts. 3 to 5, not only art. 3; carrying it inside the art. 3 record is acceptable as an exception, but a separate EXCEPTION_TO record would also cover its effect on arts. 4 and 5.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally move art. 6 to its own exception record linked by EXCEPTION_TO.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "explanation": "The action cites e6, a 2009 explanatory-report example (270 + 150 = 420 m²); the binding basis for counting the whole construction after the works is art. 1, 22°, which is not cited.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 1, 22° for the counting rule and keep e6 only as an illustration.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dc293202e1f5e21f8f553d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f67cf335b4361c5e0b9d0bb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e64b220cb480b35828cd236",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acfc68a42718bb063bed191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-747301e303259c07cacebb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50b174eb272cc4f1927d8f22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Art. 3 (version from 21 September 2011) and art. 6 verified, including the below-150 m² access exception and the disproportionate-works carve-out. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources).",
+      "attestation": {
+        "propositionSha256": "3870ad0b01e8c7b199cd586efe6a0edf79a857cde01031866b963a0fc7131d93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regional urban-planning regulation (consolidated Codex text in force on 7 December 2026) setting design norms for works by construction companies on publicly accessible buildings in Flanders whose permit falls within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9e4b67ca-f379-45c0-adfe-97fb8b864aea",
+      "inputSha256": "55e3a9b905b5d0ab2ae7b1dcee060c3adc16ca2a82c4f536e8087f93262cb870",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57e01124d1daf884e9b36514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f85be27beaafdecef4ff23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e007ed13630cd6201a5834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9c7eaa35062c51bf5597aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54842744d8de91a5d7ad57ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daa8aa418e718cb4f2529b84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13acc4fa0b9a3af231293971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0135774c09fffb40faac79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Art. 20 §§ 1-5 verified against the consolidated decree (version from 31 March 2011); art. 35/1 transitional rule applies only to applications filed before 1 January 2013. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources).",
+      "attestation": {
+        "propositionSha256": "55e3a9b905b5d0ab2ae7b1dcee060c3adc16ca2a82c4f536e8087f93262cb870",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regional urban-planning regulation (consolidated Codex text in force on 7 December 2026) setting design norms for works by construction companies on publicly accessible buildings in Flanders whose permit falls within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9ef87052-acda-43e7-a6da-e50195bb3a26",
+      "inputSha256": "351b80cb8915fc7512088e9b43e30da7725f8bd53a5c35cb026a8bc4d1e132b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The art. 31 deviation from these shell dimensions is referred to only as 'see the next proposition' without a relationship to lk-42149d7f-d83b-403c-b737-44f91e0ad9c7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship from the art. 31 record (or name its ID in the limitation).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-993e580853760d429472f999",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3e0fbc118e1d505e72d175",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not read (scope only, does not affect the dimensional rules)"
+      ],
+      "notes": "Art. 30 (version from 1 March 2010, unamended) verified. No other ACTIVE record states the same rule (searched all propositions citing the two accessibility sources).",
+      "attestation": {
+        "propositionSha256": "351b80cb8915fc7512088e9b43e30da7725f8bd53a5c35cb026a8bc4d1e132b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binding Flemish regional urban-planning regulation (consolidated Codex text in force on 7 December 2026) setting design norms for works by construction companies on publicly accessible buildings in Flanders whose permit falls within its scope.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.1
+    }
+  ],
+  "notes": "Blind review: whole consolidated decree text (legal-sources/flemish-accessibility-decree-2009.html, Codex version in force on 7 December 2026) and the amending decree of 18 February 2011 (arts. 14 and 25) read locally; no other review results read."
+}

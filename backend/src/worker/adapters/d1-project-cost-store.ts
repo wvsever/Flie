@@ -38,7 +38,9 @@ export class D1ProjectCostStore implements ProjectCostStore {
               WHERE s.project_id = ?1 AND e.state = 'approved') AS receiptCents,
              (SELECT count(*) FROM purchase_orders o JOIN worksites s ON s.id = o.worksite_id
               WHERE s.project_id = ?1 AND o.state <> 'cancelled' AND NOT EXISTS (
-                SELECT 1 FROM supplier_invoice_orders m WHERE m.order_id = o.id)) AS orders`,
+                SELECT 1 FROM supplier_invoice_orders m WHERE m.order_id = o.id)
+                AND NOT EXISTS (
+                SELECT 1 FROM supplier_invoice_more_lines m WHERE m.order_id = o.id)) AS orders`,
         )
         .bind(projectId),
     ]);

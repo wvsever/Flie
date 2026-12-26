@@ -1,6 +1,7 @@
 import type { InvoiceDetail } from '../api/models';
 import { premiumInvoice, premiumRecord } from '../testing/premium-invoice';
 import {
+  quotedGaps,
   FLEMISH_KINDS,
   kindRule,
   monthsLater,
@@ -206,5 +207,29 @@ describe('premium rules (BC17, ADR 0088)', () => {
       const fields = [...rule.asked.flat(), ...rule.optional];
       expect(new Set(fields).size, kind).toBe(fields.length);
     }
+  });
+});
+
+describe('quotedGaps', () => {
+  it('names only what a quotation can hold and still lacks', () => {
+    const open = quotedGaps(
+      { kind: 'wall-inside', values: { brand: 'Example', rd: '1.9' } },
+      false,
+    );
+    expect(open.groups).toEqual([['material'], ['type'], ['area'], ['thickness']]);
+    expect(open.limits).toEqual([{ field: 'rd', min: 2 }]);
+    // Billed in square metres, the quantity is the area.
+    expect(quotedGaps({ kind: 'wall-inside', values: {} }, true).groups).not.toContainEqual([
+      'area',
+    ]);
+  });
+
+  it('takes one of two facts, and accepts a value on the limit', () => {
+    const pump = quotedGaps({ kind: 'heat-pump', values: { efficiency: '150' } }, false);
+    expect(pump.groups).toContainEqual(['compressorPower', 'gasPower']);
+    expect(pump.groups).not.toContainEqual(['energyLabel', 'efficiency']);
+    expect(quotedGaps({ kind: 'glazing', values: { ug: '1' } }, false).limits).toEqual([]);
+    expect(quotedGaps({ kind: 'glazing', values: { ug: '1.1' } }, false).limits).toHaveLength(1);
+    expect(quotedGaps({ kind: 'pipes', values: {} }, false)).toEqual({ groups: [], limits: [] });
   });
 });

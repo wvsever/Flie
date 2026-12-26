@@ -1,0 +1,578 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bcb524b6abe8c2f39584a491",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+  "startedAt": "2026-12-25T12:07:30Z",
+  "completedAt": "2026-12-25T12:26:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2019-09-06",
+      "sourceSha256": "cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4"
+    },
+    {
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404"
+    },
+    {
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "sourceSha256": "3277cd857cf944da50042933e6560092c134ce75cfb3f766858ee81d1edfdc92"
+    }
+  ],
+  "assigned": [
+    "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+    "lk-5d99b653-7e2e-4689-853a-4a6dd345296f",
+    "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+    "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+    "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+      "inputSha256": "e7e8d7a75f74d00e0d67f702d54e4f5debad27caf8cd1ef81d1a6a81cded0eee",
+      "outputSha256": "7ae88e80f26a56b971e92ff0da4de010b56cd5d425f401ce0148d63432c83746",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa",
+        "lk-810739b7-e49f-420a-9bc5-a24cfed73d81",
+        "lk-489bc03b-d974-4afb-b34e-cc17de8b0584",
+        "lk-83e530f3-243f-48c3-9289-1e1422f3aa2f",
+        "lk-824b16a0-dd6f-40d7-86a0-9ea56788966c"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] The record joins at least four independently amendable rules with different actors: the definition of a LEZ (art. 3 § 1), the municipality's power to introduce one on municipal and regional roads except motorways (art. 3 § 2), the signage rule (art. 3 § 3), the Flemish Government's power to set the vehicles admitted without more and the municipality's duty to subject the others to a ban or conditions (art. 4 §§ 1-2), and in addition arts. 7 and 10 of the decree of 16 May 2008 (road authority places signs and bears their cost), which lk-141dd9e1-aef5-4ddb-ae25-59cef321576c already records. Actor and action name only the municipality although the Flemish Government and the road authority are separate actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) the LEZ definition (art. 3 § 1), (b) the municipal power to introduce a LEZ by regulation on municipal and regional roads except motorways, with the signage rule of art. 3 § 3 including its second paragraph, and (c) art. 4: the Flemish Government sets the always-admitted vehicles and the cases where registration is mandatory, the municipality subjects other vehicles to a ban or discouraging conditions, and the Government may set detailed rules. Drop the 2008-decree content of arts. 7 and 10 and link lk-141dd9e1-aef5-4ddb-ae25-59cef321576c instead.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: arts. 3 and 4 hold rules with different actors and triggers. Split into lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa, lk-810739b7-e49f-420a-9bc5-a24cfed73d81, lk-489bc03b-d974-4afb-b34e-cc17de8b0584, lk-83e530f3-243f-48c3-9289-1e1422f3aa2f, lk-824b16a0-dd6f-40d7-86a0-9ea56788966c: definition (art. 3 § 1 with art. 2, 1°); municipal power to introduce a LEZ except on motorways (art. 3 § 2); Flemish Government's power on admitted vehicles and mandatory-registration cases (art. 4 § 1, both paragraphs); municipal ban or discouraging conditions with the Government's detailed rules (art. 4 § 2, both paragraphs); placing of the LEZ signs (art. 3 § 3, both paragraphs, with arts. 4, 7 and 10, first sentence, of the decree of 16 May 2008). Arts. 7 and 10 of the 2008 decree are kept only as context of the sign-placement successor, because art. 3 § 3 sends sign placement to that decree; lk-141dd9e1-aef5-4ddb-ae25-59cef321576c is SPLIT and its ACTIVE successors hold only art. 8 (works and obstructions), so no ACTIVE record states arts. 7 and 10.",
+          "resolutionEvidence": [
+            "p-c325ce9e30cd4611c43da583",
+            "p-223bde785245491726227446",
+            "p-b393dce7e28eb2b98af31678",
+            "p-d3541c15746e7eaee55773c6",
+            "p-59f85e62fc8bb49fa3f0fa66",
+            "p-5736b664188779a284f8df12",
+            "p-3125e58fabc409bc9d5139c9",
+            "p-c4b5c293552bad510c250e43",
+            "p-44f7e9e233a6a0c33e63aefc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f2] Art. 3 § 3, second paragraph (in the cited passage p-b393dce7e28eb2b98af31678) provides that when LEZ signs of a municipal LEZ must be placed on a regional road, art. 4 of the decree of 16 May 2008 always applies; art. 4 of that decree requires the municipal supplementary regulation on regional roads to be submitted to the Flemish Government for approval (deemed approved after 60 days). The record instead relies only on art. 7, fourth paragraph. Art. 4 § 1, second sentence (the Government sets the cases where registration is mandatory) and § 2, second sentence (the Government may set detailed rules on conditions and ban) are also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Add the second paragraph of art. 3 § 3 and the approval procedure of art. 4 of the decree of 16 May 2008 for LEZ signs on regional roads, and the second sentences of art. 4 §§ 1 and 2 of the LEZ decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: lk-824b16a0-dd6f-40d7-86a0-9ea56788966c quotes art. 3 § 3, second paragraph, and art. 4 §§ 1-2 of the decree of 16 May 2008 (approval, refusal, modification or replacement; no entry into force before a decision; deemed approved after 60 days); lk-489bc03b-d974-4afb-b34e-cc17de8b0584 and lk-83e530f3-243f-48c3-9289-1e1422f3aa2f quote the second paragraphs of art. 4 §§ 1 and 2.",
+          "resolutionEvidence": [
+            "p-b393dce7e28eb2b98af31678",
+            "p-5736b664188779a284f8df12",
+            "p-3125e58fabc409bc9d5139c9",
+            "p-d3541c15746e7eaee55773c6",
+            "p-59f85e62fc8bb49fa3f0fa66"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] The record combines at least four independently amendable rules with different actors from two instruments: the LEZ definition (LEZ decree art. 3 § 1), the municipal power to introduce a LEZ on municipal and regional roads except motorways (art. 3 § 2) together with the municipal ban or conditions (art. 4 § 2), the Flemish Government's power to set the vehicles admitted without more and the registration cases (art. 4 § 1), and the placing and cost of the F 117/F 118 signs by the road authority (art. 3 § 3 with arts. 7 and 10 of the decree of 16 May 2008).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record as the SPLIT predecessor and create successors: (1) definition of a LEZ (art. 3 § 1); (2) municipal competence and motorway exclusion with the ban or conditions for non-admitted vehicles (arts. 3 § 2 and 4 § 2); (3) Flemish Government power on admitted vehicles and mandatory registration (art. 4 § 1, both sentences); (4) LEZ sign placement and cost (art. 3 § 3 with arts. 4, 7 and 10 of the decree of 16 May 2008).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: arts. 3 and 4 hold rules with different actors and triggers. Split into lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa, lk-810739b7-e49f-420a-9bc5-a24cfed73d81, lk-489bc03b-d974-4afb-b34e-cc17de8b0584, lk-83e530f3-243f-48c3-9289-1e1422f3aa2f, lk-824b16a0-dd6f-40d7-86a0-9ea56788966c: definition (art. 3 § 1 with art. 2, 1°); municipal power to introduce a LEZ except on motorways (art. 3 § 2); Flemish Government's power on admitted vehicles and mandatory-registration cases (art. 4 § 1, both paragraphs); municipal ban or discouraging conditions with the Government's detailed rules (art. 4 § 2, both paragraphs); placing of the LEZ signs (art. 3 § 3, both paragraphs, with arts. 4, 7 and 10, first sentence, of the decree of 16 May 2008). Art. 3 § 2 and art. 4 § 2 are kept in separate successors because the power to introduce a zone and the duty to subject non-admitted vehicles to a ban or conditions are separately amendable rules.",
+          "resolutionEvidence": [
+            "p-c325ce9e30cd4611c43da583",
+            "p-223bde785245491726227446",
+            "p-b393dce7e28eb2b98af31678",
+            "p-d3541c15746e7eaee55773c6",
+            "p-59f85e62fc8bb49fa3f0fa66",
+            "p-5736b664188779a284f8df12",
+            "p-3125e58fabc409bc9d5139c9",
+            "p-c4b5c293552bad510c250e43",
+            "p-44f7e9e233a6a0c33e63aefc"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f2] Art. 3 § 3, second sentence, of the LEZ decree is omitted: 'Als de verkeersborden betreffende de LEZ die ingevoerd werd door de gemeente overeenkomstig paragraaf 2 geplaatst moeten worden op een gewestweg, is artikel 4 van het voormelde decreet altijd van toepassing.' Art. 4 of the decree of 16 May 2008 (version from 5 April 2009) requires a municipal supplementary regulation on a regional road to be submitted to the Flemish Government, which may approve, refuse, modify or replace it; it can enter into force only after approval, modification or replacement, and is deemed approved after 60 days without decision. The record cites only art. 7, fourth paragraph (Government permission to place signs), so for a municipal LEZ on a regional road it omits the approval condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition: where the LEZ signs of a municipal LEZ must be placed on a regional road, art. 4 of the decree of 16 May 2008 always applies (municipal supplementary regulation submitted for Flemish Government approval; no entry into force before approval, modification or replacement; deemed approved after 60 days), quoting art. 3 § 3 second sentence and art. 4 §§ 1-2 of the 2008 decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: the sign-placement successor lk-824b16a0-dd6f-40d7-86a0-9ea56788966c states that where the signs of a municipal LEZ must be placed on a regional road art. 4 of the decree of 16 May 2008 always applies, with art. 4 §§ 1-2 quoted: the regulation is submitted for approval with the sign locations, the Government may approve, refuse, modify or replace it, it can enter into force only after approval, modification or replacement, and it is deemed approved after 60 days without decision.",
+          "resolutionEvidence": [
+            "p-b393dce7e28eb2b98af31678",
+            "p-5736b664188779a284f8df12",
+            "p-3125e58fabc409bc9d5139c9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f3] Art. 4 § 1, second sentence (the Flemish Government determines when registration is mandatory) and art. 4 § 2, second sentence (the Flemish Government may set detailed rules on the conditions and the ban) are not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "State both delegations in the successor records.",
+          "resolutionNote": "Accepted: both delegations are quoted in lk-489bc03b-d974-4afb-b34e-cc17de8b0584 (art. 4 § 1, second paragraph) and lk-83e530f3-243f-48c3-9289-1e1422f3aa2f (art. 4 § 2, second paragraph).",
+          "resolutionEvidence": ["p-d3541c15746e7eaee55773c6", "p-59f85e62fc8bb49fa3f0fa66"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c325ce9e30cd4611c43da583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5736b664188779a284f8df12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3125e58fabc409bc9d5139c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865c823ac3772d51764140e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Highway Code art. 71.2 (meaning of signs F 117 and F 118): not archived for this check.",
+        "Arts. 3 and 6 of the decree of 16 May 2008 referred to in its art. 4 § 1: not stated."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa, lk-810739b7-e49f-420a-9bc5-a24cfed73d81, lk-489bc03b-d974-4afb-b34e-cc17de8b0584, lk-83e530f3-243f-48c3-9289-1e1422f3aa2f, lk-824b16a0-dd6f-40d7-86a0-9ea56788966c; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; schemaVersion 1.2.0; review stays null."
+    },
+    {
+      "propositionId": "lk-5d99b653-7e2e-4689-853a-4a6dd345296f",
+      "inputSha256": "9b922d180bbf91eb254a55c631afc6ad4cdf34301640c241c8c0acadb611828b",
+      "outputSha256": "244baca08f77fc2800636ecbeffe89e90067fc92bd2a2e50421c95c4dfdcbfca",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/6",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] The new art. 4 § 1 inserted by art. 3 of the decree of 6 September 2019 has a second paragraph: no registration duty for vehicles already registered in the LEZ database whose number plate has not changed, nor for foreign vehicles whose data can be obtained from the registers of their countries through the national contact point. The record states registration as mandatory for all foreign M, N and T vehicles meeting the access conditions without these exceptions, and also omits § 2, second sentence (municipalities may impose additional regularisation conditions on late registration). The condition text also leaves out point 2° (vehicles under exemptions e), f) and h) that do not meet the conditions), which only the title mentions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Add to the art. 4 condition the second paragraph of § 1 (no registration for vehicles already in the LEZ database with unchanged plate, nor for foreign vehicles whose data are available through the national contact point), point 2° (exemptions e), f) and h)) and § 2, second sentence, with an exact quotation from art. 3 (Codex version 1387015).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: the new art. 4 is now stated with § 1, 2° (vehicles under exemptions e), f) and h) not meeting the conditions of 2° and 4°, a)), the second paragraph of § 1 as two exceptions (vehicle already in the LEZ database with an unchanged plate; foreign vehicle whose data can be obtained through the national contact point) and § 2, second sentence (municipalities may impose additional regularisation conditions on late registration), each with an exact quotation of art. 3 (Codex version 1387015).",
+          "resolutionEvidence": ["p-f9d7bbacd636fb4df66f7147", "p-f4ed3d947f606081100234e8"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f2] Art. 2, 2° and 4° did not only set five years instead of 'until the next change': they replaced whole sentences, dropping for e) the limit of one vehicle per special card and for f) the requirement that the vehicle was registered in the holder's name before the criteria were introduced. Art. 2, 13° (adds Regulation (EU) 2016/1628 to § 6, 1°) is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the replaced sentences also removed the one-vehicle-per-card limit (e) and the prior-registration requirement (f).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted: the condition on exemptions e) and f) now quotes the replaced sentences and states that the limit of one vehicle per special card (e) and the requirement of registration in the plate holder's name before the access conditions were introduced (f) were dropped; art. 2, 13° (Regulation (EU) 2016/1628 added to § 6, 1°) is quoted in the definitions condition.",
+          "resolutionEvidence": ["p-66cedbf30007429a51cd0639", "p-458f0fd5ef659b473d39ce57"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/6",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] The new art. 4 inserted by art. 3 is stated without its exceptions and with an incomplete list. Its § 1, second paragraph, exempts from registration (1) vehicles already registered in the LEZ database if the plate has not changed and (2) foreign vehicles whose data can be obtained from the registers of the countries concerned through the national contact point; § 1, 2° also requires registration for vehicles under exemptions e), f) and h) that do not meet the access conditions (named in the title but not in the condition); § 2, second sentence, lets municipalities impose regularisation conditions on late registration. Without the exemptions the condition overstates the registration duty for foreign vehicles; the same exemptions are still in art. 4 in the version from 16 May 2024.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Add art. 4 § 1, 2° and the second paragraph of § 1 (both exemptions) and the second sentence of § 2, quoting passages p-f9d7bbacd636fb4df66f7147 and p-f4ed3d947f606081100234e8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: the new art. 4 is now stated with § 1, 2° (vehicles under exemptions e), f) and h) not meeting the conditions of 2° and 4°, a)), the second paragraph of § 1 as two exceptions (vehicle already in the LEZ database with an unchanged plate; foreign vehicle whose data can be obtained through the national contact point) and § 2, second sentence (municipalities may impose additional regularisation conditions on late registration), each with an exact quotation of art. 3 (Codex version 1387015).",
+          "resolutionEvidence": ["p-f9d7bbacd636fb4df66f7147", "p-f4ed3d947f606081100234e8"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f2] The replaced sentences in exemptions e) and f) also removed the limit of one vehicle per special card (e) and the requirement that the vehicle be registered to the holder before the access conditions were introduced (f); the record mentions only the five-year duration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that those limits were dropped.",
+          "resolutionNote": "Accepted: the condition on exemptions e) and f) now quotes the replaced sentences and states that the limit of one vehicle per special card (e) and the requirement of registration in the plate holder's name before the access conditions were introduced (f) were dropped; art. 2, 13° (Regulation (EU) 2016/1628 added to § 6, 1°) is quoted in the definitions condition.",
+          "resolutionEvidence": ["p-66cedbf30007429a51cd0639"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ed3d947f606081100234e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-25: art. 4 point 2°, the two registration exemptions and the late-registration regularisation added with quotations e23-e27; e) and f) dropped limits quoted (e20, e21); art. 2, 13° quoted (e22); title updated; schemaVersion 1.2.0; formal review set to null."
+    },
+    {
+      "propositionId": "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+      "inputSha256": "1866a24690a816fca481befd57217677ca761a1ae89f455963046ea4f513996d",
+      "outputSha256": "bf78767c3285eb100ae5618ee8f40623a0851fff8f1a20dd9897a6b577d2e6cc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] The actor text names the amendment itself rather than a party; the amending authority is the Brussels-Capital Region Government (art. 7 of its decree of 14 March 2024).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Actor: the Brussels-Capital Region Government, amending annex 1 of its LEZ decree of 25 January 2018.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted: the actor is now the Brussels-Capital Region Government, named in the title of the decree of 14 March 2024, amending annex 1 of its LEZ decree.",
+          "resolutionEvidence": ["p-e503f007db3deec9a824c91f", "p-c13bde9c0a7aff6b697be2ae"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f2] No timing is recorded and the title says only 'annex'. Art. 7 amends annex 1, point 5; art. 8 sets no date for art. 7 (only arts. 4 and 6, b) on publication, 26 March 2024, and arts. 3, a) to c) and 6, a) on 1 January 2025), and Justel gives 5 April 2024 as the date for the other articles.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name annex 1, point 5 in title and action and add that art. 8 sets no date for art. 7, the Justel entry-into-force date being 5 April 2024 (publisher metadata).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: timing now states that art. 8 of the decree of 14 March 2024 sets dates only for arts. 3, 4 and 6 and none for art. 7, and that publication on 26 March 2024 and entry into force on 5 April 2024 are Justel annotations (also in the consolidated annex 1 note '<BESL 2024-03-14/05, art. 7, 009; Inwerkingtreding : 05-04-2024>'); the general entry-into-force rule was not read and is not claimed. Title and action name annex 1, point 5.",
+          "resolutionEvidence": [
+            "p-1ded4343fc036942bf8fe52d",
+            "p-e503f007db3deec9a824c91f",
+            "p-ee7d2ac626062c002db2286e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] The record gives no date from which the Euro VIe value applies. Art. 8 of the decree of 14 March 2024 sets dates only for arts. 3, 4 and 6; art. 7 is not listed, so it follows the general rule for regulations. The archived Justel page shows publication on 26 March 2024 and 'Inwerkingtreding: 5 april 2024', and the consolidated LEZ decree annotates annex 1 '<BESL 2024-03-14/05, art. 7, 009; Inwerkingtreding : 05-04-2024>'. These are publisher annotations; the general entry-into-force rule itself was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a timing claim: art. 7 is not covered by art. 8; Justel records entry into force on 5 April 2024 (publication 26 March 2024). Mark the date as a publisher annotation unless the binding general rule is quoted.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: timing now states that art. 8 of the decree of 14 March 2024 sets dates only for arts. 3, 4 and 6 and none for art. 7, and that publication on 26 March 2024 and entry into force on 5 April 2024 are Justel annotations (also in the consolidated annex 1 note '<BESL 2024-03-14/05, art. 7, 009; Inwerkingtreding : 05-04-2024>'); the general entry-into-force rule was not read and is not claimed.",
+          "resolutionEvidence": [
+            "p-1ded4343fc036942bf8fe52d",
+            "p-e503f007db3deec9a824c91f",
+            "p-ee7d2ac626062c002db2286e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f2] The title and conditions do not name the instrument or say that annex 1 of the Brussels LEZ decree of 25 January 2018 is the table of dates used to determine an unknown emission norm (art. 5 § 4); the 2,610 kg reference-mass threshold qualifies only N2 in the heading of point 5. The annex itself is an image and its row meaning cannot be read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the decree of 14 March 2024 art. 7 and annex 1 (art. 5 § 4) in the title and keep the row meaning as unknown.",
+          "resolutionNote": "Accepted: the title names the decree of 14 March 2024, art. 7, and annex 1 as the table of dates used to determine an unknown norm under art. 5 § 4 (quoted from the consolidated annex heading); the 2,610 kg reference mass is the heading of point 5. The annex is an image in the archived text, so its row meaning stays unknown in a limitation.",
+          "resolutionEvidence": ["p-c13bde9c0a7aff6b697be2ae", "p-ee7d2ac626062c002db2286e"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f3] 'Regulatory amendment of the LEZ annex' is not an actor; the amending authority is the Brussels-Capital Region Government, and those affected are keepers of M3, N3 and N2 (over 2,610 kg) vehicles whose emission norm is unknown.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the Government as author and the affected keepers.",
+          "resolutionNote": "Accepted: the actor names the Brussels-Capital Region Government as author and the keepers of M3, N3 and heavy N2 vehicles with an unknown emission norm as those concerned.",
+          "resolutionEvidence": ["p-e503f007db3deec9a824c91f", "p-ee7d2ac626062c002db2286e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7d2ac626062c002db2286e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The general entry-into-force rule for Brussels Government regulations without their own date: not archived; 5 April 2024 is a Justel annotation.",
+        "Annex 1 table (image, not in the archived text)."
+      ],
+      "notes": "LR5 improvement 2026-12-25: title, actor, action and conditions name the Government, art. 7 and annex 1 point 5 (art. 5 § 4); timing added from art. 8 and Justel annotations; schemaVersion 1.2.0; formal review set to null."
+    },
+    {
+      "propositionId": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+      "inputSha256": "3bd98c2edc7a9dfbcccc914cf9fa6c520b1b9a731416047cc3fc65339b69a1af",
+      "outputSha256": "1beb168faff38e0262ef46db1a2f35dfa4cf8ffa4481a0b30152c98fd8c50244",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+        "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+        "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+        "lk-8ef552e0-68e2-417e-982f-d0d38536c638"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] One record carries the 2023 access stages for categories M and N (art. 2 § 1, 2°), the stages for category T (3°), the always-admitted list (4°, an exception regime with its own conditions) and the fuel and hybrid equivalence rule, plus the 2025 replacement. These are independently amendable points; the corpus records the 2017 wording of the same paragraph as separate records (lk-e0d92153-7351-4c90-af85-44b80950ee16 for M and N, lk-bffff4e5-fd40-4d86-8b02-deca459886f3 for T, lk-676dac31-6049-4efc-8015-6664d1c266d2 for always admitted). The always-admitted list is also only partly stated. The content quoted is otherwise correct against the decree of 22 September 2023 and the decree of 28 November 2025 (in force 15 December 2025).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e10", "e13", "e16", "e19"],
+          "proposedCorrection": "Split into separate historical records for the 2023 wording: (a) M and N stages, (b) T stages, (c) always-admitted vehicles (complete list a) to l) with their conditions) and (d) the fuel and hybrid rule, each with the applicability window 27 April 2024 to 14 December 2025 and the note that the stages from 2026 never took effect; keep successor edges to this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after checking the text, where the two reviews differed (one PASS without findings): points 2°, 3° and 4° and the second paragraph of art. 2 § 1 are separately numbered rules for different vehicle groups, and they were amended separately (art. 1 of the decree of 26 April 2024 added points m) and n) to 4° only). Split into lk-76c807dd-9df4-4d7c-98b5-a226f334174b, lk-307e7e57-9e3d-491c-a35d-11b6410f0aef, lk-81e0bab0-38ba-4889-8a90-c2e98896e33e, lk-8ef552e0-68e2-417e-982f-d0d38536c638: M and N (2°, all stages a) to g)), T (3°), always admitted (4°, complete list a) to l) with their conditions and the 2024 points m) and n)) and the fuel and hybrid rule; each carries the window from 27 April 2024 and the replacement of § 1 from 15 December 2025, and the M, N and T successors state that the stages from 2026 never took effect.",
+          "resolutionEvidence": [
+            "p-77edff6124651ccc0d87333c",
+            "p-f0aae65fc568aab35e5e7188",
+            "p-7bbc98139f770ebf4aef1ca9",
+            "p-ac52739bd3a3f411b4e55eb5",
+            "p-b6f2c08f8db2b3ab8b7bdbf2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47047d7638a6f757253f78fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Definitions of art. 1 and art. 2 § 6 of the government decree used by the points (for example caregiver with social benefit, emission stages): not stated.",
+        "Highway Code arts. 27.4.1, 27.4.3 and 37 and the royal decrees of 15 March 1968 and 2 June 2010 referred to in 4°: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-76c807dd-9df4-4d7c-98b5-a226f334174b, lk-307e7e57-9e3d-491c-a35d-11b6410f0aef, lk-81e0bab0-38ba-4889-8a90-c2e98896e33e, lk-8ef552e0-68e2-417e-982f-d0d38536c638; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; schemaVersion 1.2.0; formal review set to null."
+    },
+    {
+      "propositionId": "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2",
+      "inputSha256": "8561cae8b94c258a7a714fbd41198090262385817762b5e43fc9c791535536e5",
+      "outputSha256": "cb9e707b7a36ccb88892d21dd18983da7d54ae41b11d4ce4b8295d6cd1b97eb5",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] True duplicate: the ACTIVE record lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a states the same rule from the consolidated art. 6 § 3 of the decree of 25 January 2018 (day pass to be bought before entering; if that was impossible, at the latest on the fifth day after the day of entry; on a mobile check, regularisation on the spot), with the same wording that art. 4 of the decree of 14 March 2024 inserted. The kept record even notes this earlier proposition. The quotations of this record are correct (art. 4 and art. 8 of the decree of 14 March 2024, publication 26 March 2024).",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Merge into lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a (keep it); carry over the amendment history that the second paragraph of art. 6 § 3 was replaced by art. 4 of the decree of 14 March 2024 with effect from publication on 26 March 2024 (art. 8), and retire this record with a successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Dismissed, re-checked on current main: lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a is no longer ACTIVE; its lifecycle is SPLIT with successors lk-fb3fb308-4736-4574-9e61-cdf10a6faad0, lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8, lk-563f7a9f-9df8-4dba-964e-b623db4183f5 and lk-0095941f-cbac-4598-963b-b17edfa3687c, and each successor says that the purchase deadline of art. 6 § 3, second paragraph, 'is not restated in a successor because the ACTIVE record lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2 already states it from the amending decree of 14 March 2024'. A merge into a SPLIT record is not possible and would leave the deadline without an ACTIVE record, so this record stays the only one holding it. The suggested amendment history is added instead: the title now names art. 6 § 3, second paragraph, as replaced by art. 4 of the decree of 14 March 2024 (in force on publication, 26 March 2024, art. 8), and the consolidated wording ('[3 Elke LEZ-dagpas dient te worden aangeschaft voordat het betrokken voertuig in de lage-emissiezone rijdt.') is cited with a cross-reference to the four successors.",
+          "resolutionEvidence": [
+            "p-0299c0c237396fbf7972cccb",
+            "p-8aa4990fe358c97d792fb51a",
+            "p-1ded4343fc036942bf8fe52d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-7759ad0e61555ad722783289 f1] True duplicate: lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a states the same rule (a day pass must be bought before the vehicle enters the zone; if that was impossible, at the latest on the fifth day after the day of entry; on a mobile check the regularisation is done on the spot) from art. 6 § 3 of the consolidated LEZ decree of 25 January 2018 (consolidated to 9 July 2026). Art. 6 § 3 there contains exactly the wording inserted by art. 4 of the decree of 14 March 2024 that this record quotes.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Keep lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a; add to it that the art. 6 § 3 second paragraph wording comes from art. 4 of the decree of 14 March 2024, in force on publication (26 March 2024 per Justel); mark this record as merged into it.",
+          "resolutionNote": "Dismissed, re-checked on current main: lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a is no longer ACTIVE; its lifecycle is SPLIT with successors lk-fb3fb308-4736-4574-9e61-cdf10a6faad0, lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8, lk-563f7a9f-9df8-4dba-964e-b623db4183f5 and lk-0095941f-cbac-4598-963b-b17edfa3687c, and each successor says that the purchase deadline of art. 6 § 3, second paragraph, 'is not restated in a successor because the ACTIVE record lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2 already states it from the amending decree of 14 March 2024'. A merge into a SPLIT record is not possible and would leave the deadline without an ACTIVE record, so this record stays the only one holding it. The suggested amendment history is added instead: the title now names art. 6 § 3, second paragraph, as replaced by art. 4 of the decree of 14 March 2024 (in force on publication, 26 March 2024, art. 8), and the consolidated wording ('[3 Elke LEZ-dagpas dient te worden aangeschaft voordat het betrokken voertuig in de lage-emissiezone rijdt.') is cited with a cross-reference to the four successors.",
+          "resolutionEvidence": [
+            "p-0299c0c237396fbf7972cccb",
+            "p-8aa4990fe358c97d792fb51a",
+            "p-1ded4343fc036942bf8fe52d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0299c0c237396fbf7972cccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-25: not merged (the proposed survivor is SPLIT and its successors leave this deadline to this record); title names the article and amending decree, consolidated wording and amending sentence cited (e7-e9), cross-reference limitation added; rule unchanged; schemaVersion 1.2.0; formal review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main b2d55582ea42 with 2 split originals, 3 corrected records and 9 new successor records; no warning on a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10136 records, 4497 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-bb4d309b-e9db-4dff-93c3-4debf7b6f51f and validate.history fr-3bb1a550-41c4-4e1c-ad40-9777fcbad941",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 14 records at main 010a59240a90 (0 errors, 0 warnings in validate.proposition; expectedDigests matched); validate.history 0 errors, IMPROVEMENT chain required for the 5 assigned records, 9 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-bcb524b6abe8c2f39584a491, fence 2891 (scope improvement:lp-7759ad0e61555ad722783289), routed by improvement.plan fr-bdb0d2b6-0024-456a-aee8-b76782fad939. Findings handled: the two published blind Opus initial reviews named in the plan (claude-w25-rev-a, claude-w25-rev-b); no unpublished results this round. All MAJOR findings handled: atomicity of lk-2fb046b9 and lk-8af354ae resolved by splits (reviewers differed on lk-8af354ae; the separately numbered and separately amended points support the split), missing exceptions of lk-5d99b653 and missing timing of lk-87dcd732 resolved, and the MERGE request for lk-cae88e0b dismissed because the proposed survivor lk-227ee8a2 is SPLIT on main and its successors leave this deadline to lk-cae88e0b. All MINOR findings fixed. No record on main has a typed edge to lk-2fb046b9 or lk-8af354ae (checked with grep; text-only mentions exist in limitations of other records). Twin with the same defect, not edited: lk-e0c63463-fbd7-47a2-88d4-2771dc654a1a names 'Regulatory amendment' instead of a party as actor, as lk-87dcd732 did. Main moved to 010a59240a90 during the work; none of the changed files touch these records, their successors or their sources."
+}

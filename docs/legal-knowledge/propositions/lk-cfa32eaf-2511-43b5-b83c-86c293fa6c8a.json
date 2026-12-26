@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cfa32eaf-2511-43b5-b83c-86c293fa6c8a",
   "kind": "financial",
   "title": "Ghent LEZ fee regulation, art. 5 (in force from 27 April 2024): an ordinary, reduced or higher-tariff LEZ admission with an original validity of one year or four months may be refunded for the remaining months if, at the time of the request, it is still valid for at least one month counted from the day after the request; admissions valid for less than one month are not refunded; the refund is paid to the account number given in the request",
@@ -45,6 +45,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Artikel 5. Terugbetaling LEZ-toelating [gewijzigd gemeenteraad december 2023; treedt in werking\n27/04/2024]"
+    },
+    {
+      "id": "e5",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[gewijzigd gemeenteraad december 2025; treedt in werking 01/01/2026]"
     }
   ],
   "actor": {
@@ -98,14 +108,18 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "34ed3c9dd3a0dc1259cf5d0d67ca802bdd1e8ee552e0cb7b82900e16a1c18f0e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 5 of the Ghent low-emission-zone fee regulation; the refund rule matches the saved text and applies to a company that paid the fee."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Latest start among the parts this record states: Art. 4 of the Ghent LEZ fee regulation, which sets the ordinary, reduced and higher tariffs that Art. 5 refers to, was changed from 1 January 2026. Art. 5, which holds the refund rule, has its present wording since 27 April 2024, so the refund rule very probably applied from that day; the text of Art. 4 before 2026 is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
   "kind": "deadline",
-  "title": "Historical vehicle coating provision commencement",
+  "title": "VLAREM II art. 5.4.3.2.5 (coating of vehicles outside the factory, for repair, protection or decoration): art. 5.4.3.2.3, § 4 (dust emission report for spraying) has applied to this activity since 1 January 2010; the start date has passed and the rule still applies",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,26 @@
       "versionStart": "2009-09-07",
       "versionEnd": "",
       "quote": "Voor de activiteit « aanbrengen van een coating op voertuigen of een deel daarvan als onderdeel van de reparatie, de bescherming of de decoratie van voertuigen buiten de fabriek » geldt artikel 5.4.3.2.3, § 4, pas vanaf 1 januari 2010."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4c13b371ebebfbed3a0a77cd",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "§ 4. In afwijking van de algemene bepalingen inzake meetstrategie zijn periodieke meetverplichtingen voor het spuiten niet vereist als de exploitant een verslag ter beschikking van de toezichthouder houdt, waarin aangetoond wordt dat aan de emissiegrenswaarde van 10 mg/Nm3 voor het spuiten, vermeld in paragraaf 3, voldaan is."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77",
+      "passageId": "p-c9d314b0245f46dd32ca2225",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "wordt de zin \"Voor elke spuitcabine houdt de exploitant een verslag ter beschikking van de toezichthoudende overheid"
     }
   ],
   "actor": {
@@ -22,21 +42,39 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply article 5.4.3.2.3 §4 to the stated activity from the specified date.",
+    "text": "Art. 5.4.3.2.3, § 4 applies to this activity only from 1 January 2010. That date has passed, so § 4 applies today.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Content of § 4 in the version from 1 October 2019: no periodic measuring duty for spraying if the operator keeps a report for the supervisor showing that the emission limit of 10 mg/Nm³ for spraying is met. Before that change, § 4 required a report for each spray booth.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "1 January 2010.",
+      "text": "1 January 2010 (start date, passed). Art. 5.4.3.2.5 has no end date.",
       "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule.",
-    "Historical date or transition, not a new future compliance deadline."
+    "The date is a past start date, not a new deadline, and it does not end the rule. Only the first sentence of § 4 is quoted; the rest of § 4 (who draws up the report and what it contains) is not stated here. The complete wording that applied in 2010 is not archived."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2010-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Date named in VLAREM II art. 5.4.3.2.5 itself. The article is archived in its version from 7 September 2009. The present wording of art. 5.4.3.2.3, § 4 is from 1 October 2019."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

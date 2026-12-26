@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfa28e09b4d95262fd5611c9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-sb1759a"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T13:52:00Z",
+  "completedAt": "2026-12-25T13:59:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "be-2025004846-gazette-article",
+      "sourceSha256": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-implementing-decrees-list",
+      "sourceSha256": "bb4c70ea75963b9303f65f6133da75092e1389b7df4d4e92041fc4bb05a343c4"
+    }
+  ],
+  "assigned": ["lk-a3b802ef-1f73-4246-a2e8-dea784f72702"],
+  "items": [
+    {
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "inputSha256": "1b1fa2fb71d9901527178096f10eb6f9c3de553533782be68efcd25addf01b52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e4", "e15", "e16"],
+          "explanation": "The summary of art. 84 is correct but shortened: the size limits count at the moment of the application, the business must normally have direct and personal contact with its customers, and the location is tied to a worksite phase of level 2 (art. 85: traffic in at least one direction interrupted for at least 29 consecutive calendar days). This record is about the recovery power, so the shortening does not change its meaning.",
+          "proposedCorrection": "Optional: add the moment of the application, the direct and personal contact and the word phase.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "evidenceIds": ["e10"],
+          "explanation": "The publication on 17 May 2021 under number 2021041400 is correct, but no quotation in the record shows it; it is in the title block of the archived page (p-5c6711bcc09e9e4695dab7f2).",
+          "proposedCorrection": "Optional: quote the publication line of the title block.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 2: definitions"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 6"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 7: carrying out the repayment, related letters, no limit on the amount"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 8"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 9"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 10"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 11"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 12"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2019 decree, art. 14: start on 4 April 2019"
+        },
+        {
+          "passageId": "p-5c6711bcc09e9e4695dab7f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, title block: published 17 May 2021, number 2021041400, start 4 April 2019"
+        },
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, art. 1"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, art. 3"
+        },
+        {
+          "passageId": "p-757c592bf15353b75c1f9f09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, art. 4"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, art. 5"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, art. 13"
+        },
+        {
+          "passageId": "p-25428e904880ffac285b217c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2019 decree, preamble"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, Gazette of 1 July 2025"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 2"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 3: does not name carrying out the repayment"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 4"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 5"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 6"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 7"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 8"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2025 decree, art. 9: start on the day after publication; no repeal clause"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2025 decree, title and preamble: names the decree of 12 November 2020, not the 2019 delegation decree"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2025 decree, art. 1"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Ordinance, art. 84"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance, art. 85: level 2"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance, art. 86: control; § 3 applies the ordinance of 8 October 2015"
+        },
+        {
+          "passageId": "p-fd60c867d330e300d01bf34f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel list: decree of 18 June 2025 and act of 25 March 2025"
+        },
+        {
+          "passageId": "p-917bdb0d219a9c7710e0a096",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel list: still lists the decree of 4 April 2019, without a repeal mark; not binding"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels ordinance of 8 October 2015 on withholding and recovering subsidies (applied by art. 86, § 3): not archived",
+        "Brussels Government decree of 14 February 2019 on the flat-rate compensation (2019040454): not archived",
+        "Brussels Government decree of 25 March 1999 on signature delegations: not archived",
+        "Brussels Government decree of 12 November 2020 on delegations: not archived",
+        "Act of the Director-General of 25 March 2025 (2025002689): not archived",
+        "Dutch text of the 2019 decree and French text of the 2025 decree: not archived"
+      ],
+      "notes": "All 27 quotations were found in the archived files. Dates checked: 2019 decree, art. 14 (4 April 2019) and publication on 17 May 2021; 2025 decree, art. 9 with the Gazette of 1 July 2025, so 2 July 2025. The 2025 decree contains no repeal clause and does not mention the 2019 decree; art. 3 does not name carrying out the repayment. UNKNOWN for the period since 2 July 2025 and for the end date is therefore right and must stay.",
+      "attestation": {
+        "propositionSha256": "1b1fa2fb71d9901527178096f10eb6f9c3de553533782be68efcd25addf01b52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7 with art. 14 of the 2019 decree gives the power from 4 April 2019. Whether it continues after the 2025 decree started on 2 July 2025 is recorded as UNKNOWN, which the archived texts support.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.1
+    }
+  ]
+}

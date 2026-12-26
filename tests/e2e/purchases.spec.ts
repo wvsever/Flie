@@ -171,5 +171,62 @@ test('ten asked, ten ordered, eight delivered offline with a photographed note: 
   await comparison.getByLabel('Why do you approve it anyway?').fill('Two more on Friday (demo)');
   await comparison.getByRole('button', { name: 'Approve' }).click();
   await expect(comparison).toContainText('Approved by Alex Admin (demo)');
+
+  // A monthly invoice also charges another order; a change opens the document again.
+  await admin.evaluate(async (first) => {
+    const send = async (path: string, init?: RequestInit): Promise<unknown> => {
+      const response = await fetch(`/api/v1${path}`, init);
+      if (!response.ok) throw new Error(`${path} failed: ${String(response.status)}`);
+      return response.json();
+    };
+    const day = new Date().toISOString().slice(0, 10);
+    const { orders } = (await send(`/purchases?from=${day}&to=${day}`)) as {
+      orders: { id: string; worksiteId: string; supplierName: string }[];
+    };
+    const order = orders.find((each) => each.id === first);
+    if (order === undefined) throw new Error('The first order is not listed');
+    await send('/purchase-orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id: crypto.randomUUID(),
+        worksiteId: order.worksiteId,
+        workOrderId: null,
+        supplierName: order.supplierName,
+        supplierNumber: null,
+        reference: 'SECOND',
+        orderedOn: day,
+        expectedOn: null,
+        lines: [
+          {
+            item: 'Corner bead',
+            quantityThousandths: 5_000,
+            unit: 'piece',
+            unitPriceCents: 300,
+            requestLine: null,
+          },
+        ],
+      }),
+    });
+  }, chosen);
+  await admin.reload();
+  await admin.getByRole('button', { name: 'Add another order' }).click();
+  const second = admin.getByRole('combobox', { name: 'Order 2' });
+  await expect(second).toBeFocused();
+  await second.selectOption({
+    label: await second.getByRole('option', { name: 'SECOND' }).innerText(),
+  });
+  await admin
+    .getByRole('group', { name: 'Order 2' })
+    .getByLabel(/quantity on the document/)
+    .first()
+    .fill('1');
+  await expectNoAxeViolations(admin);
+  await admin.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(comparison).toContainText('Not approved');
+  await expect(comparison.getByRole('heading', { level: 3 })).toHaveCount(2);
+  await admin.screenshot({ path: 'test-results/invoice-orders.png', fullPage: true });
+  await admin.getByRole('button', { name: 'Leave out order 2' }).click();
+  await expect(second).toHaveCount(0);
   await Promise.all([adminContext.close(), workerContext.close(), supervisorContext.close()]);
 });

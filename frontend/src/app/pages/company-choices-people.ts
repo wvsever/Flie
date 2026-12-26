@@ -22,6 +22,8 @@ export interface PeopleChoices {
   readonly weatherReturn: boolean;
   readonly trainingRecords: boolean;
   readonly apprentices: boolean;
+  /** Supervisors see the day's notes at their own sites (ADR 0144 amendment). */
+  readonly apprenticeSiteNotes: boolean;
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
@@ -35,6 +37,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'weatherReturn', link: '/payroll/weather-stops' },
   { card: 'trainingRecords', link: '/plan/trainings' },
   { card: 'apprentices', link: '/plan/apprentices' },
+  { card: 'apprenticeSiteNotes', link: '/plan/apprentices' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
@@ -155,6 +158,7 @@ export class CompanyChoicesPeople {
       weatherReturn: stored.weatherReturn ?? false,
       trainingRecords: stored.trainingRecords ?? false,
       apprentices: stored.apprentices ?? false,
+      apprenticeSiteNotes: stored.apprenticeSiteNotes ?? false,
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,

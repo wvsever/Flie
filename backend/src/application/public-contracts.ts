@@ -215,6 +215,7 @@ export async function getSitePublicContract(
     provisionalOn,
     finalOn,
     verificationDays,
+    buyer,
   } = contract;
   return ok({
     contract: {
@@ -226,7 +227,8 @@ export async function getSitePublicContract(
       provisionalOn,
       finalOn,
       verificationDays,
-      decree: decreeByItself(contract.estimatedValueCents),
+      buyer,
+      decree: decreeByItself(contract),
     },
     claims: (await deps.contracts.claims(contract.projectId)).map(
       ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn }) => ({
@@ -499,7 +501,7 @@ export async function getSitePublicEvents(
     region: site.region,
     country: site.country,
     today,
-    decree: contract === null ? null : decreeByItself(contract.estimatedValueCents),
+    decree: contract === null ? null : decreeByItself(contract),
     events:
       contract === null
         ? []

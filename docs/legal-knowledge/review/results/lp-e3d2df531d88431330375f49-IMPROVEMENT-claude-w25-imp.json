@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e3d2df531d88431330375f49",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+  "startedAt": "2026-12-25T12:07:30Z",
+  "completedAt": "2026-12-25T12:21:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-lez-amendment-decree-2019-09-06",
+      "sourceSha256": "cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366"
+    },
+    {
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404"
+    }
+  ],
+  "assigned": [
+    "lk-47e281fc-b2e5-4348-9642-409303d20271",
+    "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+    "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main b2d55582ea42 with the 3 corrected records and 9 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10136 records, 4497 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-2cbe72d7-3d2f-4c5f-8e38-019ddbdc4aee and validate.history fr-9933e1e6-f4a3-4b80-bef3-fa4adbd5d08d",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 12 records at main b2d55582ea42, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; the 9 successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e3d2df531d88431330375f49, fence 2892 (scope improvement:lp-f8497562e41d06597d2d6518), routed by improvement.plan fr-310417d4-4d30-418d-be49-2ed3990e7ccd. Findings handled: the two Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b on main; all MAJOR and MINOR findings on the three IMPROVE records resolved, none dismissed. lk-47e281fc split into 3, lk-7fc5e6aa into 2, lk-fa344047 into 4 successors (review null, no secondOpinions). No typed edge in the corpus points to any of the three originals; lk-47e281fc is named in the text (limitations or notes) of 13 unassigned records, which were not edited. REMARKS and NO_EDIT records of the plan were left unchanged.",
+  "items": [
+    {
+      "propositionId": "lk-47e281fc-b2e5-4348-9642-409303d20271",
+      "inputSha256": "a3746e4a1702f6c784337c6f244f1639ce4c257a237d4781c94a1ae30e6522bb",
+      "outputSha256": "eb7083166575a808d7dac5a0ac25f24d42c33d76ce60c2865334139bf5243c42",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 2 § 5, last sentence (version 1535122) adds that on late registration the municipalities may impose additional conditions for regularisation; the record states only the deadline, so a late correction reads as excluded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add: late registration remains possible; the municipality may then impose additional regularisation conditions (art. 2 § 5, last sentence).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8"],
+          "resolutionNote": "Accepted. The last sentence of art. 2 § 5 (p-761ac3c954463815e1dbd353) reads 'Bij laattijdige registratie kunnen de gemeenten aanvullende voorwaarden opleggen met het oog op regularisatie.' It is quoted as e3 in the successor lk-953da155-3e85-4901-aa95-7eae766df984 (title and timing), which now holds the § 5 correction right.",
+          "resolutionEvidence": ["p-761ac3c954463815e1dbd353"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a f2] The table rows quoted here are also stated, in full, by lk-67011b2d-b791-44e3-a830-19af9a184999 (light vehicles) and lk-b47bf89e-3148-443d-9649-c3d6d95daf08 (heavy vehicles). Not a true duplicate (this record carries the general test, the database entry and the § 5 correction right), but the overlapping sample rows can drift.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the general rule here and refer to those two records for the tables instead of repeating sample rows, or add explicit relationships.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The successors that keep the derivation rule quote only the tables that lk-67011b2d-b791-44e3-a830-19af9a184999 (tables 1° to 3°) and lk-b47bf89e-3148-443d-9649-c3d6d95daf08 (table 5°) do not hold: lk-107b4a38-d832-41e2-a4c7-c80d687c884e (table 4°, N2 up to 2610 kg, p-d767e9a6244b9658522eeb43) and lk-6d19af6a-fdd0-45d4-8f06-94110d931dc1 (table 6°, T of 130 kW or more, p-b399e5b695586432182a0f88); each names the other table records in its limitations instead of repeating sample rows. No typed edge was added, as the tables of § 3 do not depend on each other.",
+          "resolutionEvidence": [
+            "p-d767e9a6244b9658522eeb43",
+            "p-b399e5b695586432182a0f88",
+            "p-cbb1937937a4eed606065065"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable rules of art. 2 of the government decree of 26 February 2016 (version 1535122): the fallback derivation of an unknown emission standard from the date of first registration (paragraphs 3-4, no actor, entered in the LEZ database) and the holder's right to have the standard, category or fuel type corrected from the EC certificate of conformity or another accepted document by registration with the municipality at the latest the day after entering (paragraph 5), which has its own actor, trigger and deadline. The derivation tables 1 to 3 with paragraph 4 and table 5 with paragraph 2 are also stated by the active records lk-67011b2d-b791-44e3-a830-19af9a184999 and lk-b47bf89e-3148-443d-9649-c3d6d95daf08 for the same consolidated version, so this record partly restates them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8", "e10"],
+          "proposedCorrection": "Split: one record for the paragraph 5 correction right of the holder (EC certificate or accepted document, registration with the municipality at the latest the day after entering, no change to the Crossroads Bank, late-registration regularisation), and one record limited to what the existing derivation records do not cover (the current tables 4 for N2 up to 2610 kg and 6 for T of 130 kW or more, with the paragraph 6 definitions), linking lk-67011b2d and lk-b47bf89e for the other tables. Keep this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports a split rather than keeping derivation and correction together. § 5 (p-761ac3c954463815e1dbd353) has its own actor (the holder), trigger (a document showing another standard, category or fuel type) and deadline, and it reaches any value 'die in de LEZ-databank is opgenomen', not only a standard derived under §§ 3-4, so the correction does not merely operate on the derived value. The tables were amended separately: § 3, 6° replaced from 1 January 2020 (decree of 6 September 2019, p-66cedbf30007429a51cd0639) and § 3, 4° from 27 April 2024 (decree of 22 September 2023, p-7bbc98139f770ebf4aef1ca9). Split into lk-953da155-3e85-4901-aa95-7eae766df984 (§ 5, with the late-registration sentence), lk-107b4a38-d832-41e2-a4c7-c80d687c884e (table 4° with §§ 3 general test and 4 and the § 6 reference-mass definition) and lk-6d19af6a-fdd0-45d4-8f06-94110d931dc1 (table 6° with the § 6 stage definition). Tables 1° to 3° and 5° stay in lk-67011b2d and lk-b47bf89e, which are cross-referenced. Original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-761ac3c954463815e1dbd353",
+            "p-cbb1937937a4eed606065065",
+            "p-d767e9a6244b9658522eeb43",
+            "p-b399e5b695586432182a0f88",
+            "p-cf8d891e07476c5bd28d61e3",
+            "p-204aa6b2137addf802d32781",
+            "p-66cedbf30007429a51cd0639",
+            "p-7bbc98139f770ebf4aef1ca9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 2 paragraph 5 ends: 'Bij laattijdige registratie kunnen de gemeenten aanvullende voorwaarden opleggen met het oog op regularisatie.' The record gives the deadline but not this consequence of a late correction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add that, for late registration, municipalities may impose additional conditions for regularisation (quote the last sentence of paragraph 5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as for the first reviewer's f1: the last sentence of § 5 is quoted as e3 in lk-953da155-3e85-4901-aa95-7eae766df984.",
+          "resolutionEvidence": ["p-761ac3c954463815e1dbd353"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d767e9a6244b9658522eeb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399e5b695586432182a0f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf8d891e07476c5bd28d61e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761ac3c954463815e1dbd353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204aa6b2137addf802d32781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the government decree of 28 November 2025: outcome not archived, unknown.",
+        "Regulation (EC) No 715/2007 (annex I weight classes, art. 3, point 3, reference mass), Directive 97/68/EC and Regulation (EU) 2016/1628: not archived, not read.",
+        "Municipal LEZ regulations on correction and late registration other than those recorded: not part of these sources; not read for this improvement."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-953da155-3e85-4901-aa95-7eae766df984, lk-107b4a38-d832-41e2-a4c7-c80d687c884e, lk-6d19af6a-fdd0-45d4-8f06-94110d931dc1; original marked SPLIT with lifecycle.successorIds and one dated limitation line, text and history unchanged. Successors carry SPLIT_FROM, review null and no secondOpinions.",
+      "successorIds": [
+        "lk-953da155-3e85-4901-aa95-7eae766df984",
+        "lk-107b4a38-d832-41e2-a4c7-c80d687c884e",
+        "lk-6d19af6a-fdd0-45d4-8f06-94110d931dc1"
+      ]
+    },
+    {
+      "propositionId": "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
+      "inputSha256": "6106b42b4691af71dc43c7ceb208ccdb68175cf40dd5858ab7d5b77ec61bb0f1",
+      "outputSha256": "3267dd4b0201988b65369bb076bd842925075be1afe35187e8bf8da69c0fe2fa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines two different permissions with different conditions and an independent amendment history: the LEZ day pass (art. 1, 13° and art. 3, 3°: paid, one vehicle, one calendar day until 6.00, at most twelve days a year, no emission differentiation) and the individual permit (art. 3, 2° and 4°: at most one year, renewable, the municipality takes account of limited financial means, regularisation after entry without a prior permit). The 2023 decree changed the permit (listed vehicle groups) without changing the day pass, and the 2025 decree changed it again, which shows they are independently amendable.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) the day-pass rule (art. 1, 13° and art. 3, 3° and 4° first sentence) and (b) the individual-permit rule (art. 3, 2°, 4° second and third sentences and last paragraph), each with its own version dates; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 3 sets separate rules for the individual permit (2°: at most one year, renewable; 4°, second and third sentences: limited financial means; last paragraph: regularisation after entry without a prior permit) and for the LEZ day pass (3°: at most twelve days a year, no emission differentiation; definition in art. 1, 13°), p-e47db4874232a40449dc291f and p-f5046af1d31356406d45c642. Split into lk-4c774075-b294-4994-bab8-587707aff778 (day pass: art. 1, 13°; art. 3, 3° and the first sentence of 4°) and lk-dd9d7672-e2ae-4964-9063-4a76af3efb58 (individual permit: art. 3, 2°, 4° and last paragraph); the first sentence of 4°, which covers both, is quoted in both. Original marked SPLIT.",
+          "resolutionEvidence": ["p-e47db4874232a40449dc291f", "p-f5046af1d31356406d45c642"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines two distinct municipal instruments with independently amendable limits: the LEZ day pass (art. 1, 13 definition: paid, one specific motor vehicle, valid on the calendar day bought until 6.00 the next day; art. 3, 3: at most twelve days a year for all vehicles without emission differentiation) and the individual permit (art. 3, 2: at most one year, renewable; art. 3, 4: account of limited financial means, defined by entitlement to increased reimbursement; last paragraph: regularisation where a vehicle entered without a prior individual permit). The 2023 and 2025 amendments changed the permit rule (listed vehicle groups removed) while leaving the day-pass rule, which shows they are amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) a day-pass record (art. 1, 13, art. 3, 3 and the day-pass part of 4) and (b) an individual-permit record (art. 3, 2, the permit part of 4 and the last paragraph on regularisation), and state in both that art. 3 governs the conditions a municipality sets under art. 4 paragraph 2 of the decree of 27 November 2015 for vehicles not admitted under art. 2 paragraph 1. Keep this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the first reviewer's f1: lk-4c774075-b294-4994-bab8-587707aff778 and lk-dd9d7672-e2ae-4964-9063-4a76af3efb58. Both successors quote the framing sentence of art. 3 ('Bij de onderwerping aan voorwaarden voor toegang tot een LEZ ter uitvoering van artikel 4, §2, van het decreet van 27 november 2015 ...', p-e47db4874232a40449dc291f) and art. 4 § 2 of the decree of 27 November 2015 (p-59f85e62fc8bb49fa3f0fa66: conditions or a ban for motor vehicles not covered by § 1). The link to art. 2 § 1 of the government decree suggested in the correction is not stated in art. 3 or art. 4 § 2, so the records say 'motor vehicles not covered by art. 4 § 1 of the decree' instead.",
+          "resolutionEvidence": ["p-e47db4874232a40449dc291f", "p-59f85e62fc8bb49fa3f0fa66"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-329b50e8da5ec978ff6ba984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5046af1d31356406d45c642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Council of State file G/A 247.278/XIV-40.059 on the government decree of 28 November 2025: outcome not archived, unknown.",
+        "Municipal LEZ regulations (day-pass counting, prices, permit conditions): not read for this improvement.",
+        "Coordinated health insurance law of 14 July 1994, art. 37, § 19 (increased reimbursement): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-4c774075-b294-4994-bab8-587707aff778, lk-dd9d7672-e2ae-4964-9063-4a76af3efb58; original marked SPLIT with lifecycle.successorIds and one dated limitation line, text and history unchanged. Successors carry SPLIT_FROM, review null and no secondOpinions.",
+      "successorIds": [
+        "lk-4c774075-b294-4994-bab8-587707aff778",
+        "lk-dd9d7672-e2ae-4964-9063-4a76af3efb58"
+      ]
+    },
+    {
+      "propositionId": "lk-fa344047-8c42-4ad1-bc48-c5dbccc83ae7",
+      "inputSha256": "1f2a4c36aa0841bf3e7246a2777b77433ef214bad686ffe2e553cd1135184a53",
+      "outputSha256": "3e809488e4aa7ec34ac68a07bd6508d8da0e4e2897ca93e51bd3d10a90f884c6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins rules with different actors, triggers and consequences: (1) the presumption against the plate holder and the legal person's duty to name the driver or keeper (art. 8/1, plate holder); (2) the fining officer's 15-day notice and the 30-day payment or defence period (art. 10 § 3); (3) the officer's handling of defences, notice to a named driver within 15 days and lapse after 90 days (art. 10 § 4); (4) the 30-day appeal to the police court (art. 10 § 5). These are independently amendable provisions in two articles with different version dates.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into at least: the presumption and identification duty (art. 8/1 §§ 1-2); the notice and payment/defence deadlines (art. 10 § 3); the defence decision, named-driver notice and 90-day lapse (art. 10 § 4); the police-court appeal (art. 10 § 5). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 8/1 §§ 1-2 (p-1fd46cc0655e93b789af9ea0, p-8fa3481456d24e5def462c39; actor plate holder, version from 27 June 2019) and art. 10 §§ 3, 4 and 5 (p-5dcf20cb18fda82669261b15, p-d6142988315a3538cabfc89f, p-c96fa48ecd6e415249b1e167; version from 20 July 2024) have different actors and triggers. Split along this reviewer's four-way proposal, one rule per successor: lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb (art. 8/1 §§ 1-2, adding the natural-person and keeper sentences), lk-af9c3288-70c6-4d26-984e-f1eacc185779 (art. 10 § 3), lk-afc4c797-d2c3-4232-990b-f0dd612abe0b (art. 10 § 4, with all its sentences) and lk-d550adbf-a7d9-44f6-a27d-83f2828301da (art. 10 § 5). Original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-1fd46cc0655e93b789af9ea0",
+            "p-8fa3481456d24e5def462c39",
+            "p-5dcf20cb18fda82669261b15",
+            "p-d6142988315a3538cabfc89f",
+            "p-c96fa48ecd6e415249b1e167"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The 90-day lapse is a consequence of the officer's inaction, not an exception to the plate holder's duty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move it to the consequences of the defence procedure.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e5"],
+          "resolutionNote": "Accepted. Art. 10 § 4 (p-d6142988315a3538cabfc89f) makes the lapse the consequence of the fining officer not sending the declaration within ninety days. In lk-afc4c797-d2c3-4232-990b-f0dd612abe0b it is stated under timing as that consequence, not as an exception to the holder's duty; lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb no longer mentions it.",
+          "resolutionEvidence": ["p-d6142988315a3538cabfc89f"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins rules with different actors, triggers and articles: the presumption that the plate holder committed the offence and the duty of a legal person contesting it to identify the driver or keeper unless theft, fraud or force majeure (art. 8/1 paragraphs 1-2, version 1376174, actor plate holder); the fining officer's 15-day notice duty, the 30-day payment or defence period, notice to a named driver and the 90-day lapse (art. 10 paragraphs 3-4, actors fining officer and offender); and the 30-day appeal to the police court (art. 10 paragraph 5, actor offender). Each is independently amendable (art. 10 was changed in 2024 while art. 8/1 kept its 2019 version).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the presumption and identification duty of art. 8/1 paragraphs 1-2 (natural and legal persons), (b) the fine procedure deadlines of art. 10 paragraphs 3-4 (15-day notice, 30-day payment or defence by secured dispatch, notice to a named driver, 90-day lapse, 30-day payment after rejection), and (c) the appeal to the police court of art. 10 paragraph 5. Keep this composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the first reviewer's f1. This reviewer proposed keeping art. 10 §§ 3 and 4 together; they are separate paragraphs with different triggers (§ 3: receipt of the report; § 4: the officer's decision on the defences) and actors (§ 4 adds the named offender), so they are kept apart: lk-af9c3288-70c6-4d26-984e-f1eacc185779 (§ 3) and lk-afc4c797-d2c3-4232-990b-f0dd612abe0b (§ 4); lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb holds art. 8/1 §§ 1-2 and lk-d550adbf-a7d9-44f6-a27d-83f2828301da the police-court appeal of § 5.",
+          "resolutionEvidence": [
+            "p-5dcf20cb18fda82669261b15",
+            "p-d6142988315a3538cabfc89f",
+            "p-c96fa48ecd6e415249b1e167",
+            "p-8fa3481456d24e5def462c39"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fd46cc0655e93b789af9ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fa3481456d24e5def462c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cb0a5a8276127101012edf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96fa48ecd6e415249b1e167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3142ca4772c404f018428d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Spatial Planning Code art. 1.1.2, 3° (definition of beveiligde zending): not read.",
+        "The act that last changed art. 10 of the LEZ decree (version from 20 July 2024) and the act that inserted art. 8/1: not archived.",
+        "Municipal LEZ regulations (fine amounts): not read for this improvement."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb, lk-af9c3288-70c6-4d26-984e-f1eacc185779, lk-afc4c797-d2c3-4232-990b-f0dd612abe0b, lk-d550adbf-a7d9-44f6-a27d-83f2828301da; original marked SPLIT with lifecycle.successorIds and one dated limitation line, text and history unchanged. Successors carry SPLIT_FROM, review null and no secondOpinions.",
+      "successorIds": [
+        "lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb",
+        "lk-af9c3288-70c6-4d26-984e-f1eacc185779",
+        "lk-afc4c797-d2c3-4232-990b-f0dd612abe0b",
+        "lk-d550adbf-a7d9-44f6-a27d-83f2828301da"
+      ]
+    }
+  ]
+}

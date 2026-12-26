@@ -1,0 +1,834 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-19017f3d13762de64c83bc64",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a1e375f364ef201d015b6f6a1c66078b04528960",
+  "startedAt": "2026-12-25T16:14:13Z",
+  "completedAt": "2026-12-25T16:21:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    },
+    {
+      "sourceId": "flemish-vlarem-amendment-2022-06-24",
+      "sourceSha256": "7588e0ba5fa2ff5d5a58365e645e3c4189c7a8c1e9f0c24ced8da2aac86b1877"
+    }
+  ],
+  "assigned": [
+    "lk-1eae5233-c357-4937-8091-eec7f4db8996",
+    "lk-28099993-16c9-42bd-9550-af6116ada8b0",
+    "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
+    "lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f",
+    "lk-467244ff-e31f-4389-aa22-bbeda7c49b02",
+    "lk-47810989-ee41-4c76-829d-309d24507c3e",
+    "lk-48bcf631-5399-4706-a791-82abc9e62d12",
+    "lk-58cb5d44-4bb7-4ade-bb1b-2645a3ea62a8",
+    "lk-7847ef87-f2cf-4973-8d3e-e93fdcff7419",
+    "lk-9cec48f0-90ab-4de2-95bb-ee442d9d3448",
+    "lk-c13acc08-3737-4e12-88ab-5babd6f4b188",
+    "lk-f3b7f14d-8e9e-48d5-a0ea-5a977ba03e2e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1eae5233-c357-4937-8091-eec7f4db8996",
+      "inputSha256": "509cce1782ce48d59129054cd194d3c3884bd439fdf863a5d8c16771121addb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Before 6 October 2024 the first sentence of art. 6.9.1.1 read 'Grondwaterwinningen en boringen, met uitzondering van grondwaterwinningen voor handpompen, worden aangelegd ...'; BVR 21 June 2024 art. 48, 1° removed that exclusion from 6 October 2024. The record is correctly limited to the version from 6 October 2024 but does not say that hand-pump extractions are covered only from that date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to timing or limitations: hand-pump groundwater extractions were excluded from this sentence until 5 October 2024 and are covered from 6 October 2024 (BVR 21 June 2024, art. 48, 1°).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "unrelated preceding article"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY",
+          "note": "BVR 21 June 2024 art. 48 (amending art. 6.9.1.1 from 6 October 2024): removal of the hand-pump exclusion and new third paragraph"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "509cce1782ce48d59129054cd194d3c3884bd439fdf863a5d8c16771121addb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings, groundwater extractions and their decommissioning in Flanders are routinely carried out or commissioned by construction companies (site wells, drilling, dewatering), so chapter 6.9 can apply to them.",
+        "blind": true
+      },
+      "notes": "Wording, version, chapter scope (art. 6.9.0.1) and atomicity verified against flemish-vlarem-ii-1995 and the 2024 amending decree; codex copy 2026-12-13 shows the same open-ended version. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-28099993-16c9-42bd-9550-af6116ada8b0",
+      "inputSha256": "0bdd0a308ae2afa17589eb9f15fa1cab0f7ee02b7869adab526f2cc94bd3de2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "artificial recharge sampling, unrelated"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "0bdd0a308ae2afa17589eb9f15fa1cab0f7ee02b7869adab526f2cc94bd3de2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings for cathodic protection of gas pipelines are civil-engineering works that a construction or drilling contractor in Flanders may carry out; chapter 5 of annex 5.53.1 binds through the referring articles.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 chapter 5 point 1 (soil sample every four metres and at each formation change) verified word for word; binding route through art. 5.55.1.2 and 6.9.1.1 verified. VLAREM II annex 5.53.1 chapters 3-5 were inserted by BVR 16 May 2014 art. 568 from 4 October 2014 (amendment note in p-8d5af81093c30c63f5356ff6); consolidated version from 1 October 2019 read. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
+      "inputSha256": "26e45badda1d78c1e6a41ba56f6192018aa2a5cb9916f4361fccaa6e488d63bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93babcbeab799e994ba730f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-441cd0bf1c71e8e3f9157777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467244ffe31f33893a22bbed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dredging-spoil landfill criteria, unrelated"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-549852d09f39c1d310b97a3c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "table of contents only"
+        },
+        {
+          "passageId": "p-53074d115df3ddf2b421fb00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f67f4a01cf3861ebc94308f8",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "table of contents only"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used.",
+        "VLAREM II annex 1 subrubrics 59.3 and 4.3: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "26e45badda1d78c1e6a41ba56f6192018aa2a5cb9916f4361fccaa6e488d63bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Subsection 5.4.3.2 covers vehicle refinishing installations (subrubric 59.3, 2°, and 4.3 vehicle coating outside the factory), not construction-site painting.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.3.2.4 (version from 1 August 2006) and scope art. 5.4.3.2.1 (from 7 September 2009) verified; art. 5.4.3.2.2, 5.4.3.2.3 and 5.4.3.2.5 read for derogations, none affects this paragraph; codex copy 2026-12-13 lists the same versions; no later amending decree in the archive touches it. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f",
+      "inputSha256": "5e925f3a5de7fe15eac2d970817feb7ea8c6d534a5278f7f7a0148a26d010ff0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "5e925f3a5de7fe15eac2d970817feb7ea8c6d534a5278f7f7a0148a26d010ff0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings, groundwater extractions and their decommissioning in Flanders are routinely carried out or commissioned by construction companies (site wells, drilling, dewatering), so chapter 6.9 can apply to them.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); the successors lk-1eae5233-c357-4937-8091-eec7f4db8996, lk-c13acc08-3737-4e12-88ab-5babd6f4b188, lk-58cb5d44-4bb7-4ade-bb1b-2645a3ea62a8 together cover every rule of the compound text. Attested non-blind: listed in knownReviewExposure and the record text names an earlier review."
+    },
+    {
+      "propositionId": "lk-467244ff-e31f-4389-aa22-bbeda7c49b02",
+      "inputSha256": "a3fc5738795b33f88364ef9d3ae234a98b67a7517cc9f7fe03561c5b2e11581a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-441cd0bf1c71e8e3f9157777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467244ffe31f33893a22bbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8fd0bb3bf80e4140e548aa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dredging-spoil landfill criteria, unrelated"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-549852d09f39c1d310b97a3c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "table of contents only"
+        },
+        {
+          "passageId": "p-53074d115df3ddf2b421fb00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f67f4a01cf3861ebc94308f8",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "table of contents only"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used.",
+        "VLAREM II annex 1 subrubrics 59.3 and 4.3: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "a3fc5738795b33f88364ef9d3ae234a98b67a7517cc9f7fe03561c5b2e11581a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Subsection 5.4.3.2 covers vehicle refinishing installations (subrubric 59.3, 2°, and 4.3 vehicle coating outside the factory), not construction-site painting.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.3.2.4 (version from 1 August 2006) and scope art. 5.4.3.2.1 (from 7 September 2009) verified; art. 5.4.3.2.2, 5.4.3.2.3 and 5.4.3.2.5 read for derogations, none affects this paragraph; codex copy 2026-12-13 lists the same versions; no later amending decree in the archive touches it. No duplicate ACTIVE record found. The kept two-sentence structure is explained in the record and acceptable."
+    },
+    {
+      "propositionId": "lk-47810989-ee41-4c76-829d-309d24507c3e",
+      "inputSha256": "59de204a1cc2547672ea159cbb374255013bf6d8212594af9260e8a557f0d671",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "shooting-range rules, unrelated"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "59de204a1cc2547672ea159cbb374255013bf6d8212594af9260e8a557f0d671",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings for cathodic protection of gas pipelines are civil-engineering works that a construction or drilling contractor in Flanders may carry out; chapter 5 of annex 5.53.1 binds through the referring articles.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); the successors lk-28099993-16c9-42bd-9550-af6116ada8b0, lk-9cec48f0-90ab-4de2-95bb-ee442d9d3448, lk-7847ef87-f2cf-4973-8d3e-e93fdcff7419, lk-f3b7f14d-8e9e-48d5-a0ea-5a977ba03e2e together cover every rule of the compound text. Attested non-blind: listed in knownReviewExposure and the record text names an earlier review."
+    },
+    {
+      "propositionId": "lk-48bcf631-5399-4706-a791-82abc9e62d12",
+      "inputSha256": "6f74fb2f9c5bda34bde024747362c5f16fa452eda7c0d80f0d84719b5fc40495",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aef514b6026299a0c0026b",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "steam appliances, unrelated"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303e22ebaae68b0d9f36b0b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4626697a2ee015858ba56d8",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "table of contents only"
+        },
+        {
+          "passageId": "p-5bacef40823507a6c9b93887",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1410d7f6ed6f3704c159e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used.",
+        "VLAREM II annex 1 rubric 41: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "6f74fb2f9c5bda34bde024747362c5f16fa452eda7c0d80f0d84719b5fc40495",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Chapter 5.41 applies only to textile installations of rubric 41, not to construction activities.",
+        "blind": true
+      },
+      "notes": "Art. 5.41.1.5 § 1 (version from 1 March 2009) and art. 5.41.1.1 scope verified, definitions quoted correctly; §§ 2-4 read and correctly left out. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-58cb5d44-4bb7-4ade-bb1b-2645a3ea62a8",
+      "inputSha256": "bdf3d02552d86086a0fe4de22bcd21fec783eac8caa78e66530ccb249e08254b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The VLAREM sentence is passive, but archived VLAREL art. 53/6, 7° (version from 8 April 2025 and from 1 January 2027) requires the recognised drilling company to report the start of all drilling and filling works beforehand via a web application of the Databank Ondergrond Vlaanderen to the competent division and the department. That separate VLAREL duty answers how the notice is given in practice and is worth a cross-reference; it is not part of this rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation pointing to VLAREL art. 53/6, 7° (prior report of the start of drilling works via the DOV web application by the recognised drilling company) as a separate linked duty.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The second paragraph was added by BVR 24 June 2022 art. 42 with effect from 26 November 2022 (archived flemish-vlarem-amendment-2022-06-24); the limitation says earlier versions were not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'Whether earlier versions ... was not checked' with: the notice was added by BVR 24 June 2022, art. 42, from 26 November 2022; the hand-pump date of the third paragraph comes from BVR 21 June 2024, art. 48, 3°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "unrelated preceding article"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY",
+          "note": "BVR 21 June 2024 art. 48 (amending art. 6.9.1.1 from 6 October 2024): removal of the hand-pump exclusion and new third paragraph"
+        },
+        {
+          "passageId": "p-9c2b3c3c1e239225485be56a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "BVR 24 June 2022 art. 42: second paragraph (two-day notice) added to art. 6.9.1.1 from 26 November 2022"
+        },
+        {
+          "passageId": "p-845b0f007a8dcbd78183f0e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREL art. 53/6, 7°: recognised drilling company reports the start of all drilling works beforehand via the DOV web application"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "bdf3d02552d86086a0fe4de22bcd21fec783eac8caa78e66530ccb249e08254b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings, groundwater extractions and their decommissioning in Flanders are routinely carried out or commissioned by construction companies (site wells, drilling, dewatering), so chapter 6.9 can apply to them.",
+        "blind": true
+      },
+      "notes": "Two-day notice and the hand-pump start date of 1 July 2025 match the text and BVR 21 June 2024 art. 48, 3°. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-7847ef87-f2cf-4973-8d3e-e93fdcff7419",
+      "inputSha256": "ba2386ea837de356fd1ae45877a15bb3516148ed150fabaf0fa627c82aed01fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "shooting-range rules, unrelated"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "artificial recharge sampling, unrelated"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "ba2386ea837de356fd1ae45877a15bb3516148ed150fabaf0fa627c82aed01fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings for cathodic protection of gas pipelines are civil-engineering works that a construction or drilling contractor in Flanders may carry out; chapter 5 of annex 5.53.1 binds through the referring articles.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 chapter 5 point 5, drilling-sludge sentence verified word for word; binding route through art. 5.55.1.2 and 6.9.1.1 verified. VLAREM II annex 5.53.1 chapters 3-5 were inserted by BVR 16 May 2014 art. 568 from 4 October 2014 (amendment note in p-8d5af81093c30c63f5356ff6); consolidated version from 1 October 2019 read. The soil legislation on sludge processing is not named by the annex and stays unknown, as the record says. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-9cec48f0-90ab-4de2-95bb-ee442d9d3448",
+      "inputSha256": "4e177446f728750f400f2fb3b3f855dee8a8c6ee76df0cbb29ba2bd029d93396",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "shooting-range rules, unrelated"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "artificial recharge sampling, unrelated"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "4e177446f728750f400f2fb3b3f855dee8a8c6ee76df0cbb29ba2bd029d93396",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings for cathodic protection of gas pipelines are civil-engineering works that a construction or drilling contractor in Flanders may carry out; chapter 5 of annex 5.53.1 binds through the referring articles.",
+        "blind": true
+      },
+      "notes": "Annex 5.53.1 chapter 5 point 2 (swelling-clay seal between aquifers, fine swelling clay) verified word for word; binding route through art. 5.55.1.2 and 6.9.1.1 verified. VLAREM II annex 5.53.1 chapters 3-5 were inserted by BVR 16 May 2014 art. 568 from 4 October 2014 (amendment note in p-8d5af81093c30c63f5356ff6); consolidated version from 1 October 2019 read. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c13acc08-3737-4e12-88ab-5babd6f4b188",
+      "inputSha256": "a1cb9c0f473aa92c969cdc689f731190679bcb97bfd3ebae89de9249c7ce29b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusion is left unknown although VLAREL is archived (flemish-vlarel-2010). Art. 6, first paragraph, 7°, a), in all three archived versions (from 1 January 2026, from 11 December 2026 and from 1 January 2027), excludes from the drilling-company disciplines the borings carried out under the Soil Decree and its implementing decrees, foundation borings, drainages, hand borings and horizontal borings insofar as they are not subject to a permit. For a construction company this exclusion (foundation borings, drainage, hand borings) decides whether a recognised driller is needed, so the exception is materially incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Quote VLAREL art. 6, first paragraph, 7°, a) (flemish-vlarel-2010, current version from 11 December 2026 and the identical version from 1 January 2027) in the exception: excluded are borings under the Soil Decree and its implementing decrees, foundation borings, drainages, hand borings and horizontal borings, insofar as they are not subject to a permit; list the disciplines 1) to 5) only as context and drop the limitation that VLAREL was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Until 5 October 2024 the sentence read '..., met uitzondering van grondwaterwinningen voor handpompen, mag vanaf 1 januari 2015 ...'; BVR 21 June 2024 art. 48, 1° and 2° removed the hand-pump exclusion and reworded the activities from 6 October 2024. 'From 1 January 2015' therefore does not hold for hand-pump extractions or for the reworded activities before 6 October 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that hand-pump groundwater extractions are covered only from 6 October 2024 and that the activity wording dates from that version (BVR 21 June 2024, art. 48).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "unrelated preceding article"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY",
+          "note": "BVR 21 June 2024 art. 48 (amending art. 6.9.1.1 from 6 October 2024): removal of the hand-pump exclusion and new third paragraph"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREL art. 6, 7°, a), version 2026-01-01 to 2026-12-10"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREL art. 6, 7°, a), version 2026-12-11 to 2026-12-31 (same wording as from 2027-01-01, text line 4984)"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "attestation": {
+        "propositionSha256": "a1cb9c0f473aa92c969cdc689f731190679bcb97bfd3ebae89de9249c7ce29b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings, groundwater extractions and their decommissioning in Flanders are routinely carried out or commissioned by construction companies (site wells, drilling, dewatering), so chapter 6.9 can apply to them.",
+        "blind": true
+      },
+      "notes": "Wording and scope verified; the recognised-driller exclusion is resolvable from archived VLAREL art. 6, 7°, a) and must be stated. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-f3b7f14d-8e9e-48d5-a0ea-5a977ba03e2e",
+      "inputSha256": "0b56cf62ea856844625f3801e96414262573b3e4194d7b46e3a7693a404bdc45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 6 holds two sentences with different structure: the operator keeps the drilling report, and (second paragraph, passive, no actor or recipient) the report is delivered digitally in the DOV format, deemed met only for validated data. The digital delivery is an independently amendable consequence; the comparable chapter 4 records keep the DOV delivery separate. The record neither splits it nor explains the non-split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Either split the digital DOV delivery into its own record or add a limitation explaining why it is kept with the retention duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "shooting-range rules, unrelated"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "artificial recharge sampling, unrelated"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "dewatering-water discharge rules, not this rule"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used.",
+        "DOV guidelines on dov.vlaanderen.be: not archived (non-binding format guidance)."
+      ],
+      "attestation": {
+        "propositionSha256": "0b56cf62ea856844625f3801e96414262573b3e4194d7b46e3a7693a404bdc45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Borings for cathodic protection of gas pipelines are civil-engineering works that a construction or drilling contractor in Flanders may carry out; chapter 5 of annex 5.53.1 binds through the referring articles.",
+        "blind": true
+      },
+      "notes": "Wording verified; actor (exploitant keeps the report) correct; VLAREM II annex 5.53.1 chapters 3-5 were inserted by BVR 16 May 2014 art. 568 from 4 October 2014 (amendment note in p-8d5af81093c30c63f5356ff6); consolidated version from 1 October 2019 read. DOV guidelines not consulted, as stated. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind final review of improved and split records; review and secondOpinions fields, results and run logs were not read. Split originals attested non-blind."
+}

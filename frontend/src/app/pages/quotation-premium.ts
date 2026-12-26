@@ -5,6 +5,7 @@ import {
   choiceText,
   isChoice,
   isDecimal,
+  quotedGapTexts,
   readPremiumValue,
   shownPremiumValue,
 } from './premium-content';
@@ -127,6 +128,10 @@ export function readTypedPremium(
           <p class="small" role="alert">
             {{ i18n.t('premium.badNumber', { field: i18n.t(fieldKey(field)) }) }}
           </p>
+        } @else {
+          @for (gap of gaps(); track gap) {
+            <p class="small" data-premium-gap>{{ gap }}</p>
+          }
         }
       }
     </details>
@@ -135,6 +140,8 @@ export function readTypedPremium(
 export class QuotationPremium {
   readonly premium = input.required<TypedPremium | null>();
   readonly index = input.required<number>();
+  /** Whether the line is billed in square metres: its quantity is then the area. */
+  readonly squareMetres = input.required<boolean>();
   readonly changed = output<TypedPremium | null>();
   protected readonly i18n = inject(I18n);
   protected readonly kinds: readonly PremiumKind[] = [...FLEMISH_KINDS, 'brussels'];
@@ -145,6 +152,13 @@ export class QuotationPremium {
   protected readonly unreadable = computed(() => {
     const read = readTypedPremium(this.premium());
     return 'unreadable' in read ? read.unreadable : null;
+  });
+  /** Advice for the office; saving never waits for it. */
+  protected readonly gaps = computed(() => {
+    const read = readTypedPremium(this.premium());
+    return 'line' in read && read.line !== null
+      ? quotedGapTexts(this.i18n, read.line, this.squareMetres())
+      : [];
   });
 
   protected id(name: string): string {

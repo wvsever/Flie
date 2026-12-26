@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9681e6677625aba0efce4e79",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-6",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3baa587acf92cf7eb3bbe6f5bdfe5b3997bc1bdf",
+  "startedAt": "2026-12-25T19:07:17Z",
+  "completedAt": "2026-12-25T19:07:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "sourceSha256": "2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    }
+  ],
+  "assigned": ["lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c"],
+  "items": [
+    {
+      "propositionId": "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+      "inputSha256": "a61d5e3223bf0d313dd16029b45df2776142bbe5e700659ae5408098ee0edd9c",
+      "outputSha256": "d36db45d03386d6c779029014893dfd81e170c057c51913e37a95a3b09bbb284",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "[Opus run-opus-round8-20261225-h f1] The claim attaches the criminal fine (EUR 100 to 1,000) and the administrative fine (EUR 50 to 500) to any \"wilful failure to notify in writing\". The record states three notification duties: the employer (art. 9, § 1), the new Blue Card employer (§ 2) and the new seasonal employer (§ 3). Flemish art. 12, § 1, second paragraph, of the Act and art. 13/2, § 2, second paragraph, of the supervision decree punish only the employer, its agent or appointee who ends the contract or makes a significant change to the working conditions and wilfully fails to notify that. Neither text covers a new employer that does not notify a new contract, nor an ending by the worker. The record so states a criminal penalty for duties and an actor that the cited texts do not cover.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e5", "e7"],
+          "proposedCorrection": "Employer (or its agent or appointee) that itself ends the contract or makes a significant change to the working conditions and wilfully fails to notify this in writing: criminal fine EUR 100 to 1,000 (Act, Flemish art. 12, § 1, second paragraph) or administrative fine EUR 50 to 500 (social supervision decree, art. 13/2, § 2, as amended in 2023). The criminal fine is multiplied by the number of foreign nationals concerned. These two provisions do not mention the notification by a new Blue Card or seasonal employer; no penalty for that was established here.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The penalties limited to the employer that itself ends the contract or changes the conditions; the title now also names the duty of a new Blue Card or seasonal employer.",
+          "resolutionEvidence": [
+            "p-f8209e11dcc5c0bf61669fc8",
+            "p-6705674aeb4e0e01a4d70d51",
+            "p-31c4045317260ea7bea39ebc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round8-20261225-h f2] The record joins three duties with different actors and triggers (art. 9, §§ 1, 2 and 3), while the title names only the first. For a seasonal permit the text also says \"onmiddellijk\" (immediately) beside the 15 calendar days, which the timing claim leaves out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the new Blue Card and seasonal employer duties (§§ 2 and 3) to their own record, or name them in the title; for the seasonal permit write \"immediately, and at the latest within 15 calendar days\".",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The penalties limited to the employer that itself ends the contract or changes the conditions; the title now also names the duty of a new Blue Card or seasonal employer.",
+          "resolutionEvidence": [
+            "p-f8209e11dcc5c0bf61669fc8",
+            "p-6705674aeb4e0e01a4d70d51",
+            "p-31c4045317260ea7bea39ebc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8209e11dcc5c0bf61669fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6705674aeb4e0e01a4d70d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c4045317260ea7bea39ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}

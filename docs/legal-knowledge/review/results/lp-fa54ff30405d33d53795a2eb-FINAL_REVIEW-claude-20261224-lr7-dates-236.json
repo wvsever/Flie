@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fa54ff30405d33d53795a2eb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-236"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:00:55Z",
+  "completedAt": "2026-12-25T20:12:31Z",
+  "assigned": [
+    "lk-802f18eb-caa4-450d-919f-5556e628aee2",
+    "lk-80cdabf4-f7fd-468a-80d4-d51bf520a30c",
+    "lk-8a116a87-9a88-40e2-8997-d4c5ac4a9c14",
+    "lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a",
+    "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+    "lk-a5b2d425-3c9a-4450-bd4c-fbafb8d51c28",
+    "lk-ad4420b8-574e-4971-a757-7416c9e62d11",
+    "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+    "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+    "lk-b772fc98-4d80-44da-80a6-1593c897dabc",
+    "lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437",
+    "lk-cceb7b8a-6c00-4faa-a499-561843c0c13e",
+    "lk-e17396d5-a6f0-44fa-8238-f3a9174af54b",
+    "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-802f18eb-caa4-450d-919f-5556e628aee2",
+      "inputSha256": "ee3e43040439238f0e5b0962408988134c4a1790bb56a6ca0ca7782717644c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The transitional note omits art. 387, second paragraph, of the decree of 25 April 2014 (archived): suspension and revocation procedures started before 23 February 2017 under the decree of 28 June 1985 continue under the old rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add this transitional rule beside art. 397, §§ 2 to 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The future version of art. 92 without text is a repeal: art. 158 of the Flemish decree of 17 May 2024 on the modular environmental permit repeals it from a date that the Flemish Government still has to set (read in the open-data service of the Codex Vlaanderen).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that art. 92 has a repeal enacted, with a date still to be set.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a18d6d13d01672b3aead957f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e49e2fdd7189641472349cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6561b7c92b9a03e699f2d70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e256c483881efc18fcf677f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa2d95477bbc858edeb0161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc569bcb54a1e445965f012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b92e0b1fcd183b54212b75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516d783deee75cd5865ea7a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d2c2f27dca92e43d4f91c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f5632c1a861164362d93bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad986d151cb9ef15f2fa0c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38d8c4cb6ea122069933fd04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e281d1a6d727723bcb420742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b9d63d4dc931c6199251d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8f8f533b4e45a3610d7337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date right: art. 798 of the government decree sets 23 February 2017 with no exception for art. 134, and the article has one version since then. The art. 397 transitional text is accurate. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "ee3e43040439238f0e5b0962408988134c4a1790bb56a6ca0ca7782717644c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that holds the permit for, or operates, a classified installation can receive this notice; the procedural duties lie with the competent authority.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-80cdabf4-f7fd-468a-80d4-d51bf520a30c",
+      "inputSha256": "c9fb32c2f6e7cb6b0964b8289d41240e17e03eb61303880dec1643a10697e15e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record leaves open which ordinance the reference points to. Art. 91, 1° of the archived ordinance of 3 May 2018 repealed the ordinance of 3 July 2008 except for some parts, from 1 October 2019 (art. 95 and its commencement). In the 2018 ordinance the public road is defined in art. 2, 17°, and 18° is another term, so the number cannot simply be carried over.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the repeal and the different numbering; keep the conclusion on how to read the reference unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ce398cca557a3ad03f919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38a13eac793df7410662e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5c30a57414b56fb17ec0c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef4e3aaf5dac8e7bcb89e513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775cd43928b02bd6784b2f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels decree of 24 October 2024 (amending act, with any transitional rules): ejustice.just.fgov.be answered with a bot check, so not read",
+        "Brussels ordinance of 3 July 2008, art. 2, 18°: not archived, not read"
+      ],
+      "notes": "Start date right on the Justel marker [5 of point 48°; art. 4.9.11, which uses the term, has the same start. The decree of 17 September 2026 amends only arts. 3.8.7 and 3.8.10 to 3.8.12.",
+      "attestation": {
+        "propositionSha256": "c9fb32c2f6e7cb6b0964b8289d41240e17e03eb61303880dec1643a10697e15e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines a term used in Brudalex rules on materials used in or removed from public roads, which concern contractors in Brussels.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8a116a87-9a88-40e2-8997-d4c5ac4a9c14",
+      "inputSha256": "0a93c0aa875782c4d47e4b8f5b1c6944e4dbb16625ad4e0497936e21f5d27107",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a2e7fa2aa5f433ebaf1fb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca6741de7b2dc0a7d3051966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c9450ba5ae30e8738b31cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d9e86878415bba510a5fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1a2f46379a759d088828411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01cdc3d107c34c789cc2b25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3594c8cb4a14c7f43efe15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b26c3a592de07cdcba0d3b39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4119e9fadc417568799206d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81d1286b37e8c28ecd294661",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date right. Art. 43 of the decree of 21 June 2024 is not in the list of deferred articles of art. 65. Earlier versions of § 2 named the same agents but not the power of the VMM to publish others, so 6 October 2024 is the start of this wording; § 3 is older. Scope checked in art. 5.55.2.1 (rubric 55.1). Not blind: the limitations mention an earlier review by Fable. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "0a93c0aa875782c4d47e4b8f5b1c6944e4dbb16625ad4e0497936e21f5d27107",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns drilling and operating closed borehole thermal storage, work done by drilling and installation contractors.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a",
+      "inputSha256": "6298de6922491c11ceacf5e3f9ad01ce6b719a063c073215679598cc37c04241",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f6a434e3a851ccb4f8290c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3c68a06d6e9aa2c15e8245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d46b0b6145524409905c326a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date right: the article was inserted by art. 13 of the decree of 21 March 2008, published on 5 May 2008, in force on the tenth day after publication (15 May 2008); it is not among the exceptions, and it has had one version. Scope read in art. 2.3.7.1.1. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "6298de6922491c11ceacf5e3f9ad01ce6b719a063c073215679598cc37c04241",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of the authority on designated bathing waters; no duty for a construction employer or worker.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+      "inputSha256": "c17b4a4c046b1a479f43cb684e63979f47f11db466e3505586042d77b11f7b1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary; the record says so itself. The point has had the same words since art. 568 of the decree of 16 May 2014 added chapter 4 from 4 October 2014. Arts. 5.55.1.2 and 6.9.1.1 already bound borings to annex 5.53.1 then; arts. 42 and 48 of the decree of 21 June 2024 changed only the sentence on the recognised driller and the exception for hand pumps, which this record does not depend on. The rule of today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2014-10-04 and cite art. 568, with the older versions of arts. 5.55.1.2 and 6.9.1.1 as support.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-741e4bcf6f739506edc53020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1a2f46379a759d088828411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Point 6 read in full in the annex and in art. 568 of the decree of 16 May 2014. The date is late, not early, and the 2019 version did not change the wording. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "c17b4a4c046b1a479f43cb684e63979f47f11db466e3505586042d77b11f7b1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors that carry out geotechnical borings for ground-stability investigation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a5b2d425-3c9a-4450-bd4c-fbafb8d51c28",
+      "inputSha256": "91f3bdab0a0d76319b81be847f6a15edf51e4941271c73be69f96dade9154ad8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b2d4253c9ab4500d4cfbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-445476e6c7e0245af94c2e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff836986424a43bc595a4f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date right: the article was inserted by art. 2 of the decree of 19 November 2010 and has had one version, from 23 January 2011. Scope read in art. 2.14.1.1; the note describes it correctly. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "91f3bdab0a0d76319b81be847f6a15edf51e4941271c73be69f96dade9154ad8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Task of the Flemish minister on a measurement procedure for transmitting antennas; no duty for a construction employer.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ad4420b8-574e-4971-a757-7416c9e62d11",
+      "inputSha256": "519f7e447b2a2a85634eed9e0abb02388223a5554d032badcad4f3ad93a26334",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date right for this wording: art. 57 of the decree of 19 September 2008 replaced the article from 1 March 2009. The version from 1 April 2004 named rubric 2.2.3, b), 1°, so the present reference to d) starts in 2009. Rubric 2.2.3, d) (storage and pre-treatment of cuttings) checked in the archived classification list. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "519f7e447b2a2a85634eed9e0abb02388223a5554d032badcad4f3ad93a26334",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Scope rule for operators of a classified facility that stores or pre-treats verge cuttings; it reaches a construction company only if it runs such a facility.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b04fef4f-f70a-4ce9-b617-947f75d47a9f",
+      "inputSha256": "0bb8043a3f21c8b7e9a987842ea73d07764739bae3fb418c7b05d1f89d5aae8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary. Art. 120 of the decree of 24 October 2025, in force on 1 December 2025, changed only second paragraph, 6° and 6°/1, which the record does not state. The versions of 2020 and 2022 otherwise repealed or added points that it does not state either. The parts stated here have applied since 1 January 2020, when art. 31 of the decree of 24 May 2019 added third paragraph, 4°. The rule of today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2020-01-01, or say in the note that the date is later than necessary and why.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4ae9971ef48fb225f0c9888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-860da2b5703d0d37a7f32299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e47b445e92103a209ba90d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd52e77b1a47c3c4c993261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The date is safe but late. The amending decree of 24 October 2025 (arts. 120, 158 § 1 and 160) is not archived; I read it in the open-data service of the Codex Vlaanderen. Under art. 158, § 1 the change applies to applications filed from 1 December 2025. Not blind: the limitations mention an earlier review by Fable.",
+      "attestation": {
+        "propositionSha256": "0bb8043a3f21c8b7e9a987842ea73d07764739bae3fb418c7b05d1f89d5aae8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors apply for permits for works, demolition and classified installations and receive the decision under this article; the duty lies with the authority.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b1e36ba8-b287-4a03-b3e9-3d3fab43f93b",
+      "inputSha256": "6e962b0b59501a33b7d0babe1900ead34b7610629b09ad1b45f4db71ec903b41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary; the record says so itself. The point has had the same words since art. 568 of the decree of 16 May 2014 added chapter 4 from 4 October 2014. Arts. 5.55.1.2 and 6.9.1.1 already bound borings to annex 5.53.1 then; arts. 42 and 48 of the decree of 21 June 2024 changed only the sentence on the recognised driller and the exception for hand pumps, which this record does not depend on. The rule of today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2014-10-04 and cite art. 568, with the older versions of arts. 5.55.1.2 and 6.9.1.1 as support.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-741e4bcf6f739506edc53020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1a2f46379a759d088828411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Point 2 read in full in the annex and in art. 568 of the decree of 16 May 2014. The date is late, not early, and the 2019 version did not change the wording. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "6e962b0b59501a33b7d0babe1900ead34b7610629b09ad1b45f4db71ec903b41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors that carry out geotechnical borings for ground-stability investigation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b772fc98-4d80-44da-80a6-1593c897dabc",
+      "inputSha256": "a3819bf88bbe8f4c06d748d1e8c23d024bfc25ddef6f9f57da395ae46459550f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says that the scope of the earlier heading is not archived. Art. 48, 1° of the archived decree of 3 May 2019 shows it: only the word \"bepaalde\" (certain) was deleted before \"ongevaarlijke vaste afvalstoffen\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the earlier heading covered certain non-hazardous solid waste and cite art. 48, 1°.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12bff5a63d0fd68cf8154a56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06108d05439a19ec28b4557b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0526ab84272b6643dc045a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70fa94df61a7cdb3035a659b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ab1df428daa155fede2989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff0b4b248f93a418db81c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c60b58c7f8ff4d308ac922a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51a6fd85118adc36bc342b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcfda59c925d6ffcb10606f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date defensible: the record states the heading that fixes the establishments covered, and art. 306 of the decree of 3 May 2019 sets 1 October 2019 for it. The article itself has read the same since 1 August 2006, as the title says. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "a3819bf88bbe8f4c06d748d1e8c23d024bfc25ddef6f9f57da395ae46459550f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor only where it operates an establishment that stores or treats non-hazardous solid waste with bonded asbestos.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437",
+      "inputSha256": "d3ae2715b037a6ebb4d7d0f157244b2ddde26d97fc42925bc3a5daf137d238aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The transitional note omits art. 387, second paragraph, of the decree of 25 April 2014 (archived): suspension and revocation procedures started before 23 February 2017 under the decree of 28 June 1985 continue under the old rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add this transitional rule beside art. 397, §§ 2 to 4.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The archive lists a future version of art. 93 of the decree of 25 April 2014 without text and without a real start date. The note does not mention it, although the companion record does so for art. 92.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the future version of art. 93.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 93, third and fourth paragraphs, of the decree of 25 April 2014 is not mentioned: the Government decides within 120 days; without a decision in time the appeal is deemed granted and the contested decision lapses. This matters to the holder who appeals.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or a link for this consequence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fa2d95477bbc858edeb0161",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc569bcb54a1e445965f012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f23ea3a9853dc35f18ea663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f919ad534ef7c1f2d75367",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48a748deb9f364fe44d4f57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b29784a2079ea17dd06c4703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54633c5e41619ccf46c035d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8671cdd393691dcf5bedd2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516d783deee75cd5865ea7a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d2c2f27dca92e43d4f91c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f5632c1a861164362d93bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad986d151cb9ef15f2fa0c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38d8c4cb6ea122069933fd04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-508718e4e83049cacb0e6dc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-325112b553e1bf1a69d0aaed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8f8f533b4e45a3610d7337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62c3ff1f37a2288a7c3088a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date right as the latest start of the stated parts: art. 162/4 starts on 1 June 2017, art. 135 on 23 February 2017. The note explains this. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "d3ae2715b037a6ebb4d7d0f157244b2ddde26d97fc42925bc3a5daf137d238aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that holds the permit for, or operates, a classified installation can lodge this appeal.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-802f18eb-caa4-450d-919f-5556e628aee2": "ee3e43040439238f0e5b0962408988134c4a1790bb56a6ca0ca7782717644c7f"
+      }
+    },
+    {
+      "propositionId": "lk-cceb7b8a-6c00-4faa-a499-561843c0c13e",
+      "inputSha256": "53f588fec90d0fc00bdc96cac8f85c713100d126cbdb80f01b7994875caf688e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary; the record says so itself. Rubric 55.1 has had the quoted text since 8 April 2025 (art. 55, 19° of the decree of 21 June 2024 with the ministerial decree of 30 September 2024), and the duty has applied since art. 568 of the decree of 16 May 2014 added chapter 4 from 4 October 2014. The start of 3 November 2026 comes from changes to other rubrics.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use the start of the duty, 2014-10-04, and treat the rubric as context.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "\"No end date in the archived text\" is not accurate for e6: that version of the rubric list ends on 25 September 2027. The archived version from 26 September 2027 has the same rubric 55.1, so OPEN_ENDED stays fair.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the end of that version and that rubric 55.1 is unchanged in the next one.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c887dee5735b115249c84479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-741e4bcf6f739506edc53020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8918b0477220c437d33bb508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1a2f46379a759d088828411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The date is late, not early, and has already passed, so the rule of today is not hidden. Rubric 55.1 compared between the archived versions from 3 November 2026 and 26 September 2027: identical. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "53f588fec90d0fc00bdc96cac8f85c713100d126cbdb80f01b7994875caf688e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors that carry out geotechnical borings for ground-stability investigation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e17396d5-a6f0-44fa-8238-f3a9174af54b",
+      "inputSha256": "e0dfb00e7290371617ab00711e113ac81a5713091044c766d0c0f7a2590fcebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ce398cca557a3ad03f919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38a13eac793df7410662e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5c30a57414b56fb17ec0c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef5ecd1f1d70991cfc21d3e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels decree of 24 October 2024 (amending act, with any transitional rules): ejustice.just.fgov.be answered with a bot check, so not read"
+      ],
+      "notes": "Start date right on the Justel marker [5 of point 50°. The note is right that art. 4.8.7 starts on 13 August 2027; art. 4.9.2 already uses the term from 1 August 2025.",
+      "attestation": {
+        "propositionSha256": "e0dfb00e7290371617ab00711e113ac81a5713091044c766d0c0f7a2590fcebe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines a term used in Brudalex rules on batches of waste and materials, which concern contractors in Brussels.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e7c36bd7-a464-4495-84d0-b7f399a96cdd",
+      "inputSha256": "7320a24dbe25d47a6aa2efde91384704b7c5fa14471f58909bab32767ca6f0c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary; the record says so itself. The point has had the same words since art. 568 of the decree of 16 May 2014 added chapter 4 from 4 October 2014. Arts. 5.55.1.2 and 6.9.1.1 already bound borings to annex 5.53.1 then; arts. 42 and 48 of the decree of 21 June 2024 changed only the sentence on the recognised driller and the exception for hand pumps, which this record does not depend on. The rule of today is not hidden.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2014-10-04 and cite art. 568, with the older versions of arts. 5.55.1.2 and 6.9.1.1 as support.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-741e4bcf6f739506edc53020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1a2f46379a759d088828411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Point 4 read in full in the annex and in art. 568 of the decree of 16 May 2014. The date is late, not early, and the 2019 version did not change the wording. Amendment history compared in the open-data service of the Codex Vlaanderen.",
+      "attestation": {
+        "propositionSha256": "7320a24dbe25d47a6aa2efde91384704b7c5fa14471f58909bab32767ca6f0c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors that carry out geotechnical borings for ground-stability investigation.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.6,
+      "detail": "run by the remote factory executor at 672642ae5213b4dbbc75035688e2925921de6d76"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.5,
+      "detail": "run by the remote factory executor at 672642ae5213b4dbbc75035688e2925921de6d76"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "sourceSha256": "74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ]
+}

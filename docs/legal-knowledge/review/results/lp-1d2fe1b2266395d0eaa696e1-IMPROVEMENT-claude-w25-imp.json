@@ -1,0 +1,741 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1d2fe1b2266395d0eaa696e1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1458f87a8f74cd70e53520dfa0a3565735d1429",
+  "startedAt": "2026-12-25T10:49:00Z",
+  "completedAt": "2026-12-25T11:09:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "sourceSha256": "3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c"
+    },
+    {
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "sourceSha256": "1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c"
+    }
+  ],
+  "assigned": [
+    "lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a",
+    "lk-265f9eb8-5c76-463d-8f18-062a17e04d8c",
+    "lk-48846062-50a7-4786-b4e2-0b5c0cdfe30e",
+    "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+    "lk-6daa3bbe-c924-4b9d-a4bc-a60324da2c54",
+    "lk-766bc02f-0305-4a79-92e1-9460925d1c16"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a",
+      "inputSha256": "ae3bfe1b412774c40f9a88c4d43ecbece3661887ad36c1a40f9e10b73cb1f68d",
+      "outputSha256": "cf14f4f965035a07d3e7bc4c12491aa314f60e2b9ea8f9819a270fcae125428d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f1] The record combines several independently amendable rules of art. 6 that were in fact amended separately: eligibility and the yearly cap of 8/24 passes per number plate (§§ 1-2, cap amended by the decree of 30 June 2022, art. 4), the duty to buy before entry with conditional late purchase up to the fifth day and on-the-spot regularisation (§ 3, second paragraph, inserted by the decree of 14 March 2024, art. 4, in force 26 March 2024; the same rule is already stated from the amending decree in lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2), the fee amounts and online/electronic payment (§ 4, amended 2022), and non-refundability (§ 5). Each has its own trigger and consequence.",
+          "evidenceIds": ["e3", "e5", "e7", "e11", "e13", "e15"],
+          "proposedCorrection": "Keep this record as SPLIT history and create atomic successors: (1) day-pass definition, validity window and yearly cap per number plate (art. 1, 18°, art. 6 §§ 1-3 first paragraph); (2) purchase before entry, conditional late purchase up to the fifth day and on-the-spot regularisation (relate to or merge with lk-cae88e0b); (3) fee of 20/50/35 EUR, online purchase only and electronic payment (§ 4); (4) purchase unconditional, non-refundable and validity date unchangeable (§ 5). Keep the 1 October 2018 start of art. 6 and the 9 July 2026 consolidation caveat in each.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 6 holds rules with different triggers and amending acts (§ 2 and § 4 marked [2 … ]2, decree of 30 June 2022 in force 11 July 2022; § 3, second paragraph, marked [3 … ]3). Split into lk-fb3fb308-4736-4574-9e61-cdf10a6faad0, lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8, lk-563f7a9f-9df8-4dba-964e-b623db4183f5, lk-0095941f-cbac-4598-963b-b17edfa3687c: definition, eligibility and validity; yearly maximum; online purchase, application data, fee and electronic payment; no refund. The purchase deadline of § 3, second paragraph, gets no successor because the ACTIVE unassigned record lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2 already states it; each successor names that record.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a", "p-f2fc9059583bcdf96a96d108"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f2] The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: every successor cites one archived copy (brussels-lez-decree-2018-consolidated-2026-11) once per quotation and says so; no duplicated evidence entries. The original keeps its text as SPLIT history.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a", "p-d38834dddedde8f7220c418e"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f1] The record joins at least five independently amendable rules of art. 6 with different triggers and amending acts: eligibility of all motor vehicles (§ 1), the yearly cap of 8/24 passes (§ 2, amended 2022), the application data (§ 2), the purchase timing with late purchase by the fifth day and on-the-spot regularisation (§ 3, inserted 2024), the fee per category paid electronically (§ 4, amended 2022) and the no-refund rule (§ 5).",
+          "evidenceIds": ["e5", "e7", "e11", "e13", "e15"],
+          "proposedCorrection": "Split into atomic successors: (a) day pass definition, validity and eligibility (arts. 1, 18° and 6 §§ 1 and 3); (b) yearly cap per number plate (§ 2); (c) purchase before entry, late purchase by the fifth day if impossible beforehand, on-the-spot regularisation (§ 3, second paragraph) - link to or merge with lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2, which states the same rule from the 2024 amending decree; (d) fee by category, online only, electronic payment (§ 4); (e) purchase unconditional and non-refundable, date unchangeable (§ 5). Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 6 holds rules with different triggers and amending acts (§ 2 and § 4 marked [2 … ]2, decree of 30 June 2022 in force 11 July 2022; § 3, second paragraph, marked [3 … ]3). Split into lk-fb3fb308-4736-4574-9e61-cdf10a6faad0, lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8, lk-563f7a9f-9df8-4dba-964e-b623db4183f5, lk-0095941f-cbac-4598-963b-b17edfa3687c: definition, eligibility and validity; yearly maximum; online purchase, application data, fee and electronic payment; no refund. The purchase deadline of § 3, second paragraph, gets no successor because the ACTIVE unassigned record lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2 already states it; each successor names that record.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a", "p-f2fc9059583bcdf96a96d108"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f2] The first limitation and the timing entry still say two archived copies are quoted, but after the evidence repair every quotation cites brussels-lez-decree-2018-consolidated-2026-11 only; e1/e2 and each later pair are identical duplicates.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Reword to name the one cited copy and drop duplicate evidence entries.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors cite only brussels-lez-decree-2018-consolidated-2026-11, each quotation once, and their limitation names that one copy.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a", "p-d38834dddedde8f7220c418e"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f3] Art. 6 § 1 says all motor vehicles qualify for a day pass; the actor text narrows it to vehicles 'that do not otherwise meet the access criteria', which is the practical use case, not the legal condition.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that any motor vehicle qualifies (§ 1) and put the practical use case in a limitation.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 6 § 1 reads 'Alle motorvoertuigen komen in aanmerking voor een LEZ-dagpas'. The successor lk-fb3fb308-4736-4574-9e61-cdf10a6faad0 states that every motor vehicle qualifies and puts the practical use case in a limitation marked as an inference.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-b10d8115 f1] The words \"that does not otherwise meet the access criteria\" are not in the text: under art. 6 § 1 all motor vehicles qualify for a day pass. In practice only vehicles without access need one, but that is an inference.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write \"Driver or keeper of any motor vehicle\" and leave the practical remark to the limitations.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 6 § 1 reads 'Alle motorvoertuigen komen in aanmerking voor een LEZ-dagpas'. The successor lk-fb3fb308-4736-4574-9e61-cdf10a6faad0 states that every motor vehicle qualifies and puts the practical use case in a limitation marked as an inference.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a"]
+        },
+        {
+          "id": "f7",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-b10d8115 f2] The validity, the yearly maximum, the time of purchase and the price of the day pass are in one record. They describe one permission and its terms, so this is not raised as a reason to split.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "Not followed: the other two reviewers raised a MAJOR atomicity finding and the text supports it (separate paragraphs with separate amendment marks); the record was split.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-b10d8115 f3] Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: each successor keeps one quotation per passage text, numbered afresh, and names the one archived copy.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a", "p-d38834dddedde8f7220c418e"]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-b10d8115 f4] The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded: the successors state the commencement and amendment dates as timing claims quoted from the Justel marks (art. 6 from 1 October 2018; § 2 and § 4 wording from 11 July 2022); no structured legalValidity was added.",
+          "resolutionEvidence": ["p-8aa4990fe358c97d792fb51a"]
+        },
+        {
+          "id": "f10",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-b10d8115 f5] The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: every successor now states that the decree of 17 September 2026 (archived) amends the LEZ decree only in its chapter 21, arts. 29-30 (art. 1, 2° name of Brussel Fiscaliteit; art. 7), in force on the date the minister sets or at the latest 1 January 2027, and does not amend art. 6.",
+          "resolutionEvidence": [
+            "p-c3c607b823e188b555f77704",
+            "p-f678d05191f5f7381ef98ead",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-fb3fb308-4736-4574-9e61-cdf10a6faad0",
+        "lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8",
+        "lk-563f7a9f-9df8-4dba-964e-b623db4183f5",
+        "lk-0095941f-cbac-4598-963b-b17edfa3687c"
+      ],
+      "passages": [
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a32375f48ff0e21d6e0137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the decree of 25 January 2018 after 9 July 2026 other than chapter 21 of the decree of 17 September 2026: not checked (no later consolidation archived)."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-fb3fb308-4736-4574-9e61-cdf10a6faad0, lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8, lk-563f7a9f-9df8-4dba-964e-b623db4183f5, lk-0095941f-cbac-4598-963b-b17edfa3687c; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-265f9eb8-5c76-463d-8f18-062a17e04d8c",
+      "inputSha256": "0c94be2231e423c93bb41b5225c11fd7c0e041f50dec0466a506d65b523796f1",
+      "outputSha256": "37f59ecdd2271900c5c64900b7e1b5a91d8fc30aecd50aabf0bb212e554618e7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f1] Art. 3.4.1/1 contains distinct offences with distinct triggers, actors and amounts, and the record bundles them all: the 350-euro fine for any breach of arts. 3.2.16-3.2.27 (§ 1), the government power to set tolerance periods (§ 2) and transition periods (§ 3), the duty of persons owing payment to give information within a month or immediately at a roadside check with 25-euro fines for refusal, inaccurate, incomplete or late information (§ 4, first and second paragraphs), the 25-euro fine for inaccurate or incomplete registration information (§ 4, third paragraph), and the 150-euro fine for failing to register outside transition periods (§ 6). Each is independently amendable.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep as SPLIT history and create successors: (1) § 1 fine of 350 euro after the transition period, with §§ 2-3 tolerance and transition periods as exceptions (relate to the decree arts. 19-20 record lk-96b6f07d); (2) § 4 information duty within one month or immediately at a roadside check and its 25-euro fines; (3) § 4 third paragraph, 25 euro for inaccurate or incomplete registration information; (4) § 6, 150 euro for failure to register outside transition periods.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 3.4.1/1 holds fines with different triggers and amounts. Split into lk-69bec9d0-b443-4634-884d-0253b70cceec, lk-69271462-dd16-4aa2-aecb-f57a742c3c29, lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc, lk-93267f66-046d-4366-bae2-63f36e7a5b34: 350-euro fine with tolerance and transition periods and the § 5 procedure; information duty with its 25-euro fines (§ 4, first and second paragraphs); 25 euro for inaccurate or incomplete registration information (§ 4, third paragraph, a different trigger, following the reviewers who separated it); 150 euro for failing to register (§ 6).",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f2] The limitation says the quotations keep U+FFFD replacement characters, but none of the current quotations contains one; the title also renders \"onjuiste of onvolledige\" as only \"inaccurate\" and omits \"incomplete\".",
+          "proposedCorrection": "Drop or correct the extraction-anomaly note and say \"inaccurate or incomplete\" in the title/quantities.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors drop the U+FFFD note (no quotation contains the character; the quoted text decodes correctly) and say 'inaccurate or incomplete' where § 4 says 'onjuiste of onvolledige'.",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f1] Art. 3.4.1/1 holds separate fine rules with different triggers and amounts: the 350-euro fine for a breach of arts. 3.2.16-3.2.27 with the government's power to set tolerance (§ 2) and transition (§ 3) periods; the 25-euro fines for refusing, inaccurate, incomplete or late information (§ 4); and the 150-euro fine for failing to register (§ 6). The record also combines a duty to provide information within a month with the fines.",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) 350-euro LEZ breach fine with the tolerance and transition-period derogations (§§ 1-3); (b) duty of the persons owing payment to provide information within a month or immediately at a roadside check, with the 25-euro fines, including inaccurate or incomplete registration data (§ 4); (c) 150-euro fine for failure to register outside transition periods (§ 6). Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 3.4.1/1 holds fines with different triggers and amounts. Split into lk-69bec9d0-b443-4634-884d-0253b70cceec, lk-69271462-dd16-4aa2-aecb-f57a742c3c29, lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc, lk-93267f66-046d-4366-bae2-63f36e7a5b34: 350-euro fine with tolerance and transition periods and the § 5 procedure; information duty with its 25-euro fines (§ 4, first and second paragraphs); 25 euro for inaccurate or incomplete registration information (§ 4, third paragraph, a different trigger, following the reviewers who separated it); 150 euro for failing to register (§ 6).",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f2] The limitation says the archived copy replaces accented letters, the degree sign and section sign by U+FFFD and that quotations keep it; the archived file is ISO-8859-1 encoded, contains no U+FFFD, and none of the quotations contains one.",
+          "proposedCorrection": "Delete the extraction-anomaly limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors drop the U+FFFD note (no quotation contains the character; the quoted text decodes correctly) and say 'inaccurate or incomplete' where § 4 says 'onjuiste of onvolledige'.",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f3] The title lists 'refusing, inaccurate or late information' but § 4 also fines incomplete information ('onjuiste of onvolledige').",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'incomplete' in the successor title.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-69271462-dd16-4aa2-aecb-f57a742c3c29 and lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc say 'inaccurate or incomplete', following 'onjuiste of onvolledige' and 'onjuiste of onvolledig informatie'.",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-b7ead29b f1] Art. 3.4.1/1 holds several rules with different triggers, amounts and actors: the 350 euro fine for every breach of arts. 3.2.16-3.2.27 after the transition period (§ 1); the government's power to set tolerance periods, which an appeal does not suspend (§ 2); the power to set transition periods with warnings instead of fines (§ 3); the duty to give requested information within a month or at once at a roadside check, with 25 euro fines for refusal, wrong or late information (§ 4, first and second paragraphs); a 25 euro fine for wrong or incomplete registration data (§ 4, third paragraph); and a 150 euro fine for failing to register outside transition periods (§ 6). The record is one 'financial' record with one actor and one action that mixes paying a fine with an information duty.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into atomic successors: (1) 350 euro fine per access breach after the transition period (§ 1); (2) tolerance periods: no fine during the period for breaches with the same vehicle, appeal does not suspend it (§ 2), linked to art. 19 of the decree of 25 January 2018 (three months from the breach for which a fine or a transition warning was imposed); (3) transition periods: warnings instead of fines (§ 3), linked to art. 20 of the decree (lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b); (4) information duty and its 25 euro fines (§ 4, paragraphs 1-2); (5) 25 euro fine for inaccurate registration data (§ 4, paragraph 3); (6) 150 euro fine for not registering (§ 6).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 3.4.1/1 holds fines with different triggers and amounts. Split into lk-69bec9d0-b443-4634-884d-0253b70cceec, lk-69271462-dd16-4aa2-aecb-f57a742c3c29, lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc, lk-93267f66-046d-4366-bae2-63f36e7a5b34: 350-euro fine with tolerance and transition periods and the § 5 procedure; information duty with its 25-euro fines (§ 4, first and second paragraphs); 25 euro for inaccurate or incomplete registration information (§ 4, third paragraph, a different trigger, following the reviewers who separated it); 150 euro for failing to register (§ 6).",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-b7ead29b f2] The limitation says the length and start of the tolerance period are set by a government decree 'not read here'. That decree is archived: art. 19 of the decree of 25 January 2018 sets the tolerance period at three months, an uninterrupted period counted from the breach for which a fine or, during an art. 20 transition, a warning was imposed.",
+          "proposedCorrection": "State art. 19 (archived, consolidated to 9 July 2026) in the tolerance successor or link the record that holds it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-69bec9d0-b443-4634-884d-0253b70cceec quotes art. 19 of the decree of 25 January 2018 (consolidated copy) as context: the tolerance period is the uninterrupted period of three months from the breach for which a fine or, during an art. 20 transition, a warning was imposed; it also points to lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b, which states arts. 19-20.",
+          "resolutionEvidence": ["p-6824bbe639d1df3c541d2474", "p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f8",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-b7ead29b f1] Art. 3.4.1/1 holds separate rules with different triggers and amounts: the 350 euro fine for a breach of arts. 3.2.16-3.2.27 (§ 1), the government's power to set tolerance periods (§ 2) and transition periods with warnings (§ 3), the duty of the persons owing payment to give information within a month or at once at a roadside check, with 25 euro fines for refusal, incorrect, incomplete or late information and incorrect registration data (§ 4), and the 150 euro fine for failing to register (§ 6). The information duty especially has its own actor, trigger and term. The corpus splits compound records of this kind (e.g. arts. 3.2.21-3.2.23).",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: (a) the 350 euro fine per breach after the transition period, with the tolerance-period and transition-period exceptions of §§ 2-3 (government-set, warnings during transition); (b) the information duty of § 4 with its one-month / immediate term and the 25 euro fines, including incorrect registration data; (c) the 150 euro fine for not registering outside transition periods (§ 6). Keep the archive-date and French-text limitations on each.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 3.4.1/1 holds fines with different triggers and amounts. Split into lk-69bec9d0-b443-4634-884d-0253b70cceec, lk-69271462-dd16-4aa2-aecb-f57a742c3c29, lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc, lk-93267f66-046d-4366-bae2-63f36e7a5b34: 350-euro fine with tolerance and transition periods and the § 5 procedure; information duty with its 25-euro fines (§ 4, first and second paragraphs); 25 euro for inaccurate or incomplete registration information (§ 4, third paragraph, a different trigger, following the reviewers who separated it); 150 euro for failing to register (§ 6).",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-b7ead29b f2] The 'extraction anomaly' limitation says the archived Code copy replaces accented letters by U+FFFD. The archived file brussels-air-climate-energy-code-2013.html is declared ISO-8859-1 and has no U+FFFD bytes; it decodes correctly (e.g. 'één', '§'). The limitation is stale after the evidence repair noted on other records from this source.",
+          "proposedCorrection": "Remove the U+FFFD limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors drop the U+FFFD note (no quotation contains the character; the quoted text decodes correctly) and say 'inaccurate or incomplete' where § 4 says 'onjuiste of onvolledige'.",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        }
+      ],
+      "successorIds": [
+        "lk-69bec9d0-b443-4634-884d-0253b70cceec",
+        "lk-69271462-dd16-4aa2-aecb-f57a742c3c29",
+        "lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc",
+        "lk-93267f66-046d-4366-bae2-63f36e7a5b34"
+      ],
+      "passages": [
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6824bbe639d1df3c541d2474",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments of COBRACE after the Justel update of 28 March 2025 and the French text: not checked; the registration obligation (who must register, when) was not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-69bec9d0-b443-4634-884d-0253b70cceec, lk-69271462-dd16-4aa2-aecb-f57a742c3c29, lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc, lk-93267f66-046d-4366-bae2-63f36e7a5b34; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-48846062-50a7-4786-b4e2-0b5c0cdfe30e",
+      "inputSha256": "55a811965aba8cb1a7984653ba4561f50925024bee8a48237c28c648ee4b4706",
+      "outputSha256": "2af76e2f9250bc0be5f3c505f56eefe44b40dd44c58ef9aa609c62978c273edc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f1] e1, e3 and e5 still cite brussels-lez-decree-2018, the copy flagged for encoding review that lost characters such as the paragraph sign, while sister records were repaired to cite brussels-lez-decree-2018-consolidated-2026-11; the quoted words themselves are identical in both copies.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Re-point e1, e3 and e5 to the consolidated-2026-11 copy or drop them as duplicates of e2, e4 and e6.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors cite only brussels-lez-decree-2018-consolidated-2026-11, so the quotations from the earlier copy with lost characters are not carried over; the original keeps them as history.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-d38834dddedde8f7220c418e"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f1] Art. 5 § 4 (an unknown Euro standard is derived from the date of first registration under annex 1, with the definition of 'unknown') and § 5 (the keeper may have the emission standard, category or fuel in the LEZ database corrected by a derogation request to Brussel Fiscaliteit under art. 8) have different actors (an unnamed determining body, the keeper), triggers (missing data, wrong data) and consequences. The record itself has to explain that § 4 names no actor while § 5 does.",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Split into (a) art. 5 § 4: determination of an unknown Euro standard from the first registration date under annex 1, with the national/foreign definition of 'unknown'; (b) art. 5 § 5: the keeper's correction request with the certificate of conformity or another accepted document, through the art. 8 procedure (paragraphs 1 to 9). Keep this record as SPLIT history; link (a) to the annex 1 record lk-87dcd732-4c20-456a-a0dc-d63b93e96314.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the text, where reviewers disagreed: § 4 is a passive determination rule with no actor, triggered by a missing Euro standard; § 5 gives the keeper ('de houder van het voertuig') a right to a correction, triggered by a document showing other data, through the art. 8 procedure. These are a distinct actor and trigger, so the record was split into lk-e37a76e9-f322-467a-ae17-b08807ba8367, lk-90655a58-4fe1-462d-983d-6c21a480df3f; § 5 is linked to § 4 by EXCEPTION_TO on the words 'Zonder afbreuk te doen aan de afwijking bedoeld in paragraaf 5'.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-b7ead29b f1] The record joins two rules with different triggers, actors and consequences. Art. 5 § 4 is a determination rule worded in the passive: when a vehicle's Euro standard is unknown (Belgian vehicle: not in the vehicle registration database; foreign vehicle: not on the registration certificate), it is derived from the date of first registration under annex 1. Art. 5 § 5 gives the keeper a procedural right: when the certificate of conformity or another document accepted by a public body shows another emission standard, category or fuel than the DIV or LEZ database, the keeper can have the LEZ database corrected through a derogation request under art. 8, paragraphs 1 to 9. § 4 applies 'without prejudice to' § 5, which is an exception relationship, not one rule. The record kind 'definition' fits § 4 only.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (1) art. 5 § 4: determination of an unknown Euro standard from the date of first registration under annex 1, with the definitions of 'unknown' and the annex 1 limitation; and (2) art. 5 § 5: the keeper's request to correct emission standard, category or fuel in the LEZ database on the basis of the certificate of conformity or another accepted document, following art. 8, paragraphs 1-9, linked to (1) by EXCEPTION_TO and to the art. 8 procedure record(s).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the text, where reviewers disagreed: § 4 is a passive determination rule with no actor, triggered by a missing Euro standard; § 5 gives the keeper ('de houder van het voertuig') a right to a correction, triggered by a document showing other data, through the art. 8 procedure. These are a distinct actor and trigger, so the record was split into lk-e37a76e9-f322-467a-ae17-b08807ba8367, lk-90655a58-4fe1-462d-983d-6c21a480df3f; § 5 is linked to § 4 by EXCEPTION_TO on the words 'Zonder afbreuk te doen aan de afwijking bedoeld in paragraaf 5'.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-b7ead29b f1] § 4 (default determination from the first-registration date) and § 5 (keeper's request for correction) are a rule and its expressly reserved exception ('zonder afbreuk te doen aan de afwijking bedoeld in paragraaf 5'); they fit one record, but the § 5 correction would read more clearly as an exception than inside the action.",
+          "proposedCorrection": "Move the § 5 correction into /exceptions with e5/e6.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the split: the § 5 correction is its own record and is linked to § 4 as an exception (EXCEPTION_TO), which goes further than moving it into /exceptions.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad"]
+        }
+      ],
+      "successorIds": [
+        "lk-e37a76e9-f322-467a-ae17-b08807ba8367",
+        "lk-90655a58-4fe1-462d-983d-6c21a480df3f"
+      ],
+      "passages": [
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 1 of the decree: archived only as page images with a garbled text layer; its content was not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-e37a76e9-f322-467a-ae17-b08807ba8367, lk-90655a58-4fe1-462d-983d-6c21a480df3f; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-6daa3bbe-c924-4b9d-a4bc-a60324da2c54",
+      "inputSha256": "d779575d67a9fe17c9bee46777694042f77b810ffb3d7db753010b3600c14963",
+      "outputSha256": "c80ae7d485279bf1bfd63778f836dbd23c4e30913afa67efcf1881facfd523f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f1] The limitation still says that two archived Justel copies (brussels-lez-decree-2018 and brussels-lez-decree-2018-consolidated-2026-11) are quoted, but after the evidence repair every quotation cites only brussels-lez-decree-2018-consolidated-2026-11 (e1 and e2 are now the same quotation from the same passage). The note is stale.",
+          "proposedCorrection": "Say that all quotations come from brussels-lez-decree-2018-consolidated-2026-11 (text consolidated to 9 July 2026) and drop the duplicated evidence entry.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors cite one archived copy once per quotation and name it.",
+          "resolutionEvidence": [
+            "p-2870a172cbab2cf97a27f60d",
+            "p-99d42a57000233a4893b95ad",
+            "p-d38834dddedde8f7220c418e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f1] The record joins four separately amendable derogation categories of art. 5 § 2 (8° emergency/rescue use, 9° specially equipped maintenance vehicles, 11° exceptional transport with a permit, 12° mobile cranes) with the separate art. 8 rule that requests for these categories are made beforehand by electronic form. The art. 8 filing rule has another trigger and is also stated in lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee.",
+          "evidenceIds": ["e5", "e7", "e11"],
+          "proposedCorrection": "Split into one successor per derogation category relevant to construction (8°, 9°, 11°, 12°), each with art. 5 § 3 (granted by Brussel Fiscaliteit under art. 8), and leave the prior electronic request to the art. 8 filing successor. Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 5 § 2 lists separately amendable derogation categories, and the prior electronic request is a separate art. 8 rule. Split into one successor per category, lk-78ed5d5c-1758-42e0-9bbe-d13356e9aa31, lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8, lk-f69eba7c-e12d-4217-b0bb-fc3a2c264e25, lk-194459f8-1941-4862-9bcc-102b1b46877a (8°, 9°, 11°, 12°), each with § 2 opening words and § 3; each DEPENDS_ON the art. 8 filing record lk-0e109133-60be-467e-acc4-311aaf612c7a, which main already holds as a successor of lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee and which lists 8°, 9°, 11° and 12°.",
+          "resolutionEvidence": [
+            "p-2870a172cbab2cf97a27f60d",
+            "p-99d42a57000233a4893b95ad",
+            "p-756546e065983f62f9a84f8a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-febf072c f1] Art. 5 § 2 names the nature, type or use of the vehicle and also socio-economic criteria. The title leaves out the last ground.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add \"and socio-economic criteria\" to the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: every successor title and condition includes the socio-economic criteria ('evenals socio-economische criteria') of art. 5 § 2.",
+          "resolutionEvidence": ["p-2870a172cbab2cf97a27f60d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-febf072c f2] Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: one quotation per passage text in each successor.",
+          "resolutionEvidence": [
+            "p-2870a172cbab2cf97a27f60d",
+            "p-99d42a57000233a4893b95ad",
+            "p-d38834dddedde8f7220c418e"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-febf072c f3] The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded: each successor states as a timing claim that art. 5 in this wording (marked [1 … ]1) comes from the decree of 30 June 2022, art. 3, in force 11 July 2022; no structured legalValidity was added.",
+          "resolutionEvidence": ["p-99d42a57000233a4893b95ad", "p-3929148ea663350266c4f04d"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-20261225-rq1732a FINAL_REVIEW lp-febf072c f4] The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the successors state the decree of 17 September 2026 (chapter 21, arts. 29-30; commencement under art. 48) and that it does not amend art. 5.",
+          "resolutionEvidence": [
+            "p-c3c607b823e188b555f77704",
+            "p-f678d05191f5f7381ef98ead",
+            "p-3c0ca8afe16d6b981922df71"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-78ed5d5c-1758-42e0-9bbe-d13356e9aa31",
+        "lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8",
+        "lk-f69eba7c-e12d-4217-b0bb-fc3a2c264e25",
+        "lk-194459f8-1941-4862-9bcc-102b1b46877a"
+      ],
+      "passages": [
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c036286d42a5c91ff3baf67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0e109133-60be-467e-acc4-311aaf612c7a": "6fdc77d002c5ad5999bd6688204ef59b5da63be15c1165756b17f1425f59e2b8"
+      },
+      "unreadSources": [
+        "Exceptional-transport permit regime and the royal decree of 15 March 1968 reference 'art. 1, § 1, 9': not traced."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-78ed5d5c-1758-42e0-9bbe-d13356e9aa31, lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8, lk-f69eba7c-e12d-4217-b0bb-fc3a2c264e25, lk-194459f8-1941-4862-9bcc-102b1b46877a; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; review set to null."
+    },
+    {
+      "propositionId": "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
+      "inputSha256": "a4e7d85a49de78dcbed7aed820c132560ad0d16c61ee70152e439bb6aa3e11a9",
+      "outputSha256": "adb85761e9e1b94ad65b9319e50a13f0d43b81cb63964dd5eeaaa2c5d0485324",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-4e532aef f1] § 3 (legal persons contesting the presumption must have their legal representatives name the driver or, failing that, the person responsible for the vehicle) is an obligation of a distinct actor and the part most relevant to a company fleet; it could stand as its own record. Kept as non-blocking because §§ 1 and 3 together allocate liability for one fine.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Optionally split § 3 into its own obligation record for legal persons and their representatives.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the split: § 3 is its own obligation record lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3 for the natural persons representing a legal person.",
+          "resolutionEvidence": ["p-6afc8fd670db5e6fa3bd5283"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-4e532aef f1] Art. 3.2.18 holds three rules with different actors and consequences: § 1 first and second paragraphs (driver owes the fine; rebuttable presumption that it is the registration holder, who must also identify the driver to rebut it), § 1 third paragraph (the registration holder stays jointly liable when not the driver and one of three alternative conditions is met), and § 3 (the natural persons representing a legal person must identify the driver or the person responsible for the vehicle when the legal person contests the presumption).",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) debtor of the fine and the rebuttable presumption with the identification requirement; (b) joint liability of the registration holder under the three alternative conditions; (c) the identification duty of a legal person's representatives. Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 3.2.18 holds three rules with different actors and consequences. Split into lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416, lk-0907a324-b017-4024-869e-d5c3020145be, lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3: debtor of the fine and the rebuttable presumption (§ 1, first and second paragraphs, with § 2 on combinations); joint liability of the registration holder (§ 1, third paragraph); identification duty of a legal person's representatives (§ 3).",
+          "resolutionEvidence": ["p-6afc8fd670db5e6fa3bd5283"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-fr-rq1a FINAL_REVIEW lp-7752db11 f1] The § 3 duty of the representatives of a legal person is recorded together with the main rule.",
+          "proposedCorrection": "Consider an own record for § 3.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the split: § 3 is its own obligation record lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3 for the natural persons representing a legal person.",
+          "resolutionEvidence": ["p-6afc8fd670db5e6fa3bd5283"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-b7ead29b f1] Art. 3.2.18 holds three rules with different actors and consequences: (1) § 1, first and second paragraphs: the driver at the time of the facts owes the fine, presumed until proof to the contrary (by any legal means except the oath) to be the registration holder, who must also give the driver's identity to rebut it; (2) § 1, third paragraph: the registration holder who was not the driver stays jointly liable if the driver is insolvent, is in a situation of art. 8 of the royal decree of 15 January 2014 on the increased insurance allowance, or did not pay in time; (3) § 3: where a legal person contests the presumption, the natural persons who represent it in law must give the driver's identity or, failing that, the identity of the natural person responsible for the vehicle. Rule (3) is a separate obligation of a separate actor and is the one that binds a construction company owning a fleet.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (1) liability of the driver with the rebuttable presumption against the holder and the rebuttal requirements (including 'by all legal means except the oath'); (2) joint liability of the holder in the three listed cases; (3) the duty of a legal person's representatives to identify the driver or the person responsible for the vehicle. Keep § 2 (for a combination the registration of the motor vehicle counts) with (1) or as context.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 3.2.18 holds three rules with different actors and consequences. Split into lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416, lk-0907a324-b017-4024-869e-d5c3020145be, lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3: debtor of the fine and the rebuttable presumption (§ 1, first and second paragraphs, with § 2 on combinations); joint liability of the registration holder (§ 1, third paragraph); identification duty of a legal person's representatives (§ 3).",
+          "resolutionEvidence": ["p-6afc8fd670db5e6fa3bd5283"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-b7ead29b f2] The record omits that proof to the contrary may be given by any legal means except the oath (§ 1, second paragraph) and § 2 on combinations of vehicles.",
+          "proposedCorrection": "Add both points in successor (1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416 states that proof to the contrary may be given by all legal means except the oath and § 2 on combinations of vehicles; lk-0907a324-b017-4024-869e-d5c3020145be starts its condition with 'Where the registration holder was not the driver'.",
+          "resolutionEvidence": ["p-6afc8fd670db5e6fa3bd5283"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-b7ead29b f1] Joint liability under art. 3.2.18 § 1, third paragraph, applies only where the registration holder was not the driver; the condition text leaves that out (it is in e6).",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Start the condition with 'Where the holder was not the driver,'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416 states that proof to the contrary may be given by all legal means except the oath and § 2 on combinations of vehicles; lk-0907a324-b017-4024-869e-d5c3020145be starts its condition with 'Where the registration holder was not the driver'.",
+          "resolutionEvidence": ["p-6afc8fd670db5e6fa3bd5283"]
+        }
+      ],
+      "successorIds": [
+        "lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416",
+        "lk-0907a324-b017-4024-869e-d5c3020145be",
+        "lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3"
+      ],
+      "passages": [
+        {
+          "passageId": "p-6afc8fd670db5e6fa3bd5283",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 January 2014, art. 8, and the prescribed payment term of the fine: not read. Later COBRACE amendments after 28 March 2025: not checked."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-fdfe970a-5fb5-4110-a0cd-d06b11ae2416, lk-0907a324-b017-4024-869e-d5c3020145be, lk-6ac4eec3-29f2-48af-ad31-cc889aeb66c3; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; review set to null."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+      "reason": "Main changed while this package was open: another improvement already split this record (digest now 83acb88f7cb4…, lifecycle SPLIT with successors lk-0e109133-60be-467e-acc4-311aaf612c7a, lk-29bdf983-193c-40df-b0f2-19f0f3b24cde, lk-6693ce8b-7e54-42a5-a7f9-6f165045c211, lk-ae5f6931-0240-4db8-8bf0-18fe14c0db1e, lk-d4dc3699-a4ab-494a-83d1-1365660dd1fd, lk-912f07ab-631d-4408-8d1a-902465e68cd0, lk-516a2659-947d-49de-aeef-3ba7c7f3cbff), which cover the open findings (atomicity, scope of the prior request, the retroactive derogation of COBRACE art. 3.2.23 § 2, the stale notes). Left unchanged; the derogation-category successors of lk-6daa3bbe depend on lk-0e109133."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main b1458f87a8f7 with 5 split originals and 17 new successor records; no warning on a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10118 records, 4476 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-3b8fd718-00e2-4ae5-a518-e06384ca2c02 and validate.history fr-1510bfb2-69bf-485c-bbde-9cd170481cda",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 22 records at main b1458f87a8f7 (0 errors, 0 warnings in validate.proposition; expectedDigests matched); validate.history 0 errors, IMPROVEMENT chain required for the 5 originals, 17 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1d2fe1b2266395d0eaa696e1, fence 2869 (scope improvement:lp-4e532aef85168e43980bbe36), routed by improvement.plan fr-f1480b8d-7cec-490e-ba31-f5321b014191. Findings handled: the published reviews named in the plan (claude-w25-rev-a and claude-w25-rev-b final and initial, claude-20261225-rq1732a, claude-20261223-fr-rq1a); no unpublished blind results this round. All MAJOR atomicity findings accepted and resolved by splits; reviewers disagreed on lk-48846062 and the text (distinct actor and trigger in art. 5 §§ 4 and 5) supports the split. lk-5c88221f is blocked: main already holds a split of it by another improvement. No other record has a typed edge to a split original. Duplicate: lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2 (ACTIVE, unassigned) states the day-pass purchase deadline of art. 6 § 3, second paragraph; no successor restates it and each day-pass successor names it. Also handled from an older-digest initial review: the 8/24 day-pass reading now cites the amending decree of 30 June 2022, art. 4, 1° (brussels-lez-gazette-2022-07-11). Twins not edited: lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b and lk-00302ab6-fac6-4326-bea6-f519b56d7678 still cite the earlier copy brussels-lez-decree-2018 alongside the consolidated copy."
+}

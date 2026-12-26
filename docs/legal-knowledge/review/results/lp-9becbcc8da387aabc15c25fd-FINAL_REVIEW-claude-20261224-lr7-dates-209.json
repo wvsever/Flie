@@ -1,0 +1,962 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9becbcc8da387aabc15c25fd",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-209"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:14:12Z",
+  "completedAt": "2026-12-25T10:22:25Z",
+  "assigned": [
+    "lk-0e688ef6-ea97-4c8d-a30d-885dcc4e539f",
+    "lk-23abf704-cce0-4bd1-8255-ba3bb7d4ccd2",
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+    "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2",
+    "lk-65edacfb-8bf4-4b23-800d-d01249387ce6",
+    "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+    "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+    "lk-8cd56516-3aef-4a13-a258-a199c6866487",
+    "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+    "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
+    "lk-ea2865be-9437-4fe8-b504-38ba451e1e72",
+    "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba",
+    "lk-fba24987-40dd-4704-821e-1d59767fcfcb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e688ef6-ea97-4c8d-a30d-885dcc4e539f",
+      "inputSha256": "735c9592d95e76cf4d02226a53695971d936d0f5d8f0f558677d8f837f7fb273",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97773d873b07a3ac9032c856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a891e3cde5901ec7f88917b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bdd125452110a1e7d48877e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45938b6880e000dde2527907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 24 read; art. 19 of the decree of 18 February 2011 replaced its first paragraph, including the stairwell exception the record states. Art. 33 of the decree of 18 February 2011 was read: in force the tenth day after publication (Codex 31 March 2011). Art. 35/1 (applications before 1 January 2013) is correctly mentioned.",
+      "unreadSources": [
+        "Decrees of 4 December 2009, 10 June 2011, 16 May 2014, 24 February 2017 and 12 May 2023 amending the accessibility regulation (only named in the Codex headers)"
+      ],
+      "attestation": {
+        "propositionSha256": "735c9592d95e76cf4d02226a53695971d936d0f5d8f0f558677d8f837f7fb273",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 24 of the accessibility regulation; date set by arts. 19 and 33 of the decree of 18 February 2011.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-23abf704-cce0-4bd1-8255-ba3bb7d4ccd2",
+      "inputSha256": "1edd201cffdb2d25d3530c9dcea3c8bf7e6ceb766d10792c9d3967227f4afdad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Art. 29/1 refers to arts. 22 to 26. Art. 35/1 limited arts. 18 to 26 for permit applications filed before 1 January 2013 for apartment buildings, student housing and some institutions. The note does not mention this expired rule, while the notes of the records on arts. 24 to 26 do.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Optionally add the sentence on art. 35/1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f4c06dbd6b839fff5adcc24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e80ad55e8e5882f8b41f70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9508f0af3289a1784984b243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 29/1 read; it was inserted by art. 24 of the decree of 18 February 2011. Art. 33 of the decree of 18 February 2011 was read: in force the tenth day after publication (Codex 31 March 2011).",
+      "unreadSources": [
+        "Decrees of 4 December 2009, 10 June 2011, 16 May 2014, 24 February 2017 and 12 May 2023 amending the accessibility regulation (only named in the Codex headers)"
+      ],
+      "attestation": {
+        "propositionSha256": "1edd201cffdb2d25d3530c9dcea3c8bf7e6ceb766d10792c9d3967227f4afdad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 29/1 of the accessibility regulation; date set by arts. 24 and 33 of the decree of 18 February 2011.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+      "inputSha256": "59c14c62cbc7bdfdcadc4ff27d8a813e4ba635f84277cbff13ca553395900232",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archived decree has no end date and no repeal was found, so OPEN_ENDED is formally defensible. But the regional site be.brussels (page on renovation subsidies, read 25 December 2026) says that no grant applications can be submitted for final invoices dated 2025 or 2026 and that no government decision on such grants exists. In practice the scheme therefore appears closed for newer invoices, and the record only says that this was not checked. The legal act behind this limit was not found.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Say in the end-date note that be.brussels accepts no applications for final invoices dated 2025 or 2026, and consider status UNKNOWN until the legal basis is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 16 read, with its periods of ninety and thirty days. Art. 23 of the decree of 31 March 2022 was read: in force on 31 March 2022, for applications filed from then and invoices dated 2022 or later; publication on 4 May 2022 does not change that. The article shows no amendment marker.",
+      "unreadSources": [
+        "Legal act behind the be.brussels statement that final invoices dated 2025 or 2026 cannot be submitted (not found)"
+      ],
+      "attestation": {
+        "propositionSha256": "59c14c62cbc7bdfdcadc4ff27d8a813e4ba635f84277cbff13ca553395900232",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 16 of the Brussels decree of 31 March 2022; date set by art. 23.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+      "inputSha256": "0e14e3939b1a3defba63997c4529b9f8b38ff875e610552c6b3683cced081104",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archived decree has no end date and no repeal was found, so OPEN_ENDED is formally defensible. But the regional site be.brussels (page on renovation subsidies, read 25 December 2026) says that no grant applications can be submitted for final invoices dated 2025 or 2026 and that no government decision on such grants exists. In practice the scheme therefore appears closed for newer invoices, and the record only says that this was not checked. The legal act behind this limit was not found.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Say in the end-date note that be.brussels accepts no applications for final invoices dated 2025 or 2026, and consider status UNKNOWN until the legal basis is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d73d8c1abccf90ba661c9214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5490fce5345c71c9d4b035cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93687573c08f9517076718b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35ce44ffc205433413c358df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab62368f6258944dae64663",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 2 to 4 read. Art. 23 of the decree of 31 March 2022 was read: in force on 31 March 2022, for applications filed from then and invoices dated 2022 or later; publication on 4 May 2022 does not change that. The article shows no amendment marker.",
+      "unreadSources": [
+        "Legal act behind the be.brussels statement that final invoices dated 2025 or 2026 cannot be submitted (not found)"
+      ],
+      "attestation": {
+        "propositionSha256": "0e14e3939b1a3defba63997c4529b9f8b38ff875e610552c6b3683cced081104",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 2-4 of the Brussels decree of 31 March 2022; date set by art. 23.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2",
+      "inputSha256": "65c5df0f60bbd192bca1efc93cecf7a7cc420bfc88a81fd792849d88c1dd50d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-483b83aea2c3bb683c206722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0c231e97ab1819000d6f76a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 2.1.1, 18° read with markers 7 and 8 (Ordinance of 7 March 2024, in force 1 April 2024): the term and the words on legal persons are new from that day.",
+      "unreadSources": [
+        "Brussels Ordinance of 7 March 2024 itself, including its transitional rules (not archived); only the Justel markers and footnotes were read"
+      ],
+      "attestation": {
+        "propositionSha256": "65c5df0f60bbd192bca1efc93cecf7a7cc420bfc88a81fd792849d88c1dd50d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE art. 2.1.1, 18°; date set by the footnotes to the Ordinance of 7 March 2024.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-65edacfb-8bf4-4b23-800d-d01249387ce6",
+      "inputSha256": "94115648bea4bacd332070f71f10e3f70a1616013abfd7218ac55729703dce6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03601477bc93960a44b94021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa014181145c5c13d5b24e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c583b5ba9447fd37390f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 2.2.17 § 3 read with marker 4 (Ordinance of 7 March 2024, in force 1 April 2024) on the term EPB-controleur. The rest dates from 1 January 2019; the note says so.",
+      "unreadSources": [
+        "Brussels Ordinance of 7 March 2024 itself, including its transitional rules (not archived); only the Justel markers and footnotes were read"
+      ],
+      "attestation": {
+        "propositionSha256": "94115648bea4bacd332070f71f10e3f70a1616013abfd7218ac55729703dce6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE art. 2.2.17 § 3; date set by the footnote to the Ordinance of 7 March 2024.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7": "b143c8dbd5c20e95d13a8f90bd46a2503cb3a19f1d06612a20b42fe937e58581"
+      }
+    },
+    {
+      "propositionId": "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+      "inputSha256": "4fd854f8b672ba325db1fe4b09b389949412c4527f0451f2a8b80cd595ef29f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archived decree has no end date and no repeal was found, so OPEN_ENDED is formally defensible. But the regional site be.brussels (page on renovation subsidies, read 25 December 2026) says that no grant applications can be submitted for final invoices dated 2025 or 2026 and that no government decision on such grants exists. In practice the scheme therefore appears closed for newer invoices, and the record only says that this was not checked. The legal act behind this limit was not found.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Say in the end-date note that be.brussels accepts no applications for final invoices dated 2025 or 2026, and consider status UNKNOWN until the legal basis is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dec270cc35d161f21cc24e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e05102350ef088b88c1ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fdcfab887664b4c16f24c37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 1, 7° and 9° read. Art. 23 of the decree of 31 March 2022 was read: in force on 31 March 2022, for applications filed from then and invoices dated 2022 or later; publication on 4 May 2022 does not change that. The article shows no amendment marker.",
+      "unreadSources": [
+        "Legal act behind the be.brussels statement that final invoices dated 2025 or 2026 cannot be submitted (not found)"
+      ],
+      "attestation": {
+        "propositionSha256": "4fd854f8b672ba325db1fe4b09b389949412c4527f0451f2a8b80cd595ef29f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1, 7° and 9°, of the Brussels decree of 31 March 2022; date set by art. 23.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+      "inputSha256": "aaa6bc5e4aa62b24a1cef26b560e6b49166ee24067d478d3f1565fce7312472b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-874708e72f4ec2427d98fd3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81bd01c709688749b61ccbf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 13 to 16 of the ordinance of 20 June 2013 read, with the note that they are in force from 19 May 2017 under art. 20 of the decree of 31 March 2017; arts. 3, 7, 19 and 20 of that decree read, no later marker. Not blind: the record itself reports findings of an earlier reviewer session.",
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aaa6bc5e4aa62b24a1cef26b560e6b49166ee24067d478d3f1565fce7312472b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ordinance art. 14 § 2 with art. 3 § 1, 2° of the decree of 31 March 2017; date set by art. 20 of that decree (Justel: 19 May 2017).",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788"
+      }
+    },
+    {
+      "propositionId": "lk-8cd56516-3aef-4a13-a258-a199c6866487",
+      "inputSha256": "c63c81fec5820fb4c47eccf1a68769508760d9c24edc1a1cafc4e349967ee526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-449bb07de393b23eb828903f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19bb691d03dad5d8c7a61eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100b7d16f276ffb2d6c97618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ecaf2c4863bab9f1b3fd34c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715782bbc1bdbb61535e7172",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 2.6.2 and 2.6.4 § 4 read with markers. The present conditions of art. 2.6.2 come from the Ordinance of 7 March 2024, in force 1 April 2024; the doubling rule in art. 2.6.4 § 4 is from 1 November 2018. The latest start is used.",
+      "unreadSources": [
+        "Brussels Ordinance of 7 March 2024 itself, including its transitional rules (not archived); only the Justel markers and footnotes were read"
+      ],
+      "attestation": {
+        "propositionSha256": "c63c81fec5820fb4c47eccf1a68769508760d9c24edc1a1cafc4e349967ee526",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE art. 2.6.2 with art. 2.6.4 § 4; date set by the footnote to the Ordinance of 7 March 2024.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7": "b143c8dbd5c20e95d13a8f90bd46a2503cb3a19f1d06612a20b42fe937e58581",
+        "lk-ea2865be-9437-4fe8-b504-38ba451e1e72": "83d113560290fdde709ff5fd954f75c5666c04299c85f3307d2a5d18d35cde47"
+      }
+    },
+    {
+      "propositionId": "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8",
+      "inputSha256": "115d2fb2f5394e7f087ec216b75db4eb578e6e429ff24468313571815eaf0211",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19bb691d03dad5d8c7a61eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 2.6.2/1 read: inserted by art. 62 of the Ordinance of 7 March 2024, in force 1 April 2024. The note rightly adds that duties in art. 2.2.28 which it enforces start later.",
+      "unreadSources": [
+        "Brussels Ordinance of 7 March 2024 itself, including its transitional rules (not archived); only the Justel markers and footnotes were read"
+      ],
+      "attestation": {
+        "propositionSha256": "115d2fb2f5394e7f087ec216b75db4eb578e6e429ff24468313571815eaf0211",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE art. 2.6.2/1; date set by the footnote on its insertion.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd": "66384a53cc38f1f8c476c8c1baf1432e77474c5e2291c4ecaac73605e9524125",
+        "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31": "9b1c97250c18be2ba0b9c8e2bfdd051de78980aed62f15ac7d7211279747eba7"
+      }
+    },
+    {
+      "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+      "inputSha256": "40c2ba2c64defcd0fd6a62747e74b919ebebc32d1fa6388b9ca8c9947cc8c4e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archived decree has no end date and no repeal was found, so OPEN_ENDED is formally defensible. But the regional site be.brussels (page on renovation subsidies, read 25 December 2026) says that no grant applications can be submitted for final invoices dated 2025 or 2026 and that no government decision on such grants exists. In practice the scheme therefore appears closed for newer invoices, and the record only says that this was not checked. The legal act behind this limit was not found.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Say in the end-date note that be.brussels accepts no applications for final invoices dated 2025 or 2026, and consider status UNKNOWN until the legal basis is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 12 § 1 and the last paragraph of art. 13 read. Art. 23 of the decree of 31 March 2022 was read: in force on 31 March 2022, for applications filed from then and invoices dated 2022 or later; publication on 4 May 2022 does not change that. The article shows no amendment marker.",
+      "unreadSources": [
+        "Legal act behind the be.brussels statement that final invoices dated 2025 or 2026 cannot be submitted (not found)"
+      ],
+      "attestation": {
+        "propositionSha256": "40c2ba2c64defcd0fd6a62747e74b919ebebc32d1fa6388b9ca8c9947cc8c4e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 12 § 1 and 13 of the Brussels decree of 31 March 2022; date set by art. 23.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+      "inputSha256": "447cf8034b7d382f8b677fe7146f165281bb8687e839e0a6affac8576481aa7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archived decree has no end date and no repeal was found, so OPEN_ENDED is formally defensible. But the regional site be.brussels (page on renovation subsidies, read 25 December 2026) says that no grant applications can be submitted for final invoices dated 2025 or 2026 and that no government decision on such grants exists. In practice the scheme therefore appears closed for newer invoices, and the record only says that this was not checked. The legal act behind this limit was not found.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Say in the end-date note that be.brussels accepts no applications for final invoices dated 2025 or 2026, and consider status UNKNOWN until the legal basis is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5ff236877c8af4ef25ac4e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631839d06efe212727cee28f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0384f160c3163b62e5988786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1127551080d00b8cf8c0a8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba1921667d3838641408db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b10c5e73b3e44fbdb7d4f7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df80e29370d913567e38001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf978dc7f890f115355f7493",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 1 and 2 of the ministerial decree of 19 December 2022 read. Art. 2: in force 1 January 2023, for applications from that day and final invoices dated 2023 or later; publication on 20 January 2023 is later and the note says so. The amounts in annex I were not checked one by one.",
+      "unreadSources": [
+        "Legal act behind the be.brussels statement that final invoices dated 2025 or 2026 cannot be submitted (not found)"
+      ],
+      "attestation": {
+        "propositionSha256": "447cf8034b7d382f8b677fe7146f165281bb8687e839e0a6affac8576481aa7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 1-2 of the ministerial decree of 19 December 2022; date set by art. 2.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
+      "inputSha256": "dfc8278e9f0f6decc78e8a2ba25ca6d3ca396d6f149966561acdea70889ed40c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The archived decree has no end date and no repeal was found, so OPEN_ENDED is formally defensible. But the regional site be.brussels (page on renovation subsidies, read 25 December 2026) says that no grant applications can be submitted for final invoices dated 2025 or 2026 and that no government decision on such grants exists. In practice the scheme therefore appears closed for newer invoices, and the record only says that this was not checked. The legal act behind this limit was not found.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Say in the end-date note that be.brussels accepts no applications for final invoices dated 2025 or 2026, and consider status UNKNOWN until the legal basis is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95fa2b1eada15e39b9acb75e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90771842a33077e81a298818",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745e5400088b8dabce23ebfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 19 read. Art. 23 of the decree of 31 March 2022 was read: in force on 31 March 2022, for applications filed from then and invoices dated 2022 or later; publication on 4 May 2022 does not change that. The article shows no amendment marker.",
+      "unreadSources": [
+        "Legal act behind the be.brussels statement that final invoices dated 2025 or 2026 cannot be submitted (not found)"
+      ],
+      "attestation": {
+        "propositionSha256": "dfc8278e9f0f6decc78e8a2ba25ca6d3ca396d6f149966561acdea70889ed40c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19 of the Brussels decree of 31 March 2022; date set by art. 23.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ea2865be-9437-4fe8-b504-38ba451e1e72",
+      "inputSha256": "83d113560290fdde709ff5fd954f75c5666c04299c85f3307d2a5d18d35cde47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-031f6ebc06af6d04962d24bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-831d838873db058fccb3e3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03601477bc93960a44b94021",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa014181145c5c13d5b24e6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 2.2.15 and 2.2.16 read with their markers (Ordinance of 7 March 2024, in force 1 April 2024) and the note under art. 4.4.1 (earlier start 1 January 2019).",
+      "unreadSources": [
+        "Brussels Ordinance of 7 March 2024 itself, including its transitional rules (not archived); only the Justel markers and footnotes were read"
+      ],
+      "attestation": {
+        "propositionSha256": "83d113560290fdde709ff5fd954f75c5666c04299c85f3307d2a5d18d35cde47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE arts. 2.2.15 and 2.2.16; date set by the footnotes to the Ordinance of 7 March 2024.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba",
+      "inputSha256": "040ef58a15681a3923f9678bb973fbda9048b6658f9045174d1a1c987c3e12cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-483b83aea2c3bb683c206722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 2.1.1, 10° read: no amendment marker on this point. The note under art. 4.4.1 gives 1 January 2015 for art. 2.1.1. The archived future version has the same wording.",
+      "unreadSources": [
+        "Brussels Government decree that set the 1 January 2015 start (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "040ef58a15681a3923f9678bb973fbda9048b6658f9045174d1a1c987c3e12cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE art. 2.1.1, 10°; date set by the commencement note under art. 4.4.1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fba24987-40dd-4704-821e-1d59767fcfcb",
+      "inputSha256": "f842fcfd241b000765f0c0e6c7ed84e9047b8c4c7e84025080a28d3e7be03845",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0c231e97ab1819000d6f76a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 2.1.1, 39° read with marker 2, in force 1 November 2018. The archived future version has the same wording.",
+      "unreadSources": ["The amending ordinance behind marker 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "f842fcfd241b000765f0c0e6c7ed84e9047b8c4c7e84025080a28d3e7be03845",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "COBRACE art. 2.1.1, 39°; date set by the footnote of marker 2.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.9,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3"
+    },
+    {
+      "sourceId": "flemish-accessibility-amendment-decree-2011-02-18",
+      "sourceSha256": "981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0"
+    },
+    {
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060"
+    }
+  ]
+}

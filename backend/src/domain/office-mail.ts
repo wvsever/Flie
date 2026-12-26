@@ -20,6 +20,8 @@ export interface OfficeCounts {
   readonly recognitions: number;
   /** Letters still to send about something that happened on a public works contract. */
   readonly publicLetters: number;
+  /** Advances on public contracts asked for 30 days ago or more, not received (BC81). */
+  readonly publicAdvances: number;
   /** Pumping jobs of last year whose return nobody checked, until 14 March (BC88). */
   readonly pumping: number;
   /** Waste removals without a receipt recorded (BC52). */
@@ -65,6 +67,7 @@ const KINDS = [
   'inspections',
   'recognitions',
   'publicLetters',
+  'publicAdvances',
   'pumping',
   'receipts',
   'register',
@@ -93,6 +96,7 @@ export const NOTHING_DUE: OfficeCounts = {
   inspections: 0,
   recognitions: 0,
   publicLetters: 0,
+  publicAdvances: 0,
   pumping: 0,
   receipts: 0,
   register: 0,
@@ -187,6 +191,7 @@ const WORDS: Readonly<
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
       publicLetters: 'Letters still to send on public works',
+      publicAdvances: 'Advances on public contracts asked for and not received',
       pumping: 'Yearly returns for pumped groundwater to look at, before 15 March',
       receipts: 'Waste removals without a receipt recorded',
       register: 'Waste removals in Flanders with empty register columns',
@@ -220,6 +225,7 @@ const WORDS: Readonly<
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
       publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
+      publicAdvances: 'Gevraagde voorschotten op overheidsopdrachten die nog niet betaald zijn',
       pumping: 'Jaarlijkse aangiften voor opgepompt grondwater om na te kijken, vóór 15 maart',
       receipts: 'Afvalafvoeren zonder geregistreerd ontvangstbewijs',
       register: 'Afvalafvoeren in Vlaanderen met lege kolommen in het register',
@@ -254,6 +260,7 @@ const WORDS: Readonly<
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
       publicLetters: 'Lettres encore à envoyer pour des marchés publics',
+      publicAdvances: 'Avances demandées sur des marchés publics et non reçues',
       pumping: 'Déclarations annuelles d’eau souterraine pompée à vérifier, avant le 15 mars',
       receipts: 'Évacuations de déchets sans reçu enregistré',
       register: 'Évacuations de déchets en Flandre avec des colonnes vides dans le registre',

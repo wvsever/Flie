@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-908ebe2029a961f370c1c09e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-5",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "38d1d876e178de754f8639bea37b044eb70ab6db",
+  "startedAt": "2026-12-25T19:02:23Z",
+  "completedAt": "2026-12-25T19:04:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "flemish-social-supervision-amendment-decree-2023-10-27",
+      "sourceSha256": "2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    }
+  ],
+  "assigned": [
+    "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+    "lk-78833604-b92c-4bea-bb04-d39e7627f509"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-57e1a3a2-5525-411d-97b4-b0a0b9bcf89c",
+      "inputSha256": "dc3bf605c37832711509074b6a7b27eb309735be392a246b0283d1d4be5aaf78",
+      "outputSha256": "a61d5e3223bf0d313dd16029b45df2776142bbe5e700659ae5408098ee0edd9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8209e11dcc5c0bf61669fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6705674aeb4e0e01a4d70d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c4045317260ea7bea39ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb505c2dfddf3b2df0ab9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "No finding of its own: the reviewer found the same gap (Flemish art. 14) in lk-78833604, and this record states the same penalty article."
+    },
+    {
+      "propositionId": "lk-78833604-b92c-4bea-bb04-d39e7627f509",
+      "inputSha256": "758c4b1fa04711e7af62df248af99f92da57c323d21dd2a88015212cc164663d",
+      "outputSha256": "2979155ae8710d76d4b7903d7c5dc995576a590df3fe40ac8c5dc5fa6894efa8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round8-20261225-g f1] The record gives 3 years, EUR 3,000, EUR 1,000 and the cap of 100 times the maximum as the maxima, without a condition. Flemish art. 14 of the same Act (foreign-workers-act-1999, passage p-abdea403be94c5b826efaefa; readable copy foreign-workers-act-1999-recopy-2026-12, passage p-c857e2895f30e7eb51a8ef94; in force since 1 January 2017) says: 'In geval van herhaling binnen vijf jaar kan de maximale straf, vermeld in artikel 12 tot en met 12/4, op het dubbele van het maximum worden gebracht.' It names art. 12 expressly, so for a repeat within five years every stated maximum is too low. The limitations do not mention it either. The sibling records on arts. 12/1 and 12/3 do state it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Cite Flemish art. 14 and add: 'On a repeat offence within five years the maximum penalty of art. 12 may be doubled (Flemish art. 14).' Add that how this doubling works together with the level reading of art. 78 of the new Criminal Code for facts from 1 September 2026 is not stated in the archived texts and stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The possible doubling on a repeat offence (Flemish art. 14) added; the notification offence limited to the acts of the employer; the open point on a fine alone stated. Where the foreign national is not admitted or authorised to stay more than three months, the heavier penalty of art. 12/1 applies (lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468).",
+          "resolutionEvidence": ["e17"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus run-opus-round8-20261225-g f2] Art. 12 lets the court impose the fine alone ('of met een van die straffen alleen'). The converted text covers only the fine beside imprisonment (art. 78 § 2). It does not say that the main level 2 penalties for a natural person in art. 36 of the new Criminal Code include no fine, so the fate of the fine alone for items 1° to 3° is open. A reader of quantity 1 ('and/or') can assume that EUR 2,400 to 24,000 also holds for a fine alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e13", "e14"],
+          "proposedCorrection": "Add: 'Whether, and in which amount, a fine alone can still be imposed on a natural person for items 1° to 3° was not established; art. 36 of the new Criminal Code lists no fine among the main level 2 penalties.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The possible doubling on a repeat offence (Flemish art. 14) added; the notification offence limited to the acts of the employer; the open point on a fine alone stated. Where the foreign national is not admitted or authorised to stay more than three months, the heavier penalty of art. 12/1 applies (lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468).",
+          "resolutionEvidence": ["e17"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round8-20261225-g f3] The notification offence covers the employer who himself breaks off the contract ('als hij de arbeidsovereenkomst ... verbreekt') or makes a significant change to the working conditions. The action speaks of 'termination' in general, which also covers termination by the worker, and the title leaves out the significant change.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Action: 'must notify the authority in writing when he terminates the contract or makes a significant change to the working conditions'. Title: 'for wilfully not notifying that he terminated the contract or significantly changed the working conditions'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The possible doubling on a repeat offence (Flemish art. 14) added; the notification offence limited to the acts of the employer; the open point on a fine alone stated. Where the foreign national is not admitted or authorised to stay more than three months, the heavier penalty of art. 12/1 applies (lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468).",
+          "resolutionEvidence": ["e17"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round8-20261225-g f4] The title covers any employment without permit or card. Flemish art. 12/1 sets EUR 600 to 6,000, plus an operating or professional ban and closure under arts. 12/5 and 12/6, when the foreign national is not admitted or authorised to stay more than three months. The record gives no pointer to that heavier penalty, so its lower range can be read as the full exposure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation or a REFERENCES relationship to lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468: 'If the foreign national is not admitted or authorised to stay more than three months, the heavier penalty of art. 12/1 applies.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The possible doubling on a repeat offence (Flemish art. 14) added; the notification offence limited to the acts of the employer; the open point on a fine alone stated. Where the foreign national is not admitted or authorised to stay more than three months, the heavier penalty of art. 12/1 applies (lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468).",
+          "resolutionEvidence": ["e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdea403be94c5b826efaefa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}

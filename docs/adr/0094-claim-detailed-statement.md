@@ -22,7 +22,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 The lines go with their claim, also in the retention run. The audit names the claim and the number of lines, not amounts or text.
 
-Not built: approved hours or work-order quantities as a source for the statement, price revision, the authority's corrections line by line, a CSV of the statement, and a warning when a progress invoice and a claim bill the same work. The contract documents can ask for another form, and whether an authority wants more references on the e-invoice was not read.
+Not built: approved hours as a source for the statement. A proposal from recorded material, a CSV of the statement, price revision and the authority's corrections came later, see the amendments; a project billed both by progress invoice and by claim gets a note since 25 December 2026 ([BC10](../belgian-construction/bc10.md)). The contract documents can ask for another form, and whether an authority wants more references on the e-invoice was not read.
 
 The Dutch and French texts need a native speaker's review.
 
@@ -39,3 +39,20 @@ Accepted by the agent within the ticket. An item can show the material crews rec
 ## Amendment, 25 December 2026: the statement as a file
 
 Beside **Print**, the saved statement downloads as a CSV file, made on the device: per line the kind, description, unit, unit price, the listed, earlier, current and cumulative quantity, what passes the list, and the amount. Extra work has no listed or earlier quantity, so those columns stay empty. It holds what the printed document holds; an authority can still ask for its own form.
+
+## Amendment, 25 December 2026: the price revision
+
+Accepted by the agent. When the contract has a revision clause (royal decree of 14 January 2013, art. 38/7), the claim asks for the revised price, so its statement needs that line. The office types the **coefficient p** its contract's formula gives, with at most five decimals, and may type the amount it applies to; without one it applies to all lines of the statement. Flie works out the difference, rounded once to the cent, and keeps it as **one line of its own kind** beside the coefficient and that amount (migration 0269). It can be negative. The document and the file show it as an amount without a quantity.
+
+Flie holds no index values and does not say whether a revision is due or which works it covers: the contract documents decide that. The page links to the calculator of [ADR 0068](0068-invoices.md). A coefficient above ten is refused, because a percentage was probably typed.
+
+## Amendment, 25 December 2026: what the authority accepted
+
+Accepted by the agent within the ticket. Evidence: [EV-816289c2-a70d-4b1e-a305-23e7fe5f596a](../evidence/ev-816289c2-a70d-4b1e-a305-23e7fe5f596a.md).
+
+The authority may correct the statement. Its record names the works it accepts for payment and the amount it says is due, and asks for an invoice for that amount within five days (royal decree of 14 January 2013, art. 95, § 2, 2°). Below a saved statement the office types, **only for the lines that were corrected**, the amount accepted without VAT (`accepted_cents`, migration 0270). Flie shows the difference per line and the total with the other lines as claimed, to compare with the record.
+
+- **An amount, not a quantity.** The authority can correct a quantity, a price or a revision, and an amount fits all three. Quantities to date therefore stay as claimed; the page does not lower them in the next claim.
+- **The claim stays.** Its amount, the document and the CSV file are what was handed over.
+- **A correction belongs to the line as claimed.** It goes when that line's text, price or quantity is changed later, and stays when only other lines change.
+- **Not decided by Flie:** whether a correction is right, or what the contractor can do against it.

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b357f9019181573649d7951b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "startedAt": "2026-12-26T07:00:09Z",
+  "completedAt": "2026-12-26T07:08:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b"
+    }
+  ],
+  "assigned": ["lk-5f1be6f7-c108-483e-bd34-07280ebf60ad"],
+  "items": [
+    {
+      "propositionId": "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+      "inputSha256": "dd705bdaa9d9b72265e5f4075cf282b4a053be69d731b6a47b1c3c53163eefce",
+      "outputSha256": "420fce7f56a24c2f78223349c659cb840254636bd8048f43393e97642125e63b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 8, second sentence, puts the written designation of the coordinator on the user, while the rest of arts. 8-9 are duties of the coordinator and escorts. The actor field names both, so nothing is misread. A separate record for the user's designation duty would follow the one-actor rule more closely.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally split the user's duty to designate the coordinator in writing by name (art. 8, first paragraph, second sentence) into its own record.",
+          "resolutionNote": "Accepted. Art. 8 (p-c29bf470229fe4df0787f386) puts the written designation by name on the user ('Hij wordt met naam en toenaam schriftelijk aangeduid door de gebruiker.') while the other sentences of arts. 8-9 bind the traffic coordinator. Split: lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a holds the user's designation duty and lk-f4724431-01e4-42e8-a562-402138445be0 the coordinator's arts. 8-9 duties; original marked SPLIT.",
+          "resolutionEvidence": ["p-c29bf470229fe4df0787f386", "e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins the user's own duty to designate the traffic coordinator in writing by name (art. 8, first paragraph, second sentence) with the coordinator's duties to lead, instruct, follow the route, report obstacles and check before departure (arts. 8-9), and with the escorts' duty to work under the coordinator's directions. The actor field names these different actors. For a construction company as user, the written designation is a distinct, separately actionable obligation, so the record is not one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e10", "e11", "e2", "e8", "e3", "e9", "e4"],
+          "proposedCorrection": "Split into (a) the user's duty to designate the traffic coordinator in writing by name (art. 8, e1, with the art. 1, 5° definition) and (b) the coordinator's duties under arts. 8-9 with the departure condition; keep the escort's subordination as context of (b) or its own record; keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports this review over the optional-split remark. Art. 8, second sentence (p-c29bf470229fe4df0787f386), binds the user, a different actor from the coordinator who leads the convoy (art. 1, 5°, p-5a7eee1e83fc36bc7bc9a389) and carries the art. 9 duties (p-2d2b5e550fd4aa1f77c7d719). Split into lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a (user's written designation by name, with the art. 1, 5° definition, the art. 7 escort-vehicle requirements as context and the art. 12 derogation) and lk-f4724431-01e4-42e8-a562-402138445be0 (coordinator's arts. 8-9 duties and the departure condition, with the escorts' working under the coordinator's directions kept as a condition). Both successors carry SPLIT_FROM; this record is SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "p-c29bf470229fe4df0787f386",
+            "p-2d2b5e550fd4aa1f77c7d719",
+            "p-5a7eee1e83fc36bc7bc9a389",
+            "e1",
+            "e7",
+            "e10",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c29bf470229fe4df0787f386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fffbe15065f518d591668aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb248211980f1f29b602aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c6865e04b44c6768b848751",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 3 May 2013 on the protection of road infrastructure in special road transport (legal basis; may define 'gebruiker'): not archived, not read.",
+        "Enforcement decree on special road transport to which art. 14 links entry into force: not archived, not read.",
+        "Flemish government decree of 30 October 2020 on the recognition of escort companies and escorts: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split by actor into lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a (art. 8, second sentence: the user designates the traffic coordinator in writing by name) and lk-f4724431-01e4-42e8-a562-402138445be0 (arts. 8-9: the coordinator's duties and the departure condition); original marked SPLIT.",
+      "successorIds": [
+        "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a",
+        "lk-f4724431-01e4-42e8-a562-402138445be0"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10358 propositions, worktree at main 87711119d5b3 with the split original and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10358 records, 4781 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-20fd92d7-80d4-4786-bfde-aa2b289b6a18 and validate.history fr-09b63716-8588-471f-96b2-fa32d444093e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main 87711119d5b3, 0 errors, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digest"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-b357f9019181573649d7951b, fence 3264 (scope improvement:lp-8090c2b43b6042f9a2f0902c), routed by improvement.plan fr-b8429729-0f78-46ef-982d-d50e8a80c4d6. Findings handled: the published FINAL_REVIEW results of claude-w25-rev-a (PASS, MINOR atomicity remark) and claude-w25-rev-b (SPLIT, MAJOR atomicity finding) on lk-5f1be6f7-c108-483e-bd34-07280ebf60ad; the binding text of art. 8 supports the split, both resolved, none dismissed. No typed edge in the corpus points to lk-5f1be6f7-c108-483e-bd34-07280ebf60ad; lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef lists it as a successor and lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912 names it in a limitation (neither edited). No twin with the same defect found. No Machinery Directive record is in the package."
+}

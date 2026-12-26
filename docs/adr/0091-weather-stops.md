@@ -54,7 +54,7 @@ Status: accepted by the agent on 24 December 2026 on the same terms, for the las
 - **Left out:** other staff, and days with recorded time. Each line names the worker's employer that day, since that employer makes the notice, which for hired or posted workers is another company.
 - **Nothing is decided.** Flie does not know whether a worker is put on temporary unemployment, stores nothing new, sends nothing and refuses nothing.
 
-Not built: a warning when time is approved on such a day. The RVA's receipt number followed in the [last amendment](#amendment-24-december-2026-the-number-on-the-rvas-receipt).
+The warning when time is approved on such a day [followed on 25 December](#amendment-25-december-2026-a-note-beside-time-to-approve). The RVA's receipt number followed in the [last amendment](#amendment-24-december-2026-the-number-on-the-rvas-receipt).
 
 ## Amendment, 24 December 2026: bad-weather days since 1 October against the 24 days
 
@@ -85,3 +85,12 @@ Accepted by the agent within [BC6](../belgian-construction/bc6.md); no migration
 - **On Today**, a worker whose last whole day not worked because of the weather lies at most 31 days back sees a reminder about the control card. It goes away once time was recorded on a later day, or when the worker closes it on that phone.
 - **`GET /me/weather-return`** gives the signed-in worker their own last day and nothing else. Nothing new is stored on the server.
 - **Sources:** royal decree of 25 November 1991, arts. 71 and 71ter, and the RVA's leaflet T71, which is guidance and not law. This is an AI reading; no lawyer checked it.
+
+## Amendment, 25 December 2026: a note beside time to approve
+
+Accepted by the agent within [BC6](../belgian-construction/bc6.md); no migration. Evidence: [EV-8553ac07-696e-4971-86a3-c8b8321d846d](../evidence/ev-8553ac07-696e-4971-86a3-c8b8321d846d.md).
+
+- **On Timesheets**, a person's week names each day that is recorded as a whole day not worked because of the weather while time is recorded that day too, and asks to check it before approving. It is there before a week is opened, so also before all ready weeks are approved at once.
+- **Advice only.** The week can still be approved. Flie does not say which of the two records is wrong. Without an answer from the server the note is missing and the page works as before.
+- **`GET /weather-stops`** now also answers a supervisor, with the same rule as the site page: the sites they supervised on each day, with the time at that site only. So a supervisor gets no note for time at another site; the office does.
+- **Only while** the company records whole days not worked (`weatherAbsences`).

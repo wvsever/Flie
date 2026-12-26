@@ -1,0 +1,1597 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-67784a232e2c4533abb760d7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-e",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d5a7b9b709507dd880ca95201b3986cfb26d00c9",
+  "startedAt": "2026-12-26T05:37:14Z",
+  "completedAt": "2026-12-26T05:40:16Z",
+  "assigned": [
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+    "lk-dfe85876-249f-403e-974d-230971cfc041",
+    "lk-29780153-35e6-43d7-878a-aa8164d64394",
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
+    "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+    "lk-07fde9d5-43cc-4389-8f09-8562242e5fac",
+    "lk-002612de-23f0-4659-b3e2-1309738ddc61",
+    "lk-538de26a-afd0-4dc7-9caf-dd69161b137a",
+    "lk-fc609774-2ed4-457a-a805-dad4eeb964f9",
+    "lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39",
+    "lk-797e836b-ad47-461b-9d57-b8e45455df42",
+    "lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9",
+    "lk-4d339ce5-f22f-466e-98c9-e5bf589ee403",
+    "lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90",
+    "lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c",
+    "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75",
+    "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+    "lk-c4294ced-f022-4061-a427-399d68f06bed",
+    "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+    "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "803ba04131c86b5cf5b28ed8b739643484ff1f1e3d2556933a6544e803ee42ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The scope rule of chapter II is missing. Art. 2 applies chapter II, and so art. 5, only when the works do not fall under chapter III; art. 6 puts works whose client is a transporter or a recognised operator of underground public utility works under chapter III. The title only says \"chapter II\" and the actor is every contractor in a protected zone. A contractor working for a utility operator would read that manual small planned works need the transporters' answer and trial trenches, while art. 6/3 § 2 allows them after notice without an answer. The sibling records on arts. 3 and 6/3 do state this scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a condition: art. 5 applies only when the works do not fall under chapter III, that is, when the client is not a transporter or a recognised operator of underground public utility works (arts. 2 and 6; passages p-d706e4d2bb6c0e5462a4b30c and p-d005a8d707b3a97f83022a68). For such clients arts. 6/2 to 6/4 apply. Say the same in the title and narrow the actor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette text) and any amendment of the 1988 decree after 9 May 2019",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "803ba04131c86b5cf5b28ed8b739643484ff1f1e3d2556933a6544e803ee42ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor digging within 15 m of a transport pipeline for a client that is neither a transporter nor a recognised utility operator is bound by art. 5.",
+        "blind": true
+      },
+      "notes": "Waiver, findings document, assessment document, marking and the art. 5/1 exception match the text. Negative scenario: manual small planned works for a gas distribution operator (art. 6/3 § 2)."
+    },
+    {
+      "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+      "inputSha256": "7043b0b64d216ccda763d3c3adb2d5f7a2de6963a074240d15a62c0ba8c21c3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record relies on \"a protected zone\" but does not say how wide it is under chapter III. Art. 1, 6° fixes it there at 15 m on either side, or a smaller width agreed between the transporter and the utility operator, without the extension that applies under chapter II.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition from art. 1, 6°: under chapter III the zone is 15 m on either side of the installation, or a smaller width agreed between the transporter and the utility operator.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6/3 § 1, first paragraph, literally says that §§ 1 and 2 apply to small planned works other than manual works, while § 2 opens with small planned works done manually. The record reads § 2 as the rule for manual works, which its wording supports, but does not mention the inconsistency in the archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting the literal scope sentence of § 1 and that the French text was not compared.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42fe6b048470d71868897e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette text) and any amendment of the 1988 decree after 9 May 2019",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "7043b0b64d216ccda763d3c3adb2d5f7a2de6963a074240d15a62c0ba8c21c3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors doing small manual jobs for utility operators near transport pipelines must confirm the start by telephone and respect the 25 cm limit.",
+        "blind": true
+      },
+      "notes": "Actors, terms, 25 cm limit, stop and joint record match § 2. Negative scenario: small works with an excavator fall under § 1."
+    },
+    {
+      "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+      "inputSha256": "781d0a5af22e81635bc096163552b8586b372d74ff426ddfee2105c37c67af32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record relies on \"a protected zone\" but does not say how wide it is under chapter III. Art. 1, 6° fixes it there at 15 m on either side, or a smaller width agreed between the transporter and the utility operator, without the extension that applies under chapter II.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a condition from art. 1, 6°: under chapter III the zone is 15 m on either side of the installation, or a smaller width agreed between the transporter and the utility operator.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7f1e4b79e16e1e720b2187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette text) and any amendment of the 1988 decree after 9 May 2019",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "781d0a5af22e81635bc096163552b8586b372d74ff426ddfee2105c37c67af32",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor called out by a utility operator for an urgent leak near a transport pipeline works under art. 6/4.",
+        "blind": true
+      },
+      "notes": "Safety exception, joint staking-out, remote permission and the eight-day confirmation match the text. Negative scenario: urgent repair for a private client (art. 5/1)."
+    },
+    {
+      "propositionId": "lk-29780153-35e6-43d7-878a-aa8164d64394",
+      "inputSha256": "9ba0aacf32568b2d4d96819b655f982e794c3312c2d7a83e4c508b96646715d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The ban is impersonal (\"Het is verboden ... te vullen\") and must be displayed at the dispenser of self-service stations, so it also addresses the person who fills there. The actor names only the operator or the operator's appointee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say that the text names no addressee: the ban covers whoever fills, including a driver at a self-service station; the operator or appointee is named only for asking for the certificate, and the display duty rests on the station.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b52d584cba3c1f34e5f66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa8ed764fc42c9522e1b621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efef336957444a5005b069c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amendments",
+        "Royal decree of 9 May 2001 on LPG for motor vehicles"
+      ],
+      "attestation": {
+        "propositionSha256": "9ba0aacf32568b2d4d96819b655f982e794c3312c2d7a83e4c508b96646715d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a company with its own classified LPG filling point and to its drivers who fill LPG vehicles at a station.",
+        "blind": true
+      },
+      "notes": "Scope of section 5.16.4 and the permit derogation of art. 5.16.4.4.0, 6° checked. Negative scenario: a vehicle not registered in Belgium."
+    },
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "53891357c3ff18bc78dfb8fc085be8a225a06bdd0ce6ffb0cb9ced5123857ea2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The note of 25 December 2026 says that the transitional rules for existing tanks (section 6.5.7) were not checked against this article, but the record now states and cites art. 6.5.7.1 as an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Remove that clause. Art. 6.5.7.2 only concerns the date of the next inspection of underground tanks.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a1087e678330f8392145bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette texts of the VLAREM II amendments"],
+      "attestation": {
+        "propositionSha256": "53891357c3ff18bc78dfb8fc085be8a225a06bdd0ce6ffb0cb9ced5123857ea2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and contractors working on private heating-oil tanks under 5,000 kg in dwellings meet these requirements.",
+        "blind": true
+      },
+      "notes": "Exception for existing tanks and its cautious reading are supported. Negative scenario: a fuel tank for site plant."
+    },
+    {
+      "propositionId": "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
+      "inputSha256": "12ba96779448c06c382842e3722862e3407904d07f93e4f87f5179faf5df7a94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-020ddd37f2ca2a286248df8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f983fcf71024e6b5c5808a67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8675a749c71f8da1f2f8ce08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3555d05cdc076a0138d4d26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e6d1711b3d1767d86db5648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0272cff2c6afc453f32f4a51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2334025e7b01506b7593ae38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f4a23340793d413e2bf6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas market decree of 19 December 2002",
+        "ORES (2025) and RESA (2021) connection contracts for 250 m³(n)/h or more",
+        "Later amendments of the R.T. Gaz"
+      ],
+      "attestation": {
+        "propositionSha256": "12ba96779448c06c382842e3722862e3407904d07f93e4f87f5179faf5df7a94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation work in a Walloon room holding a gas connection can affect its accessibility or visibility.",
+        "blind": true
+      },
+      "notes": "Art. 105, art. 48 scope, both IV.k texts and arts. 87, 90, 99 and 101 were read and match. Negative scenario: a change to the room that does not affect accessibility or visibility."
+    },
+    {
+      "propositionId": "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+      "inputSha256": "61e0d8d6f81b0637650918470e89d4826f8603954d7df40f5d76118bdc619e5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say that § 2 of art. 2.5.1 is not covered but are silent on § 3, under which the government may impose a quality framework on contractors for building and renovation works, in force from 1 April 2024. That is the paragraph closest to a construction company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that § 3 (possible quality framework for contractors) is not covered here, or link the record that holds it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0280702f5aae16dae6e8638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904f02300d0dac2ec4af7a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a9a8b0d5369ea352cf3ece",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-483b83aea2c3bb683c206722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels implementing decrees on the approval of EPB professionals",
+        "Ordinance of 7 March 2024 (Gazette text)"
+      ],
+      "attestation": {
+        "propositionSha256": "61e0d8d6f81b0637650918470e89d4826f8603954d7df40f5d76118bdc619e5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns construction-related EPB professionals and the technician who accepts certain installations in Brussels.",
+        "blind": true
+      },
+      "notes": "The list of persons, the definitions in force and the future-law versions were compared; the conflict on \"EPB-deskundige\" is reported correctly. Negative scenario: an impact assessor (§ 2)."
+    },
+    {
+      "propositionId": "lk-07fde9d5-43cc-4389-8f09-8562242e5fac",
+      "inputSha256": "debfa959178716b54eec38c188d8c0ad12deeb5cbe5ebcf7156831c608b9cd42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette text) and any amendment of the 1988 decree after 9 May 2019",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "debfa959178716b54eec38c188d8c0ad12deeb5cbe5ebcf7156831c608b9cd42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is the client or designer when it decides on or designs works near a transport pipeline, and receives this information as contractor.",
+        "blind": true
+      },
+      "notes": "All five paragraphs of art. 3, art. 2 and the definitions were read and match. Negative scenario: urgent repair or small planned works."
+    },
+    {
+      "propositionId": "lk-002612de-23f0-4659-b3e2-1309738ddc61",
+      "inputSha256": "e5813d296177eb7e1cda9a6e9894c32602b04f95f41a817b0a09760f34996384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-07fde9d5-43cc-4389-8f09-8562242e5fac": "debfa959178716b54eec38c188d8c0ad12deeb5cbe5ebcf7156831c608b9cd42"
+      },
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette text) and any amendment of the 1988 decree after 9 May 2019",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "e5813d296177eb7e1cda9a6e9894c32602b04f95f41a817b0a09760f34996384",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The term tells a construction client or designer when to expect the pipeline information needed before works.",
+        "blind": true
+      },
+      "notes": "Term, start point and content match art. 3, third paragraph. Negative scenario: a notification for small planned works."
+    },
+    {
+      "propositionId": "lk-538de26a-afd0-4dc7-9caf-dd69161b137a",
+      "inputSha256": "3561f58ec96d267aeaac278d023def19c0604bf88b6aca98299fa0a5bd716661",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Two limitations come from the split parent: \"Context (IX.b, e4)\" refers to evidence e4, which this record does not have, and the note on the commissioning hold concerns the sibling lk-fc609774.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the e4 reference and the commissioning-hold note, or point them to lk-fc609774.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current ORES connection regulation or later version on the ORES website"],
+      "attestation": {
+        "propositionSha256": "3561f58ec96d267aeaac278d023def19c0604bf88b6aca98299fa0a5bd716661",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor ordering an ORES gas connection as agent of the client meets this prepayment term.",
+        "blind": true
+      },
+      "notes": "IX.c, first sentence, is stated correctly. Negative scenario: an offer with its own payment terms."
+    },
+    {
+      "propositionId": "lk-fc609774-2ed4-457a-a805-dad4eeb964f9",
+      "inputSha256": "fd0fe9818d29f0198ab91347fd3631a8829101f6629bdcfe8207ff0e9fb24994",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "\"Kept in service only after full payment\" can be read as immediate disconnection. IX.e lets the operator interrupt for non-payment only after contact with the URD and fifteen days after the dispatch of a registered formal notice. The record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation or condition with the procedure of IX.e (passages p-2b1a42446c288b18d374092c and p-a8fc55b9227d923639ae1752).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say that the IX.b invoicing sentence was moved out of the conditions and concerns the prepayment duty, but here it is a condition again, and the prepayment duty is in the sibling record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove these two parent notes or rewrite them for this record.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Current ORES connection regulation or later version on the ORES website"],
+      "attestation": {
+        "propositionSha256": "fd0fe9818d29f0198ab91347fd3631a8829101f6629bdcfe8207ff0e9fb24994",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A site handover can be delayed when invoices for an ORES gas connection are unpaid.",
+        "blind": true
+      },
+      "notes": "Rule and exception of IX.c, second sentence, match. Negative scenario: payment of the connection counts as the order."
+    },
+    {
+      "propositionId": "lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39",
+      "inputSha256": "9b76ca004c3478b860f2191512fc9aaf863f3c4640a0e3a9ec51904809d520a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record says that art. 13.4.8 was not read, but that article is in the same archived source (version 1540878, from 21 March 2026). It sets notice by registered letter with reasons, thirty days for counter-arguments, after which the decision is final, payment within sixty days and a five-year limitation period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "State these terms of art. 13.4.8 briefly, or link a record that holds them, and drop \"it was not read for this record\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5af36b96e82dadebd35605eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the version of art. 13.4.10 from 21 March 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "9b76ca004c3478b860f2191512fc9aaf863f3c4640a0e3a9ec51904809d520a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company employs or engages an energy expert who issues EPCs in Flanders.",
+        "blind": true
+      },
+      "notes": "Discretion, both alternative grounds, the hearing and the EUR 500 to 5,000 range match § 1. Negative scenario: an EPC that matches the protocol and no breach."
+    },
+    {
+      "propositionId": "lk-797e836b-ad47-461b-9d57-b8e45455df42",
+      "inputSha256": "1c64bd9e72fbb2287dc4f7241abfb72158b2646b8a4bdbedd401959b596badb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5af36b96e82dadebd35605eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the version of art. 13.4.10 from 21 March 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "1c64bd9e72fbb2287dc4f7241abfb72158b2646b8a4bdbedd401959b596badb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company issues EPCs through its own energy expert or receives a corrected EPC as owner.",
+        "blind": true
+      },
+      "notes": "Both paragraphs, the thirty days, the costs and the delivery to VEKA match. Negative scenario: VEKA has given no order."
+    },
+    {
+      "propositionId": "lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9",
+      "inputSha256": "804ccc59c84ab599d65eb0f5af28be14d5718eb7d28bd9dba0dee6ad47dc24c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5af36b96e82dadebd35605eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-797e836b-ad47-461b-9d57-b8e45455df42": "1c64bd9e72fbb2287dc4f7241abfb72158b2646b8a4bdbedd401959b596badb8"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the version of art. 13.4.10 from 21 March 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "804ccc59c84ab599d65eb0f5af28be14d5718eb7d28bd9dba0dee6ad47dc24c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as owner of a let building whose EPC was corrected.",
+        "blind": true
+      },
+      "notes": "Owner, trigger and missing term match §§ 1 and 1/0. Negative scenario: the building is not let."
+    },
+    {
+      "propositionId": "lk-4d339ce5-f22f-466e-98c9-e5bf589ee403",
+      "inputSha256": "ae293dbe3f3664bfb7703abf281ac9d35f8c530ca62a71a6c2b440ff3031d5c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record says that art. 13.4.8 was not read, but that article is in the same archived source (version 1540878, from 21 March 2026). It sets notice by registered letter with reasons, thirty days for counter-arguments, after which the decision is final, payment within sixty days and a five-year limitation period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State these terms of art. 13.4.8 briefly, or link a record that holds them, and drop \"it was not read for this record\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5af36b96e82dadebd35605eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-797e836b-ad47-461b-9d57-b8e45455df42": "1c64bd9e72fbb2287dc4f7241abfb72158b2646b8a4bdbedd401959b596badb8"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the version of art. 13.4.10 from 21 March 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "ae293dbe3f3664bfb7703abf281ac9d35f8c530ca62a71a6c2b440ff3031d5c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company employs or engages the energy expert in default.",
+        "blind": true
+      },
+      "notes": "Sequence of notice, EUR 500, new term and EUR 10 per day matches, and is mandatory. Negative scenario: delivery within the notice term."
+    },
+    {
+      "propositionId": "lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90",
+      "inputSha256": "b5b71655eac9e68a2e582320f81ca3db692de56acdb09994aee433e4dfa84640",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record says that art. 13.4.8 was not read, but that article is in the same archived source (version 1540878, from 21 March 2026). It sets notice by registered letter with reasons, thirty days for counter-arguments, after which the decision is final, payment within sixty days and a five-year limitation period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "State these terms of art. 13.4.8 briefly, or link a record that holds them, and drop \"it was not read for this record\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5af36b96e82dadebd35605eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the version of art. 13.4.10 from 21 March 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "b5b71655eac9e68a2e582320f81ca3db692de56acdb09994aee433e4dfa84640",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company employs or engages a suspended energy expert.",
+        "blind": true
+      },
+      "notes": "Mandatory fine per submitted certificate matches § 1/1. Negative scenario: a suspended expert who submits no EPC."
+    },
+    {
+      "propositionId": "lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c",
+      "inputSha256": "976a3892458d84ee8f5045f921c54872b8e747ad0c99b86af87a61ae7cff9f78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Several limitations come from the parent and concern storage: the storage window and waste pick-up reminder, the stacking place, the removal after a standstill and the art. 59 working day. None of these is claimed here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep only the notes on parking and refer to lk-a202c2f2 for storage.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Any amendment of the Ghent NINF regulation after 25 January 2021"],
+      "attestation": {
+        "propositionSha256": "976a3892458d84ee8f5045f921c54872b8e747ad0c99b86af87a61ae7cff9f78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Crews on utility and infrastructure works on Ghent public domain park their cars and vans under this note.",
+        "blind": true
+      },
+      "notes": "The regulation itself says that its interpretative notes bind in Ghent. Negative scenario: a van needed for the works and allowed by the permit."
+    },
+    {
+      "propositionId": "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75",
+      "inputSha256": "b9ce88897e8a454f2163e09ef263c7926b5132b2eaaad1537879de0977d5fc69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor adds \"and its contractor\" with e9 as evidence, but e9 puts the twice-weekly removal on the utility company or client only, and the summons and the costs also go to the client. The other storage sentences name no actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e12"],
+          "proposedCorrection": "Say that art. 38 names the utility company or client for the twice-weekly removal and the City as authority for removal ex officio; that the other sentences are impersonal; and that the contractor is reached in practice or by contract.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The City's power to summon, remove ex officio and recover costs has its own actor and trigger, yet it is a condition of the storage duty and no reason for keeping it here is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e20", "e21"],
+          "proposedCorrection": "Move it to its own record, or explain why it is kept with the storage duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Any amendment of the Ghent NINF regulation after 25 January 2021"],
+      "attestation": {
+        "propositionSha256": "b9ce88897e8a454f2163e09ef263c7926b5132b2eaaad1537879de0977d5fc69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on utility and infrastructure works on Ghent public domain store materials under art. 38.",
+        "blind": true
+      },
+      "notes": "All terms, \"unless agreed otherwise\" clauses and the art. 59 definition match. Negative scenario: storage on private land."
+    },
+    {
+      "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+      "inputSha256": "6fe7a68b74d6e440e242402bb4fe51144556f785ce8e3b4685532c04a810edcf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbfab584d3e0c34ec645c751",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7723abab06467df0af05d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-365b2b3df60c98bd525e365a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25031aee02581756effd238e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7286bd402b1b79438f205a89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1630428b25bdd5e30024f680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd3df827c718ed3bbcfbb248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c3fbcd1070b220773e85f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00944a7b917bb42dc35ae62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b4cc0b156fd1fcdc9231c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e283504d6da9fccb48f70a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491309badacaa5cd956c6351",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85b3e345bf238361ef3939b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c01df35d7561232e5f5922f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0d9e545ce74e2c715e97e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8de4ad7035a67cca9dbff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-649ffaad829a831d3891eec7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38b2194f8ce1e183fd7d163",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Individual protection decisions and management plans",
+        "Belgian Official Gazette text of the decree version from 23 July 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "6fe7a68b74d6e440e242402bb4fe51144556f785ce8e3b4685532c04a810edcf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthworks and landscaping by a contractor on a protected site in Flanders can need this authorisation.",
+        "blind": true
+      },
+      "notes": "Structure of chapter 6 checked: art. 6.2.3 is subsection 2 of section 2, so the art. 6.2.1 exclusion covers it, while arts. 6.1.3, 6.1.4 and 6.2.2 stay outside it. Negative scenario: a relief change that needs an environmental permit."
+    },
+    {
+      "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "inputSha256": "18e2ecf2fad39bc639d305ca58e265468fc3cadcb594a246a5316f71081d845c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7812c760-17a2-479d-919d-3921be09d27c": "e227610deeec45d34f435ea88157d64050bc3a2cb5e519dce758707c83a31c2c"
+      },
+      "unreadSources": ["Snapshot dates and later versions of the two VEKA pages"],
+      "attestation": {
+        "propositionSha256": "18e2ecf2fad39bc639d305ca58e265468fc3cadcb594a246a5316f71081d845c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that advises or works for heirs, or whose building passes by inheritance.",
+        "blind": true
+      },
+      "notes": "Both pages, the declaratory-deed row, the statutory exception and its limits were read; guidance is marked as guidance and the buy-out is left open. Negative scenario: an heir who later sells the building."
+    },
+    {
+      "propositionId": "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+      "inputSha256": "e947939ef14f0accdfede6299f50e80324b6b63b351183ea988b9091d19c643b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b5f702dbe38a0f589df5ad3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8133de885031ad9e15c7c310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Fee regulation before 2026 and after 31 December 2027"],
+      "attestation": {
+        "propositionSha256": "e947939ef14f0accdfede6299f50e80324b6b63b351183ea988b9091d19c643b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies buy day passes for older vans and trucks entering the Antwerp low-emission zone.",
+        "blind": true
+      },
+      "notes": "Grounds, terms, proof rules, withdrawal and period match arts. 1 and 8 § 1. Negative scenario: a request two weeks after the start date because the trip was cancelled."
+    },
+    {
+      "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+      "inputSha256": "213ad167fce0473c08a744fa48e09122f8e8f3c993a9e25c2889250d526a6927",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da58d345204887cdccd5510",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8a636701-8aee-4a95-962b-656af14e6cf8": "1ff6ab051b6eee200e91f31e5dfb9bd535c40f7993d991211cae54c36b4ee02a"
+      },
+      "unreadSources": ["Rules on this premium before 1 January 2023"],
+      "attestation": {
+        "propositionSha256": "213ad167fce0473c08a744fa48e09122f8e8f3c993a9e25c2889250d526a6927",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that commissions a project under art. 5.4.1 may seek this premium, but the exclusions often apply.",
+        "blind": true
+      },
+      "notes": "Both conditions, the four exclusions and the art. 87 transitional rule match. Negative scenario: a client in the real estate sector."
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "6130846762fc331e8122d3e7e4485305ad4f700b58674f2a0995f04f8efa6187",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title announces questions 12 to 15, but only questions 13 and 14 and the Q2 request are stated. Question 12 (why the discharge is not classified in rubric 3.8) and question 15 (for rubric 3.8: description and effects of the discharge, expected concentrations of hazardous substances, impact calculation in the listed cases) are left out without notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Limit the title to questions 13 and 14 and the Q2 request, and add a limitation that questions 12 and 15 also have to be answered and are not covered, or link records that hold them.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd": "fe024807e451dc194919051393b0a7a4e9e9481619b6908be5b9bd70ef2e0919"
+      },
+      "unreadSources": ["Act that made the form version of 3 November 2026"],
+      "attestation": {
+        "propositionSha256": "6130846762fc331e8122d3e7e4485305ad4f700b58674f2a0995f04f8efa6187",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that dewater building pits in Flanders prepare or supply this form data.",
+        "blind": true
+      },
+      "notes": "Rubric 3.8 limit, sewer limit, both places of the Q2 text and the flow unit match. Negative scenario: water returned to the ground (questions 8 and 9)."
+    },
+    {
+      "propositionId": "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+      "inputSha256": "919e07a3b261de6a6840474883a6a6ac5666c9e882055ca504f7e053cd7714c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c0dc845b480bb675770c833f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-835d28c738e15d3690a9b325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387ffbe2e5bac6820dc98615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c20d1af119d7e54a2d30c57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2a308ddba84d3b1e4f77d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faca9d0c88ea1099bd6b3730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3418c190f7df04916ac1757f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Seaport boundary plans", "Royal decree of 7 July 1994 on fire prevention"],
+      "attestation": {
+        "propositionSha256": "919e07a3b261de6a6840474883a6a6ac5666c9e882055ca504f7e053cd7714c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Matters to a contractor for industrial buildings in Flemish seaports that were notified before 1 March 2026.",
+        "blind": true
+      },
+      "notes": "Historical state, repeal, transitional rule, arts. 5 and 6 and the comparison with arts. 4.3 and 4.4 of the permit-free acts decree checked. Negative scenario: a building planned after 1 March 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.7,
+      "detail": "run once by the orchestrator at d5a7b9b709507dd880ca95201b3986cfb26d00c9 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 12.2,
+      "detail": "run once by the orchestrator at d5a7b9b709507dd880ca95201b3986cfb26d00c9 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

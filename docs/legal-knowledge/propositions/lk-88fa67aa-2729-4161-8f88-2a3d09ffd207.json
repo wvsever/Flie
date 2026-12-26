@@ -215,6 +215,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bedrag dat bij de eindafrekening van het enkel vakantiegeld moet worden bijbetaald"
+    },
+    {
+      "id": "e22",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking daarvan bedraagt de verhoging slechts 15% voor de erkende uitzendkantoren en dit tijdens het 1ste kwartaal."
+    },
+    {
+      "id": "e23",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "sourceSha256": "30cd7fb39ed2475f135a100acd0b200f4af9f633d360f62db2ebd8f42dd68b49",
+      "passageId": "p-fbb8ecedc084a11fd87e6ca7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de uitzendkrachten tewerkgesteld door een uitzendbureau echter wordt de loonmassa van elke tewerkstelling van het eerste kwartaal van elk jaar, vermenigvuldigd met 1,15."
+    },
+    {
+      "id": "e24",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(13 x D / J) en (13 x U / H) worden afgerond tot op het tweede cijfer na de komma waarbij 0,005 naar boven wordt afgerond"
+    },
+    {
+      "id": "e25",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Na deze verhoging wordt W afgerond tot op de eurocent waarbij 0,005 EUR wordt afgerond naar 0,01 EUR."
     }
   ],
   "actor": {
@@ -251,9 +291,18 @@
       "evidenceIds": ["e20", "e21"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "For temporary agency workers W is increased by 15% in the first quarter (factor 1.15 in the decree) instead of 25% in the fourth; the instructions speak of recognised temporary-work agencies.",
+      "evidenceIds": ["e22", "e23"]
+    }
+  ],
   "timing": [],
   "quantities": [
+    {
+      "text": "W is rounded to the cent after the increase. The factors (13 x D / J) and (13 x U / H) are rounded to two decimals, 0.005 upwards, before S is calculated.",
+      "evidenceIds": ["e24", "e25"]
+    },
     {
       "text": "S is rounded to the cent (0.005 rounded up).",
       "evidenceIds": ["e7"]
@@ -265,6 +314,7 @@
     "9 December 2026, archived texts: the royal decree of 16 May 2003 is saved (contribution-reductions-royal-decree-2003-05-16) and art. 2 is now cited. It defines the 25% increase for 'the categories of workers for whom the end-of-year premium is paid through a third party' without naming joint committees. Joint committee 124 does not appear in the archived RSZ list of joint committees with a third-party end-of-year premium (passages p-d9533858eb62acfb5ffa0891 to p-90e0346691be1ab4e9dc4870, read as context). Whether a payment made to PC 124 workers through the sector fund counts as such an end-of-year premium is therefore still not settled by a saved text.",
     "9 December 2026, archived texts: the working-time (performance) codes were read in the saved RSZ page (rsz-dmfa-working-time-codification) and the wage codes 6 and 14 in the saved RSZ remuneration-code page (rsz-dmfa-remuneration-codes); both are guidance, not law, and are now cited. The decree itself uses no codes, so that code 4 (first bad-weather day, work already started) counts in J rests on the RSZ pages.",
     "For Flie: social-security contribution reductions are computed and declared by the payroll provider or social secretariat; Flie can at most supply working days, hours and temporary-unemployment days. No calculation should be built from this proposition.",
+    "LR5 improvement 2026-12-25: the derogation for temporary agency workers and the rounding of W and of the factors added.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [

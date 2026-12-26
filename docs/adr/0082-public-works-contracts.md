@@ -43,3 +43,14 @@ The legal review left three points that needed a new fact ([second check](../leg
 - **Conclusion and guarantee.** The office can record the day the contract was concluded and the day the guarantee was posted. The browser shows the thirtieth day after the conclusion, unmoved as the contractor's safe day, and says that it has passed only after the next working day (arts. 4 and 27). The company's annual closing and a longer term in the documents are named, not calculated.
 - **Separate checking period.** `verification_days` (1 to 30) goes only with 60 days of payment (art. 9, § 3/1). The 60 days begin when the check ends: the day of the authority's record, or the last day of the checking period when no record came by then. A check that takes longer shortens the payment by as many days, so the payment day stays. The record's arrival stands for the end of the check, because Flie does not know the day the authority made it.
 - **Supervisors learn whether the decree applies, not the estimate.** The server answers `yes`, `no` or `unknown` for the site page. With `no` the card says that the periods count only if the documents set them, and leaves out art. 69.
+
+## Amendment, 25 December 2026: the kind of buyer
+
+Accepted by the agent within the ticket; migration 0274. Read in the saved royal decree of 14 January 2013, art. 6, as replaced on 22 June 2017; an AI reading, no lawyer checked it.
+
+- **One more fact:** the kind of buyer, as the contract documents show it: not known, a contracting authority, a public undertaking in water, energy, transport or postal services, or an *exempt* buyer. An existing contract is *not known*, and the office's card asks for it. A tender that says it is outside the special sectors (BC58) proposes *authority*.
+- **Public undertaking:** arts. 9 (§§ 2 and 3), 69 and 95 do not apply to its contracts under title 3 of the Act (art. 6, § 4). The card and the site page say so, and a late payment no longer cites art. 69. The guarantee, acceptances and events stay.
+- **Exempt buyer:** for a holder of special or exclusive rights, or a public undertaking outside its public service, only arts. 12, § 4, 12/1, 37 to 38/6, 38/19, 62 in part and 62/1 apply (art. 6, § 1, 7°, and § 2). Flie treats the decree as not applying by itself, as it does below €30,000.
+- **The claim days stay visible** with that warning, because the contract documents can make the rules apply (art. 6, § 5). Supervisors receive the kind of buyer, not the estimate.
+
+Not built: a defence contract, whose texts are not saved.

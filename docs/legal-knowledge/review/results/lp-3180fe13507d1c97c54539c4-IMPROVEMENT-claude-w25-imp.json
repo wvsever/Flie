@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3180fe13507d1c97c54539c4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:28Z",
+  "completedAt": "2026-12-25T16:46:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+    },
+    {
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f"
+    }
+  ],
+  "assigned": [
+    "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+    "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+      "inputSha256": "4ba587274f5b8a3144a703f9c9b55694d6d7c6ffd9afd1bd8e32bf6a87ed0b60",
+      "outputSha256": "4f4a3d9fc739c0b2501a6dd189dcebf22a593a707ed9c934c6f023805642c446",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e6"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record presents fee regulation art. 4 ('Een LEZ-toelating kan aangevraagd worden voor volgende voertuigen', a tariff article) as the exhaustive eligibility rule ('only'), without citing the instrument that sets eligibility: LEZ regulation art. 4.1 (chapter 4; art. 4.2 § 2 requires proof that the vehicle falls under art. 4.1). For 2026-2027 art. 4.1 § 4 admits Euro 4 sales vehicles 'bedoeld voor ambulante handel en foren' with inseparable sales and engine parts, without the fee regulation's extra condition that they are used for activities under one of three municipal fee regulations. The two council regulations diverge for group 3 and the record neither states nor flags the divergence; the word 'only' has no textual basis.",
+          "proposedCorrection": "Drop 'only' or bound it; cite LEZ regulation art. 4.1 §§ 3-4 as the eligibility rule and record the divergence for sales vehicles as an unresolved conflict between two municipal regulations (both readings, no default), following the company-choice procedure.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers name the same gap and differ only in severity. The text supports the correction: fee regulation art. 4 is headed 'Tarieven LEZ-toelating' and says 'Een LEZ-toelating kan aangevraagd worden voor volgende voertuigen'; it does not say 'only'. LEZ regulation art. 2.2, 2° places the conditions for a permission in its chapter 4, and art. 4.2 § 2 requires proof that the vehicle falls under 'één van de categorieën van artikel 4.1'. For 2026-2027 art. 4.1 § 4 names Euro 4 diesel sales vehicles 'die bedoeld zijn voor ambulante handel en foren', whereas fee regulation art. 4 names those 'gebruikt worden voor activiteiten die vallen onder' three municipal fee regulations, including events and manifestations. 'Only' removed from title and action; the action now names LEZ regulation arts. 2.2, 2° and 4.2 § 2 as the source of the conditions; group 3 states that it is the fee-regulation wording; group 4 is matched to art. 4.1 § 3; a limitation sets out both wordings for sales vehicles without choosing between them; DEPENDS_ON lk-11bf393c-b725-4c53-b050-41230876b7d1 (art. 4.1 § 4, 2026-2027). New evidence e8-e11 quoted from the archived LEZ regulation.",
+          "resolutionEvidence": [
+            "e3",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-0cce1677d77bfe637d8cc2b1",
+            "p-72bb52474262069199763a8c",
+            "p-2aaf63df5e5d14801892458d",
+            "p-8bac1e2c7da0d0152cb8be41",
+            "p-a6c922ed41020a8c584fa75d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4 of the fee regulation says an LEZ permission 'kan aangevraagd worden voor volgende voertuigen'; eligibility itself is set by art. 4.1 of the LEZ regulation (art. 4.2 § 2 requires proof that the vehicle falls under art. 4.1). The record presents the fee regulation as the exclusive rule ('only') without naming art. 4.1, and its group 3 (sales vehicles used for activities under three municipal fee regulations, including events) is worded differently from art. 4.1 § 4 (vehicles meant for itinerant trade and fairs). The record does not flag this divergence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add a limitation naming LEZ regulation art. 4.1 §§ 3-4 as the eligibility provision and noting that group 3 in the fee regulation is worded differently from art. 4.1 § 4; do not resolve the difference by default.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers name the same gap and differ only in severity. The text supports the correction: fee regulation art. 4 is headed 'Tarieven LEZ-toelating' and says 'Een LEZ-toelating kan aangevraagd worden voor volgende voertuigen'; it does not say 'only'. LEZ regulation art. 2.2, 2° places the conditions for a permission in its chapter 4, and art. 4.2 § 2 requires proof that the vehicle falls under 'één van de categorieën van artikel 4.1'. For 2026-2027 art. 4.1 § 4 names Euro 4 diesel sales vehicles 'die bedoeld zijn voor ambulante handel en foren', whereas fee regulation art. 4 names those 'gebruikt worden voor activiteiten die vallen onder' three municipal fee regulations, including events and manifestations. 'Only' removed from title and action; the action now names LEZ regulation arts. 2.2, 2° and 4.2 § 2 as the source of the conditions; group 3 states that it is the fee-regulation wording; group 4 is matched to art. 4.1 § 3; a limitation sets out both wordings for sales vehicles without choosing between them; DEPENDS_ON lk-11bf393c-b725-4c53-b050-41230876b7d1 (art. 4.1 § 4, 2026-2027). New evidence e8-e11 quoted from the archived LEZ regulation.",
+          "resolutionEvidence": [
+            "e3",
+            "e6",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-0cce1677d77bfe637d8cc2b1",
+            "p-72bb52474262069199763a8c",
+            "p-2aaf63df5e5d14801892458d",
+            "p-8bac1e2c7da0d0152cb8be41",
+            "p-a6c922ed41020a8c584fa75d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bb52474262069199763a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aaf63df5e5d14801892458d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db8190a6341970ad632f4d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-11bf393c-b725-4c53-b050-41230876b7d1": "e4dbf20f48b68c7c5753690c7b016180ecc480c34d775e5eb563e92debf9cb60"
+      },
+      "unreadSources": [
+        "The three Antwerp municipal fee regulations named in fee regulation art. 4, group 3 (markets and itinerant trade, events and manifestations, fairs): not archived.",
+        "Earlier Antwerp LEZ fee regulation (before 2026) and any fee regulation for 2028 or later: not archived."
+      ],
+      "notes": "Exhaustive 'only' removed; LEZ regulation arts. 2.2, 2°, 4.1 §§ 3-4 and 4.2 § 2 cited; the two wordings for sales vehicles are both stated, no default chosen; DEPENDS_ON lk-11bf393c-b725-4c53-b050-41230876b7d1."
+    },
+    {
+      "propositionId": "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+      "inputSha256": "552ffda6e752dce4f15c6834d6f65c9ced1cd78e5595a06c4a58a96ce5bae08a",
+      "outputSha256": "f1fe9b6b4bf7f141a355a125d83e2794a4c0a5ab9905605ac343d8afe1fb4796",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] The action says 'the city can claim the whole fee from each of them' and the limitations say 'This is liability towards the city'. Under LEZ regulation arts. 4.4 and 5.4 the LEZ manager imposes and collects the fees for LEZ permissions and day passes in its own name and for its own account; only the late-registration fee is collected in the name and for account of the city (arts. 3.4 § 3 and 6.3 § 3). The creditor is therefore misstated for most of the fees.",
+          "proposedCorrection": "State that the debtors are jointly and severally liable for the fee; the LEZ manager collects permission and day-pass fees in its own name and for its own account, and late-registration fees in the name and for account of the city (LEZ regulation arts. 3.4 § 3, 4.4, 5.4, 6.3 § 3).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. LEZ regulation art. 4.4: 'Deze zal de retributies voor de LEZ-toelatingen in eigen naam en voor eigen rekening innen'; art. 5.4 the same for the day pass; arts. 3.4 § 3 and 6.3 § 3: 'Deze zal de retributie voor de laattijdige registratie innen in naam en voor rekening van de stad Antwerpen'. The action no longer says that the city claims the fee; a condition states who collects which fee (with the art. 1.3, 7° definition of LEZ manager) and the limitation no longer says 'towards the city'. Art. 9 joint and several liability ('Zij zijn hoofdelijk gehouden') kept.",
+          "resolutionEvidence": [
+            "e1",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e14",
+            "p-76bc73b03b2b4788fb1ecec5",
+            "p-128276644a968606f0ba0504",
+            "p-59e7dd92ff01d412d73abfa8",
+            "p-966277e218c3c7383724f229",
+            "p-4ca4c649b13ea736c84b7dfb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The late-registration time limit is cited only for art. 3.2 § 2; art. 6.2 § 2 sets the same 30 calendar days for the late registration of art. 2.2, 5° (data adjustment), which fee regulation art. 6 also covers.",
+          "proposedCorrection": "Cite arts. 3.2 § 2 and 6.2 § 2.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. LEZ regulation art. 6.2 § 2 sets the same 30 calendar days after notice of the administrative fine for the late registration of art. 2.2, 5°, and fee regulation art. 6 covers the late registration of 'artikel 3.4, §2 en 6.3, §2'. Timing now cites arts. 3.2 § 2 and 6.2 § 2 with new evidence e13.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e13",
+            "p-d3d8f424702879365ff7bbf4",
+            "p-08548d3c7884c36666f3d063"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f3] Joint and several liability (art. 9) and the payment terms (art. 10 with the LEZ regulation time limits) are separately amendable rules; acceptable together only if the non-split is explained.",
+          "proposedCorrection": "Explain the non-split in the limitations or split art. 10 into its own record.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by explaining the non-split, which the finding allows. Fee regulation art. 10 reads only 'De betaling van de verschuldigde retributie dient te gebeuren binnen de termijnen voorzien in het LEZ-reglement': it sets no time limit of its own and governs payment of the fee whose debtors art. 9 names. A limitation now states this.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-352af652db8dc45425ac221d",
+            "p-6154b78493be8af4fc34c5d9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The action says 'the city can claim the whole fee from each of them' and the limitations say 'This is liability towards the city'. LEZ regulation arts. 4.4 and 5.4 entrust collection of the permission and day-pass fees to the LEZ manager, which collects them 'in eigen naam en voor eigen rekening'; only the late-registration fee is collected in the name and for the account of the city (arts. 3.4 § 3 and 6.3 § 3). The record therefore misstates who claims two of the three fees.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the persons named in art. 9 are jointly and severally liable for the fee; that the LEZ manager collects the permission and day-pass fees in its own name and for its own account (LEZ regulation arts. 4.4 and 5.4) and the late-registration fee in the name and for the account of the city (arts. 3.4 § 3 and 6.3 § 3). Add quotes from those articles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. LEZ regulation art. 4.4: 'Deze zal de retributies voor de LEZ-toelatingen in eigen naam en voor eigen rekening innen'; art. 5.4 the same for the day pass; arts. 3.4 § 3 and 6.3 § 3: 'Deze zal de retributie voor de laattijdige registratie innen in naam en voor rekening van de stad Antwerpen'. The action no longer says that the city claims the fee; a condition states who collects which fee (with the art. 1.3, 7° definition of LEZ manager) and the limitation no longer says 'towards the city'. Art. 9 joint and several liability ('Zij zijn hoofdelijk gehouden') kept.",
+          "resolutionEvidence": [
+            "e1",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e14",
+            "p-76bc73b03b2b4788fb1ecec5",
+            "p-128276644a968606f0ba0504",
+            "p-59e7dd92ff01d412d73abfa8",
+            "p-966277e218c3c7383724f229",
+            "p-4ca4c649b13ea736c84b7dfb"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The late-registration time limit cites only art. 3.2 § 2; the same 30-calendar-day limit applies to a late data-adjustment registration under art. 6.2 § 2, whose fee is also covered (fee regulation art. 6).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Cite arts. 3.2 § 2 and 6.2 § 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. LEZ regulation art. 6.2 § 2 sets the same 30 calendar days after notice of the administrative fine for the late registration of art. 2.2, 5°, and fee regulation art. 6 covers the late registration of 'artikel 3.4, §2 en 6.3, §2'. Timing now cites arts. 3.2 § 2 and 6.2 § 2 with new evidence e13.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e13",
+            "p-d3d8f424702879365ff7bbf4",
+            "p-08548d3c7884c36666f3d063"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6154b78493be8af4fc34c5d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bb52474262069199763a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac3123306a4e33e25b073f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa8b0a513bf78ba52e6b3cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b582b21e4753162338ff70e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76bc73b03b2b4788fb1ecec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128276644a968606f0ba0504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e7dd92ff01d412d73abfa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966277e218c3c7383724f229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3d8f424702879365ff7bbf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08548d3c7884c36666f3d063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-822b256fea8db51c10bad058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eda32163746dd57e1109bcb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8700730493c34b4122ad6ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06a5448d7c0423312d3a3f66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier Antwerp LEZ fee regulation (before 2026) and any fee regulation for 2028 or later: not archived."
+      ],
+      "notes": "Creditor corrected: the LEZ manager collects permission and day-pass fees in its own name and for its own account, the late-registration fee in the name and for the account of the city; art. 6.2 § 2 added; non-split of arts. 9 and 10 explained."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10222 propositions, worktree at main 63ad47618106 with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10222 records, 4593 edges, 0 errors, 0 dependency cycles, 70 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-939c3650-ae25-43d8-96b4-bf300f7a8e46 and validate.history fr-c61d75f7-0c2b-41e5-939c-219b1482c0a2",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main 63ad47618106, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3180fe13507d1c97c54539c4, fence 2974 (scope improvement:lp-7218ae5bab8a3610c7f47b74), routed by improvement.plan fr-345b0aab-e9b5-439b-bc37-3ce46ec68d12. Findings handled: the two blind Opus INITIAL_REVIEW results of lp-7218ae5bab8a3610c7f47b74; all MAJOR and MINOR findings resolved, none dismissed. No split or merge. No typed edge in the corpus points to either record. No twin with the same defect found among the Antwerp LEZ records."
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8c2908b5-cf76-44a0-81fc-b87386cf5494",
+  "kind": "definition",
+  "title": "Flemish accessibility regulation, art. 1, 13° (version from 1 January 2024): 'multi-family dwellings' (meergezinswoningen) are constructions or parts of constructions with more than two dwelling units",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+      "passageId": "p-40e10803913d8acf2bec4341",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 1. ( 01/01/2024 - ... )"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+      "passageId": "p-c654d07146d207e486a0db04",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "13° meergezinswoningen : constructies of delen van constructies met meer dan twee wooneenheden;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-accessibility-amendment-decree-2011-02-18",
+      "sourceSha256": "981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0",
+      "passageId": "p-c842de92274e05ad3a6d6b1d",
+      "versionId": "1168317",
+      "versionStart": "2011-03-31",
+      "versionEnd": "",
+      "quote": "13° meergezinswoningen : constructies of delen van constructies met meer dan twee wooneenheden;"
+    }
+  ],
+  "actor": {
+    "text": "Anyone applying the accessibility regulation (designers, permit authorities, builders).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Classify a construction as a multi-family dwelling when it meets art. 1, 13°.",
+    "evidenceIds": ["e1", "e8"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Multi-family dwelling: more than two dwelling units.",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "limitations": [
+    "Package rq-e665a5d557bfbd537394a1ea10086b06 (p-c654d071…); context passage p-40e10803… (art. 1 header and 1° to 11°). Source: Flemish government decree of 5 June 2009 establishing a regional urban-planning regulation on accessibility (gewestelijke stedenbouwkundige verordening toegankelijkheid), Codex Vlaanderen consolidation 'geldt op 07/12/2026' (archived HTML, SHA-256 6c5bf5bd…). The article's own Codex version date is quoted; amendments after the archive date were not checked.",
+    "Applies only to works on publicly accessible constructions that need an urban-planning (now environmental) permit or a notification, within the scope of arts. 2 to 10; the regulation's references to the 1999 planning decree and the 'stedenbouwkundige vergunning' have to be read with the current Flemish Spatial Planning Code and Environmental Permit Decree, which were not read. The permitting authority may grant deviations under art. 33.",
+    "Art. 1 was amended by the decrees of 18 February 2011 and 12 May 2023 (Codex relations); its version from 1 January 2024 is quoted. Other art. 1 definitions are separate records: 'publicly accessible' and 'technical room' (15°, 20°) lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7, 'total publicly accessible area' (22°) lk-f03e23be-e943-42f5-9b06-5845831dcaaf, 'rebuilding' (10°) lk-46125036-5810-48d5-8deb-1a20b7c81d0f, 'renovating' (25°) lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109, 'free and level turning space' (27°) lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc, 'multi-family dwellings' (13°) lk-8c2908b5-cf76-44a0-81fc-b87386cf5494.",
+    "Flie could use this definition when it holds the accessibility checklist for a Flemish job whose permit imposes the regulation (art. 11); the permitted plans and permit conditions prevail, and Flie must not declare a building compliant.",
+    "LR5 improvement 2026-12-25: split from the compound record lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe; this record states the definition of 'multi-family dwellings' (13°) only. Quotations re-checked against the archived Codex text.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+      "evidenceIds": ["e1", "e8"],
+      "note": "Atomic successor: art. 1, 13°."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e1", "e9"],
+      "note": "Start of the archived version of Art. 1 of the accessibility regulation of 5 June 2009, amended by the decree of 12 May 2023 (published 10 October 2023). Later than strictly necessary: Art. 1 of the decree of 18 February 2011 already gave 13° the same words from 31 March 2011. The later version dropped the regulation's own definition of 'constructie' (3°). The decree of 2023 is not archived, so its rule for permit applications filed before 1 January 2024 was not seen; for those the 2011 wording is the same."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex text, as valid on 7 December 2026, shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

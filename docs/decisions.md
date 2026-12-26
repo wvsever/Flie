@@ -179,3 +179,4 @@
 | [D-3def2b35-d131-48b7-b208-45b7d5a2c762](decisions/d-3def2b35-d131-48b7-b208-45b7d5a2c762.md#d-3def2b35-d131-48b7-b208-45b7d5a2c762) | The handover files in one download (BC40) |
 | [D-82a90380-c58e-47e8-8544-f36d59e9b0b6](decisions/d-82a90380-c58e-47e8-8544-f36d59e9b0b6.md#d-82a90380-c58e-47e8-8544-f36d59e9b0b6) | Later orders of a prevention measure (BC59) |
 | [D-0cdcccba-5c45-4c74-927d-14e8b5072258](decisions/d-0cdcccba-5c45-4c74-927d-14e8b5072258.md#d-0cdcccba-5c45-4c74-927d-14e8b5072258) | Weeks marked as given to payroll (BC53) |
+| [D-e2ab258f-3076-46be-8dd6-7ca3e82b48ef](decisions/d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef.md#d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef) | Notes about apprentices for supervisors (BC75) |

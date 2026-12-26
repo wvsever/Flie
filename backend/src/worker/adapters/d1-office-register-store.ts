@@ -1,8 +1,11 @@
 import type {
   OfficeDue,
+  OwnItem,
   OfficeRegisterStore,
   RegisterRecord,
   RegisterRefusal,
+  SiteTool,
+  ToolPlace,
 } from '../../application/office-registers';
 import type { RegisterSpec } from '../../domain/office-registers';
 import type { LocalDate } from '../../domain/dates';
@@ -55,6 +58,11 @@ export const OFFICE_DUE = `SELECT
        OR answer_by <= date(?1, '+14 days'))
   ) AS damage`;
 
+/** The line of `tool_places` a tool's current place is compared with. */
+const LATEST_PLACE = `SELECT l.id FROM tool_places l WHERE l.tool_id = ?1
+  ORDER BY l.recorded_at DESC, l.rowid DESC LIMIT 1`;
+const PLACES_KEPT = 50;
+
 /**
  * The office's plain registers (ADRs 0137 to 0140). Table and column names come from the domain's
  * description only, never from a request. Each change is written with its audit event, which holds
@@ -98,6 +106,53 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
       .bind(this.newId(), actorId, `${spec.resource}.${action}`, spec.resource, id, at);
   }
 
+  /**
+   * Keeps where a tool was (BC72): a new line when its site or vehicle differs from the last one, a
+   * corrected day on that line when only the day does, and never more than fifty. They compare with
+   * what is stored, so a refused or repeated change writes nothing.
+   */
+  private places(toolId: string, at: string): D1PreparedStatement[] {
+    return [
+      this.db
+        .prepare(
+          `UPDATE tool_places SET placed_on = t.placed_on FROM tools t
+           WHERE t.id = ?1 AND tool_places.id = (${LATEST_PLACE})
+             AND tool_places.worksite_id IS t.worksite_id AND tool_places.vehicle_id IS t.vehicle_id
+             AND tool_places.placed_on IS NOT t.placed_on`,
+        )
+        .bind(toolId),
+      this.db
+        .prepare(
+          `INSERT INTO tool_places (id, tool_id, worksite_id, vehicle_id, placed_on, recorded_at)
+           SELECT ?2, t.id, t.worksite_id, t.vehicle_id, t.placed_on, ?3 FROM tools t
+           WHERE t.id = ?1 AND NOT EXISTS (SELECT 1 FROM tool_places p
+             WHERE p.id = (${LATEST_PLACE})
+               AND p.worksite_id IS t.worksite_id AND p.vehicle_id IS t.vehicle_id)`,
+        )
+        .bind(toolId, this.newId(), at),
+      this.db
+        .prepare(
+          `DELETE FROM tool_places WHERE id IN (SELECT id FROM tool_places WHERE tool_id = ?1
+             ORDER BY recorded_at DESC, rowid DESC LIMIT -1 OFFSET ${String(PLACES_KEPT)})`,
+        )
+        .bind(toolId),
+    ];
+  }
+
+  async toolPlaces(id: string): Promise<ToolPlace[] | null> {
+    const [tool, places] = await this.db.batch<ToolPlace>([
+      this.db.prepare('SELECT id FROM tools WHERE id = ?').bind(id),
+      this.db
+        .prepare(
+          `SELECT worksite_id AS worksiteId, vehicle_id AS vehicleId, placed_on AS placedOn,
+             recorded_at AS recordedAt
+           FROM tool_places WHERE tool_id = ? ORDER BY recorded_at DESC, rowid DESC`,
+        )
+        .bind(id),
+    ]);
+    return tool?.results.length === 1 ? (places?.results ?? []) : null;
+  }
+
   async add(
     spec: RegisterSpec,
     record: RegisterRecord,
@@ -117,6 +172,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
           )
           .bind(...names.map(([name]) => record[name] ?? null), record.id, at, at, spec.max),
         this.audit(spec, 'added', record.id, actorId, at),
+        ...(spec.keepsPlaces ? this.places(record.id, at) : []),
       ]);
       if (changed(result)) return 'added';
     } catch (error: unknown) {
@@ -146,6 +202,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
           )
           .bind(...names.map(([name]) => record[name] ?? null), at, record.id, expectedVersion),
         this.audit(spec, 'changed', record.id, actorId, at),
+        ...(spec.keepsPlaces ? this.places(record.id, at) : []),
       ]);
       return changed(result) ? 'changed' : 'stale';
     } catch (error: unknown) {
@@ -160,6 +217,30 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
       this.db.prepare(`DELETE FROM ${spec.table} WHERE id = ?`).bind(id),
     ]);
     return changed(result);
+  }
+
+  async siteTools(worksiteId: string): Promise<SiteTool[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, kind, name, identifier, placed_on AS placedOn, hire_ends_on AS hireEndsOn,
+           next_inspection_on AS nextInspectionOn
+         FROM tools WHERE worksite_id = ? AND gone_on IS NULL ORDER BY name, id LIMIT 500`,
+      )
+      .bind(worksiteId)
+      .all<SiteTool>();
+    return rows.results;
+  }
+
+  async itemsWith(workerId: string): Promise<OwnItem[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, kind, name, identifier, quantity, given_on AS givenOn FROM worker_items
+         WHERE worker_id = ? AND returned_on IS NULL
+         ORDER BY given_on DESC, name COLLATE NOCASE, id LIMIT 500`,
+      )
+      .bind(workerId)
+      .all<OwnItem>();
+    return rows.results;
   }
 
   async due(today: LocalDate): Promise<OfficeDue> {

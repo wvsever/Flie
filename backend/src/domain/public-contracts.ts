@@ -14,11 +14,25 @@ const MAX_CENTS = 100_000_000_000;
 const DECREE_FROM_CENTS = 3_000_000;
 
 /**
+ * Who buys the works, as the contract documents say (art. 6, §§ 1, 7° and 4): a contracting
+ * authority, a public undertaking in the special sectors, or a buyer nearly outside the decree.
+ */
+export const BUYERS = ['unknown', 'authority', 'undertaking', 'exempt'] as const;
+export type Buyer = (typeof BUYERS)[number];
+const isBuyer = (raw: unknown): raw is Buyer => BUYERS.some((one) => one === raw);
+
+/**
  * Whether that decree applies by itself. The browser works this out for the office; a supervisor
  * may not receive the estimate, so the server answers for the site page.
  */
-export const decreeByItself = (estimatedValueCents: number | null): 'yes' | 'no' | 'unknown' =>
-  estimatedValueCents === null ? 'unknown' : estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
+export function decreeByItself({
+  estimatedValueCents,
+  buyer,
+}: Pick<PublicContractFields, 'estimatedValueCents' | 'buyer'>): 'yes' | 'no' | 'unknown' {
+  if (buyer === 'exempt') return 'no';
+  if (estimatedValueCents === null) return 'unknown';
+  return estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
+}
 
 export interface PublicContractFields {
   readonly authority: string;
@@ -42,6 +56,7 @@ export interface PublicContractFields {
   readonly verificationDays: number | null;
   /** The recognition category or subcategory the contract documents name (BC31). */
   readonly category: string | null;
+  readonly buyer: Buyer;
 }
 export interface PublicContract extends PublicContractFields {
   readonly projectId: string;
@@ -115,6 +130,8 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
     return bad('estimatedValueCents', 'range');
   const category = body['category'] ?? null;
   if (category !== null && !isRecognitionCategory(category)) return bad('category', 'unknown');
+  const buyer = body['buyer'] ?? 'unknown';
+  if (!isBuyer(buyer)) return bad('buyer', 'unknown');
   const verificationDays = body['verificationDays'] ?? null;
   if (verificationDays !== null && !whole(verificationDays, 1, 30))
     return bad('verificationDays', 'range');
@@ -142,6 +159,7 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
       processingDays,
       estimatedValueCents,
       category,
+      buyer,
       verificationDays,
       ...read.days,
     },
@@ -180,11 +198,16 @@ export function sameClaim(a: PublicClaim, b: PublicClaim): boolean {
   ).every((key) => a[key] === b[key]);
 }
 
-/** What a line of the detailed statement is (art. 95, § 1): points 1 and 2, 3, and 4. */
-export const CLAIM_LINE_KINDS = ['item', 'order', 'proposed'] as const;
+/**
+ * What a line of the detailed statement is (art. 95, § 1): points 1 and 2, 3, and 4; and the price
+ * revision by the contract's own clause (art. 38/7).
+ */
+export const CLAIM_LINE_KINDS = ['item', 'order', 'proposed', 'revision'] as const;
 export type ClaimLineKind = (typeof CLAIM_LINE_KINDS)[number];
 export const LINES_PER_STATEMENT = 300;
 const MAX_THOUSANDTHS = 1_000_000_000;
+/** A coefficient of ten, in hundred-thousandths: far above any revision, and catches a slip. */
+const MAX_FACTOR = 1_000_000;
 
 export interface ClaimLine {
   readonly kind: ClaimLineKind;
@@ -197,6 +220,11 @@ export interface ClaimLine {
   readonly listedThousandths: number | null;
   /** Carried out in this claim; negative to correct an earlier one. */
   readonly quantityThousandths: number;
+  /** For a revision only: the coefficient times 100 000, and the amount it applies to. */
+  readonly revisionFactor: number | null;
+  readonly revisionBaseCents: number | null;
+  /** What the authority's record accepts for this line; null when no correction is noted. */
+  readonly acceptedCents: number | null;
 }
 export interface ClaimStatement {
   /** The claim's amount without VAT, which the statement supports. */
@@ -217,6 +245,13 @@ function readClaimLine(raw: unknown): Read<ClaimLine> {
     if (typeof itemKey !== 'string' || !UUID.test(itemKey)) return bad('itemKey', 'uuid');
     if (!whole(listedThousandths, 1, MAX_THOUSANDTHS)) return bad('listedThousandths', 'range');
   } else if (itemKey !== null || listedThousandths !== null) return bad('itemKey', 'not-an-item');
+  const revisionFactor = body['revisionFactor'] ?? null;
+  const revisionBaseCents = body['revisionBaseCents'] ?? null;
+  if (kind === 'revision') {
+    if (!whole(revisionFactor, 1, MAX_FACTOR)) return bad('revisionFactor', 'range');
+    if (!whole(revisionBaseCents, 1, MAX_CENTS)) return bad('revisionBaseCents', 'range');
+  } else if (revisionFactor !== null || revisionBaseCents !== null)
+    return bad('revisionFactor', 'not-a-revision');
   const description = line(body['description'], 200);
   if (description === undefined) return bad('description', 'length');
   if (description === null) return bad('description', 'required');
@@ -227,6 +262,9 @@ function readClaimLine(raw: unknown): Read<ClaimLine> {
   const quantityThousandths = body['quantityThousandths'];
   if (!whole(quantityThousandths, -MAX_THOUSANDTHS, MAX_THOUSANDTHS) || quantityThousandths === 0)
     return bad('quantityThousandths', 'range');
+  const acceptedCents = body['acceptedCents'] ?? null;
+  if (acceptedCents !== null && !whole(acceptedCents, -MAX_CENTS, MAX_CENTS))
+    return bad('acceptedCents', 'range');
   return {
     ok: true,
     fields: {
@@ -237,6 +275,9 @@ function readClaimLine(raw: unknown): Read<ClaimLine> {
       unitPriceCents,
       listedThousandths: listedThousandths,
       quantityThousandths,
+      revisionFactor,
+      revisionBaseCents,
+      acceptedCents,
     },
   };
 }
@@ -253,7 +294,9 @@ export function readClaimStatement(body: Body): Read<ClaimStatement> {
   for (const each of raw) {
     const read = readClaimLine(each);
     if (!read.ok) return read;
-    const { itemKey } = read.fields;
+    const { itemKey, kind } = read.fields;
+    if (kind === 'revision' && lines.some((other) => other.kind === kind))
+      return bad('kind', 'twice');
     if (itemKey !== null) {
       if (keys.has(itemKey)) return bad('itemKey', 'twice');
       keys.add(itemKey);

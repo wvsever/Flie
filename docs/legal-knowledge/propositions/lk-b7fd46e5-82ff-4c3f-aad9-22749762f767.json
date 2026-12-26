@@ -347,7 +347,8 @@
     "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-064b84e099103c11a888727f) found that the record stated the annex X ventilation requirement for these buildings without the art. 53 exemption for animal rooms and energy-intensive plant-product storage and production rooms, which is now added, with art. 54 as scope context; the covered elements are now given per trigger, since art. 58 covers all roofs, ceilings and walls not in contact with the ground and arts. 59-60 only new, renewed or post-insulated ones. Article versions as archived (all from 1 January 2019).",
     "The art. 1 definitions are archived only in the version from 1 January 2024; the wording in force for files from 1 January 2015 to 31 December 2023 is not archived and stays unknown. Arts. 58-60 are archived only in the version from 1 January 2019; the rules for files from 1 January 2015 before that version, and any transitional rule choosing the applicable version, were not read and stay unknown.",
     "Art. 1, 18° defines primary processing of plant products without a constant-temperature criterion; the passages read do not say whether 'energie-intensieve' in arts. 58-60 also qualifies primary processing.",
-    "LR5 improvement 2026-12-25: two Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-81b2c570b6510f9ca78d22e3) found that the record presented the art. 54 exemption as possibly applicable although art. 1, 15° excludes these buildings from the definition of an agricultural building with a low energy need, and that the art. 1, 4°, 5° and 18° definitions limiting the building categories were missing; art. 54 is now stated as not applicable, the definitions are added as a condition, the actor is the declarant named in art. 61 instead of contractors, the title no longer suggests post-insulated walls are covered in renovation, and a DEPENDS_ON edge to the art. 53 record is added."
+    "LR5 improvement 2026-12-25: two Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-81b2c570b6510f9ca78d22e3) found that the record presented the art. 54 exemption as possibly applicable although art. 1, 15° excludes these buildings from the definition of an agricultural building with a low energy need, and that the art. 1, 4°, 5° and 18° definitions limiting the building categories were missing; art. 54 is now stated as not applicable, the definitions are added as a condition, the actor is the declarant named in art. 61 instead of contractors, the title no longer suggests post-insulated walls are covered in renovation, and a DEPENDS_ON edge to the art. 53 record is added.",
+    "LR5 improvement 2026-12-25: split into lk-1c4e5013-656b-4289-8c31-f1f988ab11ad (art. 58, new construction), lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585 (art. 59, renovation) and lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602 (art. 60, change of use after which energy is used to reach a specific indoor temperature, which the text does not limit to heating), after two Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-1c7b389a08241a7e236c2eac); the successors also state that the archive shows the articles with no end date. This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -365,5 +366,14 @@
       "evidenceIds": ["e11"],
       "note": "The annex X ventilation requirement of arts. 58-60 does not apply in the rooms exempted by art. 53 (animal rooms and rooms for energy-intensive storage or production of plant products), stated on its own in the target."
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the separate requirements of art. 58 (new construction), art. 59 (renovation) and art. 60 (change of use after which energy is used to reach a specific indoor temperature); the Opus final review claude-w25-rev-a (25 December 2026) found them separately amendable with distinct triggers. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+      "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+      "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602"
+    ]
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7faacbf9-6c11-48bb-bd1b-800657e38c73",
   "kind": "threshold",
   "title": "Flemish traffic regulation art. 44 (from 1 June 2027): on bridges, drivers of vehicles and combinations with a maximum authorised mass above 7.5 tonnes keep a distance of at least 15 metres between each other",
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 44. Op bruggen houdt de bestuurders van voertuigen en slepen met een maximale toegelaten massa van meer dan 7,5 ton, onderling een afstand van ten minste 15 meter."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 62.Dit besluit treedt in werking op [1 1 juni 2027]1."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "sourceSha256": "1e033cb0c005746b5b58276951c230182a253db87e80460adc4c0a93e5e16a78",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "versionId": "",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "wordt de datum “1 september 2026” vervangen door de datum “1 juni 2027”."
     }
   ],
   "actor": {
@@ -47,14 +67,18 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
-    "propositionSha256": "7005fc323561b1c1cdbe861ad3d169a6a860adf6958d31886fa384ec13d0e458",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 44 of the Flemish traffic regulation is quoted exactly; the rule applies from 1 June 2027 and is not yet in force."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-06-01",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Future rule, not yet in force: art. 62 of the Flemish Government decree of 19 July 2024 lets art. 44 start on 1 June 2027. Art. 1 of the decree of 26 June 2026 postponed it from 1 September 2026; the Justel header still shows that older date. A further postponement after 10 July 2026 was not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }

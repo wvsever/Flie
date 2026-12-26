@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
   "kind": "obligation",
   "title": "Flemish decree of 20 December 2013 on exceptional transport, arts. 8-10: the traffic coordinator, named in writing by the user, leads the convoy, follows the route and permit conditions, reports obstacles to be removed to the road manager in time, checks before departure that vehicles and convoy match the permit (except weighing) and gives the departure signal only then; the coordinator or escort may stop cross traffic at junctions, hold traffic at red lights until the convoy clears, stop traffic on roads up to 70 km/h and prevent overtaking",
@@ -146,7 +146,8 @@
     "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3…), text updated to 8 December 2020; the header states entry into force as 'onbepaald' (art. 14 links it to the enforcement decree on special road transport). Whether and since when each article applies, and later amendments, were not verified.",
     "Several quotes start after the garbled \"ö\" of \"verkeerscoördinator\" in the extraction.",
     "Recognition of the coordinator (art. 11) is outside the assigned passages.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-26: split by article. Arts. 8-9 (written designation and duties of the traffic coordinator) and art. 10 (duty of the coordinator or escort to watch over the journey and direct road users, with powers to regulate traffic) have different actors and modalities and are now lk-5f1be6f7-c108-483e-bd34-07280ebf60ad and lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912; this record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -156,5 +157,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the coordinator's designation and duties under arts. 8-9 with the art. 10 duty and traffic-regulating powers of the coordinator or escort, a different actor set and modality. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+      "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912"
+    ]
+  }
 }

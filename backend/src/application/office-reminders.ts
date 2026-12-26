@@ -16,6 +16,7 @@ import {
   type OpenPaperwork,
   type PaperworkFound,
   type PaperworkSources,
+  type SitePaperwork,
 } from './open-paperwork';
 import { undeclaredSince } from './payment-holds';
 import { fail, ok, type Result } from './result';
@@ -64,8 +65,17 @@ export interface OfficeReminders extends OpenPaperwork {
    */
   readonly pumpingReturns: number;
   readonly plannedSites: readonly PlannedSite[];
+  /** Approved receipts nobody recorded a repayment for (BC14, ADR 0037). */
+  readonly receiptsToRepay: number;
+  /**
+   * Active workers whose first category is I or I A and still recent enough for a date of the
+   * categories agreement to matter (BC35, ADR 0077); the browser works out the dates.
+   */
+  readonly starters: number;
   /** Letters still to send on public works, near or past their last day (BC43, ADR 0097). */
   readonly publicLetters: number;
+  /** Advances on public contracts asked for 30 days ago or more, not received (BC81, ADR 0157). */
+  readonly publicAdvances: number;
 }
 
 export interface OfficeReminderStore {
@@ -118,5 +128,37 @@ export async function readOfficeReminders(
     lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
     claimDays: choices.bankruptcyFiles ? found.claimDays : [],
     pumpingReturns: choices.pumpingLog && pumpingSeason(day) ? found.pumpingReturns : 0,
+  });
+}
+
+export interface SiteReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
+  readonly sitePaperwork: (
+    today: LocalDate,
+    worksiteIds: readonly string[],
+  ) => Promise<SitePaperwork>;
+}
+
+/**
+ * What is still open on the sites a supervisor leads today (ADR 0171): waste papers and pollution
+ * to report. Administrators read every site in `readOfficeReminders`, so they are refused here.
+ */
+export async function readSiteReminders(
+  deps: SiteReminderDeps,
+  actor: Actor | null,
+): Promise<Result<SitePaperwork>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'sites:read-supervised')) return fail({ kind: 'forbidden' });
+  const day = await today(deps);
+  const [choices, sites] = await Promise.all([
+    currentChoices(deps.choices),
+    deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
+  ]);
+  const none: SitePaperwork = { wasteReceipts: [], wasteRegister: [], pollution: [] };
+  if (sites.length === 0 || (!choices.wasteRegister && !choices.pollutionLog)) return ok(none);
+  const found = await deps.sitePaperwork(day, sites);
+  return ok({
+    wasteReceipts: choices.wasteRegister ? found.wasteReceipts : [],
+    wasteRegister: choices.wasteRegister ? found.wasteRegister : [],
+    pollution: choices.pollutionLog ? found.pollution : [],
   });
 }

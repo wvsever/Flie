@@ -1,4 +1,5 @@
 import {
+  buyerDecides,
   tenderDates,
   tenderFor,
   tenderReminders,
@@ -14,6 +15,7 @@ const TENDER: Tender = {
   authority: 'Example Town (synthetic)',
   reference: null,
   procedure: 'open',
+  specialSectors: 'no',
   closesOn: '2027-03-10',
   estimateCents: 22_000_000,
   bindingDays: 90,
@@ -82,6 +84,34 @@ describe('tender rules (BC58)', () => {
     expect(date('reasons', { estimateCents: 3_000_000 })?.date).toBe('2027-05-12');
     expect(date('reasons', { estimateCents: null })?.missing).toBe('estimate-unknown');
     expect(date('reasons', { awardCents: null })?.missing).toBe('award-unknown');
+  });
+
+  it('uses the two other amounts in the special sectors, and says when the sector decides', () => {
+    const price = (specialSectors: Tender['specialSectors'], estimateCents: number) =>
+      date('price', { procedure: 'competitive-negotiated', specialSectors, estimateCents });
+    expect(price('yes', 99_999_999)?.missing).toBe('documents');
+    expect(price('yes', 100_000_000)?.date).toBe('2027-05-03');
+    expect(price('unknown', 49_999_999)?.missing).toBe('documents');
+    expect(price('unknown', 50_000_000)?.missing).toBe('sector-unknown');
+    expect(price('unknown', 100_000_000)?.date).toBe('2027-05-03');
+    const reasons = (specialSectors: Tender['specialSectors'], awardCents: number) =>
+      date('reasons', { specialSectors, awardCents });
+    expect(reasons('yes', 43_200_000)?.date).toBe('2027-05-12');
+    expect(reasons('yes', 43_200_001)?.missing).toBe('comes-with-letter');
+    expect(reasons('unknown', 14_000_000)?.date).toBe('2027-05-12');
+    expect(reasons('unknown', 14_000_001)?.missing).toBe('sector-unknown');
+    expect(reasons('unknown', 43_200_001)?.missing).toBe('comes-with-letter');
+    // The days themselves are the same.
+    for (const id of ['errors', 'bound'] as const)
+      expect(date(id, { specialSectors: 'yes' })).toEqual(date(id));
+  });
+
+  it('warns below the European amount that some buyers there have no legal dates', () => {
+    const decides = (patch: Partial<Tender>): boolean => buyerDecides({ ...TENDER, ...patch });
+    expect(decides({ specialSectors: 'yes', estimateCents: 540_399_999 })).toBe(true);
+    expect(decides({ specialSectors: 'yes', estimateCents: null })).toBe(true);
+    expect(decides({ specialSectors: 'yes', estimateCents: 540_400_000 })).toBe(false);
+    expect(decides({ specialSectors: 'unknown' })).toBe(false);
   });
 
   it('does not know the amounts outside 2026 and 2027', () => {

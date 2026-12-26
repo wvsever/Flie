@@ -443,6 +443,8 @@ export interface DemoText {
   /** Lines in the office's registers (ADRs 0137 to 0140); every company named is invented. */
   readonly office: {
     readonly policy: string;
+    readonly architect: string;
+    readonly bank: string;
     readonly insurer: string;
     readonly lease: string;
     readonly lessor: string;
@@ -804,6 +806,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     office: {
       policy: 'Polis materiaal op de werf (demo)',
+      architect: 'Voorbeeld Architecten (demo)',
+      bank: 'Voorbeeld Bank (demo)',
       insurer: 'Voorbeeld Verzekeringen (demo)',
       lease: 'Huur van de loods (demo)',
       lessor: 'Voorbeeld Vastgoed (demo)',
@@ -1158,6 +1162,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     office: {
       policy: 'Police matériel de chantier (demo)',
+      architect: 'Exemple Architectes (demo)',
+      bank: 'Exemple Banque (demo)',
       insurer: 'Exemple Assurances (demo)',
       lease: 'Bail du hangar (demo)',
       lessor: 'Exemple Immobilier (demo)',

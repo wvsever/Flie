@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f",
   "kind": "deadline",
   "title": "VLAREM II art. 6.9.1.1 (part 6, non-classified groundwater extractions and boreholes, version from 6 October 2024): they are built and operated under the annex 5.53.1 code of good practice; since 1 January 2015 drilling, building or changing the well or borehole construction and taking it out of service may only be done by a VLAREL-recognised drilling company unless excluded from that discipline; the supervisor is notified at least two days before drilling for such extractions starts, for hand-pump extractions from 1 July 2025",
@@ -77,6 +77,7 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 6.9.1.1 is shown in its version 'vanaf 2024-10-06'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Part 6 covers non-classified installations; who the 'toezichthouder' is and how the notification is made are not stated in this passage.",
     "The metering rules for non-classified extractions (art. 6.9.1.1quater §§ 1-9) are outside the batch; only its § 10 (from 1 July 2035 for installations installed before 1 July 2025) was assigned and is not made a separate proposition.",
+    "LR5 improvement 2026-12-25: split into lk-1eae5233-c357-4937-8091-eec7f4db8996 (code of good practice), lk-c13acc08-3737-4e12-88ab-5babd6f4b188 (recognised drilling company) and lk-58cb5d44-4bb7-4ade-bb1b-2645a3ea62a8 (prior notice of the supervisor). The dated copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same open-ended version of art. 6.9.1.1 (from 6 October 2024). The original text is kept for history.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -87,14 +88,14 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "fdadbf81d4824c87b5d6bf453a411e382bd541bb144986d113faa7b72131f9f6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREM II art. 6.9.1.1 (version from 6 October 2024) was read in full; the code of good practice, the recognised drilling company, the notice to the supervisor at least two days before the work and the date of 1 July 2025 for hand pumps are as quoted. It bears on a company drilling or commissioning non-classified groundwater extractions or boreholes."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three rules of art. 6.9.1.1 with different actors, triggers and dates: the code of good practice (first paragraph, first sentence), the recognised drilling company from 1 January 2015 with its exclusion (first paragraph, second sentence) and the two-day prior notice of the supervisor, from 1 July 2025 for hand-pump extractions (second and third paragraphs). Split by sentence and paragraph; the original text and history are kept.",
+    "successorIds": [
+      "lk-1eae5233-c357-4937-8091-eec7f4db8996",
+      "lk-c13acc08-3737-4e12-88ab-5babd6f4b188",
+      "lk-58cb5d44-4bb7-4ade-bb1b-2645a3ea62a8"
+    ]
   }
 }

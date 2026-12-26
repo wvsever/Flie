@@ -776,3 +776,83 @@ Guidance, not law. The rules of [ADR 0174](adr/0174-reduced-vat-rates-for-specia
 - [ ] Circular 2018/C/6 of 18 January 2018 on school buildings ([source](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8cd2a26a-ff46-45a8-9127-db32824b047c)). BC10.
 - [ ] Circular 2026/C/67 of 16 June 2026, which changes it ([source](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/87b7dee6-b4a3-4ef5-aeaa-3a255a4db0aa)). BC10.
 - [ ] Circular 2022/C/73 of 20 July 2022 on table B, heading XI ([source](https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/d2a07a5a-2de2-4624-88fc-066344661183)). BC10.
+
+## Texts missing from the independent reviews, 25 December 2026
+
+Reviewers named these texts as referred to by a record but not in the archive ([review report](legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md)). The first group is listed for download in `legal-acquisition-retry-2026-12-25.json`. A line is ticked once the text has passed the archive review and is imported.
+
+- [ ] Flemish Government decree of 29 April 1997 laying down a general building regulation on ways for pedestrian traffic, NUMAC 1997035576, Codex document 1005401, Dutch ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1005401)). Named in two accessibility records; whether it still applies must be checked on the page. `flemish-pedestrian-ways-regulation-1997`. `lk-30fdff6f`, `lk-fabccf74`.
+- [ ] Flemish ministerial decree of 23 May 2022 on the technical requirements and amounts of the premiums under arts. 6.4.1/1/2 and following of the Energiebesluit, NUMAC 2022032279, Codex document 1037134, Dutch ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1037134)). Art. 5.52 of the heat-loss rules refers to its criteria for ventilation and control equipment. Not the decree of 20 May 2022, which is already archived. `flemish-energy-premiums-ministerial-decree-2022-05-23`. `lk-584104d7`, `lk-b901365a`.
+- [ ] Regulation (EU) 2020/852 (sustainable investment, "do no significant harm"), CELEX 32020R0852, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32020R0852)). Basis of a template that a social-housing record uses. `eu-taxonomy-regulation-2020-852`. `lk-b901365a`.
+- [ ] Regulation (EU) 2023/2832 (de minimis aid for services of general economic interest), CELEX 32023R2832, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32023R2832)). Named in a housing-support record. `eu-sgei-de-minimis-regulation-2023-2832`. `lk-c8998190`.
+- [ ] Commission Regulation (EU) No 813/2013 (ecodesign, space and combination heaters), CELEX 32013R0813, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32013R0813)). Referred to in the annexes behind a heat-pump record. `eu-space-heater-ecodesign-regulation-813-2013`. `lk-b9b3730c`.
+- [ ] Commission Delegated Regulation (EU) No 626/2011 (energy labelling, air conditioners), CELEX 32011R0626, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011R0626)). Referred to in the annexes behind a heat-pump record. `eu-air-conditioner-labelling-regulation-626-2011`. `lk-b9b3730c`.
+- [ ] Commission Regulation (EU) 2016/2281 (ecodesign, air heating and cooling products), CELEX 32016R2281, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R2281)). Referred to in the annexes behind a heat-pump record. `eu-air-heating-cooling-ecodesign-regulation-2016-2281`. `lk-b9b3730c`.
+- [ ] Commission Regulation (EU) No 206/2012 (ecodesign, air conditioners and comfort fans), CELEX 32012R0206, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32012R0206)). Referred to in the annexes behind a heat-pump record. `eu-air-conditioner-ecodesign-regulation-206-2012`. `lk-b9b3730c`.
+- [ ] VMM manual for the Excel tool "Wezer" (impact of a discharge on surface water), PDF, Dutch; guidance, not law ([source](https://vmm.vlaanderen.be/diensten-producten/impactbeoordeling-bedrijfsafvalwater/handleiding_excel_wezer_tw.pdf/@@download/file)). The permit form tells the applicant to use the tool. The address came from a web search on 25 December 2026; the page was not opened, so the edition is not known. `vmm-wezer-excel-manual`. `lk-8141dc2e`.
+- [ ] Flemish decree of 22 December 2006 on protecting water against pollution by nitrates from agricultural sources (Mestdecreet), Codex document 1015329, Dutch ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1015329)). A VLAREM record on manure refers to it. `flemish-manure-decree-2006`. `lk-d552c45d`.
+- [ ] Flemish decree of 22 December 2017 on local government, Codex document 1029017, Dutch ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1029017)). Art. 177 is named in a low-emission-zone record. `flemish-local-government-decree-2017`. `lk-2584fe2e`.
+- [ ] Council Directive 87/217/EEC (environmental pollution by asbestos), CELEX 31987L0217, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31987L0217)). VLAREM II arts. 4.7.0.1 and 6.4.0.1 implement it. `eu-asbestos-environment-directive-87-217`. `lk-2d1c489e`, `lk-ba284db2`.
+- [ ] Directive 2006/21/EC (waste from extractive industries), CELEX 32006L0021, English ([source](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006L0021)). VLAREM II section 5.2.6 builds on it; a record needs art. 21. `eu-extractive-waste-directive-2006-21`. `lk-943f3f25`.
+
+Save these from a browser. Wallex drops scripted connections, from here and from the hosted runner:
+
+- [ ] Walloon decree of 28 November 2013 amending the road-works decree of 30 April 2009, in force since 3 January 2014, French ([source](https://wallex.wallonie.be/files/pdfs/2/672_D%c3%a9cret_modifiant_le_d%c3%a9cret_du_30_avril_2009_relatif_%c3%a0_l'information%2c_la_coordination_et_l'organisation_des_chantiers_sous%2c_sur_et_au-dessus_des_voiries_ou_des_cours_d'eau_03-01-2014-.pdf)). `lk-0a178ba0`, `lk-524b45f3`, `lk-5857f75e`, `lk-5a21c094`, `lk-5e6225e7`, `lk-607a0ea3`, `lk-642c1eb1`, `lk-8a042f9f`, `lk-a11712b6`, `lk-aa861ba6`, `lk-badc54ef`, `lk-c6fb3598`, `lk-dc14f4ce`.
+- [ ] Walloon decree of 21 June 2018 replacing art. 43 of the same decree (the portal), French ([source](https://wallex.wallonie.be/files/pdfs/5/7815_D%c3%a9cret_modifiant_l'article_43_du_d%c3%a9cret_du_30_avril_2009_relatif_%c3%a0_l'information%2c_la_coordination_et_l'organisation_des_chantiers_sous%2c_sur_ou_au-dessus_des_voiries_ou_des_cours_d'eau_09-07-2018-.pdf)). `lk-53080d9d`.
+- [ ] Walloon Government decree of 8 October 2015 on the portal of art. 43, French. Wallex marks this version as valid until 1 January 2018; check whether a later version exists ([source](https://wallex.wallonie.be/files/pdfs/19/1314_Arr%c3%aat%c3%a9_du_Gouvernement_wallon_relatif_au_portail_informatique_pr%c3%a9vu_%c3%a0_l'article_43_du_d%c3%a9cret_du_30_avril_2009_relatif_%c3%a0_l'information%2c_la_coordination_et_l'organisation_des_chantiers_sous%2c_sur_ou_20-10-2015-01-01-2018.pdf)). `lk-53080d9d`.
+
+For the Walloon rules of BC39 and BC57. The addresses came from search results on 25 December 2026; the pages did not open here, so check number and title:
+
+- [ ] Walloon Government decree of 29 January 2009 on central heating, NUMAC 2009202127, version in force from 24 February 2023, French ([source](https://wallex.wallonie.be/eli/arrete/2009/01/29/2009202127/2023/02/24)). The copy listed for download stops at 2014.
+- [ ] Walloon Government decree of 12 July 2007 on installing and servicing fixed cooling equipment, NUMAC 2007202868, version of 26 November 2012, French ([source](https://wallex.wallonie.be/eli/arrete/2007/07/12/2007202868/2012/11/26)).
+- [ ] Walloon Government decree of 12 July 2007 with integral and sectoral conditions for cooling installations, NUMAC 2007202867, latest version, French ([source](https://wallex.wallonie.be/eli/arrete/2007/07/12/2007202867/)).
+- [ ] Walloon Government decree of 4 July 2002 with the list of permit headings, NUMAC 2002027818, latest version, French ([source](https://wallex.wallonie.be/eli/arrete/2002/07/04/2002027818)). It decides under which heading lowering groundwater falls.
+- [ ] Walloon Government decree of 12 February 2009 with sectoral conditions for water intakes, NUMAC 2009027058, latest version, French ([source](https://wallex.wallonie.be/eli/arrete/2009/02/12/2009027058)).
+- [ ] Walloon Government decree of 17 July 2003 with integral conditions for asbestos sites, NUMAC 2003201475, French ([source](https://wallex.wallonie.be/eli/arrete/2003/07/17/2003201475)).
+
+Address not found yet:
+
+- [ ] Council of State judgment no. 252.839 of 1 February 2022 on the Flemish low-emission-zone rules (vehicles older than 40 years). `lk-5f794f4e`, `lk-e111ae95`.
+- [ ] Annex 6 to the Brussels waste ordinance of 14 June 2012, Belgian Official Gazette of 12 May 2021, p. 47674; the merged Justel text leaves the image out. `lk-1f159ee0`.
+- [ ] Cooperation agreement of 21 June 1999 on major-accident hazards, as changed on 1 June 2006 (historical version). `lk-947e30eb`.
+- [ ] The other decrees that changed the Walloon road-works decree of 30 April 2009: 21 December 2016, 26 October 2017, 30 November 2017 and 17 December 2020; and the original text in the Belgian Official Gazette of 18 June 2009, p. 42597. Only the merged Wallex text is archived. The same records as the decree of 28 November 2013.
+- [ ] *Code de bonne pratique pour la prévention des dégâts aux installations souterraines*, reference document QR-A-5 of the Walloon standard specifications Qualiroutes. Start from the [Qualiroutes page](https://infrastructures.wallonie.be/pouvoirs-locaux/nos-thematiques/routes/qualite--construction/qualiroutes.html). `lk-0befad91`, `lk-0e16b0d8`, `lk-1b4663eb`, `lk-3bb86b96`, `lk-8a042f9f`, `lk-c6fb3598`, `lk-dd2de094`.
+- [ ] The regulations of the Walloon works coordination commission (*Commission de coordination des chantiers*) that the 2009 decree asks for and that are not in the two archived decrees of 16 July 2015: legitimate reasons (art. 9), art. 13, § 4, the fees of the pilot coordinator (art. 15, § 6), the appeal (art. 28), the as-built plan (art. 35, § 2), and arts. 48 and 48bis. Some may not exist. `lk-04f762b9`, `lk-1af82adb`, `lk-6575fe89`, `lk-a0c5dd3a`, `lk-aa861ba6`, `lk-d3e05ce0`, `lk-fb2ae472`.
+- [ ] The drawings of annex 1 to the Walloon signalling decree of 16 December 2020, Belgian Official Gazette of 11 February 2021. `lk-dc6acd47`.
+- [ ] Annexes 1 to 3 of the Antwerp low-emission zone regulation, and any change by the city council after December 2023. `lk-3388642f`, `lk-53e159d4`, `lk-8573a605`, `lk-a423d9d5`, `lk-b7616abd`.
+- [ ] Annex 6 (airtightness) to the Flemish ministerial decree of 28 December 2018 on energy performance; the articles are archived as `flemish-energy-ministerial-decision`. `lk-584104d7`.
+- [ ] The VMSW standard form and templates, and the communication rules for EU-funded support (the site board); guidance, not law. `lk-9eb6bc73`.
+
+From the first review of unlinked records ([review report](legal-knowledge/research-results/unlinked-records-review-round-8-2026-12-25.md)); not in the archive, address not looked up yet:
+
+- [ ] Flemish shipping decree (Scheepvaartdecreet), consolidated; only the amending decree of 5 June 2026 is archived. `lk-6bafa256`, `lk-6e6b7511`, `lk-9768a7b1`, `lk-d3448123`.
+- [ ] Cooperation agreement of 2 February 2018 on residence and work permits for foreign workers, in particular art. 19 (incomplete applications). `lk-104eab6d`.
+- [ ] Cooperation agreement of 6 December 2018 implementing the one of 2 February 2018. `lk-20169a53`.
+- [ ] Flemish decree of 30 April 2004 on social supervision, consolidated, in particular art. 13/2 (administrative fines); only the amending decree of 27 October 2023 is archived. `lk-57e1a3a2`, `lk-78833604`.
+- [ ] National Labour Council collective agreement no. 43 of 2 May 1988 with the current amount of the guaranteed average minimum monthly income. `lk-8fac266f`.
+- [ ] National Labour Council collective agreement no. 85 on telework. `lk-0ab56994`, `lk-d98dd94e`.
+- [ ] Income Tax Code 1992, arts. 66, 32/1 and 32/2, consolidated, income 2026. `lk-43fdf21d`, `lk-cebcfded`, `lk-68abbdd5`.
+- [ ] Social Penal Code art. 101 as it read before the Act of 15 May 2024. `lk-1adcd478`, `lk-4926044d`.
+- [ ] Annexes 1 and 3 to Book VIII of the Code of Economic Law (accessibility requirements, criteria for a disproportionate burden). `lk-4887b147`, `lk-c18485ea`, `lk-dd622376`.
+- [ ] The Flemish ministerial list of middle-skilled functions with a structural shortage and the current VDAB shortage-occupation list. `lk-fd37d9d1`.
+- [ ] The royal decree that sets the start of chapter 12 (removals sector), if it exists. `lk-04e71ef5`, `lk-2d92d993`, `lk-b376fa89`, `lk-f2675dda`.
+- [ ] Regulation (Euratom, EC) No 2185/96 (on-the-spot checks by the Commission), English. `lk-664bb649`.
+
+## Texts missing from review round 9, 26 December 2026
+
+Reviewers named these texts as needed for a record but not in the archive ([review report](legal-knowledge/research-results/legal-review-round-9-2026-12-26.md)). A scripted request to Justel got the publisher's bot check on 26 December 2026, so save the Justel texts from a browser.
+
+- [ ] Brussels ordinance of 7 March 2024 amending the Code of Air, Climate and Energy Management, Justel number 2024-03-07/16, with its transitional rules (art. 79), Dutch and French. The records on energy-performance works in Brussels use the merged text only, among them `lk-9a6194a1`.
+- [ ] ORES connection contract (4 September 2025) and RESA connection contract (25 November 2021) for gas connections of 250 m³(n)/h or more, listed in the CWaPE register; operator conditions, not law. `lk-0acfdf22`, `lk-2333cbeb`, `lk-49f87315`, `lk-58321b3f`, `lk-6126d818`, `lk-7560e569`.
+- [ ] Royal decree of 9 May 2001 on LPG installations in motor vehicles, Dutch. `lk-29780153`.
+- [ ] Annex II, Part 5 of Regulation (EC) No 1272/2008 as it applied on 9 December 2024, before Regulation (EU) 2024/2865. `lk-e69b5b1e`.
+- [ ] Antwerp fee regulation that applied before 1 January 2026. `lk-441c3765`.
+- [ ] Implementing royal decree under art. III.31 of the Code of Economic Law (public display of company-register data). `lk-e444775a`.
+- [ ] Any royal decree that sets an earlier date under art. 77 of the Programme Act of 22 December 2023. `lk-7710ef61`.
+- [ ] Arts. 11.10.1 to 11.10.3 of the Flemish heritage decision as in force before 1 January 2023. `lk-f1ac6079`.
+- [ ] The act that introduced the form version of 3 November 2026. `lk-d1e6c969`.
+- [ ] Flemish decree of 22 December 2023 on the Vastgoedinformatieplatform. `lk-22b34796`.
+- [ ] Annex 5.17.2 of VLAREM II as it applied before 1 January 2025. `lk-b4ff82f1`.
+- [ ] OVAM standard procedures for the soil remediation project and for aftercare. `lk-a0ae05a4`, `lk-a2ee6cd9`.
+- [ ] Code of Companies and Associations, rules on a partial demerger. `lk-25f2682e`.
+- [ ] NBN D 51-004, NBN EN 1775 and NBN D 51-001 (gas installations). Paid standards; not law. `lk-8321a951`.

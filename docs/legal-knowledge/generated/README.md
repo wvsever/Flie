@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1425. Passage ranges: 179020.
+Sources: 1427. Passage ranges: 179074.
 
 ## Extraction status
 
-- EXTRACTED: 1394
+- EXTRACTED: 1396
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -292,6 +292,8 @@ Sources: 1425. Passage ranges: 179020.
 | [Brugel decision 380 of 26 February 2026 on an amendment of the technical regulation for the Brussels electricity distribution grid](sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md) | VERIFIED | EXTRACTED | 31 |
 | [Brugel decision 414 of 20 October 2026 approving the proposed amendment of the technical regulation for the Brussels gas distribution grid, with the text of the amended regulation and its annexes; the amendments enter into force on 1 January 2027](sources/brugel-decision-414-2026-gas-technical-regulation.md) | FUTURE_EFFECTIVE | EXTRACTED_WITH_GAPS | 576 |
 | [Brugel decision 80 of 5 December 2018 approving the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-80-2018-technical-regulations.md) | VERIFIED | EXTRACTED_WITH_GAPS | 913 |
+| [Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, French), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)](sources/brussels-renolution-premiums-guidance-2026-12-fr.md) | VERIFIED | EXTRACTED | 27 |
+| [Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, Dutch), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)](sources/brussels-renolution-premiums-guidance-2026-12-nl.md) | VERIFIED | EXTRACTED | 27 |
 | [Check inhoudingsplicht, the online check of FOD Financien and RSZ whether an invoice must be withheld for a contractor (not law)](sources/check-inhoudingsplicht-service.md) | VERIFIED | EXTRACTED | 2 |
 | [Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)](sources/circular-2018-c-73-withholding-exemption-construction-shift-work.md) | VERIFIED | EXTRACTED | 11 |
 | [Circular 2020/C/38 on the exemption from paying over payroll withholding tax for undertakings doing immovable works in team work on site, FisconetPlus (not law)](sources/circular-2020-c-38-withholding-exemption-construction-teams.md) | VERIFIED | EXTRACTED | 38 |

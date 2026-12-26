@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab2563d7dd3925c268c5917b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+  "startedAt": "2026-12-25T12:07:29Z",
+  "completedAt": "2026-12-25T12:15:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a"
+    }
+  ],
+  "assigned": [
+    "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
+    "lk-2584fe2e-9903-42fb-af36-060dfa8471bd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
+      "inputSha256": "fd14cfa0b450519d508564d5ea8b1913c9f6381c79d17a6fbfac2dcb2da3e6af",
+      "outputSha256": "e7eba8ac4c23cd3e92d9c158db24777fd2f9aa8289031fb31b965c18e30a667d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57",
+        "lk-5687a211-47f8-4445-9c82-6834cb4b31f2"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-9e2d2d04 f1] The record joins three independently amendable articles of the fee regulation with different content: art. 1 (object of the fee: access to the LEZ for vehicles without access under the Flemish decision, from 1 January 2020), art. 2 (terms follow the LEZ regulation) and art. 3 (classification into tariff classes A, B and C). The tariff-class classification is the definition other records depend on and can change without art. 1 changing; the protocol requires distinct, independently amendable requirements in separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 1: Ghent levies a fee from 1 January 2020 for granting LEZ access to vehicles that have no access under the Flemish LEZ decision (with art. 2 terms renvoi as a condition), and (b) art. 3: tariff classes A (M1), B (M2 up to 5 t, N1 up to 3.5 t) and C (M3 above 5 t, N2, N3, T); keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after re-reading the archived text: arts. 1, 2 and 3 are separately headed articles ('Artikel 1. Doel en Inwerkingtreding', 'Artikel 2. Definities', 'Artikel 3. Tariefklassen'); the tariff classification of art. 3 can be amended without art. 1. The other initial review passed the record without a finding; the text supports a split. Split into lk-2e0b9209-8202-4e4a-9c5e-2cc8cfe24b57 (art. 1 object and start of the fee from 1 January 2020, with the art. 2 definitions renvoi as a condition) and lk-5687a211-47f8-4445-9c82-6834cb4b31f2 (art. 3 tariff classes A, B and C). Quotations copied unchanged from the original and re-checked; the original is kept as SPLIT.",
+          "resolutionEvidence": [
+            "p-242f7729396231c7282e26a4",
+            "p-cc341a0968a19f16c0cd37dd",
+            "p-f8716e1bc5fade973442e0b4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5ec1036420c5933f74d0e71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-242f7729396231c7282e26a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc341a0968a19f16c0cd37dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8716e1bc5fade973442e0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2497b8ec86feffe2d3560de2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any Ghent council amendment of the LEZ fee regulation after 17 December 2025: none archived; currency on the review date is unknown.",
+        "Ghent LEZ regulation (ghent-lez-regulation-2026) and the Flemish rules on low-emission zones, to which art. 2 refers: not re-read for this improvement."
+      ]
+    },
+    {
+      "propositionId": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+      "inputSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+      "outputSha256": "7ccf8339e3be203a5ec8acb66fb6ce46c5922119e612d498bab76c1edc28e173",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4",
+        "lk-579166cc-d483-4536-92a9-cd80a4d0be3c",
+        "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-9e2d2d04 f1] The record combines three separate articles with different actors and consequences: art. 6 (debtor is the applicant; plate holder and driver jointly and severally liable), art. 7 (payment on application) and art. 8 (city sends a registered reminder with EUR 20 costs and recovers by writ of execution under art. 177 Local Government Decree or through the courts). Art. 8 was amended separately (September 2023, in force 1 October 2023), so the parts are independently amendable, and the collection rule has the city, not the applicant, as actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 6 debtor and joint and several liability, (b) art. 7 payment due on application, (c) art. 8 registered reminder with EUR 20 administrative costs and recovery by writ of execution or court; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after re-reading the archived text: arts. 6 ('Schuldenaar'), 7 ('Betalingswijze') and 8 ('Inning [gewijzigd gemeenteraad september 2023; treedt in werking 01/10/2023]') are separately headed, art. 8 has its own amendment history, and art. 8 concerns collection by the levying authority rather than the debtor's payment. Split into lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4 (art. 6 debtor and joint and several liability), lk-579166cc-d483-4536-92a9-cd80a4d0be3c (art. 7 payment on application) and lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff (art. 8 registered reminder, EUR 20 costs, recovery by writ of execution or through the courts, in force 1 October 2023). Quotations copied from the original, plus the art. 8 heading, and re-checked; the original is kept as SPLIT.",
+          "resolutionEvidence": [
+            "p-cc6d8401fffea3a3e8403ecf",
+            "p-d8234eed821a693d85d069db",
+            "p-ad8fdc20788c08cbbaef6367"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-9e2d2d04 f1] The record combines three articles: the debtor and joint liability (art. 6), the payment moment (art. 7) and the city's recovery procedure with EUR 20 reminder costs (art. 8, a different actor). Each is correctly stated, but the recovery rule is a separate rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Optionally move art. 8 (registered reminder, EUR 20 costs, writ of execution) into its own record with the City of Ghent as actor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the same split: art. 8 (reminder, EUR 20 costs, writ of execution) is now its own record lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff, with arts. 6 and 7 in lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4 and lk-579166cc-d483-4536-92a9-cd80a4d0be3c.",
+          "resolutionEvidence": ["p-ad8fdc20788c08cbbaef6367"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e199ba0cca80be565c94a34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6d8401fffea3a3e8403ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8234eed821a693d85d069db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad8fdc20788c08cbbaef6367",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any Ghent council amendment of the LEZ fee regulation after 17 December 2025: none archived; currency on the review date is unknown."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main b2d55582ea42 with 2 split originals and 5 new successor records; no warning on a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10132 records, 4493 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-25d87c11-1c52-4959-81db-f2f4d5fd7877 and validate.history fr-75d80625-ccd8-43e7-b8ba-343a7076a803",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 7 records at main b2d55582ea42 (0 errors, 0 warnings, 2 INFO DIFFERS_FROM_MAIN; expectedDigests matched); validate.history 0 errors, IMPROVEMENT chain required for the 2 originals, 5 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ab2563d7dd3925c268c5917b, fence 2893 (scope improvement:lp-9e2d2d040a5de6d5a4f26642), routed by improvement.plan fr-bcabf4a3-2177-45af-ae80-607718072d4d. Findings handled: the two published blind Opus initial reviews named in the plan; no unpublished results this round. The reviews disagreed on atomicity (SPLIT/MAJOR against PASS, with a MINOR atomicity remark on lk-2584fe2e); the archived text, with separately headed articles and a separate amendment history for art. 8, supports the split. No other record has a typed edge to either split original (grep of the propositions). No twin or duplicate: the other records on this source cover arts. 4 and 5 and the LEZ regulation. Source read in full: ghent-lez-price-regulation-2025-12-17 arts. 1-8 (archived PDF c45b921a...)."
+}

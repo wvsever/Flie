@@ -75,5 +75,16 @@ test('an administrator sees the paperwork that is still open', async ({ page, ba
   await expectNoAxeViolations(page);
   await reminder.getByRole('link', { name: /waste removal/ }).click();
   await expect(page.getByRole('heading', { name: 'Waste removals' })).toBeVisible();
+
+  // The site's supervisor sees the line of their own site, without the office's other ones.
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/');
+  const mine = page.locator('[data-site-paperwork]');
+  await expect(mine).toContainText('1 waste removal without a receipt recorded');
+  await expect(mine.getByRole('listitem')).toHaveCount(1);
+  await expect(reminder).toHaveCount(0);
+  await expectNoAxeViolations(page);
+  await mine.getByRole('link', { name: /waste removal/ }).click();
+  await expect(page.getByRole('heading', { name: 'Waste removals' })).toBeVisible();
   expect(problems).toEqual([]);
 });

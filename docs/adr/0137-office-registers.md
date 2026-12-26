@@ -31,6 +31,12 @@ For a company that has the e-mail on, a week may now bring one where it brought 
 
 Accepted by the agent. The company's own yearly line for next year now counts from 30 days before its day, also when that is still this year, on the Overview and in the weekly e-mail. The page of this year says how many lines of next year are due soon. No migration and no extra database call.
 
+### Amendment, 25 December 2026: every copy sent of a paper
+
+Accepted by the agent. A paper could hold one name and day of a copy, although an insurance certificate often goes to several clients and architects. **Each copy is now a line of its own** (migration 0268, `company_paper_copies`), another list described in the same register. The migration turns the one copy a paper held into its first line; the old columns stay for the previous Worker and are dropped in a later release.
+
+After a renewal the new paper names **who had the one right before it and has no copy noted of the new one**, with a button that notes a copy sent today. Names are compared without capitals. Only the paper right before counts, so somebody who no longer needs it drops off at the next renewal. Flie sends nothing, does not say that anybody must get a copy, and counts none of this as a reminder. A copy's line goes with its paper.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
@@ -41,4 +47,4 @@ A copy of the existing register code per list; a generic register an administrat
 
 ## Consequences
 
-Not built: attaching the paper, more than one copy sent per paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+Not built: attaching the paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

@@ -1,0 +1,446 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5f39f82e15b136f5a830f612",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b2d55582ea425ff5256f8f381690724354e6e5e1",
+  "startedAt": "2026-12-25T12:07:30Z",
+  "completedAt": "2026-12-25T12:24:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "brussels-waste-ordinance-2012",
+      "sourceSha256": "8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78"
+    }
+  ],
+  "assigned": [
+    "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9",
+    "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa",
+    "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+    "lk-e2044324-950c-428f-8769-02d3923bc2be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9",
+      "inputSha256": "4847a37abc68f5cc0e7dddf4c89740112521c211377f795aafb0653bdf88a7e4",
+      "outputSha256": "230e7338e741a7406a63cf7ad838143d38bf391b20a3db0d7dc4894513c6736b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines independently amendable rules with different actors and triggers: the treatment duty of the first producer or holder (art. 23 § 1), the delivery duty of collectors and transporters (art. 23 § 2), retained responsibility (art. 23 § 3), the proof duty of holders of non-hazardous non-household waste (art. 23 § 4, replaced in 2016 and partly repealed in 2021), polluter-pays cost bearing (art. 24 § 1), and four Brudalex provisions (arts. 1.4 § 3, 1.6 §§ 1 and 4, 1.7 § 2) amended on their own dates in 2022 and 2025.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e8", "e9", "e11", "e12", "e13", "e14"],
+          "proposedCorrection": "Split into: (a) art. 23 §§ 1 and 3 treatment duty and retained responsibility; (b) art. 23 § 4 proof of management of non-hazardous non-household waste; (c) art. 24 § 1 cost bearing; (d) art. 23 § 2 collectors and transporters. Drop the Brudalex conditions and link the existing records instead (see f2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified in the archived waste ordinance (p-08186b5a012c972b2b1c3f04, p-185c4befd873a2d5a14e07e2): art. 23 § 1 binds 'Elke eerste afvalproducent of andere houder', § 2 binds 'De inzamelaars en vervoerders', § 4 binds 'Elke houder van niet-gevaarlijk afval ander dan huishoudelijk afval', and art. 24 § 1 puts costs on 'de eerste afvalproducent, de huidige of de vorige houders'. Split into lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a (art. 23 §§ 1 and 3), lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd (art. 23 § 4 with its three proof routes and the Government power), lk-10de9b6f-de03-4c09-90a7-6f5405775dd2 (art. 24 § 1) and lk-a216e252-d4db-466a-ae6d-64cbea291828 (art. 23 § 2); the original is SPLIT with these successorIds and each successor carries SPLIT_FROM. The Brudalex conditions are not carried over (see the graph finding).",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e8",
+            "e9",
+            "p-08186b5a012c972b2b1c3f04",
+            "p-185c4befd873a2d5a14e07e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus claude-w25-rev-a f2] The Brudalex conditions restate rules already held by other records: art. 1.6 § 1 (lk-2d31bc4a-4496-4e71-836c-86cfe6f66282), art. 1.6 § 4 (lk-3b7ce4ab-0bc8-4279-90f5-386afac3e062, itself the atomic successor of a split of the same compound) and art. 1.4 § 3 invoice rule (lk-e4e2a16f-053a-4bb8-b41e-ecb956203267). This duplicates them and reintroduces the compound that was split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Remove conditions 5 and 6 and evidence e11-e13; add relationships to lk-2d31bc4a, lk-3b7ce4ab and lk-e4e2a16f, keeping those records as the holders of the Brudalex rules.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the Brudalex rules stated in conditions 5 and 6 are held by ACTIVE records: art. 1.6 §§ 1-3 by lk-2d31bc4a-4496-4e71-836c-86cfe6f66282 (passage p-9855cc938a84708e66073f74), art. 1.6 § 4 by lk-3b7ce4ab-0bc8-4279-90f5-386afac3e062 (same passage), arts. 1.3-1.4 with the invoice rule by lk-e4e2a16f-053a-4bb8-b41e-ecb956203267 (p-0c57958f912cae5e3441d6a4), and art. 1.7 § 2, 3 is quoted in lk-583680d9-c0ab-4506-bdfe-4987256f825d (p-4aee311ab360c9ed2c1f83c9). No successor restates them; lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd names these records in a limitation as a cross-reference. No typed edge was added, because none of the quoted ordinance texts refers to those Brudalex articles; those unassigned records were not edited.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-9855cc938a84708e66073f74",
+            "p-0c57958f912cae5e3441d6a4",
+            "p-4aee311ab360c9ed2c1f83c9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines independently amendable rules with distinct actors and triggers: art. 23 § 1 (treatment duty of the first producer or holder), § 2 (delivery duty of collectors and transporters), § 3 (continuing responsibility after handover, and Government power to share or transfer it), § 4 (proof duty of the holder of non-hazardous non-household waste, with three proof routes), art. 24 § 1 (polluter-pays cost bearing) and Brudalex arts. 1.4 § 3, 1.6 §§ 1 and 4 and 1.7 § 2 (traceability documents and register), which already have their own records (e.g. lk-2d31bc4a, lk-6eccc926, lk-3b7ce4ab, lk-e4e2a16f).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e8", "e9", "e11", "e12", "e13", "e14"],
+          "proposedCorrection": "Split into: (a) art. 23 § 1 treatment duty with § 3 continuing responsibility; (b) art. 23 § 4 proof duty with its three routes and Government power; (c) art. 24 § 1 cost bearing; keep art. 23 § 2 collectors/transporters as its own record if wanted; drop the Brudalex conditions and link the existing Brudalex traceability records instead.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified in the archived waste ordinance (p-08186b5a012c972b2b1c3f04, p-185c4befd873a2d5a14e07e2): art. 23 § 1 binds 'Elke eerste afvalproducent of andere houder', § 2 binds 'De inzamelaars en vervoerders', § 4 binds 'Elke houder van niet-gevaarlijk afval ander dan huishoudelijk afval', and art. 24 § 1 puts costs on 'de eerste afvalproducent, de huidige of de vorige houders'. Split into lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a (art. 23 §§ 1 and 3), lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd (art. 23 § 4 with its three proof routes and the Government power), lk-10de9b6f-de03-4c09-90a7-6f5405775dd2 (art. 24 § 1) and lk-a216e252-d4db-466a-ae6d-64cbea291828 (art. 23 § 2); the original is SPLIT with these successorIds and each successor carries SPLIT_FROM. The Brudalex conditions are not carried over (see the graph finding). The art. 23 § 1 and § 3 rules stay together because § 3 qualifies the § 1 handover ('aan één van de in paragraaf 1 bedoelde natuurlijke of rechtspersonen').",
+          "resolutionEvidence": ["e1", "e2", "e3", "e8", "e9", "p-08186b5a012c972b2b1c3f04"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f2] \"Collectors and transporters deliver collected waste to permitted treatment installations\" (art. 23 § 2) is a duty of collectors and transporters, not a condition of the first producer or holder's duty; listing it under conditions misattributes the actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Remove from conditions; state as a separate collectors/transporters rule or as a limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; art. 23 § 2 ('De inzamelaars en vervoerders leveren het ingezamelde en vervoerde afval af bij de vergunde verwerkingsinstallaties, in overeenstemming met de bepalingen van de artikelen 6 en 17.') is now its own record lk-a216e252-d4db-466a-ae6d-64cbea291828 with collectors and transporters as actor; it is no longer a condition of the producer's duty.",
+          "resolutionEvidence": ["e9", "p-08186b5a012c972b2b1c3f04"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f3] Cost bearing under art. 24 § 1 is not a quantity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move to its own record (see f1).",
+          "resolutionNote": "Accepted; art. 24 § 1 cost bearing is the action of its own record lk-10de9b6f-de03-4c09-90a7-6f5405775dd2 (kind financial), not a quantity.",
+          "resolutionEvidence": ["e8", "p-185c4befd873a2d5a14e07e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-0c57958f912cae5e3441d6a4",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels waste ordinance of 14 June 2012, arts. 3 (definitions), 6, 17 and 45: archived but not read for this split; the successors do not summarise them.",
+        "Ordinances of 18 December 2015 and 6 May 2021 amending arts. 23 and 24: not archived; only the consolidation notes were read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a (art. 23 §§ 1 and 3), lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd (art. 23 § 4), lk-10de9b6f-de03-4c09-90a7-6f5405775dd2 (art. 24 § 1) and lk-a216e252-d4db-466a-ae6d-64cbea291828 (art. 23 § 2); Brudalex traceability conditions dropped in favour of the existing records; original marked SPLIT.",
+      "successorIds": [
+        "lk-7857f08e-3e8d-4074-89b9-fbe6c9a6a31a",
+        "lk-fc5368c4-264a-48ba-b506-7c4ea6d918cd",
+        "lk-10de9b6f-de03-4c09-90a7-6f5405775dd2",
+        "lk-a216e252-d4db-466a-ae6d-64cbea291828"
+      ]
+    },
+    {
+      "propositionId": "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa",
+      "inputSha256": "6b31a990cf78117c70020c98f3dbc953a134229b2e9b4abce9e7fb251ecacce1",
+      "outputSha256": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record merges three rules with different triggers and actors: the scope and use conditions for bound or unbound durable use (§§ 1-3), an authorisation procedure in which Leefmilieu Brussel decides within 30 days on another application (§ 4), and a separate permission for temporary worksite use with its own conditions and three-year limit (§ 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 4.8.1 §§ 1-3 durable bound/unbound use conditions, (b) § 4 written request to Leefmilieu Brussel and 30-day decision, (c) § 5 temporary worksite use.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified in the archived Brudalex text (p-988c73ae428f0b4152ed934a): §§ 1-3 set the scope and conditions of durable bound or unbound use, § 4 has its own trigger and a deciding authority ('§ 4. Wie beroep wilt doen op een toepassing die niet is opgenomen in paragraaf 2 of 3, dient een schriftelijke aanvraag in bij Leefmilieu Brussel' ... 'Leefmilieu Brussel beschikt over 30 dagen om de aanvraag goed te keuren of te weigeren'), and § 5 has its own trigger and conditions ('§ 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat'). Split into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (§§ 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5); the original is SPLIT with these successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5", "p-988c73ae428f0b4152ed934a"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 4.8.1 § 5, 1° requires the aggregates to meet sections 4 and 5 of chapter 8, but in the archived consolidation sections 4 and 5 (arts. 4.8.7 to 4.8.17) are marked TOEKOMSTIG_RECHT with entry into force on 13 August 2027, while art. 4.8.1 itself is in force from 1 August 2025. The record states the condition as currently operative without noting that its referents are not yet in force, so what § 5, 1° requires before 13 August 2027 is not established.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State in the temporary-use condition and limitations that sections 4 and 5 of chapter 8 enter into force on 13 August 2027 and that the effect of § 5, 1° before that date is UNKNOWN; record applicationFrom 2025-08-01 for art. 4.8.1 from the archived note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in the archive: 'Art. 4.8.7.TOEKOMSTIG_RECHT.' (p-9479798557988f5e681afbaa) with the note '(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 13-08-2027>', and 'Art. 4.8.14.TOEKOMSTIG_RECHT.' (p-66ea81ad7790d1f397dd000c); section 4 runs from art. 4.8.7 to 4.8.13 and section 5 from 4.8.14 to 4.8.17, all marked future law from 13 August 2027. lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 now states this in its title and timing with those quotations, and says that what § 5, 1 requires before that date is UNKNOWN. Art. 4.8.1 itself is recorded from 1 August 2025 from the note '(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 01-08-2025>' (p-88fa75306343117f24b960be).",
+          "resolutionEvidence": [
+            "e5",
+            "p-9479798557988f5e681afbaa",
+            "p-66ea81ad7790d1f397dd000c",
+            "p-88fa75306343117f24b960be"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.8.1 contains independently amendable rules with distinct triggers and actors: §§ 1-3 (permitted durable bound or unbound applications and their cumulative conditions), § 4 (written request to Bruxelles Environnement for another application, which decides within 30 days: a procedure with the Agency as deciding actor) and § 5 (temporary worksite use, at most three non-renewable years, full removal). The record also folds the chapter scope into the same obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) §§ 1-3 scope and conditions of durable bound/unbound use, (b) § 4 request procedure and 30-day decision, (c) § 5 temporary worksite use conditions and removal deadline.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified in the archived Brudalex text (p-988c73ae428f0b4152ed934a): §§ 1-3 set the scope and conditions of durable bound or unbound use, § 4 has its own trigger and a deciding authority ('§ 4. Wie beroep wilt doen op een toepassing die niet is opgenomen in paragraaf 2 of 3, dient een schriftelijke aanvraag in bij Leefmilieu Brussel' ... 'Leefmilieu Brussel beschikt over 30 dagen om de aanvraag goed te keuren of te weigeren'), and § 5 has its own trigger and conditions ('§ 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat'). Split into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (§§ 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5); the original is SPLIT with these successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5", "p-988c73ae428f0b4152ed934a"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived note after art. 4.8.1 reads \"Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 01-08-2025\" and the consolidation amendment list shows no later change to art. 4.8.1 (the decree of 17 September 2026 only touches arts. 3.8.7, 3.8.10-3.8.12); the start date can be recorded as 1 August 2025 on the archived evidence.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the 1 August 2025 start date from the archived note in the successor records.",
+          "resolutionNote": "Accepted; each successor records applicationFrom 2025-08-01 (KNOWN) from the archived note after art. 4.8.1, quoted as evidence from p-88fa75306343117f24b960be, with the caveat that the amending decree is not archived.",
+          "resolutionEvidence": ["p-88fa75306343117f24b960be"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[claude-20261223-fr-rq1a f1] Entry into force on 1 August 2025 stands only in a limitation.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move it to timing with its evidence.",
+          "resolutionNote": "Accepted; the start date is now in legalValidity.applicationFrom and in timing of lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1, with the archived note as evidence.",
+          "resolutionEvidence": ["p-88fa75306343117f24b960be"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-fr-rq1a f2] The parts share one actor, trigger and consequence, so a split is not needed.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "The text does not support one trigger and actor for all paragraphs: § 4 is triggered by wanting an application outside §§ 2-3 and is decided by Leefmilieu Brussel ('§ 4. Wie beroep wilt doen op een toepassing die niet is opgenomen in paragraaf 2 of 3, dient een schriftelijke aanvraag in bij Leefmilieu Brussel' ... 'Leefmilieu Brussel beschikt over 30 dagen om de aanvraag goed te keuren of te weigeren'); § 5 is triggered by temporary use on a worksite with its own conditions ('§ 5. Een tijdelijke toepassing van gerecycleerde granulaten op een werf is toegestaan op voorwaarde dat'). Following the text, the record was split.",
+          "resolutionEvidence": ["e4", "e5", "p-988c73ae428f0b4152ed934a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9479798557988f5e681afbaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ea81ad7790d1f397dd000c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of the Brussels Government of 24 October 2024 (published 13 February 2025 per the consolidation), including its commencement provision: not archived; dates rest on the Justel notes.",
+        "Brussels soil ordinance (bodemordonnantie) referred to in § 3, 1: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a (§§ 1-3), lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 (§ 4) and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1 (§ 5, with the future-law status of sections 4 and 5 of chapter 8); start date 1 August 2025 recorded from the archived note; original marked SPLIT. Four unassigned records (lk-0e477f84, lk-5f6e1832, lk-70015619, lk-cc9dabfc) keep DEPENDS_ON edges to the split original.",
+      "successorIds": [
+        "lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a",
+        "lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2",
+        "lk-ea1f6703-466f-4629-abd5-23a848b5a1a1"
+      ]
+    },
+    {
+      "propositionId": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+      "inputSha256": "d02666232d85716a7afb6163071d697919caa726cc33dd8a952c624e385345b5",
+      "outputSha256": "70fcc22f958299f590f764c57b788d39f4aa9f5c4c2e93e18a148a32463dc69a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 3.7.1 § 1 (sixteen streams for every holder of non-household waste, replaced by the decree of 23 June 2022 in force 8 August 2022) and § 2 (chapter 17 construction and demolition waste sorted or carried to a sorting installation, not replaced in 2022) are independently amendable duties with different triggers. Combining them makes the record's applicationFrom 2022-08-08, which belongs to § 1, also date the § 2 duty, which predates it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 3.7.1 § 1 with its § 3 and § 4 exemptions and applicationFrom 2022-08-08; (b) art. 3.7.1 § 2 chapter 17 waste, with applicationFrom UNKNOWN or the original Brudalex date and the note that § 3 does not refer to § 2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified in the archive (p-3e7cb22a324b8c7f6f9c008c, p-8a8c23d6a792ded19845b76e): the 2022 replacement bracket closes after '16. puin]1.', so only § 1 carries the note '(1)<BESL 2022-06-23/14, art. 1.29, 005; Inwerkingtreding : 08-08-2022>'; § 2 ('De afvalstoffenhouder sorteert de afvalstoffen opgenomen in hoofdstuk 17 van de lijst van afvalstoffen ...') has another trigger and no marker, and §§ 3 and 4 refer only to § 1. Split into lk-cdd56278-f35c-457d-8125-97b9d43531b1 (§ 1 with §§ 3 and 4) and lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9 (§ 2, start date UNKNOWN because earlier versions are not archived); the original is SPLIT with these successorIds and each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "p-3e7cb22a324b8c7f6f9c008c",
+            "p-8a8c23d6a792ded19845b76e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 3.7.2 (in force 1 August 2025) allows the § 1 streams to be collected in the same container or vehicle if they are kept apart in separate receptacles; this qualification of the sorting duty is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 3.7.2 as a limitation or condition of the § 1 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; art. 3.7.2 ('mogen in dezelfde container of in hetzelfde vervoersmiddel verzameld worden, voor zover deze stromen van elkaar gescheiden worden in verschillende houders.', note '(1)<BESL 2024-10-24/16, art. 1.17, 006; Inwerkingtreding : 01-08-2025>') is a condition of lk-cdd56278-f35c-457d-8125-97b9d43531b1.",
+          "resolutionEvidence": ["p-8965177a059f3d222a656328"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "[claude-20261224-lr7-dates-146 f1] The start date is too early for part of the listed streams. Decree of 23 June 2022 (numac 2022015098), read in French on etaamb.openjustice.be, art. 15 § 3: by derogation, the new art. 3.7.1 § 1, 4° b) and 8° to 13°, enters into force on 1 May 2023, and § 1, 7° on 1 January 2025. Those points are food and kitchen waste, metals, wood, hard plastics, expanded polystyrene, plastic film and plastic strapping (1 May 2023), and textiles (1 January 2025). Only the other streams start on 8 August 2022. The Justel footnote in e5 gives one date for the whole paragraph. Brussels Environment also gives 1 May 2023 for bio-waste and 1 January 2025 for textiles. Every stream applies today, but the record states a sorting duty for metals, wood and plastics almost nine months too early and for textiles more than two years too early.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Give the staged dates: 2022-08-08 for § 1, 1° to 3°, 4° a), 5°, 6° and 14° to 16°; 2023-05-01 for 4° b) and 8° to 13°; 2025-01-01 for 7°. Either split the record or use 2025-01-01 as the start of the complete list, with the stages in the note. Archive and cite art. 15 § 3 of the decree of 23 June 2022.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5"],
+          "missingSource": "Decree of the Brussels Government of 23 June 2022, art. 15 § 3 (numac 2022015098)",
+          "resolutionNote": "The archived consolidation gives only '(1)<BESL 2022-06-23/14, art. 1.29, 005; Inwerkingtreding : 08-08-2022>' for the replaced § 1 as a whole; the decree of 23 June 2022, including the art. 15 § 3 the finding relies on, is not archived, so the staged dates cannot be stated from archived binding text. lk-cdd56278-f35c-457d-8125-97b9d43531b1 therefore no longer states 8 August 2022 as the start for every stream: applicationFrom is UNKNOWN with a note, and the timing claim says that whether each stream applied from that day is not established. Archiving the decree of 23 June 2022 is needed to record the staged dates.",
+          "resolutionEvidence": ["e5", "p-8a8c23d6a792ded19845b76e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of the Brussels Government of 23 June 2022, art. 15 § 3 (numac 2022015098) and its other entry-into-force provisions: not archived.",
+        "Commission Decision 2000/532/EC (waste list, chapter 17): not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-cdd56278-f35c-457d-8125-97b9d43531b1 (§ 1 with §§ 3 and 4 and art. 3.7.2; start date UNKNOWN) and lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9 (§ 2; start date UNKNOWN); original marked SPLIT. Twin: unassigned lk-42fec2de-ed96-4293-afd9-a796190dd23a quotes the same Brudalex art. 3.7.1 passages and the 8 August 2022 note.",
+      "successorIds": [
+        "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+        "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9"
+      ]
+    },
+    {
+      "propositionId": "lk-e2044324-950c-428f-8769-02d3923bc2be",
+      "inputSha256": "8d085bb437339bc534ffa9a25caf1c612497a752b5e07bfdbd19288ece81a359",
+      "outputSha256": "03bbc314afc1f8f974f8eef61cd51aa315fc329985a056af5c37ff287a65f6a3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "[claude-20261224-lr7-dates-146 f1] The start date is two years too early. Decree of 24 October 2024 (Belgian Official Gazette 13 February 2025, numac 2024010433), read in Dutch (gazette copy on emis.vito.be) and French (etaamb.openjustice.be), art. 8, point 3: the new arts. 4.9.8 to 4.9.14 of the waste decree enter into force thirty months after publication, so 13 August 2027 (published 13 February 2025). Art. 4.9.11 is in that range. The Justel footnote quoted in e5 (1 August 2025) follows the general rule of art. 8 and conflicts with the enacting text; Justel itself shows 13 August 2027 for art. 4.9.8. Brussels Environment also lists the traceability procedure for soils and aggregates at 13 August 2027. The record therefore presents a duty (technical report before use) as binding today when it is not.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Set applicationFrom to 2027-08-13, archive and cite art. 8 of the decree of 24 October 2024, and correct the title and the timing text ('in force from 1 August 2025'). Correct the limitation that arts. 4.9.9, 4.9.12 and 4.9.13 are in force on 1 August 2025: they are in the same range. Record the conflict with the Justel footnote.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e5"],
+          "missingSource": "Decree of the Brussels Government of 24 October 2024, art. 8 (Belgian Official Gazette, 13 February 2025, numac 2024010433)",
+          "resolutionNote": "The archived consolidation conflicts with itself: art. 4.9.11 carries '(1)<Ingevoegd bij BESL 2024-10-24/16, art. 3, 006; Inwerkingtreding : 01-08-2025>' (p-a5b24b84b838b0f9c136b737), while art. 4.9.8 of the same subsection, also from art. 3 of that decree, carries '(1)<BESL 2024-10-24/16, art. 3, 006; Inwerkingtreding : 13-08-2027>' (p-ad2798bb587ef753e5ab4f9b). Art. 8 of the decree of 24 October 2024, on which the finding relies, is not archived, so 13 August 2027 cannot be stated from archived binding text either. applicationFrom is now UNKNOWN with both notes as evidence; the title, timing and limitations no longer say the article is in force from 1 August 2025, and the limitation on arts. 4.9.9, 4.9.12 and 4.9.13 says they carry the same doubt. Archiving the decree is needed to set the date.",
+          "resolutionEvidence": ["e5", "p-a5b24b84b838b0f9c136b737", "p-ad2798bb587ef753e5ab4f9b"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.9.10 § 3 (same passage as e6) lets a soil report drawn up under another Belgian region's rules count as a technical report if made by a Brussels-recognised expert and assessing the conditions of arts. 4.9.4-4.9.6; not mentioned. The actor's link of 'initial waste holder' to the art. 4.9.1 § 2 ranking is an inference and should be labelled so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add art. 4.9.10 § 3 equivalence to the limitations and mark the initial-waste-holder mapping as an inference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; art. 4.9.10 § 3 (equivalence of a report drawn up under another Belgian region's rules) is quoted and added as a condition, and the actor text now says that 'initiële afvalstoffenhouder' is not defined and that reading it through the ranking of art. 4.9.1 § 2 (quoted) is an inference.",
+          "resolutionEvidence": ["p-b5301b70fd07695cfff023f8", "p-ab2132c9a6196180a0d2af90"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.9.11 § 2 puts drawing up the report at the charge of the initial waste holder, but § 3 is passive (\"wordt ... overgemaakt\"): the text does not say who sends the report to the organisation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Say the report \"is sent\" before use, without attributing the sending to the initial holder, or mark that attribution as an inference.",
+          "resolutionNote": "Accepted; § 3 reads 'Het technisch verslag wordt aan de geregistreerde grondbeheerorganisatie overgemaakt, vóór het gebruik'; the action and title now say the report is sent before use without naming who sends it, and keep the § 2 charge on the initial waste holder.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5b24b84b838b0f9c136b737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5301b70fd07695cfff023f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2132c9a6196180a0d2af90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2798bb587ef753e5ab4f9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of the Brussels Government of 24 October 2024, art. 8 (Belgian Official Gazette, 13 February 2025, numac 2024010433): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: start date set to UNKNOWN (conflicting archived notes, commencement provision not archived); passive sending in § 3; art. 4.9.10 § 3 equivalence; initial-holder reading marked as inference."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 109
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors; DEPENDENCY_ON_INACTIVE warnings for the four unassigned records depending on the split lk-b87d920d"
+    },
+    {
+      "command": "Factory validate.proposition fr-f6adfb06-21a6-4e69-bd10-48f889416df4 and validate.history fr-afc5d618-0858-4f59-bc85-c811a17b8a0a",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true for the 13 records at main b2d55582ea42"
+    }
+  ],
+  "notes": "Four package members corrected: three split by paragraph, one start date set to UNKNOWN."
+}

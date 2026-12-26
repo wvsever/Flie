@@ -13,6 +13,7 @@ const FACTS = {
   estimateCents: 22_000_000,
   bindingDays: 90,
   priceCheck: 'unknown',
+  specialSectors: 'yes',
   priceQuestionOn: '2027-04-21',
   priceAnswerDays: 12,
   priceAnsweredOn: null,
@@ -72,7 +73,13 @@ describe('public tenders', () => {
   it('fills in 90 and 12 days when the documents say nothing', async () => {
     const saved = await put({ version: 0, authority: 'Example Town', procedure: 'unknown' });
     expect(await json(saved)).toMatchObject({
-      tender: { bindingDays: 90, priceAnswerDays: 12, priceCheck: 'unknown', estimateCents: null },
+      tender: {
+        bindingDays: 90,
+        priceAnswerDays: 12,
+        specialSectors: 'unknown',
+        priceCheck: 'unknown',
+        estimateCents: null,
+      },
     });
   });
 
@@ -84,6 +91,7 @@ describe('public tenders', () => {
     ['estimateCents', { estimateCents: -1 }],
     ['bindingDays', { bindingDays: 0 }],
     ['priceCheck', { priceCheck: 'maybe' }],
+    ['specialSectors', { specialSectors: 'water' }],
     ['priceAnswerDays', { priceAnswerDays: 1.5 }],
     ['priceAnsweredOn', { priceAnsweredOn: '2027-04-20' }],
     ['reasonsAskedOn', { refusedOn: null, reasonsAskedOn: '2027-04-20' }],

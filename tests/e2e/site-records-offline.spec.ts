@@ -199,7 +199,7 @@ test('a worker opens a safety sheet, and a technician records a visit and a repa
 
   await signInAs(page, /Robin Worker/);
   await kept(page);
-  const sheets = page.getByRole('region', { name: 'Safety data sheets on your site' });
+  const sheets = page.getByRole('region', { name: 'Safety data sheets for today' });
   await expect(sheets.locator('[data-kept]')).toHaveCount(1, { timeout: 15_000 });
   const mine = page.getByRole('listitem').filter({ hasText: title });
   await expect(mine.getByRole('link', { name: /Open the appliance or complaint/ })).toBeVisible();

@@ -1,0 +1,768 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04a4a096621d96cb1dbb7b38",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:35:25Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000014",
+    "lk-7016b71a-2f4a-42a2-af92-000000000015",
+    "lk-7016b71a-2f4a-42a2-af92-000000000016",
+    "lk-7016b71a-2f4a-42a2-af92-000000000019",
+    "lk-7016b71a-2f4a-42a2-af92-000000000023",
+    "lk-7016b71a-2f4a-42a2-af92-000000000034",
+    "lk-7016b71a-2f4a-42a2-af92-000000000075",
+    "lk-7016b71a-2f4a-42a2-af92-000000000076",
+    "lk-7016b71a-2f4a-42a2-af92-000000000077",
+    "lk-7016b71a-2f4a-42a2-af92-000000000093"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000014",
+      "inputSha256": "1180ea3349ceaefa929f0cb0cd6675a6f67d353ff0f9ee94a1111ed93c38d120",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.3.2.2 is in chapter 5.3 of VLAREM II, whose scope article 5.3.0.1 (archived copy of 13 December 2026) limits the chapter to installations of rubric 3 of the classification list. The record addresses any 'discharger of industrial wastewater into public sewers' and states no classification condition, so it overgeneralises the rule to unclassified discharges.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the operator of a classified installation of rubric 3 (discharge of wastewater) as actor and add a condition citing art. 5.3.0.1, with the art. 5.3.0.1 passage as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex copy with the versions in force on 13 December 2026 still lists art. 5.3.2.2 as a single undated version '(... - ...)' with the same text; the generic limitation only says to verify the current provision and gives no version note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry: one undated version, still listed in the copy of 13 December 2026; start date unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01beb889e46389217186c73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbb91123f49de3b3af9b78c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b41eed069b5a47e27bb2daf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "1180ea3349ceaefa929f0cb0cd6675a6f67d353ff0f9ee94a1111ed93c38d120",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only when it operates a classified installation of rubric 3 that discharges industrial wastewater into a public sewer.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.3.2.2 verified in flemish-vlarem-ii-1995 and the 13 December 2026 Codex copy (identical). One pretreatment duty with five purposes; atomic. No other active record with this rule found in propositions/."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+      "inputSha256": "b742516342c2b4f8ea23952a9b78ec294e50759d351e40b6544421c574ec63b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.9.2.1 § 1 is in chapter 5.9 (animals), section 5.9.2 (additional conditions to limit ammonia emission, 'Stallen'). Scope article 5.9.1.1 (version from 26 November 2022) limits the chapter to installations of subrubrics 9.1 to 9.9 and to attached manure stores of subrubric 28.2. The record states no scope condition and names 'Party constructing covered stable' as actor; VLAREM II sectoral conditions bind the operator of the classified installation, not any party that builds or owns a stable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the operator of a classified animal installation (subrubrics 9.1-9.9, art. 5.9.1.1) as actor, add the scope condition with the art. 5.9.1.1 passage as evidence, and note that the content of art. 5.9.1.2 (from 1 March 2009) is not archived ('...').",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action omits the purpose clause of § 1: the construction must prevent environmental nuisance or limit it to normal neighbourhood burden ('normale burenlast').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the purpose clause to the action."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b51862bac06df15f9cb9289",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9706b9a81ae8469647d98d50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation.",
+        "Content of VLAREM II art. 5.9.1.2 (version from 1 March 2009): archived only as '...'; may contain scope limits."
+      ],
+      "attestation": {
+        "propositionSha256": "b742516342c2b4f8ea23952a9b78ec294e50759d351e40b6544421c574ec63b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds the operator of a classified animal installation; a construction company that only builds a stable is not the addressee.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.9.2.1 § 1 verified in both archived copies (identical). Atomic: §§ 1, 2 and 3 are separate records (§ 3 is lk-7016b71a-2f4a-42a2-af92-000000000017). No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+      "inputSha256": "23a6ab33304e9ca7a196ef6f794396b808fac01edf2742b303da7940707accb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.9.2.1 § 2 is in chapter 5.9 (animals), section 5.9.2 (additional conditions to limit ammonia emission, 'Stallen'). Scope article 5.9.1.1 (version from 26 November 2022) limits the chapter to installations of subrubrics 9.1 to 9.9 and to attached manure stores of subrubric 28.2. The record states no scope condition and names 'Party responsible for solid stable floors' as actor; VLAREM II sectoral conditions bind the operator of the classified installation, not any party that builds or owns a stable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the operator of a classified animal installation (subrubrics 9.1-9.9, art. 5.9.1.1) as actor, add the scope condition with the art. 5.9.1.1 passage as evidence, and note that the content of art. 5.9.1.2 (from 1 March 2009) is not archived ('...').",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The 13 December 2026 Codex copy lists art. 5.9.2.1 as one undated version with identical text; no version note is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry stating the undated single version still listed on 13 December 2026."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9706b9a81ae8469647d98d50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d728504d920e414c530ce438",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation.",
+        "Content of VLAREM II art. 5.9.1.2 (version from 1 March 2009): archived only as '...'; may contain scope limits."
+      ],
+      "attestation": {
+        "propositionSha256": "23a6ab33304e9ca7a196ef6f794396b808fac01edf2742b303da7940707accb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds the operator of a classified animal installation; a construction company that only builds a stable is not the addressee.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.9.2.1 § 2 verified in both archived copies (identical). Atomic: §§ 1, 2 and 3 are separate records (§ 3 is lk-7016b71a-2f4a-42a2-af92-000000000017). No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000019",
+      "inputSha256": "29a70dbd323636b5ed1278a7a200543d57de5af16d60dadfc730fa40ab0dc19d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b69f0973f014722afc544290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c0d9e370c39e0b3a60adb8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4e936e7713ea3bec94aff03",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 16.9 natural gas in the 13 December 2026 copy"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "29a70dbd323636b5ed1278a7a200543d57de5af16d60dadfc730fa40ab0dc19d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope rule that matters to a construction company only if it operates a non-domestic filling or motor-vehicle supply installation of subrubric 16.4 in Flanders.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations report an earlier independent review (claude-20261223-rv18a) and the LR5 improvement made after it. Verified independently: art. 5.16.4.1.1 text identical in both archived copies, section heading 5.16.4 (replaced by BVR 16 May 2014, art. 210, from 4 October 2014), subrubric 16.4 and the rubric 16.9 exception in annex 1 (version from 3 November 2026), art. 5.16.4.1.2 (art. 5.16.4.1.3 not applicable to supply of motor vehicles) does not change the scope, art. 5.17.3.2.11 exists as cited. No duplicate."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000023",
+      "inputSha256": "2a000e9f070422d0db9f50aea363b080f0bf94cb89e01f9bfda1053457cc645f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6249209530e21e0df7f2737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0fa412639a6518aa9b7725f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-341271ee897eb3b3c7221689",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7154dd605119aa7d0498048c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b69f0973f014722afc544290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637a1a9ef5859b06378deeb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba11f56aec238238b457aeb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454f1418c0b7bd43c8494a72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2901c5de158e68d05139612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d0ffaeaf86966438f146ba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7640fec58a742f7080d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054c6bfc59de173dcc4aaa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.2.1.1 siting rules for existing installations"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.2.1.2 § 3 transitional dates"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000071": "db2c06019a402213330c6bb56c9ea6ce3cd9727fe12a0fd322898ad4895037ab"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "2a000e9f070422d0db9f50aea363b080f0bf94cb89e01f9bfda1053457cc645f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Siting distance that applies to a construction company only if it operates a filling centre for movable LPG containers (subsection 5.16.4.3, subrubric 16.4) in Flanders.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations report an earlier independent review (claude-20261223-rv18a) and the improvement after it. Verified independently: art. 5.16.4.3.2 §§ 1-3 and art. 5.16.4.3.1 §§ 1-9 in the 13 December 2026 copy; quantities, horizontal measurement, wall reduction and §§ 4-5 extension correctly stated; § 3 is a separate record (…072); art. 3.2.1.1 and 3.2.1.2 § 3 limitations accurately reflect the passages. Dependency lk-7016b71a-2f4a-42a2-af92-000000000071 read at its current digest. No duplicate."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000034",
+      "inputSha256": "9d9e1a24f85dbbdd38c482876fb690907b42dcf5dd2409e57db5071ee6a78cf2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76fa8e39ff9dd555ac127553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379daac53469eedce8a058f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5169e76334764cb7f9491eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b749efec27c5d65606202d98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4d08decd7e29b9eed66276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6919978d6af842816898b81e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc59bd65a745cd0f7e4ec24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b50ab7535ae4b0a658377d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ab144842a5066600edded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6ee01ba2629ecd67edd4db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f8bcc6679ec37218cf662c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fd6eb51f9a03d2f66c0ed78",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.2.2.1.2 § 2 reads '...'"
+        },
+        {
+          "passageId": "p-cf3da914e45c5c1fcfdc19b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 218 of the 2011 decree"
+        },
+        {
+          "passageId": "p-cda405dd6afe0c830bedecd5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 219 of the 2011 decree"
+        }
+      ],
+      "unreadSources": [
+        "Content of VLAREM II art. 6.2.2.1.2 § 2 (version from 8 April 2025): archived only as '...'.",
+        "Belgian Official Gazette original of the decree of 23 December 2011: not compared."
+      ],
+      "attestation": {
+        "propositionSha256": "9d9e1a24f85dbbdd38c482876fb690907b42dcf5dd2409e57db5071ee6a78cf2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical wording of a section repealed from 31 March 2012; it imposes no current duty on a construction company.",
+        "blind": false
+      },
+      "notes": "Not blind: listed in knownReviewExposure and the record's own limitations name an earlier review by Fable. Verified independently: art. 197 of the decree of 23 December 2011 repeals section 6.2.1 (arts. 6.2.1.1-6.2.1.4); arts. 218 and 219 set other dates only for arts. 19 and 22-25; Gazette 21 March 2012 per source header; art. 84, 2° Special Act 8 August 1980 gives the tenth day, so 31 March 2012. The record presents the wording as historical and not current."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000075",
+      "inputSha256": "cdd9d1f0f4848f88754987c4ca9748978d77417c3ef8cf30d89d6f0a3d4727df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.28.1.2 § 2 (same article, both archived copies) disapplies the § 1 bans to existing installations or parts of them within the meaning of art. 1.1.2, and, except for water-catchment areas and protection zones I and II, to stores of mineral fertilisers of subrubric 28.1.f. The record omits both exceptions, so it states the siting ban as absolute.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both § 2 exceptions with the passage p-bc6dae8361fd61befba03b54 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title calls the rule 'Article 5.28.1.1 location restrictions', but the ban is art. 5.28.1.2 § 1; art. 5.28.1.1 is the scope article limiting chapter 5.28 provisions to installations of subrubric 28.1 (mineral fertilisers). The record states neither the correct article nor the subrubric 28.1 scope; the actor 'Operator within article 5.28.1.1 scope' is not explained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 5.28.1.2 § 1 in the title, name the operator of a mineral-fertiliser installation of subrubric 28.1 as actor and add a scope condition citing art. 5.28.1.1.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "§ 1 1° (location in a water-catchment area, protection zone I-III or residential area) and 2° (buildings or stores less than 100 m from a residential area) are two siting bans; the vague action 'observe protected-zone and residential separation siting restrictions' does not state the 100 m distance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State both limbs explicitly, including the 100 m quantity, or split them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb1eacb6bff603c5985f7e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab495ceaf5ab55574f0a13b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6dae8361fd61befba03b54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation.",
+        "VLAREM II annex 1 subrubric 28.1 wording and art. 1.1.2 definition of 'bestaande inrichting': not read for this item."
+      ],
+      "attestation": {
+        "propositionSha256": "cdd9d1f0f4848f88754987c4ca9748978d77417c3ef8cf30d89d6f0a3d4727df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The ban binds operators of mineral-fertiliser installations of subrubric 28.1, not a construction company's ordinary activity.",
+        "blind": true
+      },
+      "notes": "Text verified in the 13 December 2026 Codex copy (single undated version, identical). No duplicate active record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000076",
+      "inputSha256": "22762e0e2b0a80ddba9bf68a9e1b5a18a32091cee6d35eaa373bc8cc556fec96",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5.36.0.2 § 1 contains a prohibition (no wall or ceiling coverings of easily flammable materials or materials that release toxic gases in a fire), a conditional permission (porous materials only if self-extinguishing, NBN S21-203 category A0) and a separate record-keeping duty (the operator keeps a certificate from an expert, supplier or installer available to the supervising official). The record joins them in one action with different modalities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (a) the prohibition on flammable or toxic-gas-releasing wall and ceiling coverings in rubber storage rooms, (b) the self-extinguishing condition for porous materials, and (c) the operator's duty to keep the certificate available for inspection.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 5.36 applies only to installations of rubric 36 of the classification list (art. 5.36.0.1). The record's actor 'Rubber storage operator' states no classification condition and the record has no conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the operator of a classified rubber installation of rubric 36 and add a scope condition citing art. 5.36.0.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92279ebd0cde43d48ec0d600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7129ccafae14db76a2b47a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation.",
+        "NBN S21-203 standard: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "22762e0e2b0a80ddba9bf68a9e1b5a18a32091cee6d35eaa373bc8cc556fec96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a classified rubber installation of rubric 36 in Flanders.",
+        "blind": true
+      },
+      "notes": "Text verified in the 13 December 2026 Codex copy (one undated version). § 2 is already covered by lk-5e15ae5c-27fd-4b32-bf04-beae1d834248 and lk-8e8f155e-d451-4942-ad8e-1d1913385c4b; no duplicate of § 1."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000077",
+      "inputSha256": "ae6f9827d1aa397d845486ba096d875406fea4ba8e9be5c8ecbb87db5df79138",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5.39.0.2 sets three distinct requirements: 1° construction to a code of good practice and resistance to mechanical, thermal or chemical influences, confirmed by a certificate from a recognised environmental expert (pressure equipment), a competent person or the manufacturer stating safe use within the operator's operating conditions; 2° siting that minimises danger to the neighbourhood; 3° use without danger or excessive nuisance from vapours, dust, odour, noise or vibration. The record joins them and paraphrases the certificate as 'obtain appropriate certification'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into 1° (construction and certificate, naming the three possible certifiers and the content of the certificate), 2° (siting) and 3° (use).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 5.39 applies to installations of rubric 39 of the classification list (art. 5.39.0.1 § 1, version from 4 October 2014); § 2 of that article is archived only as '...'. The record states no scope condition and calls the actor 'Steam equipment operator'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the operator of a classified steam installation of rubric 39, cite art. 5.39.0.1 § 1 and state that § 2 is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The article applies 'without prejudice to' the royal decree of 18 October 1991 on steam equipment; that federal instrument and its current status are not archived and should be listed as unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the royal decree of 18 October 1991 is not archived and its status is unknown."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93aa58bf82172f74882bb71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aef514b6026299a0c0026b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation.",
+        "Royal decree of 18 October 1991 on steam equipment (labour safety): not archived.",
+        "Content of VLAREM II art. 5.39.0.1 § 2: archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "ae6f9827d1aa397d845486ba096d875406fea4ba8e9be5c8ecbb87db5df79138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a classified steam installation of rubric 39 in Flanders.",
+        "blind": true
+      },
+      "notes": "Text verified in the 13 December 2026 Codex copy (one undated version). No duplicate active record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000093",
+      "inputSha256": "d564c192e96478e2df6b4129b5537a16cb45a3f0703f0dbf57496970e7b23c56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.16.7.2 is in section 5.16.7, which applies only to installations of subrubric 16.9, c) (art. 5.16.7.1): natural gas dispensing units not accessible to the public ('home compressors') with a total capacity up to 20 Nm3/hour suction-side flow (annex 1, rubric 16.9 c), version from 3 November 2026; section heading replaced by BVR 16 May 2014, art. 240). The record's actor 'Operator of natural gas dispensing unit' extends the rule to public stations and larger installations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit actor and add a condition: operator of a non-public natural-gas dispensing unit (home compressor) of subrubric 16.9, c), up to 20 Nm3/hour; cite art. 5.16.7.1 and the rubric 16.9 c) passage.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Points 1° to 4° are outcome criteria for the installation, while 5° (inserted by BVR 19 January 1999, art. 148, from 1 May 1999) is a separate equipment requirement (automatic shut-off and lock on low inlet pressure); consider separate records or at least list each point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the five points separately; optionally split 5° into its own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3965d2587a8cf8956257ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d8861b4192ed970de25f680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18cca76a7c99a674a506c81a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4e936e7713ea3bec94aff03",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 16.9 c) home compressors in the 13 December 2026 copy"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette original of VLAREM II (Flemish government decree of 1 June 1995) and its amending decrees: not archived; wording and version dates rest on the Codex Vlaanderen consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "d564c192e96478e2df6b4129b5537a16cb45a3f0703f0dbf57496970e7b23c56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a non-public natural gas home compressor of subrubric 16.9 c) in Flanders.",
+        "blind": true
+      },
+      "notes": "Text verified in the 13 December 2026 Codex copy (one undated version). No duplicate active record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Blind for 014, 015, 016, 075, 076, 077, 093; not blind for 019 and 023 (record text names an earlier review) and 034 (knownReviewExposure). Articles read in full in legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt and flemish-vlarem-ii-1995.txt; repealing decree read in flemish-environment-technical-update-decree-2011-12-23.txt."
+}

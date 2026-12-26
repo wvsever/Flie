@@ -31,6 +31,7 @@ const BASE: ExpenseReceipt = {
   decidedByName: 'Sam Supervisor (demo)',
   decidedAt: '2026-12-01T09:00:00.000Z',
   repaidOn: null,
+  repaymentNotNeeded: false,
   version: 2,
   submittedAt: '2026-11-30T16:00:00.000Z',
   submitterName: 'Robin Worker (demo)',

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ecf32ccedae8aa51170aa11a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c2d6bd37d80917c970ea188dfd125afdb5ce4b64",
+  "startedAt": "2026-12-25T10:49:00Z",
+  "completedAt": "2026-12-25T10:55:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "civil-code-book-3-property-2020",
+      "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732"
+    },
+    {
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+    }
+  ],
+  "assigned": ["lk-c7b46d43-baac-4a29-9bef-f7a722902702"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10094 propositions, worktree at main c2d6bd37d809 with one correction; no warning names lk-c7b46d43"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10094 records, 4445 edges: 0 errors, 66 warnings, 0 dependency cycles"
+    },
+    {
+      "command": "Factory validate.proposition fr-432d8940-a9ea-4140-a6f6-5074999b74aa; validate.history fr-648dc2d6-cf4b-4b94-b2e0-3f26e0848636",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main c2d6bd37d809; only DIFFERS_FROM_MAIN info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched; all eight quotations valid"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+      "inputSha256": "c2bbf941f7eb7a5a11bc38d044734e96bcefc535e40158ffc8b513f30e72cb3a",
+      "outputSha256": "4eacc04e5b917bdc786cfa8cbb139852beb4eeeaf1afd4b7e3fc80eccfbde00b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title states that art. 3.88 applies to 'every building in forced co-ownership in Belgium'. The scope article of the chapter, Civil Code art. 3.84 (same archived Justel consolidation), applies the chapter to buildings or groups of buildings whose ownership is divided into lots, but its second sentence allows derogation from the chapter ('Van dit hoofdstuk kan worden afgeweken') where the nature of the common parts justifies it, all co-owners agree and the basic deed sets up separate private parts; art. 3.100 makes the chapter mandatory otherwise. The record states neither the scope condition nor this derogation, so its universal applicability claim is overgeneralised.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "missingSource": "civil-code-book-3-property-2020 art. 3.84 (scope and derogation) and art. 3.100",
+          "proposedCorrection": "Replace 'every building in forced co-ownership in Belgium' by the art. 3.84 scope (buildings or groups of buildings divided into lots, each with a private part and a share in common parts) and add an exception: the chapter does not apply where, under art. 3.84, second sentence, all co-owners validly derogated from it because the nature of the common parts justifies it, by a basic deed establishing separate private parts; cite art. 3.84 and art. 3.100.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text: art. 3.84, first paragraph, applies the chapter to every immovable property on which a building or group of buildings is or can be erected whose ownership is divided into lots each with a private part and a share in common immovable elements, and its second sentence allows derogation from the chapter if the nature of the common parts justifies it, all co-owners agree and a basic deed establishes separate private parts; art. 3.100 makes the chapter mandatory law. The title now states that scope and the derogation instead of 'every building in forced co-ownership in Belgium'; the scope is added as the first condition (e6) and the derogation with art. 3.100 as an exception (e7, e8), with an LR5 improvement limitation. The art. 3.88 majorities and quotations were left unchanged.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "p-94bb36cc2908e9dc4e41fb53",
+            "p-1e4b5fe00f85316ba9d25ab4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93109edfe96d7077624a8f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4987256e73d842b06d14cf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaada7044df419c8b3beb24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6f01cf80e41036f8b8a44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9937f8888016e9f47f88983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43bc9406c331d55f670c2edd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c88a0063499de0557225768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94bb36cc2908e9dc4e41fb53",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.84: scope and derogation quoted (e6, e7)"
+        },
+        {
+          "passageId": "p-1e4b5fe00f85316ba9d25ab4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.100: mandatory law quoted (e8)"
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 3.84 scope and derogation and art. 3.100 added; claude-w25-rev-b PASS had no findings."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ecf32ccedae8aa51170aa11a, fence 2870 (scope improvement:lp-556ba65291aef5c858e55734), routed by improvement.plan fr-64665ed8-41b4-4f27-a0f8-9bc4f538c2ba. Findings handled: published blind Opus final reviews claude-w25-rev-a (f1 MAJOR SCOPE, resolved) and claude-w25-rev-b (PASS, no findings) of lp-556ba65291aef5c858e55734; no unpublished review. One record corrected; no split, merge or new record."
+}

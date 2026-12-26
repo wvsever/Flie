@@ -1,0 +1,585 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b0ad4a1e752a35ee342f82e7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:36:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+    "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+    "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+    "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+    "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+    "lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16",
+    "lk-291f901e-b886-4f8f-befb-11ffb8d51c0f",
+    "lk-2d1c489e-e4e6-4196-ac7d-95aac9e62d07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+      "inputSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The quote is art. 5.41.1.5, § 4 of chapter 5.41 (Textiel), which art. 5.41.1.1 limits to installations in rubric 41 of the classification list; the record (title, actor 'operator in scope of article 5.41.1.5', action) states no sector limit and reads as a general ban on discharging such process baths.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the article and scope: VLAREM II art. 5.41.1.5, § 4 (chapter 5.41 textile, version from 1 March 2009, still in force on 13 December 2026): operators of textile installations in rubric 41 (art. 5.41.1.1) may not discharge process baths containing brominated flame retardants or antimony; add a condition 'installation in rubric 41'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a1087e678330f8392145bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Textile-sector condition for rubric 41 installations, not a construction activity.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 5.41.1.5 § 4 in both archived copies. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors). No other active record states this rule."
+    },
+    {
+      "propositionId": "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+      "inputSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 6.5.3.4 sits in section 6.5.3 (installations with underground tanks) of chapter 6.5, which art. 6.5.1.1 (version from 1 January 2025) limits to private storage installations whose heating-oil tank holds less than 5,000 kg and which serve heating of a building used mainly as a dwelling. The record's title ('Fuel tank') and actor ('party installing a tank') extend it to any tank.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope: VLAREM II art. 6.5.3.4 (Part 6, chapter 6.5, version from 1 March 2009, in force on 13 December 2026) for underground or pit-placed tanks of private heating-oil storage installations under 5,000 kg serving mainly residential heating (art. 6.5.1.1, art. 6.5.3.1); the duty is on whoever places and keeps the installation, placement being supervised by a recognised technician or environmental expert (art. 6.5.4.1).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cc892f45fc83f89f3ac4353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964d7cdaa6087cbe5e19ac4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or installation company placing a residential underground heating-oil tank in Flanders must meet this anchoring rule.",
+        "blind": true
+      },
+      "notes": "Quote exact. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors)."
+    },
+    {
+      "propositionId": "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+      "inputSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.9.11.1 is in section 5.9.11 'additional conditions for manure treatment and/or processing at stables' of chapter 5.9 (Dieren), which art. 5.9.1.1 limits to installations in subrubrics 9.1-9.9 and attached manure stores of subrubric 28.2. The actor 'operator treating or processing manure' extends it to any manure processor, including stand-alone installations governed elsewhere (chapter 5.28).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a livestock installation (subrubrics 9.1-9.9, art. 5.9.1.1) that treats or processes manure at the stables (section 5.9.11); cite VLAREM II art. 5.9.11.1, version from 1 March 2009, in force on 13 December 2026.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d552c45d03d3b6d875316c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Livestock-farm manure condition, not a construction activity.",
+        "blind": true
+      },
+      "notes": "Quote exact. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors)."
+    },
+    {
+      "propositionId": "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+      "inputSha256": "412d3eca7865d50dd50ce65e0413b72e22e9c80a86bbcb453d9775149ad175bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.32.6.3 belongs to section 5.32.6 (Modelvliegtuigen), which art. 5.32.6.1 limits to installations in subrubric 32.6 of the classification list. The record's actor ('party operating model aircraft') and action make it a general ban on anyone flying model aircraft in nature and forest areas, which this text does not lay down.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a classified model-aircraft installation (subrubric 32.6, art. 5.32.6.1); action: all activities with model aircraft of that installation are prohibited in the nature and forest areas meant in the royal decree of 28 December 1972, the forest decree of 13 July 1990 and the act of 12 July 1973; the article has no recorded start date in Codex and is still listed on 13 December 2026.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The cited area instruments (royal decree of 28 December 1972, forest decree of 1990, nature conservation act of 1973) are not archived, so which areas are covered today cannot be checked here; say so in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-220ba3edd12c3a323fa017a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53fc571570c220c1f8f84a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31a049f4069572aeab43f106",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "412d3eca7865d50dd50ce65e0413b72e22e9c80a86bbcb453d9775149ad175bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Leisure model-aircraft installations of subrubric 32.6, not construction work.",
+        "blind": true
+      },
+      "notes": "Quote exact. Related record lk-02d6e8b8 (art. 5.32.6.2 hours) is a different rule, not a duplicate. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors).",
+      "unreadSources": [
+        "Royal decree of 28 December 1972 on regional plans, forest decree of 13 July 1990, nature conservation act of 12 July 1973: not archived; needed to identify the areas"
+      ]
+    },
+    {
+      "propositionId": "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+      "inputSha256": "3f637b1043483b7c0e143a4693c80389c1d8d50e7f337fe6ef7c5feaaf7ba164",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 2.3.1bis/1 holds three rules with different actors and effects, all merged into one 'definition': (1) the guideline values of annex 2.3.1bis/1 are the basic environmental quality standards for water sediments, to be achieved or maintained as far as possible; (2) they are not remediation criteria or remediation objectives under the soil decree of 27 October 2006; (3) the Flemish Government evaluates and where needed adjusts the standards periodically and at least when the river basin management plans are revised. The actor 'party assessing water sediment quality' cannot carry rule (3), and the timing applies only to (3).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into: (a) definition, VLAREM II art. 2.3.1bis/1, first and second paragraphs (version from 21 January 2011, in force on 13 December 2026): annex 2.3.1bis/1 guideline values are the basic EQS for water sediments and are not soil-remediation criteria or objectives; (b) government obligation, third paragraph: the Flemish Government evaluates and adjusts the standards at least at each river basin management plan revision (DABM art. 2.2.3, § 4).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.1bis/1 is in Title II chapter 2.3 (environmental quality standards, policy tasks); it imposes no duty on a private party assessing sediment quality.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3d40c90cd82269f0c755a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b2d4253c9ab4500d4cfbaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3f637b1043483b7c0e143a4693c80389c1d8d50e7f337fe6ef7c5feaaf7ba164",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Quality objectives for water sediments set as public policy standards; no direct duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Quote exact; annex is labelled 2.3.1bis/1 in Codex (version from 22 May 2023), not read for values. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors).",
+      "unreadSources": [
+        "VLAREM II annex 2.3.1bis/1 values: not needed for this record's claims and not read"
+      ]
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+      "inputSha256": "e9eaedbf396874af0452ed184515641ab6fe9c489ae8b67a3a55778a00c581aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation asks to confirm the annex: the passage is VLAREM II annex 4.4.5 ('Lucht: monstername en analysemethode asbest'), part B, II (counted-fibre method), point 6.1; art. 4.4.4.2, § 2 makes annex 4.4.5 the method (gravimetric or counted-fibre) for measuring asbestos emissions. Name this and drop 'Archived' from the title, since the annex is still listed in force on 13 December 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite VLAREM II annex 4.4.5, B, II, point 6.1, applied through art. 4.4.4.2, § 2, when the counted-fibre method is used for asbestos emissions from an installation's discharge duct.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c3bdc57df0cc3b765c7968",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356339e7db841da8fc21be10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e9eaedbf396874af0452ed184515641ab6fe9c489ae8b67a3a55778a00c581aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Technical method for duct emission measurement at classified asbestos-processing installations, not a construction-site rule (the record itself says so).",
+        "blind": true
+      },
+      "notes": "Quote and quantity exact; one rule per record (the sibling record holds the other point of the same passage). Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors)."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+      "inputSha256": "5b6f55fc52029411fb27efd81812c2de4af10e52df800519df846b2028ca3ed3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation asks to confirm the annex: the passage is VLAREM II annex 4.4.5 ('Lucht: monstername en analysemethode asbest'), part B, II (counted-fibre method), point 6.3; art. 4.4.4.2, § 2 makes annex 4.4.5 the method (gravimetric or counted-fibre) for measuring asbestos emissions. Name this and drop 'Archived' from the title, since the annex is still listed in force on 13 December 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite VLAREM II annex 4.4.5, B, II, point 6.3, applied through art. 4.4.4.2, § 2, when the counted-fibre method is used for asbestos emissions from an installation's discharge duct.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c3bdc57df0cc3b765c7968",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356339e7db841da8fc21be10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-054c2c42b0d559d89f1089df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5b6f55fc52029411fb27efd81812c2de4af10e52df800519df846b2028ca3ed3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Technical method for duct emission measurement at classified asbestos-processing installations, not a construction-site rule (the record itself says so).",
+        "blind": true
+      },
+      "notes": "Quote and quantity exact; one rule per record (the sibling record holds the other point of the same passage). Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors)."
+    },
+    {
+      "propositionId": "lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16",
+      "inputSha256": "56ad49064e94b5e4001a61ba7ed27bfe897ee85960076adcb9b4592dcf7eb631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.5.3.1 is in section 5.2.5, mono-landfills for dredged spoil from surface waters of the public hydrographic network (rubric 2.3.7, a), art. 5.2.5.1.1); the actor 'party responsible for receiving landfill acceptance' should name the operator of such a mono-landfill and the permit as the source of the derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a mono-landfill for dredged spoil (rubric 2.3.7, a)); cite VLAREM II art. 5.2.5.3.1, version from 25 July 2009, in force on 13 December 2026.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f9540d15d9cedbbc9d285a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "56ad49064e94b5e4001a61ba7ed27bfe897ee85960076adcb9b4592dcf7eb631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Landfill acceptance criteria bind the landfill operator and its permit, not a construction company delivering spoil.",
+        "blind": true
+      },
+      "notes": "Derogation, two cumulative conditions, factor three and the four excluded parameters match the text; art. 5.2.5.3.2 (version from 8 April 2024) still has the § 2 DOC reference. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors)."
+    },
+    {
+      "propositionId": "lk-291f901e-b886-4f8f-befb-11ffb8d51c0f",
+      "inputSha256": "b90ff730ea6dda6070e55f277563a0335ae7bf5026ec299d4bc9907eaa384397",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The phases are the winter-smog warning and alarm phases of section 4.4.5 (arts. 4.4.5.3 and 4.4.5.4), and the 'affected operators' are those of the first-class installations above the emission thresholds of art. 4.4.5.1; saying so would make the record self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: VLAREM II art. 4.4.5.5 (section 4.4.5 winter smog periods, version from 21 May 2008, in force on 13 December 2026); affected operators are those of art. 4.4.5.1 installations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-291f901eb8866f8f2efb11ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80247a0dbdb50fba90773656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ca1dfd2e8d66f27330c037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b1a3007808b00a8ed942f4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48b40d80accd9d9809b12ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b90ff730ea6dda6070e55f277563a0335ae7bf5026ec299d4bc9907eaa384397",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of the Flemish enforcement division towards large first-class emitters, not of a construction company.",
+        "blind": true
+      },
+      "notes": "Quote exact. DABM record lk-331b0af5 (art. 9.2.1 alarm phase measures) is a different rule, not a duplicate. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors)."
+    },
+    {
+      "propositionId": "lk-2d1c489e-e4e6-4196-ac7d-95aac9e62d07",
+      "inputSha256": "d04f748e5f6385abb96040df51a3d5ecb7eb84f7d095fb1837a49be19c03222d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d1c489ee4e671969c7d95aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd78b4a4489c53a25b36bde0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db45183dea6a1df78ade146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8b63a1ba713ae89208397d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d04f748e5f6385abb96040df51a3d5ecb7eb84f7d095fb1837a49be19c03222d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Reporting duty of OVAM to the European Commission under chapter 2.6 (policy tasks on asbestos control); no duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Quote exact; chapter 2.6 'Beleidstaken terzake asbestbeheersing', art. 2.6.0.2 version from 21 May 2008 still in force on 13 December 2026; triennial timing correctly limited to the implementation report. Currency checked in the archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026, with 11-12 December 2026 successors).",
+      "unreadSources": [
+        "Directive 87/217/EEC and its later amendments: not archived; the Flemish text is read as it stands"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.4,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

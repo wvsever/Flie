@@ -32,7 +32,10 @@ export interface SiteSubcontractor {
 export interface SitePublicContract {
   readonly contract:
     | (AcceptanceDays &
-        Pick<PublicContract, 'authority' | 'category' | 'processingDays' | 'verificationDays'> & {
+        Pick<
+          PublicContract,
+          'authority' | 'category' | 'processingDays' | 'verificationDays' | 'buyer'
+        > & {
           /** Whether the royal decree applies by itself; the estimate behind it stays with the office. */
           readonly decree: 'yes' | 'no' | 'unknown';
         })
@@ -67,6 +70,8 @@ export interface SitePublicContract {
         }
         @if (contract.decree === 'no') {
           <p data-no-decree>{{ i18n.t('publicContract.siteNoDecree') }}</p>
+        } @else if (contract.buyer === 'undertaking') {
+          <p data-no-payment-rules>{{ i18n.t('publicContract.siteUndertaking') }}</p>
         }
         @if (acceptances().length > 0) {
           <ul>
@@ -142,7 +147,13 @@ export class SitePublicContractCard {
     const today = localToday(this.company.timeZone());
     return found.claims.map((claim) => ({
       label: claim.label,
-      ...claimLines(claim, contract, today, this.i18n, contract.decree !== 'no'),
+      ...claimLines(
+        claim,
+        contract,
+        today,
+        this.i18n,
+        contract.decree !== 'no' && contract.buyer !== 'undertaking',
+      ),
     }));
   });
 

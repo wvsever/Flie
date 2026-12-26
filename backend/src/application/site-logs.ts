@@ -3,13 +3,15 @@
  * ADR 0151) and pumping groundwater (BC88, ADR 0152). Each is a company choice, off by default.
  *
  * Administrators see every site; a supervisor the sites they supervise today. Anyone else gets
- * not-found, crew included, so other ids reveal nothing. While a choice is off nothing is listed,
+ * not-found, crew included, so other ids reveal nothing. The one exception is a round along the
+ * signs, which the site's crew may add, and only add, once the company lets them. While a choice is off nothing is listed,
  * added or changed; what was recorded can still be removed. The phone chooses a record's id, so a
  * repeated request returns what is stored, and a change names the version read. Nothing here holds
  * a shift, tells an authority anything or says that the company complies.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
-import type { LocalDate } from '../domain/dates';
+import { isLocalDate, type LocalDate } from '../domain/dates';
+import { addDays } from '../domain/timesheets';
 import {
   DEFAULT_PHOTO_POLICY,
   exceedsBudget,
@@ -195,8 +197,9 @@ export async function addToLog<F extends object>(
   actor: Actor | null,
   worksiteId: string,
   raw: unknown,
+  scopeOf: typeof managedSite = managedSite,
 ): Promise<Result<AddedRecord<F>>> {
-  const scope = await managedSite(deps, actor, worksiteId);
+  const scope = await scopeOf(deps, actor, worksiteId);
   if (!scope.ok) return scope;
   if (log.officeOnly === true && !scope.value.admin) return fail({ kind: 'forbidden' });
   const open = await openSite(deps, log, worksiteId);
@@ -557,6 +560,8 @@ export interface SignStores {
   readonly calls: LogStore<SignCall>;
   /** A record of any kind, to remove it. */
   readonly any: Pick<LogStore<object>, 'links' | 'remove'>;
+  /** The day of the last round on each of these sites that has one; never needs the key. */
+  lastRounds(worksiteIds: readonly string[]): Promise<ReadonlyMap<string, LocalDate>>;
   /** The records of a site, of every kind. */
   ids(worksiteId: string): Promise<string[]>;
   /** Null where the installation has no key: then nothing is stored or read. */
@@ -605,6 +610,37 @@ export const signLogs = (deps: SignDeps): SignLogs => {
     call: { ...shared, store: deps.signs.calls, read: readSignCall },
   };
 };
+
+/** How long a round made without a signal may wait on a worker's phone. */
+const CREW_ROUND_DAYS = 7;
+
+/**
+ * Records a round. Besides who manages the site, its crew of the day the round was made may, once
+ * the company lets workers do so (ADR 0151, second amendment of 26 December 2026). They read,
+ * change and remove nothing. A round they recorded before is confirmed again without that check.
+ */
+export async function addSignRound(
+  deps: SignDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  raw: unknown,
+): Promise<Result<AddedRecord<SignRound>>> {
+  const { id, madeOn } = asBody(raw);
+  return addToLog(deps, signLogs(deps).round, actor, worksiteId, raw, async (...site) => {
+    const managed = await managedSite(...site);
+    if (managed.ok || managed.failure.kind !== 'not-found' || actor === null) return managed;
+    const crew = ok({ actor, admin: false });
+    const links =
+      typeof id === 'string' && UUID.test(id) ? await deps.signs.rounds.links(id) : null;
+    if (links?.worksiteId === worksiteId && links.recordedBy === actor.userId) return crew;
+    const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
+    if (!choices.signRounds || !choices.workerSignRounds || !isLocalDate(madeOn)) return managed;
+    if (madeOn > day || madeOn < addDays(day, -CREW_ROUND_DAYS)) return managed;
+    return (await deps.store.worksiteIdsForUser(actor.userId, madeOn)).includes(worksiteId)
+      ? crew
+      : managed;
+  });
+}
 
 /** What removing a record of any kind needs; only rounds have photos. */
 export const anySign = (
@@ -659,6 +695,122 @@ export async function readSignLog(
       byDay(a.madeOn + (a.madeTime ?? ''), b.madeOn + (b.madeTime ?? '')),
     ),
     calls: [...calls].sort((a, b) => byDay(a.receivedOn, b.receivedOn)),
+  });
+}
+
+/** The sites among these where a street permit covers the day. */
+async function coveredToday(
+  deps: SignDeps,
+  scope: 'active' | readonly string[],
+  day: LocalDate,
+): Promise<string[]> {
+  if (scope.length === 0) return [];
+  const permits = await deps.permits.list(scope);
+  return [
+    ...new Set(
+      permits
+        .filter(({ validFrom, validUntil }) => validFrom <= day && day <= validUntil)
+        .map(({ worksiteId }) => worksiteId),
+    ),
+  ];
+}
+
+export interface MissingRound {
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  /** Null where no round was ever recorded. */
+  readonly lastOn: LocalDate | null;
+}
+/**
+ * The sites where a street permit covers today and no round is recorded for today: every site for
+ * administrators, a supervisor's own. Only where rounds are made already, or in Wallonia, the one
+ * region with a daily check; a permit elsewhere asks for no round of itself.
+ */
+export async function missingRounds(
+  deps: SignDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly sites: readonly MissingRound[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const day = await today(deps);
+  const [choices, scope] = await Promise.all([
+    currentChoices(deps.choices),
+    admin ? ('active' as const) : deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
+  ]);
+  if (!choices.signRounds || deps.signs.files === null || scope.length === 0)
+    return ok({ sites: [] });
+  const covered = await coveredToday(deps, scope, day);
+  if (covered.length === 0) return ok({ sites: [] });
+  const [sites, last] = await Promise.all([
+    deps.store.listWorksites(covered),
+    deps.signs.lastRounds(covered),
+  ]);
+  return ok({
+    sites: sites
+      .filter(
+        ({ id, state, country, region }) =>
+          state === 'active' &&
+          country === 'BE' &&
+          (last.has(id) || region === 'wallonia') &&
+          last.get(id) !== day,
+      )
+      .map(({ id, label }) => ({
+        worksiteId: id,
+        siteLabel: label,
+        lastOn: last.get(id) ?? null,
+      })),
+  });
+}
+
+export interface MySignSites {
+  readonly today: LocalDate;
+  readonly sites: readonly {
+    readonly worksiteId: string;
+    readonly siteLabel: string;
+    /** Whether anybody recorded a round for today; never who. */
+    readonly madeToday: boolean;
+  }[];
+}
+/**
+ * The sites where the signed-in member is crew today and a street permit covers today, once the
+ * company lets workers record rounds. Who manages a site uses its page about the signs instead.
+ */
+export async function mySignSites(
+  deps: SignDeps,
+  actor: Actor | null,
+): Promise<Result<MySignSites>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
+  const none = ok({ today: day, sites: [] });
+  if (!choices.signRounds || !choices.workerSignRounds || deps.signs.files === null) return none;
+  if (hasPermission(actor.role, 'sites:manage')) return none;
+  const [own, managed] = await Promise.all([
+    deps.store.worksiteIdsForUser(actor.userId, day),
+    hasPermission(actor.role, 'sites:read-supervised')
+      ? deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor')
+      : Promise.resolve<string[]>([]),
+  ]);
+  const covered = await coveredToday(
+    deps,
+    own.filter((id) => !managed.includes(id)),
+    day,
+  );
+  if (covered.length === 0) return none;
+  const [sites, last] = await Promise.all([
+    deps.store.listWorksites(covered),
+    deps.signs.lastRounds(covered),
+  ]);
+  return ok({
+    today: day,
+    sites: sites
+      .filter(({ state }) => state === 'active')
+      .map(({ id, label }) => ({
+        worksiteId: id,
+        siteLabel: label,
+        madeToday: last.get(id) === day,
+      })),
   });
 }
 

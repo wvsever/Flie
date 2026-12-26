@@ -43,7 +43,7 @@ The travel agreement of 30 September 2019 (156421/CO/124) pays by means of trave
 - **Kilometres are typed, never taken from a trip or a location.** A vehicle trip ([ADR 0021](0021-vehicles-and-mileage.md)) says what a vehicle drove, not what a passenger is owed.
 - **Privacy.** The audit names the worker and the date, not the role or the distance. The days are in the person's data export (`travelDays`), deleted on erasure, and deleted with the approved time records of their week ([ADR 0012](0012-record-retention.md)).
 
-Not built at the time: the 28,500 km a year that gives a mobility day (built since, see the next amendment). Still not built: the two parts of art. 7, rates and allowances, entry by a crew leader or for a whole crew at once, and a check against vehicle trips.
+Not built at the time: the 28,500 km a year that gives a mobility day (built since, see the next amendment). Still not built: the two parts of art. 7, rates and allowances, entry by a crew leader, entry for a whole crew at once (built since, see the last amendment), and a check against vehicle trips.
 
 Alternatives considered: columns in the payroll file (kilometres counted twice); one role per day (a train and bus trip could not be recorded).
 
@@ -61,7 +61,7 @@ The travel agreement of 5 February 2026 (198496/CO/124, `pc124-cao-2026-02-05-tr
 
 **Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. The register of the federal labour service of 24 December 2026 shows no royal decree making the 2026 agreement generally binding; since its notice of 1 April 2026 it binds the other PC 124 employers from 16 April 2026, unless a written individual contract departs from it (Act of 5 December 1968, art. 26). No specialist has validated the count.
 
-Not built: planning or recording the mobility day itself, its pay, and the count for a worker who sees their own total.
+Not built: planning or recording the mobility day itself, and its pay. A worker can read their own total since 26 December 2026 (last amendment).
 
 ## Amendment: supplements and own tools (24 December 2026)
 
@@ -78,3 +78,25 @@ The page already repeated the terms of the categories agreement; it now works ou
 - **Nothing** for someone who came to I A from I, because that follows from an assessment, or for any other history.
 
 **Limits, shown on the page:** each line starts with "if this worker is starting out", because Flie does not know who is. The dates count from the first category recorded, so an earlier hiring date makes them earlier. The separate assessments for asbestos work (art. 6 as amended in 2022) are named, not worked out. Flie suggests no category and sends no reminder.
+
+## Amendment, 25 December 2026: the same day for a whole crew
+
+Accepted by the agent; no migration, no new route and nothing new is stored. It holds for daily travel and for the hours with a supplement of [ADR 0118](0118-pay-records-per-worker.md).
+
+- After choosing a worker, the office can tick others of the crew for whom the same day holds. Nobody is ticked beforehand and Flie proposes no crew: a plan does not say who really travelled together or did the work.
+- The browser sends one request per person, so each has an own record and audit event, and can be corrected alone.
+- Somebody who already has such an entry that day keeps it; the page names them. Another failure stops the row, and the page says for whom it was recorded. Trying again adds only who is missing.
+- The ticks stay for the next day.
+
+## Amendment, 26 December 2026: a reminder of those dates
+
+The Overview now names the dates of the 24 December amendment to administrators, which replaces "sends no reminder" there ([ADR 0171](0171-open-paperwork-reminders.md#amendment-26-december-2026-supervisors-receipts-to-pay-back-and-starters)).
+
+## Amendment, 26 December 2026: a worker reads their own travel
+
+Accepted by the agent; no migration and nothing new is stored. Built locally with synthetic data.
+
+- **A company choice, off by default** (`workerOwnTravel`, under what a worker's phone shows, [ADR 0045](0045-company-choices.md)). Today then shows the signed-in worker the days the office recorded for them this month and last month, with the role, the kilometres and each month's total (`GET /me/travel`).
+- **The year's total** towards the mobility day appears only while the company counts it (`mobilityCount`), for the current year, with the same count and threshold as the office's page. In January the total of the year before is with the office only.
+- **For reading.** A worker who misses a day tells the office. It does not replace the written monthly detail of art. 9 of the 2019 agreement, because Flie shows no rate or amount.
+- Nobody sees a colleague's kilometres, and supervisors see none of their crew's. The card needs a connection.

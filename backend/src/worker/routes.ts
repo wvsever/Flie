@@ -138,6 +138,7 @@ export type RouteId =
   | 'inspectionVisitPhoto.remove'
   | 'worksite.inspectionRepairs'
   | 'officeReminders.read'
+  | 'siteReminders.read'
   | 'invoice.vat.confirm'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
@@ -177,6 +178,7 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'worksite.equipmentInspections'
   | 'project.acceptance.get'
   | 'project.acceptance.save'
   | 'project.acceptance.remove'
@@ -223,6 +225,10 @@ export type RouteId =
   | 'companyPapers.add'
   | 'companyPaper.update'
   | 'companyPaper.remove'
+  | 'paperCopies.list'
+  | 'paperCopies.add'
+  | 'paperCopy.update'
+  | 'paperCopy.remove'
   | 'officeTasks.list'
   | 'officeTasks.add'
   | 'officeTask.update'
@@ -233,6 +239,8 @@ export type RouteId =
   | 'officeTick.remove'
   | 'tools.list'
   | 'tools.add'
+  | 'tool.places'
+  | 'worksite.tools'
   | 'tool.update'
   | 'tool.remove'
   | 'workerItems.list'
@@ -263,6 +271,7 @@ export type RouteId =
   | 'project.energyEvidence.read'
   | 'project.energyEvidence.save'
   | 'project.energyEvidence.remove'
+  | 'worksite.energyEvidence'
   | 'hazardousProducts.list'
   | 'hazardousProducts.add'
   | 'hazardousProduct.update'
@@ -347,6 +356,7 @@ export type RouteId =
   | 'worksite.signs.addCall'
   | 'signContact.update'
   | 'signRound.update'
+  | 'signRounds.missing'
   | 'signCall.update'
   | 'signRecord.remove'
   | 'signPhoto.get'
@@ -386,6 +396,9 @@ export type RouteId =
   | 'siteLabels.list'
   | 'me.time'
   | 'me.catchUpRest'
+  | 'me.workerItems'
+  | 'me.travel'
+  | 'me.signRounds'
   | 'me.weatherReturn'
   | 'me.timeEvents.create'
   | 'me.timeEvent.linkSite'
@@ -721,6 +734,7 @@ export type RouteId =
   | 'expenseReceipts.sites'
   | 'expenseReceipts.invoices'
   | 'expenseReceipts.repay'
+  | 'expenseReceipts.toRepay'
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
@@ -997,6 +1011,7 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // Counts for the Overview about invoices, quotations and claims (ADRs 0133 to 0136).
   { path: '/office-reminders', methods: { GET: 'officeReminders.read' } },
+  { path: '/site-reminders', methods: { GET: 'siteReminders.read' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
   { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
@@ -1112,12 +1127,24 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/company-papers/:id',
     methods: { PUT: 'companyPaper.update', DELETE: 'companyPaper.remove' },
   },
+  { path: '/company-paper-copies', methods: { GET: 'paperCopies.list', POST: 'paperCopies.add' } },
+  {
+    path: '/company-paper-copies/:id',
+    methods: { PUT: 'paperCopy.update', DELETE: 'paperCopy.remove' },
+  },
   { path: '/office-tasks', methods: { GET: 'officeTasks.list', POST: 'officeTasks.add' } },
   { path: '/office-tasks/:id', methods: { PUT: 'officeTask.update', DELETE: 'officeTask.remove' } },
   { path: '/office-ticks', methods: { GET: 'officeTicks.list', POST: 'officeTicks.add' } },
   { path: '/office-ticks/:id', methods: { PUT: 'officeTick.update', DELETE: 'officeTick.remove' } },
   { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },
   { path: '/tools/:id', methods: { PUT: 'tool.update', DELETE: 'tool.remove' } },
+  { path: '/tools/:id/places', methods: { GET: 'tool.places' } },
+  { path: '/worksites/:id/tools', methods: { GET: 'worksite.tools' } },
+  {
+    path: '/worksites/:id/equipment-inspections',
+    methods: { GET: 'worksite.equipmentInspections' },
+  },
+  { path: '/worksites/:id/energy-evidence', methods: { GET: 'worksite.energyEvidence' } },
   { path: '/worker-items', methods: { GET: 'workerItems.list', POST: 'workerItems.add' } },
   { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
   { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },
@@ -1232,6 +1259,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/worksites/:id/sign-calls', methods: { POST: 'worksite.signs.addCall' } },
   { path: '/sign-contacts/:id', methods: { PUT: 'signContact.update' } },
   { path: '/sign-rounds/:id', methods: { PUT: 'signRound.update' } },
+  { path: '/missing-sign-rounds', methods: { GET: 'signRounds.missing' } },
   { path: '/sign-calls/:id', methods: { PUT: 'signCall.update' } },
   { path: '/sign-records/:id', methods: { DELETE: 'signRecord.remove' } },
   {
@@ -1690,6 +1718,9 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
   { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
+  { path: '/me/worker-items', methods: { GET: 'me.workerItems' } },
+  { path: '/me/travel', methods: { GET: 'me.travel' } },
+  { path: '/me/sign-rounds', methods: { GET: 'me.signRounds' } },
   { path: '/me/weather-return', methods: { GET: 'me.weatherReturn' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
@@ -1931,7 +1962,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
   { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
   // The invoices Flie holds for a period, for an inspector's request (ADR 0045 amendment).
-  { path: '/expense-receipts/repayment', methods: { POST: 'expenseReceipts.repay' } },
+  {
+    path: '/expense-receipts/repayment',
+    methods: { GET: 'expenseReceipts.toRepay', POST: 'expenseReceipts.repay' },
+  },
   { path: '/expense-receipts/invoices', methods: { GET: 'expenseReceipts.invoices' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },

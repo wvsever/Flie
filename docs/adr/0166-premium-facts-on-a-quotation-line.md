@@ -19,9 +19,15 @@ The rules and texts of the sheet are unchanged, so its rules version stays 2. Th
 
 ## Not in this slice
 
-A note on the quotation about missing or too low values; Wallonia; the certificate number from a worker's record ([BC8](../belgian-construction-plan.md#ticket-bc8)), which needs the owner's yes.
+A note on the quotation about missing or too low values (built later, see the amendment); Wallonia; the certificate number from a worker's record ([BC8](../belgian-construction-plan.md#ticket-bc8)), which needs the owner's yes.
 
 ## Alternatives considered
 
 - **Copying the facts to the invoice line.** The sheet already holds them per line; a second copy could differ.
 - **Reading them from the description.** Free text gives no certain value.
+
+## Amendment: what is still open on the quotation (25 December 2026)
+
+Accepted by the agent within the ticket. No migration, and the rules version of the sheet stays 2.
+
+Below the facts of a draft line the office sees which facts the premium sheet will still ask, and a value outside the limit the region accepts. It uses the rules of the sheet for an application today. Only facts a quotation can hold count: costs, dates, the photo and certificate numbers stay with the invoice, and the area of a line in square metres is its quantity. It is advice for the office: saving and sending never wait for it, the customer's copy does not show it, and it does not say that the customer gets a premium. The rules can change before the customer applies.

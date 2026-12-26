@@ -164,6 +164,7 @@ describe('office registers', () => {
 
   it.each([
     '/company-papers',
+    '/company-paper-copies',
     '/office-tasks',
     '/office-ticks',
     '/tools',
@@ -202,7 +203,9 @@ describe('office registers', () => {
       'order',
     ],
     ['/company-papers', { ...PAPER, endsOn: '2027-02-30' }, 'endsOn', 'date'],
-    ['/company-papers', { ...PAPER, sentOn: addDays(today, 1) }, 'sentOn', 'not-after-today'],
+    ['/company-papers', { ...PAPER, closedOn: addDays(today, 1) }, 'closedOn', 'not-after-today'],
+    ['/company-paper-copies', { paperId: NOWHERE }, 'sentTo', 'required'],
+    ['/company-paper-copies', { paperId: NOWHERE, sentTo: 'A' }, 'reference', 'unknown'],
     ['/company-papers', { ...PAPER, replacesId: NOWHERE }, 'reference', 'unknown'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
@@ -259,6 +262,23 @@ describe('company papers and the office year', () => {
     ]);
     expect((await api('PUT', path, { ...lease, closedOn: today })).status).toBe(200);
     expect((await due())['papers']).toBe(0);
+  });
+
+  it('keeps every copy of a paper, which go with the paper', async () => {
+    const paper = await add('/company-papers', PAPER);
+    for (const sentTo of ['Architect (demo)', 'Client (demo)'])
+      await add('/company-paper-copies', { paperId: paper.id, sentTo, sentOn: today });
+    const copies = (await list('/company-paper-copies')).records;
+    expect(copies.map((copy) => copy['sentTo']).sort()).toEqual([
+      'Architect (demo)',
+      'Client (demo)',
+    ]);
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'company-paper-copy.added' LIMIT 1",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '')).toEqual({ paperId: paper.id, sentOn: today });
+    expect((await api('DELETE', `/company-papers/${paper.id}`)).status).toBe(200);
+    expect(await count('company_paper_copies')).toBe(0);
   });
 
   it('ticks a line once a year, and a task of the company stops asking once ticked', async () => {
@@ -440,6 +460,50 @@ describe('company papers and the office year', () => {
     expect(await count()).toBe(0);
   });
 
+  it('counts an advance asked for 30 days ago that did not come', async () => {
+    const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicAdvances;
+    const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: 0,
+        authority: 'Town (synthetic)',
+        guaranteeBasisPoints: 500,
+        warrantyMonths: 12,
+        processingDays: 30,
+      },
+    });
+    expect(contract.status).toBe(200);
+    await env.DB.prepare(
+      `INSERT INTO public_advances (project_id, excluded_kind, vat, own_set_off, updated_at)
+       VALUES (?, 0, '21', 0, '2026-01-01T00:00:00Z')`,
+    )
+      .bind(PROJECT)
+      .run();
+    const set = (askedOn: string, receivedOn: string | null) =>
+      env.DB.prepare(
+        `UPDATE public_advances SET asked_on = ?1, received_on = ?2,
+           received_cents = CASE WHEN ?2 IS NULL THEN NULL ELSE 100000 END`,
+      )
+        .bind(askedOn, receivedOn)
+        .run();
+    // Not asked for yet: nothing to wait for.
+    expect(await count()).toBe(0);
+    await set(addDays(today, -29), null);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    expect(await count()).toBe(1);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ publicAdvances: 1 });
+    await set(addDays(today, -30), today);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
+  });
+
   it('e-mails nothing while nothing is due', async () => {
     await choose({ officeMail: true });
     await nightly({ MAIL_PROVIDER: 'mock', MAIL_FROM: 'Office <office@example.invalid>' });
@@ -465,6 +529,87 @@ describe('tools and things handed to workers', () => {
     expect((await due())['tools']).toBe(0);
   });
 
+  it('keeps where a tool was, and never who moved it', async () => {
+    const digger = await add('/tools', { ...HIRED, worksiteId: HARBOUR, placedOn: null });
+    const path = `/tools/${digger.id}`;
+    const places = async (): Promise<unknown[]> =>
+      (await json<{ places: Record<string, unknown>[] }>(await api('GET', `${path}/places`)))
+        .places;
+    const known = {
+      worksiteId: HARBOUR,
+      vehicleId: null,
+      recordedAt: expect.any(String) as string,
+    };
+    expect(await places()).toEqual([{ ...known, placedOn: null }]);
+    // A corrected day, another name and a refused change add no place.
+    const day = addDays(today, -4);
+    const dated = { ...digger, placedOn: day };
+    expect((await api('PUT', path, dated)).status).toBe(200);
+    expect((await api('PUT', path, { ...dated, version: 2, name: 'Big digger' })).status).toBe(200);
+    const vehicleId = await van();
+    const moved = { ...dated, worksiteId: null, vehicleId, placedOn: today };
+    expect((await api('PUT', path, { ...moved, version: 1 })).status).toBe(409);
+    expect(await places()).toEqual([{ ...known, placedOn: day }]);
+    expect((await api('PUT', path, { ...moved, version: 3 })).status).toBe(200);
+    expect(await places()).toEqual([
+      { worksiteId: null, vehicleId, placedOn: today, recordedAt: expect.any(String) as string },
+      { ...known, placedOn: day },
+    ]);
+    for (const [cookie, status] of [
+      [supervisor, 403],
+      ['', 401],
+    ] as const)
+      expect((await api('GET', `${path}/places`, undefined, cookie)).status).toBe(status);
+    expect((await api('DELETE', path)).status).toBe(200);
+    expect((await api('GET', `${path}/places`)).status).toBe(404);
+    expect(await count('tool_places')).toBe(0);
+  });
+
+  it('shows a site its tools, without the hire company, cost or papers', async () => {
+    await add('/tools', {
+      ...HIRED,
+      worksiteId: HARBOUR,
+      dayCostCents: 14_500,
+      hireEndsOn: addDays(today, 3),
+    });
+    await add('/tools', DRILL);
+    await add('/tools', { ...DRILL, worksiteId: HARBOUR, goneOn: today });
+    const path = `/worksites/${HARBOUR}/tools`;
+    const seen = await api('GET', path, undefined, supervisor);
+    expect(seen.status).toBe(200);
+    const { tools } = await json<{ tools: Fields[] }>(seen);
+    expect(tools).toHaveLength(1);
+    expect(Object.keys(tools[0] ?? {}).sort()).toEqual([
+      'hireEndsOn',
+      'id',
+      'identifier',
+      'kind',
+      'name',
+      'nextInspectionOn',
+      'placedOn',
+    ]);
+    expect((await api('GET', path)).status).toBe(200);
+    expect((await api('GET', path, undefined, employee)).status).toBe(403);
+    // A site this supervisor does not lead, and one that does not exist, look the same.
+    await env.DB.prepare('DELETE FROM assignments WHERE worksite_id = ?').bind(HARBOUR).run();
+    for (const site of [HARBOUR, NOWHERE])
+      expect((await api('GET', `/worksites/${site}/tools`, undefined, supervisor)).status).toBe(
+        404,
+      );
+  });
+
+  it('keeps the last fifty places of a tool', async () => {
+    const drill = await add('/tools', DRILL);
+    const sites = [HARBOUR, null];
+    for (let version = 1; version <= 52; version += 1)
+      await api('PUT', `/tools/${drill.id}`, {
+        ...DRILL,
+        worksiteId: sites[(version + 1) % 2],
+        version,
+      });
+    expect(await count('tool_places')).toBe(50);
+  });
+
   it('is off until the company chooses it, and hides but keeps what is there', async () => {
     const path = '/worker-items';
     expect(await list(path)).toEqual({ enabled: false, records: [] });
@@ -487,6 +632,41 @@ describe('tools and things handed to workers', () => {
     expect((await back(today)).status).toBe(200);
     await choose({ workerItems: false });
     expect((await api('DELETE', `${path}/${harness.id}`)).status).toBe(200);
+  });
+
+  it('shows a worker their own things that are not back, only while the company chose both', async () => {
+    const path = '/me/worker-items';
+    const mine = async (cookie = employee) =>
+      json<{ enabled: boolean; items: Fields[] }>(await api('GET', path, undefined, cookie));
+    const hidden = { enabled: false, items: [] };
+    await choose({ workerItems: true });
+    const { id: own } = await row<{ id: string }>(
+      `SELECT id FROM workers WHERE user_id = '${DEMO.employee}'`,
+    );
+    const { id: other } = await row<{ id: string }>(
+      `SELECT id FROM workers WHERE id <> '${own}' LIMIT 1`,
+    );
+    const harness = await add('/worker-items', { ...item(), workerId: own });
+    await add('/worker-items', { ...item(), workerId: other, name: 'Of a colleague' });
+    await add('/worker-items', { ...item(), workerId: own, name: 'Back', returnedOn: today });
+    expect(await mine()).toEqual(hidden);
+    await choose({ workerOwnItems: true });
+    const { enabled, items } = await mine();
+    expect(enabled).toBe(true);
+    expect(items.map(({ id }) => id)).toEqual([harness.id]);
+    expect(Object.keys(items[0] ?? {}).sort()).toEqual([
+      'givenOn',
+      'id',
+      'identifier',
+      'kind',
+      'name',
+      'quantity',
+    ]);
+    // Somebody without a worker record, and nobody signed in.
+    expect((await mine(admin)).items).toEqual([]);
+    expect((await api('GET', path, undefined, '')).status).toBe(401);
+    await choose({ workerItems: false });
+    expect(await mine()).toEqual(hidden);
   });
 });
 

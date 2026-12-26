@@ -308,6 +308,25 @@ test('an administrator bills an accepted quotation line, with advice above the q
   await expect(page.getByText('billed 45 m², more than the 40 m² quoted').first()).toBeVisible();
   // 45 m² at €65 is €2,925.00; 6% on it is €175.50.
   await expect(page.locator('.invoice-doc')).toContainText('Total including tax€3,100.50');
+
+  // The price revision worked out from this draft comes back as a line of its own (BC10).
+  await page.getByLabel('What to bill').selectOption('other');
+  await page.getByRole('link', { name: 'Work out a price revision for this invoice' }).click();
+  for (const [label, value] of [
+    ['Price to revise', '2925'],
+    ['Wage weight', '0.4'],
+    ['Wage index S at signing', '31'],
+    ['Wage index S at the revision', '33'],
+    ['Material weight', '0'],
+  ] as const)
+    await page.getByLabel(label).fill(value);
+  await expect(page.getByText('Line to add: €75.48, excluding VAT')).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Add to the draft' }).click();
+  await expect(page).toHaveURL(new RegExp(`/invoices/${invoiceId}$`));
+  await expect(page.locator('.invoice-doc')).toContainText(
+    'Price revision: €2,925.00 × (0.4 × 33 / 31 + 0.6) = €3,000.48',
+  );
 });
 
 test('workers and supervisors have no invoices page or menu entry', async ({ page }) => {

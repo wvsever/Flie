@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69485ea13afaa95bf752c3b4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:28Z",
+  "completedAt": "2026-12-25T16:47:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ],
+  "assigned": [
+    "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+      "inputSha256": "ed1e131e655138061099aae0dc609c7e5e27649e60e172179a890abb25d10366",
+      "outputSha256": "9d84990ef9fa6dfad961e1072f4a3df70efb3f86a4e3cf439af9003dc8245377",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states that the VLAREM I list as in force on 31 May 2015 'is not in the archive, so its notes and exceptions for this rubric are unknown'. That is wrong: the unofficial OVAM/EMIS consolidation of that list (ovam-vlarem-i-annex1-2015-05-31) is archived, and its rubric 29.5.7 'Opmerkingen' (p-565e0ef37d511bcb2e0adaef, p-9f103f083f4f5511ae688ffd) say that installations for degreasing metals with organic solvents that fall under rubric 15.5 or 19.8 are not classified under 29.5.7, and that the areas named in the rubric (industriegebied) are those set by the planning rules of an approved plan van aanleg, ruimtelijk uitvoeringsplan or valid verkavelingsvergunning. Annex I footnote (4) (e24) makes those remarks applicable to the VLAREBO row. The exception changes which row (and category) applies, e.g. degreasing in a standard garage falls under 15.5 (category A), not 29.5.7 (O/B).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21", "e24"],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 (unofficial consolidation; official 2015 text not archived)",
+          "proposedCorrection": "Add an exception: by Annex I footnote (4) and the VLAREM I list of 31 May 2015 (read in the archived unofficial EMIS consolidation), degreasing installations with organic solvents that fall under rubric 15.5 or 19.8 are not classified under 29.5.7. Add the remark that the areas mean the zones under the planning instruments named there. Replace the limitation saying the list is not archived with one saying only an unofficial consolidation is archived and the official text was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The unofficial EMIS consolidation of the VLAREM I list of 31 May 2015 (ovam-vlarem-i-annex1-2015-05-31, registry status SECONDARY_SOURCE) is archived. Its rubric 29.5.7 'Opmerkingen' read: degreasing installations for metals with organic solvents 'vallend onder de toepassing van rubriek 15.5 en rubriek 19.8, zijn niet ingedeeld in onderhavige rubriek', and the areas named are those set by the planning rules of an approved plan van aanleg, ruimtelijk uitvoeringsplan or validly granted, unexpired verkavelingsvergunning. Annex I footnote (4) (e24) applies those remarks. Added an exception (e32, e33, with the rubric names of 15.5 and 19.8 from e35, e36) and a condition on the areas (e34), each stated as read in the unofficial consolidation; limitation 3 now says only that consolidation is archived and the official text is not. The record does not state which row or category 15.5 or 19.8 gives, which was not checked.",
+          "resolutionEvidence": [
+            "e24",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "p-565e0ef37d511bcb2e0adaef",
+            "p-9f103f083f4f5511ae688ffd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The legend for both O and B is stated; acceptable since the row carries both categories, but the B periodic schedule (art. 61) is not referenced; consider pointing to the art. 61 record lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a rather than leaving the due date entirely open.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally reference lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a for the category B schedule.",
+          "resolutionNote": "Accepted. Art. 61 (version 1310285 from 23 February 2017, the only archived version, no end date) sets the schedule for category B; the row has no category A, so limitation 2 now points to art. 61 and to lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a instead of arts. 61 and 62.",
+          "resolutionEvidence": ["p-30d19601cf2c99135f1bf068"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f25c0c310ea490484d1ec0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d37e6331c3be775f7b67dab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d6aa2d8ec269ac464ec189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-565e0ef37d511bcb2e0adaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f103f083f4f5511ae688ffd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7229b4b8a49cfd7132d585f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d732ba02e9abf6219d0ab9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of the VLAREM I classification list (annex 1) as in force on 31 May 2015: only the unofficial EMIS consolidation published by OVAM is archived.",
+        "Belgian Official Gazette publications of the amending Flemish government decrees behind the Codex Vlaanderen versions: not archived."
+      ],
+      "notes": "Rubric 29.5.7 remarks added from the archived unofficial VLAREM I consolidation of 31 May 2015 (applied by Annex I footnote 4); due-date limitation narrowed to art. 61. Row bands, categories and art. 21 text unchanged and re-read."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "b7ed1140531ddefa41b77f3e7c8a67208de803bf5b7841c5b316c9b89d83f03d",
+      "outputSha256": "5c9bee4fb7522f2ccc7230c9487231680eef676f7d9d7561be003a7ddb6c3f4b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same VLAREBO Annex I rubric 20.3.8 category A row (drying or calcining gypsum or producing plasterboard and other gypsum products with combustion units above 20 MW thermal input), quoted from Annex I table version 1356683 with identical wording; the per-rubric item 1540441 quoted here reads word for word the same. Both records count the same rule.",
+          "proposedCorrection": "MERGE: keep lk-889cc951-4068-4c77-9e38-0c8090998d9d; carry over this record's e1 quotation and its art. 21 applicability guard (pre-1 June 2015 start, art. 21 second-paragraph exclusions, footnotes (1) and (4)) into lk-889cc951 with art. 21 evidence and an application date following art. 21 version 1494946, add a MERGED_FROM edge there and mark this record MERGED.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Verified: the per-rubric Codex item version 1540441 quoted here (e1, p-9307f8c796479e4404f603f6) and the Annex I table version 1356683 quoted by lk-889cc951-4068-4c77-9e38-0c8090998d9d (p-49187057208961b4566085e9) give the same rubric 20.3.8 row text and category A, so the two ACTIVE records state one rule. Not merged: lk-889cc951-4068-4c77-9e38-0c8090998d9d is not a member of this package, a MERGED lifecycle here needs a MERGED_FROM back-edge on it (graph LIFECYCLE_MISMATCH otherwise), and its missing art. 21 scope cannot be added to it here. Narrowing is not possible since this record states only the single row; the art. 21 scope it now quotes is also held in lk-5ad870ce-8a2c-4fe2-ae17-16438461e650. A neutral limitation names the other record and says to count the rule once. Left OPEN for a session that may edit lk-889cc951-4068-4c77-9e38-0c8090998d9d."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d (current digest bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6) states the same VLAREBO Annex I rubric 20.3.8 category A row (drying or calcining gypsum, plasterboard and other gypsum products with combustion units above 20 MW) from the Annex I table version 1356683 (p-49187057208961b4566085e9), word for word as quoted here from the per-rubric item version 1540441 (e1, p-9307f8c7). Both are ACTIVE on main with no MERGED_FROM relationship, so the rule is counted twice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep lk-889cc951-4068-4c77-9e38-0c8090998d9d; carry this record's quotation (version 1540441) and its art. 21 applicability guard into it with a MERGED_FROM relationship, and mark this record MERGED with successorIds [lk-889cc951-4068-4c77-9e38-0c8090998d9d].",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the per-rubric Codex item version 1540441 quoted here (e1, p-9307f8c796479e4404f603f6) and the Annex I table version 1356683 quoted by lk-889cc951-4068-4c77-9e38-0c8090998d9d (p-49187057208961b4566085e9) give the same rubric 20.3.8 row text and category A, so the two ACTIVE records state one rule. Not merged: lk-889cc951-4068-4c77-9e38-0c8090998d9d is not a member of this package, a MERGED lifecycle here needs a MERGED_FROM back-edge on it (graph LIFECYCLE_MISMATCH otherwise), and its missing art. 21 scope cannot be added to it here. Narrowing is not possible since this record states only the single row; the art. 21 scope it now quotes is also held in lk-5ad870ce-8a2c-4fe2-ae17-16438461e650. A neutral limitation names the other record and says to count the rule once. Left OPEN for a session that may edit lk-889cc951-4068-4c77-9e38-0c8090998d9d."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The applicability limitation cites OVAM explanations; guidance should not be presented as the basis of the rule. Art. 21 (p-b564b7b3) itself sets the 1 June 2015 split.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "When merging, rest the start-date condition on art. 21, first paragraph, 1° and 2°, not on OVAM explanations.",
+          "resolutionNote": "Accepted. The start-date split and the exclusions now rest on VLAREBO art. 21 (version 1494946 from 12 February 2024): first paragraph 1° and 2° quoted as e2 and e3 in a condition, second paragraph 1° to 5° quoted as e4 to e8 in an exception. The limitation citing an OVAM explanation was replaced; the unquoted applicability note was reduced to the site-fact caveats. Also added from the archived texts: the category A legend (e9), Annex I footnote (4) (e10) and the rubric 20.3.8 entry of the unofficial VLAREM I consolidation, which carries no remark (e11). applicationFrom now follows art. 21 (2024-02-12). Two limitation lines that named review sessions and stated review conclusions were rewritten to describe only the legal content.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of the VLAREM I classification list (annex 1) as in force on 31 May 2015: only the unofficial EMIS consolidation published by OVAM is archived.",
+        "DABM art. 5.1.1, 10° and 11° (meaning of mobile and temporary installations): not read."
+      ],
+      "notes": "Duplicate of ACTIVE lk-889cc951-4068-4c77-9e38-0c8090998d9d (rubric 20.3.8 category A) left OPEN: that record is outside this package and a merge needs its MERGED_FROM back-edge. Art. 21 scope, legend and footnote 4 added with quotations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10222 propositions, worktree at main 63ad47618106 with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10222 records, 4592 edges, 0 errors, 0 dependency cycles, 70 warnings, none naming a changed record"
+    },
+    {
+      "command": "Factory validate.proposition fr-0d3a4c20-9f1f-416a-bcf1-0a7a6da29714 and validate.history fr-b12ec0bb-9f55-4f97-a030-2a72dc97b0e6",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main 63ad47618106; only INFO DIFFERS_FROM_MAIN; expectedDigests matched; history requires the IMPROVEMENT chain from the starting digests used here"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-69485ea13afaa95bf752c3b4, fence 2979 (scope improvement:lp-7dabe02b0a5a222fea43ea5c), routed by improvement.plan fr-fab81167-31ab-4d18-9d97-43cdda0c10dd (IMPROVE: lk-408360ec-33dc-4ca9-8f79-21bea130a36a and lk-7016b71a-2f4a-42a2-af92-000000000155). Findings handled: published INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-7dabe02b0a5a222fea43ea5c. The MAJOR GRAPH (MERGE) findings on lk-7016b71a-2f4a-42a2-af92-000000000155 stay OPEN: survivor lk-889cc951-4068-4c77-9e38-0c8090998d9d is an unassigned ACTIVE record. No split; no new typed edge. Same-defect twins seen, not edited: limitation 'The VLAREM I list as in force on 31 May 2015 is not in the archive' also in lk-12462556-0a51-4887-b581-7eab1a0afa72, lk-2ef9a49d-8e90-4a4c-8aa5-bd537ed67f57, lk-3297f3f8-6298-4292-b78b-fafb06697d4c, lk-337b7ef3-6e19-4f7c-a914-16b75634cf11, lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0; limitation resting the 1 June 2015 split on an OVAM explanation also in lk-7016b71a-2f4a-42a2-af92-000000000117 to -000000000154."
+}

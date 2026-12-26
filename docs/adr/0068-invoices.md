@@ -163,7 +163,7 @@ Accepted by the agent on 24 December 2026, from the calculator proposed in the [
 - **The formula** is `p = P × (x1 × s/S + x2 × i/I + (1 − x1 − x2))`, the type described in the FPS Economy's undated guide on index I-2021 (guidance, not law). The office types the price, the two weights and the four index values from its contract. An index without a weight needs no values.
 - **Exact until the end.** The calculation is exact and rounds the price once, to the cent. The factor is shown to five decimals and is not used. The calculation is written out with the numbers as Flie read them, to check or to copy to an invoice line.
 - **Flie holds no index values** and does not say whether a contract allows a revision. For public works the page cites art. 38/7 of the royal decree of 14 January 2013. For private contracts it says that art. 57 of the Act of 30 March 1976 has its own rules and that Flie has not read them: that text is not saved; its name comes from art. 10 of the public procurement act of 17 June 2016, which sets it aside for public contracts.
-- **Not built:** other formulas, the switch from the old index I to I-2021 during a contract, a revision line added to an invoice or claim, and stored contract weights.
+- **Not built:** other formulas, the switch from the old index I to I-2021 during a contract, a revision line added to an invoice (built later, see the amendment of 25 December) or claim ([ADR 0094](0094-claim-detailed-statement.md) has it), and stored contract weights.
 - **Not validated** by a specialist; the Dutch and French texts need a native speaker's review.
 
 ## Amendment: the VAT payback statement on a credit note (24 December 2026)
@@ -185,3 +185,13 @@ Lines of extra work are billed as any accepted quotation line ([ADR 0163](0163-e
 ## Amendment: a contract billed both ways (25 December 2026)
 
 When a project's invoices, with the line being added, bill both a part of the contract value and lines of a quotation, the draft shows a note to check that the same work isn't billed twice ([BC10](../belgian-construction/bc10.md)). Extra work doesn't count, because it comes on top of the contract. The note refuses nothing: Flie cannot see which work a progress claim covers. It is worked out in the browser from what the page already reads.
+
+## Amendment: a price revision as a line of the draft (25 December 2026)
+
+Accepted by the agent for [BC10](../belgian-construction/bc10.md), after the calculator of 24 December. No migration and no new route.
+
+- From a draft invoice the office opens the calculator, which then offers the **difference** as one line: kind `other`, one lump sum, negative when prices fell. The description holds the calculation without the rounded factor and can be changed.
+- The price itself is not billed again: the page says that it must already be on this or an earlier invoice. Flie does not check that.
+- The tax code of the draft's first line is chosen beforehand. The VAT treatment is confirmed on the invoice, as for any line.
+- The index values and weights are kept only in the text of the line. Pressing again after a lost answer adds no second line.
+- Flie still does not say whether a contract allows a revision.
