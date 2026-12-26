@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-42c8581f-4785-42ab-b17e-6ff7c934f06f",
+  "sessionId": "claude-20261224-lr7-dates-252",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3151,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-398f70e01d4301d3ba000ff8",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-252"
+      },
+      "baseCommit": "0f04f0e1eff7ad036408e3fd82dd30d5f0504ded",
+      "startedAt": "2026-12-26T01:58:39Z",
+      "completedAt": "2026-12-26T02:04:29Z",
+      "assigned": [
+        "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+        "lk-f10a29b6-c08b-4181-be61-1133674a9dc4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+          "inputSha256": "fd216280949856c4af7860565481e6d4566de60e8b39fab7087dcc44f93cfbb0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "The record states which invoices count, but not that art. 5.204 (version from 1 January 2021) excludes an invoice, or part of one, already used for a grant under chapter 1 of the same title or under the older renovation, improvement and adaptation schemes it lists. It also omits the ten-year bar of art. 5.205 after an earlier adaptation premium under the 1992 decree. Both apply from the same date, so the start date is unaffected.",
+              "proposedCorrection": "Add an exception for invoices already used for a grant listed in art. 5.204, with a quotation, and mention the ten-year bar of art. 5.205 in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eaa14a3f4a6c7ac98fb2a050",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8766af3aa769387cdb5a193f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4059d463074fcf7abe516f16",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be05a0ba324973c518970bd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21d00fb02717166c79faaa29",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5222f89cc173a4b940c73992",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5bcf9fe1b16efe9d9485009b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-725a7450bb705e8d4032ede0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fdbaf5e204db0564f26c2650",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53073646041a525e53d0ce89",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d905fe22e86fd04ed2d58532",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-59e35640296a3abc938e7354",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e7a21a54fcd654e04658921a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc1cce1d424e11d92169c700",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56e2e0692a5638d4e13159b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-52480824ea2ae1f53c3bbe09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acfbc2acfbfe6212b885d501",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fa01aa29f3df68c358ce4c47",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 21 December 2018 on the adaptation premium (not archived)",
+            "Versions of arts. 5.196 and 5.201 before 25 April 2022 (not archived)",
+            "vlaanderen.be pages on the Vlaamse aanpassingspremie (fetch failed)"
+          ],
+          "notes": "Start date 1 January 2021 is right: arts. 5.197, 5.200 and 5.203 have a single archived version from that day, art. 7.52 brings the decree into force then, and the exceptions (arts. 7.53, 7.54) concern arts. 4.160 and 7.1 and book 6. Art. 7.44 only treats grants already awarded under the 2018 decree as awarded under this chapter. Arts. 5.196 and 5.201 were amended from 25 April 2022, but the record takes no changed condition from them: arts. 5.202 to 5.205 already refer to the applicant, and art. 5.205 to occupant and landlord, in the 2021 version. The ministerial works list from 25 July 2022 is named, not stated, in the record. No end date: none of the archived future versions touches arts. 5.196 to 5.207, nor does the decree of 4 September 2026; the single-desk decree of 2022 replaced chapter 1 only. Whether budget is available today was not checked.",
+          "attestation": {
+            "propositionSha256": "fd216280949856c4af7860565481e6d4566de60e8b39fab7087dcc44f93cfbb0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors adapting dwellings in Flanders for older occupants issue the invoices on which the premium is calculated.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f10a29b6-c08b-4181-be61-1133674a9dc4",
+          "inputSha256": "84b58827c58182a4cbfdc34e903a1a515f22579a46a6cf8433ac7d999ce96e20",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "resolution": "OPEN",
+              "rootCause": "STALE_NOTE",
+              "explanation": "The limitation says the current consolidated decisions were not read and that the text is the 2022 wording, not the rule in force today. That no longer fits the record, which cites the archived art. 1.1.1 of the Energy Decision. Its version from 20 July to 31 December 2026 (ID 1545945), in force now, holds the three definitions in the same words; the record cites only the version from 1 January 2027.",
+              "proposedCorrection": "Limit the warning to the premium amounts and conditions, and say that the three definitions are unchanged in the archived versions from 20 July 2026 and 1 January 2027. Preferably also cite the version in force now."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2e21a7090a65871754578c71",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-888bab9fd733ad4cd2047e3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b34a0ed3698534a585b1cfa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5dee4fb58c51edc71683b352",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8e046a2d64c8cee7989f67d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc021088388a47010cf84a45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e780fc308fad666b0da5cca4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92ade6e0e1ac191299f2e668",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7879e97f303e07a246d87543",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88287c8ca7f8844a161b441e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-468516ec0598161f706a8331",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7fb04f81bac8b86c5357a5c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e23a406631f1739405a0ee7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-96007c69d09fd61d224daf8b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fe04d8cfeaf9a1664b349d1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ab2b0e34da3ebb44e6484acf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7896c212c9d2a41d7f633c65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4acd3ff82dcc79a686f5f91f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1697e59ffd9b2af88223e8f9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Versions of art. 1.1.1 of the Energy Decision between 1 July 2022 and 20 July 2026 (not archived)"
+          ],
+          "notes": "Start date 1 July 2022 is right: art. 50, 2°, brings the decree into force then, and art. 6 is not among the exceptions (arts. 11, 21, 37 to 42 and 49). Art. 6 inserts the definitions as new points 23°/1, 55°/1 and 101°/1. Art. 46 keeps the older arts. 6.4.1 to 6.4.1/9 for premiums requested before 1 July 2022, which fits a start on that day. No end date: the definitions stand unchanged in the version in force now and in the one from 1 January 2027, which is open-ended.",
+          "attestation": {
+            "propositionSha256": "84b58827c58182a4cbfdc34e903a1a515f22579a46a6cf8433ac7d999ce96e20",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The definition of final invoice and the addressee of invoices matter to contractors whose clients request Flemish energy premiums.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.0,
+          "detail": "run by the remote factory executor at 0f04f0e1eff7ad036408e3fd82dd30d5f0504ded"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.6,
+          "detail": "run by the remote factory executor at 0f04f0e1eff7ad036408e3fd82dd30d5f0504ded"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "adaptation-premium-ministerial-decree-2019",
+          "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-housing-code-decree-amendment-2026-09-04",
+          "sourceSha256": "a08a8b8b7695785308da6ed9f17518aa5dae19dcb518f4c6387ff3d1180fc90e"
+        },
+        {
+          "sourceId": "flemish-housing-code-government-decree-2021",
+          "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+        },
+        {
+          "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+          "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+        }
+      ]
+    }
+  },
+  "baseCommit": "0f04f0e1eff7ad036408e3fd82dd30d5f0504ded",
+  "createdAt": "2026-12-26T02:04:30Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
