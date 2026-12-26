@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fcb992d9f2ad0e683cccee47",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:46:50Z",
+  "assigned": [
+    "lk-8a9d8bf1-3143-4f02-ae1d-39d0519b6f21",
+    "lk-8baf345c-6e8a-4473-8c8a-6c2aa0224018",
+    "lk-8e336aaa-c3cc-4ff8-93a7-b8a4b67f616d",
+    "lk-8fe82511-ef15-4579-8a5d-a9a8b92df9fb",
+    "lk-9177ca79-040f-414d-9f2d-cd4083255d83",
+    "lk-926f5c80-c20e-4887-b6cd-07bce4c85412",
+    "lk-948ca91e-dcf7-4af7-839c-c5e035c80a7a",
+    "lk-98c9babc-f8b9-4c93-ae96-144ad0b0c39f",
+    "lk-9c0eb2be-5132-44b7-9330-a1b68c7ba8a1",
+    "lk-a5daea2f-f297-486a-9fe5-7ec14428f32a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8a9d8bf1-3143-4f02-ae1d-39d0519b6f21",
+      "inputSha256": "e543e37de9078d0ba2d835dee988de06143b107e872e66673845127084ea24d3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two separate instruction-content requirements of Annex I point 1.7.4.2: item (l) information on residual risks and item (m) instructions on protective measures to be taken by the user, including PPE where appropriate. Each is independently satisfiable, item (m) carries its own 'in voorkomend geval' condition for PPE, and the sibling records of this family (items (k) and (t)) are one item per record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into two records: (1) instructions must contain information on residual risks remaining despite inherently safe design, safeguarding and complementary protective measures (1.7.4.2(l), e1); (2) instructions must contain instructions on protective measures to be taken by the user, including where appropriate the PPE to be provided (1.7.4.2(m), e2). Name the actor as manufacturer or authorised representative and keep the 'where applicable, at least' lead-in of 1.7.4.2.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The lead-in of 1.7.4.2 ('Iedere gebruiksaanwijzing moet, in voorkomend geval, ten minste de volgende informatie bevatten') is not captured; the actor also omits the authorised representative (Annex I general principles; Art. 5(1)(c)).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the 'where applicable, at least' condition and manufacturer or authorised representative as actor in the split records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "e543e37de9078d0ba2d835dee988de06143b107e872e66673845127084ea24d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quotes match 1.7.4.2(l) and (m); content correct but compound."
+    },
+    {
+      "propositionId": "lk-8baf345c-6e8a-4473-8c8a-6c2aa0224018",
+      "inputSha256": "fe48ddad502cd2fe006d807fd50b3d185ee1615a7bfa466ea7e42f394736eb00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Annex VIII point 3 applies not only under the Annex VIII procedure but also as the internal production check added to EC type-examination (Art. 12(3)(b) and 12(4)(a); Annex IX route); the actor text is narrower than the provision's reach.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: manufacturer applying Annex VIII, or Annex IX EC type-examination plus the internal production check of Annex VIII point 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d072b41dd7eb81ac3a8e47cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "fe48ddad502cd2fe006d807fd50b3d185ee1615a7bfa466ea7e42f394736eb00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches Annex VIII point 3; Art. 12(2)-(4) read for the procedures that use it."
+    },
+    {
+      "propositionId": "lk-8e336aaa-c3cc-4ff8-93a7-b8a4b67f616d",
+      "inputSha256": "8554aa84a790c83d29e065e473398034f1ca8f499ec2a5ccfd18e1df290fa942",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8056bf42a507472fe3f1817a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "8554aa84a790c83d29e065e473398034f1ca8f499ec2a5ccfd18e1df290fa942",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches Annex I 2.2.1 first indent; section 2 scope (M2) covers hand-held and/or hand-guided machinery."
+    },
+    {
+      "propositionId": "lk-8fe82511-ef15-4579-8a5d-a9a8b92df9fb",
+      "inputSha256": "fe6cbc04e2539ecb4cdfb2b160f1e031461e43b131a67301c8731ee92a00d63d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 2.2.1.1 is an instructions-content requirement ('De gebruiksaanwijzing moet ... geven'); the action does not say the conditions and methods or standard reference are to be stated in the instructions accompanying the vibration values.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the information in the instructions together with the declared vibration values: operating conditions during measurement and the methods used, or the reference of the harmonised standard applied."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8056bf42a507472fe3f1817a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e8f0b6a9500190c8da4313d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "fe6cbc04e2539ecb4cdfb2b160f1e031461e43b131a67301c8731ee92a00d63d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches 2.2.1.1 last paragraph."
+    },
+    {
+      "propositionId": "lk-9177ca79-040f-414d-9f2d-cd4083255d83",
+      "inputSha256": "853c38093d17cf4dd96ae95d9078296f6354f4e237bfcfcda1f05a263a0c2166",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "853c38093d17cf4dd96ae95d9078296f6354f4e237bfcfcda1f05a263a0c2166",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches 1.7.4.2(t); condition correctly captured."
+    },
+    {
+      "propositionId": "lk-926f5c80-c20e-4887-b6cd-07bce4c85412",
+      "inputSha256": "41f46e5a1ee29b76e764eb3c89fa637dc369c677caba09c78b1584c4aca875fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "41f46e5a1ee29b76e764eb3c89fa637dc369c677caba09c78b1584c4aca875fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches 4.3.3 second paragraph; section 4 scope (lifting hazards) read."
+    },
+    {
+      "propositionId": "lk-948ca91e-dcf7-4af7-839c-c5e035c80a7a",
+      "inputSha256": "429f424c411b8a347baee2e23f9d21215d0f9fcba5d893e1a4c7d7e37c3c4ee6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "429f424c411b8a347baee2e23f9d21215d0f9fcba5d893e1a4c7d7e37c3c4ee6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches 1.7.4.2(k); 'zo nodig' condition captured."
+    },
+    {
+      "propositionId": "lk-98c9babc-f8b9-4c93-ae96-144ad0b0c39f",
+      "inputSha256": "75809336bf646c80c403a673059b6ae6c4fe76ce46bb33a3bd27cdd319207a9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce1c2c4c0402e201ec1f653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "75809336bf646c80c403a673059b6ae6c4fe76ce46bb33a3bd27cdd319207a9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quotes match 4.2.2 under heading 4.2 (non-manually powered machinery); thresholds and OR logic correct; 6.1.2 extension for person lifting is a separate record."
+    },
+    {
+      "propositionId": "lk-9c0eb2be-5132-44b7-9330-a1b68c7ba8a1",
+      "inputSha256": "69aaa7837be52fd63d69f1d864a589b1b6da5a2fc0eacdccb1f2b21db192f787",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "69aaa7837be52fd63d69f1d864a589b1b6da5a2fc0eacdccb1f2b21db192f787",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches 6.2 third paragraph; fully enclosed carrier exception captured."
+    },
+    {
+      "propositionId": "lk-a5daea2f-f297-486a-9fe5-7ec14428f32a",
+      "inputSha256": "4bb57cb08d9aaa81b9642080620555363d912a4238fa666e5d45629edb521cf4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on placing machinery on the market) is not archived; Belgian implementing wording, penalties and authority not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "4bb57cb08d9aaa81b9642080620555363d912a4238fa666e5d45629edb521cf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directive 2006/42/EC applies in Belgium until 19 January 2027 to manufacturers or authorised representatives, including a construction company that designs or builds covered machinery for its own use (Art. 2(i)); it is not a site employer duty.",
+        "blind": true
+      },
+      "notes": "Verified against archived Dutch consolidated Directive 2006/42/EC text of 30.05.2026 (legal-sources/eu-machinery-directive-2006-42.html, sha256 45e81277...) including Art. 1 scope/exclusions, Art. 2 definitions (machine, fabrikant, gemachtigde), Art. 5, Art. 12, Annex I general principles 1-4 and the relevant section heading; and Regulation (EU) 2023/1230 Art. 51(2)/52 (directive repealed from 20 January 2027; products placed on the market before then may still be made available). No penalty claim in the record. Duplicate search over ACTIVE propositions on main found no record stating the same rule from this instrument. Quote matches 3.3 first sentence; section 3 scope and definitions 3.1.1 read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.7
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
