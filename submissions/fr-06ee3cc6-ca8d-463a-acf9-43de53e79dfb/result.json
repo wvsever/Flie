@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-239fe1237d2a1e6b31014a71",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T06:05:05Z",
+  "completedAt": "2026-12-26T06:09:22Z",
+  "assigned": [
+    "lk-aebc5490-a48b-4a34-ab57-b665cdd6592d",
+    "lk-b36e2810-4b91-4a63-a6b2-7ca830bc2d0f",
+    "lk-c47f3901-5a92-4b74-b7c3-6db941cd3e00",
+    "lk-c47f3902-5a92-4b74-b7c3-6db941cd3e01",
+    "lk-c47f3903-5a92-4b74-b7c3-6db941cd3e02",
+    "lk-c47f3905-5a92-4b74-b7c3-6db941cd3e04",
+    "lk-c47f3906-5a92-4b74-b7c3-6db941cd3e05",
+    "lk-c47f3907-5a92-4b74-b7c3-6db941cd3e06",
+    "lk-c47f3908-5a92-4b74-b7c3-6db941cd3e07",
+    "lk-c47f3909-5a92-4b74-b7c3-6db941cd3e08"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-aebc5490-a48b-4a34-ab57-b665cdd6592d",
+      "inputSha256": "27079a3bcabae7a86100793c8c44bb965f0531bc9d61bb0e3e0133c9e33eb728",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The record correctly quotes Article 17(2) (unchanged by Regulation 2024/2865 in the 1 July 2026 consolidation), but does not point to the linked derogations: Article 29(1) (as replaced by 2024/2865) and Annex I 1.5.1 for packaging too small for a label in the official languages, and the Article 1(2)/(5) scope exclusions. Any Belgian provision setting other label languages ('tenzij ... anders wordt bepaald') is not archived; the limitation correctly keeps this unknown.",
+          "proposedCorrection": "Add a limitation or exception pointer to Article 29(1)-(2) and Annex I 1.5 for small or awkward packaging, and to Article 1 scope exclusions; keep the Belgian language rule UNKNOWN until archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a21edf7b5fa8e75da6b83c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70db84ea2d270ae6b5a8764b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 29(1) as amended by M37: small-packaging route via Annex I 1.5.1"
+        },
+        {
+          "passageId": "p-cd0ed5b48853f9812d028a62",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1 scope and exclusions"
+        },
+        {
+          "passageId": "p-d1a2936f6e929413b25e034a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1(5)-(6) exclusions"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "27079a3bcabae7a86100793c8c44bb965f0531bc9d61bb0e3e0133c9e33eb728",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Quotes match Art. 17(2) verbatim in the 01.07.2026 consolidation; Regulation 2024/2865 (incl. Art. 2 application dates) and 2025/2439 read: Art. 17 not amended. No active duplicate found (REACH Annex XVII appendix 7 and CLP Annex VIII A 3.3 language records concern different rules).",
+      "unreadSources": [
+        "Belgian national provision (if any) determining CLP label languages under Article 17(2) 'unless the Member State provides otherwise': not archived; Royal Decree of 11 February 2010 read and contains only an SDS-language rule, not a label-language rule."
+      ]
+    },
+    {
+      "propositionId": "lk-b36e2810-4b91-4a63-a6b2-7ca830bc2d0f",
+      "inputSha256": "ab1d7ee994a5fbc9ef92bfb61f1f74c4e06fd2b77976bbc47da32b1384ff0d8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e823a935fd3f5fe7d933645",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e572a08f56d58ff7b4922165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6979a9eddc18bf274a27c971",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ab1d7ee994a5fbc9ef92bfb61f1f74c4e06fd2b77976bbc47da32b1384ff0d8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Annex I 2.11.3 quoted verbatim; table 2.11.2 (M12) confirmed in 01.07.2026 consolidation; not amended by 2024/2865 or 2025/2439. No duplicate (2.11.1.2 and 2.11.4.2 records cover other points)."
+    },
+    {
+      "propositionId": "lk-c47f3901-5a92-4b74-b7c3-6db941cd3e00",
+      "inputSha256": "41118c5e5538772324863a06f747a55125c32b7aef13eb95cae1e77564fbe6bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef12c4e7bbed36a5c72d6f8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-123eb55f38a8f8051976a6b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-762b88507dd5e0fa3df7ab2a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "41118c5e5538772324863a06f747a55125c32b7aef13eb95cae1e77564fbe6bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Annex I 2.12.1 definition quoted verbatim; criteria 2.12.2 and label table 2.12.2 read as context. Actor/action are operational framing of a definition, bounded by limitations. No duplicate."
+    },
+    {
+      "propositionId": "lk-c47f3902-5a92-4b74-b7c3-6db941cd3e01",
+      "inputSha256": "1a212312dd5c8319792d3bc6670d3670c5947a6f970a0dfebca6714857877594",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a56ff8fe43e2b4a656e3d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7335a09750685a3b206c495c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8aedc3091adc5e3fb52947f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1a212312dd5c8319792d3bc6670d3670c5947a6f970a0dfebca6714857877594",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Annex I 2.14.1 definition quoted verbatim; action paraphrase ('zonder dat zij zelf brandbaar hoeven te zijn') is accurate. No duplicate."
+    },
+    {
+      "propositionId": "lk-c47f3903-5a92-4b74-b7c3-6db941cd3e02",
+      "inputSha256": "2a8e7fd4d32e310e02712c952ae14e18195674ce578f729093264be3be9c9f86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7335a09750685a3b206c495c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8aedc3091adc5e3fb52947f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa26902f8ad12e68300d6829",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2a8e7fd4d32e310e02712c952ae14e18195674ce578f729093264be3be9c9f86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Annex I 2.14.3 quoted verbatim; table 2.14.2 (M12) present in 01.07.2026 consolidation. No duplicate; P371 Annex IV record is a different rule."
+    },
+    {
+      "propositionId": "lk-c47f3905-5a92-4b74-b7c3-6db941cd3e04",
+      "inputSha256": "3afe33f405f38abb55f3b240ce2e848b0b393f2cc5a9ea80690f854fbc146240",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa26902f8ad12e68300d6829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d75ac565ee3794e32b435b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e21344c233abde8bba2a84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3afe33f405f38abb55f3b240ce2e848b0b393f2cc5a9ea80690f854fbc146240",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Annex I 2.15.2.2 chapeau quoted verbatim; types A-G a)-g) read. Reference record makes no classification claim. No duplicate."
+    },
+    {
+      "propositionId": "lk-c47f3906-5a92-4b74-b7c3-6db941cd3e05",
+      "inputSha256": "f38ce8b87a7e0288466e43ba4fbb90b64eedb0251bfa18a2b2bfe5979852c8b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Table 2.15.1 assigns no label elements to organic peroxides of Type G ('Aan deze gevarencategorie zijn geen etiketteringselementen toegewezen'); and the note after the table states 'Aan type G zijn geen gevarenvoorlichtingselementen toegewezen' (Type G is addressed through other hazard classes); 'applicable' covers this only implicitly.",
+          "proposedCorrection": "Add a condition or limitation that Type G has no assigned label elements under table 2.15.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d75ac565ee3794e32b435b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e21344c233abde8bba2a84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18768253bcb0e06e2b3c44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f38ce8b87a7e0288466e43ba4fbb90b64eedb0251bfa18a2b2bfe5979852c8b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Annex I 2.15.3 quoted verbatim; table 2.15.1 (M12) read. No duplicate."
+    },
+    {
+      "propositionId": "lk-c47f3907-5a92-4b74-b7c3-6db941cd3e06",
+      "inputSha256": "9760d5a72f2fc3f7a1bebf8062a66d3374c71cc6cf730149230940cdfbd569e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e66a61eb316ee406657dae84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ada545e75ab6959d61d9e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe3897055308980fe61eea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-868dfc31b3a11cf9e21e67c9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I 1.3.6 (M12): GHS05 not required for consumer-packaged finished products classified only as corrosive to metals"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9760d5a72f2fc3f7a1bebf8062a66d3374c71cc6cf730149230940cdfbd569e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Note to table 2.16.2 (M4) quoted verbatim; target point 1.3.6 read. No duplicate."
+    },
+    {
+      "propositionId": "lk-c47f3908-5a92-4b74-b7c3-6db941cd3e07",
+      "inputSha256": "9107184e7ec7f0a5b6d39f12ab570c9be870772870182f073f61326646f0416b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01ada545e75ab6959d61d9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe3897055308980fe61eea9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2372e2f90b6ff4e88ff1d0c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9107184e7ec7f0a5b6d39f12ab570c9be870772870182f073f61326646f0416b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "Table 2.17.2 caption quoted verbatim; 2.17.3 limits it to solid or liquid substances and mixtures meeting the criteria; navigation-only record. No duplicate."
+    },
+    {
+      "propositionId": "lk-c47f3909-5a92-4b74-b7c3-6db941cd3e08",
+      "inputSha256": "59dece955fe420671c03ff5ac3d069654372a34965d18fa3a9208c9dcece8045",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The quoted 3.1.1.1 names the oral, dermal and inhalation routes, but the division of the hazard class into acute oral, acute dermal and acute inhalation toxicity is in 3.1.1.2, which is not quoted.",
+          "proposedCorrection": "Add an evidence quote from Annex I 3.1.1.2 (same passage) supporting the route-based subdivision.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1e30e797e163324d3d4bc06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53729d3a4c72322de6127b47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924d622110d8cc3fc69d64a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "59dece955fe420671c03ff5ac3d069654372a34965d18fa3a9208c9dcece8045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 is directly applicable in Belgium; a Belgian construction company receives, uses and may resupply classified substances and mixtures whose labels follow this provision.",
+        "blind": true
+      },
+      "notes": "3.1.1.1 (M19) quoted verbatim. Distinct from 3.1.3.2, 3.1.4.2 and footnote records. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "notes": "Blind LR5 initial review of 10 CLP records against the archived Dutch 01.07.2026 consolidation of Regulation 1272/2008, with Regulations 2024/2865 and 2025/2439 read for amendments and application dates. No review or second-opinion fields read."
+}
