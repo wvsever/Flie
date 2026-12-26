@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
   "kind": "obligation",
-  "title": "CLP Annex I 4.2 mixture table note: environmental endocrine disruptor SDS on request",
+  "title": "CLP Regulation Annex I, table 4.2.2, note 1: for a mixture that contains at least 0.1 % of a category 2 endocrine disruptor for the environment a safety data sheet must be available on request",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,23 +15,92 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Als een hormoonontregelaar met gevolgen voor het milieu van categorie 2 in een concentratie ≥ 0,1 % in het mengsel aanwezig is, dan moet op aanvraag een veiligheidsinformatieblad voor het mengsel beschikbaar zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2c07e7517fbd8b506c025bb2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De leverancier verstrekt de afnemer op diens verzoek een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad wanneer een mengsel overeenkomstig de titels I en II van Verordening (EG) nr. 1272/2008 niet aan de criteria voor indeling als gevaarlijk voldoet, maar:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-38ebcd2024b08b45db52df28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Noot: de concentratiegrenzen in deze tabel zijn van toepassing op vaste stoffen en vloeistoffen (gewichtspercent) alsmede op gassen (volumepercent)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-38ebcd2024b08b45db52df28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hormoonontregelaar met gevolgen voor het milieu, categorie 2 | | ≥ 1 % [Noot 1 ]"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9c950b060ede42e4f8eccea9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk vanaf 1 mei 2026 worden mengsels op grond van de criteria van de punten 4.2.3.1 tot en met 4.2.3.3 ingedeeld.\nMengsels die vóór 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet op grond van de criteria van de punten 4.2.3.1, 4.2.3.2 en 4.2.3.3 te worden ingedeeld."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-38ebcd2024b08b45db52df28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk vanaf 1 mei 2025 worden stoffen op grond van de criteria van de punten 4.2.2.1 tot en met 4.2.2.3 ingedeeld.\nStoffen die vóór 1 mei 2025 in de handel zijn gebracht, hoeven echter tot 1 november 2026 niet op grond van de criteria van de punten 4.2.2.1 tot en met 4.2.2.3 te worden ingedeeld."
     }
   ],
   "actor": {
-    "text": "Supplier of a qualifying mixture.",
-    "evidenceIds": ["e1"]
+    "text": "The supplier of the mixture, towards the recipient who asks for the sheet (REACH art. 31(3)); note 1 itself names no actor.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Make SDS available on request when the mixture contains a category 2 environmental endocrine disruptor at the stated concentration.",
+    "text": "Has a safety data sheet for the mixture available on request.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "The mixture criteria of section 4.2.3 apply from 1 May 2026 at the latest; mixtures placed on the market before that date need not be classified under them until 1 May 2028 (4.2.3.4). Whether this transition also covers note 1 is not said expressly.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The substance criteria apply from 1 May 2025 at the latest; for substances placed on the market before that date not required until 1 November 2026 (4.2.2.4).",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "At least 0.1 % of a category 2 endocrine disruptor for the environment, by weight for solids and liquids and by volume for gases.",
+      "evidenceIds": ["e1", "e3"]
+    },
+    {
+      "text": "Context: from 1 % the mixture itself is classified in category 2.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "limitations": [
     "Verify applicable transition dates and current REACH obligations; no independent classification.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "LR5 improvement 2026-12-26: the 0.1 % trigger, the classification limit and the transition dates of points 4.2.2.4 and 4.2.3.4 stated.",
+    "Read in the archived consolidated text only; amendments after that consolidation were not checked. Empty arrays are not proof of absence. No executable rule."
   ],
   "review": null
 }
