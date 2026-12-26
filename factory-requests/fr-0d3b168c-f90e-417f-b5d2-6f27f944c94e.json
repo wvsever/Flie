@@ -1,0 +1,446 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0d3b168c-f90e-417f-b5d2-6f27f944c94e",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3250,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a3877e4447414362d3827a99",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "startedAt": "2026-12-26T06:05:04Z",
+      "completedAt": "2026-12-26T06:08:31Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        },
+        {
+          "sourceId": "eu-clp-amending-regulation-2024-2865",
+          "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+        },
+        {
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        }
+      ],
+      "assigned": [
+        "lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08",
+        "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+        "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+        "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+        "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+        "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+        "lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10",
+        "lk-a25f1709-2c90-48a5-b773-9ca730bb2c08",
+        "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+        "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08",
+          "inputSha256": "56d0a6d943390e8655923bf3bdd2d349087aa2dab8fb1bfd9166f19565a43f70",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "56d0a6d943390e8655923bf3bdd2d349087aa2dab8fb1bfd9166f19565a43f70",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 28(3) quoted exactly; unchanged by 2024/2865 (no amendment marker); single rule with its own exception. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+          "inputSha256": "bae57ce08b2537c08043ff9e238c52f50d9619af45aa9439d9109ed49e7501c8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The physical-label requirement for Article 17 elements remains subject to the CLP labelling derogations (Article 23 with Annex I 1.3, Article 29 with Annex I 1.5 small/unpackaged cases); the record does not mention that these derogations limit 34 bis(1).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation that Article 23/Annex I 1.3 and Article 29/Annex I 1.5 derogations continue to apply to the physical label.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cddf77ba4b912b95d2d944b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9b3eb0890d6a4a2a93ecf00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0ce4b941fde327e1fb87392",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "bae57ce08b2537c08043ff9e238c52f50d9619af45aa9439d9109ed49e7501c8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 34 bis(1)-(2) first subparagraph quoted exactly; inserted by 2024/2865 art. 1 point 17 and Annex I point 11 (Annex I 1.6), applicable from 1 July 2026 (unchanged by 2025/2439), so in force now. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+          "inputSha256": "5f06e4000f3c502353b59394752ea4f8fdee30c45518f57041aca7f7f893882a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-cddf77ba4b912b95d2d944b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0ce4b941fde327e1fb87392",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "5f06e4000f3c502353b59394752ea4f8fdee30c45518f57041aca7f7f893882a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 34 bis(2) second subparagraph quoted exactly; distinct rule from lk-8c640d0b (not a duplicate). Applicable from 1 July 2026. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+          "inputSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 34 ter(1) literally refers to a data carrier affixed under Article 31(1 bis), but in the consolidated text Article 31(1 bis) concerns fold-out labels and the data-carrier rule is Article 31(1 ter); Article 34 bis(3) also applies Article 34 ter whenever information is given via a digital label. The actor wording reproduces the apparent cross-reference slip without flagging it.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Keep the literal reference but add a limitation noting that the data-carrier provision is Article 31(1 ter) and that Article 34 bis(3) applies Article 34 ter to any digital label.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a0ce4b941fde327e1fb87392",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cddf77ba4b912b95d2d944b5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 34 ter(1)(a)-(d) quoted exactly; split from (e)-(h) is coherent. Applicable from 1 July 2026. Art. 31 read in consolidated text. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+          "inputSha256": "63208c18ffa7b26abe1040580de19df8a6a6990e65622bf374490c3c47d64581",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 34 ter(1) literally refers to a data carrier affixed under Article 31(1 bis), but in the consolidated text Article 31(1 bis) concerns fold-out labels and the data-carrier rule is Article 31(1 ter); Article 34 bis(3) also applies Article 34 ter whenever information is given via a digital label. The actor wording reproduces the apparent cross-reference slip without flagging it.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Keep the literal reference but add a limitation noting that the data-carrier provision is Article 31(1 ter) and that Article 34 bis(3) applies Article 34 ter to any digital label.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a0ce4b941fde327e1fb87392",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cddf77ba4b912b95d2d944b5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "63208c18ffa7b26abe1040580de19df8a6a6990e65622bf374490c3c47d64581",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 34 ter(1)(e)-(h) quoted exactly. Applicable from 1 July 2026. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+          "inputSha256": "e9fdca9d19fe22fd46f0762916e9659241cf064ff44e5e8517e347b528dc3834",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a0ce4b941fde327e1fb87392",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cddf77ba4b912b95d2d944b5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "e9fdca9d19fe22fd46f0762916e9659241cf064ff44e5e8517e347b528dc3834",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 34 ter(2) prohibition quoted exactly; general prohibition, actor framing acceptable. Applicable from 1 July 2026. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10",
+          "inputSha256": "44f5aec87bd083b9501f78924b245192450efbd501620de9f0e91d3e5baf9878",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6ead6c1fb244c1365c4f8521",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148d3023ea0bafbfadc6bcdd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "44f5aec87bd083b9501f78924b245192450efbd501620de9f0e91d3e5baf9878",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Art. 37(6) as replaced by 2024/2865 art. 1 point 20(f) (not deferred by art. 2, so applicable since entry into force); quoted exactly; Art. 37(2) second subparagraph and 2 bis read in consolidated text. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-a25f1709-2c90-48a5-b773-9ca730bb2c08",
+          "inputSha256": "9932c5098e262024fdfcbe81b1b4498851e214ff3e546bf1a32b8ff9928bbd5f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The Article 59 heading states the REACH amendment applies from 1 June 2015; the record calls it historical but gives no date.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that CLP Article 59 replaced REACH Article 31(3) with effect from 1 June 2015.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3b756b376540ea2314d4a727",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-533c4bf280d2c64e3ed39a0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-01117a3835d78b13debedc44",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "9932c5098e262024fdfcbe81b1b4498851e214ff3e546bf1a32b8ff9928bbd5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Historical amending provision (CLP Article 59, effective 1 June 2015) recorded for REACH lineage only; the operative duty is current REACH Article 31.",
+            "blind": true
+          },
+          "notes": "Quotes match CLP Art. 59 point 2(b) replacing REACH Art. 31(3) (intro and point c). Lineage reference, not a duplicate of the operative REACH Art. 31(3)(c) record lk-8f7e14cd. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+          "inputSha256": "a8060b5f0015522a49877efd985d17dc1d6709376a85a4aad4d873819ee2257d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The Article 59 heading states the REACH amendment applies from 1 June 2015; the record gives no date for this historical provision.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that CLP Article 59 point 2(c) replaced REACH Article 31(4) with effect from 1 June 2015.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-533c4bf280d2c64e3ed39a0a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b756b376540ea2314d4a727",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "a8060b5f0015522a49877efd985d17dc1d6709376a85a4aad4d873819ee2257d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Historical amending provision (CLP Article 59, effective 1 June 2015) recorded for REACH lineage only; the operative duty is current REACH Article 31.",
+            "blind": true
+          },
+          "notes": "Quote matches CLP Art. 59 point 2(c) replacing REACH Art. 31(4). Lineage reference, not a duplicate of the operative REACH Art. 31(4) record lk-52b26fdd. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        },
+        {
+          "propositionId": "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e",
+          "inputSha256": "60f7d81238fe650e47f34b9752861e98fbbd390e2af3f414d9a14646f4c486d3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-868dfc31b3a11cf9e21e67c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7fa81318c8693592641c1c14",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ae08652bf14fa74f23b7ef7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "60f7d81238fe650e47f34b9752861e98fbbd390e2af3f414d9a14646f4c486d3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation in Belgium; a construction company acting as supplier, distributor or downstream user of hazardous chemicals can be within its scope.",
+            "blind": true
+          },
+          "notes": "Annex I 1.3.4.1-1.3.4.2 quoted exactly; derogation under Article 23 (Annex I 1.3 chapeau read); single rule. Verified against archived CLP Dutch consolidation 02008R1272 of 1 July 2026; Regulation (EU) 2024/2865 art. 2 as replaced by Regulation (EU) 2025/2439 art. 1 read for application dates."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 8.9
+        }
+      ],
+      "effort": {
+        "toolCalls": 30
+      }
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T06:08:41Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
