@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3e760971a035ab1f620a6073",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "c0dca033f9968bcaa2caf0c89724a58789af317a",
+  "startedAt": "2026-12-26T00:00:46Z",
+  "completedAt": "2026-12-26T00:03:08Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-889cc951-4068-4c77-9e38-0c8090998d9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "e1 quotes the per-rubric Codex item version 1540441 (from 1 February 2016), which the Codex still lists without an end date, while the full Annex I table that VLAREBO art. 21 refers to is archived as version 1356683 (from 1 April 2019; p-49187057208961b4566085e9). The wording of row 20.3.8 and category A is identical in both, so the rule stated is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite the row 20.3.8 entry of Annex I version 1356683 (p-49187057208961b4566085e9) as the primary row evidence, keeping the 2016 item as corroboration if wanted.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2016 per-rubric Codex item, row 20.3.8 category A and Toelichting (1)-(3)"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 21 version from 12 February 2024: start-date split and five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I (version from 1 April 2019) heading and category legend O/A/B"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex I footnotes (1)-(4)"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I (version from 1 April 2019) row 20.3.8 category A, word for word as the 2016 item"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "unofficial VLAREM I consolidation 31 May 2015, row 20.3.8: class 1, Yk, A, J, VLAREBO A"
+        }
+      ],
+      "unreadSources": [
+        "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (mobile and temporary installations) and art. 5.2.1, § 1 column 8: not read; the record already states this limitation",
+        "Official (Belgian Official Gazette) text of the VLAREM I classification list of 31 May 2015: not archived; only the unofficial OVAM/EMIS consolidation was read"
+      ],
+      "attestation": {
+        "propositionSha256": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I applies to whoever operates, closes or transfers land with a pre-June 2015 rubric 20.3.8 installation, which can include a construction company buying or selling such land; the activity itself is gypsum industry, not construction work.",
+        "blind": false
+      },
+      "notes": "Survivor of the 20.3.8 duplicate pair. Row 20.3.8 category A, art. 21 first and second paragraphs (version 12 February 2024, latest archived), legend A, footnote 4 and the Yk symbol in the Bemerkingen column of the 31 May 2015 consolidation all match the archived text; no later Annex I version is archived. Attested blind false because the record's own limitations carry LR5 improvement notes that reflect earlier review conclusions on this record."
+    },
+    {
+      "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+      "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: this record states the same rule as ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000155 (VLAREBO Annex I, historical rubric 20.3.8, gypsum drying/calcining or gypsum-product production with combustion units above 20 MW, category A for installations whose operation began before 1 June 2015), from the same Annex I table version 1356683 row, which reads word for word as the item lk-7016b71a-2f4a-42a2-af92-000000000155 quotes. lk-7016b71a-2f4a-42a2-af92-000000000155 also carries the art. 21 exclusions, footnote 4 and legend evidence that this record lacks, so the rule would be counted twice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Retire this record as MERGED into the survivor lk-7016b71a-2f4a-42a2-af92-000000000155 (MERGED_FROM edge on the survivor); do not keep both ACTIVE.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "DUPLICATE",
+          "note": "row 20.3.8 category A, stated in full by lk-7016b71a-2f4a-42a2-af92-000000000155"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "DUPLICATE",
+          "note": "Annex I heading and legend, also cited by lk-7016b71a-2f4a-42a2-af92-000000000155"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 21 scope and exclusions"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I footnotes (1)-(4)"
+        }
+      ],
+      "unreadSources": [
+        "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (mobile and temporary installations) and art. 5.2.1, § 1 column 8: not read; the record already states this limitation"
+      ],
+      "notes": "Retire; survivor lk-7016b71a-2f4a-42a2-af92-000000000155. The legal content here is correct but less complete than the survivor."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0dca033f9968bcaa2caf0c89724a58789af317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0dca033f9968bcaa2caf0c89724a58789af317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.2
+    }
+  ]
+}
