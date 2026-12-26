@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
   "kind": "obligation",
-  "title": "Seven Mijn VerbouwPremie contractor certificate forms (asbestos roof removal, cellar or floor insulation, heat pump boiler, heat pump in a non-residential or residential building, outer wall insulation, roof or attic insulation; official forms, not law): the certificate is attached to the customer's premium application, the contractor who carries out the works fills it in and must sign it, and it asks for the company and KBO number, the works address, the placement date, the date and number of the final invoice and the amount including VAT",
+  "title": "Mijn VerbouwPremie contractor certificate forms (official forms, not law) for asbestos roof removal, cellar or floor insulation, heat pump boiler, heat pump in a residential building, outer wall insulation and roof or attic insulation, and, only for applications until 28 February 2026, for a heat pump in a non-residential building: the certificate is attached to the customer's premium application, the contractor who carries out the works fills it in and must sign it, and it asks for the company and KBO number, the works address, the placement date, the date and number of the final invoice and the amount including VAT",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -515,6 +515,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Als er meerdere aannemers isolatiewerken uitvoerden, dan moet elk van die aannemers een attest opmaken dat u dan toevoegt aan uw aanvraag Mijn VerbouwPremie."
+    },
+    {
+      "id": "e52",
+      "sourceId": "mvp-guidance-heat-pump",
+      "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+      "passageId": "p-c89aff7b2fd61f0b81d33df1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke eigenaar en investeerder kon voor het plaatsen van een warmtepomp in een bestaand niet-woongebouwen (open definitie) tot en met 28 februari 2026 een premie aanvragen. Sinds 1 maart 2026 is het aanvragen van Mijn VerbouwPremie niet meer mogelijk voor niet-woongebouwen."
+    },
+    {
+      "id": "e53",
+      "sourceId": "mvp-guidance-floor",
+      "sourceSha256": "10d2efd439baa02749e697b3bcbc8b054f9f7a98a00242a2b85bac3c2c6e6b34",
+      "passageId": "p-ea8a47e9bfa7b5c31b0f0cbc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vanaf 1 maart 2026 komt een niet-woongebouw niet meer in aanmerking."
     }
   ],
   "actor": {
@@ -522,7 +542,7 @@
     "evidenceIds": ["e3", "e10", "e17", "e24", "e31", "e38", "e45", "e50", "e51"]
   },
   "action": {
-    "text": "Fills in and signs the contractor certificate for the category of works, which must be attached to the Mijn VerbouwPremie application.",
+    "text": "Fills in and signs the contractor certificate for the category of works, which must be attached to the Mijn VerbouwPremie application. The form for a heat pump in a non-residential building served only for applications until 28 February 2026.",
     "evidenceIds": [
       "e1",
       "e8",
@@ -544,7 +564,8 @@
       "e25",
       "e32",
       "e39",
-      "e46"
+      "e46",
+      "e52"
     ]
   },
   "conditions": [
@@ -572,8 +593,18 @@
       "evidenceIds": ["e7", "e14", "e21", "e28", "e35", "e42", "e49"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "Guidance, not law: since 1 March 2026 no Mijn VerbouwPremie can be requested for non-residential buildings. The form for a heat pump in a non-residential building, and the floor-insulation form as far as it covers such buildings, therefore concern only applications until 28 February 2026.",
+      "evidenceIds": ["e52", "e53", "e23", "e9"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Applications for non-residential buildings were possible until 28 February 2026 (guidance).",
+      "evidenceIds": ["e52", "e53"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Source: Mijn VerbouwPremie form MVP-03-150926, MVP-01-220523, MVP-03-260301, MVP-01-220630, MVP-03-260501, MVP-03-010326 (outer wall) and MVP-03-010326 (roof) ('Attest van de aannemer ...'), an administrative model form of the Flemish Government archived as a PDF and extracted line by line; it is not law. The legal basis (the single-desk decree of 4 February 2022, art. 3, and the technical ministerial decrees of 26 June 2025 and 25 February 2026) is not read in this proposition. The extracted text carries no publication or validity date; whether this form version is the one currently in use, and for which application dates, was not verified.",
@@ -581,7 +612,7 @@
     "The outer wall insulation form (MVP-03-010326) says it is attached to the application 'voor kelder- of vloerisolatie' although its title and content concern outer wall insulation; this looks like a drafting error in the form and is quoted as it stands. Three archived forms share the code MVP-03-010326 (outer wall, roof, and windows and doors, the last outside this batch).",
     "The scope lines differ: the floor insulation form covers houses, apartments, apartment buildings and non-residential buildings; the heat pump form MVP-01-220630 covers non-residential buildings; the others name houses, apartments and apartment buildings. The roof insulation scope line is quoted only in part.",
     "The forms also ask for the owner's or investor's contact details and an EAN code; those fields are not part of this claim. Flie must not fill in, tick or sign an official form on a contractor's behalf.",
-    "Follow-up 10 December 2026: the Mijn VerbouwPremie category pages are now archived (mvp-guidance-roof, mvp-guidance-outer-wall, mvp-guidance-floor, mvp-guidance-heat-pump, mvp-guidance-heat-pump-boiler; guidance, not law, no version date). They confirm that the contractor who carries out the works fills in the certificate and add that each of several insulation contractors makes one; the same answer appears on each page, quoted here from the floor page. They also say that non-residential buildings no longer qualify for applications from 1 March 2026, so the non-residential scope lines of the floor form and of form MVP-01-220630 concern earlier applications.",
+    "The Mijn VerbouwPremie category pages are archived (mvp-guidance-roof, mvp-guidance-outer-wall, mvp-guidance-floor, mvp-guidance-heat-pump, mvp-guidance-heat-pump-boiler; guidance, not law, no version date). They confirm that the contractor who carries out the works fills in the certificate and add that each of several insulation contractors makes one; the same answer appears on each page, quoted here from the floor page. The pages also limit who can still apply since 1 March 2026, by income category and type of works; that is not stated here.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -592,18 +623,16 @@
       "report": "docs/legal-knowledge/research-results/p1-124-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-24",
-    "registerId": "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
-    "propositionSha256": "f216dab0bd2ec7bceb3a6cd18538749c96ef7e552e2179d109f60e9c6a8b1106",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "All seven archived forms were read; codes, scope lines, signature sentence and invoice fields match. The form is correctly labelled as not law.",
-    "digestVersion": "2",
-    "sessionId": "run-opus-round5-20261224-b",
-    "reviewedAt": "2026-12-24T19:15:05Z",
-    "result": "docs/legal-knowledge/review/results/lp-4be827a21f8f7c9721e5ee31-INITIAL_REVIEW-run-opus-round5-20261224-b.json"
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "UNKNOWN",
+      "note": "The forms and the guidance pages carry no start date. The codes on the forms look like version dates but no text explains them, so they are not used as a start."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the six forms for residential buildings. The form for a heat pump in a non-residential building concerns only applications until 28 February 2026 (guidance)."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }
