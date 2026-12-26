@@ -1,0 +1,700 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T09:13:26Z",
+  "executorCommit": "daddd966a29bb68165a4714ef5ada19a806fa87a",
+  "requestCommit": "0603d5522f30ff25ee880a09e326cee807f7e9c2",
+  "resourceUsage": {
+   "processCpuNanoseconds": 12643332481,
+   "processPeakRssBytes": 1049178112,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 12643332070,
+   "waitedChildCpuNanoseconds": 1975162000,
+   "waitedChildPeakRssBytes": 1049178112
+  },
+  "runAttempt": "1",
+  "runId": "51926439889",
+  "startedAt": "2026-12-26T09:13:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-00648955-e70e-4c22-b2a3-5f40b77f627e",
+ "requestSha256": "cd963a026210da87230da2cf9db7888dcc69dd9049c02925e390f35ab4cb7046",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8bff3ae1254a3a7bc5ee0a4e0d63ccce78248c4540d4ec81500094911b2d51f4",
+   "digestVersion": "2",
+   "executorCommit": "daddd966a29bb68165a4714ef5ada19a806fa87a",
+   "mainCommit": "daddd966a29bb68165a4714ef5ada19a806fa87a",
+   "propositionDigests": {
+    "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "5e19b6c38204f5b56e7a02dfcf48708d930477956f1f75761e2dbe2261a7028b",
+    "lk-2816c764-e991-4b19-9c28-7472beeb9dcf": "966411a774735589c6a2545e58a4d2637908339c30a7e02ae2ce25f8ce3e93f3",
+    "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13": "de0bdaf5c8d68c6cfec30b953ebbf43f9ba83aefa1a40535a4e967d7d9c181b0",
+    "lk-55a1460e-fd70-432a-a166-5d2dae8525c0": "97fa5868358da988fedec46581f824cea3cf0101915d24be1198ccb680921deb",
+    "lk-6cdacea7-f4b5-4295-a551-03a72101e339": "663bfb49fed3cddfcf46030f034aef58a472b54121b5ba8172197fc423ffe4c0",
+    "lk-807c8edb-c78c-4986-8277-95ddc27f9184": "5d10838fd0578b3dfac29bc32dec921ef68dfb5e3735adfd2545438bbb8895d5",
+    "lk-be0d4e74-5566-4289-8279-f42201c4ea8a": "88aa9de8bec68675438e2964976d527083031dd80360d85632a7022488a56b73",
+    "lk-bf16207c-ecb7-474a-a97b-111ca3df459a": "e20f81dbc515fcb0a08d98241846dba9c15dd85796edd480bd025869822b872e",
+    "lk-df67ce7d-eac6-461a-9697-91d6b18f9795": "276a753e946b14d14e17b662db7d19900bf4ec4e48f00f5fc71a6203501e3eed",
+    "lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5": "9a01d62eac1343142f7ae37a523ad1224f730cb60e4589203660d93499805491",
+    "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074": "4d96ca793a73dde29c2cc47ba6f111e00df8978faee2caa15fba331d9a6f2001"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "5067b0289acc3cd70a90212b8350bb3bfe8c9aec2259c9e69a90cb68062dacdc",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "33f915f9bec791937921aa0588942103cce1f8a2033c4f0f96e9251da6be7dbb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 33f915f9bec7; this record has 966411a77473",
+      "propositionId": "lk-2816c764-e991-4b19-9c28-7472beeb9dcf",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "966411a774735589c6a2545e58a4d2637908339c30a7e02ae2ce25f8ce3e93f3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3f4ff264ea5735b07ab2361b",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b3f67cdee910d8691a07e614",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eca84831ece0a920659eb2c4",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-03288790f59fac47d915894f",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-77dfa1b9752c21bcd7357a64",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5e18ce4fe9471b877a7668d0",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2816c764-e991-4b19-9c28-7472beeb9dcf",
+    "valid": true
+   },
+   {
+    "currentDigest": "8c8dc9ce6240bc9f564397823eb7a52f8cf88c36f51bb9d972ee284390458d5a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8c8dc9ce6240; this record has 276a753e946b",
+      "propositionId": "lk-df67ce7d-eac6-461a-9697-91d6b18f9795",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "276a753e946b14d14e17b662db7d19900bf4ec4e48f00f5fc71a6203501e3eed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3f4ff264ea5735b07ab2361b",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b3f67cdee910d8691a07e614",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eca84831ece0a920659eb2c4",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-03288790f59fac47d915894f",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-77dfa1b9752c21bcd7357a64",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a421dd7555c5f6906a0893a4",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-df67ce7d-eac6-461a-9697-91d6b18f9795",
+    "valid": true
+   },
+   {
+    "currentDigest": "09f655e24c096aa346300786d923675e258a75d54eded610e2435a8ee82f6e26",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 09f655e24c09; this record has de0bdaf5c8d6",
+      "propositionId": "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "de0bdaf5c8d68c6cfec30b953ebbf43f9ba83aefa1a40535a4e967d7d9c181b0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-284a9ee9c85c3008243148f7",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-60af0d4f696b2d05997e535a",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4307bba4e6b3180e441d2cee",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+    "valid": true
+   },
+   {
+    "currentDigest": "2e3476b1c790a78cab0a32ed46f0bba9b1782af2ad1e23e95a6d2866011a738e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2e3476b1c790; this record has 97fa5868358d",
+      "propositionId": "lk-55a1460e-fd70-432a-a166-5d2dae8525c0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "97fa5868358da988fedec46581f824cea3cf0101915d24be1198ccb680921deb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9050505082f6f37c7ae63d9c",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3da58d345204887cdccd5510",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-55a1460e-fd70-432a-a166-5d2dae8525c0",
+    "valid": true
+   },
+   {
+    "currentDigest": "300ee0ace9935387c261361e40d1fd5bb134261426aad340eefcd95d8f049217",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 300ee0ace993; this record has 5d10838fd057",
+      "propositionId": "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5d10838fd0578b3dfac29bc32dec921ef68dfb5e3735adfd2545438bbb8895d5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0271f1cea554d337fc53ddc4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d0d92b90bd3444a67dc3bc86",
+      "sourceId": "flemish-heritage-permits-premiums-amendment-2020-12-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f3f971fba217c0b2db4104ca",
+      "sourceId": "flemish-heritage-permits-premiums-amendment-2020-12-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bcaa6be0288119ae01709398",
+      "sourceId": "flemish-heritage-permits-premiums-amendment-2020-12-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+    "valid": true
+   },
+   {
+    "currentDigest": "883e8618c3332ffe570d1be2572fc25058a4ab0635342c6441d5f5f3b0a06c88",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 883e8618c333; this record has 4d96ca793a73",
+      "propositionId": "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4d96ca793a73dde29c2cc47ba6f111e00df8978faee2caa15fba331d9a6f2001",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-284a9ee9c85c3008243148f7",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-60af0d4f696b2d05997e535a",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4307bba4e6b3180e441d2cee",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+    "valid": true
+   },
+   {
+    "currentDigest": "24ce1962dc11de1f2f2bcba114180034fdcd40f72f832edbbad09867b55f59fe",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 24ce1962dc11; this record has 5e19b6c38204",
+      "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5e19b6c38204f5b56e7a02dfcf48708d930477956f1f75761e2dbe2261a7028b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4d314f3b8558fb42708b064a",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e3514f916d29cfbe447b172e",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-da557c0e46e3344e6ad37b43",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+    "valid": true
+   },
+   {
+    "currentDigest": "38638562863b295af320d4c99b290d08a820c72e1724207b8fb1b858e7e36a41",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 38638562863b; this record has 663bfb49fed3",
+      "propositionId": "lk-6cdacea7-f4b5-4295-a551-03a72101e339",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "663bfb49fed3cddfcf46030f034aef58a472b54121b5ba8172197fc423ffe4c0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-da22ed0b9544e428d3702f4d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f23226341a3f3e74ef99d384",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f23226341a3f3e74ef99d384",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9277940993c007a797e02c9a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6cdacea7-f4b5-4295-a551-03a72101e339",
+    "valid": true
+   },
+   {
+    "currentDigest": "254ab1051b184d602afd92c7ef198e7168dd06e346fc9f0e1845c3f9dd85e263",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 254ab1051b18; this record has 88aa9de8bec6",
+      "propositionId": "lk-be0d4e74-5566-4289-8279-f42201c4ea8a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "88aa9de8bec68675438e2964976d527083031dd80360d85632a7022488a56b73",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f23226341a3f3e74ef99d384",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f23226341a3f3e74ef99d384",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-be0d4e74-5566-4289-8279-f42201c4ea8a",
+    "valid": true
+   },
+   {
+    "currentDigest": "f75a1958404b74d4f03e2fb30f8d67902f5fb729a7a9fd1516610d9efe7fc5e4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f75a1958404b; this record has e20f81dbc515",
+      "propositionId": "lk-bf16207c-ecb7-474a-a97b-111ca3df459a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e20f81dbc515fcb0a08d98241846dba9c15dd85796edd480bd025869822b872e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0c16efa622a21cc35d4efaa5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3ba4554a7fab5e107f0d3313",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6a099354249c1d25f63e3842",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9fc061322dd01a0afa67f13e",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bf16207c-ecb7-474a-a97b-111ca3df459a",
+    "valid": true
+   },
+   {
+    "currentDigest": "8322a465300a108fa8554d747f42c67a269d5fc1d87d07019ce2a84cd6b8b5a5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8322a465300a; this record has 9a01d62eac13",
+      "propositionId": "lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9a01d62eac1343142f7ae37a523ad1224f730cb60e4589203660d93499805491",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-da22ed0b9544e428d3702f4d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f23226341a3f3e74ef99d384",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f23226341a3f3e74ef99d384",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9277940993c007a797e02c9a",
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 11
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 11,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 11,
+   "valid": 11
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
