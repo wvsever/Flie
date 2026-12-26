@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d12470ec-5801-4fa7-855a-7d2cfb2599ad",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3357,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8f1461bb201d7d5754d60c54",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "0637158d7b2c83cfe7be5f9dd87273089224b170",
+      "startedAt": "2026-12-26T13:47:47Z",
+      "completedAt": "2026-12-26T13:54:23Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-ai-act-regulation-2024-1689",
+          "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+        }
+      ],
+      "assigned": [
+        "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+        "lk-1ea156e9-1177-4a46-8f83-188ee5d44b39",
+        "lk-2d3f0b77-3cb6-47c6-8865-44bcaf9a8299",
+        "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5",
+        "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+        "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+        "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+        "lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1",
+        "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+        "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+          "inputSha256": "a9b0cdf26ceb116e4d3c16055b16db4a301f0f1d85e2bc8dd8397cdd7af72121",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "explanation": "Article 2(2) as amended by Regulation (EU) 2026/1744 provides that for AI systems classified high-risk under Article 6(1) that relate to products under the Union harmonisation legislation of Annex I, Section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply (Articles 57 to 59 only in so far as integrated). Annex I, Section B now lists the Machinery Regulation (EU) 2023/1230 (item 21, mark M1), which is central for construction equipment. Article 74(12) is not among those provisions, yet the record states the duty for every provider of a high-risk AI system and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record. The transitional rule of Article 111(2) (systems placed on the market or put into service before the Chapter III application date are covered only if their design is significantly changed from that date; public-authority systems by 2 August 2030) is also not stated.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception quoting Article 2(2) (p-a531c8f2edf4c8d07fe9dfdb) that the rule does not apply to Article 6(1) high-risk systems related to Annex I, Section B products (including machinery under Regulation (EU) 2023/1230), add the Article 111(2) transitional exception (p-7e5599173ccdfa0a72c39cdf) with its UNKNOWN about which Chapter III date counts, and correct the applicationFrom note so that it no longer says the rule applies to every group from 2 August 2028.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-258688cd1d4c680f9b26d004",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-719d45e30cefe37736a8ab6f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "a9b0cdf26ceb116e4d3c16055b16db4a301f0f1d85e2bc8dd8397cdd7af72121",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds a Belgian construction company only if it is the provider of a high-risk AI system outside Annex I, Section B; the record omits that exclusion.",
+            "blind": false
+          },
+          "notes": "Article 74(12) wording, actor and conditions match the archived text. Blind false: listed in knownReviewExposure and the record's limitations state an earlier review by Fable."
+        },
+        {
+          "propositionId": "lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1",
+          "inputSha256": "c07271de9efa90d5de769ad5fed7ac05270c1e8bc504fcb566ef65126a8317fb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "explanation": "Article 2(2) as amended by Regulation (EU) 2026/1744 provides that for AI systems classified high-risk under Article 6(1) that relate to products under the Union harmonisation legislation of Annex I, Section B, only Article 6(1), Article 60 bis and Articles 102 to 112 apply (Articles 57 to 59 only in so far as integrated). Annex I, Section B now lists the Machinery Regulation (EU) 2023/1230 (item 21, mark M1), which is central for construction equipment. Article 74(13) is not among those provisions, yet the record states the source-code access rule for all high-risk AI systems and its applicationFrom note says that from 2 August 2028 the rule applies to every group in the record. The transitional rule of Article 111(2) (systems placed on the market or put into service before the Chapter III application date are covered only if their design is significantly changed from that date; public-authority systems by 2 August 2030) is also not stated.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception quoting Article 2(2) (p-a531c8f2edf4c8d07fe9dfdb) that the rule does not apply to Article 6(1) high-risk systems related to Annex I, Section B products (including machinery under Regulation (EU) 2023/1230), add the Article 111(2) transitional exception (p-7e5599173ccdfa0a72c39cdf) with its UNKNOWN about which Chapter III date counts, and correct the applicationFrom note so that it no longer says the rule applies to every group from 2 August 2028.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-258688cd1d4c680f9b26d004",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-719d45e30cefe37736a8ab6f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "c07271de9efa90d5de769ad5fed7ac05270c1e8bc504fcb566ef65126a8317fb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds a Belgian construction company only as provider of a high-risk AI system outside Annex I, Section B; the record omits that exclusion.",
+            "blind": false
+          },
+          "notes": "Article 74(13) two cumulative conditions and reasoned request match the archived text. Blind false: listed in knownReviewExposure and the record's limitations state an earlier review by Opus."
+        },
+        {
+          "propositionId": "lk-1ea156e9-1177-4a46-8f83-188ee5d44b39",
+          "inputSha256": "ccc31db84d174fb5af36df57a6c2a548e47561e8e78e54bc7a6bb46b25586ad5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "Under Article 2(2) as amended, Article 43 does not apply to Article 6(1) high-risk systems related to Annex I, Section B products (including machinery, Regulation (EU) 2023/1230), and Article 111(2) limits coverage of existing systems; the note says the rule applies to every group from 2 August 2028. Because this record only removes a duty, the omission cannot create a wrong obligation, so it is minor.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation that Article 43, and so this exception, does not apply to Annex I, Section B systems (Article 2(2)) and refer to Article 111(2).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "The same continuing-learning rule is stated as an exception in the ACTIVE record lk-31ed54ca-9be3-4ba7-8c28-18054461fc01 (Article 43(4), first subparagraph), which cross-refers to this record; this record has no EXCEPTION_TO link to it. Not a true duplicate because that record's main rule differs.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-31ed54ca-9be3-4ba7-8c28-18054461fc01.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-44e2d2a9c1eaae77395a4073",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53e01651b0dcb38d30a1e185",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "ccc31db84d174fb5af36df57a6c2a548e47561e8e78e54bc7a6bb46b25586ad5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Belgian construction company only as provider or as a party that modifies a continuously learning high-risk AI system; no classification inferred.",
+            "blind": false
+          },
+          "notes": "Article 43(4) second subparagraph and Article 3(23) match. Blind false: listed in knownReviewExposure and the record's limitations state an earlier review by Fable."
+        },
+        {
+          "propositionId": "lk-2d3f0b77-3cb6-47c6-8865-44bcaf9a8299",
+          "inputSha256": "fa8c21b5f554df9ede3fa61616dec5e9e9245edacaddcbe4eddbdd1e5489d101",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d841741221fa117a454eddb1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "fa8c21b5f554df9ede3fa61616dec5e9e9245edacaddcbe4eddbdd1e5489d101",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "Article 112(7) binds only the European Commission; it imposes no duty on a construction company.",
+            "blind": true
+          },
+          "notes": "Article 112(7): by 2 August 2028 and every three years; Commission evaluation of voluntary codes for non-high-risk systems. No other ACTIVE record states it."
+        },
+        {
+          "propositionId": "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5",
+          "inputSha256": "dc594cda3adf666db9f9846a2af19456ea8a35dc7ac4b10001e065d327d740fa",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Exceptions 0 and 1 restate in full the two-day and ten-day rules of Article 73(3) and (4), which have their own ACTIVE records (lk-617d7841-2697-495a-ba4d-e642b3b1e8e0, lk-eec69d00-0933-4633-a142-a1ddb95bf4ae) that point here with EXCEPTION_TO. The restatements are accurate, but two places now carry the same detail.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Shorten exceptions 0 and 1 to a carve-out naming Article 73(3) and (4) and referring to the two successor records.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-656e652d721d92eb40fd8512",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05c4f8219beb25e4e766c489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bdeef1367d5a51839c3aade9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b082dc361adc270efaf212cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "dc594cda3adf666db9f9846a2af19456ea8a35dc7ac4b10001e065d327d740fa",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds a Belgian construction company only as provider of a high-risk AI system placed on the Union market; Annex I, Section B (machinery) systems are excluded as the record states.",
+            "blind": true
+          },
+          "notes": "Article 73(1), (2), (5), (9), (10), Article 75(1 bis), Article 2(2), Article 111(2) and Article 3(49) match the archived text; the UNKNOWN on operation before Article 6 applies is justified."
+        },
+        {
+          "propositionId": "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+          "inputSha256": "f2bb1a85e1bb28985d6af21cbad325a4f9b2f92331e3907830488c0d52dede8e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-656e652d721d92eb40fd8512",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05c4f8219beb25e4e766c489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bdeef1367d5a51839c3aade9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-015b2cae79a8fbfe893a95e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b082dc361adc270efaf212cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f33246b437a0702019fff19",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5": "dc594cda3adf666db9f9846a2af19456ea8a35dc7ac4b10001e065d327d740fa"
+          },
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "f2bb1a85e1bb28985d6af21cbad325a4f9b2f92331e3907830488c0d52dede8e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds a Belgian construction company only as provider of a high-risk AI system placed on the Union market; Annex I, Section B (machinery) systems are excluded as the record states.",
+            "blind": true
+          },
+          "notes": "Article 73(3) two-day limit, its conditions, the Article 73(9)/(10), 75(1 bis), 2(2), 111(1)-(2) exceptions and the UNKNOWNs match the archived text. EXCEPTION_TO target lk-3cda3b61 read at its current digest; not a duplicate of it."
+        },
+        {
+          "propositionId": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+          "inputSha256": "d52724c875a2aa1f45e56273fa958305dbdd0432c4d4a16346e1ec87ffe461ed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-656e652d721d92eb40fd8512",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05c4f8219beb25e4e766c489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bdeef1367d5a51839c3aade9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b082dc361adc270efaf212cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f33246b437a0702019fff19",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5": "dc594cda3adf666db9f9846a2af19456ea8a35dc7ac4b10001e065d327d740fa"
+          },
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "d52724c875a2aa1f45e56273fa958305dbdd0432c4d4a16346e1ec87ffe461ed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds a Belgian construction company only as provider of a high-risk AI system placed on the Union market; Annex I, Section B (machinery) systems are excluded as the record states.",
+            "blind": true
+          },
+          "notes": "Article 73(4) ten-day limit, its conditions, the Article 73(9)/(10), 75(1 bis), 2(2), 111(1)-(2) exceptions and the UNKNOWNs match the archived text. EXCEPTION_TO target lk-3cda3b61 read at its current digest; not a duplicate of it."
+        },
+        {
+          "propositionId": "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+          "inputSha256": "d09c3205d5d7737f60556504ace1ccf36a626fc02f9169a1892ba8ab36b49ead",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-673468fe55f099a96234de16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e9fbe03aedf2336c234fad65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-632cec2f0d94240eeccc779b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b2eea23c7afb2ad1739cc12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8f33246b437a0702019fff19",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-71ff91dc5f6ab4e9f7377c76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4610159d3ebe1733394d90a7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1598328f41fd4dd23bbbe33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9586dd430c274c30d44e9b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "d09c3205d5d7737f60556504ace1ccf36a626fc02f9169a1892ba8ab36b49ead",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds a Belgian construction company only as provider or prospective provider testing an Annex III or Annex I, Section A high-risk system in real-world conditions; machinery (Section B) falls under Article 60 bis, which the record excludes.",
+            "blind": true
+          },
+          "notes": "Article 60(1), (4)(c), Article 49(4)(d) and (5), Article 71(4) and Annex IX match; Article 2(8) keeps real-world testing in scope."
+        },
+        {
+          "propositionId": "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+          "inputSha256": "ecce4e228dd181b73c95534d3187672ef98927c45c1520e1088e374c986502a6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The value 2026-07-27 rests on the EUR-Lex consolidation date (publisher metadata of an informative text), while the entry-into-force article of Regulation (EU) 2026/1744 is not archived. The binding wording itself supports it only indirectly: Article 113, third paragraph, point (d), as amended, applies Articles 102 to 110 from 27 July 2026. The note does not say so.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite Article 113, third paragraph, point (d) (p-6abc0547ec41fe9c00919b55) as supporting evidence and state that the start date is inferred, not read from the amending regulation.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4cc2465851bc3481408dccbf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8b57b06bbb8864f1a33f2266",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "ecce4e228dd181b73c95534d3187672ef98927c45c1520e1088e374c986502a6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Timetable for when Chapter III, Sections 1 to 3 apply to high-risk systems that a construction company might provide or deploy.",
+            "blind": true
+          },
+          "notes": "Article 113, third paragraph, point (c)(i)-(ii) and the Article 6(5) carve-out match. No other ACTIVE record states the same timetable as its rule."
+        },
+        {
+          "propositionId": "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d",
+          "inputSha256": "62caf302c7017fd1e130f3a118f7840fa861e04cfa86ed691f45743bfe340a4c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d8a0aac205b4891fba2c60e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7aca8284f01699e612a0c91d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-83059fe26d5bf1956c357bfb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal (authentic) texts of Regulation (EU) 2024/1689, its corrigenda and amending Regulation (EU) 2026/1744 are not archived; only the Dutch EUR-Lex consolidated text of 27 July 2026 (informative, not authentic) was read."
+          ],
+          "attestation": {
+            "propositionSha256": "62caf302c7017fd1e130f3a118f7840fa861e04cfa86ed691f45743bfe340a4c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Classification rule relevant to AI safety components of construction machinery and other Annex I products; with machinery now in Annex I, Section B, Article 2(2) limits the effects as the record states.",
+            "blind": false
+          },
+          "notes": "Article 6(1) to (1 quater), Article 3(14), Article 2(2), Annex I item 21 and Article 113 point (c)(ii) match. Blind false: the record's own limitations report the formal REJECTED status of the related records for paragraphs 1 bis and 1 quater, an earlier review outcome."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 0637158d7b2c83cfe7be5f9dd87273089224b170",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 0637158d7b2c83cfe7be5f9dd87273089224b170",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.9
+        }
+      ],
+      "notes": "Blind review of the prepared bundle; binding text read in the archived Dutch consolidated AI Act text (27 July 2026). Article 71 (omitted candidate passage p-f9586dd430c274c30d44e9b3) was read in the archived source file itself."
+    }
+  },
+  "baseCommit": "e65c8222efd48327bbd848c61e2dc63baffeb2f8",
+  "createdAt": "2026-12-26T13:54:47Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
