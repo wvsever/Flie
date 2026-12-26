@@ -1,0 +1,2360 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ab4d3d2b57d8e60881e85b63",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-242"
+  },
+  "baseCommit": "c0dca033f9968bcaa2caf0c89724a58789af317a",
+  "startedAt": "2026-12-25T23:50:04Z",
+  "completedAt": "2026-12-25T23:58:58Z",
+  "assigned": [
+    "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+    "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+    "lk-3297f3f8-6298-4292-b78b-fafb06697d4c",
+    "lk-7016b71a-2f4a-42a2-af92-000000000094",
+    "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lk-7016b71a-2f4a-42a2-af92-000000000109",
+    "lk-7016b71a-2f4a-42a2-af92-000000000117",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+    "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+    "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+    "lk-c127ceea-166a-42a6-9518-e5dc3d65e106"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+      "inputSha256": "0537e0b618ce10cf651e19717c6eea2a2fde8171fa47afe6c3aec16dd5a8bd90",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The explanation under heading 2.2 of the VLAREM I list of 31 May 2015 is missing: \"Alle inrichtingen onder 2.2. zijn inrichtingen waarin handelingen gebeuren waardoor nuttige toepassing van het merendeel van de afvalstoffen mogelijk wordt.\" It also places burning, co-burning and cleaning containers by burning out under 2.3. Annex I footnote (4) applies such explanations. The record states the remarks of rubric 2 and of row 2.2.1 as the applicable ones, but gives for the heading only its title. A sorting site from which most waste goes to disposal would wrongly be given category A under this row.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: under heading 2.2 of the VLAREM I list of 31 May 2015 (applied by footnote (4)) the row covers only installations whose operations make useful application of the greater part of the waste possible; burning, co-burning and cleaning containers by burning out are under 2.3. Quote passage p-6107f8fe0d81754d5a8daa22.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e13"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-6107f8fe0d81754d5a8daa22 (heading 2.2, pages 7-8), archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb9e8389b55678beb1987a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6107f8fe0d81754d5a8daa22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75aebbc7bba84bf0f7792090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e685d54fee116cc613611b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Category A without a quantity threshold, art. 21 exclusions, the sorting remark and the exceptions of rubric 2 are correct.",
+      "attestation": {
+        "propositionSha256": "0537e0b618ce10cf651e19717c6eea2a2fde8171fa47afe6c3aec16dd5a8bd90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor yard that stores and sorts inert waste and began before 1 June 2015 can fall under this row.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+      "inputSha256": "61b304cc788240bc066e3f1f834406431dd3d6a6ea85c3a6c6daa41254108490",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171c1347c2633d9c49fa57a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5db72949b5e6899066798ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4749adee7c2a1e75f84862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1388f909bb42780d9a21314f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. The footnotes are quoted from the 2016 fragment; they read the same in the 2019 version. Threshold and category B are correct; the row has no remark of its own.",
+      "attestation": {
+        "propositionSha256": "61b304cc788240bc066e3f1f834406431dd3d6a6ea85c3a6c6daa41254108490",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Underground storage of more than 50 tonnes of hazardous waste is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3297f3f8-6298-4292-b78b-fafb06697d4c",
+      "inputSha256": "f7efe43d81c7d143030abae3e6a72af7c29096ddf80c0732087dfd004fdcf7b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The explanation under heading 2.2 of the VLAREM I list of 31 May 2015 is missing: \"Alle inrichtingen onder 2.2. zijn inrichtingen waarin handelingen gebeuren waardoor nuttige toepassing van het merendeel van de afvalstoffen mogelijk wordt.\" It also places burning, co-burning and cleaning containers by burning out under 2.3. Annex I footnote (4) applies such explanations. The record states the remarks of rubric 2 and of row 2.2.1 as the applicable ones, but gives for the heading only its title. A site above 100 tonnes from which most construction and demolition waste goes to disposal would wrongly be given category B with a ten-year interval.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: under heading 2.2 of the VLAREM I list of 31 May 2015 (applied by footnote (4)) the row covers only installations whose operations make useful application of the greater part of the waste possible; burning, co-burning and cleaning containers by burning out are under 2.3. Quote passage p-6107f8fe0d81754d5a8daa22.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e19"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-6107f8fe0d81754d5a8daa22 (heading 2.2, pages 7-8), archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a249b21d6fdfbe865b6c3455",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb9e8389b55678beb1987a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6107f8fe0d81754d5a8daa22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75aebbc7bba84bf0f7792090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e685d54fee116cc613611b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Both bands (at most 100 tonnes A, above 100 tonnes B), art. 21 exclusions, the sorting remark and the exceptions of rubric 2 are correct.",
+      "attestation": {
+        "propositionSha256": "f7efe43d81c7d143030abae3e6a72af7c29096ddf80c0732087dfd004fdcf7b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Storage and sorting of construction and demolition waste at a permanent yard begun before 1 June 2015 is named in the row.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000094",
+      "inputSha256": "81af3a2db52f5893c1b789fd96fb5afd75f6eda07c71dd86649c6b39fd416963",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 says that capacities are added up when an operator carries out several activities of the same rubric in the same installation or at the same place. The record does not mention it. Several stores below 5,000 kg at one place could together exceed the threshold. The rule stands outside the rubric description, so it is not certain that footnote (4) applies it, but a reader should be warned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that states the adding-up rule of the introduction and that its application through footnote (4) is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e11",
+            "e15"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-32e8e269fcec1c46d814ef2a (introduction, page 1), archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de36f2c950e8477374be3ebf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb9e8389b55678beb1987a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The exception for temporary storage on a construction site is correct. The start date of 3 November 2026 comes from the quoted definitions of temporary and mobile installations, not from the classification row; the note says so and says that the classification probably applied earlier.",
+      "attestation": {
+        "propositionSha256": "81af3a2db52f5893c1b789fd96fb5afd75f6eda07c71dd86649c6b39fd416963",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A permanent yard of a road or roofing contractor storing more than 5,000 kg of tar or asphalt before 1 June 2015 can fall under this row; temporary storage on a construction site does not.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+      "inputSha256": "bdb498b25b17251a6d2b4afc78f30e8fb60cd6c45482be7e450d71e32c1caa68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version from 12 February 2018) also imposes a one-time orienting investigation on the owner of land where Annex I installations begun before 29 October 1995 were operated and no investigation was done: before 31 December 2021 if one is B, before 31 December 2023 if one is A and none is B. The record sets out only the operator schedule and does not point to this duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31, § 1, 2° and § 2, 2° for owners, with the exemption of § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006 passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47, archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1aa1305f4c36b2ef425e44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049449ca54e47bbb777981c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483f30b3fafe85052edd2b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d685c9ae8b181f8c1eea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6107f8fe0d81754d5a8daa22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Both sub-rows, the meaning of transshipment, the animal by-products remark and the exceptions of rubric 2 are correct. Art. 62: version from 6 December 2026 and the earlier version have the same schedule.",
+      "attestation": {
+        "propositionSha256": "bdb498b25b17251a6d2b4afc78f30e8fb60cd6c45482be7e450d71e32c1caa68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Storage of more than 1 tonne of bonded asbestos waste at a permanent contractor yard begun before 1 June 2015 can fall under this row.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "1541cea73ed2a7a086d2f357a31b6677b55f51d241990843c8501c52ff433e29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "For category O the record gives only transfer, closure and bankruptcy and says that the legend sets no periodic investigation. It omits the one-time duty of Soil Decree art. 31 (version 1329949, from 12 February 2018), which is keyed to category O of this annex: if a category O installation begun before 29 October 1995 is operated on land for which no orienting investigation is registered, the operator must have it done and the report filed before 31 January 2027; the owner has a separate duty where such installations were operated. That term is still running. A reader with a soil depot of at most 10,000 m³ would conclude that no dated duty exists.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to action and timing the one-time investigation of Soil Decree art. 31, §§ 1 and 2 (operator of category O: before 31 January 2027; owner: the terms of § 2, 2°) and the owner exemption of § 3, with quotations; adapt the limitation on deadlines.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2"
+          ],
+          "missingSource": "flemish-soil-decree-2006 passages p-5ec9643f4e6c5838931d3e99, p-ebd4450c8c76bf131a38bf47 and p-bb2dea57996875406ae9a152, archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483f30b3fafe85052edd2b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224d685c9ae8b181f8c1eea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6107f8fe0d81754d5a8daa22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. The two bands, categories O and A, the included sorting and sieving, art. 21 exclusions and the exceptions of rubric 2 are correct. Art. 31 of the Soil Decree was also read in the archived version valid on 1 January 2027: same term.",
+      "attestation": {
+        "propositionSha256": "1541cea73ed2a7a086d2f357a31b6677b55f51d241990843c8501c52ff433e29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Intermediate storage of excavated soil is an ordinary activity of earthmoving contractors.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "ab95b2594dffd816a6cfb2a16f9954f166803d06097f0d8ddc4f38fb7d7846ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version from 12 February 2018) also imposes a one-time orienting investigation on the owner of land where Annex I installations begun before 29 October 1995 were operated and no investigation was done: before 31 December 2021 if one is B, before 31 December 2023 if one is A and none is B. The record sets out only the operator schedule and does not point to this duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31, § 1, 2° and § 2, 2° for owners, with the exemption of § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006 passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47, archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cade6f85b76336e5eb0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2d99b657b6a45f74ca1c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171c1347c2633d9c49fa57a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5db72949b5e6899066798ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4749adee7c2a1e75f84862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb9e8389b55678beb1987a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1388f909bb42780d9a21314f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Alternative thresholds, exclusion of inert landfills, category B, the art. 61 schedule and the art. 64 § 1 transfer cases match the archived texts.",
+      "attestation": {
+        "propositionSha256": "ab95b2594dffd816a6cfb2a16f9954f166803d06097f0d8ddc4f38fb7d7846ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Operating a landfill of this size is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000109",
+      "inputSha256": "7652b22e07449e256b4e33198ade74131ba0b84fbcfb2b11026f7ddb80ebbbf6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version from 12 February 2018) also imposes a one-time orienting investigation on the owner of land where Annex I installations begun before 29 October 1995 were operated and no investigation was done: before 31 December 2021 if one is B, before 31 December 2023 if one is A and none is B. The record sets out only the operator schedule and does not point to this duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31, § 1, 2° and § 2, 2° for owners, with the exemption of § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006 passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47, archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171c1347c2633d9c49fa57a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5db72949b5e6899066798ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4749adee7c2a1e75f84862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb9e8389b55678beb1987a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1388f909bb42780d9a21314f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Threshold, awaited treatments, the exclusion in the row, category B and the art. 61 reference are correct.",
+      "attestation": {
+        "propositionSha256": "7652b22e07449e256b4e33198ade74131ba0b84fbcfb2b11026f7ddb80ebbbf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A permanent depot holding more than 50 tonnes of hazardous waste awaiting treatment can fall under this row; storage at the place of production before collection does not.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000117",
+      "inputSha256": "ecb6d928db843bf43c41eba5c151e2ad38aaaafaeaf1f9a0300852a215c7c407",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 says that capacities are added up when an operator carries out several activities of the same rubric in the same installation or at the same place. The record does not mention it. Two treatment units at one place could together exceed 5 or 50 m³ per hour. The rule stands outside the rubric description, so it is not certain that footnote (4) applies it, but a reader should be warned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that states the adding-up rule of the introduction and that its application through footnote (4) is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e7"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-32e8e269fcec1c46d814ef2a (introduction, page 1), archived but not cited in the record"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version from 12 February 2018) also imposes a one-time orienting investigation on the owner of land where Annex I installations begun before 29 October 1995 were operated and no investigation was done: before 31 December 2021 if one is B, before 31 December 2023 if one is A and none is B. The record sets out only the operator schedule and does not point to this duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31, § 1, 2° and § 2, 2° for owners, with the exemption of § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006 passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47, archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82e0c05326f001e3411a97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aaeea60b7134f4d5194527e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d898ec19c817db1301d03f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e6e252ec4276ef1ed400502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f9c5a78a0c30192e4969cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d06df6720b677ca971a1222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da25c60afca1f91707f4562",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Bands, boundaries, the conversion factors, the reporting-limit remark and the remarks to rubric 3 are correct.",
+      "attestation": {
+        "propositionSha256": "ecb6d928db843bf43c41eba5c151e2ad38aaaafaeaf1f9a0300852a215c7c407",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A permanent establishment such as a concrete plant that treats more than 5 m³ of industrial waste water per hour can fall under this row.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "48ba568df55435d59e26b01f14f0235ba7b355e5af6dcc5b6c3355014a3f0d28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 says that capacities are added up when an operator carries out several activities of the same rubric in the same installation or at the same place. The record does not mention it. Several treatment units at one place could together reach the threshold. The rule stands outside the rubric description, so it is not certain that footnote (4) applies it, but a reader should be warned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that states the adding-up rule of the introduction and that its application through footnote (4) is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-32e8e269fcec1c46d814ef2a (introduction, page 1), archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6f426300e5d99da503f20f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b269763a12d276b4dec9e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82e0c05326f001e3411a97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aaeea60b7134f4d5194527e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d898ec19c817db1301d03f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e6e252ec4276ef1ed400502",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Bands, the 100,000 boundary, the remarks to rubric 3 and Soil Decree art. 31 match the archived texts, also in the version valid on 1 January 2027. blind is false because a limitation describes how earlier revisions judged the 100,000 boundary and corrects it.",
+      "attestation": {
+        "propositionSha256": "48ba568df55435d59e26b01f14f0235ba7b355e5af6dcc5b6c3355014a3f0d28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Treating public sewer water is done by sewage treatment operators; the row matters to a contractor only when such land is acquired or transferred.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "3e2d7c65145fccb77ca5b6f798fdd7c3b70e9982f70a8d5dd9e3533b9f979022",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record presents a plant of 10,000 m³ per day or more as category A with a twenty-year interval and does not mention that row 3.6.3, 3° of the same table can apply to the same plant: treatment of industrial waste water with an effluent of more than 50 m³ per hour is category B, every ten years, and that row excludes only rubric 3.6.5. 10,000 m³ per day is about 417 m³ per hour. A reader would apply twenty years where art. 61 can require ten.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: an installation in this row can also match row 3.6.3, 3° (effluent above 50 m³/h, category B, ten years, art. 61; see lk-7016b71a-2f4a-42a2-af92-000000000117). Annex I does not say how the overlap is resolved, so category A must not be assumed to be the only category. Quote the row of 3.6.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e13"
+          ],
+          "missingSource": "flemish-vlarebo-2007 passage p-b2f2d146a4f31e42005d325c, row 3.6.3, 3° (passage cited, but this row is not quoted)"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 says that capacities are added up when an operator carries out several activities of the same rubric in the same installation or at the same place. The record does not mention it. Several treatment units at one place could together reach 10,000 m³ per day. The rule stands outside the rubric description, so it is not certain that footnote (4) applies it, but a reader should be warned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that states the adding-up rule of the introduction and that its application through footnote (4) is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-32e8e269fcec1c46d814ef2a (introduction, page 1), archived but not cited in the record"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Soil Decree art. 31 (version from 12 February 2018) also imposes a one-time orienting investigation on the owner of land where Annex I installations begun before 29 October 1995 were operated and no investigation was done: before 31 December 2021 if one is B, before 31 December 2023 if one is A and none is B. The record sets out only the operator schedule and does not point to this duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31, § 1, 2° and § 2, 2° for owners, with the exemption of § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006 passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47, archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82e0c05326f001e3411a97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aaeea60b7134f4d5194527e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d898ec19c817db1301d03f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e6e252ec4276ef1ed400502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b43af7ceb41f2de077821aa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-154ee608a5e0b82c8a53b299",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cee290d9a28027087beb00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1388f909bb42780d9a21314f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Threshold, category A, the meaning of the mark R in column 7 and the remarks to rubric 3 are correct.",
+      "attestation": {
+        "propositionSha256": "3e2d7c65145fccb77ca5b6f798fdd7c3b70e9982f70a8d5dd9e3533b9f979022",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An independently operated plant of this size serving activities marked R is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "050df4d714949d86326ce28c6d95f7ea57f91ba7e4321e105d9ab517fed56873",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 says that capacities are added up when an operator carries out several activities of the same rubric in the same installation or at the same place. The record does not mention it. Separate machines at one place count together; the row itself already speaks of total installed motive power. The rule stands outside the rubric description, so it is not certain that footnote (4) applies it, but a reader should be warned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that states the adding-up rule of the introduction and that its application through footnote (4) is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passage p-32e8e269fcec1c46d814ef2a (introduction, page 1), archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6f426300e5d99da503f20f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b269763a12d276b4dec9e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e950abb0d61bbd8737f16203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83d7ba295384a7bd36c553a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d593fdc924e01c01e18579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba8b103b76e0cedb2f98b7a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. All six bands reduce correctly to the O and A bands stated. The definition of industrial area and its three exceptions are correct. Soil Decree art. 31 terms match the archived texts, also in the version valid on 1 January 2027.",
+      "attestation": {
+        "propositionSha256": "050df4d714949d86326ce28c6d95f7ea57f91ba7e4321e105d9ab517fed56873",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Mechanical treatment of solid fuels is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+      "inputSha256": "33394237d7ba82f861d0510774cf45a333380b208f0a6785ca1399592d1aa8b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The record says that the classification list of DABM art. 5.2.1, § 1 \"is not archived here\". The archive now holds that list (rubrics 4 to 7, version from 3 November 2026) with the VLAREBO column; rubric 5.5 is marked B,S there. The statement about scope stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace \"which is not archived here\" by \"which was not read for this record\", or cite the archived list.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": [
+            "e9"
+          ],
+          "missingSource": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bebb0078352e4f28b8f4d039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee374e41aeb1d57d6b01e3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-855fcfa6f39defa408af0d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e950abb0d61bbd8737f16203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d7ba295384a7bd36c553a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Category B and the explanation of manufacture are correct; the rubric has no exception.",
+      "attestation": {
+        "propositionSha256": "33394237d7ba82f861d0510774cf45a333380b208f0a6785ca1399592d1aa8b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Manufacturing pesticides is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+      "inputSha256": "01eb721645d8f9206eed9c377e9609c34c68835efbfb2043cc3e4cb58f1ce529",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The explanation under heading 2.3 of the VLAREM I list of 31 May 2015 is missing: installations under 2.3 are those whose operations lead to destruction or final storage in or on the soil (except 2.3.11), and burning and co-burning belong under 2.3 even if they count as useful application. The record also says only that the row can overlap with other parts of 2.3; it does not say that some of those rows are category B, for example landfills for non-hazardous waste (2.3.6 b), nor that 2.4.3 a), 4° and 5° (slag and ash, shredders) are category B and are not excluded from this row.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the explanation of heading 2.3 and say that an installation can also match a category B row, with a ten-year interval.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2",
+            "e23"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31 passages p-66d95a0d8f2c7af3339b8b1c and p-da34eb8cfe5c655d0b759a41 (heading 2.3, page 14), archived but not cited in the record"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b36ac06a44a7fc0b04408e1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a3705da6fb6336f7edd42d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b513b80139d5c91fff9601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a1f934fb7008b475d3b00c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87d19db914806cd17cbd267e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2503244e3d79b6cc2c1ffb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06ee02edff8555e096724e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb4749adee7c2a1e75f84862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3d970e9a49ccbe98cb0f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92d1de90e24cfba7dc92d838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1388f909bb42780d9a21314f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Threshold, category A, the exclusion of 2.4.3 a), i and ii and its reading as items 1° and 2° are correct. The row uses the word disposal, which already carries most of the missing explanation, so the finding is minor.",
+      "attestation": {
+        "propositionSha256": "01eb721645d8f9206eed9c377e9609c34c68835efbfb2043cc3e4cb58f1ce529",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Disposal of more than 50 tonnes of waste per day is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+      "inputSha256": "0c08fcefb060e00c9d0c0807e3e58cc5d8926e162d20f63a0f8b0920dc90360a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation says that the start date of the change to art. 62 by the decree of 16 October 2026 is not verified. The archived VLAREBO shows the changed art. 62 from 6 December 2026. Art. 62 concerns category A, not this category B row.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the date of 6 December 2026, or refer only to art. 61 for this category B row.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "flemish-vlarebo-2007 art. 62, version 1553778"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b077a657b0a9a711f186c18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7432bee04415540273d256b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-963bf3893fe08936299f433e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7032be7ed576d547dfaae75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1febeb62c8415ab5f21bfd7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Annex 6 to title I of VLAREM"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. The heading, category B, the remarks to rubric 17 and the unknown point on gases are stated correctly. Annex 6 to title I of VLAREM was not read.",
+      "attestation": {
+        "propositionSha256": "0c08fcefb060e00c9d0c0807e3e58cc5d8926e162d20f63a0f8b0920dc90360a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Major-accident quantities of hazardous substances are not expected at a construction company; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "ae47ba72335ba73f69862854f4e4ebb2d4d818010db2cf4000ca7bd846cf5d30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb9e8389b55678beb1987a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1aa1305f4c36b2ef425e44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049449ca54e47bbb777981c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483f30b3fafe85052edd2b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d685c9ae8b181f8c1eea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. Both exceptions for inert construction and demolition waste, their conditions, the exceptions of rubric 2 and the overlap with 2.1.2 and 2.1.3 are correct. The start date of 3 November 2026 comes from the quoted definitions of temporary and mobile installations, not from the classification row; the note says so.",
+      "attestation": {
+        "propositionSha256": "ae47ba72335ba73f69862854f4e4ebb2d4d818010db2cf4000ca7bd846cf5d30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractor yards store construction and demolition waste; the row and its exception for inert waste apply directly.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+      "inputSha256": "a58f30018871f5ed73117b396f472e83489a0be941cc6de1fe23f145311e02df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8927e5b7f1f2065c06f7b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9fdd2090a4eafaf73620202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171c1347c2633d9c49fa57a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5db72949b5e6899066798ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4749adee7c2a1e75f84862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41aa36736058a80c40139ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059f9f2effcd2722919ab6c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)"
+      ],
+      "notes": "Row, category and parent headings compared with Annex I version 1356683 (from 1 April 2019) and, where present, the rubric fragment; art. 21 version 1494946 (from 12 February 2024) and the 2015 VLAREM I list read. The start date is the latest start among the quoted versions, not the start of the classification; the note says so. No end date is archived. Threshold and category A are correct; the row has no remark of its own. Art. 22 of the decree of 16 October 2026 amends art. 62 and does not touch art. 21 or Annex I, as the record says.",
+      "attestation": {
+        "propositionSha256": "a58f30018871f5ed73117b396f472e83489a0be941cc6de1fe23f145311e02df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Processing carcasses or animal waste is not a construction activity; the row matters only when such land is acquired or transferred.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run by the remote factory executor at c0dca033f9968bcaa2caf0c89724a58789af317a"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.4,
+      "detail": "run by the remote factory executor at c0dca033f9968bcaa2caf0c89724a58789af317a"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006-codex-2027-01-01",
+      "sourceSha256": "ef96b332e6d973e920156cb388a95cef9809289ae65fea1f40c0305f94869fe2"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ]
+}
