@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cba54d0b67eecd767b87708d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T03:09:20Z",
+  "completedAt": "2026-12-26T03:13:39Z",
+  "assigned": [
+    "lk-0d889e45-b8cd-4077-a334-0fbc14b0c809",
+    "lk-0ea8101a-0f38-47f4-9f7e-26e72ecb65c4",
+    "lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622",
+    "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+    "lk-11b3c18b-5ca0-41c5-828f-68e369be03f0",
+    "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+    "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+    "lk-190a2f6d-c74e-41c5-98d9-86b78ce0e7f1",
+    "lk-f2c84468-7305-4db4-bc60-1390c9649a77",
+    "lk-f2dd1634-c6f5-4db4-b0f2-4d172df1b62e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d889e45-b8cd-4077-a334-0fbc14b0c809",
+      "inputSha256": "03f316cc9e1af8f3ac0999408665231f042297a16a966bff1649dfc3a447ca12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-099f6435f87df3156bc8e3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "03f316cc9e1af8f3ac0999408665231f042297a16a966bff1649dfc3a447ca12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex IV part A point g) verbatim; minimum content of the technical documentation required by art. 10(2). Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-0ea8101a-0f38-47f4-9f7e-26e72ecb65c4",
+      "inputSha256": "402f93c50fa54543bf11014f7ca9870b978881888239592f586ec7c486200184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "402f93c50fa54543bf11014f7ca9870b978881888239592f586ec7c486200184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Annex III point 6.1.1 last paragraph, verbatim; \"in de regel\" rendered as normally; chapter 6 scope (machinery with person-lifting risks) reflected; lk-db6083d0 covers the preceding sentences, not this one. Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622",
+      "inputSha256": "afd78f20f9815bac22ab3e33a6822ab9df92a49dd2f16b5b635dfc069bf1e5c9",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: the active record lk-85667c39-263f-4c3a-8b76-95a536bf82e6 (Regulation 2023/1230 Annex III point 1.6.3, safe dissipation of stored energy) already states this same derogation from the same passage and sentence as its exception, with the same operator-safety condition. Two active records state one rule of one instrument.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Merge into lk-85667c39-263f-4c3a-8b76-95a536bf82e6 (keep it) and mark this record as merged/historical; no new content needs carrying over.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "afd78f20f9815bac22ab3e33a6822ab9df92a49dd2f16b5b635dfc069bf1e5c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Quote verbatim from Annex III point 1.6.3, which also holds the isolation and lockout duty this derogates from. Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+      "inputSha256": "059896839039e72bc60c21215545f328453022a944ece3cdc8ad9af4c1c3b614",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: the active record lk-5176bc70-3b01-4696-9d8e-68c44f03f09b (Regulation 2023/1230 Annex III point 1.2.2, start prevention when people occupy danger zones) already states this same fallback warning-signal rule, from the same passage and with the same quotation, in its exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Merge into lk-5176bc70-3b01-4696-9d8e-68c44f03f09b (keep it) and mark this record as merged/historical.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex III point 3.3.1, sixth paragraph, provides that the sixth paragraph of point 1.2.2 (the acoustic and/or visual signal) applies to machinery presenting mobility hazards only when reversing. Neither this record nor the record to keep mentions this restriction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "When merging, add to lk-5176bc70 that for mobile machinery (Annex III chapter 3) the warning-signal rule applies only when reversing (point 3.3.1, sixth paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "059896839039e72bc60c21215545f328453022a944ece3cdc8ad9af4c1c3b614",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Quote verbatim (1.2.2 sixth paragraph). Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-11b3c18b-5ca0-41c5-828f-68e369be03f0",
+      "inputSha256": "aa618369c2a6c9aca533ea23cba11bcaa5aa45895dea4115392fbc7a4383726c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "aa618369c2a6c9aca533ea23cba11bcaa5aa45895dea4115392fbc7a4383726c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Annex III point 1.2.2, quote verbatim, stop and emergency-stop exclusion kept; no other active record states this rule. Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+      "inputSha256": "27d8cfe3dfdb6345be06b066df6fc182123ed0663eb41fa8ccdaf817c19dddee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a690196d8972b0405c74ec13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "27d8cfe3dfdb6345be06b066df6fc182123ed0663eb41fa8ccdaf817c19dddee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Annex III point 3.2.4 first paragraph, verbatim; definitions of autonomous mobile machine, supervisor and supervisory function in point 3.1.1 c)-e) read; the later paragraphs (information content, no operation without active supervision) and lk-bf665c45 (point 3.3) are separate rules. Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+      "inputSha256": "205e3e1deed752c9e71982d28c9983abceb60bf77900a35a3cf2b9949ab06187",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "205e3e1deed752c9e71982d28c9983abceb60bf77900a35a3cf2b9949ab06187",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Art. 10(7) first subparagraph, verbatim; digital-format conditions a)-c), paper on request and language rules follow in the same paragraph and are flagged as further provisions; no duplicate among active Regulation records (lk-ee9f29a5 is the Directive art. 5(1)(c) rule). Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-190a2f6d-c74e-41c5-98d9-86b78ce0e7f1",
+      "inputSha256": "1781c7dd8fe50cff68c685db7049c65c64cc7704534e8d6b37b64426942f1ab7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-099f6435f87df3156bc8e3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1781c7dd8fe50cff68c685db7049c65c64cc7704534e8d6b37b64426942f1ab7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex IV part A point f) verbatim; condition correctly stated; distinct from lk-4c3a49fa (point e) and lk-71d104b8 (declaration of conformity). Regulation (EU) 2023/1230 (consolidated 27.07.2026, incl. M1 2024/2748, M2 2026/1744, C1, C2) read in the archived text: Annex III/IV provisions, art. 10, art. 51-52 (repeal of 2006/42 and transition) and art. 54 (general application 20 January 2027); no amendment touches the cited point."
+    },
+    {
+      "propositionId": "lk-f2c84468-7305-4db4-bc60-1390c9649a77",
+      "inputSha256": "89603e584f2eca310e5e449975b81145e82cd5acf4f2d42ea6c045838588b659",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record does not state that Directive 2006/42/EC is repealed with effect from 20 January 2027 (Regulation 2023/1230 art. 51(2)), so the rule applies to machinery placed on the market or put into service until 19 January 2027; the successor rule is lk-a5dd84a4 (Annex III point 4.1.2.6 c of the Regulation).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the end date (applies until 19 January 2027; art. 52(1) transition) and a pointer to lk-a5dd84a4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "89603e584f2eca310e5e449975b81145e82cd5acf4f2d42ea6c045838588b659",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Annex I point 4.1.2.6 c), verbatim; no other active Directive record states it. Directive 2006/42/EC (consolidated 30.05.2026) read in the archived text, Annex I chapter 4; repealed with effect from 20 January 2027 by Regulation 2023/1230 art. 51(2), with art. 52(1) transition for products placed on the market before that date.",
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (placing machinery on the market): not archived; the directive binds manufacturers through it, so national wording, scope and penalties remain unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-f2dd1634-c6f5-4db4-b0f2-4d172df1b62e",
+      "inputSha256": "44f37cf8b2984ab8b3d8fcf89427716b0d36105d1fd442343b48968c941a578c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record leaves the end of the Directive vague (\"check ... transition\"): Directive 2006/42/EC is repealed with effect from 20 January 2027 (Regulation 2023/1230 art. 51(2)); Regulation Annex III point 4.4.2 holds the successor list.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the rule applies until 19 January 2027, subject to the art. 52(1) transition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "44f37cf8b2984ab8b3d8fcf89427716b0d36105d1fd442343b48968c941a578c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as manufacturer (including machinery built for its own use); its user and site duties come from other instruments.",
+        "blind": true
+      },
+      "notes": "Annex I point 4.4.2 c), verbatim; lk-ac12e59a covers point 4.4.2 a), not c). Directive 2006/42/EC (consolidated 30.05.2026) read in the archived text, Annex I chapter 4; repealed with effect from 20 January 2027 by Regulation 2023/1230 art. 51(2), with art. 52(1) transition for products placed on the market before that date.",
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (placing machinery on the market): not archived; the directive binds manufacturers through it, so national wording, scope and penalties remain unknown."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.5,
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle and the archived HTML of both instruments; no review results, second opinions or history read. Duplicate search covered all active propositions citing the two machinery sources."
+}
