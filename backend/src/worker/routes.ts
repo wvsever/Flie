@@ -397,6 +397,7 @@ export type RouteId =
   | 'me.time'
   | 'me.catchUpRest'
   | 'me.workerItems'
+  | 'me.travel'
   | 'me.weatherReturn'
   | 'me.timeEvents.create'
   | 'me.timeEvent.linkSite'
@@ -1717,6 +1718,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/time', methods: { GET: 'me.time' } },
   { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
   { path: '/me/worker-items', methods: { GET: 'me.workerItems' } },
+  { path: '/me/travel', methods: { GET: 'me.travel' } },
   { path: '/me/weather-return', methods: { GET: 'me.weatherReturn' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },

@@ -239,3 +239,7 @@ Chosen by the project owner on 25 December 2026, with the [amendment of ADR 0144
 ## Amendment: a worker's own list of things received (26 December 2026)
 
 Accepted by the agent on 26 December 2026 with the [amendment of ADR 0138](0138-tools-and-items.md#amendment-what-a-worker-was-handed-for-that-worker-26-december-2026). One more line under what a worker's phone shows, off by default: whether workers see what the company handed to them (`workerOwnItems`, a row of `company_choice_values`). It needs `workerItems` too. A body without the field keeps its stored value.
+
+## Amendment: a worker's own travel kilometres (26 December 2026)
+
+Accepted by the agent on 26 December 2026 with the [amendment of ADR 0077](0077-wage-categories.md#amendment-26-december-2026-a-worker-reads-their-own-travel). One more line under what a worker's phone shows, off by default: whether workers see the daily travel the office recorded for them (`workerOwnTravel`, a row of `company_choice_values`). A body without the field keeps its stored value.

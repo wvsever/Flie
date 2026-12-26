@@ -6922,6 +6922,8 @@ export const pagesNl: PageMessages = {
     'Werknemers openen het toestel of de klacht van hun werkbon, en registreren het bezoek of de herstelling',
   'choices.workerScreens.ownItems':
     'Werknemers zien wat het bedrijf hen meegaf, zodra het kantoor dat bijhoudt',
+  'choices.workerScreens.ownTravel':
+    'Werknemers zien de reiskilometers die het kantoor voor hen noteerde',
   'choices.workerScreens.productSheets':
     'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':
@@ -10911,6 +10913,13 @@ export const pagesNl: PageMessages = {
   'workerItems.sign': 'Datum en handtekening: ……………………………',
   'workerItems.source':
     'De werkgever geeft beschermingsmiddelen gratis, onderhoudt en vervangt ze (Codex over het welzijn op het werk, art. IX.2-3 en IX.2-20). Flie berekent geen inhouding op het loon. Niet nagekeken door een specialist.',
+  'myTravel.title': 'Je reiskilometers',
+  'myTravel.month': '{month}: {km} km',
+  'myTravel.year': 'Telt mee voor een mobiliteitsdag in {year}: {km} van {limit} km.',
+  'myTravel.reached':
+    'Volgens deze kilometers heb je recht op een mobiliteitsdag. Spreek de dag af met je werkgever, tegen 31 maart {next}.',
+  'myTravel.hint':
+    'Wat het kantoor noteerde voor deze maand en vorige maand, heen en terug. Klopt er iets niet of ontbreekt er iets? Zeg het aan het kantoor.',
   'myItems.title': 'Wat je van het bedrijf kreeg',
   'myItems.number': 'nummer {number}',
   'myItems.hint':

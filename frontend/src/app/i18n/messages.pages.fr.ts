@@ -6980,6 +6980,8 @@ export const pagesFr: PageMessages = {
     'Les travailleurs ouvrent l’appareil ou la plainte de leur bon de travail, et notent la visite ou la réparation',
   'choices.workerScreens.ownItems':
     'Les travailleurs voient ce que l’entreprise leur a remis, dès que le bureau le note',
+  'choices.workerScreens.ownTravel':
+    'Les travailleurs voient les kilomètres de trajet que le bureau a notés pour eux',
   'choices.workerScreens.productSheets':
     'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
@@ -11008,6 +11010,13 @@ export const pagesFr: PageMessages = {
   'workerItems.sign': 'Date et signature : ……………………………',
   'workerItems.source':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Flie ne calcule aucune retenue sur le salaire. Non vérifié par un spécialiste.',
+  'myTravel.title': 'Vos kilomètres de trajet',
+  'myTravel.month': '{month} : {km} km',
+  'myTravel.year': 'Compte pour un jour de mobilité en {year} : {km} sur {limit} km.',
+  'myTravel.reached':
+    'Selon ces kilomètres, vous avez droit à un jour de mobilité. Convenez du jour avec votre employeur, au plus tard le 31 mars {next}.',
+  'myTravel.hint':
+    'Ce que le bureau a noté pour ce mois-ci et le mois dernier, aller et retour. Une erreur ou un oubli ? Dites-le au bureau.',
   'myItems.title': 'Ce que vous avez reçu de l’entreprise',
   'myItems.number': 'numéro {number}',
   'myItems.hint':

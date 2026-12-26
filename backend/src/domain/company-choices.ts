@@ -104,6 +104,8 @@ export interface CompanyChoiceValues {
   readonly workerServiceJobs: boolean;
   /** Workers read what the company handed to them and is not back; needs `workerItems` (BC72, ADR 0138). */
   readonly workerOwnItems: boolean;
+  /** Workers read the daily travel the office recorded for them (BC35, ADR 0077). */
+  readonly workerOwnTravel: boolean;
   /**
    * A work order asks for a photo of the insulation before it is covered, on a project whose energy
    * evidence names insulation (BC62, ADR 0117).
@@ -401,6 +403,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerProductSheets',
   'workerServiceJobs',
   'workerOwnItems',
+  'workerOwnTravel',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -602,6 +605,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerProductSheets: false,
   workerServiceJobs: false,
   workerOwnItems: false,
+  workerOwnTravel: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
