@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4e96d90c-ccde-487a-bac5-a7ebeb0d4154",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3179,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d30e189a96ad30e8d3f189df",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "startedAt": "2026-12-26T03:09:22Z",
+      "completedAt": "2026-12-26T03:13:35Z",
+      "assigned": [
+        "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+        "lk-2068c102-78e2-40c1-bc8f-b58d28b5dff2",
+        "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+        "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+        "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+        "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+        "lk-28406977-d743-40ca-9a5c-fc084f752ac5",
+        "lk-2b8a32b9-e9c4-467c-99b7-bb2c7d451ef4",
+        "lk-2d407c59-aae6-40b5-adbd-b93b14f71524",
+        "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+          "inputSha256": "bb1b990f5e6afc18529a051e727ac3aa149a2d4d0b73a71f7a7949946eecdbef",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "Annex III 4.1.3 places the duty on the manufacturer at the time of placing on the market or first putting into service, and requires the measures to be taken at the place of use by the manufacturer where the machinery cannot be assembled on the manufacturer's premises; the record states neither.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add timing: at placing on the market or first putting into service; add condition: at the place of use where assembly at the manufacturer's premises is impossible.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e3e9852e8b16d78265f85ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.2.3 static/dynamic test coefficients"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.1 definitions of static and dynamic test"
+            },
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III Part B general principles 2-4: hazard-dependent application"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "bb1b990f5e6afc18529a051e727ac3aa149a2d4d0b73a71f7a7949946eecdbef",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Quote matches Annex III 4.1.3 second paragraph in the 27.07.2026 consolidation; M1/M2 amendments do not touch it."
+        },
+        {
+          "propositionId": "lk-2068c102-78e2-40c1-bc8f-b58d28b5dff2",
+          "inputSha256": "e34452fe411f138591cc6317249a91152ebb11a17a11205ac6a4b20a90cc81f6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7bd05e5c5d9f711d8c389e48",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1db84b8cd1d4d3f72a72c30d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 18 substantial modification is a separate rule"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "e34452fe411f138591cc6317249a91152ebb11a17a11205ac6a4b20a90cc81f6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant where a Belgian construction company imports or distributes machinery under its own name or modifies marketed products.",
+            "blind": true
+          },
+          "notes": "Art. 17 rendered accurately with both triggers; Art. 18 is distinct."
+        },
+        {
+          "propositionId": "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+          "inputSha256": "d8add5f93868a8162ce2efcff0995e7eb9036d88b0f841b2d00d0a28aeaa1a5f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-4023a7a952d2b92b682aefce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-470c156abe3e23768e77bd1b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex VI module A points 1-3"
+            },
+            {
+              "passageId": "p-974808e79cb20f74b05ec169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "d8add5f93868a8162ce2efcff0995e7eb9036d88b0f841b2d00d0a28aeaa1a5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex VI point 4.1 rendered accurately; point 5 lets the authorised representative fulfil it (not a material omission for the manufacturer duty)."
+        },
+        {
+          "propositionId": "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+          "inputSha256": "cba52951f25a00856a0289a9298529e240d480dc5f0b9bd3cd27d45e0099d753",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record combines the textile working-coefficient threshold (normally 7) with a separate design prohibition on knots, splices and joins (allowed only at the sling end or the closing of an endless sling) from Annex III 4.1.2.5(c).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) a threshold record for the textile working coefficient and (2) a prohibition record on knots, splices or joins except at the end of the sling or the closure of an endless sling.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "explanation": "Annex III point 6.1.1 states that the working coefficients of 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled; the record presents 7 as the normal value without that exception.",
+              "proposedCorrection": "Add exception: for machinery intended for lifting persons the coefficient must as a rule be doubled (Annex III 6.1.1).",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "4.1.2.5 concerns lifting accessories and their components; the actor text is generic.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the rule applies to textile ropes, slings and webbing as lifting accessories or their components (Annex III 4.1.2.5(c)).",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.2.5 heading and first paragraph"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.1(c) working coefficient definition"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "CONTEXT_ONLY",
+              "note": "6.1.1 doubling for lifting persons"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III Part B general principles 2-4: hazard-dependent application"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "cba52951f25a00856a0289a9298529e240d480dc5f0b9bd3cd27d45e0099d753",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "No duplicate ACTIVE Regulation record found for 4.1.2.5(c); lk-33d7b75e covers the Directive text (distinct instrument)."
+        },
+        {
+          "propositionId": "lk-25d71dab-67fb-4580-97ae-106ae7b2c25a",
+          "inputSha256": "18b235291436ea00f72a5f1d00e98e7f206f151a128c0b4c43e02f1197dde3f3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-099f6435f87df3156bc8e3cc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex IV Part A chapeau"
+            },
+            {
+              "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "18b235291436ea00f72a5f1d00e98e7f206f151a128c0b4c43e02f1197dde3f3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex IV Part A point (m) rendered accurately, both conditions (need to verify Annex III conformity and reasoned request) kept."
+        },
+        {
+          "propositionId": "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+          "inputSha256": "e2029b80b4e9e3084fcfa4751ff10a53e227063dace5d4f5918bccbbdbcc1763",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Annex III 1.2.4.3 exempts from the emergency-stop requirement machinery where such a device would not reduce the risk and hand-held or hand-guided portable machinery; the record could state that the latching rule applies to emergency stop devices fitted under 1.2.4.3.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation noting the two 1.2.4.3 exclusions from the duty to fit an emergency stop.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8c2baed394c540d0c3698fd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc53959bd4cf97f1a57c02f1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "1.2.4.3 first paragraph and exclusions"
+            },
+            {
+              "passageId": "p-c94b12455d63895e3c5dcb9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III Part B general principles 2-4: hazard-dependent application"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "e2029b80b4e9e3084fcfa4751ff10a53e227063dace5d4f5918bccbbdbcc1763",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Latching, no actuation without stop command and reset-does-not-restart rendered accurately as one design rule."
+        },
+        {
+          "propositionId": "lk-28406977-d743-40ca-9a5c-fc084f752ac5",
+          "inputSha256": "d1c694757470971b6d7d5aa022d31cb7187d3da4e64fa7fd914c1d51077e055d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9fb62bed67be6117885fb2c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "3.6.1 first paragraphs in Part 3 (mobility)"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III Part B general principles 2-4: hazard-dependent application"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "d1c694757470971b6d7d5aa022d31cb7187d3da4e64fa7fd914c1d51077e055d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 3.6.1 sentence rendered accurately; Part 3 scope (mobility hazards) matches the mobile-machinery actor."
+        },
+        {
+          "propositionId": "lk-2b8a32b9-e9c4-467c-99b7-bb2c7d451ef4",
+          "inputSha256": "b934e24bc7bdb331aa26a6d87f255b7d72f242dc5598a2c24c0b47ffd37f1ece",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-edb65e5d714e93ece1711b83",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-24c709e37d5afc75239b913d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9733704d0f33a86c6bef379",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "b934e24bc7bdb331aa26a6d87f255b7d72f242dc5598a2c24c0b47ffd37f1ece",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex VII point 7.3 rendered accurately; 7.4(b) review request is a separate rule."
+        },
+        {
+          "propositionId": "lk-2d407c59-aae6-40b5-adbd-b93b14f71524",
+          "inputSha256": "91131cb853e8654d900e4af4b76c55b8f4cad36b88a8f097198031223f2001f4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e3e9852e8b16d78265f85ec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III Part B general principles 2-4: hazard-dependent application"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "91131cb853e8654d900e4af4b76c55b8f4cad36b88a8f097198031223f2001f4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 4.1.2.6(d) rendered accurately with its functional exception."
+        },
+        {
+          "propositionId": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+          "inputSha256": "cef51374a814f81c40daa568e3d48f95d99035941706c8c0c16f4cc888dd9020",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record combines the metal rope working-coefficient threshold (normally 5) with a separate design prohibition that ropes may have a splice or loop only at their ends (Annex III 4.1.2.5(a)).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Split into (1) a threshold record for the working coefficient of metal rope and terminations and (2) a prohibition record limiting splices or loops to rope ends.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "explanation": "Annex III point 6.1.1 states that the working coefficients of 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled; the record gives 5 as the normal value without that exception.",
+              "proposedCorrection": "Add exception: for machinery intended for lifting persons the coefficient must as a rule be doubled (Annex III 6.1.1).",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "4.1.2.5(a) concerns lifting accessories and their components; the separate 4.1.2.4 rule for ropes on the machinery itself also states 5. The record should say which provision it states.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the record covers metal rope and terminations in lifting accessories (Annex III 4.1.2.5(a)), distinct from 4.1.2.4.",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.2.4 and 4.1.2.5 heading"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY",
+              "note": "4.1.1(c) working coefficient definition"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "CONTEXT_ONLY",
+              "note": "6.1.1 doubling for lifting persons"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex III Part B general principles 2-4: hazard-dependent application"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 54 application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "cef51374a814f81c40daa568e3d48f95d99035941706c8c0c16f4cc888dd9020",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product-design duty of machinery manufacturers (and of Belgian construction companies only where they act as manufacturer, e.g. Art. 17/18); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "No duplicate ACTIVE Regulation record found for 4.1.2.5(a)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.0
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.3
+        }
+      ],
+      "effort": {
+        "toolCalls": 40
+      },
+      "notes": "Read the archived Dutch consolidated text of Regulation (EU) 2023/1230 (27.07.2026, M1 2024/2748 and M2 2026/1744, corrigenda C1/C2) in full for the cited annex points, Annex III Part B general principles, Annex III 6.1.1 and Art. 52/54; amendments do not touch the cited provisions."
+    }
+  },
+  "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+  "createdAt": "2026-12-26T03:13:35Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
