@@ -1,0 +1,1023 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-702e7e9d-e00f-4f37-b083-64dffeae1ba9",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3212,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e715247c44854825a1c16f7f",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+      "startedAt": "2026-12-26T03:59:50Z",
+      "completedAt": "2026-12-26T04:17:34Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-9b409888-0722-412d-8f78-c080dd552bc7",
+        "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+        "lk-9ccf70fa-7de8-45e2-b36d-74af77c1b574",
+        "lk-9f4ab64e-f476-447d-abb7-2e5e70b2b705",
+        "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+        "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+        "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+        "lk-a495719f-b7e7-4af3-b1d3-68de8615a263",
+        "lk-a5bcc056-c1d5-4835-90e9-a148bd6a2654",
+        "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0, 0 errors; 10330 propositions, worktree at main 380015697522 with the five corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10330 records, 4747 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-289ae4fa-e977-4743-b9c4-806f945bf613 and validate.history fr-64dd98c1-adfd-4adf-b603-4751a73f6af6",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 5 records at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-e715247c44854825a1c16f7f, fence 3212 (scope improvement:lp-1bfce1baf7c74d697e611bd5), routed by improvement.plan fr-ecf1577d-e294-40c2-a2dc-2d1f5f15e09c. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and the earlier GPT-6.2 INITIAL_REVIEW results named in the plan. Both MAJOR findings (lk-9fbdb501 conditions) resolved; five records corrected, none split or merged. All GPT-6.2 NEEDS_HUMAN dispositions rest only on INFO industry-relevance remarks; these stay OPEN for a human decision and the five unchanged records keep NEEDS_HUMAN. No record in the package cites Machinery Directive 2006/42/EC, so the Directive end-of-application note did not apply. Twin noted: lk-9b486c27 (point 1.2.4.2) carried the same missing point 3.3.3 travel-function exception as lk-a4879ef2 and was corrected the same way.",
+      "items": [
+        {
+          "propositionId": "lk-9b409888-0722-412d-8f78-c080dd552bc7",
+          "inputSha256": "63115231403a3b3d72232a0ab2ca51235dc6bb0c67a7a26b235700361f61df8a",
+          "outputSha256": "63115231403a3b3d72232a0ab2ca51235dc6bb0c67a7a26b235700361f61df8a",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to classification of vehicle-mounted construction machinery and fleet procurement.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4d07a6a8c47cda6892dbfd0c",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "No change. The only open item is the GPT-6.2 industry-relevance remark behind the NEEDS_HUMAN disposition; it asks for a human decision and stays OPEN. The record already limits itself: 'Manufacturer duties are not automatically site employer duties. No executable rule.'"
+        },
+        {
+          "propositionId": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+          "inputSha256": "abda4f4c0aed0fac070d123fa4948cc30f3b9a3f1f22ef950152adec20aabc81",
+          "outputSha256": "adc3bd7fead3919380bfa6edb97cc5f7a006e76da16fc3df2e28dcf392b2d26e",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to equipment design and procurement, not permission to bypass safe isolation during maintenance.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fc53959bd4cf97f1a57c02f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-26: point 1.2.4.2 sits in point 1.2.4, so the same Annex III point 3.3.3 travel-function exception was added as for lk-a4879ef2 (no reviewer raised it here). The relevance remark stays OPEN for a human decision."
+        },
+        {
+          "propositionId": "lk-9ccf70fa-7de8-45e2-b36d-74af77c1b574",
+          "inputSha256": "1d57523428305ba59cea4c76037dc5c3b97c49c55f318136e1d7f8fccc51b29c",
+          "outputSha256": "1d57523428305ba59cea4c76037dc5c3b97c49c55f318136e1d7f8fccc51b29c",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Contextual across all industries; no standalone construction administration obligation.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fb3129196997b68653a6d98c",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "No change. The only open item is the GPT-6.2 industry-relevance remark behind the NEEDS_HUMAN disposition; it asks for a human decision and stays OPEN. The record already limits itself: 'Manufacturer duties are not automatically site employer duties. No executable rule.'"
+        },
+        {
+          "propositionId": "lk-9f4ab64e-f476-447d-abb7-2e5e70b2b705",
+          "inputSha256": "1f6f9cb3dcde3a384cbb4c9fc7c477d6309a4c76bd1238d23d77cd23f594a67b",
+          "outputSha256": "1f6f9cb3dcde3a384cbb4c9fc7c477d6309a4c76bd1238d23d77cd23f594a67b",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to lifting equipment specifications, installation planning and conformity verification.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f2] The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "No change. Open items are the MINOR atomicity remark (the two sentences of Annex III point 4.1.2.1 set one stability requirement and the verification means for it; not changed) and the GPT-6.2 industry-relevance remark behind the NEEDS_HUMAN disposition; it asks for a human decision and stays OPEN. The record already limits itself: 'Manufacturer duties are not automatically site employer duties. No executable rule.'"
+        },
+        {
+          "propositionId": "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+          "inputSha256": "4fd30d101892a90832862ae07ddb3d29cadb1f4ee359270df2b7919e8f2f32b2",
+          "outputSha256": "0b4a4b52c26e52cbd928b77d6fff85a2cd5a18b6a33c123b020e7b8eb01107ec",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 25 bis(1)-(3) (p-ea6e049386eec56992ca7ab2) makes art. 25 quater applicable only where the Commission adopted an implementing act under art. 28 of Regulation (EU) 2024/2747, only for machinery designated as crisis-relevant goods under art. 18(4) of that Regulation, and only during an internal market emergency mode activated under its art. 18. The record mentions only the implementing act; it omits the crisis-relevant designation and the activated emergency mode, so it reads as available outside an emergency.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add evidence from art. 25 bis(2) and (3) and state as conditions: product designated as crisis-relevant goods under art. 18(4) of Regulation (EU) 2024/2747, and an internal market emergency mode activated under art. 18 of that Regulation is in force.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 25 bis(1)-(3) (archived consolidated text, Chapter IV bis) makes Arts. 25 ter to 25 sexies applicable only where the Commission adopted an implementing act under Art. 28 of Regulation (EU) 2024/2747, only to products designated crisis-relevant goods under its Art. 18(4), and only during the internal market emergency mode activated under its Art. 18. Conditions now state all three, with new evidence e4, e5 and e6 quoting paras 1, 2 and 3, and e7 quoting the listing requirement of Art. 25 quater(1).",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "p-ea6e049386eec56992ca7ab2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f2] The authorisation covers placing on the market or putting into service on the territory of that Member State only (art. 25 quater(1), extendable under paras 2-4), and must end no later than the last day of the emergency mode (para 6(c), p-7f2386768b3b0e08a11cdd0e). The action does not say this.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State that the authorisation is for placing on the market or putting into service on that Member State's territory and is valid at most until the end of the emergency mode.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Action now states 'on that Member State's territory' (Art. 25 quater(1), e1) and the interim territorial validity of para. 4 (e8); timing states the para. 6(c) end-date rule (e9).",
+              "resolutionEvidence": [
+                "e1",
+                "e8",
+                "e9",
+                "p-c6eb612e62971498c4bd4cbf",
+                "p-7f2386768b3b0e08a11cdd0e"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "[Opus claude-w25-rev-a f3] Chapter IV bis was inserted by Regulation (EU) 2024/2748 (M1); its own application date is not archived. The limitation correctly leaves this open, but it should name the amending act.",
+              "resolution": "BOUNDED",
+              "missingSource": "Regulation (EU) 2024/2748 (not archived)",
+              "proposedCorrection": "Name Regulation (EU) 2024/2748 as the inserting act and keep its application date UNKNOWN until archived.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. The archived consolidated text marks Chapter IV bis as inserted by M1, Regulation (EU) 2024/2748 of 9 October 2024 (OJ L 2748, 8.11.2024). That Regulation is not archived, so the limitation now names it and keeps the application date of the inserted chapter UNKNOWN.",
+              "resolutionEvidence": [
+                "e4",
+                "p-ea6e049386eec56992ca7ab2"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-b f1] Article 25a(2) and (3) (25 bis) limit Article 25c to machinery designated as crisis-relevant goods under Article 18(4) of Regulation (EU) 2024/2747 and to the period of an activated internal market emergency mode; the record omits both conditions, so it reads as a standing Member State derogation whenever products are listed in an implementing act.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add conditions: (a) an implementing act under Art. 28 of Regulation (EU) 2024/2747 covers the machinery (Art. 25a(1)); (b) the products are designated crisis-relevant goods under Art. 18(4) of that Regulation (Art. 25a(2)); (c) the internal market emergency mode is activated (Art. 25a(3)); cite the Art. 25a passage as evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted; same correction as the parallel CONDITIONS finding: conditions (a) implementing act under Art. 28 of Regulation (EU) 2024/2747 listing the products (Art. 25 bis(1), Art. 25 quater(1)), (b) designation as crisis-relevant goods under its Art. 18(4) (Art. 25 bis(2)), (c) activated internal market emergency mode (Art. 25 bis(3)).",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "p-ea6e049386eec56992ca7ab2"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f2] Linked consequences in Art. 25c: the authorisation must end no later than the last day of the emergency mode (para. 6(c)), authorised products carry no CE marking and Art. 4 free movement does not apply (para. 7), and national validity is limited until a Union implementing act (para. 4).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Mention in limitations or link to separate records for Art. 25c(4), (6)(c) and (7).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Timing states Art. 25 quater(6)(c) (e9); action states the para. 4 interim territorial validity (e8); a new exception states the para. 7 derogation: no CE marking and Art. 4 not applicable (e10).",
+              "resolutionEvidence": [
+                "e8",
+                "e9",
+                "e10",
+                "p-c6eb612e62971498c4bd4cbf",
+                "p-7f2386768b3b0e08a11cdd0e"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Contextual to exceptional supply-chain approvals; no general construction-sector exemption.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f7",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f2] A Member State may, on a reasoned request, authorise placement or commissioning of specific products listed in the Article 25 bis(1) implementing act despite omitted normally required notified-body procedures, where all applicable Annex III requirements are demonstrated under the authorisation. The action does not explicitly identify the territorial scope of the initial national authorisation. Paragraphs 2 and 4 govern extension or recognition.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The action now names the territory of the authorising Member State (Art. 25 quater(1)) and the interim validity rule of para. 4; paras 2 and 4 on extension or recognition are reflected in the action text.",
+              "resolutionEvidence": [
+                "e1",
+                "e8",
+                "p-c6eb612e62971498c4bd4cbf"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ea6e049386eec56992ca7ab2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6eb612e62971498c4bd4cbf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7f2386768b3b0e08a11cdd0e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Regulation (EU) 2024/2747 and Regulation (EU) 2024/2748: not archived."
+          ],
+          "notes": "LR5 improvement 2026-12-26: conditions, action, timing, exception and limitations completed from Art. 25 bis(1)-(3) and Art. 25 quater(1), (4), (6)(c) and (7). The industry-relevance remark stays OPEN for a human decision."
+        },
+        {
+          "propositionId": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+          "inputSha256": "e89639beb05d8b697dbdcf7882e28cff66b8603f4af1235be6a9e7a41fd5bd1c",
+          "outputSha256": "33f4e41aae677b4106affe7d3da9ad32f5ef3ce0691135cd887a4bd712639898",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Annex IX point 8 (p-2fea25b6d33a34e80a7239de) lets the authorised representative fulfil the point 5 obligations on behalf and under the responsibility of the manufacturer, where the mandate specifies them. The actor omits this.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add that the authorised representative may fulfil this obligation on behalf of the manufacturer if specified in the mandate (Annex IX point 8).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex IX point 8 lets the authorised representative fulfil the manufacturer's obligations of points 3.1, 3.5, 5 and 6 on behalf and under the responsibility of the manufacturer where specified in the mandate; the actor now says so, with new evidence e2.",
+              "resolutionEvidence": [
+                "e2",
+                "p-2fea25b6d33a34e80a7239de"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to full quality assurance manufacturers and supplier document checks.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f2] The record combines distinguishable separately testable requirements.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5784f793e5a2863ad21b4ec6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2fea25b6d33a34e80a7239de",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-26: actor adds Annex IX point 8 (authorised representative). The atomicity remark stays OPEN: point 5.1 is one sentence setting one affixing act (CE marking with the notified body number); not changed. The relevance remark stays OPEN for a human decision."
+        },
+        {
+          "propositionId": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+          "inputSha256": "2592d9f385de0e5683d089ff8937b3ee93c274bade261314d68ed54ac1697098",
+          "outputSha256": "4401e21a09a394c9af19d7ce74889e9e66f34f20bb9d189e8d33d29515cc8169",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to machinery controls; do not extend to mobile travel functions without considering the special rule.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "The travel-function rule this remark refers to is now an explicit exception (Annex III point 3.3.3).",
+              "resolutionEvidence": [
+                "e2",
+                "p-eb2dacab1225dd1cdf18d9f5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f2] Stop commands take priority over start commands. The chapter 3.3.3 exception excludes point 1.2.4 for the travel function, which the broad proposition does not expressly distinguish.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Annex III point 3.3.3 ends: 'Punt 1.2.4 is niet van toepassing op de verplaatsingsfunctie.' Added as an exception with new evidence e2.",
+              "resolutionEvidence": [
+                "e2",
+                "p-eb2dacab1225dd1cdf18d9f5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fc53959bd4cf97f1a57c02f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-26: added the Annex III point 3.3.3 exception (point 1.2.4 does not apply to the travel function)."
+        },
+        {
+          "propositionId": "lk-a495719f-b7e7-4af3-b1d3-68de8615a263",
+          "inputSha256": "66341b6331187d310462e3e12838849fa9de69988c846c275b2254bcd6781ea9",
+          "outputSha256": "66341b6331187d310462e3e12838849fa9de69988c846c275b2254bcd6781ea9",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to dust and hazardous-substance extraction equipment procurement, without replacing employer exposure-control duties.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5dea659b491805e54a9bd5e6",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "No change. The only open item is the GPT-6.2 industry-relevance remark behind the NEEDS_HUMAN disposition; it asks for a human decision and stays OPEN. The record already limits itself: 'Manufacturer duties are not automatically site employer duties. No executable rule.'"
+        },
+        {
+          "propositionId": "lk-a5bcc056-c1d5-4835-90e9-a148bd6a2654",
+          "inputSha256": "7de1b70c04489ed5f3d6695020d5be88cd6d798663f6ced4634bcfa112ef3eeb",
+          "outputSha256": "7de1b70c04489ed5f3d6695020d5be88cd6d798663f6ced4634bcfa112ef3eeb",
+          "digestVersion": "2",
+          "disposition": "NEEDS_HUMAN",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to crane and mobile equipment procurement near overhead lines; does not replace site risk controls.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f9fb62bed67be6117885fb2c",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "No change. The only open item is the GPT-6.2 industry-relevance remark behind the NEEDS_HUMAN disposition; it asks for a human decision and stays OPEN. The record already limits itself: 'Manufacturer duties are not automatically site employer duties. No executable rule.'"
+        },
+        {
+          "propositionId": "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+          "inputSha256": "cd9a3b6776a46d4615c12d72e2fa232c445c8642eb377972d3fffc9436bf0478",
+          "outputSha256": "90526df088daece460fd13a39312907653675c0be918c08c07e24fd6450f1006",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Requirement sits in Annex III Part 4 (point 4.1.2.6(c)), which applies only to machinery or related products presenting lifting hazards; the actor text is generic.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Actor: manufacturer of machinery or related products presenting hazards due to lifting operations (Annex III point 4.1.2.6(c)).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Annex III Part 4 opens: machinery or related products presenting hazards due to lifting operations must meet the relevant requirements of that Part. Actor narrowed accordingly, with new evidence e2.",
+              "resolutionEvidence": [
+                "e2",
+                "p-f37b26ad2cd5044b3162bb03"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "RELEVANCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 INITIAL_REVIEW f1] Relevant to crane and hoist safety design and procurement.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [],
+          "notes": "LR5 improvement 2026-12-26: actor narrowed to the Annex III Part 4 scope. The relevance remark stays OPEN for a human decision."
+        }
+      ]
+    },
+    "propositions": {
+      "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+        "kind": "obligation",
+        "title": "Monitored operational stop with power maintained",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fc53959bd4cf97f1a57c02f1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien om operationele redenen een stopopdracht moet worden gegeven die de energievoorziening van de aandrijvingen niet onderbreekt, moet de stoptoestand worden bewaakt en gehandhaafd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Punt 1.2.4 is niet van toepassing op de verplaatsingsfunctie."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Monitor and maintain stopped state when operational reasons require a stop command without interrupting drive energy supply.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Operational need for stop with drive energy maintained.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Point 1.2.4 (stopping) does not apply to the travel function of machinery (Annex III point 3.3.3).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the Annex III point 3.3.3 exception: point 1.2.4, which contains this requirement, does not apply to the travel function; point 3.3.3 sets separate slowing-down, stopping, braking and parking requirements for self-propelled machinery."
+        ],
+        "review": null
+      },
+      "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+        "kind": "exception",
+        "title": "Crisis machinery: national exceptional authorisation",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 25 kan een lidstaat op grond van een naar behoren gemotiveerd verzoek van een marktdeelnemer toestemming verlenen voor het in de handel brengen of het in bedrijf stellen op het grondgebied van die lidstaat"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "waarvoor de in artikel 25 bedoelde conformiteitsbeoordelingsprocedures die de betrokkenheid van een aangemelde instantie vereisen, niet zijn uitgevoerd"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aan alle toepasselijke essenti\u00eble gezondheids- en veiligheidseisen van bijlage III is voldaan"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ea6e049386eec56992ca7ab2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 25 ter tot en met 25 sexies van deze verordening zijn alleen van toepassing indien de Commissie op grond van artikel 28 van Verordening (EU) 2024/2747 een uitvoeringshandeling met betrekking tot onder deze verordening vallende machines en verwante producten heeft vastgesteld."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ea6e049386eec56992ca7ab2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 25 ter tot en met 25 sexies van deze verordening zijn alleen van toepassing op machines en verwante producten die op grond van artikel 18, lid 4, van Verordening (EU) 2024/2747 als crisisrelevante goederen zijn aangemerkt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ea6e049386eec56992ca7ab2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 25 ter tot en met 25 sexies van deze verordening zijn alleen van toepassing tijdens de noodfase voor de interne markt die overeenkomstig artikel 18 van Verordening (EU) 2024/2747 is geactiveerd."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "van specifieke machines of verwante producten die zijn opgenomen in de in artikel 25 bis, lid 1, bedoelde uitvoeringshandeling"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zolang een in lid 2 of lid 3 bedoelde uitvoeringshandeling niet is vastgesteld, is de door een bevoegde nationale autoriteit in \u00e9\u00e9n lidstaat verleende vergunning alleen geldig op het grondgebied van die lidstaat en op het grondgebied van alle andere lidstaten waarvan de bevoegde nationale autoriteiten de geldigheid van die vergunning hebben erkend v\u00f3\u00f3r de vaststelling van een dergelijke uitvoeringshandeling."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-7f2386768b3b0e08a11cdd0e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een einddatum van de geldigheid van de vergunning, die niet later mag vallen dan de laatste dag van de periode waarvoor de noodfase voor de interne markt is geactiveerd overeenkomstig artikel 18 van Verordening (EU) 2024/2747;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-7f2386768b3b0e08a11cdd0e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van de artikelen 4, 23 en 24 worden machines of verwante producten waarvoor overeenkomstig lid 1 van dit artikel een vergunning is verleend, niet voorzien van de CE-markering en is artikel 4 daarop niet van toepassing."
+          }
+        ],
+        "actor": {
+          "text": "Member State receiving a duly reasoned economic operator request.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "May authorise, on that Member State's territory, the placing on the market or putting into service of specific machinery or related products listed in the Article 25 bis(1) implementing act for which the Article 25 conformity assessment procedures requiring a notified body have not been carried out, where compliance with all applicable essential health and safety requirements of Annex III has been demonstrated in accordance with the procedures referred to in the authorisation. Until a Union implementing act under Art. 25 quater(2) or (3) is adopted, the authorisation is valid only on that Member State's territory and on the territory of Member States whose competent authorities recognised it (Art. 25 quater(4)).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The Commission has adopted an implementing act under Article 28 of Regulation (EU) 2024/2747 concerning machinery and related products covered by Regulation (EU) 2023/1230, and the specific products are listed in that implementing act (Art. 25 bis(1); Art. 25 quater(1)).",
+            "evidenceIds": [
+              "e4",
+              "e7"
+            ]
+          },
+          {
+            "text": "The machinery or related products are designated as crisis-relevant goods under Article 18(4) of Regulation (EU) 2024/2747 (Art. 25 bis(2)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Only during the internal market emergency mode activated under Article 18 of Regulation (EU) 2024/2747 (Art. 25 bis(3)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "A duly reasoned request from an economic operator, and demonstration that all applicable essential health and safety requirements of Annex III are met in accordance with the procedures referred to in the authorisation (Art. 25 quater(1)).",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "In derogation from Articles 4, 23 and 24, machinery or related products authorised under Art. 25 quater(1) do not carry the CE marking and Article 4 does not apply to them (Art. 25 quater(7)).",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Each authorisation states an end date of validity, no later than the last day of the period for which the internal market emergency mode is activated under Article 18 of Regulation (EU) 2024/2747 (Art. 25 quater(6)(c)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from selected archived passages of P1-006; not exhaustive. Empty exceptions does not establish that none exist. Verify surrounding provisions, scope, role, applicable version and Belgian implementation before use.",
+          "Regulation (EU) 2023/1230 generally applies from 20 January 2027; exceptions, including crisis amendments and their effective dates, require separate verification. Do not equate manufacturer requirements with ordinary site employer duties.",
+          "LR5 improvement 2026-12-26: conditions now state all three Art. 25 bis(1)-(3) prerequisites (implementing act under Art. 28 of Regulation (EU) 2024/2747, designation as crisis-relevant goods under its Art. 18(4), activated internal market emergency mode under its Art. 18); action states the territorial scope of Art. 25 quater(1); timing states the end-date rule of Art. 25 quater(6)(c). Action also states the interim territorial validity of Art. 25 quater(4); exceptions state the CE-marking derogation of Art. 25 quater(7). Chapter IV bis was inserted by Regulation (EU) 2024/2748 (marked M1 in the archived consolidated text); neither Regulation (EU) 2024/2748 nor Regulation (EU) 2024/2747 is archived, so the application date of the inserted chapter and whether any implementing act, designation or emergency mode exists remain UNKNOWN."
+        ],
+        "review": null
+      },
+      "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+        "kind": "obligation",
+        "title": "Regulation: Module H CE marking and notified body identification",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-5784f793e5a2863ad21b4ec6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.1. De fabrikant moet overeenkomstig deze verordening de vereiste CE-markering en, onder verantwoordelijkheid van de in punt 3.1 bedoelde aangemelde instantie, het identificatienummer van die instantie aanbrengen op elk afzonderlijk product dat aan de toepasselijke eisen van deze verordening voldoet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-2fea25b6d33a34e80a7239de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in punten 3.1, 3.5, 5 en 6 vervatte verplichtingen van de fabrikant kunnen namens en onder de verantwoordelijkheid van de fabrikant worden vervuld door de gemachtigde van de fabrikant, op voorwaarde dat zij in het mandaat gespecificeerd zijn."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision; the manufacturer's authorised representative may fulfil this obligation on behalf and under the responsibility of the manufacturer where specified in the mandate (Annex IX point 8).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Affix required CE marking and, under responsibility of notified body referred to in point 3.1, its identification number to each individual product satisfying applicable Regulation requirements.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Full quality assurance module H; product satisfies applicable requirements.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: actor now records that Annex IX point 8 allows the authorised representative to fulfil the point 5 obligations on behalf and under the responsibility of the manufacturer where the mandate specifies them."
+        ],
+        "review": null
+      },
+      "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+        "kind": "obligation",
+        "title": "Stop command priority",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fc53959bd4cf97f1a57c02f1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De stopopdracht aan de machine of het verwante product moet voorrang hebben op startopdrachten."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Punt 1.2.4 is niet van toepassing op de verplaatsingsfunctie."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer designing machinery controls",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Ensure stop commands take priority over start commands.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Point 1.2.4 (stopping) does not apply to the travel function of machinery (Annex III point 3.3.3).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the Annex III point 3.3.3 exception: point 1.2.4, which contains this requirement, does not apply to the travel function; point 3.3.3 sets separate slowing-down, stopping, braking and parking requirements for self-propelled machinery."
+        ],
+        "review": null
+      },
+      "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+        "kind": "obligation",
+        "title": "Regulation: prevention of lifting load deviation and unexpected free fall",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-b3ad709470042de5f5b142d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten moeten zo zijn ontworpen en gebouwd dat de lasten niet op gevaarlijke wijze uit hun baan of onverwachts in een vrije val kunnen geraken, zelfs niet wanneer de krachtbron geheel of gedeeltelijk uitvalt of wanneer de bediener ophoudt de machine te bedienen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f37b26ad2cd5044b3162bb03",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines of verwante producten waaraan risico\u2019s in verband met hijs- of hefverrichtingen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products presenting hazards due to lifting operations (Annex III Part 4).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Design and build machinery so loads cannot dangerously leave their path or unexpectedly free-fall, even during total or partial power failure or when the operator ceases operating the machinery.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: actor narrowed to machinery or related products presenting hazards due to lifting operations, the scope of Annex III Part 4 in which this requirement sits."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "createdAt": "2026-12-26T04:17:50Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
