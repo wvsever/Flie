@@ -18,12 +18,15 @@ const COLUMN = {
   'quotation-question': 'revision_id',
   'contract-renewal': 'contract_id',
   'late-claim': 'invoice_id',
+  'access-notice': 'notice_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
 const FACTS: Readonly<Record<LetterKind, string>> = {
   'street-invitation': `SELECT s.state <> 'active' AS closed, ${NO_INVOICE}
     FROM worksites s WHERE s.id = ?`,
+  'access-notice': `SELECT s.state <> 'active' AS closed, ${NO_INVOICE}
+    FROM site_access_notices n JOIN worksites s ON s.id = n.worksite_id WHERE n.id = ?`,
   'after-sales': `SELECT 0 AS closed, ${NO_INVOICE} FROM after_sales_files f WHERE f.id = ?`,
   'payment-reminder': `SELECT 0 AS closed,
       EXISTS (SELECT 1 FROM invoice_collections c
@@ -50,12 +53,14 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM invoices i WHERE i.id = ?1 AND i.kind = 'invoice' AND i.state = 'issued'`,
 };
 
-/** The project of an invoice or a quotation version; only those have one customer. */
+/** The project of an invoice, a quotation version or a site's notice; only those have one customer. */
 const PROJECT: Partial<Readonly<Record<LetterKind, string>>> = {
   'payment-reminder': 'SELECT project_id FROM invoices WHERE id = ?1',
   'late-claim': 'SELECT project_id FROM invoices WHERE id = ?1',
   'quotation-question': `SELECT q.project_id FROM quotations q
     JOIN quotation_revisions r ON r.quotation_id = q.id WHERE r.id = ?1`,
+  'access-notice': `SELECT s.project_id FROM site_access_notices n
+    JOIN worksites s ON s.id = n.worksite_id WHERE n.id = ?1`,
 };
 
 interface Row {
@@ -66,6 +71,7 @@ interface Row {
   invoice_id: string | null;
   revision_id: string | null;
   contract_id: string | null;
+  notice_id: string | null;
   recipient: string;
   subject: string;
   body: string;
@@ -141,8 +147,10 @@ export class D1LetterMailStore implements LetterMailStore {
               LEFT JOIN invoices i ON i.id = m.invoice_id
               LEFT JOIN quotation_revisions v ON v.id = m.revision_id
               LEFT JOIN quotations q ON q.id = v.quotation_id
+              LEFT JOIN site_access_notices n ON n.id = m.notice_id
+              LEFT JOIN worksites s ON s.id = n.worksite_id
             WHERE m.state = 'sent'
-              AND COALESCE(i.project_id, q.project_id) = (SELECT project_id FROM project)
+              AND COALESCE(i.project_id, q.project_id, s.project_id) = (SELECT project_id FROM project)
             ORDER BY m.created_at DESC LIMIT 1),
            (SELECT CASE WHEN count(DISTINCT c.id) = 1 THEN min(c.email) END
             FROM customer_project_access a JOIN customers c ON c.id = a.customer_id

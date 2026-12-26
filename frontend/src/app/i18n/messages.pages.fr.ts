@@ -1952,7 +1952,7 @@ export const pagesFr: PageMessages = {
     'Vos droits : vous pouvez demander à voir les photos de votre habitation, vous y opposer ou en demander la suppression. Vous pouvez introduire une plainte auprès de l’Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles.',
   'siteCondition.accessTitle': 'Accès par le terrain d’un voisin',
   'siteCondition.accessHint':
-    'Un voisin doit tolérer l’accès nécessaire à des travaux de construction ou de réparation, après notification préalable, sauf motifs légitimes de refus ; le dommage est indemnisé (Code civil, art. 3.67, § 2). Ce droit est celui du propriétaire voisin : c’est donc votre client qui signe la notification. L’article ne fixe ni forme ni nombre de jours. Flie n’envoie rien.',
+    'Un voisin doit tolérer l’accès nécessaire à des travaux de construction ou de réparation, après notification préalable, sauf motifs légitimes de refus ; le dommage est indemnisé (Code civil, art. 3.67, § 2). Ce droit est celui du propriétaire voisin : c’est donc votre client qui signe la notification. L’article ne fixe ni forme ni nombre de jours. Flie n’envoie rien au voisin.',
   'siteCondition.accessNew': 'Nouvelle notification',
   'siteCondition.accessNotice': 'Notification d’accès à votre terrain',
   'siteCondition.confirmAccess': 'Retirer la notification pour {address} ?',
@@ -1973,6 +1973,12 @@ export const pagesFr: PageMessages = {
   'siteCondition.access.refused': 'Refus',
   'siteCondition.access.notSent': 'pas encore envoyée',
   'siteCondition.access.sent': 'envoyée le {date}, pas encore de réponse',
+  'siteCondition.mail.label': 'L’envoyer par e-mail à votre client',
+  'siteCondition.mail.subject': 'Notification pour votre voisin : {site}',
+  'siteCondition.mail.intro':
+    'Vous trouverez ci-dessous la notification pour votre voisin au sujet de l’accès à son terrain pour les travaux. Le droit de le demander est le vôtre, en tant que propriétaire. Complétez-la donc avec votre nom et votre adresse, signez-la et transmettez-la vous-même à votre voisin, avant le début des travaux. Dites à {company} quand vous l’avez envoyée et quelle est la réponse.',
+  'siteCondition.mail.from': 'De : [votre nom et votre adresse]',
+  'siteCondition.mail.sign': '[Date et votre signature]',
   'siteCondition.letter.from': 'De : ………………………………………… (propriétaire)',
   'siteCondition.letter.owner': 'Adresse : …………………………………………',
   'siteCondition.letter.to': 'Au propriétaire et à l’occupant de : {address}',
@@ -13495,7 +13501,7 @@ export const pagesFr: PageMessages = {
   'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
   'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
   'choices.letterMails.what':
-    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures et les invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
   'choices.letterMails.law':
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',

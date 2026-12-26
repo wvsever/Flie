@@ -41,4 +41,4 @@ A link from **Today**; blurring faces or number plates; sending the invitation o
 
 ## Amendment: by e-mail (24 December 2026)
 
-An administrator can e-mail the invitation from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)).
+An administrator can e-mail the invitation from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)). Since 26 December 2026 the notice of access can be e-mailed to the client too, who signs and sends it.

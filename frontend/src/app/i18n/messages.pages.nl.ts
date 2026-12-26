@@ -1934,7 +1934,7 @@ export const pagesNl: PageMessages = {
     'Uw rechten: u kunt vragen de foto’s van uw woning te zien, bezwaar maken of vragen ze te verwijderen. U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
   'siteCondition.accessTitle': 'Toegang over het terrein van een buur',
   'siteCondition.accessHint':
-    'Een buur moet toegang dulden als die nodig is voor bouw- of herstellingswerken, na voorafgaande kennisgeving, tenzij er rechtmatige redenen zijn om te weigeren; schade wordt vergoed (Burgerlijk Wetboek, art. 3.67, § 2). Het recht is dat van de naburige eigenaar, dus uw klant tekent de kennisgeving. Het artikel geeft geen vorm of aantal dagen. Flie verstuurt niets.',
+    'Een buur moet toegang dulden als die nodig is voor bouw- of herstellingswerken, na voorafgaande kennisgeving, tenzij er rechtmatige redenen zijn om te weigeren; schade wordt vergoed (Burgerlijk Wetboek, art. 3.67, § 2). Het recht is dat van de naburige eigenaar, dus uw klant tekent de kennisgeving. Het artikel geeft geen vorm of aantal dagen. Flie verstuurt niets naar de buur.',
   'siteCondition.accessNew': 'Nieuwe kennisgeving',
   'siteCondition.accessNotice': 'Kennisgeving van toegang tot uw terrein',
   'siteCondition.confirmAccess': 'De kennisgeving voor {address} verwijderen?',
@@ -1955,6 +1955,12 @@ export const pagesNl: PageMessages = {
   'siteCondition.access.refused': 'Geweigerd',
   'siteCondition.access.notSent': 'nog niet verstuurd',
   'siteCondition.access.sent': 'verstuurd op {date}, nog geen antwoord',
+  'siteCondition.mail.label': 'Naar uw klant mailen',
+  'siteCondition.mail.subject': 'Kennisgeving voor uw buur: {site}',
+  'siteCondition.mail.intro':
+    'Hieronder staat de kennisgeving voor uw buur over de toegang tot zijn of haar terrein voor de werken. Het recht om die te vragen is van u als eigenaar. Vul dus uw naam en adres in, teken en bezorg ze zelf aan uw buur, vóór de werken beginnen. Laat {company} weten wanneer u ze verstuurd hebt en wat het antwoord is.',
+  'siteCondition.mail.from': 'Van: [uw naam en adres]',
+  'siteCondition.mail.sign': '[Datum en uw handtekening]',
   'siteCondition.letter.from': 'Van: ………………………………………… (eigenaar)',
   'siteCondition.letter.owner': 'Adres: …………………………………………',
   'siteCondition.letter.to': 'Aan de eigenaar en bewoner van: {address}',
@@ -13359,7 +13365,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',
