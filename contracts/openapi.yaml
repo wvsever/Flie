@@ -3487,8 +3487,19 @@ paths:
                     firstSiteDays,
                     siteFirstDays,
                     profiles,
+                    diisocyanateProducts,
                   ]
                 properties:
+                  diisocyanateProducts:
+                    type: array
+                    description: >-
+                      Products in use on active sites that somebody marked as containing diisocyanates (BC49, ADR 0114).
+                    items:
+                      type: object
+                      required: [worksiteId, name]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        name: { type: string }
                   profiles: { type: array, items: { $ref: '#/components/schemas/SafetyProfile' } }
                   qualifications:
                     { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }

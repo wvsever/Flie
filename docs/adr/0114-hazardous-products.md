@@ -20,8 +20,10 @@ Status: accepted by the agent on 24 December 2026 under [D-5976a360-08f0-45f3-8a
 
 Files count towards the storage limit of photos. A replaced or removed sheet is deleted at once, so Flie is not an archive of old versions.
 
-Unknown, and for a specialist: whether the ten years of REACH art. 36 bind a contractor who only uses products, whether access on a phone is enough without signal, and which level fits which task. Not built: reading a sheet's contents and a training note on the Plan page itself. The Overview and the weekly e-mail remind of both lists ([ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections)). The Dutch and French texts need a native speaker's review.
+Unknown, and for a specialist: whether the ten years of REACH art. 36 bind a contractor who only uses products, whether access on a phone is enough without signal, and which level fits which task. Not built: reading a sheet's contents. The Overview and the weekly e-mail remind of both lists ([ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections)). The Dutch and French texts need a native speaker's review.
 
 *24 December 2026:* where workers see the sheets, their phone keeps the files of today's sites ([ADR 0175](0175-site-records-without-a-signal.md)).
 
 *26 December 2026:* the same choice shows a driver the sheets of what is recorded on board of the van they hold that day ([ADR 0140](0140-vehicle-loads.md#amendment-for-the-driver-of-the-van-26-december-2026)).
+
+*26 December 2026, the Plan page:* administrators see the same question for the whole week, once per worker and site with the planned days it covers, so that a training can be arranged in time. It is a card of its own, beside what the company requires on its sites, and appears only where a product marked "yes" is in use. `GET /safety` gives the names of those products per active site; a product of an accepted work order is left out. It says that Flie does not know who handles the product, and blocks nothing. No migration and no new personal data. Evidence: [EV-909a5346-52cb-49cb-b16b-ee2942488948](../evidence/ev-909a5346-52cb-49cb-b16b-ee2942488948.md).

@@ -33,6 +33,11 @@ export interface SiteRequirements {
   readonly version: number;
 }
 
+export interface SiteProductName {
+  readonly worksiteId: string;
+  readonly name: string;
+}
+
 /** A site's recorded answer; a site without one is unknown and is not listed. */
 export interface SiteTemporaryMobile {
   readonly worksiteId: string;
@@ -118,6 +123,8 @@ export interface SafetyStore {
   ): Promise<boolean>;
   /** The answers recorded for active sites. */
   listTemporaryMobile(): Promise<SiteTemporaryMobile[]>;
+  /** The products in use on active sites that a person marked as containing diisocyanates (BC49). */
+  listDiisocyanateProducts(): Promise<SiteProductName[]>;
   getTemporaryMobile(worksiteId: string): Promise<TemporaryMobile>;
   /** Writes and audits only a change; 'unknown' removes the answer. */
   setTemporaryMobile(
@@ -185,17 +192,19 @@ export async function readSafety(
     readonly firstSiteDays: FirstSiteDay[];
     readonly siteFirstDays: SiteFirstDay[];
     readonly profiles: SafetyProfile[];
+    readonly diisocyanateProducts: SiteProductName[];
   }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const [qualifications, requirements, temporaryMobile, siteFirstDays, profiles] =
+  const [qualifications, requirements, temporaryMobile, siteFirstDays, profiles, products] =
     await Promise.all([
       deps.safety.list(),
       deps.safety.listRequirements(),
       deps.safety.listTemporaryMobile(),
       deps.safety.firstSiteDays(null),
       deps.safety.listProfiles(),
+      deps.safety.listDiisocyanateProducts(),
     ]);
   const firstSiteDays = firstDayPerWorker(siteFirstDays);
   return ok({
@@ -205,6 +214,7 @@ export async function readSafety(
     firstSiteDays,
     siteFirstDays,
     profiles,
+    diisocyanateProducts: products,
   });
 }
 

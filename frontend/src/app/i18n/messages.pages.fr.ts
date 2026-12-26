@@ -5549,6 +5549,11 @@ export const pagesFr: PageMessages = {
   'planSafety.item': '{name} à {site} le {date}',
   'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
   'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
+  'planTraining.title': 'Formation pour mousses PU et colles',
+  'planTraining.hint':
+    'Ces travailleurs sont planifiés là où un produit contenant des diisocyanates est utilisé, sans formation notée valable ces jours-là. Flie ne sait pas qui manipulera le produit. Une remarque ne bloque jamais le planning. Lecture par une IA ; aucun juriste ne l’a vérifiée.',
+  'planTraining.text':
+    '{products} : qui l’utilise ou dirige ce travail doit d’abord suivre la formation sur les diisocyanates.',
   'planLending.title': "Vos travailleurs sur le projet d'une autre entreprise",
   'planLending.question': "{name} est-il mis à disposition d'une autre entreprise ?",
   'planLending.item':

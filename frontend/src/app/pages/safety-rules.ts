@@ -480,3 +480,55 @@ export function planWarnings(
   }
   return [...warnings.values()];
 }
+
+/** A worker planned where a product with diisocyanates is in use, without the training that day. */
+export interface TrainingNote {
+  readonly key: string;
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly worksiteLabel: string;
+  readonly from: string;
+  readonly to: string;
+  readonly days: number;
+  readonly products: string;
+}
+
+/**
+ * BC49, ADR 0114: the ready-to-start check's note for the whole week, once per worker and site with
+ * the planned days it covers. Nobody recorded who handles the product, so it is a question only.
+ */
+export function trainingNotes(
+  shifts: readonly PlannedVisit[],
+  safety: Pick<SafetyAnswer, 'qualifications' | 'diisocyanateProducts'>,
+): TrainingNote[] {
+  const products = new Map<string, string[]>();
+  for (const { worksiteId, name } of safety.diisocyanateProducts ?? [])
+    products.set(worksiteId, [...(products.get(worksiteId) ?? []), name]);
+  const notes = new Map<string, TrainingNote>();
+  for (const shift of [...shifts].sort((a, b) => a.date.localeCompare(b.date))) {
+    const names = products.get(shift.worksiteId);
+    if (names === undefined) continue;
+    const trained = safety.qualifications.some(
+      (record) =>
+        record.workerId === shift.workerId &&
+        record.kind === 'diisocyanate-training' &&
+        covers(record, shift.date),
+    );
+    if (trained) continue;
+    const key = `${shift.workerId}/${shift.worksiteId}`;
+    const before = notes.get(key);
+    // A second shift on the same day adds no day.
+    if (before?.to === shift.date) continue;
+    notes.set(key, {
+      key,
+      workerId: shift.workerId,
+      workerName: shift.workerName,
+      worksiteLabel: shift.worksiteLabel,
+      from: before?.from ?? shift.date,
+      to: shift.date,
+      days: (before?.days ?? 0) + 1,
+      products: names.join(', '),
+    });
+  }
+  return [...notes.values()];
+}

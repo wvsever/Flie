@@ -5405,6 +5405,11 @@ export const pagesEn = {
   'planSafety.item': '{name} at {site} on {date}',
   'planSafety.itemDays': '{name} at {site}: {days} planned days, {from} to {to}',
   'planSafety.open': 'Record it for {name} in the dossier',
+  'planTraining.title': 'Training for PU foams and glues',
+  'planTraining.hint':
+    'These workers are planned where a product with diisocyanates is in use, and no training valid on those days is recorded. Flie does not know who will handle the product. A note never blocks the plan. An AI reading; no lawyer checked it.',
+  'planTraining.text':
+    '{products}: whoever works with it or supervises that work needs the diisocyanate training first.',
   'planLending.title': "Own workers on another company's project",
   'planLending.question': 'Is {name} lent to another company?',
   'planLending.item':

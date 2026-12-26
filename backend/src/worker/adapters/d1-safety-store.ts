@@ -3,6 +3,7 @@ import type {
   SafetyStore,
   SiteFirstDay,
   SiteRequirements,
+  SiteProductName,
   SiteTemporaryMobile,
 } from '../../application/safety';
 import { localDateIn } from '../../domain/dates';
@@ -276,6 +277,20 @@ export class D1SafetyStore implements SafetyStore {
       )
       .all<{ worksite_id: string; answer: 'yes' | 'no' }>();
     return rows.results.map((r) => ({ worksiteId: r.worksite_id, answer: r.answer }));
+  }
+
+  async listDiisocyanateProducts(): Promise<SiteProductName[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT l.worksite_id AS worksiteId, p.name FROM hazardous_product_sites l
+         JOIN hazardous_products p ON p.id = l.product_id AND p.diisocyanates = 'yes'
+         JOIN worksites s ON s.id = l.worksite_id AND s.state = 'active'
+         LEFT JOIN work_orders o ON o.id = l.work_order_id
+         WHERE o.id IS NULL OR o.state <> 'accepted'
+         ORDER BY l.worksite_id, p.name COLLATE NOCASE, p.id LIMIT 5000`,
+      )
+      .all<SiteProductName>();
+    return results;
   }
 
   async getTemporaryMobile(worksiteId: string): Promise<TemporaryMobile> {

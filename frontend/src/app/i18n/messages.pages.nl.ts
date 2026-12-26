@@ -5503,6 +5503,11 @@ export const pagesNl: PageMessages = {
   'planSafety.item': '{name} op {site} op {date}',
   'planSafety.itemDays': '{name} op {site}: {days} geplande dagen, van {from} tot {to}',
   'planSafety.open': 'Vul het in voor {name} in het dossier',
+  'planTraining.title': 'Opleiding voor PU-schuim en lijm',
+  'planTraining.hint':
+    'Deze medewerkers staan gepland waar een product met diisocyanaten in gebruik is, en er is geen opleiding genoteerd die op die dagen geldt. Flie weet niet wie het product zal gebruiken. Een opmerking blokkeert de planning nooit. Gelezen door AI; geen jurist keek dit na.',
+  'planTraining.text':
+    '{products}: wie ermee werkt of dat werk leidt, heeft eerst de opleiding over diisocyanaten nodig.',
   'planLending.title': 'Eigen werknemers op het project van een ander bedrijf',
   'planLending.question': 'Wordt {name} ter beschikking gesteld van een ander bedrijf?',
   'planLending.item':
