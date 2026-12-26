@@ -46,7 +46,18 @@ export class D1TravelDayStore implements TravelDayStore {
     return row === null ? null : toDay(row);
   }
 
-  async year(year: number): Promise<WorkerYear[]> {
+  async of(workerId: string, from: string): Promise<TravelDay[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM travel_days WHERE worker_id = ? AND travel_date >= ?
+         ORDER BY travel_date DESC, role LIMIT 500`,
+      )
+      .bind(workerId, from)
+      .all<Row>();
+    return rows.results.map(toDay);
+  }
+
+  async year(year: number, workerId?: string): Promise<WorkerYear[]> {
     const rows = await this.db
       .prepare(
         `SELECT worker_id, SUM(CASE WHEN total >= ?2 THEN total ELSE staff END) AS tenths
@@ -55,12 +66,13 @@ export class D1TravelDayStore implements TravelDayStore {
              SUM(CASE WHEN role = 'driver-staff' THEN kilometre_tenths ELSE 0 END) AS staff
            FROM travel_days
            WHERE travel_date BETWEEN ?1 || '-01-01' AND ?1 || '-12-31' AND role <> 'bicycle'
+             AND (?3 IS NULL OR worker_id = ?3)
            GROUP BY worker_id, travel_date
          )
          GROUP BY worker_id HAVING tenths > 0
          ORDER BY tenths DESC, worker_id`,
       )
-      .bind(String(year), ALLOWANCE_FROM_KM * 10)
+      .bind(String(year), ALLOWANCE_FROM_KM * 10, workerId ?? null)
       .all<{ worker_id: string; tenths: number }>();
     return rows.results.map((r) => ({ workerId: r.worker_id, kilometres: r.tenths / 10 }));
   }

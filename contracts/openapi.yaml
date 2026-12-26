@@ -7127,6 +7127,56 @@ paths:
                         quantity: { type: integer }
                         givenOn: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
+  /me/travel:
+    get:
+      operationId: getMyTravel
+      summary: The signed-in member's own daily travel of this month and last month (BC35, ADR 0077).
+      description: >-
+        What the office recorded, last day first. While the company choice workerOwnTravel is off, or without a worker
+        record, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The member's own days, without an address or amount.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, days, year]
+                properties:
+                  enabled: { type: boolean }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, role, kilometres]
+                      properties:
+                        date: { type: string, format: date }
+                        role:
+                          type: string
+                          enum:
+                            [
+                              train,
+                              own,
+                              passenger,
+                              driver-alone,
+                              driver-staff,
+                              driver-other,
+                              bicycle,
+                            ]
+                        kilometres: { type: number }
+                  year:
+                    description: >-
+                      This year's kilometres towards the mobility day, counted as GET /payroll/travel-year does; null
+                      while the company choice mobilityCount is off.
+                    oneOf:
+                      - type: 'null'
+                      - type: object
+                        required: [year, kilometres, thresholdKilometres]
+                        properties:
+                          year: { type: integer }
+                          kilometres: { type: number }
+                          thresholdKilometres: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/weather-return:
     get:
       operationId: getMyWeatherReturn
@@ -16515,6 +16565,7 @@ paths:
                 workerProductSheets: { type: boolean }
                 workerServiceJobs: { type: boolean }
                 workerOwnItems: { type: boolean }
+                workerOwnTravel: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -24065,6 +24116,7 @@ components:
           workerProductSheets,
           workerServiceJobs,
           workerOwnItems,
+          workerOwnTravel,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -24226,6 +24278,11 @@ components:
           description: >-
             Workers read what the company handed to them and is not back (BC72, ADR 0138); GET /me/worker-items lists
             it only while this and workerItems are both on.
+        workerOwnTravel:
+          type: boolean
+          description: >-
+            Workers read the daily travel the office recorded for them (BC35, ADR 0077); GET /me/travel lists it only
+            while this is on.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]

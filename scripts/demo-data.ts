@@ -3077,6 +3077,8 @@ async function companyChoices(): Promise<{
     workerServiceJobs: true,
     // And workers read what the company handed to them (BC72).
     workerOwnItems: true,
+    // And their daily travel, as the office recorded it (BC35).
+    workerOwnTravel: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
