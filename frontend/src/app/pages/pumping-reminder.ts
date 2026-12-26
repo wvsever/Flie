@@ -61,18 +61,21 @@ export class PumpingReminder implements OnInit {
   }
 
   ngOnInit(): void {
-    this.api.get<{ today: string; jobs: readonly RunningJob[] }>('/running-pumps').then(
-      ({ today, jobs }) => {
-        this.open.set(
-          jobs.flatMap((job) => {
-            // The last reading is enough: only today's or this week's decides.
-            const readings = job.lastReadOn === null ? [] : [{ readOn: job.lastReadOn }];
-            const asked = readingAsked(job, readings, today);
-            return asked === null ? [] : [{ ...job, asked }];
-          }),
-        );
-      },
-      () => undefined,
+    // The rest of the Overview shows without these lines, whatever goes wrong here.
+    void this.load().catch(() => undefined);
+  }
+
+  private async load(): Promise<void> {
+    const { today, jobs } = await this.api.get<{ today: string; jobs: readonly RunningJob[] }>(
+      '/running-pumps',
+    );
+    this.open.set(
+      jobs.flatMap((job) => {
+        // The last reading is enough: only today's or this week's decides.
+        const readings = job.lastReadOn === null ? [] : [{ readOn: job.lastReadOn }];
+        const asked = readingAsked(job, readings, today);
+        return asked === null ? [] : [{ ...job, asked }];
+      }),
     );
   }
 }
