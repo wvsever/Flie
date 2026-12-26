@@ -531,6 +531,27 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     }
   }
 
+  async withdraw(id: string, expectedVersion: number): Promise<boolean> {
+    const waiting = `id = ?1 AND state = 'submitted' AND version = ?2
+      AND NOT EXISTS (SELECT 1 FROM expense_receipt_rejections WHERE receipt_id = ?1)`;
+    const [, updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'expense-receipt'
+             AND resource_id IN (SELECT id FROM expense_receipts WHERE ${waiting})`,
+        )
+        .bind(id, expectedVersion),
+      // Older than any reservation still in use, so the next sweep finishes an interrupted one.
+      this.db
+        .prepare(
+          `UPDATE expense_receipts SET state = 'reserved', submitted_at = NULL,
+             created_at = '2000-01-01T00:00:00.000Z' WHERE ${waiting}`,
+        )
+        .bind(id, expectedVersion),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
+  }
+
   async staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]> {
     const rows = await this.db
       .prepare(

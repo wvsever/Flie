@@ -22,6 +22,29 @@ flowchart TD
 
 Prefer one Worker deployment with static assets and same-origin `/api/v1/*` routes. Keep the domain module independent of Cloudflare bindings. Make cloud bindings explicit. Local development uses Wrangler/Miniflare and local D1/R2 emulation; remote bindings disabled by default. Do not assume full server portability until a second adapter exists.
 
+## Company-owned AI agents
+
+Direction confirmed by the owner on 25 December 2026: Flie is an AI-ready, independently usable construction operating platform, not an AI provider or agent orchestrator. Each company's external assistant chooses its own model, provider, credentials, execution schedule and cost. Flie never initiates model calls, requires an AI provider API key, or relies on an LLM for normal operation. Existing deterministic jobs, CI and the manually initiated Legal Factory research and review sessions remain separate from company-agent operation.
+
+```mermaid
+flowchart TD
+    E[Company-owned external assistant] -->|MCP or agent REST API| B[Scoped agent authentication and authorisation]
+    B --> C[Shared application use cases]
+    C --> R[Authorised records and bounded proposals]
+    C --> L[Deterministic legal evaluation]
+    K[Versioned independently reviewed legal knowledge] --> L
+    R --> H[Authorised human review]
+    H --> S[Business records and audit]
+```
+
+This is the target architecture, not a claim that every depicted capability is implemented. The current agent permissions and five dossier tools are defined by [ADR 0071](docs/adr/0071-company-agents.md) and its [remote connection extension](docs/adr/0076-remote-agent-connection.md). Do not widen these permissions without a separately reviewed feature decision. The agent REST API and MCP are alternative transports for explicitly exposed, versioned use cases, not unrestricted access to the staff API, database or Factory control plane. Keep tool schemas and business semantics shared between transports; enforce permissions, object scope, validation, rate limits, idempotency and audit on the server. An external agent is an untrusted, independently revocable principal, never a borrowed staff session. Use the existing Flie access key or OAuth consent flows; neither is an AI provider key.
+
+Extend in small vertical slices: authorised read-only facts; deterministic readiness, obligation and deadline queries; then narrowly scoped proposals for an authorised person to review. Do not expose execution of filings, payments, signatures, approvals, exports, security settings or other currently prohibited operations. Any later change to those boundaries needs a separate explicit owner decision. Proposals remain isolated from authoritative records and evaluations until accepted through the existing application use case.
+
+Legal responses must distinguish facts, research candidates and approved applicable rules. Use the existing [versioned distribution and reviewed mapping contract](docs/adr/0070-versioned-legal-distribution.md), pinned evidence and temporal applicability, and [production acceptance gates](docs/legal-knowledge/production-acceptance.md). Missing facts, stale or revoked knowledge, unapproved mappings and unresolved contradictions fail closed with UNKNOWN or unavailable, never a guessed obligation or compliance assertion. Do not make the assistant's interpretation authoritative. Do not grant agent access to the existing administrator-only legal route; introduce a dedicated, separately approved minimal scope and shared deterministic application use case if required. The frontend-first rule remains; server evaluation is justified where an authoritative contract, shared integrity or protected facts require it, not to move display-only calculations to the server.
+
+The company's AI provider receives the data it reads; minimise fields and context, make the scope and disclosure visible to the consenting administrator, and treat retrieved documents and agent input as untrusted. Do not put AI credentials or confidential company data in repository fixtures or logs. Test the application without any assistant, plus synthetic agent requests and hostile inputs, without requiring a model API in CI. See the [agent integration direction](docs/adr/0071-company-agents.md#extension-direction-25-december-2026).
+
 ## Monorepo
 
 ```text

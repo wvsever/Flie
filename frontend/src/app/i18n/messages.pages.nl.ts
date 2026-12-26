@@ -6240,6 +6240,12 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.downloaded': 'Het bestand bevat de goedgekeurde bonnetjes van deze periode.',
   // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
   'expenseReceipts.noSiteThatDay': 'Je stond die dag op geen werf. Kies de dag waarop je betaalde.',
+  'expenseReceipts.withdraw': 'Intrekken',
+  'expenseReceipts.withdrawConfirm':
+    'Het bonnetje van {receipt} intrekken? Het wordt met de foto gewist.',
+  'expenseReceipts.withdrawn': 'Bonnetje ingetrokken. Het is met de foto gewist.',
+  'expenseReceipts.withdrawLate':
+    'Dit bonnetje is niet ingetrokken. Kijk hieronder: misschien is er intussen over beslist.',
   'expenseReceipts.correct': 'Verbeteren en opnieuw indienen',
   'expenseReceipts.correctTitle': 'Een afgewezen bonnetje verbeteren',
   'expenseReceipts.correctHint':
