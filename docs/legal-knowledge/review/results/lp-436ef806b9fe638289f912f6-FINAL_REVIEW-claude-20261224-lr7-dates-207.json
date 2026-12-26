@@ -1,0 +1,1546 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-436ef806b9fe638289f912f6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-207"
+  },
+  "baseCommit": "e52387fa01e17a128ec450176d629bf0f83edfe6",
+  "startedAt": "2026-12-25T09:19:46Z",
+  "completedAt": "2026-12-25T09:33:19Z",
+  "assigned": [
+    "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+    "lk-18d31b37-19af-41b4-af8e-3a54a04fbd28",
+    "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+    "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+    "lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916",
+    "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+    "lk-7c116ee8-0535-4e52-ac77-f2994619d011",
+    "lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0",
+    "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+    "lk-95cded9e-65db-4a51-8f62-f79fcce67055",
+    "lk-9b773e05-63b1-445a-b206-d600bbd99c2e",
+    "lk-a9f72c59-4474-41b8-b682-dc5b8f922080",
+    "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+    "lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f",
+    "lk-fad4db37-a539-403d-b13a-65f742923bd3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "inputSha256": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "9 March 2024 is the start of the current version of art. 5.32.8.1.1, but art. 3 of the decree of 23 February 2024 changed only its second and third paragraphs, on open water. The quoted first paragraph, with the exclusion of hotels and apartment buildings, reads the same in the decree of 3 May 2019, in force 1 October 2019.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2019-10-01.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says no interpretation was read and leaves open whether the article covers hot whirlpools or every pool. The report to the Government in the archived decree of 3 May 2019 names art. 5.32.8.2.2.1 together with arts 5.32.8.2.1.2 § 2 and 5.32.8.3.1 and says that for new immersion baths and new hot whirlpools the bottom must be slip-resistant. That supports the reading limited to hot whirlpools. A report is not the binding text, so a human may still decide.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the report (flemish-environment-agriculture-amendment-decree-2019-05-03-codex) in the limitation and name reading (a) as the one it supports.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78cb4f9a8cb1a88e68c8660a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e314e1aae33aa11d42d45f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1247c6feb969ab80e2f4e4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a524a4fb5ada49b4727ecf03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "The archived decree of 3 May 2019 inserted the slip-resistance rule and holds the same first paragraph of art. 5.32.8.1.1; it is in force since 1 October 2019. On the Codex Vlaanderen open-data API I read art. 3 of the decree of 23 February 2024 (in force 9 March 2024): it changed only the paragraphs on open water. The date is not too early but later than necessary. The Government report printed with that archived decree also speaks to the question the record leaves open. Blind is false because the record reports what earlier reviews asked for.",
+      "attestation": {
+        "propositionSha256": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.32.8.2.2.1 of VLAREM II, in the subsection on hot whirlpools, for baths of rubric 32.8 permitted or acknowledged after 1 October 2019; inserted by the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-18d31b37-19af-41b4-af8e-3a54a04fbd28",
+      "inputSha256": "94fb74b8e2b4d74989c71ae9d70df88302c440c79197491dcecceb0f40861a9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "1 January 2025 is the start of the current versions, but the decree of 6 September 2024 changed only wording: art. 55 replaced \"Onverminderd\" in art. 6.5.3.1, art. 51 renamed the overfill system in art. 6.5.1.1 and art. 66 deleted an expired paragraph of art. 6.5.7.1. The depth and load rule of § 3 has the same content in art. 206 of the decree of 19 September 2008, in force 1 March 2009; the scope limit last changed on 1 June 2015 (5,000 kg instead of litres) and 5 September 2016 (\"inhoud\" instead of \"waterinhoud\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2016-09-05.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c038979db98f02370a19dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cc892f45fc83f89f3ac4353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964d7cdaa6087cbe5e19ac4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236d1a6e0ea211886920556c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c947bf759a4d40ece351b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64355c1237098c156a1d4786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-193d6f52d441ab3732c3f8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9d07c8c51cab214f2b9eaf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "The archived decree of 6 September 2024 (in force 1 January 2025, art. 72) made only textual changes to arts 6.5.1.1, 6.5.3.1 and 6.5.7.1; its explanatory note says so for art. 6.5.3.1. On the Codex Vlaanderen open-data API I read the same rule in art. 206 of the decree of 19 September 2008 (1 March 2009) and the two later changes to the scope limit (1 June 2015 and 5 September 2016). The note calls the earlier wording unknown because it is not archived; it can be read on Codex. Blind is false because the record reports what earlier reviews found.",
+      "attestation": {
+        "propositionSha256": "94fb74b8e2b4d74989c71ae9d70df88302c440c79197491dcecceb0f40861a9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6.5.3.1 § 3 of VLAREM II for underground heating-oil tanks of private installations under 5,000 kg (art. 6.5.1.1); same rule since 1 March 2009, present scope limit since 5 September 2016.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+      "inputSha256": "1e99bbf2d489fb1706d3f003e74fc40e67909f497ffc22648994d38dda6fa906",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier. The reference in art. 3.2.3.3 to art. 5.6.1.3.6, which gives 1 June 2018 for existing storage, was corrected with effect from 5 September 2016 (art. 8 of the decree of 18 March 2016). Blind is false because the record reports that earlier reviews asked for the transitional rules.",
+      "attestation": {
+        "propositionSha256": "1e99bbf2d489fb1706d3f003e74fc40e67909f497ffc22648994d38dda6fa906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.6 § 4 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+      "inputSha256": "e41e58db4556f60b0788d4ab8609759b3cfc62c455cb3d706eb422e470fff507",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier. The reference in art. 3.2.3.3 to art. 5.6.1.3.6, which gives 1 June 2018 for existing storage, was corrected with effect from 5 September 2016 (art. 8 of the decree of 18 March 2016). Blind is false because the record reports that earlier reviews asked for the transitional rules.",
+      "attestation": {
+        "propositionSha256": "e41e58db4556f60b0788d4ab8609759b3cfc62c455cb3d706eb422e470fff507",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.6 § 3 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916",
+      "inputSha256": "010b12ce2e019b4cd0f2f28f3fe3f8a175d50ff7033f4e47c35e680c8db5f63e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1ca23c8a38977fa17a37636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-992db88cff6442d32d8578d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a0550df67653b66af3af60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f1f87fd5bc828d5778de587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51a6fd85118adc36bc342b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6203fe4f2bb2927a5cc598fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right: art. 48, 2°, of the archived decree of 3 May 2019 replaced the article with exactly the quoted wording, and the decree is in force since 1 October 2019. Blind is false because the record reports what earlier reviews found.",
+      "attestation": {
+        "propositionSha256": "010b12ce2e019b4cd0f2f28f3fe3f8a175d50ff7033f4e47c35e680c8db5f63e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.2.2.4.1 of VLAREM II for installations that store and treat non-hazardous waste; replaced by art. 48, 2°, of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+      "inputSha256": "ed1e131e655138061099aae0dc609c7e5e27649e60e172179a890abb25d10366",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "12 February 2024 is the start of the current version of art. 21, but the decree of 22 December 2023 only added point 3° on fire drills with PFAS foam. The quoted exclusions stand since 1 February 2016 and the quoted reference to column 8 since 23 February 2017. The archived annex with row 29.5.7 starts on 1 April 2019.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2019-04-01.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8ca442caf8b92d029def3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f25c0c310ea490484d1ec0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85afec1b9c7133d09bfdbd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f7cc932ed30d95d38a4bd51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d37e6331c3be775f7b67dab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d6aa2d8ec269ac464ec189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)",
+        "Annex 11 to the decree of 16 May 2014 (first text of VLAREBO annex I)",
+        "VLAREM I classification list as in force on 31 May 2015, for its notes and exceptions"
+      ],
+      "notes": "On the Codex Vlaanderen open-data API I read art. 1 of the decree of 22 December 2023 (in force 12 February 2024): it only added point 3° on fire drills with PFAS foam to art. 21. The exclusions date from 1 February 2016 (art. 6 of the decree of 23 October 2015) and the reference to column 8 from 23 February 2017. The 2019 change to annex I concerned only rubric 29.1.1. I did not read the first annex text of 2014, so I did not date row 29.5.7 itself further back than its version of 1 April 2019.",
+      "attestation": {
+        "propositionSha256": "ed1e131e655138061099aae0dc609c7e5e27649e60e172179a890abb25d10366",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I, row 29.5.7, of VLAREBO classifies installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°). Latest change to the quoted parts of art. 21: art. 66 of the decree of 10 February 2017, in force 23 February 2017.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7c116ee8-0535-4e52-ac77-f2994619d011",
+      "inputSha256": "64d93ddb11feb3adce16883711fe65f0f40daccdb58b98c53ce3699d78d3115b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-494c4c0c513b9ebdd58bcef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier.",
+      "attestation": {
+        "propositionSha256": "64d93ddb11feb3adce16883711fe65f0f40daccdb58b98c53ce3699d78d3115b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.2 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50": "e3afe68afa6ccb2f9293df50f7dc885fa330249a8716cc663d7e4926eddc40e1",
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0",
+      "inputSha256": "214017789d8306c48fbf6f68471ae49cba6887a8f55c25d181ae814fa19bcef8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-992db88cff6442d32d8578d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a0550df67653b66af3af60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2625dfa722af8f3bfa04aedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04dafe22e5658c84e9462a04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f950b68798d1248e52b8b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4ebce8410efaade897122f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)",
+        "Original text of art. 5.2.2.4.2 § 3 and the amendments of 2003"
+      ],
+      "notes": "Date 2019-10-01 is not too early and fits the quoted § 2: art. 48, 3°, of the decree of 3 May 2019 deleted words there, so the storage rule from which § 3 derogates has its present wording since then. Paragraph 3 itself was not changed by the amendments of 2006, 2015 and 2019 that I read; I did not trace its first text. The note says it probably applied earlier. Blind is false because the record reports what earlier reviews found.",
+      "attestation": {
+        "propositionSha256": "214017789d8306c48fbf6f68471ae49cba6887a8f55c25d181ae814fa19bcef8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.2.2.4.2 § 3 of VLAREM II for inert waste and non-tar asphalt in installations for non-hazardous waste; version from 1 October 2019 after art. 48, 3° and 4°, of the decree of 3 May 2019.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+      "inputSha256": "96bd402dc394fce06ebff088bf748561c6a0395501d865170ebe01473fcdfd19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93079f4308aeb744242792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84df1f2cd73a65b8fa39c6ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0414579a2de727ab082964a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2b0ecf1a126e960ee89c46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2026-03-21 is right as the latest part. On the Codex Vlaanderen open-data API I read art. 34 of the decree of 27 February 2026: it added the 70 kW step from 31 December 2029 and capability 4° (indoor environmental quality), both stated in the record. The inspection threshold of 70 kW applies since 1 January 2026 (arts 3 and 4 of the decree of 12 December 2025), as the note says. The earlier art. 11.1/1.2, which the record calls unknown, is in art. 33 of the decree of 30 October 2020: the same text without those additions. Blind is false because the record reports what earlier reviews, including final reviews, found.",
+      "attestation": {
+        "propositionSha256": "96bd402dc394fce06ebff088bf748561c6a0395501d865170ebe01473fcdfd19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.16.3.3 § 3, 4°, and annex 5.16.8 of VLAREM II for air-conditioning above 70 kW (since 1 January 2026), with exemption c) through art. 11.1/1.2 of the Energy Decree, changed by art. 34 of the decree of 27 February 2026, in force 21 March 2026.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-95cded9e-65db-4a51-8f62-f79fcce67055",
+      "inputSha256": "a003881e9acc62e0f7851273a74cf3c11799291789aeeb5c228fa928f500cab9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "9 March 2024 is the start of the current version of art. 5.32.8.1.1, but art. 3 of the decree of 23 February 2024 changed only its second and third paragraphs, on open water. The quoted first paragraph, with the exclusion of hotels and apartment buildings, reads the same in the decree of 3 May 2019, in force 1 October 2019.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2019-10-01.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa22482c4c311e61d6dd5bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-917f0bf88871c6f74453c16e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e545a9d6a667017793dee4cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1247c6feb969ab80e2f4e4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a524a4fb5ada49b4727ecf03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "The archived decree of 3 May 2019 inserted the slip-resistance rule and holds the same first paragraph of art. 5.32.8.1.1; it is in force since 1 October 2019. On the Codex Vlaanderen open-data API I read art. 3 of the decree of 23 February 2024 (in force 9 March 2024): it changed only the paragraphs on open water. The date is not too early but later than necessary.",
+      "attestation": {
+        "propositionSha256": "a003881e9acc62e0f7851273a74cf3c11799291789aeeb5c228fa928f500cab9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.32.8.3.1 of VLAREM II for immersion baths of rubric 32.8 permitted or acknowledged after 1 October 2019; inserted by the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9b773e05-63b1-445a-b206-d600bbd99c2e",
+      "inputSha256": "dada12da14d080086f7242f31acaa938edf906bdd47a69245be2a4ebbc838aca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "1 January 2025 is the start of the current versions, but the decree of 6 September 2024 changed only wording: art. 55 replaced \"Onverminderd\" in art. 6.5.3.1, art. 51 renamed the overfill system in art. 6.5.1.1 and art. 66 deleted an expired paragraph of art. 6.5.7.1. The list of permitted tank types in § 1 has the same content in art. 206 of the decree of 19 September 2008, in force 1 March 2009; the scope limit last changed on 1 June 2015 (5,000 kg instead of litres) and 5 September 2016 (\"inhoud\" instead of \"waterinhoud\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2016-09-05.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c038979db98f02370a19dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cc892f45fc83f89f3ac4353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964d7cdaa6087cbe5e19ac4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)",
+        "Government decree of 27 March 1985 on water-catchment areas"
+      ],
+      "notes": "The archived decree of 6 September 2024 (in force 1 January 2025, art. 72) made only textual changes to arts 6.5.1.1, 6.5.3.1 and 6.5.7.1; its explanatory note says so for art. 6.5.3.1. On the Codex Vlaanderen open-data API I read the same rule in art. 206 of the decree of 19 September 2008 (1 March 2009) and the two later changes to the scope limit (1 June 2015 and 5 September 2016). The note calls the earlier wording unknown because it is not archived; it can be read on Codex. Blind is false because the record reports what earlier reviews found.",
+      "attestation": {
+        "propositionSha256": "dada12da14d080086f7242f31acaa938edf906bdd47a69245be2a4ebbc838aca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6.5.3.1 § 1 of VLAREM II for directly buried heating-oil tanks of private installations under 5,000 kg (art. 6.5.1.1); same list since 1 March 2009, present scope limit since 5 September 2016.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a9f72c59-4474-41b8-b682-dc5b8f922080",
+      "inputSha256": "52fab43ccd091f6acfb8d6a567f04a228db7351824bcd2c85334e303d1a7b625",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e61a5bce0b1ccc30e76113a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier. The reference in art. 3.2.3.3 to art. 5.6.1.3.6, which gives 1 June 2018 for existing storage, was corrected with effect from 5 September 2016 (art. 8 of the decree of 18 March 2016). Blind is false because the record reports that earlier reviews asked for the transitional rules.",
+      "attestation": {
+        "propositionSha256": "52fab43ccd091f6acfb8d6a567f04a228db7351824bcd2c85334e303d1a7b625",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.6 § 6 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+      "inputSha256": "6c9304a867401d8747fefe0a04523af0b7b8074e00dbacb3863be5f026223b3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier. The reference in art. 3.2.3.3 to art. 5.6.1.3.6, which gives 1 June 2018 for existing storage, was corrected with effect from 5 September 2016 (art. 8 of the decree of 18 March 2016). Blind is false because the record reports that earlier reviews asked for the transitional rules.",
+      "attestation": {
+        "propositionSha256": "6c9304a867401d8747fefe0a04523af0b7b8074e00dbacb3863be5f026223b3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.6 § 5 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f",
+      "inputSha256": "ce28a69f4c67ae01ccba72d417b5c0d3b37b3134ae4f56c8ac6c6230ad5e7e75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier. Blind is false because the record reports that earlier reviews asked for the transitional rules.",
+      "attestation": {
+        "propositionSha256": "ce28a69f4c67ae01ccba72d417b5c0d3b37b3134ae4f56c8ac6c6230ad5e7e75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.6 § 1 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    },
+    {
+      "propositionId": "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+      "inputSha256": "5a3923545ca9722c61d456bd72ee9cef9c54e8ef1e6989d6ee084d39a873d08d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending acts (read only on the Codex Vlaanderen open-data API or in the archive, not in the Gazette)"
+      ],
+      "notes": "Date 2019-10-01 is right as the latest part: art. 92 of the archived decree of 3 May 2019 replaced \"afstandsregels\" by \"scheidingsafstanden\" in art. 5.6.1.3.17 § 5, the replacement-tank rule that the record states as an exception. The rule itself has stood since 1 June 2015 (art. 158 of the decree of 16 May 2014, read on the Codex Vlaanderen open-data API), and the note says that it applied earlier. Blind is false because the record reports that earlier reviews asked for the transitional rules.",
+      "attestation": {
+        "propositionSha256": "5a3923545ca9722c61d456bd72ee9cef9c54e8ef1e6989d6ee084d39a873d08d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.6.1.3.6 § 2 of VLAREM II for stores of flammable liquids of rubric 6.4 (art. 5.6.1.1.1), with the exceptions of arts 5.6.1.3.17 and 5.6.1.3.18. The latest change to a stated exception is art. 92 of the decree of 3 May 2019, in force 1 October 2019.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.9,
+      "detail": "run by the remote factory executor at e52387fa01e17a128ec450176d629bf0f83edfe6"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.0,
+      "detail": "run by the remote factory executor at e52387fa01e17a128ec450176d629bf0f83edfe6"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ]
+}

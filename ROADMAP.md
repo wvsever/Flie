@@ -14,6 +14,21 @@ Status is as of 29 November 2026. Ticket IDs refer to rows in the [implementatio
 | 5 — Pilot hardening | REL1 | Backup/restore, privacy, security review, accessibility, capacity tests, operational runbook | Production approval gates satisfied; documented failover and recovery; separate human deployment approval | In progress: backup and restore runbook rehearsed locally; personal data export and inventory done; automated accessibility gate passes; local capacity gate passes with 100 workers; retention of sessions, invitations, time records, plans, accepted work orders and audit events, erasure of one person and rate limits with alerts done; 0.1.0 release notes drafted with an operator checklist; first-administrator command rehearsed locally; main flows checked by keyboard; staging rehearsal and edge CPU, screen-reader review and the release tag open |
 | 6 — Extensions | E1–E3, REL2 | Materials, signatures, payroll adapters, holidays, mileage | Prioritised by field feedback; legal and business semantics verified | In progress: materials booked on work orders as an append-only ledger with reversals and customer signatures bound to the version they confirm (E1, [ADR 0026](docs/adr/0026-materials-ledger.md), [ADR 0027](docs/adr/0027-customer-signatures.md)) work locally; holiday and absence requests and versioned payroll mappings with a reconciled payroll file (E2) work locally; vehicle assignment and mileage from odometer readings (E3) done locally; REL2's first slice (Node.js host with SQLite and S3-compatible storage, import with checksums) done locally |
 
+## Intensive pre-release development (owner direction, 25 December 2026)
+
+The current objective is intensive development, not a production release or customer pilot. The phase table and release gates remain useful future acceptance criteria; references to work after a pilot describe earlier sequencing, not a requirement to start a real pilot now. Continue approved construction slices and validate them with synthetic companies, hosted CI and authorised synthetic demo environments. No live government calls, real customer data or production activation without separate human approval.
+
+Prioritise legal knowledge quality and independently reviewed scenario mappings; deterministic applicability, obligations and deadlines; construction workflows; secure, versioned REST/MCP use cases; and adversarial regression tests. The external assistant is provided and operated by the company. Flie must work without any AI provider API key, inference service or assistant.
+
+| Planned integration increment | Acceptance before expanding scope |
+| --- | --- |
+| Inventory and read-only APIs | Explicit scope and field-level minimisation; REST/MCP parity; denied cross-role and object access tested |
+| Legal and readiness evaluations | Exact reviewed mappings and pinned evidence; UNKNOWN on missing facts, stale evidence or unresolved cases; synthetic reference evaluation |
+| Draft operational workflows | Separate scoped proposal types; validated and auditable human acceptance; replay and concurrency tests |
+| Integration hardening | Revocation, expiry, prompt-injection containment, bounded responses, rate limits and tests without an AI service |
+
+These are development priorities, not approvals for individual tools or new permissions. Existing dossier permissions remain unchanged. See [architecture](ARCHITECTURE.md#company-owned-ai-agents) and [ADR 0071](docs/adr/0071-company-agents.md#extension-direction-25-december-2026).
+
 ## Priority risk spike (during Phase 0)
 Before committing to a free-tier-only design, investigate CIAW SOAP authentication, CIaO REST client-assertion signing, certificate requirements, Worker resource constraints and provider connectivity using official docs and mocks. Parallelize research, not live submissions. If a separate EU-hosted integration service is necessary, document the costs and decision.
 

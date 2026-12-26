@@ -736,6 +736,7 @@ export type RouteId =
   | 'expenseReceipts.repay'
   | 'expenseReceipts.toRepay'
   | 'expenseReceipt.resubmit'
+  | 'expenseReceipt.withdraw'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
   // Purchase requests, orders and deliveries (BC13, ADR 0086).
@@ -1969,6 +1970,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/expense-receipts/invoices', methods: { GET: 'expenseReceipts.invoices' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
+  { path: '/expense-receipts/:id/withdrawal', methods: { POST: 'expenseReceipt.withdraw' } },
   {
     path: '/expense-receipts/:id/resubmission',
     methods: { POST: 'expenseReceipt.resubmit' },
