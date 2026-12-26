@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3",
+  "kind": "obligation",
+  "title": "High-risk AI training and validation data governance",
+  "jurisdiction": "EU",
+  "regulatoryIds": [
+    "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-9ec2b25be323a5c69b79e1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "AI-systemen met een hoog risico die technieken gebruiken die het trainen van AI-modellen met data omvatten, worden ontwikkeld op basis van datasets voor training, validatie en tests die voldoen aan de in de leden 2, 3 en 4 van dit artikel en de in artikel 4 bis, lid 1, bedoelde kwaliteitscriteria, telkens wanneer dergelijke datasets worden gebruikt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-9ec2b25be323a5c69b79e1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "processen voor dataverzameling en de oorsprong van de data en, in het geval van persoonsgegevens, het oorspronkelijke doel van de dataverzameling;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoofdstuk III, de afdelingen 1, 2 en 3, met uitzondering van artikel 6, lid 5, van toepassing met ingang van:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt"
+    }
+  ],
+  "actor": {
+    "text": "Providers developing high-risk AI using data-trained AI models.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Use training, validation and test datasets meeting referenced quality criteria whenever used.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Data governance must address collection processes, data origin and original collection purpose for personal data.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived consolidated text of 27 July 2026; check authentic Official Journal acts, article 113 application dates, role and classification before applying. No legal classification of Flie is inferred.",
+    "Research proposition reviewed by Opus against the saved texts, not validated, not an executable rule. Empty arrays do not establish absence of other conditions or exceptions."
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2028-08-02",
+      "evidenceIds": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "note": "Future rule. Article 10 of Regulation (EU) 2024/1689 (AI Act) is in Chapter III, Sections 1 to 3. Under Article 113, as changed by Regulation (EU) 2026/1744, those sections apply from 2 December 2027 to Annex III high-risk systems and from 2 August 2028 to high-risk systems under Article 6(1) and Annex I. The record covers both groups, so the later date is given: for Annex III systems, which include AI for recruitment and staff management, the rule already applies from 2 December 2027."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 27 July 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Art. 10(1) (datasets meeting the quality criteria, for systems trained with data) and art. 10(2) (data governance practices, points (a) to (h)) are separate paragraphs with their own scope. Successors: lk-b6562e50-16b5-4290-ab82-115fab315151 (art. 10(1)); lk-cdaeb6f4-2a51-4a61-bc7d-521946c9dd08 (art. 10(2)).",
+    "successorIds": [
+      "lk-b6562e50-16b5-4290-ab82-115fab315151",
+      "lk-cdaeb6f4-2a51-4a61-bc7d-521946c9dd08"
+    ]
+  }
+}
