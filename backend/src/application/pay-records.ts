@@ -2,10 +2,11 @@
  * Hours with a supplement and own tools per worker (BC35, ADR 0118). Administrators record them,
  * each kind only while the company has switched it on, each change with an audit event. While a
  * kind is off, none is taken, changed or returned; what is stored stays, and the person's export,
- * erasure and retention still cover it. Supervisors and workers are refused.
+ * erasure and retention still cover it. Supervisors are refused; a worker reads their own hours once
+ * the company shows them.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
-import { localDateIn, type LocalDate } from '../domain/dates';
+import { localDateIn, monthBefore, type LocalDate } from '../domain/dates';
 import {
   readOwnTools,
   readSupplementHours,
@@ -29,6 +30,8 @@ type Added = 'added' | 'duplicate' | 'taken';
 export interface PayRecordStore {
   /** The hours of one month (YYYY-MM), by date and worker. */
   hours(month: string): Promise<SupplementHours[]>;
+  /** One worker's hours from a day on, newest first. */
+  hoursOf(workerId: string, from: LocalDate): Promise<SupplementHours[]>;
   getHours(id: string): Promise<SupplementHours | null>;
   /**
    * 'duplicate' when the id exists, 'taken' when the worker already has a total for that day and
@@ -46,7 +49,7 @@ export interface PayRecordStore {
 
 export interface PayRecordDeps extends Pick<TimeDeps, 'time' | 'clock' | 'companyTimeZone'> {
   readonly records: PayRecordStore;
-  readonly store: Pick<SiteStore, 'getWorker'>;
+  readonly store: Pick<SiteStore, 'getWorker' | 'findWorkerByUser'>;
   readonly timesheets: Pick<TimesheetStore, 'approvedWeeks'>;
   readonly choices: CompanyChoicesStore;
 }
@@ -124,6 +127,37 @@ export async function listSupplementHours(
     shiftHours,
     hours,
     approved: await approvedDays(deps, hours),
+  });
+}
+
+export interface MySupplementHours {
+  readonly enabled: boolean;
+  readonly hours: readonly Omit<SupplementHours, 'id' | 'workerId'>[];
+}
+
+/**
+ * The signed-in worker's own hours of this month and the one before, last day first, once the
+ * company shows them (ADR 0118 amendment of 26 December 2026). A kind the company no longer records
+ * is left out, as on the office's page.
+ */
+export async function mySupplementHours(
+  deps: PayRecordDeps,
+  actor: Actor | null,
+): Promise<Result<MySupplementHours>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const [choices, worker, timeZone] = await Promise.all([
+    currentChoices(deps.choices),
+    deps.store.findWorkerByUser(actor.userId),
+    deps.companyTimeZone(),
+  ]);
+  if (!choices.workerOwnSupplements || worker === null) return ok({ enabled: false, hours: [] });
+  const from = monthBefore(localDateIn(new Date(deps.clock.now()), timeZone));
+  const hours = await deps.records.hoursOf(worker.id, from);
+  return ok({
+    enabled: true,
+    hours: hours
+      .filter((one) => takes(choices, one.supplement))
+      .map(({ date, supplement, caseNo, minutes }) => ({ date, supplement, caseNo, minutes })),
   });
 }
 

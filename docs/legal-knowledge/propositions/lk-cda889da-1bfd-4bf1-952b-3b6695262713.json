@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de EU-conformiteitsverklaring of het internetadres of de machineleesbare code waar de EU-conformiteitsverklaring kan worden geraadpleegd, overeenkomstig artikel 10, lid 8;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-fc0343e1d78d56eeb3976817",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. De gebruiksaanwijzing moet, indien van toepassing, ten minste de volgende informatie bevatten:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-ba72fc77938e68cf91a9bcc3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De fabrikanten zorgen ervoor dat de machine of het verwante product vergezeld gaat van de in bijlage V, deel A, beschreven EU-conformiteitsverklaring of zij vermelden, als alternatief, het internetadres waarop of de machineleesbare code waarmee die EU-conformiteitsverklaring kan worden geraadpleegd in de gebruiksaanwijzing en de informatie als bepaald in bijlage III."
     }
   ],
   "actor": {
@@ -22,25 +42,26 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include the EU declaration of conformity or internet address or machine-readable code providing access to it in instructions, under article 10(8).",
-    "evidenceIds": ["e1"]
+    "text": "Include in the instructions, as part of their minimum content under Annex III, point 1.7.4.2(1)(c), the EU declaration of conformity or the internet address or machine-readable code where it can be consulted, in accordance with Article 10(8).",
+    "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Point 1.7.4.2(1) lists the minimum content of the instructions 'where applicable' ('indien van toepassing').",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Article 10(8) gives the manufacturer a choice: the machinery or related product is accompanied by the EU declaration of conformity described in Annex V, Part A, or, as an alternative, the internet address or machine-readable code where it can be consulted is given in the instructions and the information set out in Annex III.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: the action now names point 1.7.4.2(1)(c) of Annex III as part of the minimum instruction content 'where applicable', and a condition states the Article 10(8) choice between an accompanying declaration and an address or code given in the instructions; quotations added from point 1.7.4.2(1) and Article 10(8)."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex III point 1.7.4.2(c), read with art. 10(8), requires the instructions to contain the EU declaration of conformity or its internet address or code; it supports keeping the declaration per machine."
-  }
+  "review": null
 }

@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC35, ADR 0118: hours with a supplement and own tools are off until an administrator switches
 // them on under Company choices.
@@ -43,4 +43,30 @@ test('an administrator switches the pay records on, records an hour and removes 
   await page.getByRole('button', { name: 'Save the choices' }).click();
   await page.goto('/payroll/supplement-hours');
   await expect(page.getByRole('note')).toContainText('does not record this');
+});
+
+test('a worker reads their own hours on Today once the company shows them', async ({
+  page,
+  baseURL,
+}) => {
+  await setCompanyChoices(baseURL, { paySpecialWork: true, workerOwnSupplements: true });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/payroll/supplement-hours');
+  const form = page.getByRole('region', { name: 'Record a day' });
+  await form.getByLabel('Worker', { exact: true }).selectOption({ label: 'Robin Worker (demo)' });
+  await form.getByLabel('Kind of work').selectOption('breakers');
+  await form.getByLabel('Time on that work').fill('0:45');
+  await form.getByRole('button', { name: 'Record' }).click();
+  await expect(page.getByRole('status')).toContainText('0:45');
+
+  await page.context().clearCookies();
+  await signInAs(page, /Robin Worker/);
+  await page.goto('/');
+  const card = page.getByRole('region', { name: 'Your hours with a supplement' });
+  await expect(card).toContainText('0:45 hours');
+  await expectNoAxeViolations(page);
+  await setCompanyChoices(baseURL, { paySpecialWork: false, workerOwnSupplements: false });
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(card).toHaveCount(0);
 });

@@ -6797,6 +6797,8 @@ export const pagesEn = {
     'Workers see the travel kilometres the office recorded for them',
   'choices.workerScreens.signRounds':
     'Workers record the check of the road signs on their own site, once rounds are recorded',
+  'choices.workerScreens.ownSupplements':
+    'Workers see the hours with a sector supplement the office recorded for them',
   'choices.workerScreens.productSheets':
     'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
   'choices.workerScreens.note':
@@ -10742,6 +10744,9 @@ export const pagesEn = {
     'By these kilometres you have a right to a mobility day. Agree the day with your employer, by 31 March {next}.',
   'myTravel.hint':
     'What the office recorded for this month and last month, there and back. Is something wrong or missing? Tell the office.',
+  'mySupplements.title': 'Your hours with a supplement',
+  'mySupplements.hint':
+    'What the office recorded for this month and last month. Two lines on one day can be about the same time, and then only one may count. Is something wrong or missing? Tell the office.',
   'myItems.title': 'What you received from the company',
   'myItems.number': 'number {number}',
   'myItems.hint':

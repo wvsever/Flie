@@ -142,3 +142,11 @@ export function localInstant(date: LocalDate, time: string, timeZone: string): n
     .sort((a, b) => a - b);
   return instants[0] ?? null;
 }
+
+/** The first day of the month before a date's. */
+export function monthBefore(date: string): string {
+  const [year = 0, month = 0] = date.split('-').map(Number);
+  return month === 1
+    ? `${String(year - 1)}-12-01`
+    : `${String(year)}-${String(month - 1).padStart(2, '0')}-01`;
+}

@@ -14,7 +14,7 @@ The payroll office needs more facts than hours, wage category and travel ([ADR 0
 - **The words stay in the browser**, in the list the office already searches. The server holds the ids, their group and the number of cases; a test compares the two.
 - **Advice only.** The page notes, for one worker's day, that supplements of the same article do not add up and that arts. 2 and 3 together stop at 50% (art. 4). Both rules hold for the same time, which Flie does not know, so it never refuses.
 - **A file per month** with day, worker, work, agreement, article, percentage and hours. It is separate from the payroll file, whose lines are hours by kind. No wage and no amount.
-- **Administrators only.** The worker sees the records in their data export, not on a screen.
+- **Administrators only.** The worker sees the records in their data export, not on a screen (since 26 December 2026 also on Today, when the company chooses it: see the amendment below).
 - **Privacy.** The audit names the worker and the date, never the kind of work, the time or the trade. Hours are deleted with the approved time records of their week, own tools with a former worker, and both on erasure. Export, erasure and retention work the same while a choice is off.
 
 ## Consequences
@@ -36,3 +36,13 @@ Accepted by the agent, for the comparison left open above. No migration, no new 
 - The page notes a day on which one line is longer than the approved time that started that day, and a day without any approved time. Two supplements can hold for the same time, so each line is compared by itself and never the sum.
 - The server adds up the sessions of approved weeks as for the team-work list ([ADR 0125](0125-team-work-list.md)), only for the workers and days that have a line, and only for administrators. The time of a night shift belongs to the day it started, so work after midnight can give the second note.
 - It is advice: nothing is refused, and the monthly file is unchanged.
+
+## Amendment, 26 December 2026: a worker reads their own hours
+
+Accepted by the agent under the owner's wish of 24 December 2026; no migration and no new record.
+
+- **A company choice, off by default** (`workerOwnSupplements`, under what a worker's phone shows, [ADR 0045](0045-company-choices.md)). While it is on, Today lists the hours with a sector supplement the office recorded for that worker, for this month and last month (`GET /me/supplement-hours`), so the worker can report a mistake before the wages are paid.
+- **Only their own, for reading.** The day, the kind of work, its percentage and the time. No amount: Flie does not hold the wage. The card says that two lines can be about the same time and that then only one may count.
+- **A kind the company no longer records is left out**, as on the office's page. It stays in the data export.
+- **Hidden** while there is nothing and without a connection; nothing is kept on the phone.
+- **Own tools stay off the screen**, because the allowance is paid twice a year and the worker knows which tools they own. A supervisor still sees none of it.

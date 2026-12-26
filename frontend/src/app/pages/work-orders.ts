@@ -567,6 +567,9 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   }
 
   private async keepConfirmedAndReload(): Promise<void> {
+    // A list asked for earlier may miss this action, so its answer no longer counts, also while the
+    // orders are being stored below. It would undo a completion and close the customer's signature.
+    this.reloads++;
     const confirmed = this.outbox.confirmed().filter((action) => workOrderIdOf(action) !== null);
     if (confirmed.length > 0) {
       const kept = withQueuedActions(this.orders(), confirmed);

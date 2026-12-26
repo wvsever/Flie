@@ -1,0 +1,436 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2c0e01004caaec016c3f1b40",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "daddd966a29bb68165a4714ef5ada19a806fa87a",
+  "startedAt": "2026-12-26T09:19:51Z",
+  "completedAt": "2026-12-26T09:19:51Z",
+  "assigned": [
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+    "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+    "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "932e6147a5620fd8c5879da4517a8b32f05680061b9502163e0f91d21bbacfa6",
+      "outputSha256": "fb76f282a1471c354fcc01552084eebcc514cfca3227c71c940fa2c6fa300751",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record gives only the name \"standard garages and body shops\". The archived list of 31 May 2015, which Annex I footnote (4) applies, limits the rubric by the parts present and by their size.",
+          "resolutionNote": "The description is stated with quotes.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-c7229b4b8a49cfd7132d585f",
+            "p-2ebd3a08a1626ef4de84cc50",
+            "p-d11cff20420eec52b17c367e"
+          ],
+          "evidenceIds": ["e7", "e16", "e17", "e18"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limits above which a garage is no longer a standard garage were missing.",
+          "resolutionNote": "The main limits are given as examples, with quotes.",
+          "resolutionEvidence": [
+            "p-d11cff20420eec52b17c367e",
+            "p-49b105b44bf008ce18793099",
+            "p-35a7b037ca77b32b700f2378",
+            "p-2a260a4191c0305a7e1c88aa",
+            "p-bd67d94cf8bd1e22694a9b97",
+            "p-6e8b2c24870b0f1838f4cd39"
+          ],
+          "evidenceIds": ["e18", "e21", "e22", "e23", "e24", "e25", "e26", "e27"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The limits depend on the area, which was not defined.",
+          "resolutionNote": "Definition added with quotes.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-0e522184d89e41a40e359e0f",
+            "p-e2bc2da9c389707b5ba82f16"
+          ],
+          "evidenceIds": ["e7", "e30", "e28", "e29"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The exceptions under 2°, g) were missing.",
+          "resolutionNote": "Added with quotes.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-225496d6d8767dd50fe51e42",
+            "p-49b105b44bf008ce18793099"
+          ],
+          "evidenceIds": ["e7", "e19", "e20"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": ["p-c7229b4b8a49cfd7132d585f"],
+          "evidenceIds": ["e16"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e16 to e30 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c7229b4b8a49cfd7132d585f",
+            "p-2ebd3a08a1626ef4de84cc50",
+            "p-d11cff20420eec52b17c367e",
+            "p-225496d6d8767dd50fe51e42",
+            "p-49b105b44bf008ce18793099",
+            "p-35a7b037ca77b32b700f2378",
+            "p-2a260a4191c0305a7e1c88aa",
+            "p-bd67d94cf8bd1e22694a9b97",
+            "p-6e8b2c24870b0f1838f4cd39",
+            "p-0e522184d89e41a40e359e0f",
+            "p-e2bc2da9c389707b5ba82f16"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": ["p-b564b7b32e629bfb1133cd69"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7229b4b8a49cfd7132d585f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ebd3a08a1626ef4de84cc50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d11cff20420eec52b17c367e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49b105b44bf008ce18793099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35a7b037ca77b32b700f2378",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a260a4191c0305a7e1c88aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd67d94cf8bd1e22694a9b97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8b2c24870b0f1838f4cd39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e522184d89e41a40e359e0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2bc2da9c389707b5ba82f16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-225496d6d8767dd50fe51e42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+      "inputSha256": "a97aa0b21a7b3675b879d82a25f873bdf8f877f732a66d461a9abc08c5ef2b6a",
+      "outputSha256": "b1214c570cb4324fe03a59ae348e18c81f083b6fd05b127388ecb4f69d09b673",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+      "inputSha256": "2d3022f8dc6568663c192b1cd59659eff7ef5ea4b7bdad02505ba3c51d4b66ee",
+      "outputSha256": "bea1dc11d4779567b3e5527d5e5c4a2c449d32e5d5a53c49b99dfbb8b34d4b92",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The fee applies for a fixed term, but the record has no start or end date, so search could show it as current after 2027.",
+          "resolutionNote": "Start 2026-01-01 and exclusive end 2028-01-01 added from art. 1.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+      "inputSha256": "d288fcd4561dfbbaf0e2091a36cc6923f22bbb56ab338ddab702e5c6fe255476",
+      "outputSha256": "f33a190d760f3223e8bace1d97de2516b1c86c444265cea3aada6bd1cd38b861",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave 1 January 2028 as settled. An adopted act that is not archived may postpone it. The record also did not say that an older rule on the same material already exists.",
+          "resolutionNote": "Kept 1 January 2028, which the archived texts prove; added a warning to check the date, and the recital that shows the older rule.",
+          "resolutionEvidence": [
+            "p-d029ceb961b5521cfe079d26",
+            "p-aa2edba3454e27b076a45e53",
+            "p-d58cbf9eabef4408dd5e0256"
+          ],
+          "evidenceIds": ["e3", "e4", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The notes did not mention the adopted but not archived act that may postpone the start and replace Part 5.",
+          "resolutionNote": "Start and open end unchanged; both notes now name the act and the start note says the date must be checked.",
+          "resolutionEvidence": [
+            "p-d029ceb961b5521cfe079d26",
+            "p-aa2edba3454e27b076a45e53",
+            "p-d58cbf9eabef4408dd5e0256"
+          ],
+          "evidenceIds": ["e3", "e4", "e6", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The adopted act that may postpone the date was not named, and the list held remarks on earlier editing rounds.",
+          "resolutionNote": "Named the act as orientation only, not as evidence; removed the editing remarks; stated what is not worked out.",
+          "resolutionEvidence": ["p-aa2edba3454e27b076a45e53"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the text names no actor. Art. 4(4) makes suppliers responsible for labelling under Title III, which holds art. 29, and art. 2, point 26, defines supplier.",
+          "resolutionNote": "Named the supplier with both provisions.",
+          "resolutionEvidence": [
+            "p-405745b0e3832d4c8d0ce39b",
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-42af2978fd14645258f6be37"
+          ],
+          "evidenceIds": ["e1", "e7", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what the copy must hold or in which language.",
+          "resolutionNote": "Listed the label elements of art. 17(1), the language rule of art. 17(2) and the place of a required UFI.",
+          "resolutionEvidence": [
+            "p-405745b0e3832d4c8d0ce39b",
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ],
+          "evidenceIds": ["e1", "e9", "e12"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The condition called the material \"a hazardous mixture named in Part 5\" without saying which.",
+          "resolutionNote": "Named the material and the classification as hazardous.",
+          "resolutionEvidence": ["p-405745b0e3832d4c8d0ce39b", "p-9c820443c607e016e306e9c1"],
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of waste in art. 1(3) was missing.",
+          "resolutionNote": "Added it.",
+          "resolutionEvidence": ["p-cd0ed5b48853f9812d028a62"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The supplier duty, label content, UFI place, waste exclusion and older rule had no evidence in the record.",
+          "resolutionNote": "Added exact quotes for them; the existing evidence is unchanged.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-42af2978fd14645258f6be37",
+            "p-01b63d64d35d06bd826c7a10",
+            "p-cd0ed5b48853f9812d028a62",
+            "p-d58cbf9eabef4408dd5e0256",
+            "p-9e3dfd11e100fe82dab3ff41"
+          ],
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d029ceb961b5521cfe079d26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d58cbf9eabef4408dd5e0256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405745b0e3832d4c8d0ce39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd0ed5b48853f9812d028a62",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-22825790-99bc-417b-baa9-f9b02a26fec5 and validate.history fr-a525642d-7747-4579-beb4-41ba2e456aa2",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
