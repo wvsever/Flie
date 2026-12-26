@@ -1,0 +1,2572 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d41c1a4ce8b00d3da4cc4ee7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "795e81cfacca17d1de5b3d688de556b607bad7c2",
+  "startedAt": "2026-12-26T00:42:51Z",
+  "completedAt": "2026-12-26T00:42:51Z",
+  "assigned": [
+    "lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d",
+    "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-713c7116-fd45-48bb-9d26-45caa4531473",
+    "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+    "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+    "lk-b92de4f0-b63c-48fc-906e-f722a023b1d5",
+    "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+    "lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994",
+    "lk-dc50d988-4eeb-4ec5-a9bc-73165921a779",
+    "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+    "lk-f80622b4-a288-4de8-9d82-02193918dd5d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e43bbf9-bbf0-40d8-bf88-bfbfebe2d71d",
+      "inputSha256": "9444e52b596f1adc280419aa735b5005b07982d9954a0f87ab56920031b2d2d5",
+      "outputSha256": "e3b4d5e9d67c1043dae6bd23ea4ace93b05c7d793a4c144d11994efce484c01b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave class 3 or 2 to every such discharge. Rubric 3 covers only discharges in another way than rubrics 52 and 54, so a discharge into groundwater got a wrong class.",
+          "resolutionNote": "Scope of rubric 3 added as a condition.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "No exception was given for indirect discharge into groundwater (class 2 or not classified) or for treated wastewater.",
+          "resolutionNote": "Rubrics 52.1.1, 52.2 and 3.6.1 added.",
+          "resolutionEvidence": [
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-616080d736b9a0de54f47319",
+            "p-7cc766fe0a4334822966952c"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e13",
+            "e9",
+            "e12",
+            "e10",
+            "e11"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title had the same gap.",
+          "resolutionNote": "The exclusion of rubrics 52 and 54 is named.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb"
+          ],
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-feb5ff32856e85da5a15671c",
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e7, e8, e9, e10, e11, e12, e13, e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-616080d736b9a0de54f47319",
+            "p-7cc766fe0a4334822966952c",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Dated line on the change added.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+      "inputSha256": "bbd6f644b8c44d09b4cc7bf60e5b9f62f2f4ba6d04bb470c96b046486ddcedfa",
+      "outputSha256": "22975d23680ba81bb3622594729e9dde4fc18f8e0af0d4d8c3da0c1142edf9b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave one calculation for every infiltration facility. For projects with new or relaid roads art. 11 sets another surface, and art. 12 allows exceptions on request; both were missing.",
+          "resolutionNote": "Art. 11, first and third paragraphs, and art. 12, first paragraph, added.",
+          "resolutionEvidence": [
+            "p-18a7fac83783015e8050afec",
+            "p-e230f7c7fa07d865dd073e3a"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The 80 m² per buildable plot for road projects was missing.",
+          "resolutionNote": "Figure added.",
+          "resolutionEvidence": [
+            "p-18a7fac83783015e8050afec"
+          ],
+          "evidenceIds": [
+            "e11"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title presented the calculation as general.",
+          "resolutionNote": "The other surface for road projects is named.",
+          "resolutionEvidence": [
+            "p-18a7fac83783015e8050afec"
+          ],
+          "evidenceIds": [
+            "e11"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of art. 4 was only in a limitation, without the minimum unpaved zone of one quarter.",
+          "resolutionNote": "Added as a condition with a quotation.",
+          "resolutionEvidence": [
+            "p-ee8b8648599b4ed5b6bd6ebb"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e14"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2025-01-07; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-79831a29e6baba146fb84b03",
+            "p-4d314f3b8558fb42708b064a"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e7",
+            "e9"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e10, e11, e12, e13, e14, e15 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-18a7fac83783015e8050afec",
+            "p-e230f7c7fa07d865dd073e3a",
+            "p-ee8b8648599b4ed5b6bd6ebb"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Dated line on the change added.",
+          "resolutionEvidence": [
+            "p-18a7fac83783015e8050afec",
+            "p-e230f7c7fa07d865dd073e3a"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "411da5b89b3e67c25f07576f36cd066fab2139ba7b439c38ce412d4b48d5a481",
+      "outputSha256": "acf4b5622c898277ce0ac559e8d14d6fce8e999b299f559e11835bbf1552e434",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not give two neighbouring rubrics of the VLAREM I list of 31 May 2015 that matter for a construction company. Mortar and concrete-mortar plants have their own rubric 30.3, without a soil category and without a row in Annex I. Gypsum board and other gypsum products made with combustion units above 20 MW fall in rubric 20.3.8, which Annex I puts in category A. The text says the heading of rubric 30 only refers to rubric 20.3; it also defines the areas, which this row does not use.",
+          "resolutionNote": "Heading described completely; new entry on rubrics 30.3 and 20.3.8.",
+          "resolutionEvidence": [
+            "p-63ca356359262872fe45ece6",
+            "p-d5f318fc106d515db96d1d75",
+            "p-49187057208961b4566085e9"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "For category O the record gave only transfer, closure and bankruptcy. It left out the one-time investigation of Soil Decree art. 31: if no orienting investigation is registered, the operator of a category O installation begun before 29 October 1995, or the owner of land where such installations were operated, must have the report filed before 31 January 2027.",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e25",
+            "e26"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/6",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action listed the investigation moments without the one-time duty.",
+          "resolutionNote": "One sentence that points to art. 31.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99"
+          ],
+          "evidenceIds": [
+            "e25"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e22, e23, e24, e25, e26, e27, e28 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-63ca356359262872fe45ece6",
+            "p-d5f318fc106d515db96d1d75",
+            "p-49187057208961b4566085e9",
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-63ca356359262872fe45ece6",
+            "p-d5f318fc106d515db96d1d75",
+            "p-49187057208961b4566085e9",
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63ca356359262872fe45ece6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f318fc106d515db96d1d75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "a5e84b0736984d730e2f32d6a88a8b3192a0cf915dd1f148ddddf63025c183d3",
+      "outputSha256": "d015bfa892256252236a5084be19ff2a0e8778933104966e7094b25ab0696a38",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "For category O the record gave only transfer, closure and bankruptcy. It left out the one-time investigation of Soil Decree art. 31: if no orienting investigation is registered, the operator of a category O installation begun before 29 October 1995, or the owner of land where such installations were operated, must have the report filed before 31 January 2027.",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/6",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action listed the investigation moments without the one-time duty.",
+          "resolutionNote": "One sentence that points to art. 31.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99"
+          ],
+          "evidenceIds": [
+            "e17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e17, e18, e19, e20 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "b10219aabcb6b3bc7eb633c9aae52a2a96271fd344768db0acac67c403de88e2",
+      "outputSha256": "b3071a5e83fa2fe4ac387b0ab7c1b16ffcf215732bd34c1fc6763cde480ccf5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "For category O the record gave only transfer, closure and bankruptcy. It left out the one-time investigation of Soil Decree art. 31: if no orienting investigation is registered, the operator of a category O installation begun before 29 October 1995, or the owner of land where such installations were operated, must have the report filed before 31 January 2027.",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e24",
+            "e25"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action listed the investigation moments without the one-time duty.",
+          "resolutionNote": "One sentence that points to art. 31.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99"
+          ],
+          "evidenceIds": [
+            "e22"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The note did not say that the date is the start of art. 62 only and not of the classification.",
+          "resolutionNote": "Note reworded; date and evidence unchanged.",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9"
+          ],
+          "evidenceIds": [
+            "e14"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e22, e23, e24, e25 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "21b61b915159aa144b7daafa792a49da1e390ed65e41e42715fd7430fdf9031c",
+      "outputSha256": "108754c2d57e661abec434ef98cda5fd98493326ccc8f6356cc06f47d5d57c64",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "For category O the record gave only transfer, closure and bankruptcy. It left out the one-time investigation of Soil Decree art. 31: if no orienting investigation is registered, the operator of a category O installation begun before 29 October 1995, or the owner of land where such installations were operated, must have the report filed before 31 January 2027.",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action listed the investigation moments without the one-time duty.",
+          "resolutionNote": "One sentence that points to art. 31.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99"
+          ],
+          "evidenceIds": [
+            "e20"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The note did not say that the date is the start of art. 62 only and not of the classification.",
+          "resolutionNote": "Note reworded; date and evidence unchanged.",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9"
+          ],
+          "evidenceIds": [
+            "e15"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e20, e21, e22, e23 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "268cccb8fc62a41d6bd3d43e949e6a514873a35eba5484173c88ac549c0b0458",
+      "outputSha256": "4b0076af1e5308045def3bca163d2c2701d6c6edbdf2b7abbd6bcef6385a0df9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "For category O the record gave only transfer, closure and bankruptcy. It left out the one-time investigation of Soil Decree art. 31: if no orienting investigation is registered, the operator of a category O installation begun before 29 October 1995, or the owner of land where such installations were operated, must have the report filed before 31 January 2027.",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action listed the investigation moments without the one-time duty.",
+          "resolutionNote": "One sentence that points to art. 31.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99"
+          ],
+          "evidenceIds": [
+            "e20"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The note did not say that the date is the start of art. 62 only and not of the classification.",
+          "resolutionNote": "Note reworded; date and evidence unchanged.",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9"
+          ],
+          "evidenceIds": [
+            "e15"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e20, e21, e22, e23 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "48ba568df55435d59e26b01f14f0235ba7b355e5af6dcc5b6c3355014a3f0d28",
+      "outputSha256": "919ced9080ffb03e6408d52b44c4dfa93dfb5df2be72e67f331388d7358ecf3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 adds up the capacities of activities of the same rubric at one place. The record did not mention it.",
+          "resolutionNote": "Rule added as a condition with its quote; whether footnote (4) applies it is stated as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-b2f2d146a4f31e42005d325c",
+            "p-32e8e269fcec1c46d814ef2a"
+          ],
+          "evidenceIds": [
+            "e27",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e27 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-32e8e269fcec1c46d814ef2a"
+          ],
+          "evidenceIds": [
+            "e27"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-32e8e269fcec1c46d814ef2a"
+          ],
+          "evidenceIds": [
+            "e27"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "050df4d714949d86326ce28c6d95f7ea57f91ba7e4321e105d9ab517fed56873",
+      "outputSha256": "9d2b57e22c465c5a0ff5f4c4f3f72b80acb836e34a7e6129830d0e074f49ecb5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The introduction to the VLAREM I list of 31 May 2015 adds up the capacities of activities of the same rubric at one place. The record did not mention it.",
+          "resolutionNote": "Rule added as a condition with its quote; whether footnote (4) applies it is stated as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-ee7ff1a03f81626150843c72",
+            "p-32e8e269fcec1c46d814ef2a"
+          ],
+          "evidenceIds": [
+            "e23",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e23 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-32e8e269fcec1c46d814ef2a"
+          ],
+          "evidenceIds": [
+            "e23"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-32e8e269fcec1c46d814ef2a"
+          ],
+          "evidenceIds": [
+            "e23"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-713c7116-fd45-48bb-9d26-45caa4531473",
+      "inputSha256": "8b4192dda4af1dfbeb2a3b72982fce46db96cfde78a00ce5808eab7489df9868",
+      "outputSha256": "a7ce43595aadf981bc4bef13c02f2f652d4830a5bcda4e776ef0fae7efaf4f79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The general limits were stated without the derogation of art. 5.3.2.4: where annex 5.3.2 has limits for the activity, those apply instead. Discharges that rubric 3 does not classify and dewatering water were not excluded either.",
+          "resolutionNote": "Art. 5.3.2.4, §§ 1 and 3, art. 4.2.9.1 and rubric 3, note 2, added.",
+          "resolutionEvidence": [
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-c26d8e280186c83daef79937",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-b40130dc14432f85fcc2b473",
+            "p-3b7febc7834c3e5e2f2a09cc",
+            "p-5a21df2a304171c44103cddb",
+            "p-feb5ff32856e85da5a15671c",
+            "p-2d3453c245856b65012f9482"
+          ],
+          "evidenceIds": [
+            "e19",
+            "e20",
+            "e16",
+            "e23",
+            "e21",
+            "e22",
+            "e15",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what industrial wastewater is (not cooling or dewatering water, but some mixtures are included) or when it counts as free of dangerous substances.",
+          "resolutionNote": "Arts. 1.1.2, 4.2.1.1, 4.2.1.2 and 4.2.2.1 added.",
+          "resolutionEvidence": [
+            "p-c26d8e280186c83daef79937",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-345a438ed7400b87dc66780e",
+            "p-7731d5b223eff5621f830f7f",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e24",
+            "e17",
+            "e15",
+            "e18"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title presented the general limits as always applying.",
+          "resolutionNote": "The derogation for sector limits is named.",
+          "resolutionEvidence": [
+            "p-b40130dc14432f85fcc2b473"
+          ],
+          "evidenceIds": [
+            "e19"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that the relation to the dewatering rules was not examined.",
+          "resolutionNote": "Replaced; the relation is now stated as an exception.",
+          "resolutionEvidence": [
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-2d3453c245856b65012f9482"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e23"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-f3c31035d6bd16f1f0309ea1",
+            "p-c26d8e280186c83daef79937",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-b40130dc14432f85fcc2b473",
+            "p-5a21df2a304171c44103cddb",
+            "p-feb5ff32856e85da5a15671c",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e16",
+            "e24",
+            "e21",
+            "e22",
+            "e15",
+            "e19"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e15, e16, e17, e18, e19, e20, e21, e22, e23, e24 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c26d8e280186c83daef79937",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-345a438ed7400b87dc66780e",
+            "p-7731d5b223eff5621f830f7f",
+            "p-b40130dc14432f85fcc2b473",
+            "p-3b7febc7834c3e5e2f2a09cc",
+            "p-5a21df2a304171c44103cddb",
+            "p-feb5ff32856e85da5a15671c",
+            "p-2d3453c245856b65012f9482",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447ba3d0307c36d2eeb1000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40130dc14432f85fcc2b473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7febc7834c3e5e2f2a09cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7731d5b223eff5621f830f7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3508299b3281f11d303abd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c31035d6bd16f1f0309ea1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "ae47ba72335ba73f69862854f4e4ebb2d4d818010db2cf4000ca7bd846cf5d30",
+      "outputSha256": "0b26f3e8b518ad2fae24e8940150263fcee4a4ff49e4fffe69d3ec48e9065c3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that a category O soil depot has an investigation \"at transfer, closure and bankruptcy only\". Soil Decree art. 31 adds a one-time investigation, for the operator before 31 January 2027.",
+          "resolutionNote": "\"Only\" removed; art. 31 and its date added.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e43",
+            "e44"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not mention the one-time investigation that Soil Decree art. 31 imposes on the owner of land where annex I installations begun before 29 October 1995 were operated and no orienting investigation is registered (before 31 December 2021 if one is B, before 31 December 2023 if one is A and none is B).",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e43",
+            "e44"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e45",
+            "e46"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e43, e44, e45, e46 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e43",
+            "e44",
+            "e45",
+            "e46"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Pointers and a dated line on the change added.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e43",
+            "e44",
+            "e45",
+            "e46"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a8c8df04-c544-4536-b622-fb73530bb751",
+      "inputSha256": "3235da46da3315a7a5550053e2520f46105e53197d1a66b7bbd19fc56526c647",
+      "outputSha256": "f977ebe3b19e03d624296448a42caca45e94fb03986d577f7db231a9831f51b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of short-term transport storage was stated without its counter-exception: stores in ports, along quays or in railway yards intended for regular short-term storage are subject to the rules.",
+          "resolutionNote": "Second subparagraph of art. 5.17.4.1.2 § 2 added.",
+          "resolutionEvidence": [
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The capacities depend on the liquid group, but the groups and the GHS02-only rule for liquid fuels were not stated as conditions.",
+          "resolutionNote": "Definitions of art. 1.1.2 and art. 5.17.4.1.2 § 1 added.",
+          "resolutionEvidence": [
+            "p-7fe55cd0474f3b2d6fe48c65",
+            "p-256c0827eccaf30608e03f3f",
+            "p-e8ce2e1eb0d0e72cd9d78dae"
+          ],
+          "evidenceIds": [
+            "e31",
+            "e13",
+            "e34",
+            "e37",
+            "e32",
+            "e35",
+            "e33",
+            "e36",
+            "e30"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A remark named an earlier reviewer and another said that a version was not yet in force.",
+          "resolutionNote": "Both remarks corrected; the substance is kept.",
+          "resolutionEvidence": [
+            "p-e8ce2e1eb0d0e72cd9d78dae"
+          ],
+          "evidenceIds": [
+            "e31"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-12-06; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-86f05fd85bb4b4746c75ab22",
+            "p-bed215324516fc36b4f4ceb3",
+            "p-baad0e64b29a1faf9b81c653",
+            "p-ca8ab011699a36bf880a2977",
+            "p-9f4f9d1c26069a75f657aa5c",
+            "p-893ab63fd4143c759914c6dc",
+            "p-e8ce2e1eb0d0e72cd9d78dae"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e1",
+            "e15",
+            "e31",
+            "e22",
+            "e26"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e29, e30, e31, e32, e33, e34, e35, e36, e37 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-87ff9921f54b4ffc71c6d2eb",
+            "p-256c0827eccaf30608e03f3f",
+            "p-e8ce2e1eb0d0e72cd9d78dae",
+            "p-7fe55cd0474f3b2d6fe48c65"
+          ],
+          "evidenceIds": [
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "e37"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ce2e1eb0d0e72cd9d78dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f05fd85bb4b4746c75ab22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4f9d1c26069a75f657aa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b92de4f0-b63c-48fc-906e-f722a023b1d5",
+      "inputSha256": "1acf4283ca8dca87c411bea44f2586a51dded8cc611d029994219a53146cffad",
+      "outputSha256": "a46cfd535aa87de688d478e50253dea2ff42d09d2cc9df0d7cf3f2e455fd76f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The duty was stated without the borings that rubric 55.1 does not classify, such as foundation borings, monitoring wells and most geotechnical borings, and without the separate rule for groundwater wells.",
+          "resolutionNote": "Exclusions of rubric 55.1, chapter 6.9 and art. 5.53.5.1 added.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52",
+            "p-846bb2ff64bc429ad8f7c223",
+            "p-a4f719620cb1b8ebb3676a11",
+            "p-3891b22d79b716bd4e93370d"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e9",
+            "e10",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record named rubric 55 but did not say what it covers.",
+          "resolutionNote": "Content of rubrics 55.1 to 55.3 added.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that most borings on construction sites are left out.",
+          "resolutionNote": "Main exclusions named.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation left the content of rubric 55 unchecked.",
+          "resolutionNote": "Replaced now that the rubric is quoted.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-7381abcb682cd388c348ec47",
+            "p-b006366cb1108faae43652c3",
+            "p-7d06dd26fbb65b7964bf56f8",
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e5, e6, e7, e8, e9, e10 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52",
+            "p-846bb2ff64bc429ad8f7c223",
+            "p-a4f719620cb1b8ebb3676a11",
+            "p-3891b22d79b716bd4e93370d"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-846bb2ff64bc429ad8f7c223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7381abcb682cd388c348ec47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d06dd26fbb65b7964bf56f8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+      "inputSha256": "846452f759c05e7ceef1974a05130c7880345af9af4a6bfd01428667fd9218b2",
+      "outputSha256": "1036bbf6e6ca741eeecd18281c1c7594629e571f9899ad75f1763bb235396ae7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the flows of all extractions of one environmental-technical unit count together, nor which extractions of rubrics 53.5, 53.7, 53.8 and 53.12 are first class. An operator with several smaller wells could think the duty does not apply.",
+          "resolutionNote": "Introduction of rubric 53 and the first-class limits added.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e19",
+            "e18",
+            "e20",
+            "e23",
+            "e21",
+            "e24",
+            "e22"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show the counting rule.",
+          "resolutionNote": "Counting rule named.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319"
+          ],
+          "evidenceIds": [
+            "e17"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that the next annex version was not used.",
+          "resolutionNote": "It was compared: only rubric 53.3 changes.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319"
+          ],
+          "evidenceIds": [
+            "e17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-f389c90800b415a2062c326b",
+            "p-e5105981344cd985ee9aa7db",
+            "p-e82c354fc99b52790dd7b76f",
+            "p-c71c1ef07d662b2559e980e2",
+            "p-616080d736b9a0de54f47319",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e17",
+            "e21",
+            "e4",
+            "e5",
+            "e9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e17, e18, e19, e20, e21, e22, e23, e24 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f389c90800b415a2062c326b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5105981344cd985ee9aa7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82c354fc99b52790dd7b76f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994",
+      "inputSha256": "2a067994f5d0e2ed7a4d0b2ad8311f896f46961d83df960d33eb7a4fd398f95c",
+      "outputSha256": "7f7f7caf67550f27cc68339ac20dbff0a4000227963d0085070df11a2cc1c32f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The duty was stated without the borings that rubric 55.1 does not classify, such as foundation borings, monitoring wells and most geotechnical borings, and without the separate rule for groundwater wells.",
+          "resolutionNote": "Exclusions of rubric 55.1, chapter 6.9 and art. 5.53.5.1 added.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52",
+            "p-846bb2ff64bc429ad8f7c223",
+            "p-a4f719620cb1b8ebb3676a11",
+            "p-3891b22d79b716bd4e93370d"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e9",
+            "e10",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record named rubric 55 but did not say what it covers.",
+          "resolutionNote": "Content of rubrics 55.1 to 55.3 added.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that most borings on construction sites are left out.",
+          "resolutionNote": "Main exclusions named.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation left the content of rubric 55 unchecked.",
+          "resolutionNote": "Replaced now that the rubric is quoted.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-7381abcb682cd388c348ec47",
+            "p-b006366cb1108faae43652c3",
+            "p-292b8c8bc6effe3f6e6bd3ef",
+            "p-c6834de3be56f462fcd8ba52"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e5, e6, e7, e8, e9, e10 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c6834de3be56f462fcd8ba52",
+            "p-846bb2ff64bc429ad8f7c223",
+            "p-a4f719620cb1b8ebb3676a11",
+            "p-3891b22d79b716bd4e93370d"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-846bb2ff64bc429ad8f7c223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7381abcb682cd388c348ec47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292b8c8bc6effe3f6e6bd3ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dc50d988-4eeb-4ec5-a9bc-73165921a779",
+      "inputSha256": "9b56bd8f587795e153b9c86073b6ca25457b2d30d2fb0c71010ca66712444f15",
+      "outputSha256": "c6525c4f15efa77ee4bbe70010cd938f3aab94f4613349edeb82429066458c57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record used industrial wastewater without the decree's own definition, which is wider than in VLAREM II. A reader could think that dewatering water escapes the criteria, while VLAREM II art. 4.2.9.1 applies them to it.",
+          "resolutionNote": "Definition of art. 1, 13° and VLAREM II art. 4.2.9.1, § 3, 3°, d) added.",
+          "resolutionEvidence": [
+            "p-c19928d3461a2b074766f8d5",
+            "p-ec7d9c56113851331edd2d20",
+            "p-2d3453c245856b65012f9482",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e13",
+            "e14",
+            "e10",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The capacity on which the 2.5 % limits rest was defined without the words that leave out the peak factor of 1.714, so the limit could be calculated wrongly.",
+          "resolutionNote": "Definition of art. 1, 21° completed.",
+          "resolutionEvidence": [
+            "p-e9b2d9d0210027c2d8f09d24"
+          ],
+          "evidenceIds": [
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Emergency discharges fall under art. 3, which was only in a limitation.",
+          "resolutionNote": "Added as an exception.",
+          "resolutionEvidence": [
+            "p-3f7766a88ca0688e33c65514",
+            "p-6d1aed826841380af34bcbc9"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-3f7766a88ca0688e33c65514",
+            "p-c19928d3461a2b074766f8d5",
+            "p-ec7d9c56113851331edd2d20",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e8",
+            "e10",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e8, e9, e10, e11, e12, e13, e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c19928d3461a2b074766f8d5",
+            "p-e9b2d9d0210027c2d8f09d24",
+            "p-ec7d9c56113851331edd2d20",
+            "p-6d1aed826841380af34bcbc9",
+            "p-2d3453c245856b65012f9482",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Dated line on the change added.",
+          "resolutionEvidence": [
+            "p-c19928d3461a2b074766f8d5",
+            "p-ec7d9c56113851331edd2d20",
+            "p-2d3453c245856b65012f9482",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e13",
+            "e14",
+            "e10",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7d9c56113851331edd2d20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3453c245856b65012f9482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447ba3d0307c36d2eeb1000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3508299b3281f11d303abd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f7766a88ca0688e33c65514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d1aed826841380af34bcbc9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+      "inputSha256": "0b69e0358a98b3dceec1318512220f2c4a4c042c83b78bc2fc9f5d59cc8b9b9f",
+      "outputSha256": "2e910e093978384004b1ae57de149f34de6b9cdee08a83fb034eefa47035369a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "For category O the record gave only transfer, closure and bankruptcy. It left out the one-time investigation of Soil Decree art. 31: if no orienting investigation is registered, the operator of a category O installation begun before 29 October 1995, or the owner of land where such installations were operated, must have the report filed before 31 January 2027.",
+          "resolutionNote": "Pointer added to the legend entry and a new entry with who, which land and the terms, in the same words as lk-7016b71a-2f4a-42a2-af92-000000000118.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption that belongs to the owner duty of art. 31 was missing with it.",
+          "resolutionNote": "Conditions of art. 31, § 3, and the term for the request added.",
+          "resolutionEvidence": [
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation sent the reader to an unnamed \"operative article\" for the first investigation.",
+          "resolutionNote": "Art. 31 named.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e18, e19, e20, e21 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5ec9643f4e6c5838931d3e99",
+            "p-ebd4450c8c76bf131a38bf47",
+            "p-bb2dea57996875406ae9a152"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e19",
+            "e20",
+            "e21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f80622b4-a288-4de8-9d82-02193918dd5d",
+      "inputSha256": "a169cbbe7e337b9689248c6e9ac37f81109def1330d7fadeffe27f0d80c6696c",
+      "outputSha256": "116bb99a2dcc60664c7136f59c68565b83fe4fd43d94b8c8bba98357a040c6ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The scope of rubric 3 (not the ways of rubrics 52 and 54) and the meaning of industrial wastewater (not cooling or dewatering water, but some mixtures are included) were missing. So were the reporting-limit rule and the conversions, which can change the class.",
+          "resolutionNote": "All four added as conditions.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-b9dbddf4eef21b1827f6c1d6",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-345a438ed7400b87dc66780e",
+            "p-feb5ff32856e85da5a15671c",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e11",
+            "e12",
+            "e20",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Discharge into groundwater has its own classes (1 or 2, whatever the flow), and tunnel-wall washing water can be unclassified; the record gave class 3 to small flows without saying so.",
+          "resolutionNote": "Rubrics 52.1.1, 52.2, 3.6.3 and 3.7 and remark 2, d) and j) added.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-616080d736b9a0de54f47319",
+            "p-feb5ff32856e85da5a15671c",
+            "p-038ce67f10dff6c94c3455a6",
+            "p-7cc766fe0a4334822966952c"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e10",
+            "e7",
+            "e9",
+            "e8",
+            "e3",
+            "e17",
+            "e16",
+            "e19",
+            "e18"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title had the same gaps.",
+          "resolutionNote": "Scope and reporting limit named.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-feb5ff32856e85da5a15671c"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e12",
+            "e14"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "No limits per day, month or year were given.",
+          "resolutionNote": "Conversions by remark 1 added.",
+          "resolutionEvidence": [
+            "p-feb5ff32856e85da5a15671c",
+            "p-5a21df2a304171c44103cddb"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that the reporting-limit remark was not stated.",
+          "resolutionNote": "Replaced.",
+          "resolutionEvidence": [
+            "p-feb5ff32856e85da5a15671c"
+          ],
+          "evidenceIds": [
+            "e14"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "KNOWN 2026-11-03; the note says what the date rests on.",
+          "resolutionEvidence": [
+            "p-feb5ff32856e85da5a15671c",
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-345a438ed7400b87dc66780e",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e12",
+            "e20",
+            "e13"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17, e18, e19, e20 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-5a21df2a304171c44103cddb",
+            "p-7fc0aeceae4d5d3fa56e8cda",
+            "p-616080d736b9a0de54f47319",
+            "p-b9dbddf4eef21b1827f6c1d6",
+            "p-447ba3d0307c36d2eeb1000f",
+            "p-345a438ed7400b87dc66780e",
+            "p-feb5ff32856e85da5a15671c",
+            "p-038ce67f10dff6c94c3455a6",
+            "p-7cc766fe0a4334822966952c",
+            "p-1d3508299b3281f11d303abd"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447ba3d0307c36d2eeb1000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3508299b3281f11d303abd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-0d04d8d0-ab84-49c0-8bd5-7b87fa2b458e and validate.history fr-d81e4f5c-593c-419b-853f-cf8cf8d5675e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
