@@ -1,0 +1,354 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T04:18:27Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "da67f1f679f8b9ad09717b1dc225ea50608583a0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11826076747,
+   "processPeakRssBytes": 999264256,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11826076337,
+   "waitedChildCpuNanoseconds": 2005285000,
+   "waitedChildPeakRssBytes": 999264256
+  },
+  "runAttempt": "1",
+  "runId": "51895356234",
+  "startedAt": "2026-12-26T04:18:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f57498d4-5d59-443c-be8c-b444450bb2a5",
+ "requestSha256": "7837f13b48da909dff534ceb7e01ae2ee7e906d1caf661e4c525797e60db08fe",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3fcbfe7d51c49fe6a5983ffac81868c81a27e9f2281911829a80b094b315d3e4",
+   "digestVersion": "2",
+   "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "mainCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "propositionDigests": {
+    "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d": "16af9c31fff347a08d7ac923d5f048b33894a09699f0750592d370d9a498d658",
+    "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9": "f6ccd79bb4e34d52d269291a397b89191cb526d17882e36db38cfd1fa5fb2e61",
+    "lk-9f70318f-8524-420c-a700-af037c945d54": "ffe6456a774c797b962bf57720a198b560edd423b1c9894243aff88ac1cabc5c",
+    "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85": "18abcbda419a496bc27f4b708937ff314881ecbe0f6a085eafd07bdab75926a7",
+    "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38": "beb7b8b8e358592498ffae01d2f9c88f1cc7bb8ef20f6c73e0ed0bca3928e68e",
+    "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a": "b52af861399ee346e50c53921fef87c61ab7ee696ace84244a6d5bd58f848095"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "9ef671c2b0f674d6a7d87f64724a6f532a5aa4861718d59254f865d6afb462fd",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "3713b8e6704a9e357f8fe29a17cb156a14440219401fd47807cde9474a5cc138",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3713b8e6704a; this record has 16af9c31fff3",
+      "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "16af9c31fff347a08d7ac923d5f048b33894a09699f0750592d370d9a498d658",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-498e0d7e8a7350900093648d",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3c9f3730c4123846a82daf57",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c6188d3a919beb78120e861f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ffe6456a774c797b962bf57720a198b560edd423b1c9894243aff88ac1cabc5c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-498e0d7e8a7350900093648d",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c6188d3a919beb78120e861f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-13e7549d444d60ec1ff7f202",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1122bb64cf72ac3b180d5b3f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-881605a4836e3740491f9d56",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9f70318f-8524-420c-a700-af037c945d54",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "beb7b8b8e358592498ffae01d2f9c88f1cc7bb8ef20f6c73e0ed0bca3928e68e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3c9f3730c4123846a82daf57",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c6188d3a919beb78120e861f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-13e7549d444d60ec1ff7f202",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1122bb64cf72ac3b180d5b3f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38",
+    "valid": true
+   },
+   {
+    "currentDigest": "25e2fd02492c042e5a0a687f23ecead18a4451133bd35a503b8abdbe4a316079",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 25e2fd02492c; this record has f6ccd79bb4e3",
+      "propositionId": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f6ccd79bb4e34d52d269291a397b89191cb526d17882e36db38cfd1fa5fb2e61",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3501155fd83e314914ec267d",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-956619f0d723404d1dfd1ed6",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-48e6942bf0559854d641bdca",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d3b099b675dac0b0abb0c1ba",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37e1fc6b7ea2f85b64338d0f",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+    "valid": true
+   },
+   {
+    "currentDigest": "87182b669dca1d579c04eaf8b9c733a89be371b7b1dbd6a95f5fe3b2b1fb121a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 87182b669dca; this record has 18abcbda419a",
+      "propositionId": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "18abcbda419a496bc27f4b708937ff314881ecbe0f6a085eafd07bdab75926a7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5a910d2167b313c5fa98e82c",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5a910d2167b313c5fa98e82c",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-956619f0d723404d1dfd1ed6",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-348be597606062dd821819dc",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4e6da689153a47b444bce521",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c401ca455a5aeb77f903ac13",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9c0c09916c03c358777c4e58",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+    "valid": true
+   },
+   {
+    "currentDigest": "9a9d8fd244b65156dffa270041e71939bdeae3cd964c0dff1eec734cca6ce5bd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9a9d8fd244b6; this record has b52af861399e",
+      "propositionId": "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b52af861399ee346e50c53921fef87c61ab7ee696ace84244a6d5bd58f848095",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b0944917b2c6e77705a46f36",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b0944917b2c6e77705a46f36",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d98e891945eb14fc361af3fe",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-167b966a860b20681e9a22bf",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
