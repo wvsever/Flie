@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-df56126b-b3b5-473a-8c14-62fae46e4b35",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3263,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-e7e4fcc92c6e00df381e8c2e",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+      "startedAt": "2026-12-26T07:00:09Z",
+      "completedAt": "2026-12-26T07:09:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+          "inputSha256": "1d44c3f7a25980020416d75f85326a4b7ca85a87b8322e0ffbb2683fc4564dd4",
+          "outputSha256": "a97aa0b21a7b3675b879d82a25f873bdf8f877f732a66d461a9abc08c5ef2b6a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f1] Annex I, point 6.1.1, second paragraph, of Directive 2006/42/EC (archived passage p-851996009f9512abcb30cabd) provides that the working coefficients for components laid down in points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery intended for lifting persons and must, as a general rule, be doubled. The record states \"normally 7\" without this derogation, so for person-lifting machinery (relevant on construction sites, e.g. builders hoists and platforms) it gives a coefficient that is too low.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception with a new evidence item quoting Annex I, point 6.1.1, second paragraph (passage p-851996009f9512abcb30cabd): \"De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines die bestemd zijn voor het heffen of hijsen van personen en moeten in de regel worden verdubbeld.\" and qualify the quantity: normally 7, as a general rule doubled for machinery intended for lifting persons.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted after reading the archived Dutch text of Directive 2006/42/EC: Annex I, point 6 (machinery presenting hazards due to the lifting of persons), point 6.1.1, second paragraph, states that the working coefficients for components laid down in points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery intended for lifting persons and must as a general rule be doubled. Added evidence e6 with that sentence, an exception, a second quantity ('as a general rule doubled'), the qualification in the action text and a dated limitation line. The other review of this round passed the record; the binding text supports the finding.",
+              "resolutionEvidence": [
+                "e6",
+                "p-851996009f9512abcb30cabd"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-30cec0516e9f0e7000be71c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-851996009f9512abcb30cabd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-134b4650c569fd5d76d35979",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery): not archived, not read."
+          ],
+          "notes": "LR5 improvement 2026-12-26: Annex I, point 6.1.1, derogation for machinery intended for lifting persons added."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10356 propositions, worktree at main 87711119d5b3 with the correction"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10356 records, 4779 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed record)"
+        },
+        {
+          "command": "Factory validate.proposition fr-a04f8091-0c60-49bf-b7a8-4d106d73acea and validate.history fr-4e16d469-75ae-4bbc-b489-961b5a09376f",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main 87711119d5b3, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 1d44c3f7a259 -> a97aa0b21a7b"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-e7e4fcc92c6e00df381e8c2e, fence 3263 (scope improvement:lp-7e553d9013511e02a7efa6f9), routed by improvement.plan fr-e845022d-6807-4a4f-9d5f-a79eaf93ffc7. Findings handled: the published FINAL_REVIEW results claude-w25-rev-a (CORRECT, MAJOR f1, resolved) and claude-w25-rev-b (PASS, no findings). No split or merge. Twin check: the Directive lifting-chain coefficient record lk-b2b131dd already states the 6.1.1 doubling, and the Regulation counterpart lk-72f1bc73 already holds it; no twin with the same defect found."
+    },
+    "propositions": {
+      "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+        "kind": "threshold",
+        "title": "Directive: textile lifting sling working coefficient",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-30cec0516e9f0e7000be71c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gebruiksco\u00ebffici\u00ebnt van kabels of stroppen van textielvezel hangt af van het materiaal, de wijze van vervaardiging, de afmetingen en het gebruik. De co\u00ebffici\u00ebnt moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze co\u00ebffici\u00ebnt bedraagt in de regel 7, op voorwaarde dat de gebruikte materialen van een zeer goede, gecontroleerde kwaliteit zijn en dat de wijze van vervaardiging geschikt is voor de beoogde gebruiksomstandigheden. Indien dit niet het geval is, wordt de co\u00ebffici\u00ebnt in de regel op een hogere waarde vastgelegd om een gelijkwaardig veiligheidsniveau te bieden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van \u25baC1 20 januari 2027 \u25c4 ingetrokken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-134b4650c569fd5d76d35979",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Rectificatie, PB L 169, 4.7.2023, blz. 35 ((EU) 2023/1230)"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van \u25baC1 20 januari 2027 \u25c4 ."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die v\u00f3\u00f3r \u25baC1 20 januari 2027 \u25c4 overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-851996009f9512abcb30cabd",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruiksco\u00ebffici\u00ebnten voor componenten zijn niet voldoende voor machines die bestemd zijn voor het heffen of hijsen van personen en moeten in de regel worden verdubbeld."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer or authorised representative within the scope of the cited machinery directive provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Select an adequate working coefficient based on material, manufacture, dimensions and use; normally seven if high controlled material quality and suitable manufacturing conditions are satisfied; generally higher otherwise for equivalent safety. For machinery intended for lifting persons the coefficient is as a general rule doubled (Annex I, point 6.1.1).",
+          "evidenceIds": [
+            "e1",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Normal value requires controlled high-quality materials and suitable manufacturing.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Generally higher if conditions are not fulfilled.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Machinery intended for lifting persons: the working coefficients for components laid down in Annex I, points 4.1.2.4 and 4.1.2.5, are not sufficient and must as a general rule be doubled (Annex I, point 6.1.1, second paragraph).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Last day: 19 January 2027. Regulation (EU) 2023/1230 repeals Directive 2006/42/EC with effect from 20 January 2027 (Article 51(2); date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35).",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "From 20 January 2027 Regulation (EU) 2023/1230 applies (Article 54, second paragraph; certain articles apply from earlier dates).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Normally 7, subject to conditions.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "For machinery intended for lifting persons, as a general rule doubled (Annex I, point 6.1.1).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the end of application of Directive 2006/42/EC (last day 19 January 2027; Regulation (EU) 2023/1230, Article 51(2), date as corrected by corrigendum C1), the general application of the Regulation from 20 January 2027 (Article 54) and the transitional rule of Article 52(1), quoted from the archived Dutch consolidated text of the Regulation. The corresponding requirement of the Regulation is not stated in this record.",
+          "LR5 improvement 2026-12-26: added the derogation of Annex I, point 6.1.1, second paragraph, of Directive 2006/42/EC (working coefficients of points 4.1.2.4 and 4.1.2.5 not sufficient for machinery intended for lifting persons and as a general rule doubled), quoted from the archived Dutch text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2027-01-20",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ],
+            "note": "Exclusive; the last day is 19 January 2027. Regulation (EU) 2023/1230, Article 51(2), repeals the Directive with effect from 20 January 2027, the date as corrected by corrigendum C1."
+          },
+          "transitional": [
+            {
+              "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "verifiedOn": "2026-12-26"
+        }
+      }
+    }
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "createdAt": "2026-12-26T07:09:55Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
