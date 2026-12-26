@@ -200,3 +200,4 @@
 | [EV-909a5346-52cb-49cb-b16b-ee2942488948](evidence/ev-909a5346-52cb-49cb-b16b-ee2942488948.md#ev-909a5346-52cb-49cb-b16b-ee2942488948) | Training for PU foams and glues on the Plan page (BC49) |
 | [EV-0215e2c6-e2f5-4e0f-a43f-0c4aea51214e](evidence/ev-0215e2c6-e2f5-4e0f-a43f-0c4aea51214e.md#ev-0215e2c6-e2f5-4e0f-a43f-0c4aea51214e) | The certificate itself with a maintenance visit (BC57) |
 | [EV-6614bcf4-ef43-4a21-85a6-68e3001cabd9](evidence/ev-6614bcf4-ef43-4a21-85a6-68e3001cabd9.md#ev-6614bcf4-ef43-4a21-85a6-68e3001cabd9) | The report itself with an equipment inspection (BC37) |
+| [EV-5371595f-3bfa-4c63-a882-103e64ad4846](evidence/ev-5371595f-3bfa-4c63-a882-103e64ad4846.md#ev-5371595f-3bfa-4c63-a882-103e64ad4846) | The paper itself with a vehicle's paper (BC45) |

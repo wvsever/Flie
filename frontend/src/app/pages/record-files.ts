@@ -25,8 +25,8 @@ export type InspectionFiles = RecordFiles<'inspectionId'>;
 const FILES_PER_RECORD = 5;
 
 /**
- * The paper itself with a company paper (BC67, ADR 0137), a maintenance visit (BC57, ADR 0116) or
- * an equipment inspection (BC37, ADR 0111): each file to download or remove, and a field to add one. The page that holds it reads the files
+ * The paper itself with a company paper (BC67, ADR 0137), a maintenance visit (BC57, ADR 0116)
+ * an equipment inspection (BC37, ADR 0111) or a vehicle's paper (BC45, ADR 0049): each file to download or remove, and a field to add one. The page that holds it reads the files
  * again after a change.
  */
 @Component({
