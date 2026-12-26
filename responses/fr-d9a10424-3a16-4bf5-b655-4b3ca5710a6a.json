@@ -1,0 +1,117 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T12:23:10Z",
+  "executorCommit": "2ca5bc36998c046ce7ae207e32947e7712764304",
+  "requestCommit": "8a779325855fd5a22d89dcdc8921942bd43d3ef7",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9613973,
+   "processPeakRssBytes": 54063104,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9614203,
+   "waitedChildCpuNanoseconds": 29202696000,
+   "waitedChildPeakRssBytes": 1021595648
+  },
+  "runAttempt": "1",
+  "runId": "51946916467",
+  "startedAt": "2026-12-26T12:22:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 34106,
+   "path": "responses/fr-d9a10424-3a16-4bf5-b655-4b3ca5710a6a/review-bundle-index.json",
+   "sha256": "cfd0dd4570685367cc0b3593abd8d3de45b2c03a9f6925194a70a515a3f87ea9"
+  },
+  {
+   "bytes": 244972,
+   "path": "responses/fr-d9a10424-3a16-4bf5-b655-4b3ca5710a6a/review-bundle.md",
+   "sha256": "3abfbd0fba612a5146d8321da01a8ebbd77c9548b7f8921573f3402c7f9d0ed3"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-d9a10424-3a16-4bf5-b655-4b3ca5710a6a",
+ "requestSha256": "be92c27242a45fb430f91797916f0b1a7e7ec567e7386831ceb61f589a0e8a08",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 2ca5bc36998c046ce7ae207e32947e7712764304",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 20.4
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 2ca5bc36998c046ce7ae207e32947e7712764304",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 10.7
+   }
+  ],
+  "knownReviewExposure": [],
+  "members": [
+   {
+    "digest": "6ef2c2019206272848510a25745e9751053abc5725a37de37bba03e075b0b46b",
+    "id": "lk-cda889da-1bfd-4bf1-952b-3b6695262713"
+   },
+   {
+    "digest": "88eb6c89f5e7bac31dfbf3ddcd6468eaf3f1d88fc35f61d3861094144be57b7e",
+    "id": "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc"
+   },
+   {
+    "digest": "562861d3ff7dc292024ecebd8f77046fa814f1daf966d9372e8a7e6c7a5f2e4b",
+    "id": "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879"
+   },
+   {
+    "digest": "552407f5bfaf2f08cfc378058c9f9edf0d164385d1824abb61d75766021e3e8b",
+    "id": "lk-d9a70418-cca2-49e7-b5c5-5718df2de4c7"
+   },
+   {
+    "digest": "0b897aa3372e5ed2a759f0efff3e9afb051895d311c4591e8e44f25fd0e88d12",
+    "id": "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1"
+   },
+   {
+    "digest": "eba8bcc224a7d6fd05f65b35ddce2f54d3dc25fc3a75da148e05df372d599cad",
+    "id": "lk-e62df074-dc75-4aad-bd4c-9eabbc713ffc"
+   },
+   {
+    "digest": "0dc038b29d03973040a4b2bd0d66025688eae7a82e605a846b4d3392e317fd20",
+    "id": "lk-e99b4080-19ea-447f-9962-4593dfde1da5"
+   },
+   {
+    "digest": "2672ef8307bae0f2046740533fb4e103b2558e3015aa9960ae0b535e77397e4b",
+    "id": "lk-ec4c4574-76df-4fdd-919c-2e056263c693"
+   },
+   {
+    "digest": "dc9fb3bb12c76db77650e572d28708010951bbc08b7f333244cece3da8c26bcb",
+    "id": "lk-ed098e7f-61df-4e16-b9f0-d02e416e3a8b"
+   },
+   {
+    "digest": "b85c23b320bf14b4cbe52000bb13e3a79a9be1fcff54530292d0d1b0d0c9e0cb",
+    "id": "lk-ee1ea712-b19b-4cdf-ac36-bc4b5c6e5f65"
+   },
+   {
+    "digest": "98bc8b730a0d31b8ae53b299dd842fb67853a9d036e3acbb7602ef57bd21038b",
+    "id": "lk-f070391d-0a0c-41d9-b2d1-45b09f49a81a"
+   },
+   {
+    "digest": "f2fadf3e80ae0b274faf2a08bae376098fd2f98b1ad0510657520c82f85e76c0",
+    "id": "lk-f0f33183-f05b-46c7-b708-009f76659a0f"
+   },
+   {
+    "digest": "861b7a355235d8c118fa24ab0ad5292e6e54362c50877cc613c8f60a07e67725",
+    "id": "lk-f24ebddc-9a0f-481e-9273-e02973ee3339"
+   },
+   {
+    "digest": "4a7c49ee6ca871703646f2d6560876737d6f18290434368fb8f5760f81ee88f5",
+    "id": "lk-f8da3c43-b30d-4714-a14c-11c5745bf023"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7-dates-273",
+ "status": "OK"
+}
