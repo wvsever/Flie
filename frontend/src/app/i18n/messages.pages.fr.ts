@@ -3428,8 +3428,6 @@ export const pagesFr: PageMessages = {
   'trips.record': 'Enregistrer le trajet',
   'trips.myTrips': 'Mes trajets',
   'trips.recordedDone': 'Trajet enregistré : {distance} {unit}.',
-  'trips.offline':
-    'Les trajets ne s’enregistrent qu’avec une connexion. Rien n’a été conservé ; réessayez une fois en ligne.',
   'trips.reviewLink': 'Trajets et export du kilométrage',
   'trips.error.overlapping-trip': 'Ces relevés chevauchent un autre trajet de ce véhicule.',
   'trips.error.reading-out-of-order':

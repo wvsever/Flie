@@ -3398,8 +3398,6 @@ export const pagesNl: PageMessages = {
   'trips.record': 'Rit registreren',
   'trips.myTrips': 'Mijn ritten',
   'trips.recordedDone': 'Rit geregistreerd: {distance} {unit}.',
-  'trips.offline':
-    'Ritten worden alleen met een verbinding geregistreerd. Er is niets bewaard; probeer opnieuw wanneer je online bent.',
   'trips.reviewLink': 'Ritten en kilometerexport',
   'trips.error.overlapping-trip': 'Deze standen overlappen met een andere rit van dit voertuig.',
   'trips.error.reading-out-of-order':
