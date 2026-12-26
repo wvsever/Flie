@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6ea29ca3-cfbf-4e77-a8d3-a4587637dca1",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3310,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8448fc26c71103537736eb09",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+      "startedAt": "2026-12-26T08:56:43Z",
+      "completedAt": "2026-12-26T09:05:39Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-ai-act-regulation-2024-1689",
+          "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+        }
+      ],
+      "assigned": [
+        "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+        "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+          "inputSha256": "848c83fee38c0d3db796c63b0d5d09980249545a5b43aac15223c3fbe1417575",
+          "outputSha256": "ba5ff3141d252ebe0eb7e51fcf673430df2696ea99b8142ab957d8c00af1f1f2",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "[Opus claude-20261223-b26-rv3 f1] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+              "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+              "rootCause": "STALE_NOTE",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Limitation 1 no longer names a reviewer; it reads 'Research proposition, not validated, not an executable rule.' Review provenance stays in the review history. The formal review is set to null because it no longer binds the new digest.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 2(10) read whole; wording unchanged"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2(2)-(9)"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 3 definitions"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 113(a): Chapters I and II apply from 2 February 2025"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026): not archived; only the EUR-Lex Dutch consolidated text of 27 July 2026, which is for information only, was read. Changes after that consolidation: unknown."
+          ],
+          "notes": "LR5 improvement 2026-12-26: Article 113(a) application date added as timing with evidence e2 (Article 2 is in Chapter I 'Algemene bepalingen' of the archived text); the reviewer reference removed from the limitations; the application-date check removed from limitation 0. The GPT-6.2 INCOMPLETE disposition (chatgpt-p1002-20261214-ten) carries no finding: it found no defect in the claim and was incomplete only because the authentic Official Journal acts and the amending act are not archived; that remains unknown and is stated in limitation 0 and unreadSources."
+        },
+        {
+          "propositionId": "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090",
+          "inputSha256": "096bba4fc2bd6edfa2208fc9de07797c1f8521f050e57496b0077ac7d35fe2a5",
+          "outputSha256": "b38418706152a09469c46496a1eeaeaf4ee0920dc67f736b1cb172a39051b78a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] The actor is stated as GPAI model providers generally, but Art. 53(2) exempts providers of models released under a free and open-source licence with public parameters, weights, architecture and usage information from the Art. 53(1)(b) obligation that Annex XII fills (except models with systemic risk), and Art. 111(3) gives providers of models placed on the market before 2 August 2025 until 2 August 2027. The limitation only says these \"require review\"; the record therefore states a broader obligation than the binding text.",
+              "proposedCorrection": "Add the Art. 53(2) open-source exception (with its systemic-risk counter-exception) and the Art. 111(3) transition, citing p-fadc0a40596e164454f75198 and p-7e5599173ccdfa0a72c39cdf, or add DEPENDS_ON lk-2e4de3c7-8dc6-4f98-bba4-1fb9d8b962a4 (Art. 53(1)(b) duty with the exception) and limit the actor accordingly.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified in the archived consolidated text: Art. 53(2) reads 'De in lid 1, punten a) en b) genoemde verplichtingen gelden niet voor aanbieders van AI-modellen die worden vrijgegeven in het kader van een vrije en opensource licentie ...' with 'Deze uitzondering is niet van toepassing op AI-modellen voor algemene doeleinden met systeemrisico's.'; Annex XII's chapeau ties its content to 'De in artikel 53, lid 1, punt b), bedoelde informatie'. Art. 111(3) gives providers of models placed on the market before 2 August 2025 until 2 August 2027, and Art. 113(b) applies Chapter V from 2 August 2025. The exception (e6, e7) and timing (e8, e9) were added and the 'require review' limitation replaced.",
+              "resolutionEvidence": [
+                "p-fadc0a40596e164454f75198",
+                "p-7e5599173ccdfa0a72c39cdf",
+                "p-6abc0547ec41fe9c00919b55",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f1] Article 53(2) disapplies Article 53(1)(b), and so the Annex XII content, for qualifying free and open-source GPAI models without systemic risk; the record only flags 'Article 53 exceptions' in a limitation.",
+              "proposedCorrection": "Add the Article 53(2) open-source exception (not for systemic-risk models) as an exception, or link the record to the Article 53(1)(b) obligation record that carries it.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; same correction as f1: the Article 53(2) exception with its systemic-risk counter-exception is now an exception of the record, quoted from p-fadc0a40596e164454f75198 (e6, e7).",
+              "resolutionEvidence": [
+                "p-fadc0a40596e164454f75198",
+                "e6",
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-74199e71b2caadf1a501b3ea",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex XII heading, chapeau and point 1(a)-(h)"
+            },
+            {
+              "passageId": "p-fadc0a40596e164454f75198",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 53(1)(b) and (2)"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 113(b)"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 111(3)"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744 (OJ L 1744, 24.7.2026): not archived; only the EUR-Lex Dutch consolidated text of 27 July 2026, which is for information only, was read. Changes after that consolidation: unknown."
+          ],
+          "notes": "LR5 improvement 2026-12-26: Article 53(2) exception with its systemic-risk counter-exception, Article 113(b) application date and Article 111(3) transition added with evidence; limitation on selected elements narrowed to Annex XII point 1(a)-(c). No typed relationship added. Formal review set to null."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10394 propositions, worktree at main ffaf1406659d with the two corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10394 records, 4830 edges, 0 errors, 0 dependency cycles, 65 warnings"
+        },
+        {
+          "command": "Factory validate.proposition fr-d10b9e70-e9a4-462c-ad13-b74d677214b1 and validate.history fr-b3bc9c85-1dcf-475d-b149-b73c53a41878",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 2 records at main daddd966a29b, 0 errors; main digests equal the starting digests; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-8448fc26c71103537736eb09, fence 3310 (scope improvement:lp-22983913539e6309127b92d6), routed by improvement.plan fr-b9dfded6-e9a4-4b69-b022-ff4d57924287. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b, the GPT-6.2 INCOMPLETE result chatgpt-p1002-20261214-ten and the INFO finding of claude-20261223-b26-rv3; all resolved, none dismissed. No split or merge. Twin: lk-f7ac6c04-8d95-4ea7-aaf6-3ae074f06103 (Annex XII points 1(d)-(f)) already carries the same exception and timing; no other ACTIVE record cites Annex XII passage p-74199e71b2caadf1a501b3ea."
+    },
+    "propositions": {
+      "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4",
+        "kind": "exception",
+        "title": "AI Act personal non-professional deployer scope",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-c5514d32db427c235288039b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op verplichtingen van gebruiksverantwoordelijken die natuurlijke personen zijn die AI-systemen gebruiken in het kader van een louter persoonlijke niet-professionele activiteit."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-6abc0547ec41fe9c00919b55",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de hoofdstukken I en II van toepassing met ingang van 2 februari 2025"
+          }
+        ],
+        "actor": {
+          "text": "Natural-person deployers.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Deployer obligations do not apply to use in purely personal non-professional activity.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Chapter I, which contains Article 2, applies from 2 February 2025 (Article 113(a)).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived consolidated text of 27 July 2026; check authentic Official Journal acts, role and classification before applying. No legal classification of Flie is inferred.",
+          "Research proposition, not validated, not an executable rule. Empty arrays do not establish absence of other conditions or exceptions.",
+          "LR5 improvement 2026-12-26: the Article 113(a) application date added with evidence; the review reference removed from the limitations."
+        ],
+        "review": null
+      },
+      "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090",
+        "kind": "obligation",
+        "title": "AI Act Annex XII: information for downstream model integrators",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-74199e71b2caadf1a501b3ea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "technische documentatie voor aanbieders van AI-modellen voor algemene doeleinden aan aanbieders verder in de AI-waardeketen die het model in hun AI-systeem integreren"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-74199e71b2caadf1a501b3ea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in artikel 53, lid 1, punt b), bedoelde informatie omvat ten minste de volgende elementen:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-74199e71b2caadf1a501b3ea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de taken die het model moet uitvoeren en het type en de aard van AI-systemen waarin het kan worden ge\u00efntegreerd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-74199e71b2caadf1a501b3ea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de \u201eacceptable use policies\u201d die van toepassing zijn;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-74199e71b2caadf1a501b3ea",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de releasedatum en de wijze van verspreiding;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-fadc0a40596e164454f75198",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in lid 1, punten a) en b) genoemde verplichtingen gelden niet voor aanbieders van AI-modellen die worden vrijgegeven in het kader van een vrije en opensource licentie die de raadpleging, het gebruik, de wijziging en distributie van het model mogelijk maakt en waarvan de parameters, met inbegrip van de wegingen, de informatie over de modelarchitectuur en de informatie over het gebruik van het model, openbaar worden gemaakt."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-fadc0a40596e164454f75198",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze uitzondering is niet van toepassing op AI-modellen voor algemene doeleinden met systeemrisico's."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-6abc0547ec41fe9c00919b55",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "hoofdstuk III, afdeling 4, hoofdstuk V, hoofdstuk VII en hoofdstuk XII en artikel 78 van toepassing met ingang van 2 augustus 2025, met uitzondering van artikel 101;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-7e5599173ccdfa0a72c39cdf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Aanbieders van AI-modellen voor algemene doeleinden die v\u00f3\u00f3r 2 augustus 2025 in de handel zijn gebracht, ondernemen de nodige stappen om uiterlijk op 2 augustus 2027 aan de verplichtingen van deze verordening te voldoen."
+          }
+        ],
+        "actor": {
+          "text": "GPAI model providers supplying information to downstream system providers.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Include model tasks, compatible system types, applicable acceptable-use policies, release date and distribution method among minimum information.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Article 53(1)(b) documentation.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The Article 53(1)(b) obligation, which Annex XII fills, does not apply to providers of AI models released under a free and open-source licence that allows the model to be accessed, used, modified and distributed and whose parameters, including the weights, the information on the model architecture and the information on model usage are made public (Article 53(2)). This exception does not apply to general-purpose AI models with systemic risk.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Chapter V, which contains Article 53, applies from 2 August 2025 (Article 113(b)). Providers of general-purpose AI models placed on the market before 2 August 2025 take the necessary steps to comply by 2 August 2027 (Article 111(3)).",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Annex XII point 1(a) to (c) only; the other elements of Annex XII are not stated here.",
+          "Archived consolidated wording only; authentic publication, amendments after the consolidation and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule.",
+          "LR5 improvement 2026-12-26: the Article 53(2) open-source exception with its systemic-risk counter-exception, the Article 113(b) application date and the Article 111(3) transition added with evidence."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+  "createdAt": "2026-12-26T09:06:01Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
