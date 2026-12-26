@@ -381,6 +381,10 @@ export interface CompanyChoiceValues {
   readonly weatherReturn: boolean;
   /** Whether supervisors see the day's notes about apprentices at their own sites (BC75, ADR 0144). */
   readonly apprenticeSiteNotes: boolean;
+  /** Whether supervisors enter an accident at their own site in the log (BC37, ADR 0200); needs the log. */
+  readonly siteAccidentEntry: boolean;
+  /** Whether supervisors enter damage or theft at their own site (BC73, ADR 0200). */
+  readonly siteDamageEntry: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -517,6 +521,8 @@ export type ChoiceCard =
   | 'workerCatchUp'
   | 'weatherReturn'
   | 'apprenticeSiteNotes'
+  | 'siteAccidentEntry'
+  | 'siteDamageEntry'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -577,6 +583,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerCatchUp',
   'weatherReturn',
   'apprenticeSiteNotes',
+  'siteAccidentEntry',
+  'siteDamageEntry',
   'recoveryYear',
 ];
 
@@ -709,6 +717,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerCatchUp: false,
   weatherReturn: false,
   apprenticeSiteNotes: false,
+  siteAccidentEntry: false,
+  siteDamageEntry: false,
   recoveryYearJuly: false,
 };
 
@@ -773,6 +783,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerCatchUp: null,
     weatherReturn: null,
     apprenticeSiteNotes: null,
+    siteAccidentEntry: null,
+    siteDamageEntry: null,
     recoveryYear: null,
   },
   version: 0,
@@ -840,6 +852,8 @@ type Added = Pick<
   | 'workerCatchUp'
   | 'weatherReturn'
   | 'apprenticeSiteNotes'
+  | 'siteAccidentEntry'
+  | 'siteDamageEntry'
   | 'recoveryYearJuly'
 >;
 
@@ -939,6 +953,10 @@ function readAddedChoices(
   if (typeof weatherReturn !== 'boolean') return { field: 'weatherReturn' };
   const apprenticeSiteNotes = sent('apprenticeSiteNotes');
   if (typeof apprenticeSiteNotes !== 'boolean') return { field: 'apprenticeSiteNotes' };
+  const siteAccidentEntry = sent('siteAccidentEntry');
+  if (typeof siteAccidentEntry !== 'boolean') return { field: 'siteAccidentEntry' };
+  const siteDamageEntry = sent('siteDamageEntry');
+  if (typeof siteDamageEntry !== 'boolean') return { field: 'siteDamageEntry' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -978,6 +996,8 @@ function readAddedChoices(
       workerCatchUp,
       weatherReturn,
       apprenticeSiteNotes,
+      siteAccidentEntry,
+      siteDamageEntry,
       recoveryYearJuly,
     },
   };
@@ -1380,6 +1400,8 @@ export function changedCards(
   if (differs('workerCatchUp')) changed.push('workerCatchUp');
   if (differs('weatherReturn')) changed.push('weatherReturn');
   if (differs('apprenticeSiteNotes')) changed.push('apprenticeSiteNotes');
+  if (differs('siteAccidentEntry')) changed.push('siteAccidentEntry');
+  if (differs('siteDamageEntry')) changed.push('siteDamageEntry');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }

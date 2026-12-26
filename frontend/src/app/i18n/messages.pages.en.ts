@@ -13029,4 +13029,51 @@ export const pagesEn = {
   'choices.apprenticeSiteNotes.law':
     'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Tell the people concerned who sees these notes. Flie only warns and blocks nothing. An AI reading; no lawyer checked it.',
   'choices.apprenticeSiteNotes.link': 'Open the apprentices and young workers',
+  'office.due.reported.accidents': 'Accidents entered from a site, to decide: {count}',
+  'office.due.reported.damage': 'Damage or theft entered from a site, to complete: {count}',
+  'siteReport.title': 'Report an accident or damage',
+  'siteReport.hint':
+    'It goes to the office, who completes it. You will not see it here again. Sending needs a connection.',
+  'siteReport.accident': 'Accident',
+  'siteReport.damage': 'Damage or theft',
+  'siteReport.call':
+    'Help first. Then phone the office at once: some accidents must be reported to the labour inspectorate immediately. This form does not replace that call.',
+  'siteReport.crewHint':
+    'Who was planned at this site that day. For anybody else, phone the office.',
+  'siteReport.send': 'Send to the office',
+  'siteReport.choose': 'Choose',
+  'siteReport.noTool': 'None of these',
+  'siteReport.sentAccident': 'Sent. The office now has the accident in its log.',
+  'siteReport.sentDamage': 'Sent. You can still add photos below.',
+  'siteReport.photo': 'Add a photo of the damage',
+  'siteReport.photoHint':
+    'Of the damage, without people. You can add photos for 24 hours, while this page stays open.',
+  'siteReport.photoSent': 'Photo sent.',
+  'siteReport.by': 'Entered from the site by {name}',
+  'siteReport.error.off': 'The company does not use this. Phone the office.',
+  'siteReport.error.archived': 'This site is archived.',
+  'siteReport.error.full': 'The office’s list is full. Phone the office.',
+  'siteReport.error.photos': 'This file already has 20 photos.',
+  'siteReport.error.storage': 'There is no room for more photos. Phone the office.',
+  'siteReport.error.notSupervised': 'You did not supervise this site that day.',
+  'siteReport.error.notOnSite':
+    'This worker was not planned at this site that day. Phone the office.',
+  'siteReport.error.future': 'That day or time has not come yet.',
+  'choices.siteAccidentEntry.title': 'Accidents entered on site',
+  'choices.siteAccidentEntry.question':
+    'May supervisors enter an accident at their own sites in the log?',
+  'choices.siteAccidentEntry.on': 'Yes, up to six days back',
+  'choices.siteAccidentEntry.what':
+    'The same facts as in your log, about somebody planned there that day: never the injury or the care. The supervisor cannot read the log or change the line afterwards. You see who entered it, and you decide whether it must be declared. This works only while you keep the log. If you choose No later, the lines stay in the log.',
+  'choices.siteAccidentEntry.law':
+    'No law asks for this. An accident at work must be declared within eight days, so it helps to know soon. A named worker’s accident is health data (GDPR, art. 9): decide who needs to enter it, and tell your workers. An AI reading; no lawyer checked it.',
+  'choices.siteAccidentEntry.link': 'Open the accident log',
+  'choices.siteDamageEntry.title': 'Damage and theft entered on site',
+  'choices.siteDamageEntry.question': 'May supervisors enter damage or theft at their own sites?',
+  'choices.siteDamageEntry.on': 'Yes, up to six days back, with photos',
+  'choices.siteDamageEntry.what':
+    'What happened, when, where, which tool, and photos without people. The supervisor adds photos for a day and reads no files. You add the policy and the day by which the insurer must know. If you choose No later, the files stay.',
+  'choices.siteDamageEntry.law':
+    'No law asks for this. Your policy names the term to tell the insurer, so it helps to know soon. An AI reading; no lawyer checked it.',
+  'choices.siteDamageEntry.link': 'Open the damage files',
 } as const;

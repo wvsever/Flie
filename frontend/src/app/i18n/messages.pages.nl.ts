@@ -13259,4 +13259,53 @@ export const pagesNl: PageMessages = {
   'choices.apprenticeSiteNotes.law':
     'De Arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Zeg de betrokkenen wie deze meldingen ziet. Flie waarschuwt alleen en blokkeert niets. Een AI-lezing; geen jurist keek ze na.',
   'choices.apprenticeSiteNotes.link': 'Open de leerlingen en jonge werknemers',
+  'office.due.reported.accidents': 'Ongevallen gemeld vanaf een werf, nog te beslissen: {count}',
+  'office.due.reported.damage':
+    'Schade of diefstal gemeld vanaf een werf, nog aan te vullen: {count}',
+  'siteReport.title': 'Ongeval of schade melden',
+  'siteReport.hint':
+    'De melding gaat naar kantoor, dat ze aanvult. Je ziet ze hier niet meer terug. Versturen kan alleen met verbinding.',
+  'siteReport.accident': 'Ongeval',
+  'siteReport.damage': 'Schade of diefstal',
+  'siteReport.call':
+    'Help eerst. Bel daarna meteen het kantoor: sommige ongevallen moeten onmiddellijk aan de arbeidsinspectie gemeld worden. Dit formulier vervangt dat telefoontje niet.',
+  'siteReport.crewHint':
+    'Wie die dag op deze werf gepland was. Bel het kantoor voor iemand anders.',
+  'siteReport.send': 'Versturen naar kantoor',
+  'siteReport.choose': 'Kies',
+  'siteReport.noTool': 'Geen van deze',
+  'siteReport.sentAccident': 'Verstuurd. Het ongeval staat nu in het logboek van het kantoor.',
+  'siteReport.sentDamage': 'Verstuurd. Hieronder kun je nog foto’s toevoegen.',
+  'siteReport.photo': 'Foto van de schade toevoegen',
+  'siteReport.photoHint':
+    'Van de schade, zonder mensen. Je kunt 24 uur lang foto’s toevoegen, zolang deze pagina open blijft.',
+  'siteReport.photoSent': 'Foto verstuurd.',
+  'siteReport.by': 'Gemeld vanaf de werf door {name}',
+  'siteReport.error.off': 'Het bedrijf gebruikt dit niet. Bel het kantoor.',
+  'siteReport.error.archived': 'Deze werf is gearchiveerd.',
+  'siteReport.error.full': 'De lijst van het kantoor is vol. Bel het kantoor.',
+  'siteReport.error.photos': 'Dit dossier heeft al 20 foto’s.',
+  'siteReport.error.storage': 'Er is geen plaats voor meer foto’s. Bel het kantoor.',
+  'siteReport.error.notSupervised': 'Je was die dag geen werfleider van deze werf.',
+  'siteReport.error.notOnSite':
+    'Deze werknemer was die dag niet op deze werf gepland. Bel het kantoor.',
+  'siteReport.error.future': 'Die dag of dat uur moet nog komen.',
+  'choices.siteAccidentEntry.title': 'Ongevallen gemeld op de werf',
+  'choices.siteAccidentEntry.question':
+    'Mogen werfleiders een ongeval op hun eigen werven in het logboek zetten?',
+  'choices.siteAccidentEntry.on': 'Ja, tot zes dagen terug',
+  'choices.siteAccidentEntry.what':
+    'Dezelfde feiten als in uw logboek, over iemand die daar die dag gepland was: nooit het letsel of de verzorging. De werfleider kan het logboek niet lezen en de lijn achteraf niet wijzigen. U ziet wie ze meldde en beslist of er aangifte nodig is. Dit werkt alleen zolang u het logboek bijhoudt. Kiest u later Nee, dan blijven de lijnen in het logboek.',
+  'choices.siteAccidentEntry.law':
+    'Geen wet vraagt dit. Een arbeidsongeval moet binnen acht dagen aangegeven worden, dus het helpt om het snel te weten. Een ongeval van een werknemer met naam is een gezondheidsgegeven (AVG, art. 9): beslis wie het moet kunnen melden, en zeg het uw werknemers. Een AI-lezing; geen jurist keek ze na.',
+  'choices.siteAccidentEntry.link': 'Open het ongevallenlogboek',
+  'choices.siteDamageEntry.title': 'Schade en diefstal gemeld op de werf',
+  'choices.siteDamageEntry.question':
+    'Mogen werfleiders schade of diefstal op hun eigen werven melden?',
+  'choices.siteDamageEntry.on': 'Ja, tot zes dagen terug, met foto’s',
+  'choices.siteDamageEntry.what':
+    'Wat er gebeurde, wanneer, waar, welk gereedschap, en foto’s zonder mensen. De werfleider voegt een dag lang foto’s toe en leest geen dossiers. U vult de polis aan en de dag waarop de verzekeraar het moet weten. Kiest u later Nee, dan blijven de dossiers.',
+  'choices.siteDamageEntry.law':
+    'Geen wet vraagt dit. Uw polis bepaalt binnen welke termijn u de verzekeraar verwittigt, dus het helpt om het snel te weten. Een AI-lezing; geen jurist keek ze na.',
+  'choices.siteDamageEntry.link': 'Open de schadedossiers',
 };

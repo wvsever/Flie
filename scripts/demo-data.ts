@@ -3172,6 +3172,8 @@ async function companyChoices(): Promise<{
     trainingRecords: true,
     apprentices: true,
     apprenticeSiteNotes: true,
+    siteAccidentEntry: true,
+    siteDamageEntry: true,
     version: 0,
   });
 }

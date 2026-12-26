@@ -41,3 +41,7 @@ Accepted by the agent for [BC73](../belgian-construction/bc73.md) under the deci
 
 - The count also takes hours, from a day and a time. It counts the hours that really pass in the company's time zone, so a clock change moves the time on the clock by an hour. Nights, weekends and public holidays count; a day off is named and never moves the end.
 - The file still keeps only the last day to tell the insurer. The time is shown and not stored, and the page says so.
+
+## Amendment, 26 December 2026: entered from the site
+
+A company can let a supervisor open a file for damage or theft at their own site and add photos for a day. Reading and completing stay with administrators ([ADR 0200](0200-entered-from-the-site.md)).

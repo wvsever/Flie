@@ -150,6 +150,11 @@ interface TermEnd {
                     }
                   </span>
                   <span class="row-meta">{{ meta(file) }}</span>
+                  @if (reported().get(file.id); as name) {
+                    <span class="row-meta" data-reported>{{
+                      i18n.t('siteReport.by', { name })
+                    }}</span>
+                  }
                   @if (open() === file.id) {
                     <h3>{{ i18n.t('damage.photos') }}</h3>
                     <ul class="photos">
@@ -267,6 +272,8 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   private readonly vehicles = signal<readonly VehicleView[]>([]);
   private readonly tools = signal<readonly Tool[]>([]);
   private readonly papers = signal<readonly CompanyPaper[]>([]);
+  /** Who entered a file from the site (ADR 0200), by file. */
+  protected readonly reported = signal<ReadonlyMap<string, string>>(new Map());
   private readonly form = viewChild(RegisterForm);
   /** The file whose photos and summary are open. */
   protected readonly open = signal<string | null>(null);
@@ -353,12 +360,14 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   });
 
   protected override async prepare(): Promise<void> {
-    const [sites, vehicles, tools, papers] = await Promise.all([
+    const [sites, vehicles, tools, papers, reports] = await Promise.all([
       this.api.get<{ worksites: Worksite[] }>('/worksites'),
       this.api.get<{ vehicles: VehicleView[] }>('/vehicles'),
       this.api.get<Register<Tool>>('/tools'),
       this.api.get<Register<CompanyPaper>>('/company-papers'),
+      this.api.get<{ damage: { id: string; by: string }[] }>('/site-reports'),
     ]);
+    this.reported.set(new Map(reports.damage.map(({ id, by }) => [id, by])));
     this.sites.set(sites.worksites);
     this.vehicles.set(vehicles.vehicles);
     this.tools.set(tools.records);

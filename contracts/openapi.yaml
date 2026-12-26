@@ -15577,6 +15577,125 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-reports:
+    get:
+      operationId: listSiteReports
+      summary: Which accidents and damage files a supervisor entered from the site (administrators, ADR 0200).
+      description: >-
+        Ids, who entered them and when; never the worker or what was typed. open is true for an accident without a
+        decision, and for a damage file the office has not changed or closed yet. Accidents are left out while
+        accidentLog is off.
+      responses:
+        '200':
+          description: Newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accidents, damage]
+                properties:
+                  accidents:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteReportLine' }
+                  damage:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteReportLine' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/site-reports:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteReportForm
+      summary: What a supervisor may report from this site, and the crew of a day (supervisors, ADR 0200).
+      description: >-
+        For the supervisors of the site today; another site is 404. accident and damage say what the company switched
+        on; the crew is who was planned at the site that day, and is empty while accident is false.
+      parameters:
+        - name: day
+          in: query
+          required: false
+          description: Today or one of the six days before; today when left out.
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The form.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, today, accident, damage, crew]
+                properties:
+                  siteLabel: { type: string }
+                  today: { type: string, format: date }
+                  accident: { type: boolean }
+                  damage: { type: boolean }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSiteReport
+      summary: Enter an accident, damage or theft from the site (supervisors, ADR 0200).
+      description: >-
+        Adds a line to the accident log or the damage files, which only administrators read; the answer repeats
+        nothing. Flie fills in the site, its address as the place of an accident, and today as the day the company
+        learned of it. The supervisor supervised the site that day, today or up to six days back, and the worker was
+        planned there. The same id again answers 200. 409 switched-off, site-archived, too-many-records,
+        mutation-reused. 422 not-supervised, diary-window or not-on-site.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, happenedOn]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { type: string, enum: [accident, damage, theft, vandalism, weather, other] }
+                happenedOn: { type: string, format: date }
+                happenedAt: { type: [string, 'null'], description: Required for an accident. }
+                workerId: { type: string, format: uuid, description: Accident only. }
+                activity: { type: string, maxLength: 300, description: Accident only. }
+                event: { type: string, maxLength: 500, description: Accident only. }
+                protection:
+                  type: array
+                  description: Accident only.
+                  items: { type: string }
+                police: { $ref: '#/components/schemas/AccidentAnswer' }
+                thirdParty: { $ref: '#/components/schemas/AccidentAnswer' }
+                witnesses: { $ref: '#/components/schemas/AccidentAnswer' }
+                measures: { type: [string, 'null'], maxLength: 300, description: Accident only. }
+                place: { type: string, maxLength: 160, description: Damage and theft only. }
+                description: { type: string, maxLength: 1500, description: Damage and theft only. }
+                toolId:
+                  {
+                    type: [string, 'null'],
+                    format: uuid,
+                    description: A tool the office recorded at this site.,
+                  }
+      responses:
+        '200': { description: Recorded before. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recorded, replayed]
+                properties:
+                  recorded: { type: boolean, const: true }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /accidents/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -16622,7 +16741,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -16716,6 +16835,8 @@ paths:
                 workerCatchUp: { type: boolean }
                 weatherReturn: { type: boolean }
                 apprenticeSiteNotes: { type: boolean }
+                siteAccidentEntry: { type: boolean }
+                siteDamageEntry: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
@@ -21684,6 +21805,14 @@ components:
           }
         declaredOn: { type: [string, 'null'], format: date, description: Only with declare. }
         insurerReference: { type: [string, 'null'], maxLength: 60 }
+    SiteReportLine:
+      type: object
+      required: [id, by, at, open]
+      properties:
+        id: { type: string, format: uuid }
+        by: { type: string }
+        at: { type: string, format: date-time }
+        open: { type: boolean }
     AccidentAnswer: { type: string, enum: ['yes', 'no', unknown] }
     SickPayClaimFields:
       type: object
@@ -24274,6 +24403,8 @@ components:
           workerCatchUp,
           weatherReturn,
           apprenticeSiteNotes,
+          siteAccidentEntry,
+          siteDamageEntry,
           recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
@@ -24550,6 +24681,12 @@ components:
         apprenticeSiteNotes:
           type: boolean
           description: Whether supervisors see the day's notes about apprentices at their own sites (BC75, ADR 0144); off by default, and needs apprentices.
+        siteAccidentEntry:
+          type: boolean
+          description: Whether supervisors enter an accident at their own sites in the log (BC37, ADR 0200); off by default, and needs accidentLog.
+        siteDamageEntry:
+          type: boolean
+          description: Whether supervisors enter damage or theft at their own sites (BC73, ADR 0200); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -24829,6 +24966,8 @@ components:
               workerCatchUp,
               weatherReturn,
               apprenticeSiteNotes,
+              siteAccidentEntry,
+              siteDamageEntry,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -24928,6 +25067,8 @@ components:
             workerCatchUp: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherReturn: { $ref: '#/components/schemas/CompanyChoiceChange' }
             apprenticeSiteNotes: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            siteAccidentEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            siteDamageEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }

@@ -11,7 +11,7 @@ import { I18n } from '../i18n/i18n.service';
 import { TextField } from '../shared/text-field';
 import type { CompanyChoices } from './company-choices';
 
-/** The office's registers about workers (ADRs 0141 to 0144 and 0154 to 0156), as the page saves them. */
+/** The office's registers about workers (ADRs 0141 to 0144 and 0154 to 0156) and what supervisors enter on site (ADR 0200), as the page saves them. */
 export interface PeopleChoices {
   readonly sickPayList: boolean;
   readonly sickPayListYears: number;
@@ -24,6 +24,9 @@ export interface PeopleChoices {
   readonly apprentices: boolean;
   /** Supervisors see the day's notes at their own sites (ADR 0144 amendment). */
   readonly apprenticeSiteNotes: boolean;
+  /** Supervisors enter accidents, or damage and theft, at their own sites (ADR 0200). */
+  readonly siteAccidentEntry: boolean;
+  readonly siteDamageEntry: boolean;
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
@@ -38,6 +41,8 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'trainingRecords', link: '/plan/trainings' },
   { card: 'apprentices', link: '/plan/apprentices' },
   { card: 'apprenticeSiteNotes', link: '/plan/apprentices' },
+  { card: 'siteAccidentEntry', link: '/accidents' },
+  { card: 'siteDamageEntry', link: '/damage-files' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
@@ -45,7 +50,8 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
 
 /**
  * Cards of Company choices (ADR 0045), each off until an administrator turns it on: the sick-pay
- * list, yearly leave, catch-up rest and the control card on Today, trainings, apprentices, flexi-jobs, student contracts and written requests. The page reads `values()` when it saves.
+ * list, yearly leave, catch-up rest and the control card on Today, trainings, apprentices, flexi-jobs, student contracts and
+ * written requests, and what supervisors may enter on site. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-people',
@@ -159,6 +165,8 @@ export class CompanyChoicesPeople {
       trainingRecords: stored.trainingRecords ?? false,
       apprentices: stored.apprentices ?? false,
       apprenticeSiteNotes: stored.apprenticeSiteNotes ?? false,
+      siteAccidentEntry: stored.siteAccidentEntry ?? false,
+      siteDamageEntry: stored.siteDamageEntry ?? false,
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,

@@ -11,19 +11,24 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { SiteRegion } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+import { Session } from '../session/session.service';
 
 interface Choices {
   readonly pollutionLog?: boolean;
   readonly signRounds?: boolean;
   readonly pumpingLog?: boolean;
   readonly energyEvidence?: boolean;
+  readonly accidentLog?: boolean;
+  readonly siteAccidentEntry?: boolean;
+  readonly siteDamageEntry?: boolean;
 }
 
 /**
  * On the site page: the ways to the tools recorded there (BC72), to what stands there for the crew
  * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
  * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
- * the site's project keeps that list (BC62). Outside Belgium only the tools.
+ * the site's project keeps that list (BC62). A supervisor also enters an accident or damage, once the
+ * company chose it (ADR 0200). Outside Belgium only the tools and that.
  */
 @Component({
   selector: 'flie-site-log-links',
@@ -54,6 +59,7 @@ interface Choices {
 export class SiteLogLinks implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly session = inject(Session);
   readonly siteId = input.required<string>();
   readonly country = input.required<string>();
   readonly region = input.required<SiteRegion | null>();
@@ -63,9 +69,15 @@ export class SiteLogLinks implements OnInit {
 
   protected readonly links = computed(() => {
     const belgian = this.country() === 'BE';
-    const { pollutionLog, signRounds, pumpingLog } = this.choices();
+    const { pollutionLog, signRounds, pumpingLog, ...entry } = this.choices();
+    const accident = entry.accidentLog === true && entry.siteAccidentEntry === true;
     const flemish = this.region() === null || this.region() === 'flanders';
     return [
+      {
+        path: 'report',
+        label: 'siteReport.title',
+        on: !this.session.isAdmin() && (accident || entry.siteDamageEntry === true),
+      },
       { path: 'tools', label: 'siteTools.title', on: true },
       { path: 'facilities', label: 'facilities.title', on: belgian },
       { path: 'pollution', label: 'pollution.title', on: belgian && pollutionLog === true },
@@ -79,6 +91,7 @@ export class SiteLogLinks implements OnInit {
     ].filter(({ on }) => on) as readonly {
       readonly path: string;
       readonly label:
+        | 'siteReport.title'
         | 'siteTools.title'
         | 'facilities.title'
         | 'pollution.title'

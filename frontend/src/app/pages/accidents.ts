@@ -410,6 +410,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     }}</span>
                   </span>
                   <span class="row-meta">{{ accident.place }}</span>
+                  @if (reported().get(accident.id); as name) {
+                    <span class="row-meta" data-reported>{{
+                      i18n.t('siteReport.by', { name })
+                    }}</span>
+                  }
                   <details>
                     <summary>{{ i18n.t('accidents.facts') }}</summary>
                     <p class="small">{{ i18n.t('accidents.factsHint') }}</p>
@@ -473,6 +478,8 @@ export class Accidents implements OnInit {
   protected readonly enabled = signal<boolean | null>(null);
   protected readonly years = signal(0);
   protected readonly accidents = signal<readonly Accident[]>([]);
+  /** Who entered a line from the site (ADR 0200), by line. */
+  protected readonly reported = signal<ReadonlyMap<string, string>>(new Map());
   private readonly workers = signal<readonly Worker[]>([]);
   private readonly employers = signal<readonly Employer[]>([]);
   protected readonly sites = signal<readonly Worksite[]>([]);
@@ -510,11 +517,13 @@ export class Accidents implements OnInit {
 
   ngOnInit(): void {
     void this.run(async () => {
-      const [workers, employers, sites] = await Promise.all([
+      const [workers, employers, sites, reports] = await Promise.all([
         this.api.get<{ workers: Worker[] }>('/workers'),
         this.api.get<{ employers: Employer[] }>('/employers'),
         this.api.get<{ worksites: Worksite[] }>('/worksites'),
+        this.api.get<{ accidents: { id: string; by: string }[] }>('/site-reports'),
       ]);
+      this.reported.set(new Map(reports.accidents.map(({ id, by }) => [id, by])));
       this.workers.set(workers.workers);
       this.employers.set(employers.employers);
       this.sites.set(sites.worksites);

@@ -605,6 +605,21 @@ describe('SiteLogLinks', () => {
     ]);
   });
 
+  it('lets a supervisor report from the site once chosen, an accident only with the log', async () => {
+    const report = `/sites/${SITE}/report`;
+    await render(SiteLogLinks, 'supervisor', inputs);
+    await answer('/company-choices', { siteAccidentEntry: true });
+    expect(links()).not.toContain(report);
+    TestBed.resetTestingModule();
+    await render(SiteLogLinks, 'supervisor', inputs);
+    await answer('/company-choices', { siteAccidentEntry: true, accidentLog: true });
+    expect(links()).toContain(report);
+    TestBed.resetTestingModule();
+    await render(SiteLogLinks, 'admin', inputs);
+    await answer('/company-choices', { siteDamageEntry: true });
+    expect(links()).not.toContain(report);
+  });
+
   it('links the energy evidence only when the project keeps that list', async () => {
     await render(SiteLogLinks, 'supervisor', inputs);
     await answer('/company-choices', { energyEvidence: true });
