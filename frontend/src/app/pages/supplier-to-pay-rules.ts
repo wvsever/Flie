@@ -76,16 +76,19 @@ export interface Source {
 
 const plain = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+/** Whether a payment's own reference names this invoice; a number without letters or digits never. */
+const names = (payment: UnlinkedPayment, number: string): boolean =>
+  payment.invoiceReference !== null &&
+  plain(number) !== '' &&
+  plain(payment.invoiceReference).includes(plain(number));
+
 /**
  * The same company's payments and credit notes with something left, likeliest first: a payment
  * that names the invoice's number, then one of exactly the open amount. Never linked by itself.
  */
 export function sourcesFor(invoice: PayableDocument, all: ToPay): Source[] {
-  const names = (payment: UnlinkedPayment): boolean =>
-    payment.invoiceReference !== null &&
-    plain(payment.invoiceReference).includes(plain(invoice.number));
   const rank = (payment: UnlinkedPayment): number =>
-    names(payment) ? 0 : payment.leftCents === invoice.openCents ? 1 : 2;
+    names(payment, invoice.number) ? 0 : payment.leftCents === invoice.openCents ? 1 : 2;
   const most = (cents: number): number => Math.min(cents, invoice.openCents);
   return [
     ...all.payments
@@ -112,4 +115,29 @@ export function sourcesFor(invoice: PayableDocument, all: ToPay): Source[] {
       })),
     { value: 'day', payment: null, creditNote: null, cents: invoice.openCents },
   ];
+}
+
+/** An invoice that a payment may settle, with the most it can settle of it. */
+export interface Target {
+  readonly invoice: PayableDocument;
+  readonly cents: number;
+}
+
+/**
+ * The same company's open invoices for a payment with something left, likeliest first: one the
+ * payment names, then one of exactly what is left, then by due day. Never linked by itself.
+ */
+export function targetsFor(payment: UnlinkedPayment, all: ToPay): Target[] {
+  const rank = (invoice: PayableDocument): number =>
+    names(payment, invoice.number) ? 0 : invoice.openCents === payment.leftCents ? 1 : 2;
+  const day = (invoice: PayableDocument): string => invoice.dueOn ?? '9999-12-31';
+  return all.documents
+    .filter(
+      (document) =>
+        document.kind === 'invoice' &&
+        document.companyNumber === payment.companyNumber &&
+        document.openCents > 0,
+    )
+    .sort((a, b) => rank(a) - rank(b) || day(a).localeCompare(day(b)))
+    .map((invoice) => ({ invoice, cents: Math.min(payment.leftCents, invoice.openCents) }));
 }

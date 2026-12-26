@@ -248,6 +248,40 @@ test('the office records a payment, corrects it, downloads the CSV and deletes i
   await expect(list.locator('[data-finding="obligation"]')).toContainText('Check this');
   await expectNoAxeViolations(page);
 
+  // BC70, ADR 0135: the invoice this payment settled in part is linked on the spot.
+  const stored = await page.evaluate(
+    async ([companyNumber, supplierName, day]) =>
+      (
+        await fetch('/api/v1/supplier-invoices', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: crypto.randomUUID(),
+            kind: 'invoice',
+            companyNumber,
+            supplierName,
+            number: 'SYNTH-PLASTER-1',
+            issuedOn: day,
+            dueOn: null,
+            projectId: null,
+            netCents: 100_000,
+            vatCents: 0,
+          }),
+        })
+      ).status,
+    [number, name, new Date().toISOString().slice(0, 10)] as const,
+  );
+  expect(stored).toBe(201);
+  await form.getByLabel('Company you paid').selectOption('');
+  await form.getByLabel('Company you paid').selectOption(number);
+  await list.getByRole('button', { name: /^Link the payment of/ }).click();
+  await expect(list.getByLabel('Supplier invoice')).toContainText('SYNTH-PLASTER-1');
+  await expect(list.getByLabel('Amount for this invoice, in euro')).toHaveValue('1000.00');
+  await expectNoAxeViolations(page);
+  await list.getByRole('button', { name: 'Link', exact: true }).click();
+  await expect(list.locator('[data-linked]')).toHaveText('€1,000.00 for invoice SYNTH-PLASTER-1');
+  await expect(list.locator('[data-left]')).toContainText('€250.50');
+
   await list.getByRole('button', { name: /^Correct the payment of/ }).click();
   const correction = page.getByRole('form', { name: 'Correct a payment' });
   await correction.getByLabel('Amount paid (€)').fill('1200');

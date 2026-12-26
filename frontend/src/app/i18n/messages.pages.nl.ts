@@ -7475,6 +7475,11 @@ export const pagesNl: PageMessages = {
     'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
   'payments.never':
     'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. De ingehouden bedragen zijn die welke jij invult of bevestigt. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+  'payments.forInvoice': '{amount} voor factuur {number}',
+  'payments.notLinked': '{amount} is nog niet aan een factuur gekoppeld',
+  'payments.link': 'Aan een factuur koppelen',
+  'payments.linkNamed': 'De betaling van {day} aan een factuur koppelen',
+  'payments.linkTo': 'Leveranciersfactuur',
   'payments.record': 'Een betaling vastleggen',
   'payments.recordFor': 'Betalingen aan {name}',
   'payments.correctTitle': 'Een betaling verbeteren',
@@ -10722,6 +10727,13 @@ export const pagesNl: PageMessages = {
   'office.due.tasks': 'Jaarlijkse taken die niet afgevinkt zijn: {count}',
   'office.due.tools': 'Gereedschap met een einde van huur of een keuringsdag: {count}',
   'office.due.damage': 'Schadedossiers waarop de verzekeraar wacht: {count}',
+  'paperFiles.add': 'Het document zelf toevoegen',
+  'paperFiles.choose': 'Bestand voor {name}',
+  'paperFiles.open': '{file} van {name} downloaden',
+  'paperFiles.removeOne': '{file} van {name} verwijderen',
+  'paperFiles.confirmRemove':
+    'Dit bestand van “{name}” verwijderen? {file}. Het wordt definitief gewist.',
+  'paperFiles.added': 'Bestand toegevoegd.',
   'companyPapers.title': 'Bedrijfspapieren',
   'companyPapers.hint':
     'Verzekeringen, huur, erkenning en contracten, met de dag waarop ze eindigen en de laatste dag om op te zeggen. Typ de dagen over van het papier: Flie berekent geen termijn.',

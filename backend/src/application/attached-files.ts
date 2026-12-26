@@ -14,6 +14,11 @@ import type { ObjectStore } from './ports';
 import { fail, ok, type Result } from './result';
 import { NO_RECORD_KEY, UnreadableRecord, type FileSealer } from './sealed-records';
 
+/** Anything a file can belong to. */
+export interface OwnerRef {
+  readonly kind: string;
+  readonly id: string;
+}
 export type FileOwner =
   | { readonly kind: 'public-event'; readonly id: string; readonly projectId: string }
   /** The id is the work order's. */
@@ -25,10 +30,10 @@ export interface FileContent {
   readonly sizeBytes: number;
   readonly sha256: string;
 }
-export interface AttachedFile {
+export interface AttachedFile<O extends OwnerRef = FileOwner> {
   readonly id: string;
   /** What it belongs to; null once that record is gone. */
-  readonly owner: { readonly kind: FileOwner['kind']; readonly id: string } | null;
+  readonly owner: { readonly kind: O['kind']; readonly id: string } | null;
   /** Only for a project's document. */
   readonly document: DocumentFields | null;
   readonly objectKey: string;
@@ -38,23 +43,26 @@ export interface AttachedFile {
   readonly createdAt: string;
 }
 
-export interface AttachedFileStore {
-  get(id: string): Promise<AttachedFile | null>;
+/** Where the files of some kinds of records are listed. */
+export interface FileStore<O extends OwnerRef = FileOwner> {
+  get(id: string): Promise<AttachedFile<O> | null>;
   /** Every file of a record, oldest first, uploads under way included. */
-  of(owner: Pick<FileOwner, 'kind' | 'id'>): Promise<AttachedFile[]>;
-  /** The stored photos of every event on a contract, oldest first. */
-  eventPhotos(projectId: string): Promise<{ readonly id: string; readonly eventId: string }[]>;
+  of(owner: Pick<O, 'kind' | 'id'>): Promise<AttachedFile<O>[]>;
   /** False when the id is taken. */
-  reserve(file: Omit<AttachedFile, 'owner' | 'state'>, owner: FileOwner): Promise<boolean>;
+  reserve(file: Omit<AttachedFile, 'owner' | 'state'>, owner: O): Promise<boolean>;
   /** Says what an announced file holds; false when it already holds something else. */
   describe(id: string, content: FileContent): Promise<boolean>;
   /** Marks it stored with its audit event; false when it is gone or already stored. */
-  markStored(id: string, owner: FileOwner, actorId: string, at: string): Promise<boolean>;
-  remove(id: string, owner: FileOwner, actorId: string, at: string): Promise<boolean>;
+  markStored(id: string, owner: O, actorId: string, at: string): Promise<boolean>;
+  remove(id: string, owner: O, actorId: string, at: string): Promise<boolean>;
+}
+export interface AttachedFileStore extends FileStore {
+  /** The stored photos of every event on a contract, oldest first. */
+  eventPhotos(projectId: string): Promise<{ readonly id: string; readonly eventId: string }[]>;
 }
 
-export interface AttachedFileDeps {
-  readonly attached: AttachedFileStore;
+export interface FileDeps<O extends OwnerRef = FileOwner> {
+  readonly attached: FileStore<O>;
   readonly objects: ObjectStore;
   /** For the storage budget shared with the photos. */
   readonly photos: Pick<PhotoStore, 'usage' | 'getPolicy'>;
@@ -64,15 +72,17 @@ export interface AttachedFileDeps {
   readonly random: Random;
   readonly sha256Hex: (bytes: Uint8Array) => Promise<string>;
 }
+export interface AttachedFileDeps extends FileDeps {
+  readonly attached: AttachedFileStore;
+}
 
 /** What a sealed file is bound to, beside its own id. */
 const SCOPE = 'attached_files.object';
 const notFound = fail({ kind: 'not-found' });
 const reused = fail({ kind: 'conflict', reason: 'mutation-reused' });
-const nowIn = (deps: Pick<AttachedFileDeps, 'clock'>): string =>
-  new Date(deps.clock.now()).toISOString();
+const nowIn = (deps: Pick<FileDeps, 'clock'>): string => new Date(deps.clock.now()).toISOString();
 
-const belongsTo = (file: AttachedFile, owner: FileOwner): boolean =>
+const belongsTo = <O extends OwnerRef>(file: AttachedFile<O>, owner: O): boolean =>
   file.owner?.kind === owner.kind && file.owner.id === owner.id;
 
 export const newAttachedKey = (random: Random): string =>
@@ -83,13 +93,13 @@ export const newAttachedKey = (random: Random): string =>
  * exists without its row. The same upload again completes or answers alike. `most` is how many the
  * record may hold; without it the file must have been announced before.
  */
-export async function storeAttached(
-  deps: AttachedFileDeps,
-  owner: FileOwner,
+export async function storeAttached<O extends OwnerRef>(
+  deps: FileDeps<O>,
+  owner: O,
   actorId: string,
   upload: { readonly id: string; readonly bytes: Uint8Array; readonly contentType: FileType },
   most: number | null,
-): Promise<Result<{ readonly file: AttachedFile; readonly replayed: boolean }>> {
+): Promise<Result<{ readonly file: AttachedFile<O>; readonly replayed: boolean }>> {
   const { id, bytes, contentType } = upload;
   const { attached, sealer } = deps;
   if (!UUID.test(id)) return notFound;
@@ -140,14 +150,14 @@ export async function storeAttached(
 }
 
 export interface OpenedFile {
-  readonly file: AttachedFile & { readonly content: FileContent };
+  readonly file: Pick<AttachedFile, 'document'> & { readonly content: FileContent };
   readonly bytes: Uint8Array;
 }
 
 /** A stored file of the record; the caller checked who asks. */
-export async function readAttached(
-  deps: Pick<AttachedFileDeps, 'attached' | 'objects' | 'sealer'>,
-  owner: FileOwner,
+export async function readAttached<O extends OwnerRef>(
+  deps: Pick<FileDeps<O>, 'attached' | 'objects' | 'sealer'>,
+  owner: O,
   id: string,
 ): Promise<Result<OpenedFile>> {
   const file = UUID.test(id) ? await deps.attached.get(id) : null;
@@ -163,9 +173,9 @@ export async function readAttached(
 }
 
 /** Removes a file, its object first, so a failure leaves the row that names it. */
-export async function removeAttached(
-  deps: Pick<AttachedFileDeps, 'attached' | 'objects' | 'clock'>,
-  owner: FileOwner,
+export async function removeAttached<O extends OwnerRef>(
+  deps: Pick<FileDeps<O>, 'attached' | 'objects' | 'clock'>,
+  owner: O,
   id: string,
   actorId: string,
 ): Promise<Result<{ readonly removed: true }>> {

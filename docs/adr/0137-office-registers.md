@@ -37,6 +37,16 @@ Accepted by the agent. A paper could hold one name and day of a copy, although a
 
 After a renewal the new paper names **who had the one right before it and has no copy noted of the new one**, with a button that notes a copy sent today. Names are compared without capitals. Only the paper right before counts, so somebody who no longer needs it drops off at the next renewal. Flie sends nothing, does not say that anybody must get a copy, and counts none of this as a reminder. A copy's line goes with its paper.
 
+### Amendment, 26 December 2026: the paper itself
+
+Accepted by the agent. An administrator can add the paper to its line: a PDF or a photo, at most five files per paper and 5 MB each. Adding one is never asked for.
+
+- **Encrypted and only downloaded.** Files are sealed with the installation's key as in [ADR 0188](0188-documents-of-a-project.md) and served as a download, because a policy or contract can name or be signed by someone. Without the key nothing can be added or opened, and the page says so; removing still works.
+- **Administrators only.** The audit keeps that a file was added or removed, never its name.
+- **A table of its own** (migration 0290, `company_paper_files`). In `attached_files`, the previous Worker's nightly run would take such a file for a leftover and delete it.
+- **Removal.** A file goes when an administrator removes it. When the paper goes, by hand or under retention, the next nightly run deletes row and object. The files count in the storage budget.
+- **A renewal starts without files**, because the new paper is another document.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
@@ -47,4 +57,4 @@ A copy of the existing register code per list; a generic register an administrat
 
 ## Consequences
 
-Not built: attaching the paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+Not built: a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

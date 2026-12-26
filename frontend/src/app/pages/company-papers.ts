@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { MessageKey } from '../i18n/messages';
+import { refusalKey } from '../shared/page-run';
 import {
   PAPER_KINDS,
   paperMark,
@@ -9,6 +10,7 @@ import {
   type Mark,
   type PaperCopy,
 } from './office-rules';
+import { PaperFileList, type PaperFiles } from './paper-files';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
 
@@ -20,7 +22,7 @@ import { RegisterPage, type Register } from './register-page';
  */
 @Component({
   selector: 'flie-company-papers',
-  imports: [RouterLink, RegisterForm],
+  imports: [PaperFileList, RouterLink, RegisterForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -60,6 +62,9 @@ import { RegisterPage, type Register } from './register-page';
         </section>
         <section class="card" aria-labelledby="paper-list">
           <h2 id="paper-list">{{ i18n.t('companyPapers.list') }}</h2>
+          @if (!files().ready) {
+            <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+          }
           <ul class="rows">
             @for (line of lines(); track line.paper.id) {
               <li class="row">
@@ -101,6 +106,11 @@ import { RegisterPage, type Register } from './register-page';
                       </button>
                     </span>
                   }
+                  <flie-paper-files
+                    [paper]="line.paper"
+                    [stored]="files()"
+                    (changed)="refreshFiles()"
+                  />
                   @if (copying() === line.paper.id) {
                     <flie-register-form
                       prefix="copy"
@@ -236,6 +246,7 @@ export class CompanyPapers extends RegisterPage<CompanyPaper> {
   ]);
   protected readonly copyPath = '/company-paper-copies';
   private readonly copies = signal<readonly PaperCopy[]>([]);
+  protected readonly files = signal<PaperFiles>({ files: [], ready: true });
   /** The paper a copy is being typed for. */
   protected readonly copying = signal<string | null>(null);
   protected readonly newCopy = signal<FieldValues>({});
@@ -302,9 +313,21 @@ export class CompanyPapers extends RegisterPage<CompanyPaper> {
       .filter((part) => part !== null)
       .join(' · ');
   }
+  private async loadFiles(): Promise<void> {
+    this.files.set(await this.api.get<PaperFiles>('/company-paper-files'));
+  }
+  /** After a file was added or removed; the papers and what is being typed stay as they are. */
+  protected async refreshFiles(): Promise<void> {
+    try {
+      await this.loadFiles();
+    } catch (error: unknown) {
+      this.message.set({ text: this.i18n.t(refusalKey(error)), error: true });
+    }
+  }
   protected override async load(): Promise<void> {
     const [copies] = await Promise.all([
       this.api.get<Register<PaperCopy>>(this.copyPath),
+      this.loadFiles(),
       super.load(),
     ]);
     this.copies.set(copies.records);

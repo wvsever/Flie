@@ -460,3 +460,114 @@ describe('documents of a project', () => {
     ).toMatchObject({ handover: { documents: [] } });
   });
 });
+
+describe('files of a company paper (BC67, ADR 0137)', () => {
+  const PAPER = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000101';
+  const file = (id: string, paper = PAPER): string => `/company-papers/${paper}/files/${id}`;
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const files = async (overrides = KEYED): Promise<Record<string, unknown>> =>
+    json(await raw('GET', '/company-paper-files', { overrides }));
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  beforeEach(async () => {
+    const paper = { id: PAPER, kind: 'insurance', name: 'Site policy (synthetic)' };
+    await send('POST', '/company-papers', paper, 201);
+  });
+
+  it('are stored sealed once and always downloaded under the paper’s name', async () => {
+    const id = await add();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(200);
+    expect(await refusal(await raw('PUT', file(id), { ...pdf, bytes: jpeg() }))).toEqual([
+      409,
+      'mutation-reused',
+    ]);
+    expect(await files()).toEqual({
+      ready: true,
+      files: [
+        {
+          id,
+          paperId: PAPER,
+          contentType: 'application/pdf',
+          sizeBytes: PDF.length,
+          addedAt: expect.any(String) as string,
+        },
+      ],
+    });
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', file(id));
+    expect(read.headers.get('content-disposition')).toBe(
+      'attachment; filename="Site-policy-synthetic.pdf"',
+    );
+    expect(read.headers.get('content-security-policy')).toContain('sandbox');
+    expect(await read.text()).toBe(TEXT);
+    await send('DELETE', file(id));
+    expect([(await files())['files'], await keys()]).toEqual([[], []]);
+    const events = await rows(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE 'company-paper.file-%' ORDER BY action",
+    );
+    expect(events).toEqual([
+      { action: 'company-paper.file-added', metadata: JSON.stringify({ fileId: id }) },
+      { action: 'company-paper.file-removed', metadata: JSON.stringify({ fileId: id }) },
+    ]);
+  });
+
+  it('refuse another paper, what is no document, a sixth file and an installation without the key', async () => {
+    const id = await add();
+    const other = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000102';
+    expect((await raw('PUT', file(crypto.randomUUID(), other), pdf)).status).toBe(404);
+    expect((await raw('GET', file(id, other))).status).toBe(404);
+    const text = { bytes: new TextEncoder().encode('no document'), type: 'application/pdf' };
+    expect(await refusal(await raw('PUT', file(crypto.randomUUID()), text))).toEqual([422, 'type']);
+    for (let more = 0; more < 4; more += 1) await add();
+    expect(await refusal(await raw('PUT', file(crypto.randomUUID()), pdf))).toEqual([
+      409,
+      'too-many-records',
+    ]);
+    const missing = [503, 'personal-data-key-missing'];
+    expect(await refusal(await raw('GET', file(id), { overrides: {} }))).toEqual(missing);
+    expect((await files({}))['ready']).toBe(false);
+    // Removing needs no key.
+    expect((await raw('DELETE', file(id), { overrides: {} })).status).toBe(200);
+    expect(
+      await refusal(await raw('PUT', file(crypto.randomUUID()), { ...pdf, overrides: {} })),
+    ).toEqual(missing);
+  });
+
+  it('are for administrators only', async () => {
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/company-paper-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', file(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', file(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', file(id), { cookie })).status).toBe(403);
+    }
+  });
+
+  it('count in the storage budget and go at night once the paper is gone', async () => {
+    const id = await add();
+    await nightly();
+    expect(await keys()).toHaveLength(1);
+    const usage = await rows('SELECT size_bytes FROM company_paper_files');
+    expect(usage).toEqual([{ size_bytes: PDF.length }]);
+    await send('DELETE', `/company-papers/${PAPER}`);
+    expect((await raw('GET', file(id))).status).toBe(404);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM company_paper_files')]).toEqual([[], []]);
+    // An upload nobody finished goes after a day.
+    await send('POST', '/company-papers', { id: PAPER, kind: 'lease', name: 'Yard' }, 201);
+    const unfinished = await add();
+    await env.DB.prepare(
+      "UPDATE company_paper_files SET state = 'reserved', created_at = ? WHERE id = ?",
+    )
+      .bind(AT, unfinished)
+      .run();
+    expect((await files())['files']).toEqual([]);
+    await nightly();
+    expect(await keys()).toEqual([]);
+  });
+});
