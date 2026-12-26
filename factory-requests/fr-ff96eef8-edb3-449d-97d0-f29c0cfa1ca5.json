@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ff96eef8-edb3-449d-97d0-f29c0cfa1ca5",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3341,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-89ebf13be241287935b2913a",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a",
+      "startedAt": "2026-12-26T10:55:33Z",
+      "completedAt": "2026-12-26T11:00:12Z",
+      "assigned": [
+        "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+        "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+        "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+        "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+        "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+        "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+          "inputSha256": "d399cc1d0cfddc8368125f37705f2e4968120d2eec72fde901bf6826ae0d4170",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3efd81747f64b514160325d5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I 3.1.3.2 (M2) quotations e1-e3 verbatim"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 4(1) and 4(6) quotations verbatim"
+            },
+            {
+              "passageId": "p-6cae4502e68066d33c1d5a58",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "CLP amending acts (for example adaptations to technical progress) published after the archived consolidation of 1 July 2026, other than Regulation (EU) 2025/2439, are not archived; currency after that consolidation is unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "d399cc1d0cfddc8368125f37705f2e4968120d2eec72fde901bf6826ae0d4170",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only where it classifies a mixture it places on the market (for example own mixing or repackaging under its name); otherwise it relies on the supplier classification (Art. 4(6)).",
+            "blind": false
+          },
+          "notes": "Classification rule of 3.1.3.2 stated atomically with single-route allowance and Art. 4(6) exception; actors match Art. 4(1); no amendment of 3.1.3.2 by Regulation (EU) 2024/2865 or 2025/2439 found. Record text carries an improver's LR5 improvement note that reflects earlier review conclusions on a prior revision; attested non-blind for that reason, law verified independently."
+        },
+        {
+          "propositionId": "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+          "inputSha256": "37e28d0867ba2d0527d8c1c7c752ff964a6f830309795a5c734844a91f2743cf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "'All applicable hazard statements must be used' is subject to Art. 27 (no statements that clearly lead to duplication or redundancy) and Annex I 3.1.4.1, which allows combined hazard statements under Annex III 'without prejudice to Art. 27'; pictogram choice also follows the precedence rule of Art. 26(1)(b) (GHS06 excludes GHS07). The record does not mention these qualifiers.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation or exception citing Art. 27, Art. 26(1)(b) and Annex I 3.1.4.1 (combined statements per Annex III).",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3efd81747f64b514160325d5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "last sentence of 3.1.3.2 verbatim"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 4(4) verbatim"
+            },
+            {
+              "passageId": "p-b8e05df32417f01ad28538b3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 26 pictogram precedence"
+            },
+            {
+              "passageId": "p-245c0898b0b47fbb345ce186",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 27 hazard statement precedence"
+            },
+            {
+              "passageId": "p-09ecdca4e50110c21970af8b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex I 3.1.4.1"
+            }
+          ],
+          "unreadSources": [
+            "CLP amending acts (for example adaptations to technical progress) published after the archived consolidation of 1 July 2026, other than Regulation (EU) 2025/2439, are not archived; currency after that consolidation is unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "37e28d0867ba2d0527d8c1c7c752ff964a6f830309795a5c734844a91f2743cf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Labelling duty of the supplier; relevant to a construction company only when it places a hazardous mixture on the market, otherwise as label information to recognise.",
+            "blind": false
+          },
+          "notes": "Label-element rule of 3.1.3.2 atomic and correctly attributed to the supplier (Art. 4(4)). Record text carries an improver's LR5 improvement note that reflects earlier review conclusions on a prior revision; attested non-blind for that reason, law verified independently."
+        },
+        {
+          "propositionId": "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+          "inputSha256": "0f80191c433187b58e92794fc23bb26eb71153b57209fcc18c12fe1ced67577a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3efd81747f64b514160325d5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "both quotations verbatim; point contains a classification rule and a label-element rule"
+            },
+            {
+              "passageId": "p-cfed5fd737d229a8cd0eb885",
+              "outcome": "CONTEXT_ONLY",
+              "note": "3.1.4.2 route-specific communication"
+            }
+          ],
+          "unreadSources": [
+            "CLP amending acts (for example adaptations to technical progress) published after the archived consolidation of 1 July 2026, other than Regulation (EU) 2025/2439, are not archived; currency after that consolidation is unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "0f80191c433187b58e92794fc23bb26eb71153b57209fcc18c12fe1ced67577a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Historical split original; its two rules concern suppliers classifying and labelling mixtures, applicable to a construction company only when it places such mixtures on the market.",
+            "blind": false
+          },
+          "notes": "Lifecycle SPLIT is justified: 3.1.3.2 sets two rules with different actions, and the successors lk-1c0f7031 and lk-4b64ca25 together cover the original text. Original kept as history. Record text carries an improver's LR5 improvement note that reflects earlier review conclusions on a prior revision; attested non-blind for that reason, law verified independently."
+        },
+        {
+          "propositionId": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+          "inputSha256": "4bf1920e70df2e7b766a281195ae30d04bf46c1a4bdb560b40b19d61114acabd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 25(7) (M21) verbatim"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 29(4 bis) verbatim; Art. 29(3) as replaced by M37 also read"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex VIII Part A 5.3 quotations e3-e6 verbatim"
+            },
+            {
+              "passageId": "p-5f11788dd8c44567c7244e4c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 25(8)-(9)"
+            }
+          ],
+          "unreadSources": [
+            "CLP amending acts (for example adaptations to technical progress) published after the archived consolidation of 1 July 2026, other than Regulation (EU) 2025/2439, are not archived; currency after that consolidation is unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "4bf1920e70df2e7b766a281195ae30d04bf46c1a4bdb560b40b19d61114acabd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only where it is itself a submitter under Art. 45/Annex VIII for a mixture it places on the market; otherwise the UFI is label information from suppliers.",
+            "blind": false
+          },
+          "notes": "Art. 25(7) rule with the Art. 29(4 bis) and Annex VIII 5.3 alternatives as exceptions is accurate; Regulation (EU) 2024/2865 amends Art. 25(3), 25(6), 25(9) and Art. 29(1), 29(3), 29(4 ter) but not Art. 25(7), 29(4 bis) or Annex VIII Part A 5.3, and 2025/2439 transitional dates do not touch them. Overlap with lk-b467bd84 is disclosed and is an exception, not a duplicate rule. Record text carries an improver's LR5 improvement note that reflects earlier review conclusions on a prior revision; attested non-blind for that reason, law verified independently."
+        },
+        {
+          "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+          "inputSha256": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "successorIds": [
+            "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a"
+          ],
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/evidence/0",
+              "explanation": "True duplicate: ACTIVE record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a already states the Annex II point 2.8 EUH208 rule including this exact omission (its evidence e6 is the same quotation and its title states the omission under points 2.4 and 2.5).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Merge into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (keep lk-f7ac6c0b) and mark this record superseded/merged with a history edge.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action 'Consult the substance-specific EUH208 omission' is not the legal content; point 2.8 grants a permission ('kan ... worden weggelaten') to omit EUH208 for the substance concerned when the mixture is labelled under point 2.4 or 2.5.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "If retained in any form, state it as a permission of the supplier to omit EUH208 for the substance concerned.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "DUPLICATE",
+              "note": "Annex II 2.8 (M12) sentence verbatim; same quotation is evidence e6 of lk-f7ac6c0b"
+            }
+          ],
+          "unreadSources": [
+            "CLP amending acts (for example adaptations to technical progress) published after the archived consolidation of 1 July 2026, other than Regulation (EU) 2025/2439, are not archived; currency after that consolidation is unverified."
+          ],
+          "notes": "Quotation correct and current in the 1 July 2026 consolidation; blocked only as a duplicate of lk-f7ac6c0b. Record text shows no earlier review conclusion."
+        },
+        {
+          "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+          "inputSha256": "169a53166190c2d2315d9ae79895295384f12b71f2bedf992df6c4924957a2ea",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a0b3355eee7dfeec6b5a7846",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex IV table 6.3 P314 row verbatim"
+            },
+            {
+              "passageId": "p-8059c4014a72371ac2c05d87",
+              "outcome": "CONTEXT_ONLY",
+              "note": "table 6.3 heading"
+            },
+            {
+              "passageId": "p-6bc7e291cf9ca9767e659e84",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex I 3.9.4.1 and table 3.9.5 verbatim"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 4(4)"
+            },
+            {
+              "passageId": "p-fe7d606871564549a6b095a3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 22(1) and (3)"
+            },
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 28(1) and (3)"
+            },
+            {
+              "passageId": "p-d888a7efaf28becda4cd1329",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex IV introduction on wording deviations"
+            }
+          ],
+          "unreadSources": [
+            "CLP amending acts (for example adaptations to technical progress) published after the archived consolidation of 1 July 2026, other than Regulation (EU) 2025/2439, are not archived; currency after that consolidation is unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "169a53166190c2d2315d9ae79895295384f12b71f2bedf992df6c4924957a2ea",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Supplier labelling duty; for a construction company that only uses labelled products it is label wording to recognise, as the record states.",
+            "blind": false
+          },
+          "notes": "Actor, condition (STOT RE cat. 1 and 2), action and Art. 28 exceptions match the binding text; Annex IV introduction limitation accurately reflects the text. Not a duplicate. Record text carries an improver's LR5 improvement note that reflects earlier review conclusions on a prior revision; attested non-blind for that reason, law verified independently."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 14.5,
+          "detail": "run by the remote factory executor at fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 9.0,
+          "detail": "run by the remote factory executor at fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a"
+        }
+      ],
+      "notes": "Blind for lk-e69b5b1a only; other records carry improver notes that reflect earlier review conclusions. Read Regulation (EU) 2024/2865 and 2025/2439 locally for currency; no passages cited from them."
+    }
+  },
+  "baseCommit": "fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a",
+  "createdAt": "2026-12-26T11:00:33Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
