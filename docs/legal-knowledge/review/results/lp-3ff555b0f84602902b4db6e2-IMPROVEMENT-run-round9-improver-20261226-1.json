@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ff555b0f84602902b4db6e2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-1",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:28:12Z",
+  "completedAt": "2026-12-26T05:36:37Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "sourceSha256": "56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ],
+  "assigned": [
+    "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+    "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+    "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+    "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+    "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+    "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+    "lk-8496503d-1101-4a38-9c7b-6dce029309aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+      "inputSha256": "e41e58db4556f60b0788d4ab8609759b3cfc62c455cb3d706eb422e470fff507",
+      "outputSha256": "a862ac650e8220a71fe83aa77e716761249003e233ea397b92c380fc2ea82fb3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] Art. 5.6.1.3.17, § 4, 2° expressly exempts existing tanks from the rules on \"de bouw en de vloeistofdichtheid van de inkuiping van tankenparken\", which is the very subject of this record. The exceptions field leaves this out and says that the text (of § 2) does not name the bund. A limitation says that § 4 was read and is not claimed, and then that the text only suggests, without saying so expressly, that existing tanks in a tank park are not bound. For the construction and tightness of the bund that is wrong: § 4, 2° says it expressly, and § 8 assumes existing tank parks without a liquid-tight bund.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add to the first exception, quoting passage p-ccc2a32aaa60b4b0a82f8207: \"Under § 4, 2°, the chapter's rules on the construction and liquid-tightness of the bund of tank parks do not apply to existing tanks; § 6 derogates only for existing tanks that are not part of a tank park.\" Correct the limitation: the exemption is express for the construction and tightness of the bund, and only for the other rules of art. 5.6.1.3.6 does it follow from reading §§ 2, 4 and 6 together.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. ",
+          "resolutionEvidence": [
+            "p-7092161ec63f90199ddea7d5",
+            "p-d26ecd875ff5f64e32748647",
+            "p-3635f90ffdd36990cb507b64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-b f2] \"Has a bund that resists ...\" reads as a duty to have a bund. Art. 5.6.1.3.6, § 3 only sets the quality of the bund. The duty to have one is in art. 5.6.1.3.1, which exempts double-walled tanks with a permanent leak-detection system and lets the permit allow equivalent collection systems.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Word the action as \"Ensures that the bund, where one is used, resists ...\" and refer to lk-09ecf265-ff63-4319-a40d-d952b59e93e8 for the duty to have a bund and its exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. ",
+          "resolutionEvidence": [
+            "p-7092161ec63f90199ddea7d5",
+            "p-d26ecd875ff5f64e32748647",
+            "p-3635f90ffdd36990cb507b64"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+      "inputSha256": "6c9304a867401d8747fefe0a04523af0b7b8074e00dbacb3863be5f026223b3f",
+      "outputSha256": "21c15790124aa758f847c766af233c88ee3458dd165e55a5e8b208cd54084833",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] Art. 5.6.1.3.17, § 4, 2° exempts existing tanks from the rules on the construction and liquid-tightness of the bund of tank parks. Whether § 5 on pipe penetrations is such a rule is not said expressly, but it is likely because it protects the tightness of the bund. The exemption appears only in a limitation as read and not claimed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the first exception, quoting passage p-ccc2a32aaa60b4b0a82f8207, that § 4, 2° excludes the rules on the construction and liquid-tightness of the bund of existing tank parks, and that its application to § 5 is an interpretation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exemption of art. 5.6.1.3.17 § 4, 2° for existing tank parks added.",
+          "resolutionEvidence": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+      "inputSha256": "5a3923545ca9722c61d456bd72ee9cef9c54e8ef1e6989d6ee084d39a873d08d",
+      "outputSha256": "8aee1817eecc3baa2dc60e8b8bb0ef12af8487cd7aca0b9f593986d34938c96a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] The transitional rule of art. 3.2.3.3 is missing, while the sibling records on §§ 3 and 5 state it. Art. 5.6.1.3.6, § 2 is not among the provisions listed there for 1 June 2018, so for existing storage with less strict running conditions the general date of 1 June 2016 is the relevant one, unless the provisions concerned derogate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry quoting art. 3.2.3.3 (passage p-893ab63fd4143c759914c6dc): for storage that existed on 1 June 2015 with less strict running conditions, the stricter CLP-adaptation provisions not listed there, including art. 5.6.1.3.6, § 2, apply from 1 June 2016, unless the provisions concerned derogate; refer to lk-529e9ceb-240d-444e-a6df-5309e187cd00.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional date of art. 3.2.3.3 added.",
+          "resolutionEvidence": ["e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+      "inputSha256": "2d89a1c26d9978ec65465d4b94a13d0af5c85be27b7cf90f05e18ccf0f7a3ac7",
+      "outputSha256": "a32dfede65519463f154111a86022db4f7fd15b40f7e5c9d98eb20c4f9189b02",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] The condition that explains when art. 104 applies states §§ 1 and 2 only. Art. 104, § 3 applies the article correspondingly where the contamination cannot be tested against remediation standards and is serious, and § 4 takes waterbed contamination that arose on the land, and soil contamination from its spread, out of the article while keeping art. 105.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Add to the condition or a limitation: under art. 104, § 3 the article applies correspondingly to serious contamination that cannot be tested against the standards; under § 4 it does not apply to waterbed contamination that arose on the transferred land or to soil contamination caused by its spread, without prejudice to art. 105.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Art. 104 §§ 3 and 4 and the link to the transfer rule added.",
+          "resolutionEvidence": ["e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-opus-round9-20261226-b f2] The record is an exception to the transfer duties of art. 104, but it has no relationship, while lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395 states art. 104, § 2 and lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a the VLAREBO art. 143 procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add EXCEPTION_TO lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395 (evidence e1, e7) and mention lk-061d1d3f-63a3-490b-ba5f-eeaf1045324a in the limitations as the procedural record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. Art. 104 §§ 3 and 4 and the link to the transfer rule added.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8c64e199667b75fc2b93c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c7dcb6c51ce0a8740627f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56ac02be5f2ddfd7f989d7f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d1fa3b9c06c13f44911e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+      "inputSha256": "1f7eeb8a3eab27f2fa0c018c3b8fdfaaf2f3a41f9f1d43e12a21bcaf52d8c0f9",
+      "outputSha256": "6bf7e19729cf7dc1f08ea3aebeefa101a41be85185ecb8ffb4cb3d63102f67d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] Art. 16 stands in title III, chapter III, section I (Nieuwe bodemverontreiniging) and refers to art. 12, which belongs to the same section. Title, action and conditions speak of soil contamination in general; only a limitation shows, by pointing to art. 25, § 2, that historical contamination has another rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"new soil contamination (arising after 28 October 1995)\" in the title and add it as a condition, noting that art. 16 stands in section I on new contamination.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The restriction to new soil contamination stated in the title.",
+          "resolutionEvidence": [
+            "p-935bc585d513ad41f4d0e95d",
+            "p-538201fd0ff013232e300e21",
+            "p-3f70e56047fefa3b9914aa1d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-935bc585d513ad41f4d0e95d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-538201fd0ff013232e300e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+      "inputSha256": "aa38eb8552c4e5236195d993c28193ab9e2c090072091989d05f7ee69e2e6aa8",
+      "outputSha256": "7b37ad161cf12d9cfb2aad78ec9c31a9fd14dcd266b1e913f3ef2b50d4f365e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] \"Government sets eligible measures\" is not quite what art. 168 says. The Government lays down the rules under which an administrative authority can claim a subsidy, the conditions that the measures must meet to be subsidised, the award procedure and the regional contribution to the cost.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace by: \"The Flemish Government lays down the rules under which an administrative authority can claim a subsidy for soil protection measures, the conditions those measures must meet, the award procedure and the contribution of the Flemish Region to their cost; subsidies are awarded within the budget credits provided.\"",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. Title and action worded after art. 168.",
+          "resolutionEvidence": ["p-a972ab9258959726d2fe08a8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a972ab9258959726d2fe08a8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+      "inputSha256": "13f9e5a68661894618a476cdc57488b67cb0eee5df019885ee572f80add50dc4",
+      "outputSha256": "01882b423a1bfb117dd4269b4b95c5dbe6e415305aef4c3c23d2f7cea7f67e2d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus run-opus-round9-20261226-b f1] The next line of the sheet is left out: doors or sliding windows that separate the main dwelling from an annex do not count, except where the annex is a veranda. The archived windows and doors guidance page explains that windows and doors of the facade opening into the veranda do count. Without it, the veranda exclusion can be read as covering them too.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add, quoting passage p-694bd42d193569c5c8132947: \"According to the sheet, doors or sliding windows separating the main dwelling from an annex are not eligible either, except where the annex is a veranda; joinery between the dwelling and a veranda is therefore not caught by the veranda exclusion.\"",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The line on joinery between the dwelling and an annex or veranda added.",
+          "resolutionEvidence": ["e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0b6d661ac71f55aced834b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-694bd42d193569c5c8132947",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

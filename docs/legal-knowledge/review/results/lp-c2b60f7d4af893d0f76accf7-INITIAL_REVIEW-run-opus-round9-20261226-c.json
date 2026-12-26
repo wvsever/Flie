@@ -1,0 +1,1799 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c2b60f7d4af893d0f76accf7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-c",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:32:30Z",
+  "completedAt": "2026-12-26T05:36:41Z",
+  "assigned": [
+    "lk-58321b3f-7a77-4fd9-b729-72c014a0ad52",
+    "lk-0acfdf22-3c6e-4598-9c73-03c32d8da3bb",
+    "lk-7560e569-cdc6-4dd4-aa3b-a51291621e6c",
+    "lk-49f87315-e244-4880-bfba-2599fff0c79f",
+    "lk-8321a951-93a7-4126-ab1c-725b165cc573",
+    "lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8",
+    "lk-6126d818-c75c-4686-bdb4-24c27cba64e7",
+    "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+    "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+    "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+    "lk-f7ac6c04-8d95-4ea7-aaf6-3ae074f06103",
+    "lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106",
+    "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
+    "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+    "lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104",
+    "lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109",
+    "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+    "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
+    "lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107",
+    "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
+    "lk-cf989c88-464b-4485-9fbe-78a1c9da1f4b",
+    "lk-8ea88a39-7eac-49e1-9d25-9b893cc36454",
+    "lk-b44bcebb-6061-454d-bfcc-83861c3240d7",
+    "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+    "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+    "lk-0d08cc17-fde0-411d-aa8b-7554d7f0c83e",
+    "lk-a9bfbaef-f2c9-4ad3-985a-f051831eb005",
+    "lk-c632806f-6da2-4c0f-aa1d-02339c479a6d",
+    "lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83",
+    "lk-64fa0fb0-257c-47ac-af6c-ccbcf67a60f9",
+    "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+    "lk-9b17fb12-1d3f-4fa8-ac9e-c365177fa83f",
+    "lk-acda4a6b-e509-4d0f-8aa1-1b9f5b2a2373"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-58321b3f-7a77-4fd9-b729-72c014a0ad52",
+      "inputSha256": "e9663243e71a45bc08917dce5302efbf63b9eeed0f88a841dc39f25285ae30de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "\"The R.T. Gaz itself sets the same rules\" is slightly too strong: art. 129, § 1 does not list network extension as a ground, and art. 129, § 2 requires notice to all users and SUPPLIERS concerned, while V.b requires notice to the user and its SHIPPER (affréteur). The R.T. Gaz prevails.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Write \"sets similar rules\" and add: art. 129 does not name extension as a ground and has the notice go to users and suppliers."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2334025e7b01506b7593ae38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2271aa708929aba8d8290710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ca24a66c0757eb23c83853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ce754adbc86e409f2eadabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef0ce8574745aed5875ac95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5ad7a96571ad0f7d80bce54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e86ebe5e0fdf1ca6acf514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798cfc84194fa35e36c7186f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26a90002650e434b19cfd856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7839ec8bcf12a806567b0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b8b50de7fddeae1e030848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40e457104f34baac6f1e0a0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e9663243e71a45bc08917dce5302efbf63b9eeed0f88a841dc39f25285ae30de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Planning information for a contractor working on the site of a Walloon gas customer of 250 m³(n)/h or more; the duties lie on the network operator.",
+        "blind": true
+      },
+      "notes": "Checked V.b, R.T. Gaz arts. 5, 129, 130 and 131. Planned and unplanned interruption are kept apart in the timing entries, each with its own evidence; no split needed for operator conditions that are replaced as one document. Excluded scenario: a housing connection below 250 m³(n)/h."
+    },
+    {
+      "propositionId": "lk-0acfdf22-3c6e-4598-9c73-03c32d8da3bb",
+      "inputSha256": "55ff4e2fca9f7c9784a1af08cb86377d7e6ad7fe94610ee206815af116b8c642",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The title names III.c.4, but only its six-month maximum is recorded, not the consequence: after a formal notice copied to the CWaPE the operator may suspend supply at the end of the period set in that notice. The limitation that the relation between IV.c and III.c.4 was not verified can be narrowed: the last paragraph of III.c.4 (p-8ad9967d) sends a non-conforming installation that causes damage or nuisance to IV.c, IV.j or V.b. R.T. Gaz art. 99, § 1 also lets installations older than 1 December 2004 stay as they are if they raise no safety problem and do not harm others.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add the III.c.4 consequence and the cross-reference to IV.c, IV.j and V.b, and mention R.T. Gaz art. 99, § 1 in the comparison.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45c8ef562c107c9ba39b2cfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2afc87f1e8032e8b89f5f487",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c3cd3de582fa029e81e9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc87c3e9270ea1aad17669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d3412753a50f8c3b217fe01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bf82649244114085a3fd8e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ad9967d24c7b5fb8b495bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899e679c7cf5c894ae087028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43d63c9a6c5c0f1c781137e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52c2b1df27bd60b447f7e0c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95a74b485ddf6f0a386e5a9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af5a13140ca2359189496037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e687cbb9a8da0abcfae7fb38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad42a56c0659fab59dd9e1fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd70462400670c5012fb18f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f443b0cd4173d649f7cbee85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-263c0b51e916e4f7cb7fca87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "55ff4e2fca9f7c9784a1af08cb86377d7e6ad7fe94610ee206815af116b8c642",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a contractor adapts the gas installation of a Walloon customer of 250 m³(n)/h or more; the duty and the cost lie on that customer.",
+        "blind": true
+      },
+      "notes": "Two months, 14 working days after sending the registered notice, immediate shutdown and the cost rules match IV.c. R.T. Gaz arts. 20 and 100 are quoted correctly. Excluded scenario: renewal due to the age of operator-owned equipment."
+    },
+    {
+      "propositionId": "lk-7560e569-cdc6-4dd4-aa3b-a51291621e6c",
+      "inputSha256": "0d9546fbf2832ec4ab1234a283a932a42fb0793efaa253d3f74490a17c43a5b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind \"financial\" fits only the cost rule. The record also holds separate duties with other actors: easements (user or holder of real rights), sealing the wall opening (user or owner), a waiting sleeve (at the operator's request) and meter-room condition. Each is correctly stated and has its own evidence, and the regulation is replaced as one document, so this is not a legal error.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "At the next substantive revision move the wall opening, sleeve and meter-room duties (III.b, III.c.5) to a separate obligation record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no R.T. Gaz provision on the route was found in the passages read. The archived decree has them: art. 95, § 4 (the operator sees to defining the route), art. 92, § 2, 4 (the route is described in the jointly agreed contract terms) and art. 95, § 1 (the user may carry out preparatory or finishing works on private land, but not the connection itself). The last is useful for a contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the statement by a reference to arts. 92, § 2, 4 and 95, §§ 1 and 4.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-294a123a063bd8c2118aefa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e73dacb9af8a5a8fd2107a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7240a15f651192147ef162b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ad9967d24c7b5fb8b495bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aeb6411e19af8ed860198c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecd430f8766ea6542faa4312",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c64685b7c7bcba56867cff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b2d990df6ba46d75e3c1880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0d9546fbf2832ec4ab1234a283a932a42fb0793efaa253d3f74490a17c43a5b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor who prepares the wall opening, sleeve or meter room for a Walloon connection of 250 m³(n)/h or more.",
+        "blind": true
+      },
+      "notes": "III.a, III.b and III.c.5 read. The title omits \"unless the operator offers this\" for the sealing, but the condition has it."
+    },
+    {
+      "propositionId": "lk-49f87315-e244-4880-bfba-2599fff0c79f",
+      "inputSha256": "6d185ff28534623e32e8eb77d078ec413d977c8d45392eb7387b556a55cfa147",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ad9967d24c7b5fb8b495bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aeb6411e19af8ed860198c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecd430f8766ea6542faa4312",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68bffc063dd15afea1d45d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bf0196424d395c68ecc681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0fe00dca7551fa38463e34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303671e15cb9b597212357ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88317978b970e8b8aa6e5467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe2ccd7ed11a51a396946b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa52e19c974f6c7ae209520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc99e39db68823dbb0240879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6d185ff28534623e32e8eb77d078ec413d977c8d45392eb7387b556a55cfa147",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Planning information for a contractor whose new building in Wallonia needs a gas connection of 250 m³(n)/h or more; the duty lies on the customer.",
+        "blind": true
+      },
+      "notes": "III.c.6 matches. The commissioning period is indeed in R.T. Gaz art. 96, § 2, checked in the original. Excluded scenario: a connection below 250 m³(n)/h."
+    },
+    {
+      "propositionId": "lk-8321a951-93a7-4126-ab1c-725b165cc573",
+      "inputSha256": "90a8b6f4c67ebb2494ef77941d4f3d864239e370628f913d7bb54ae5efe27035",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The R.T. Gaz, which prevails, puts the duty to give the operator the attestation on the INSTALLER (art. 98, § 3: \"l'installateur est tenu de fournir au GRD\"), while III.c.3 puts it on the grid user. The record quotes both but calls it \"the same duty\" and does not point out the different duty holder. For a construction company doing gas work this is the binding point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9"],
+          "proposedCorrection": "State in the condition and in the limitations that under art. 98, § 3 the installer itself owes the attestation to the operator, unlike III.c.3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14a2e9fe0351275133244257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d3412753a50f8c3b217fe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bf82649244114085a3fd8e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7ed3ce01ac3f2d3b716bff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c64685b7c7bcba56867cff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-220e96457ceda57476631508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb06f21f46cc69c17760c92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc99e39db68823dbb0240879",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived",
+        "NBN D 51-004, NBN EN 1775 and NBN D 51-001"
+      ],
+      "attestation": {
+        "propositionSha256": "90a8b6f4c67ebb2494ef77941d4f3d864239e370628f913d7bb54ae5efe27035",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor that installs or partly renovates interior gas pipework in Wallonia on a connection of 250 m³(n)/h or more.",
+        "blind": true
+      },
+      "notes": "III.c.1, III.c.3 and III.c.4 read with R.T. Gaz art. 98. CERGA exception correct."
+    },
+    {
+      "propositionId": "lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8",
+      "inputSha256": "b190f7d279bdd1ffbc3350c12274172bfaccddb05ece10588085e8ea755e926e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Contractual derogations are not recorded: IV.d opens with \"Sauf dérogation contractuelle\", VIII.a allows specific operating agreements in special connection conditions, and R.T. Gaz art. 55, § 3 allows the connection contract to derogate from the article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e12"],
+          "proposedCorrection": "Add an exception: the connection contract or special conditions may provide otherwise (IV.d, VIII.a, R.T. Gaz art. 55, § 3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c208382b045bcc819b7d6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3559a434cb36770f19725d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b076a30d27b4784040e133c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de276f42559add4c0b62e38b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ab236dafb925380e36e58b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f241f212ee9582b37e1add1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37703ac9ca0e77655c627255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b9cb10c362bbe7458cebd37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3b92f504ac68991c54cb1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2df24d8ee1a67621e681f5a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b190f7d279bdd1ffbc3350c12274172bfaccddb05ece10588085e8ea755e926e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to an installer or contractor on the site of a Walloon customer of 250 m³(n)/h or more, who may not open the meter or operate operator valves.",
+        "blind": true
+      },
+      "notes": "VIII.a and VIII.b read with IV.d and R.T. Gaz art. 55. Reading of the garbled sentence is reasonable. Excluded scenario: closing the valve upstream of the access point without objection from the operator."
+    },
+    {
+      "propositionId": "lk-6126d818-c75c-4686-bdb4-24c27cba64e7",
+      "inputSha256": "5f64e43219021160fca452b66cea218d1e6eb4722ece75b4657ab1373dd8c4e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Two duties with different triggers are joined: prior consent for the user's own tests, and remediation within two months after tests ordered by the operator. Both are correct and have separate evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "At the next substantive revision make the prior-consent rule a separate obligation record and keep the two-month deadline here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Left out: the prior consent also covers tests the user has the operator carry out on the metering device; the operator must notify the parties beforehand except in urgent cases; and where no infringement is found the party that asked for the tests bears the cost.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6"],
+          "proposedCorrection": "Add these three points from IV.j."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35bbc93d5b17bab22f5288a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9da01f43f752454131a34bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c61f0894bda2c23e776e8ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0b2de0e91635f375c96de83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6d1711b3d1767d86db5648",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more: listed in the CWaPE register, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5f64e43219021160fca452b66cea218d1e6eb4722ece75b4657ab1373dd8c4e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to an installer testing gas pipework for a Walloon customer of 250 m³(n)/h or more; the duties lie on the customer and the operator.",
+        "blind": true
+      },
+      "notes": "IV.j read in full; R.T. Gaz arts. 18, 19 and 100 support the comparison."
+    },
+    {
+      "propositionId": "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+      "inputSha256": "b3710a0c31f76893e6fa8a7223fbcc171fe3fa59bb7b97f1c6e3de5fe0ac22ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The material trigger is missing: Annex IV applies through art. 11(1), which requires technical documentation only for a HIGH-RISK AI system, drawn up before it is placed on the market or put into service and kept up to date. The record names only a provider \"subject to Annex IV\"; nowhere does it say high-risk, so title and actor suggest a wider group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Actor: provider of a high-risk AI system (art. 6). Condition: documentation drawn up before placing on the market or putting into service and kept up to date (art. 11(1)); cite art. 11 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record states a present obligation and says only that the effective period was not reviewed, although the archived consolidation of 27 July 2026 fixes it: art. 113, third paragraph, (c), as amended by Regulation (EU) 2026/1744, applies chapter III sections 1 to 3 (art. 11 included) only from 2 December 2027 for high-risk systems under art. 6(2) and Annex III, and from 2 August 2028 for those under art. 6(1) and Annex I. Neither date has been reached. Art. 111(2) further limits the application to systems already on the market before those dates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing with evidence from art. 113(c): applies from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems); mention the art. 111(2) transition; drop the statement that the period was not reviewed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11(1) as amended by Regulation (EU) 2026/1744 lets SMEs, start-ups included, and small mid-caps give the Annex IV elements in simplified form, using the Commission form. This is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the simplified form for SMEs and small mid-caps (art. 11(1), second subparagraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c22ea4e81264bdd1b658ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b3710a0c31f76893e6fa8a7223fbcc171fe3fa59bb7b97f1c6e3de5fe0ac22ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to a provider of a high-risk AI system; a construction company that merely uses software is not addressed, and it would be only if it became a provider itself.",
+        "blind": true
+      },
+      "notes": "Points 1(b), (d) and (e) are rendered correctly. Excluded scenario: a construction planning tool that is not a high-risk system."
+    },
+    {
+      "propositionId": "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+      "inputSha256": "15d1544152d91da1ff9e88f6c61dc2c8ef8d1b9e4242c34de305d399c8a75862",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The material trigger is missing: Annex IV applies through art. 11(1), which requires technical documentation only for a HIGH-RISK AI system, drawn up before it is placed on the market or put into service and kept up to date. The record names only a provider \"subject to Annex IV\"; nowhere does it say high-risk, so title and actor suggest a wider group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: provider of a high-risk AI system (art. 6). Condition: documentation drawn up before placing on the market or putting into service and kept up to date (art. 11(1)); cite art. 11 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record states a present obligation and says only that the effective period was not reviewed, although the archived consolidation of 27 July 2026 fixes it: art. 113, third paragraph, (c), as amended by Regulation (EU) 2026/1744, applies chapter III sections 1 to 3 (art. 11 included) only from 2 December 2027 for high-risk systems under art. 6(2) and Annex III, and from 2 August 2028 for those under art. 6(1) and Annex I. Neither date has been reached. Art. 111(2) further limits the application to systems already on the market before those dates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing with evidence from art. 113(c): applies from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems); mention the art. 111(2) transition; drop the statement that the period was not reviewed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11(1) as amended by Regulation (EU) 2026/1744 lets SMEs, start-ups included, and small mid-caps give the Annex IV elements in simplified form, using the Commission form. This is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the simplified form for SMEs and small mid-caps (art. 11(1), second subparagraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c22ea4e81264bdd1b658ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15d1544152d91da1ff9e88f6c61dc2c8ef8d1b9e4242c34de305d399c8a75862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to a provider of a high-risk AI system; a construction company that merely uses software is not addressed, and it would be only if it became a provider itself.",
+        "blind": true
+      },
+      "notes": "Points 1(g) and (h) are rendered correctly."
+    },
+    {
+      "propositionId": "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+      "inputSha256": "06b907c385a902bbad9cab66b1bb02b00be52c123dac98fb495089cef50b8f79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The material trigger is missing: Annex IV applies through art. 11(1), which requires technical documentation only for a HIGH-RISK AI system, drawn up before it is placed on the market or put into service and kept up to date. The record names only a provider \"subject to Annex IV\"; nowhere does it say high-risk, so title and actor suggest a wider group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: provider of a high-risk AI system (art. 6). Condition: documentation drawn up before placing on the market or putting into service and kept up to date (art. 11(1)); cite art. 11 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record states a present obligation and says only that the effective period was not reviewed, although the archived consolidation of 27 July 2026 fixes it: art. 113, third paragraph, (c), as amended by Regulation (EU) 2026/1744, applies chapter III sections 1 to 3 (art. 11 included) only from 2 December 2027 for high-risk systems under art. 6(2) and Annex III, and from 2 August 2028 for those under art. 6(1) and Annex I. Neither date has been reached. Art. 111(2) further limits the application to systems already on the market before those dates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing with evidence from art. 113(c): applies from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems); mention the art. 111(2) transition; drop the statement that the period was not reviewed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11(1) as amended by Regulation (EU) 2026/1744 lets SMEs, start-ups included, and small mid-caps give the Annex IV elements in simplified form, using the Commission form. This is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the simplified form for SMEs and small mid-caps (art. 11(1), second subparagraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c22ea4e81264bdd1b658ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "06b907c385a902bbad9cab66b1bb02b00be52c123dac98fb495089cef50b8f79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to a provider of a high-risk AI system; a construction company that merely uses software is not addressed, and it would be only if it became a provider itself.",
+        "blind": true
+      },
+      "notes": "Point 2(a) is rendered correctly, including \"where relevant\"."
+    },
+    {
+      "propositionId": "lk-f7ac6c04-8d95-4ea7-aaf6-3ae074f06103",
+      "inputSha256": "087eb989e035573f1ba1cfce2239c26292a7d17320329d3481e6535d38b9e739",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 53(2) exempts providers of models released under a free and open-source licence whose parameters, architecture information and usage information are public from art. 53(1)(b), hence from Annex XII, unless the model has systemic risk. The record tells the reader to look at the art. 53 exceptions without stating this one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the open-source exception of art. 53(2) and its limit for models with systemic risk, with evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The archived text settles the period left open: chapter V applies from 2 August 2025 (art. 113(b)), and providers of models placed on the market before that date must comply by 2 August 2027 (art. 111(3)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both dates with evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The recipient is left vague (\"downstream documentation\"): art. 53(1)(b) makes it available to providers of AI systems who intend to integrate the model, and without prejudice to intellectual property and trade secrets.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the recipient and the reservation for intellectual property and trade secrets."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47f0e78385e71ef57f9f7f98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74199e71b2caadf1a501b3ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79d56bc0bc0cb184b8fa71f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "087eb989e035573f1ba1cfce2239c26292a7d17320329d3481e6535d38b9e739",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to a provider of a general-purpose AI model; a construction company using such a model is not addressed.",
+        "blind": true
+      },
+      "notes": "Annex XII point 1(d) to (f) is rendered correctly."
+    },
+    {
+      "propositionId": "lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106",
+      "inputSha256": "016040418ecc676534ad40ce030a3d9eee5cfb38427985fb674fabe2ea473ac4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The trigger is left as \"the stated concentration\": the record never gives it. Note 1 to table 3.6.2 sets at least 0.1 %, by weight for solids and liquids and by volume for gases. The generic limit at which the mixture itself is classified is 1.0 %. Without these figures the duty cannot be understood from the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State: category 2 carcinogen present at ≥ 0.1 % (weight, or volume for gases); add as context that classification of the mixture as category 2 starts at ≥ 1.0 %.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The operative duty is REACH art. 31(3)(b): on request of the recipient (a downstream user or distributor, art. 3(34)), for a mixture that is NOT classified as hazardous but contains the substance at ≥ 0.1 % by weight (non-gaseous mixtures). For a classified mixture the sheet is due without request (art. 31(1)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the recipient, the non-classified condition and a link to the REACH art. 31(3) proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0872254eb302a753c99788f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04ec103901acc37c9a57af63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-060fa2ee9cd0ff6e640a48e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "016040418ecc676534ad40ce030a3d9eee5cfb38427985fb674fabe2ea473ac4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that buys such a mixture as a professional user can request the sheet; the duty lies on the supplier.",
+        "blind": true
+      },
+      "notes": "Excluded scenario: a mixture with 0.05 % of a category 2 carcinogen."
+    },
+    {
+      "propositionId": "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
+      "inputSha256": "ed6802c633bbd53abe9afef4cf0239c8d6fb7f4a9338224ddce82c2755546311",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The trigger is left as \"the stated concentration\": the record never gives it. Note 1 to table 4.2.2 sets ≥ 0.1 % (weight, or volume for gases); classification of the mixture as category 2 starts at ≥ 1 %.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ≥ 0.1 % trigger and, as context, the ≥ 1 % classification limit.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The transition in the same section is omitted. The mixture criteria of 4.2.3.1, to which note 1 belongs, apply from 1 May 2026 at the latest, and mixtures placed on the market before that date need not be classified under them until 1 May 2028 (4.2.3.4). For substances the dates are 1 May 2025 and 1 November 2026 (4.2.2.4). The record only says that transition dates should be verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the dates of 4.2.2.4 and 4.2.3.4 as timing, with evidence from p-38ebcd20 and p-9c950b06.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acb5bec2599a66349782b492",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38ebcd2024b08b45db52df28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c950b060ede42e4f8eccea9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed6802c633bbd53abe9afef4cf0239c8d6fb7f4a9338224ddce82c2755546311",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that buys such a mixture as a professional user can request the sheet; the duty lies on the supplier.",
+        "blind": true
+      },
+      "notes": "Excluded scenario: a mixture with 0.05 % of a category 2 environmental endocrine disruptor."
+    },
+    {
+      "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+      "inputSha256": "efc75be226137b899e15da6aa57d4a80266e9e787798690a793be3320c5fff03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Part 5 of Annex II works only through art. 29(3), which covers a hazardous substance or mixture of Part 5 offered to the PUBLIC WITHOUT PACKAGING. The record hides this behind \"within Article 29(3)\" and \"qualifying\". A construction reader would conclude that every ready-mix delivery needs a copy of the label under this rule; whether a delivery to a professional site falls under it is not settled by the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the conditions: hazardous mixture, offered to the public, without packaging (art. 29(3)), cite art. 29(3), and record that application to business-to-business deliveries is not settled here (there the safety data sheet duty of REACH art. 31 applies).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The quoted wording is the Part 5 text replaced by Regulation (EU) 2024/2865 (marked M37), Annex II, point 2. Under art. 2(3a) of that regulation, inserted by Regulation (EU) 2025/2439, that point applies only from 1 January 2028; until 31 December 2027 it may be applied voluntarily (art. 2(6)). The consolidated text shows it without that date. Until then the former Part 5 applies, and its wording is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record that this version applies from 1 January 2028 (voluntarily before), citing eu-clp-application-dates-regulation-2025-2439 and eu-clp-amending-regulation-2024-2865; archive the former Part 5 and check whether its sentence on ready-mixed concrete is the same before stating a present duty.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe3675b2482262ca67eefc32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-405745b0e3832d4c8d0ce39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8b472b8b264f6a18d27c7a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "CLP Annex II Part 5 as applicable on 9 December 2024 (before Regulation (EU) 2024/2865): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "efc75be226137b899e15da6aa57d4a80266e9e787798690a793be3320c5fff03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ready-mixed cement and wet concrete are core construction supplies; the duty lies on the supplier, and the scope limits need to be stated.",
+        "blind": true
+      },
+      "notes": "Art. 29(3), art. 61(7), both amending regulations and Part 5 read."
+    },
+    {
+      "propositionId": "lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104",
+      "inputSha256": "01485bc4ae150c3cd9b3d2101325ddb75ecffbe9acec5c58e6bcf3fa225a2a42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The dates appear only in the action text and the timing array is empty. The actor \"supplier\" is also wider than art. 4(1), which has manufacturers, importers and downstream users classify; a distributor may use the classification already made (art. 4(5)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Move 1 May 2025 and 1 November 2026 to timing and name manufacturer, importer or downstream user as the actor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c73b5170e639d03bb43644d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6897d85eed5ceb3f05afce46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c068a7f1465d4125135a13c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "01485bc4ae150c3cd9b3d2101325ddb75ecffbe9acec5c58e6bcf3fa225a2a42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction chemicals; the classification duty lies on manufacturers, importers and downstream users who place substances on the market, not on a company that only uses them.",
+        "blind": true
+      },
+      "notes": "Both dates match 4.3.2.5. On 26 December 2026 both have passed. Mixture dates (1 May 2026 and 1 May 2028) are correctly kept apart."
+    },
+    {
+      "propositionId": "lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109",
+      "inputSha256": "adf66db863f810c0df8452128f69ee44d1bf6da68f8595558fca64938f6e1f1f",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The passage addresses nobody but the label: under Annex II 2.5 the SUPPLIER puts EUH205 on the packaging. The \"safety professional recording supplier label warnings\" and the advice to \"preserve official wording\" have no support in the cited text. The record holds only the second half of the sentence whose first half is lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108; neither is complete alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108: supplier, mixture with epoxy compounds of average molecular weight ≤ 700, statement EUH205, unless already on the label. Retire this record as merged.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b859f2b7816a2246894d8802",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "adf66db863f810c0df8452128f69ee44d1bf6da68f8595558fca64938f6e1f1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Epoxy products are common in construction; the company meets this wording on the supplier's label.",
+        "blind": true
+      },
+      "notes": "The quoted EUH205 wording itself is exact."
+    },
+    {
+      "propositionId": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+      "inputSha256": "c2a51d945c6ec2e72c491258706e36d9b72f771b749b95814f9abc438d0992e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Point 2.8 ends with an exception (M12): where the mixture is labelled under point 2.4 (isocyanates) or 2.5 (epoxy), EUH208 may be left off for the substance concerned. The record only advises to \"read point 2.8 omission\". This matters for construction resins, foams and sealants.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception with its evidence from p-899ba0dd.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Non-sensitising classified mixtures\" can be read as mixtures classified as something else. The text covers every mixture NOT classified as sensitising, also one that is not classified at all.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"supplier of a mixture that is not classified as sensitising but contains at least one sensitising substance at or above the table 3.4.6 limit\" (0.1 %, or 0.01 % for subcategory 1A; one tenth of a specific limit where one exists)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b859f2b7816a2246894d8802",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c2a51d945c6ec2e72c491258706e36d9b72f771b749b95814f9abc438d0992e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sealants, paints and resins often carry EUH208; the duty lies on the supplier and the company reads the warning.",
+        "blind": true
+      },
+      "notes": "Table 3.4.6 and its note 1 read."
+    },
+    {
+      "propositionId": "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
+      "inputSha256": "6d4ff9ca765703d890f56fe3b11be7534c0668050aa238c9cb140554245469e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The conditions are not stated: the names must be put on the packaging LABEL; the rule concerns sensitising substances OTHER than the one because of which the mixture is classified; and the trigger is a concentration equal to or above table 3.4.6 of Annex I (0.1 %, or 0.01 % for subcategory 1A, or one tenth of a specific limit). The record says only \"qualifying\" and \"the specified concentration criteria\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the label, the \"other than\" condition and the table 3.4.6 threshold.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b859f2b7816a2246894d8802",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d4ff9ca765703d890f56fe3b11be7534c0668050aa238c9cb140554245469e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to sensitising construction products such as resins and hardeners; the duty lies on the supplier.",
+        "blind": true
+      },
+      "notes": "The M12 exception concerns EUH208 only, not this paragraph."
+    },
+    {
+      "propositionId": "lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107",
+      "inputSha256": "34ed157f67c80d258c507dedef2019fbf4fe2976fc002a42be65272747c3a802",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-106f9f5a605d16125a55633d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34ed157f67c80d258c507dedef2019fbf4fe2976fc002a42be65272747c3a802",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cyanoacrylate glue is used on sites and in workshops; the label duty lies on the supplier.",
+        "blind": true
+      },
+      "notes": "Point 2.2 read: immediate packaging, EUH202 wording and accompanying safety advice all match. Excluded scenario: an adhesive without cyanoacrylate."
+    },
+    {
+      "propositionId": "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
+      "inputSha256": "560ccd92ff626f60b72d969e7af79630b7831a6fccf0e54b6aed435b1bda9aab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The two things a reader needs are missing: the trigger (epoxy compounds with an average molecular weight of 700 or lower) is replaced by \"qualifying epoxy compounds\", and the statement itself (EUH205) is not given but left to another record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ≤ 700 average molecular weight condition, the label of the packaging, the EUH205 wording (evidence in p-899ba0dd) and the exception where the information is already on the label; absorb lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-106f9f5a605d16125a55633d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "560ccd92ff626f60b72d969e7af79630b7831a6fccf0e54b6aed435b1bda9aab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Epoxy mortars, coatings and adhesives are common in construction; the duty lies on the supplier.",
+        "blind": true
+      },
+      "notes": "The \"unless already indicated\" exception is present in the action but should also be in exceptions."
+    },
+    {
+      "propositionId": "lk-cf989c88-464b-4485-9fbe-78a1c9da1f4b",
+      "inputSha256": "d5f1d1f239928208d9e3d881a42b47c2c5a14e0c87dc18e9ac22fead7413868f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "The quote starts with \"Deze importeurs\" and does not itself show the condition (a representative appointed under paragraphs 1 and 2, importers in the same supply chain). That is in the sentence just before it in the same passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Extend the quote to the preceding sentence of art. 8(3) and name paragraph 3 in the title.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2258beaf2a5a00bc8dfed6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f542138676543217eb6a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4daae52a5012f1fc028952c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d5f1d1f239928208d9e3d881a42b47c2c5a14e0c87dc18e9ac22fead7413868f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only if a construction company itself imports chemicals from a non-EU manufacturer that has an only representative.",
+        "blind": true
+      },
+      "notes": "Art. 8(1) to (3) read. Excluded scenario: an importer whose supplier appointed no representative remains an importer."
+    },
+    {
+      "propositionId": "lk-8ea88a39-7eac-49e1-9d25-9b893cc36454",
+      "inputSha256": "8dda707f9abbda98c004fa28834c53c77fe604bb982515aaba513c3cdc16f3f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8dda707f9abbda98c004fa28834c53c77fe604bb982515aaba513c3cdc16f3f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that uses, makes or imports an Annex IV substance; the exemption covers titles II, V and VI only.",
+        "blind": true
+      },
+      "notes": "Art. 2(7)(a) read with (b) to (d). Other titles, such as IV, are not switched off, and the record does not claim they are. Annex IV itself was not needed for this claim."
+    },
+    {
+      "propositionId": "lk-b44bcebb-6061-454d-bfcc-83861c3240d7",
+      "inputSha256": "7015bc8783e893c624a844d19fbe351ab0056cbf018195a549573ed0d7fc4935",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f06b49443e3e56821b12955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676667944185de7107e5e85a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7015bc8783e893c624a844d19fbe351ab0056cbf018195a549573ed0d7fc4935",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that supplies articles, such as building elements, can be a supplier of an article.",
+        "blind": true
+      },
+      "notes": "Art. 3(33) matches exactly; \"placing on the market\" is defined in art. 3(12)."
+    },
+    {
+      "propositionId": "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+      "inputSha256": "67b4be26c5d91324c667cf37009cb548c17f75c157c05e89eff955084a6741fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 39(1) gives downstream users twelve months to comply with art. 37 after receiving a registration number in a safety data sheet. This is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 39(1) start date as timing.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "67b4be26c5d91324c667cf37009cb548c17f75c157c05e89eff955084a6741fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as downstream user only when it has had to draw up its own chemical safety report under art. 37(4).",
+        "blind": true
+      },
+      "notes": "Art. 37(4) to (8) read. Excluded scenario: use within the supplier's exposure scenario, for which no own report is needed."
+    },
+    {
+      "propositionId": "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+      "inputSha256": "65c9ef361de5142471cf5f08b7c2ae24fb6cc7501db4675c8e715daef63d60d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The starting date is missing. Art. 39(1): downstream users must comply with art. 37 within twelve months after receiving a registration number that their supplier communicates in a safety data sheet. The timing array is empty and the duty reads as immediate and unlimited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing from art. 39(1) with evidence (p-f4a2eef3), and note that workplace chemical-agents law can require measures earlier.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65c9ef361de5142471cf5f08b7c2ae24fb6cc7501db4675c8e715daef63d60d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that uses chemicals professionally is a downstream user (art. 3(13)).",
+        "blind": true
+      },
+      "notes": "The three alternative sources of risks in art. 37(5)(a) to (c) and \"where suitable\" for recommending are correct."
+    },
+    {
+      "propositionId": "lk-0d08cc17-fde0-411d-aa8b-7554d7f0c83e",
+      "inputSha256": "2fe620d96c2ba44d76fcc10cec751dc65955e1bb90acbc3746ba5688d63bad0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7aa36d398496eabfc51cc42e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f617aa86353f6ff4884692a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a30529ddeccbbec885d2272",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2fe620d96c2ba44d76fcc10cec751dc65955e1bb90acbc3746ba5688d63bad0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that produces or assembles articles in the Union can be a producer of an article.",
+        "blind": true
+      },
+      "notes": "Art. 3(4) matches exactly; \"article\" is defined in art. 3(3)."
+    },
+    {
+      "propositionId": "lk-a9bfbaef-f2c9-4ad3-985a-f051831eb005",
+      "inputSha256": "beb9951f985b551b9b3c4501d446dd0f7f40f3a5aaef734918c983e44c60f531",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c92ec317992b1cb81a18a7f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f2623ec3dc20d2a28e8910",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "beb9951f985b551b9b3c4501d446dd0f7f40f3a5aaef734918c983e44c60f531",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it uses an Annex XIV substance under an authorisation granted higher up the supply chain.",
+        "blind": true
+      },
+      "notes": "Arts. 56(2), 65 and 66 read; three months from the first delivery is correct. Excluded scenario: use under the company's own authorisation, or a substance not in Annex XIV."
+    },
+    {
+      "propositionId": "lk-c632806f-6da2-4c0f-aa1d-02339c479a6d",
+      "inputSha256": "cb16137898a4a088078cfcd033ca95ee5044aa9a98af68e78fceb980b66a625d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f70fd7dd5ed4571056025155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f06b49443e3e56821b12955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb16137898a4a088078cfcd033ca95ee5044aa9a98af68e78fceb980b66a625d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition covers normal site handling of chemicals, such as storing, mixing and applying.",
+        "blind": true
+      },
+      "notes": "Art. 3(24) matches; every listed activity is present and the open ending is kept."
+    },
+    {
+      "propositionId": "lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83",
+      "inputSha256": "d8d99eaceba9d61ba98f2e36bd7151046551a454d432038aaa503272b6cab60e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d8d99eaceba9d61ba98f2e36bd7151046551a454d432038aaa503272b6cab60e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that uses chemicals professionally is a downstream user and so an addressee.",
+        "blind": true
+      },
+      "notes": "Art. 36(1), second sentence, read: request, without delay, authority of the Member State of establishment or ECHA, and without prejudice to titles II and VI all match."
+    },
+    {
+      "propositionId": "lk-64fa0fb0-257c-47ac-af6c-ccbcf67a60f9",
+      "inputSha256": "848c0d3b355742de3942273ed75565212abc54db0c05bf4db0abefa43e605a60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "848c0d3b355742de3942273ed75565212abc54db0c05bf4db0abefa43e605a60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that uses chemicals professionally is a downstream user and so an addressee.",
+        "blind": true
+      },
+      "notes": "Art. 36(1), first sentence, read: at least ten years after last manufacture, import, supply or use. Art. 36(2) is correctly signalled."
+    },
+    {
+      "propositionId": "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+      "inputSha256": "9dce9c25a2bfb96f3f1f2269af5a0412a767dfdf800f10bfbf8c49efefb2df98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title promises the scope exclusions but the record lists none, so it is of little use for retrieval. The text continues in the same article: radioactive substances under Directive 96/29/Euratom, substances under customs supervision, non-isolated intermediates and the transport of dangerous substances; art. 2(2) adds that waste is not a substance, mixture or article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the exclusions of art. 2(1)(a) to (d) and the waste rule of art. 2(2), with evidence.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7d0ff5a24ec10770444ee74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9dce9c25a2bfb96f3f1f2269af5a0412a767dfdf800f10bfbf8c49efefb2df98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Useful as a pointer for a construction company checking whether REACH applies, for example to waste or transport.",
+        "blind": true
+      },
+      "notes": "The record is a reference and makes no false statement; it says itself that the introductory clause proves no exclusion."
+    },
+    {
+      "propositionId": "lk-9b17fb12-1d3f-4fa8-ac9e-c365177fa83f",
+      "inputSha256": "abdac1cfb522cf12785f3d40e3a01783379c2667b5f592e6c01050a6a3ca39d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db1344ddf3a428cd05580779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a902922af71ad1e23f99c848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-773fac9bd20bf4bbeb911b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "abdac1cfb522cf12785f3d40e3a01783379c2667b5f592e6c01050a6a3ca39d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer whose workers use or may be exposed to chemicals is the addressee.",
+        "blind": true
+      },
+      "notes": "Art. 35 read with arts. 31 and 32: employer, workers and representatives, and use or possible exposure match."
+    },
+    {
+      "propositionId": "lk-acda4a6b-e509-4d0f-8aa1-1b9f5b2a2373",
+      "inputSha256": "5f906e3af320847f2e073f60d25b3aefc7f2d009f6a72ae24b5a605bdbd534a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cbffb5f457b22c7c3009a9e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3cd4f746183c5f904dffe22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5f906e3af320847f2e073f60d25b3aefc7f2d009f6a72ae24b5a605bdbd534a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any use of the archived consolidated REACH text in this knowledge base.",
+        "blind": true
+      },
+      "notes": "The notice at the head of the consolidation of 22 June 2026 says exactly this. It is a source note, not a legal duty, and the record says so."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 40.4,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 11.5,
+      "detail": "run once by the orchestrator at fe98a7a59185957c1c91d9f5f4ea840cf70a317a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
   "kind": "obligation",
-  "title": "CLP Annex II 2.8: additional sensitiser names",
+  "title": "CLP Regulation Annex II, point 2.8: the label of a mixture classified as sensitising also names every other sensitising substance present at or above the limit of table 3.4.6, beside the substance that led to the classification",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,23 +15,77 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Op het etiket van als sensibiliserend ingedeelde mengsels die naast de stof op grond waarvan het mengsel is ingedeeld, een of meer andere als sensibiliserend ingedeelde stoffen bevatten in een concentratie gelijk aan of groter dan de in tabel 3.4.6 van bijlage I aangegeven concentratie, wordt de naam van die stof(fen) vermeld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Huidallergeen categorie 1 | | | ≥ 0,1 % (noot 1)\nHuidallergeen subcategorie 1A | | | ≥ 0,01 % (noot 1)\nHuidallergeen subcategorie 1B | | | ≥ 0,1 % (noot 1)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inhalatieallergeen categorie 1 | ≥ 0,1 % (noot 1) | ≥ 0,1 % (noot 1)\nInhalatieallergeen subcategorie 1A | ≥ 0,01 % (noot 1) | ≥ 0,01 % (noot 1)\nInhalatieallergeen subcategorie 1B | ≥ 0,1 % (noot 1) | ≥ 0,1 % (noot 1)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor sensibiliserende stoffen met een specifieke concentratiegrens wordt de concentratiegrens voor elicitatie op een tiende van de specifieke concentratiegrens gesteld."
     }
   ],
   "actor": {
-    "text": "Supplier of qualifying sensitising mixtures.",
+    "text": "The supplier who labels the packaging of the mixture; point 2.8 names no actor.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include the names of additional sensitising substances meeting the specified concentration criteria.",
+    "text": "States the names of those other sensitising substances on the label of the packaging.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The mixture is classified as sensitising. Beside the substance because of which it is classified, it contains one or more other substances classified as sensitising at or above the limit of table 3.4.6.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Table 3.4.6: 0.1 % for respiratory and skin sensitisers of category 1 and subcategory 1B, 0.01 % for subcategory 1A; for a substance with a specific concentration limit, one tenth of that limit.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
   "limitations": [
     "Read complete point 2.8 and other applicable requirements; preserve supplier identity information.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "LR5 improvement 2026-12-26: the label, the condition on other substances and the limits of table 3.4.6 stated.",
+    "Read in the archived consolidated text only; amendments after that consolidation were not checked. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "propositionSha256": "5da94081e93ed612e39386b510ebec6907cb4c316ac98cf100b795b374ca9320",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Title and every claim compared with the quotes and the surrounding provisions.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-g",
+    "reviewedAt": "2026-12-26T05:46:44Z",
+    "result": "docs/legal-knowledge/review/results/lp-8f2729194ec030de703f9a10-FINAL_REVIEW-run-opus-round9-20261226-g.json"
+  }
 }

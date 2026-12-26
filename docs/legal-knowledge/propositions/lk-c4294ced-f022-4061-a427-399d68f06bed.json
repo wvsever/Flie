@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-c4294ced-f022-4061-a427-399d68f06bed",
   "kind": "exception",
-  "title": "VEKA guidance pages on the residential and non-residential renovation obligation (not law): an inheritance is not a sale, exchange, gift or contribution to a legal person in full ownership and does not trigger the renovation obligation; a buy-out between heirs is not an inheritance and is judged as another type of transfer",
+  "title": "VEKA guidance pages on the residential and non-residential renovation obligation (not law): an inheritance is not a sale, exchange, gift or contribution to a legal person in full ownership and does not trigger the renovation obligation; the residential page adds that a buy-out between heirs is no longer an inheritance and is judged as another type of transfer",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De bovenstaande twee uitzonderingen zijn niet van toepassing bij overdracht in volle eigendom van niet-residentiële gebouwen of bij overdracht in volle eigendom tussen rechtspersonen."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0",
+      "passageId": "p-c2f308e27cda6bcac8716eac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "geldt niet Bij akten met een declaratieve werking geldt de renovatieverplichting niet"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0",
+      "passageId": "p-c2f308e27cda6bcac8716eac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het maakt niet uit over welk type transactie het gaat: een schenking, ruil, verkoop, uit onverdeeldheid treden of ander type. Van zodra er overdracht is van volle eigendom via notariële authentieke akte, treedt de renovatieverplichting in werking."
     }
   ],
   "actor": {
@@ -97,8 +117,12 @@
   },
   "conditions": [
     {
-      "text": "The residential page adds that when one heir buys out another this is no longer an inheritance, that the other types of transfer must then be considered, and that a transfer in full ownership triggers the obligation. Such a buy-out is a sale of part of the full ownership: under Energiedecreet art. 11.2/2.1, § 1, fifth paragraph (version from 1 September 2026; held in lk-7812c760-17a2-479d-919d-3921be09d27c) no obligation arises when it takes place between natural persons who all already own the one residential building concerned and at least one of them has and keeps the main residence there. According to the residential page, an obligation that already applied to the building continues, and this exception does not apply to non-residential buildings.",
+      "text": "The residential page adds that when one heir buys out another this is no longer an inheritance, that the other types of transfer must then be considered, and that a transfer in full ownership triggers the obligation. If the buy-out is a sale, exchange or gift of part of the full ownership, then under Energiedecreet art. 11.2/2.1, § 1, fifth paragraph (version from 1 September 2026; held in lk-7812c760-17a2-479d-919d-3921be09d27c) no obligation arises when it takes place between natural persons who all already own the one residential building concerned and at least one of them has and keeps the main residence there. According to the residential page, an obligation that already applied to the building continues, and this exception does not apply to non-residential buildings.",
       "evidenceIds": ["e5", "e3", "e6", "e7", "e8"]
+    },
+    {
+      "text": "According to the non-residential page, deeds with declaratory effect do not trigger the obligation (lk-569426d0-fbf2-41a5-bfa5-f1666a09e5e7), while leaving undivided ownership with a transfer of full ownership by notarial deed does. Whether a buy-out between heirs has one effect or the other depends on the deed and is not settled by the archived texts.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "exceptions": [
@@ -114,9 +138,23 @@
     "The passing of a running obligation to an heir or legatee (Energiedecreet art. 11.2/2.1, § 1, second paragraph, 1°, e4) is a separate statutory rule held in lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b; it is not part of this record's guidance reading. The residential page still says '5-jarige looptijd' in this passage; the instruments now say six years.",
     "LR5 improvement 2026-12-24: split from the compound records lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd and lk-4160b06e-7988-43dd-a4b5-86e905631c13 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the pages' reading on inheritance. Quotations re-checked against the archived text. The original keeps its text and history.",
     "LR5 improvement 2026-12-25: after the blind Opus initial review claude-w25-rev-a (package lp-f11a91080f65ea055d6319dd, MAJOR EXCEPTIONS finding) and concurring minor findings, qualified the heir buy-out condition with the statutory exception for transfers of part of the full ownership between existing co-owners of one residential building (e6, lk-7812c760) and the page's buy-out sentence (e5, e7, e8), and moved the statutory passing of a running obligation out of the title and action into a cross-reference to lk-2b4bb183. Quotations taken from the archived passages and re-read.",
+    "LR5 improvement 2026-12-26: the classification of a buy-out between heirs left open; both statements of the non-residential page quoted.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null,
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+    "propositionSha256": "18e2ecf2fad39bc639d305ca58e265468fc3cadcb594a246a5316f71081d845c",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Both pages, the declaratory-deed row, the statutory exception and its limits were read; guidance is marked as guidance and the buy-out is left open. Negative scenario: an heir who later sells the building.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-e",
+    "reviewedAt": "2026-12-26T05:40:16Z",
+    "result": "docs/legal-knowledge/review/results/lp-67784a232e2c4533abb760d7-FINAL_REVIEW-run-opus-round9-20261226-e.json"
+  },
   "relationships": [
     {
       "type": "SPLIT_FROM",

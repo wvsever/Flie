@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5ffcb803c31c71d5b5793945",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T06:05:05Z",
+  "completedAt": "2026-12-26T06:09:12Z",
+  "assigned": [
+    "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+    "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+    "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+    "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+    "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+    "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+    "lk-e2d38c9a-dc13-432d-a9a8-459adf9236c2",
+    "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+    "lk-e3d63e1f-b8d4-47e7-9e83-a1b1b1031c4d",
+    "lk-e3d8acb4-b999-4572-9f52-34a580171162"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cda889da-1bfd-4bf1-952b-3b6695262713",
+      "inputSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex III 1.7.4.2(1) lists the content 'indien van toepassing' (where applicable) and point (c) mirrors the art. 10(8) alternative (accompany the machinery with the declaration, or give its internet address/code in the instructions). The record is correct but could state this link more clearly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention that point 1.7.4.2(1)(c) applies 'where applicable' and implements the art. 10(8) choice between an accompanying declaration and an address or machine-readable code."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bb257bcd368534227ab6449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 10(8)"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9c5bb63878a1836475c0d1ae5659020ca23108ec157444ebeef8a837a8231c7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Annex III 1.7.4.2(1)(c) verbatim; cross-checked with art. 10(8). Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-ce59c51c-2d12-4ca0-b7dc-c95f9da8aedc",
+      "inputSha256": "298e8e4df4e24fbeff026bab571e29c4404db2fa67888867631bb11e1d24162d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The same point 1.7.4.2(1)(u) ends: where specific Union legal acts lay down other requirements for measuring sound pressure or sound power levels, those acts apply and the corresponding provisions of this point do not apply. The record states the uncertainty and measurement-description duty without this displacement rule, which matters for construction plant covered by specific EU outdoor-noise legislation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting the last paragraph of point (u): where specific Union acts set other measuring requirements, those acts apply and the corresponding provisions of point (u) do not; keep the specific act's content UNKNOWN until archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The duty is part of the required content of the instructions (Annex III 1.7.4.2(1)(u), airborne noise information) and is triggered where sound emission values are indicated; the actor/action text does not say it concerns the instructions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the manufacturer gives this information in the instructions under Annex III 1.7.4.2(1)(u)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1937bddb8e8c74f656aabbc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb8fc99edac259e8dd3db0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Specific Union acts on measuring machinery noise (for example the outdoor-equipment noise directive) are not archived; their measuring rules and how far they displace point (u) remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "298e8e4df4e24fbeff026bab571e29c4404db2fa67888867631bb11e1d24162d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Quote verbatim from 1.7.4.2(1)(u); the C2 corrigendum only touches (u)(iii). Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-d60406a4-c64d-4c73-88f4-f3a53eedc879",
+      "inputSha256": "69817d93ea1150300fdd8fea4001dfecc772694c0d048f8813a0746308995fb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The requirement sits in Annex III 4.1.2.8.2 (access to the carrier) of machinery serving fixed landings, in chapter 4 (machinery presenting hazards due to lifting operations) and, per general principle 2, applies where the hazard exists. The actor text only says 'within the scope of the cited provision'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope: manufacturers of lifting machinery serving fixed landings (Annex III 4.1.2.8.2)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "69817d93ea1150300fdd8fea4001dfecc772694c0d048f8813a0746308995fb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Quote verbatim from 4.1.2.8.2 second paragraph. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-d64187a3-71a3-4436-9895-8431b75c5b7b",
+      "inputSha256": "b24249b5c316019208cad33adcf6ca978c981371ce83b82b1abf05182ad5374a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Point 3.3.3 opens 'without prejudice to road traffic regulations' and applies to self-propelled machinery and their trailers within chapter 3 (machinery presenting hazards due to mobility); the record does not mention the road-traffic saving clause.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that point 3.3.3 applies without prejudice to road traffic rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b24249b5c316019208cad33adcf6ca978c981371ce83b82b1abf05182ad5374a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Quote verbatim from 3.3.3 second paragraph; condition 'where necessary for safety' correctly kept. Main braking and emergency device form one braking requirement. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+      "inputSha256": "0719cb4808490807e98545a4d6ba0f6da7921c8d34ab931ba6deccd48af9645d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two separate requirements of Annex III 6.1.1: (1) for machinery for lifting persons, the component working coefficients of 4.1.2.4 and 4.1.2.5 are insufficient and must as a rule be doubled (a quantitative rule); (2) machinery for lifting persons or persons and goods must have a carrier suspension or support system preventing the carrier from falling (a design requirement with a different scope wording). They have different conditions and are amended and applied separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into (a) a threshold record for the doubled working coefficients for person-lifting machinery, linked to the 4.1.2.5 coefficient records that cite it, and (b) an obligation record for the carrier suspension/support system preventing the carrier falling (machinery for lifting persons or persons and goods).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "4.1.2.5 coefficients"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0719cb4808490807e98545a4d6ba0f6da7921c8d34ab931ba6deccd48af9645d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Quote verbatim from 6.1.1 second paragraph; content otherwise correct ('as a rule' kept). Records citing the doubling as an exception exist for 4.1.2.5(a) and (c); they are not duplicates. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-e1ab3585-4795-4ffc-9a82-2d424f2a88f1",
+      "inputSha256": "f8196efa3903772da9d7fbc13962669377f49e10fcdbce79f4daaab8276d4440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Point 3.3.3 concerns self-propelled machinery (and their trailers), not all mobile machinery; the 'exception' entry is a permission to combine the parking brake with a device of the second paragraph (the main/emergency braking devices) if purely mechanical, not an exception to the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as self-propelled machinery parking brake and express the combination as a permission referring to the braking devices of the second paragraph of 3.3.3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f8196efa3903772da9d7fbc13962669377f49e10fcdbce79f4daaab8276d4440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Quote verbatim from 3.3.3 third paragraph. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-e2d38c9a-dc13-432d-a9a8-459adf9236c2",
+      "inputSha256": "49cffaea97e5ba9bfade6b6cf7e4a8c4c7aadfe901fdf77cebff1e1f77dc279f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09320fff757e20c748f67c46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "49cffaea97e5ba9bfade6b6cf7e4a8c4c7aadfe901fdf77cebff1e1f77dc279f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Annex IV Part B (b)(i) verbatim; duty to draw up Part B documentation before placing partly completed machinery on the market confirmed in art. 11 of the archived text. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-e2eb9ce3-d570-47e3-9bc5-8b2f552a6bfe",
+      "inputSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9b76754d45b7a0627d344022c5eb847ac8ed0a6dea591108667e02b7a81feed1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Art. 10(6) verbatim, fallback to packaging or accompanying document correct; art. 9 (more specific Union law) noted. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-e3d63e1f-b8d4-47e7-9e83-a1b1b1031c4d",
+      "inputSha256": "2d83315a80fec1fca5983325a106e6371cfc06fb9f74cbec74b5eefc0f15c590",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-472c57b10992a9fb2c851595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2d83315a80fec1fca5983325a106e6371cfc06fb9f74cbec74b5eefc0f15c590",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Annex III 1.1.5 second paragraph verbatim, condition 'handled according to the instructions' kept. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    },
+    {
+      "propositionId": "lk-e3d8acb4-b999-4572-9f52-34a580171162",
+      "inputSha256": "1249d5451d8c4d942d669e443e3ed4485e1edc4c8df09c7c17c434fc437bad0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bb257bcd368534227ab6449",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1249d5451d8c4d942d669e443e3ed4485e1edc4c8df09c7c17c434fc437bad0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer design/information duty under Regulation (EU) 2023/1230 (applicable from 20 January 2027); it binds a Belgian construction company only where it acts as manufacturer (e.g. builds machinery for own use or substantially modifies it, art. 18), not as employer-user.",
+        "blind": true
+      },
+      "notes": "Annex III 1.7.3 fifth paragraph verbatim; general principle 2 makes 1.7.3 apply in all cases. Read cited passage and neighbours in the bundle, plus the archived consolidated HTML (27.07.2026, M1 2024/2748, M2 2026/1744, C1, C2): art. 54 application dates (general 20 January 2027), art. 51-52 transition, Annex III Part B general principles 1-5 (hazard-presence rule in point 2; markings 1.7.3 and instructions 1.7.4 always apply). No amendment touches the cited annex text. Searched propositions/ for other records stating the same rule: none found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "notes": "Blind initial review from prepared bundle fr-0d9eaf1f-a1cc-4ea9-9a9f-560b9006b89f (claim fence 3245)."
+}

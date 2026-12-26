@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9dd4ae4dc02f6fad733e518f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "startedAt": "2026-12-26T06:05:05Z",
+  "completedAt": "2026-12-26T06:11:13Z",
+  "assigned": [
+    "lk-125e3268-f612-4694-9b06-826db98c575c",
+    "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+    "lk-f2d56386-b0f0-446f-b4f3-d5cfcba9d5a5",
+    "lk-f8a5daea-330a-4301-839b-06503ff3697c",
+    "lk-f8c2715a-cb0b-4326-95e3-7efa7088a57e",
+    "lk-f8cece80-0644-4298-a4c4-aab4f0335df1",
+    "lk-f8da3c43-b30d-4714-a14c-11c5745bf023",
+    "lk-f91b8a81-87e2-43bb-91dd-b19b1ad8a9b5",
+    "lk-fb68d1a3-4f4c-4c41-9129-342f74bc6ab1",
+    "lk-ff857ea0-834f-4d4a-9c7d-d8a2c6e939d4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-125e3268-f612-4694-9b06-826db98c575c",
+      "inputSha256": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 111(4) was inserted by Regulation (EU) 2026/1744 (M1 in the archived consolidation of 27 July 2026); the record does not name the amending act, and the 2 December 2026 transitional deadline has now passed, after which Article 50(2) applies without this transitional relief to systems placed on the market before 2 August 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name Regulation (EU) 2026/1744 as the source of Article 111(4) and state that the transitional period ended on 2 December 2026."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published in the Official Journal (only its effect in the archived consolidated text of 27 July 2026 was read)",
+        "Any consolidated version of Regulation (EU) 2024/1689 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is itself a provider placing such an AI system on the EU market or putting it into service; mere use makes it a deployer, which this rule does not address.",
+        "blind": true
+      },
+      "notes": "Quote, actor (providers incl. GPAI systems), condition (placed on the market before 2 August 2026) and deadline match Article 111(4) as amended. Article 50(2) scope and exceptions and Article 113 read; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+      "inputSha256": "765cceb994c50d111a2bc67c04c2740dd2d11cde93e326ec9ca518fee24712ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record states an Article 11(1)/Annex IV documentation obligation with no timing, although the archived text defers it: under Article 113, third paragraph, point (c), as amended by Regulation (EU) 2026/1744, Chapter III sections 1 to 3 (including Article 11) apply only from 2 December 2027 for high-risk systems under Article 6(2) and Annex III and from 2 August 2028 for those under Article 6(1) and Annex I; Article 111(2) further limits application to legacy high-risk systems placed on the market earlier to cases of significant design changes (and public-authority systems by 2 August 2030). Without this the obligation reads as currently applicable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add timing claims with evidence from Article 113, third paragraph, point (c)(i) and (ii) (2 December 2027 / 2 August 2028) and a condition or limitation citing Article 111(2) for systems placed on the market before the Chapter III application date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 11(1) applies only to providers of high-risk AI systems, Annex IV elements apply 'as applicable to the AI system', and Article 11(1) as amended lets SMEs, start-ups and small mid-caps provide the Annex IV elements in a simplified way using the Commission form; the record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in actor or conditions that the duty concerns high-risk AI systems, note 'as applicable to the AI system', and add a limitation on the simplified SME/small mid-cap form under Article 11(1)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published in the Official Journal (only its effect in the archived consolidated text of 27 July 2026 was read)",
+        "Any consolidated version of Regulation (EU) 2024/1689 later than 27 July 2026 (not archived)"
+      ],
+      "notes": "Quotes match Annex IV point 1(a) and (c). Article 11, Article 111(2) and Article 113 read in the archived consolidation of 27 July 2026. No duplicate active record found (other Annex IV point 1 records cover different points)."
+    },
+    {
+      "propositionId": "lk-f2d56386-b0f0-446f-b4f3-d5cfcba9d5a5",
+      "inputSha256": "75dda2eddfcf8689844b8f50cea1840961c675829aea934773dc4b3a47a2a87e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "75dda2eddfcf8689844b8f50cea1840961c675829aea934773dc4b3a47a2a87e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex III point 4.4.2(e); point 4.1.3 (measures at placing on the market or first putting into service, on site where not assembled at the manufacturer) and Part 4 scope read. Article 54 confirms general application from 20 January 2027. No duplicate active record found."
+    },
+    {
+      "propositionId": "lk-f8a5daea-330a-4301-839b-06503ff3697c",
+      "inputSha256": "ad2ba53f8ff994e34de63e7ecf31444d47ec40571cf112c4c0fba0416a32ce9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 11(7) attaches conditions to digital assembly instructions (indicate how to consult them; printable, downloadable, storable format; online for at least ten years) and requires a free paper copy within one month if the person incorporating the machinery asks at the time of purchase, plus an easily understood language; the record only says 'subject to the further provisions'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "List the Article 11(7) digital-format conditions (a) to (c), the free paper copy on request at purchase within one month and the language requirement, or add a limitation naming them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-817127f1b6d13ffc79ccd89e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0d0a91bb6a3937aacdbac87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad2ba53f8ff994e34de63e7ecf31444d47ec40571cf112c4c0fba0416a32ce9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quotes match Article 11(7) first and second sentences. Related records on Annex XI points and Directive 2006/42 Article 13 state different rules; no duplicate found."
+    },
+    {
+      "propositionId": "lk-f8c2715a-cb0b-4326-95e3-7efa7088a57e",
+      "inputSha256": "c5b3b3d1e2e7e425bcb74e63b62ba1aa56b70a1ba6c7ce07a0e46944813c3703",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f37b26ad2cd5044b3162bb03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c5b3b3d1e2e7e425bcb74e63b62ba1aa56b70a1ba6c7ce07a0e46944813c3703",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex III point 3.6.3.3; definition of autonomous mobile machine in Article 3 and Article 54 read. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f8cece80-0644-4298-a4c4-aab4f0335df1",
+      "inputSha256": "f113d897c7e996abc0f4df95968519175685ce4cf708815c8f9333363ad73674",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-92a77505c3bca1aef3ad2568",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f113d897c7e996abc0f4df95968519175685ce4cf708815c8f9333363ad73674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex III point 1.5.11 (external radiation). Neighbouring 1.5.10 and 1.5.12 are separate rules. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f8da3c43-b30d-4714-a14c-11c5745bf023",
+      "inputSha256": "bffacc0664128603ac95fa5cc790c8a1723f0736667a88de3b26f1cc975c0d64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record joins Annex IV Part A points (j) and (k), which each carry their own 'where applicable' trigger (incorporation of partly completed machinery versus incorporation of machinery, related products or other harmonised products); the merged condition is accurate but blurs which document each trigger requires.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Either split by trigger into point (j) and point (k) records or state each trigger separately in the conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bffacc0664128603ac95fa5cc790c8a1723f0736667a88de3b26f1cc975c0d64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quotes match Annex IV Part A points (j) and (k). No duplicate found among Annex IV Part A records."
+    },
+    {
+      "propositionId": "lk-f91b8a81-87e2-43bb-91dd-b19b1ad8a9b5",
+      "inputSha256": "3d8c094981368f2c98fe60390d723da5eb7696720af6076d9f9be6140bd25653",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b9974c3e97a8e10fb3e2470",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d8c094981368f2c98fe60390d723da5eb7696720af6076d9f9be6140bd25653",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quote matches the last paragraph of Annex III point 2.2.2.1 (portable fixing and other impact machinery). No duplicate found."
+    },
+    {
+      "propositionId": "lk-fb68d1a3-4f4c-4c41-9129-342f74bc6ab1",
+      "inputSha256": "4a19b8f216b7f7b12783e7c517515e7fa0e2cfd7f47dcb800be944df0f87df3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4a19b8f216b7f7b12783e7c517515e7fa0e2cfd7f47dcb800be944df0f87df3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Definition matches Article 3(3) of Regulation (EU) 2023/1230 verbatim. The only other safety-component definition record concerns Directive 2006/42; no duplicate."
+    },
+    {
+      "propositionId": "lk-ff857ea0-834f-4d4a-9c7d-d8a2c6e939d4",
+      "inputSha256": "75698691498167a6e986d0a0cb9567b5fab073f55980ec6a302364b7ac99b23b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any consolidated version of Regulation (EU) 2023/1230 later than 27 July 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "75698691498167a6e986d0a0cb9567b5fab073f55980ec6a302364b7ac99b23b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it is a manufacturer within Article 3(18), including when it manufactures such a product for its own use and puts it into service; site use alone does not make it the addressee.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex III point 1.3.2, third paragraph. lk-dfe819c2 states the Directive 2006/42 counterpart (until 19 January 2027), not the same rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "notes": "Blind initial review against the archived Dutch consolidated texts of Regulation (EU) 2024/1689 and Regulation (EU) 2023/1230 (both 27 July 2026); source hashes match the bundle passages."
+}
