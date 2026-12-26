@@ -340,6 +340,57 @@ describe('signs (BC87): encrypted, and removed in four ways', () => {
     expect(await missing()).toEqual([]);
   });
 
+  it('takes a round from the crew of the site, once the company lets workers', async () => {
+    const post = (id: string, fields: Body = {}, cookie = robin, where = site) =>
+      add(`${where}/sign-rounds`, cookie, { ...round, madeOn: DAY, id, ...fields });
+    const before = (days: number) =>
+      new Date(Date.parse(`${DAY}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
+    const mine = () => get('/me/sign-rounds', robin);
+    const none = { today: DAY, sites: [] };
+    await permit();
+    await choose({ signRounds: true });
+    const id = crypto.randomUUID();
+    expect((await post(id)).status).toBe(404);
+    expect(await mine()).toEqual(none);
+
+    await choose({ workerSignRounds: true });
+    expect(await mine()).toMatchObject({ sites: [{ worksiteId: HARBOUR, madeToday: false }] });
+    expect((await post(id)).status).toBe(201);
+    expect((await post(id)).status).toBe(200);
+    expect(await problem(await post(id, {}, sam))).toEqual([409, null, 'mutation-reused']);
+    expect(await mine()).toMatchObject({ sites: [{ worksiteId: HARBOUR, madeToday: true }] });
+    // The site's supervisor reads who made it; the worker only adds.
+    const page = await get<{ rounds: Body[] }>(`${site}/signs`, sam);
+    expect(page.rounds).toMatchObject([{ id, remark: 'Lamp out', madeOn: DAY }]);
+    const change = { ...round, madeOn: DAY, version: 1 };
+    for (const refused of [
+      await send('GET', `${site}/signs`, robin),
+      await send('PUT', `/sign-rounds/${id}`, robin, change),
+      await send('DELETE', `/sign-records/${id}`, robin),
+      await photo(`/sign-records/${id}`, robin),
+      await add(`${site}/sign-calls`, robin, caller),
+      await add(`${site}/sign-contacts`, robin, contact),
+      await post(crypto.randomUUID(), {}, robin, `/worksites/${crypto.randomUUID()}`),
+      await post(crypto.randomUUID(), { madeOn: before(8) }),
+      await post(crypto.randomUUID(), { madeOn: before(-1) }),
+      await post(crypto.randomUUID(), { madeOn: 'today' }),
+    ])
+      expect(refused.status).toBe(404);
+    // One that waited on a phone without a signal still arrives.
+    expect((await post(crypto.randomUUID(), { madeOn: before(6) })).status).toBe(201);
+    // Who manages the site has its page instead, and somebody signed out gets nothing.
+    expect(await get('/me/sign-rounds', sam)).toEqual(none);
+    expect(await get('/me/sign-rounds')).toEqual(none);
+    expect((await call('/api/v1/me/sign-rounds')).status).toBe(401);
+
+    // Off the site: no new round, while one that arrived is confirmed again.
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect(await mine()).toEqual(none);
+    expect((await post(crypto.randomUUID())).status).toBe(404);
+    await choose({ signRounds: false });
+    expect((await post(id)).status).toBe(200);
+  });
+
   it('stores nothing readable, and shows it to the office and the supervisor', async () => {
     const id = await fill();
     const raw = JSON.stringify([

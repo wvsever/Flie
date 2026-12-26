@@ -3186,7 +3186,7 @@ const SITE_LOG_HANDLERS = {
   }),
   'worksite.signs.addRound': added(async (c, b) => {
     const deps = await signDeps(c);
-    return siteLogs.addToLog(deps, siteLogs.signLogs(deps).round, c.actor, id(c), b);
+    return siteLogs.addSignRound(deps, c.actor, id(c), b);
   }),
   'worksite.signs.addCall': added(async (c, b) => {
     const deps = await signDeps(c);
@@ -3196,6 +3196,10 @@ const SITE_LOG_HANDLERS = {
     const deps = await signDeps(c);
     return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).contact, c.actor, id(c), b);
   }),
+  'me.signRounds': siteRead(
+    async (c) => siteLogs.mySignSites(await signDeps(c), c.actor),
+    (value) => value,
+  ),
   'signRounds.missing': siteRead(
     async (c) => siteLogs.missingRounds(await signDeps(c), c.actor),
     (value) => value,
