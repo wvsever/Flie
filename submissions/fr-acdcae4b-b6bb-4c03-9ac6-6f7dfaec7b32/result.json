@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-98e3235e982e2429edc7e109",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-243"
+  },
+  "baseCommit": "c0dca033f9968bcaa2caf0c89724a58789af317a",
+  "startedAt": "2026-12-25T23:50:05Z",
+  "completedAt": "2026-12-25T23:59:58Z",
+  "assigned": [
+    "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+    "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+    "lk-2ef9a49d-8e90-4a4c-8aa5-bd537ed67f57",
+    "lk-337b7ef3-6e19-4f7c-a914-16b75634cf11",
+    "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+    "lk-7016b71a-2f4a-42a2-af92-000000000006",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lk-7016b71a-2f4a-42a2-af92-000000000113",
+    "lk-7016b71a-2f4a-42a2-af92-000000000114",
+    "lk-7016b71a-2f4a-42a2-af92-000000000115",
+    "lk-7016b71a-2f4a-42a2-af92-000000000116",
+    "lk-7016b71a-2f4a-42a2-af92-000000000121",
+    "lk-7016b71a-2f4a-42a2-af92-000000000122",
+    "lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0",
+    "lk-9e899ce8-d7f2-432d-868b-54ae9a513844",
+    "lk-ef94152b-f3af-4198-bba0-ca99287bef19"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+      "inputSha256": "c24c79faa35aa9294ff66bdb86000e44556416f87d742dad6d21edc164ae961b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f318fc106d515db96d1d75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5885a61a48e39acd4ae331e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbfe60a295610a28dcbfec5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row and category A match. The cold-asphalt remark is quoted correctly; Annex I has no row 30.1 and the consolidation shows no soil category there. Storage of bitumen can fall under Annex I row 1.2, as the record warns in general terms. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "c24c79faa35aa9294ff66bdb86000e44556416f87d742dad6d21edc164ae961b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a road builder with a permanent asphalt plant begun before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+      "inputSha256": "7ad474763909a055367b1c3da90f59f4013e0c90c4509038dea5643349b38dc7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The row depends wholly on the quantities of annex 6, parts 1 and 2, column 3, to title I of VLAREM, but the record does not say which version of that annex counts. Annex I footnote (2) says that legislation named in a row is read as in force on 31 May 2015. Without it a reader could test the stock against later major-accident thresholds. The sibling records for rubric 17.3 cite footnote (2).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add footnote (2) of Annex I: annex 6 to title I of VLAREM is read as in force on 31 May 2015.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2",
+            "e6",
+            "e7"
+          ],
+          "missingSource": "flemish-vlarebo-2007, passage p-403138232dbe0e5bd7f90790, footnote (2)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7032be7ed576d547dfaae75f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list",
+        "Annex 6 to title I of VLAREM as in force on 31 May 2015"
+      ],
+      "notes": "Row, category B, legend and art. 21 are supported. The remarks of rubric 17 are complete. The lower band 17.2.1 is also category B. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "7ad474763909a055367b1c3da90f59f4013e0c90c4509038dea5643349b38dc7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a contractor or landowner whose land carries or carried a stock at major-accident level, begun before 1 June 2015; rare in construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2ef9a49d-8e90-4a4c-8aa5-bd537ed67f57",
+      "inputSha256": "8745c30bb860edbd18c07e89c31f313d3734064178b679c3b5c57bb9995d5452",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record excludes storage under rubric 48 but does not say that Annex I has its own row for part of it: 48.1.1, transit storage of IMDG goods in seaport areas, is category A in all its bands. Leaving this row therefore does not make such land free of soil duties. The exclusion itself is stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that transit storage of IMDG goods in seaport areas has its own Annex I row 48.1.1 (category A).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2"
+          ],
+          "missingSource": "flemish-vlarebo-2007, passage p-bfdf4b4ceb02273c4f8ed5d6, row 48.1.1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84cef939c83387c85a360f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1febeb62c8415ab5f21bfd7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dab8cafebca5cfda885fae8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3497b9670ebe1b690d2b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e34e7b1191251f71b1ed563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0e3d85a10e5559e67512cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3928100b0c5cf3bb000bd85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list",
+        "Annex 7 to title I of VLAREM as in force on 31 May 2015"
+      ],
+      "notes": "Bands, categories, the liquid-fuel rule and the limits with 17.4 and 15.5 match both texts. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "8745c30bb860edbd18c07e89c31f313d3734064178b679c3b5c57bb9995d5452",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent yard or depot that has stored more than 1 tonne of such substances since before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-337b7ef3-6e19-4f7c-a914-16b75634cf11",
+      "inputSha256": "932a4468b8a6ddfa9362d5d91cb47d31f7fcdfb131aa6f9e44c4ffe3142d665c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The quoted remark of rubric 17 also says that gases are classified under rubric 16, and rubric 16.4 of the same list covers supplying motor vehicles with gases, including liquefied gases. The record leaves that part out, so a reader could place an LPG pump in the remaining group 3°, category B.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that gases, such as LPG, are classified under rubric 16 (supply of motor vehicles: 16.4), not under rubric 17.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e21"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31, passage p-db93232f477196b2791e9883 and following, rubric 16.4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84cef939c83387c85a360f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e34e7b1191251f71b1ed563",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779c50718cb8ae456f56cb0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7cad7372d1fe0a0b2a9152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1052c1b46ee13ef9dccea2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fee1d5ef7f9e6acce13c10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e25b0386d6d2f59ef5bdb856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list",
+        "Annex 7 to title I of VLAREM as in force on 31 May 2015"
+      ],
+      "notes": "Items 1° and 2° and their liquids match the consolidation; neither has a soil category there. The warning on the storage tank is right. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "932a4468b8a6ddfa9362d5d91cb47d31f7fcdfb131aa6f9e44c4ffe3142d665c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a fuel pump at a construction yard begun before 1 June 2015 that is outside items 1° and 2°.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+      "inputSha256": "990aecfa3737a09f2583a29323dfa7cdb2d2c22626710a053a50ad03ab1190f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The row can only be used with the list of acts in art. 3 of the decree of 27 March 1985, which the record does not restate. The archived text of that article names acts that matter in construction: drilling, soil stripping and excavation deeper than 2.50 m below ground level (monitoring wells excepted), and pipelines of at least 100 m for list I or II substances. The record discloses the gap, but a reader cannot see that ordinary deep excavation is concerned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Summarise the acts of art. 3, 1° to 11°, that matter for construction, and keep the reservation on the wording of 31 May 2015.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2"
+          ],
+          "missingSource": "flemish-water-catchment-activities-decree-1985, art. 3, passage p-cffc124eaa6637b16eef6c5a"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The heading of rubric 52 in the VLAREM I list is not given. It describes the rubric as indirect discharge into groundwater and other acts, not classified elsewhere, that can pollute groundwater, and recalls which discharges of dangerous substances are prohibited. Footnote (4) applies such explanations. The record looks only at 52.1 and at the row.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the description of rubric 52: other acts not classified elsewhere that can pollute the groundwater.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7",
+            "e16"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31, passage p-72e5a738b91f4b82d9fff046"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bff8c138a6da30620272ba66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad332716d4b93dac7d5e1cde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd1b69084909f67a562d6d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cffc124eaa6637b16eef6c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e5a738b91f4b82d9fff046",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row, category A and the description of 52.1 are supported. The record rightly refuses to conclude that prohibited activities leave land free of duties. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "990aecfa3737a09f2583a29323dfa7cdb2d2c22626710a053a50ad03ab1190f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Can apply to deep excavation, drilling or storage in a type III protection zone begun before 1 June 2015, if art. 21 does not exclude it as temporary.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+      "inputSha256": "ef4746be374e06a7f8d859797738815caff230d77eb93dc86bb0bace3d7cf35a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8bdab5ae6ba61fa89aef71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98e5c07b3dd831b844bbc436",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "The one-year permanence condition, the threshold and category O match. The start date comes from the quoted DABM definition and the note says so. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "ef4746be374e06a7f8d859797738815caff230d77eb93dc86bb0bace3d7cf35a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent soil depot above 10,000 m³ begun before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "411da5b89b3e67c25f07576f36cd066fab2139ba7b439c38ce412d4b48d5a481",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The record does not give two neighbouring rubrics of the VLAREM I list of 31 May 2015 that matter for a construction company. Mortar and concrete-mortar plants have their own rubric 30.3, without a soil category and without a row in Annex I. Gypsum board and other gypsum products made with combustion units above 20 MW fall in rubric 20.3.8, which Annex I puts in category A. The text says the heading of rubric 30 only refers to rubric 20.3; it also defines the areas, which this row does not use.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the boundary with rubric 30.3 and the pointer to rubric 20.3.8 (category A), and say that the heading also defines areas.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e21"
+          ],
+          "missingSource": "ovam-vlarem-i-annex1-2015-05-31, passages p-d5f318fc106d515db96d1d75 (30.3) and p-7d7f5f77d3bf5b5c91dd2382 (20.3.8)"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For category O the record gives only the triggers of the Annex I legend. Article 31 of the Soil Decree adds a one-time investigation where none is in the land information register: for land with category O installations operated since before 29 October 1995, the operator files the report before 31 January 2027; for such land with former installations that are all category O, the owner has the same term. The statements about the legend are correct and the record tells the reader to check the decree, and a separate record states the duty, so the classification is not wrong. The term is close, so the pointer is useful.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31 and its term of 31 January 2027, as in the records for rubrics 6.2 and 61.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006, art. 31, passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bba984d2be7ccb2fad035c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0fa88cd861f65376c91fb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11cf741f7d471d17edcb97a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2510ef56fbb5f0e7413d5038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbfe60a295610a28dcbfec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ca356359262872fe45ece6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f318fc106d515db96d1d75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Both bands are O. The exclusions and the content of 20.3.5, including its categories, match the texts. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "411da5b89b3e67c25f07576f36cd066fab2139ba7b439c38ce412d4b48d5a481",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent workshop making concrete, clay or gypsum articles above 10 kW begun before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "a5e84b0736984d730e2f32d6a88a8b3192a0cf915dd1f148ddddf63025c183d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For category O the record gives only the triggers of the Annex I legend. Article 31 of the Soil Decree adds a one-time investigation where none is in the land information register: for land with category O installations operated since before 29 October 1995, the operator files the report before 31 January 2027; for such land with former installations that are all category O, the owner has the same term. The statements about the legend are correct and the record tells the reader to check the decree, and a separate record states the duty, so the classification is not wrong. The term is close, so the pointer is useful.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31 and its term of 31 January 2027, as in the records for rubrics 6.2 and 61.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006, art. 31, passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26bc4dc64fd10855b19d6db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8bdab5ae6ba61fa89aef71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Threshold, category O and all three remarks match. The warning not to read the current 1.5 m depth limit into the row is right. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "a5e84b0736984d730e2f32d6a88a8b3192a0cf915dd1f148ddddf63025c183d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor who has filled a pit of more than 10,000 m³ in an operation begun before 1 June 2015; functional raising above ground level is outside.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+      "inputSha256": "b10219aabcb6b3bc7eb633c9aae52a2a96271fd344768db0acac67c403de88e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For category O the record gives only the triggers of the Annex I legend. Article 31 of the Soil Decree adds a one-time investigation where none is in the land information register: for land with category O installations operated since before 29 October 1995, the operator files the report before 31 January 2027; for such land with former installations that are all category O, the owner has the same term. The statements about the legend are correct and the record tells the reader to check the decree, and a separate record states the duty, so the classification is not wrong. The term is close, so the pointer is useful.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31 and its term of 31 January 2027, as in the records for rubrics 6.2 and 61.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006, art. 31, passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start date 6 December 2026 is that of art. 62 only. The category follows from Annex I (2019 version) and art. 21 (from 12 February 2024). The note does not say so, while the notes for rubrics 6.2 and 12.1 do.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that this is the day from which all quoted versions apply together, not the day the classification first applied.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e7",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8d5ce4f6133a718f16f5dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75c6550a6055177bf94da109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands, the exception for building and demolition works, the area definition and the remark limited to mechanical treatment match the texts. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "b10219aabcb6b3bc7eb633c9aae52a2a96271fd344768db0acac67c403de88e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent metal workshop of a construction company begun before 1 June 2015; metalworking linked to actual building works is outside.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+      "inputSha256": "21b61b915159aa144b7daafa792a49da1e390ed65e41e42715fd7430fdf9031c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For category O the record gives only the triggers of the Annex I legend. Article 31 of the Soil Decree adds a one-time investigation where none is in the land information register: for land with category O installations operated since before 29 October 1995, the operator files the report before 31 January 2027; for such land with former installations that are all category O, the owner has the same term. The statements about the legend are correct and the record tells the reader to check the decree, and a separate record states the duty, so the classification is not wrong. The term is close, so the pointer is useful.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31 and its term of 31 January 2027, as in the records for rubrics 6.2 and 61.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006, art. 31, passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start date 6 December 2026 is that of art. 62 only. The category follows from Annex I (2019 version) and art. 21 (from 12 February 2024). The note does not say so, while the notes for rubrics 6.2 and 12.1 do.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that this is the day from which all quoted versions apply together, not the day the classification first applied.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e7",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands and categories match. The row has no remark on 15.5 or 19.8 and the record rightly claims none. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "21b61b915159aa144b7daafa792a49da1e390ed65e41e42715fd7430fdf9031c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent workshop for thermal treatment of metal begun before 1 June 2015; work linked to actual building works is outside.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+      "inputSha256": "268cccb8fc62a41d6bd3d43e949e6a514873a35eba5484173c88ac549c0b0458",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For category O the record gives only the triggers of the Annex I legend. Article 31 of the Soil Decree adds a one-time investigation where none is in the land information register: for land with category O installations operated since before 29 October 1995, the operator files the report before 31 January 2027; for such land with former installations that are all category O, the owner has the same term. The statements about the legend are correct and the record tells the reader to check the decree, and a separate record states the duty, so the classification is not wrong. The term is close, so the pointer is useful.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31 and its term of 31 January 2027, as in the records for rubrics 6.2 and 61.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006, art. 31, passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start date 6 December 2026 is that of art. 62 only. The category follows from Annex I (2019 version) and art. 21 (from 12 February 2024). The note does not say so, while the notes for rubrics 6.2 and 12.1 do.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that this is the day from which all quoted versions apply together, not the day the classification first applied.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e7",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "All bands, categories and both blasting exclusions match the texts. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "268cccb8fc62a41d6bd3d43e949e6a514873a35eba5484173c88ac549c0b0458",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent blasting or physical metal-treatment workshop begun before 1 June 2015; blasting of buildings and work linked to building works are outside.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+      "inputSha256": "83f41b3d1d7b1433d2c32975031c2f97643f9b05ca07e94df2a8757b4d20a98a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start date 6 December 2026 is that of art. 62 only. The category follows from Annex I (2019 version) and art. 21 (from 12 February 2024). The note does not say so, while the notes for rubrics 6.2 and 12.1 do.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that this is the day from which all quoted versions apply together, not the day the classification first applied.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e7",
+            "e15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The row covers degreasing by an electrolytic or chemical process. The next row, 29.5.7, covers degreasing of metals with solvents and gives category B above 1,000 litres in an industrial area or 300 litres elsewhere, and for halogenated or low-flash-point solvents category O below that. The record, whose title says \"including degreasing\", does not mention that row, so a reader could give a solvent bath category A (twenty years) instead of B (ten years). The record does quote the limit to an electrolytic or chemical process correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that degreasing with halogenated or other organic solvents has its own Annex I row 29.5.7, with other categories.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "flemish-vlarebo-2007, passage p-241032ecd55b56e1cd20f96f and following, row 29.5.7"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce427f07557b031792203344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241032ecd55b56e1cd20f96f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc3e3075fb363b8476392d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95d49f9dfa05bcb171690330",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0eb692000bb1730c60e0c71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Volumes, categories, the area rule and the 15.5 and 19.8 remark match. The caution that the building-works exception does not name chemical treatment is right. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "83f41b3d1d7b1433d2c32975031c2f97643f9b05ca07e94df2a8757b4d20a98a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent workshop with treatment baths begun before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000121",
+      "inputSha256": "dd4d9b04674c7d6d987ebdfb0bf12416ac9539b8e4efd25cb65371f14574b7bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de673add70c699c80fb14e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78d1631d27cfbddc62bf88b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3928100b0c5cf3bb000bd85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Tonnage and area bands, categories, the 1972 area concepts, the 6.3 overlap and the terms of Soil Decree art. 31 match the texts. Transit storage of IMDG goods under 48.1.1 has its own category A; unlikely for solid fuel stores of a construction company. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "dd4d9b04674c7d6d987ebdfb0bf12416ac9539b8e4efd25cb65371f14574b7bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent solid-fuel store above the tonnage begun before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000122",
+      "inputSha256": "78cdb570fc0de31ba13f5a46074ea02811021505dcb72ebfb7420ea04d602196",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3056f4dce6665a79e492b4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe3c6edd64bb4d03b87f7d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97a3329d3c835550460d12c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde1c9d48869a7cd14eab30f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491b8adb303780718ded73d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Bands and categories match. The solar exception and the remark on 15.5 and 19.8 are quoted fully. The consolidation leaves rubric 43.2 empty, as the record says. The area remark there matters only for band 1°. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "78cdb570fc0de31ba13f5a46074ea02811021505dcb72ebfb7420ea04d602196",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a fixed generator above 300 kW at a permanent site begun before 1 June 2015; temporary site generators can fall outside under art. 21.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0",
+      "inputSha256": "5ddae665ae417ac07d644fc421dd504cb244e38ecdb3b5bf80a63a500c1feb9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record excludes storage under rubric 48 but does not say that Annex I has its own row for part of it: 48.1.1, transit storage of IMDG goods in seaport areas, is category A in all its bands. Leaving this row therefore does not make such land free of soil duties. The exclusion itself is stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that transit storage of IMDG goods in seaport areas has its own Annex I row 48.1.1 (category A).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2"
+          ],
+          "missingSource": "flemish-vlarebo-2007, passage p-bfdf4b4ceb02273c4f8ed5d6, row 48.1.1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b077a657b0a9a711f186c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c738070ec088542e20539abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-963bf3893fe08936299f433e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1febeb62c8415ab5f21bfd7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dab8cafebca5cfda885fae8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec54757447e14735e34bfaa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0e3d85a10e5559e67512cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list",
+        "Annex 7 to title I of VLAREM as in force on 31 May 2015"
+      ],
+      "notes": "Both area bands, 50,000 kg limit, categories, area definition, flash-point remark and rubric 17.4 limits match both texts. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "5ddae665ae417ac07d644fc421dd504cb244e38ecdb3b5bf80a63a500c1feb9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent yard or depot that has stored such substances above the band since before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9e899ce8-d7f2-432d-868b-54ae9a513844",
+      "inputSha256": "8bf2f3db543b39a87d04c0fa23c1fca41a210ef40d6bc8e8fb90f6d9170c8a1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record excludes storage under rubric 48 but does not say that Annex I has its own row for part of it: 48.1.1, transit storage of IMDG goods in seaport areas, is category A in all its bands. Leaving this row therefore does not make such land free of soil duties. The exclusion itself is stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that transit storage of IMDG goods in seaport areas has its own Annex I row 48.1.1 (category A).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e2"
+          ],
+          "missingSource": "flemish-vlarebo-2007, passage p-bfdf4b4ceb02273c4f8ed5d6, row 48.1.1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c13565f3000b6ac114f8a196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3928100b0c5cf3bb000bd85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-133e94da6a7a84bd5895ee1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdf4b4ceb02273c4f8ed5d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Threshold above 10 tonnes, category A and the scope of rubric 48 match the texts. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "8bf2f3db543b39a87d04c0fa23c1fca41a210ef40d6bc8e8fb90f6d9170c8a1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a permanent store of more than 10 tonnes of glue begun before 1 June 2015.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+      "inputSha256": "0b69e0358a98b3dceec1318512220f2c4a4c042c83b78bc2fc9f5d59cc8b9b9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For category O the record gives only the triggers of the Annex I legend. Article 31 of the Soil Decree adds a one-time investigation where none is in the land information register: for land with category O installations operated since before 29 October 1995, the operator files the report before 31 January 2027; for such land with former installations that are all category O, the owner has the same term. The statements about the legend are correct and the record tells the reader to check the decree, and a separate record states the duty, so the classification is not wrong. The term is close, so the pointer is useful.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a pointer to Soil Decree art. 31 and its term of 31 January 2027, as in the records for rubrics 6.2 and 61.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "flemish-soil-decree-2006, art. 31, passages p-5ec9643f4e6c5838931d3e99 and p-ebd4450c8c76bf131a38bf47"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b7812d71599dfd68290a66",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015 (only the unofficial EMIS/OVAM consolidation is archived)",
+        "Column 8 of the DABM classification list"
+      ],
+      "notes": "Row, category O and the rubric 29 exception are supported. The row has no remark of its own. Start and end dates were checked against the archived Codex versions: art. 21 from 12 February 2024, Annex I from 1 April 2019 at the latest, art. 62 from 6 December 2026; none has an end date. The general introduction of the VLAREM I list adds up capacities of the same rubric on one site; footnote (4) names only the rubric descriptions, so whether that rule applies here is uncertain.",
+      "attestation": {
+        "propositionSha256": "0b69e0358a98b3dceec1318512220f2c4a4c042c83b78bc2fc9f5d59cc8b9b9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if a site carried an explosive metal-forming installation begun before 1 June 2015; very rare in construction.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0dca033f9968bcaa2caf0c89724a58789af317a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0dca033f9968bcaa2caf0c89724a58789af317a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-water-catchment-activities-decree-1985",
+      "sourceSha256": "4b95f943e540c02b68e8e840a0b41f107bb1e7c0a24c23720e2662f206ef75ae"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ]
+}
