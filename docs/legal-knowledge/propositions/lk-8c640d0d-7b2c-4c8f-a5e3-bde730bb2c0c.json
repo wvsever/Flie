@@ -45,6 +45,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "het digitale etiket is gratis toegankelijk, zonder verplichte registratie en zonder dat het nodig is om toepassingen te downloaden of installeren of een wachtwoord te verstrekken;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b",
+      "passageId": "p-aa2edba3454e27b076a45e53",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“2. Artikel 1, punt 3, punt b), artikel 1, punten 4 tot en met 7, artikel 1, punt 12, punt a), artikel 1, punt 13, artikel 1, punt 15, punt a) en b), artikel 1, punten 17, 18, 22 en 23, bijlage I, punten 4, 8, 10 en 11, en bijlage II, punt 1, zijn van toepassing met ingang van 1 juli 2026.”"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+      "passageId": "p-b9791d4fe172feaaaaeb141d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "17)\naan titel III wordt het volgende hoofdstuk toegevoegd:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-42da5efc97d3bfaf33333cee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een digitaal etiket zoals bepaald in artikel 34 bis, lid 1, wordt gebruikt, wordt een gegevensdrager die naar dat digitale etiket leidt, stevig bevestigd of afgedrukt op het fysieke etiket of op de verpakking naast het etiket"
     }
   ],
   "actor": {
@@ -52,30 +82,32 @@
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "action": {
-    "text": "Provide grouped, searchable and freely accessible digital label information without registration, download, installation or password.",
+    "text": "Provides all label elements of art. 17(1) together in one place and separate from other information; the information is searchable and accessible to all users in the Union, free of charge and without registration, download, installation or password.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The digital label is reached through a data carrier on the physical label or on the packaging next to it (art. 31(1 ter)).",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
       "text": "Accessible at least ten years, or longer where other EU law requires.",
       "evidenceIds": ["e1", "e2", "e3", "e4"]
+    },
+    {
+      "text": "Applies from 1 July 2026: Regulation (EU) 2024/2865, art. 1(17), which inserts the chapter with arts. 34 bis and 34 ter, and art. 2(2) as replaced by Regulation (EU) 2025/2439.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Verify application dates; separate public statutory label access from authenticated internal inventories.",
+    "Art. 34 ter(1) refers to art. 31(1 bis) for the data carrier. In the same archived text art. 31(1 bis) concerns fold-out labels and art. 31(1 ter) holds the data-carrier rule. The literal reference is kept; whether it has been corrected officially was not checked.",
+    "Separate public statutory label access from authenticated internal inventories.",
+    "LR5 improvement 2026-12-26: the separation from other information, access for all users in the Union, the data-carrier rule and the application date added.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 34 ter(1) of CLP was read in full; points a to d on grouping, search, ten-year access and free access without registration are quoted correctly. It tells a company running Flie and its crew how supplier digital labels must be reachable."
-  }
+  "review": null
 }

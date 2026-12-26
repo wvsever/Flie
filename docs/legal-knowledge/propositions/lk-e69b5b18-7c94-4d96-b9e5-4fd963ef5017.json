@@ -32,25 +32,27 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Include EUH203 where the stated soluble chromium threshold is exceeded unless already classified and labelled H317 as specified.",
+    "text": "Puts the EUH203 statement on the label of packaging of cement and cement mixtures with more than 0.0002% soluble chromium (VI) of the total dry weight of the cement.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Not needed where the cement or mixture is already classified and labelled as a sensitiser with hazard statement H317.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Soluble chromium (VI): more than 0.0002% of the total dry weight of the cement.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "limitations": [
     "Label provision is not permission to market or use cement above REACH restriction limits.",
+    "LR5 improvement 2026-12-26: the threshold and the H317 exception stated.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex II Part 2, point 2.3, was read with art. 25(6); the EUH203 condition and wording are quoted exactly and concern cement a construction company uses."
-  }
+  "review": null
 }

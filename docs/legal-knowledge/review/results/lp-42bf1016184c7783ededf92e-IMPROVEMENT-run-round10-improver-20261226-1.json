@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-42bf1016184c7783ededf92e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round10-improver-20261226-1",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+  "startedAt": "2026-12-26T07:40:50Z",
+  "completedAt": "2026-12-26T07:43:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+    "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+    "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+    "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+    "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+    "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+    "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e",
+    "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+    "lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f",
+    "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+    "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
+    "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9",
+    "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+    "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+    "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017",
+    "lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a",
+      "inputSha256": "bae57ce08b2537c08043ff9e238c52f50d9619af45aa9439d9109ed49e7501c8",
+      "outputSha256": "0a077e41fe29f167252d198a06ce77487fcd0c3537f1155215843034e6a0dd89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The exception points to 'Annex I point 1.6 elements' without saying what they are. Point 1.6 contains one item only: the supplementary information referred to in Article 25(3), i.e. what the supplier adds voluntarily. All mandatory elements must therefore be on the physical label.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State: only supplementary information within Article 25(3) (Annex I point 1.6) may be given solely on a digital label.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The content of Annex I point 1.6 and the application date added.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-a f2] The record leaves the application date open ('verify application dates'), but the archived sources settle it: Article 34 bis (Article 1(17)) and Annex I point 1.6 (Annex I point 11) applies from 1 July 2026 under Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived). Regulation 2025/2439 kept that date for this provision; only other parts moved to 2027 or 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: applies from 1 July 2026, citing Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The content of Annex I point 1.6 and the application date added.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b",
+      "inputSha256": "5f06e4000f3c502353b59394752ea4f8fdee30c45518f57041aca7f7f893882a",
+      "outputSha256": "ec55a65cdb6e128de617331568f0e72984ed03489104b8e9b4d2becc572a24be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] 'on oral or written request or alternatively when unavailable at purchase' misplaces 'alternatively'. In the source the elements are supplied by alternative means in two cases: on oral or written request, or when the digital label is temporarily unavailable at the time of purchase.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Supply those elements by alternative means, free of charge and regardless of any purchase, on oral or written request or when the digital label is temporarily unavailable at the time of purchase.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The two cases stated apart and the application date added.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-a f2] The record leaves the application date open ('verify application dates'), but the archived sources settle it: Article 34 bis (Article 1(17)) applies from 1 July 2026 under Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived). Regulation 2025/2439 kept that date for this provision; only other parts moved to 2027 or 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: applies from 1 July 2026, citing Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The two cases stated apart and the application date added.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cddf77ba4b912b95d2d944b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c",
+      "inputSha256": "f43e43a08b4118408aa87d33669b72ead79da0b77dfc88d7735376bacc6bb571",
+      "outputSha256": "1de2feffd1d19f9c235403f08422e1ca9b4d6b809176b5370ed491fe61fc2312",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The action leaves out two parts of points (a) and (c): the label elements must be kept separate from other information, and the information must be accessible to all users in the Union. Both are in the quotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add: together in one place and separate from other information; accessible to all users in the Union.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The separation from other information, access for all users in the Union, the data-carrier rule and the application date added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-a f2] The actor text repeats the source's reference to 'Article 31(1 bis)' for the data carrier. In the same archived text Article 31(1 bis) is about fold-out labels; the data-carrier rule is Article 31(1 ter). The mismatch is in the regulation itself, so the record is faithful, but a reader following the reference lands on the wrong rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the literal reference and add a limitation: the data-carrier rule itself is in Article 31(1 ter).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The separation from other information, access for all users in the Union, the data-carrier rule and the application date added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-a f3] The record leaves the application date open ('verify application dates'), but the archived sources settle it: Article 34 ter (Article 1(17)) with Article 31(1 ter) (Article 1(15)(b)) applies from 1 July 2026 under Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived). Regulation 2025/2439 kept that date for this provision; only other parts moved to 2027 or 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: applies from 1 July 2026, citing Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The separation from other information, access for all users in the Union, the data-carrier rule and the application date added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d",
+      "inputSha256": "63208c18ffa7b26abe1040580de19df8a6a6990e65622bf374490c3c47d64581",
+      "outputSha256": "5a253d0bea8dfa84422a18c92cdb29d863d2152870d59138178838bbd5a4d0a4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The actor text repeats the source's reference to 'Article 31(1 bis)' for the data carrier. In the same archived text Article 31(1 bis) is about fold-out labels; the data-carrier rule is Article 31(1 ter). The mismatch is in the regulation itself, so the record is faithful, but a reader following the reference lands on the wrong rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the literal reference and add a limitation: the data-carrier rule itself is in Article 31(1 ter).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The data-carrier rule and the application date added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-a f2] The record leaves the application date open ('verify application dates'), but the archived sources settle it: Article 34 ter (Article 1(17)) with Article 31(1 ter) (Article 1(15)(b)) applies from 1 July 2026 under Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived). Regulation 2025/2439 kept that date for this provision; only other parts moved to 2027 or 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: applies from 1 July 2026, citing Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The data-carrier rule and the application date added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42da5efc97d3bfaf33333cee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e",
+      "inputSha256": "e9fdca9d19fe22fd46f0762916e9659241cf064ff44e5e8517e347b528dc3834",
+      "outputSha256": "5ecf8f8b25eb7e99fa98a10261d1599fa1281414b6a03273e72e8e543f778b86",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] Article 34 ter(2) is an impersonal prohibition ('Het is verboden'), unlike paragraph 1, which addresses the supplier. The record narrows it to the provider of the digital label; a hosting or analytics party handling usage information is not outside the wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: anyone handling usage information from a digital label, in particular the supplier and its service providers.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The addressee widened to match the impersonal wording and the application date added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-a f2] The record leaves the application date open ('verify application dates'), but the archived sources settle it: Article 34 ter (Article 1(17)) applies from 1 July 2026 under Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived). Regulation 2025/2439 kept that date for this provision; only other parts moved to 2027 or 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add timing: applies from 1 July 2026, citing Regulation (EU) 2024/2865, Article 2(2), as replaced by Article 1(a) of Regulation (EU) 2025/2439 (both archived).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The addressee widened to match the impersonal wording and the application date added.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ce4b941fde327e1fb87392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9791d4fe172feaaaaeb141d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a25f170a-2c90-48a5-b773-9ca730bb2c09",
+      "inputSha256": "a8060b5f0015522a49877efd985d17dc1d6709376a85a4aad4d873819ee2257d",
+      "outputSha256": "961be9155e468dec65d10d6abdd0fd2cfaf7cd7c62df202a55ebab82feef56fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The action does not state the condition of the exception: the hazardous substance or mixture offered or sold to the general public must come with sufficient information for users to take the necessary health, safety and environmental measures.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that condition and name the effect: no safety data sheet need be supplied, unless a downstream user or distributor asks for it.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The condition and the effect of the exception stated.",
+          "resolutionEvidence": ["p-533c4bf280d2c64e3ed39a0a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-533c4bf280d2c64e3ed39a0a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e",
+      "inputSha256": "60f7d81238fe650e47f34b9752861e98fbbd390e2af3f414d9a14646f4c486d3",
+      "outputSha256": "4acee49254ab4ca23326917e9f7abb3a5b64810a5df160e7de62177512a51d67",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The title names only massive metals and alloys, while the provision and the actor field also cover mixtures containing polymers and mixtures containing elastomers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: CLP Annex I 1.3.4: SDS information instead of a label for massive metals, alloys and polymer or elastomer mixtures.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The title now covers the mixtures.",
+          "resolutionEvidence": ["p-868dfc31b3a11cf9e21e67c9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-868dfc31b3a11cf9e21e67c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+      "inputSha256": "2936cb38b267e32b434d034303f7bbee00d1c40f81e43cad306b9eb2ad4baf44",
+      "outputSha256": "2ace112326af08af69f7c5dc7b4decdd4234a291852c282d0135467a46df4685",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] Point 3.1.3.2 belongs to section 3.1.3, the classification criteria for mixtures, and speaks of the classification of mixtures. The record does not say so. It also leaves out the quoted rule that pictogram and signal word follow the most severe hazard category.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the rule is for mixtures, and add that pictogram and signal word reflect the most severe category while all applicable hazard statements are used.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope (mixtures) and the rule on pictogram and signal word stated.",
+          "resolutionEvidence": ["p-3efd81747f64b514160325d5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f",
+      "inputSha256": "f367e2447467e44eea8a26ee342cc5f1bf106c11dc8511f048c43310e1f87280",
+      "outputSha256": "1ff255ab7669751297e3f659fb3ed315999b51128e315436af149e1f85fa4dcd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] A definition record should carry the definition. The action says only to distinguish the two terms and does not state the test for serious eye damage: tissue damage in the eye, or serious physical decay of vision, that is not fully reversible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State both: serious eye damage is eye tissue damage or serious physical decay of vision that is not fully reversible; eye irritation is changes in the eye that are fully reversible.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. Both definitions stated.",
+          "resolutionEvidence": ["p-2feeb3bed86c4ad02a9375ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2feeb3bed86c4ad02a9375ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+      "inputSha256": "3547893c23d5b1f4e75806105c76f31de3c7f8e51b842570389f01931ea5789d",
+      "outputSha256": "b5164d04456771ab7162c5ddee0f2ba73452db1edf4551da975073978fd8d481",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The record states an unconditional duty to put the UFI in the supplementary label information, and its exceptions field is empty. Article 29(4 bis) lets the submitter place it another way allowed by Annex VIII Part A point 5. Point 5.3 (archived text) allows: the inner packaging next to the other label elements; an outer packaging where the inner one is too small or unsuitable in shape; the safety data sheet for packaged mixtures supplied for use at an industrial site. For unpackaged mixtures the UFI must be on the safety data sheet or, where applicable, in the copy of the label elements under Article 29(3). A supplier who does this complies, though the record reads as a breach. The limitation only says to read the alternative and does not state it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions quoting Article 29(4 bis) (passage p-9c820443c607e016e306e9c1) and Annex VIII Part A point 5.3, and word the action as: include the UFI in the supplementary label information unless an alternative placement in Annex VIII Part A point 5.3 is used; for unpackaged mixtures, on the SDS or in the Article 29(3) copy of the label elements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The other placements of Annex VIII, Part A, point 5.3 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
+      "inputSha256": "666044ce9116e6385b50491d26733b047a33288152f4c567c7da96560d30a21c",
+      "outputSha256": "9a58a0a806f1440f3304fd44b1edc133a7f801b075a09ac860d6c72735470357",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The action ('may rely on transition') does not say what the relief is, and the conditions leave out the reference date. Under Article 61(7) products classified, labelled and packaged under the listed provisions as applicable on 9 December 2024, and placed on the market before 1 July 2026, need not be classified, labelled and packaged under the regulation as amended by Regulation (EU) 2024/2865 until 1 July 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that relief in the action and add 'as applicable on 9 December 2024' to the condition. Regulation (EU) 2025/2439 did not change Article 61(7).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The relief and the reference date stated.",
+          "resolutionEvidence": ["p-a9868fb69f7516fdea69d605"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9",
+      "inputSha256": "3a31bdd7ea7a1199a8642331eb99375cf994f0cdf1258fdc715e0bbd79ab6618",
+      "outputSha256": "229ace18f837248bc90421f87d1b1543564ed890ead93dca3811c4288a7d25d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] 'have specified transition' does not give the effect, and the timing text 'qualifying legacy mixtures until 1 May 2028' can be read as a labelling duty ending then. The source says mixtures placed on the market before 1 May 2026 need not be labelled this way until 1 May 2028.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Exception: mixtures placed on the market before 1 May 2026 need not be labelled under point 4.4.4.1 until 1 May 2028.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The effect of the transition stated and the overlapping record named.",
+          "resolutionEvidence": ["p-7b78ec5238529ccc199054db", "p-1ab5be143e9220eee8f5cdea"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "[Opus run-opus-round10-20261226-a f2] The content is fully contained in lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013, whose timing field already states the mixture dates from the same quotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Consider a relationship to, or a merge with, that record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The effect of the transition stated and the overlapping record named.",
+          "resolutionEvidence": ["p-7b78ec5238529ccc199054db", "p-1ab5be143e9220eee8f5cdea"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab5be143e9220eee8f5cdea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+      "inputSha256": "67072a13dce333172d1710ce3d746971e34288ba816bcfa54e63fc2bd4f46938",
+      "outputSha256": "8ea742f0b24f154037686a86dd38ab357018fe264931f71f64bf55b98ac88de5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The action says 'at the stated concentration' but the record's own text never states it; it is only in the quote. The threshold is 0.1% or more.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace by: at a concentration of 0.1% or more.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The threshold stated.",
+          "resolutionEvidence": ["p-78eabc3c9c249102542f8d2e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eabc3c9c249102542f8d2e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+      "inputSha256": "e3e246c2b58350e0fb904ae538af61de6a978e55d117d7c1d5159e35953dfb09",
+      "outputSha256": "9aecf6f7b1553742dd2764e0c9c0e9fdfe985fee2f127afaa1f5fadf3b1785bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The title promises the scope of the statements but the action does not give it: points 1.1 and 1.2 are assigned to substances and mixtures already classified for physical, health or environmental hazards.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that scope to the action.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The scope of the statements given.",
+          "resolutionEvidence": ["p-bb86ebb53a2fbf949d5983c7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb86ebb53a2fbf949d5983c7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017",
+      "inputSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
+      "outputSha256": "d33dfb9338401009eb65ba1fa7f7366ae18d9ad27e7960925cd8fe2493eb6fba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] 'the stated soluble chromium threshold' is not stated in the record's own text. It is more than 0.0002% soluble chromium (VI) of the total dry weight of the cement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Give the threshold with its basis: more than 0.0002% soluble chromium (VI) of the total dry weight of the cement.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The threshold and the H317 exception stated.",
+          "resolutionEvidence": ["p-ffc0f3590158c7e51d0f438d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024",
+      "inputSha256": "6edd9c3de9d4f7698edf251ab44b5155ecfd2397701b9aec4571a30e3c22d90e",
+      "outputSha256": "53c74a3bc86c04c1d713151ceab38540e65c53a7c7a18097cc0d00128a5dc9fe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round10-20261226-a f1] The record does not name the statement (P280) or what must be specified. For skin corrosion categories 1A, 1B and 1C the table requires protective gloves/clothing and eye/face protection to be specified; further detail on the type of protection is optional ('kan').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name P280 and state: specify protective gloves/clothing and eye/face protection; the manufacturer or supplier may further specify the type where appropriate.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The statement and the protection to specify named.",
+          "resolutionEvidence": ["p-4e0cb3aaa7e42c5d94519f43"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e0cb3aaa7e42c5d94519f43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6225 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

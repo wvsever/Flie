@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
   "kind": "obligation",
-  "title": "CLP Article 25(7): UFI in supplementary label information",
+  "title": "CLP Article 25(7): UFI in the supplementary label information, or another placement that Annex VIII allows",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,6 +15,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer de indiener krachtens bijlage VIII een unieke formule-identificatie (Unique Formula Identifier) creëert, moet deze overeenkomstig deel A, punt 5, van die bijlage in de aanvullende informatie op het etiket worden vermeld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9c820443c607e016e306e9c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de indiener krachtens bijlage VIII een unieke formule-identificatie creëert, kan de indiener ervoor kiezen deze niet op te nemen in de aanvullende informatie op het etiket, maar op een andere manier te vermelden die op grond van deel A, punt 5, van die bijlage is toegestaan."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9e3dfd11e100fe82dab3ff41",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5.3. In plaats van de UFI in de aanvullende informatie op het etiket te vermelden, kan de indiener ervoor kiezen deze bij de andere etiketteringselementen op de binnenverpakking af te drukken of aan te brengen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9e3dfd11e100fe82dab3ff41",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de vorm van de binnenverpakking van dien aard is, of de binnenverpakking dermate klein is dat het onmogelijk is om de UFI daarop aan te brengen, kan de indiener de UFI bij de andere etiketteringselementen op een buitenverpakking afdrukken of aanbrengen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9e3dfd11e100fe82dab3ff41",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In het geval van niet-verpakte mengsels moet de UFI op het veiligheidsinformatieblad worden vermeld of moet de UFI, naargelang het geval, worden opgenomen in het in artikel 29, lid 3, bedoelde afschrift van de etiketteringselementen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9e3dfd11e100fe82dab3ff41",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In het geval van verpakte mengsels die worden geleverd voor gebruik op een industrielocatie, kan de indiener, in plaats van de UFI op het etiket of de verpakking te vermelden, ervoor kiezen deze op het veiligheidsinformatieblad te vermelden."
     }
   ],
   "actor": {
@@ -22,7 +72,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include the UFI in supplementary label information in accordance with Annex VIII Part A point 5.",
+    "text": "Includes the UFI in the supplementary label information, in accordance with Annex VIII, Part A, point 5, unless a placement allowed by point 5.3 is used instead.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
@@ -31,21 +81,30 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The submitter may instead print or fix the UFI on the inner packaging with the other label elements.",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Where the shape or small size of the inner packaging makes that impossible, the UFI may go on an outer packaging with the other label elements.",
+      "evidenceIds": ["e2", "e4"]
+    },
+    {
+      "text": "Packaged mixtures supplied for use at an industrial site: the UFI may be given on the safety data sheet instead of the label or packaging.",
+      "evidenceIds": ["e2", "e6"]
+    },
+    {
+      "text": "Unpackaged mixtures: the UFI must be on the safety data sheet or, where applicable, in the copy of the label elements under art. 29(3).",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Read Article 29(4 bis) alternative placement, Annex VIII and sector-specific exceptions; not a general UFI creation duty.",
+    "Other parts of Annex VIII and sector-specific exceptions were not checked; not a general UFI creation duty.",
+    "LR5 improvement 2026-12-26: the other placements of Annex VIII, Part A, point 5.3 added.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "3547893c23d5b1f4e75806105c76f31de3c7f8e51b842570389f01931ea5789d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: CLP Art. 25(7), Art. 29(4 bis) and Annex VIII Part A point 5 were read and support the claim, with the other placements noted as a limitation. It applies because the UFI on a product's label or safety data sheet is what a company records for emergency calls about products on its sites."
-  }
+  "review": null
 }
