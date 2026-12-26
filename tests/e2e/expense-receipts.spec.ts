@@ -161,3 +161,27 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   await expect(corrected).toContainText('Paid back on');
   await workerContext.close();
 });
+
+test('a worker withdraws a receipt sent by mistake', async ({ page }) => {
+  const note = `Sent twice ${String(Date.now())} (demo)`;
+  await signInAs(page, /Robin Worker/);
+  await page.getByRole('link', { name: 'Add a receipt' }).click();
+  await page
+    .getByLabel('Take a photo')
+    .setInputFiles({ name: 'receipt.png', mimeType: 'image/png', buffer: PNG });
+  await expect(page.getByText(/Photo ready/)).toBeVisible();
+  await page.getByLabel('Amount in euro').fill('7,40');
+  await page.getByLabel('Note (optional)').fill(note);
+  await page.getByRole('button', { name: 'Submit receipt' }).click();
+  const mine = page.getByRole('region', { name: 'My receipts' });
+  const row = mine.getByRole('listitem').filter({ hasText: note });
+  await expect(row).toContainText('Waiting for a decision');
+  await expectNoAxeViolations(page);
+  page.once('dialog', (dialog) => void dialog.accept());
+  await row.getByRole('button', { name: /^Withdraw: / }).click();
+  await expect(page.getByText('Receipt withdrawn. It was deleted with its photo.')).toBeVisible();
+  await expect(row).toHaveCount(0);
+  await page.reload();
+  await expect(mine).toBeVisible();
+  await expect(row).toHaveCount(0);
+});

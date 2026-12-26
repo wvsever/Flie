@@ -154,3 +154,12 @@ Accepted by the agent under the same wish. Migration 0276. Evidence: [EV-655d13f
 - Each change is audited with the day and the mark before and after.
 
 Still not built: repayment through the payroll file, and advances.
+
+## Amendment, 26 December 2026: withdrawing a waiting receipt
+
+Accepted by the agent under the owner's wish of 24 December 2026; no migration. It replaces "withdrawing a waiting receipt" in the list of what an earlier amendment left out.
+
+- **Who and when.** The person who sent a receipt can take it back while it waits and nobody has ever decided about it (`POST /expense-receipts/{id}/withdrawal`, with the version they saw). A receipt sent again after a rejection stays, because its history says what somebody decided.
+- **What goes.** The record, its photo and its audit events, as when a receipt's keeping period ends. Nothing says afterwards that it existed; no decision, cost or repayment was based on it.
+- **Order.** The record first becomes one nobody can see or decide about, then the photo is deleted, then the record. When that stops halfway, the nightly run finishes it.
+- **On the phone** it asks first and needs a connection. The button is not shown while the phone may still send the same receipt again, because a repeat would bring it back.
