@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d18e5556-8a2a-4066-9b5a-6baa90840e8a",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3300,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6d86ef4affab5b0281f31f57",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "startedAt": "2026-12-26T08:24:49Z",
+      "completedAt": "2026-12-26T08:28:01Z",
+      "assigned": [
+        "lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded",
+        "lk-f794f3ea-34b3-4df2-b3db-c049970dce22"
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+          "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca"
+        },
+        {
+          "sourceId": "synergrid-g6-02-gas-non-conformity-2005-fr",
+          "sourceSha256": "8eaa76e5382ba08eb6bd0313f96add6c8393dadac6492528a8c248766091d20f"
+        },
+        {
+          "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+          "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53"
+        },
+        {
+          "sourceId": "ores-gas-meter-room-g04",
+          "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874"
+        },
+        {
+          "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+          "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+        },
+        {
+          "sourceId": "ores-gas-connection-regulation-2014",
+          "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded",
+          "inputSha256": "e10884f95c36145fe6e1d00395aef728add7ba46451d108e5432068e541aefe5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The source is a Synergrid technical prescription (registry authority TECHNICAL_SPEC, 'network operator rule, not law'); the limitations say so, but the title, unlike sibling records on network-operator sheets, does not flag it as not law, so a reader of the title alone may take the end user's responsibility as a statutory obligation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add '(network operator rule, not law)' to the title.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-eed5f410eeda9f7a93bbccbd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "\u00a7 6.1, quote matches verbatim; the agent's lack of duty and its reporting duty in the same \u00a7 are in the sibling successor, not here."
+            },
+            {
+              "passageId": "p-71634a99c6cda591ab3512ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3613b00fa08e0194093fc2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4462ad511af91de7850f27a5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "\u00a7 4 definitions: eindafnemer (4.4), gasinstallatie van de eindafnemer (4.5), uitvoerder (4.6); consistent with the actor."
+            },
+            {
+              "passageId": "p-f8c56b27b5dd8326ce47c8ac",
+              "outcome": "CONTEXT_ONLY",
+              "note": "French edition \u00a7 6.1 states the same rule ('appeler en garantie les responsables finaux')."
+            },
+            {
+              "passageId": "p-b13646de338eab8b82ed33c6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Flemish decree 29 May 2026 art. 72: tightness check at meter opening and conformity certificate; confirms limitation."
+            },
+            {
+              "passageId": "p-38fe775b0cd9732b29a3125f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Flemish decree art. 77 repeals the RD of 28 June 1971 (in force 26 July 2026 per Justel header); confirms limitation."
+            }
+          ],
+          "unreadSources": [
+            "Any Synergrid edition of G6 later than 04/2005 or DSO procedures replacing it (not archived; currency remains unknown, as the record states).",
+            "Royal decree of 28 June 1971 art. 48 not read for this item; the record does not rely on it beyond a disclosed limitation."
+          ],
+          "attestation": {
+            "propositionSha256": "e10884f95c36145fe6e1d00395aef728add7ba46451d108e5432068e541aefe5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The rule addresses end users (including construction clients/owners) of natural-gas installations connected to a Belgian distribution network, with a contractor named among those who may be called in warranty; disclosed as a non-binding technical prescription.",
+            "blind": false
+          },
+          "notes": "Atomic; quote, actor, action and translation ('in vrijwaring roepen' = call in warranty/claim indemnity) verified against NL and FR originals. Parent lk-8048af7e is in lifecycle SPLIT, so no active duplicate; sibling successors cover the agent's duties and the finder's expectation. Blind false: the record's own limitation states it was split from an earlier record on 26 December 2026, which reflects an earlier review outcome; I also read the parent's lifecycle reason during the duplicate search."
+        },
+        {
+          "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+          "inputSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins about nine separate requirements of ORES sheet G-04 (meter protection and position above water; 2 m storage prohibition; co-location prohibition; 70 cm free access; 12 cm anchoring wall; unambiguous identification across energies; the developer's duty to follow the agreed layout table; end of the internal installation with transition piece within 1 m; conformity and validation by an approved inspection body with the R.T. Gaz habilitated-installer exception), with different addressees (developer, installer) and an exception that applies only to the last element; the other G-04 successors of lk-881c85ba each state one requirement.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "e14",
+                "e15"
+              ],
+              "proposedCorrection": "Split into atomic records, e.g.: (a) meters protected against weather, damage and corrosion and above water installations (e1,e2); (b) no storage of easily flammable, toxic or corrosive products within 2 m (e3); (c) meters not in the same space as a boiler, power transformer, compressor, fridge or freezer etc. (e4,e5); (d) at least 70 cm kept free in front (e6); (e) anchoring wall at least 12 cm (e7); (f) unambiguous identification of each dwelling/shop across energies and the developer follows the ORES layout table (e8-e10, or two records); (g) the internal installation ends at most 1 m from the meter, with a 1-inch male threaded steel transition piece for G4/G6 and an ORES-agreed end for other types (e11,e12); (h) internal installation conforms to standards and is validated by an approved inspection body, except where a habilitated installer did the work (e13-e15).",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The sheet also states that for other meter types the end of the installation is set in agreement with ORES when the request is analysed; the record omits this, though it explains why the 1 m limit applies 'in both cases'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e11",
+                "e12"
+              ],
+              "proposedCorrection": "Add the condition for other meter types from the same passage.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/kind",
+              "explanation": "The source is a network-operator sheet (TECHNICAL_SPEC, not law); the sibling G-04 records use kind 'reference' for such operator connection conditions while this one uses 'obligation'. The title and limitations disclose that it is not law, so this is a consistency point only.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use kind 'reference' in the successors, consistent with the other G-04 records.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bee87e466dc14756a786af95",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "All quotes e1-e13 match verbatim."
+            },
+            {
+              "passageId": "p-326ac67e985281f9b39e2c44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1289343d104e4149bda02b2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "ORES places meters; attestation from an approved body to be shown at meter fitting."
+            },
+            {
+              "passageId": "p-e8b53e00a61c8c161cf5aae5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "R.T. Gaz art. 98 \u00a7 2."
+            },
+            {
+              "passageId": "p-be827efa44a5df5c853cedc6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "R.T. Gaz art. 98 \u00a7 3; e14 verbatim; exception correctly attributed."
+            },
+            {
+              "passageId": "p-cb06f21f46cc69c17760c92f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5123295a1a0360ac519c424f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "ORES regulation III.c.3, CERGA habilitated installer."
+            },
+            {
+              "passageId": "p-a20c0c94d6f8a565594134e3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "e15 verbatim."
+            },
+            {
+              "passageId": "p-1914116695af3a2bb4faed0b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Any ORES G-04 version later than 07 (November 2021) (not archived; currency unknown, as the record states).",
+            "Any later consolidation or replacement of the Walloon R.T. Gaz of 12 July 2007 (the archived Wallex text shows a single version; later amendments not verified)."
+          ],
+          "attestation": {
+            "propositionSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Meter-room preparation and internal-installation requirements addressed to developers and gas installers of buildings with 10 or more meters connected to the ORES network in Wallonia; disclosed as operator conditions, not law.",
+            "blind": false
+          },
+          "notes": "Evidence, translation, quantities and the habilitated-installer exception (R.T. Gaz art. 98 \u00a7 3, read in the archived Wallex text) are correct; only atomicity blocks. No active duplicate found: the G-02 records concern single-meter locations and the other G-04 successors cover different room features. Blind false: the record's own limitations report an earlier LR5 improvement on 26 December 2026 (exception added, prohibitions moved), which reflects earlier review findings."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 8.3
+        }
+      ],
+      "effort": {
+        "toolCalls": 40
+      }
+    }
+  },
+  "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+  "createdAt": "2026-12-26T08:28:12Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
