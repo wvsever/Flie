@@ -11,6 +11,7 @@ const TRIP_REFUSALS: Readonly<Record<string, MessageKey>> = {
   'version-mismatch': 'error.conflict',
   'in-the-future': 'trips.error.in-the-future',
   'too-old': 'trips.error.too-old',
+  'office-trip': 'trips.error.office-trip',
   'no-worker': 'trips.error.no-worker',
   'before-start': 'trips.error.before-start',
   'too-long': 'trips.error.too-long',

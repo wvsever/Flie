@@ -3081,6 +3081,8 @@ async function companyChoices(): Promise<{
     workerOwnTravel: true,
     // And their hours with a sector supplement (BC35).
     workerOwnSupplements: true,
+    // And a driver corrects a mistyped trip of their own (BC45).
+    workerTripCorrections: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.

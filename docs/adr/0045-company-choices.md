@@ -251,3 +251,7 @@ Accepted by the agent on 26 December 2026 with the [second amendment of ADR 0151
 ## Amendment: a worker's own hours with a supplement (26 December 2026)
 
 Accepted by the agent on 26 December 2026 with the [amendment of ADR 0118](0118-pay-records-per-worker.md#amendment-26-december-2026-a-worker-reads-their-own-hours). One more line under what a worker's phone shows, off by default: whether workers see the hours with a sector supplement the office recorded for them (`workerOwnSupplements`, a row of `company_choice_values`). It shows only the kinds the company records. A body without the field keeps its stored value.
+
+## Amendment: drivers correct their own trips (26 December 2026)
+
+Accepted by the agent on 26 December 2026 with the [amendment of ADR 0021](0021-vehicles-and-mileage.md#amendment-26-december-2026-a-driver-corrects-their-own-trip). One more line under what a worker's phone shows, off by default: whether drivers correct the readings of their own trips of the last 7 days (`workerTripCorrections`, a row of `company_choice_values`). A body without the field keeps its stored value.

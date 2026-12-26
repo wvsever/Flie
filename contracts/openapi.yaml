@@ -6908,11 +6908,15 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [from, to, complete, trips]
+                required: [from, to, complete, trips, correctable]
                 properties:
                   from: { $ref: '#/components/schemas/LocalDate' }
                   to: { $ref: '#/components/schemas/LocalDate' }
                   complete: { type: boolean }
+                  correctable:
+                    description: The reader's own trips they may correct themselves; always empty for administrators, who may correct every trip.
+                    type: array
+                    items: { type: string, format: uuid }
                   trips: { type: array, items: { $ref: '#/components/schemas/Trip' } }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -6973,11 +6977,14 @@ paths:
   /trips/{id}/corrections:
     post:
       operationId: correctTrip
-      summary: Correct a trip's odometer readings with a reason (administrators); what was recorded is kept.
+      summary: Correct a trip's odometer readings with a reason; what was recorded is kept.
       description: >-
         id is the correction's mutation id: a replay returns the trip with 200; the same id with other values is 409
         mutation-reused. version is the trip's version read (409 version-mismatch). The new readings are checked like a
         new trip's against the vehicle's other trips; unchanged readings are 409 nothing-to-correct.
+        Administrators correct any trip. While the company choice workerTripCorrections is on, a driver corrects their
+        own trips of the last 7 days (409 too-old), unless an administrator recorded or corrected the trip (409
+        office-trip); somebody else's trip is 404. While it is off, only administrators may (403).
       parameters: [{ $ref: '#/components/parameters/Id' }]
       requestBody:
         required: true
@@ -16660,6 +16667,7 @@ paths:
                 workerOwnTravel: { type: boolean }
                 workerSignRounds: { type: boolean }
                 workerOwnSupplements: { type: boolean }
+                workerTripCorrections: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -24213,6 +24221,7 @@ components:
           workerOwnTravel,
           workerSignRounds,
           workerOwnSupplements,
+          workerTripCorrections,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -24389,6 +24398,10 @@ components:
           description: >-
             Workers read the hours with a sector supplement the office recorded for them (BC35, ADR 0118); GET
             /me/supplement-hours lists them only while this is on.
+        workerTripCorrections:
+          type: boolean
+          description: >-
+            Drivers correct the readings of their own trips of the last 7 days, with a reason (BC45, ADR 0021).
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]

@@ -3288,6 +3288,8 @@ export const pagesEn = {
   'trips.scopeAll': 'Every trip recorded in the company.',
   'trips.scopeSupervisor': 'Your own trips, and those linked to a site you supervise that day.',
   'trips.scopeOwn': 'Your own trips.',
+  'trips.ownCorrections':
+    'You can correct your own trips up to 7 days back. What you recorded first stays visible.',
   'trips.period': 'Period',
   'trips.from': 'From',
   'trips.to': 'To',
@@ -3344,6 +3346,8 @@ export const pagesEn = {
   'trips.missedReason': 'Why it is recorded now',
   'trips.missedSaved': 'Trip recorded for {name}.',
   'trips.recordedLate': 'Recorded later by an administrator: {reason}',
+  'trips.error.office-trip':
+    'The office recorded or corrected this trip. Ask an administrator to change it.',
   'trips.error.no-worker': 'Your account is not linked to a worker record.',
   'trips.error.before-start': 'The end reading is below the start reading.',
   'trips.error.too-long': 'More than 2,000 in one trip. Check the readings.',
@@ -6797,6 +6801,8 @@ export const pagesEn = {
     'Workers record the check of the road signs on their own site, once rounds are recorded',
   'choices.workerScreens.ownSupplements':
     'Workers see the hours with a sector supplement the office recorded for them',
+  'choices.workerScreens.tripCorrections':
+    'Drivers correct a mistyped trip of their own, up to 7 days back',
   'choices.workerScreens.productSheets':
     'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
   'choices.workerScreens.note':

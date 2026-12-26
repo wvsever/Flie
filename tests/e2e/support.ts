@@ -212,6 +212,7 @@ export const WORKER_SCREENS = [
   'workerOwnTravel',
   'workerSignRounds',
   'workerOwnSupplements',
+  'workerTripCorrections',
 ] as const;
 
 /**

@@ -64,6 +64,22 @@ describe('Trips', () => {
     expect(root.textContent).not.toContain('Correct readings');
   });
 
+  it('lets a driver correct only the trips the server names', async () => {
+    await render('employee', {
+      from: '2026-11-01',
+      to: '2026-11-30',
+      complete: false,
+      trips: [TRIP, { ...TRIP, id: 't2' }],
+      correctable: ['t1'],
+    });
+    expect(root.textContent).toContain('You can correct your own trips up to 7 days back.');
+    const buttons = root.querySelectorAll<HTMLButtonElement>('button[aria-label^="Correct the"]');
+    expect(buttons).toHaveLength(1);
+    buttons[0]?.click();
+    await settle(fixture);
+    expect(root.querySelector('#fix-end-t1')).not.toBeNull();
+  });
+
   it('offers a worker no CSV: their own trips are in their personal data export', async () => {
     await render('employee', {
       from: '2026-11-01',

@@ -4899,6 +4899,7 @@ function vehicleDeps(c: Context): vehicles.VehicleDeps {
   return {
     vehicles: new D1VehicleStore(c.env.DB),
     store: c.sites.store,
+    choices: new D1CompanyChoicesStore(c.env.DB),
     clock: c.sites.clock,
     random: c.sites.random,
     companyTimeZone: c.sites.companyTimeZone,

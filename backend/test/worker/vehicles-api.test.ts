@@ -514,6 +514,54 @@ describe('correcting a trip', () => {
       await env.DB.prepare('SELECT count(*) AS n FROM vehicle_trip_corrections').first('n'),
     ).toBe(0);
   });
+
+  it('lets a driver correct their own recent trip once the company chose it', async () => {
+    const correctable = async (cookie: string) =>
+      (
+        await json<{ correctable: string[] }>(
+          await call(`/api/v1/trips?from=${addDays(today(), -30)}&to=${today()}`, { cookie }),
+        )
+      ).correctable;
+    expect(await correctable(robin)).toEqual([]);
+    const current = await json<object>(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, workerTripCorrections: true },
+    });
+    expect(saved.status).toBe(200);
+    expect(await correctable(robin)).toHaveLength(2);
+    expect(await correctable(supervisor)).toEqual([]);
+    expect(await correctable(admin)).toEqual([]);
+
+    // Somebody else's trip looks like an unknown one, also to a supervisor.
+    expect((await correct(fix(), supervisor)).status).toBe(404);
+    expect(await reason(await correct(fix({ endReading: 1510 }), robin))).toBe('overlapping-trip');
+    const body = fix();
+    const done = await correct(body, robin);
+    expect(done.status).toBe(201);
+    expect((await json<Outcome>(done)).trip).toMatchObject({
+      endReading: 1050,
+      recordedEndReading: 1500,
+      version: 2,
+    });
+
+    // Once the office corrected it, it is the office's; a resend of the driver's own is a replay.
+    expect((await correct(fix({ version: 2, endReading: 1060 }))).status).toBe(201);
+    expect(await reason(await correct(fix({ version: 3 }), robin))).toBe('office-trip');
+    expect((await correct(body, robin)).status).toBe(200);
+    expect(await correctable(robin)).toHaveLength(1);
+
+    await env.DB.prepare('UPDATE vehicle_trips SET trip_date = ? WHERE start_reading = 1500')
+      .bind(addDays(today(), -8))
+      .run();
+    expect(await correctable(robin)).toEqual([]);
+    const old = await env.DB.prepare(
+      'SELECT id FROM vehicle_trips WHERE start_reading = 1500',
+    ).first<{ id: string }>();
+    const late = fix({ version: 1, startReading: 1500, endReading: 1519 });
+    expect(await reason(await correct(late, robin, old?.id))).toBe('too-old');
+  });
 });
 
 describe('the trip store', () => {
