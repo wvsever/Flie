@@ -36,6 +36,7 @@ interface Snag {
   description: string;
   responsibleEmployerId: string | null;
   responsibleName: string | null;
+  fixBy: string | null;
   state: 'open' | 'fixed' | 'accepted';
   version: number;
   recordedByName: string;
@@ -267,6 +268,31 @@ describe('fixing and accepting', () => {
     const reopened = await act(snag, 'reopen', admin);
     expect(reopened.status).toBe(200);
     expect(await json(reopened)).toMatchObject({ state: 'open', version: 5 });
+  });
+
+  it('keeps the day a snag must be ready by until someone changes it', async () => {
+    const bad = await record({ fixBy: '2026-02-30' });
+    expect(bad.status).toBe(422);
+    let snag = await json<Snag>(await record());
+    expect(snag.fixBy).toBeNull();
+    snag = await json<Snag>(await record({ fixBy: '2026-06-12' }));
+    expect(snag.fixBy).toBe('2026-06-12');
+    // A phone with the previous version names a company and sends no day.
+    snag = await json<Snag>(await act(snag, 'assign', robin, { responsibleEmployerId: ROOFING }));
+    expect(snag).toMatchObject({ responsibleEmployerId: ROOFING, fixBy: '2026-06-12' });
+    const wrong = { responsibleEmployerId: ROOFING, fixBy: 'soon' };
+    expect((await act(snag, 'assign', robin, wrong)).status).toBe(422);
+    snag = await json<Snag>(
+      await act(snag, 'assign', robin, { responsibleEmployerId: ROOFING, fixBy: '2026-06-19' }),
+    );
+    expect(snag.fixBy).toBe('2026-06-19');
+    // Only naming takes a day; reporting it fixed leaves it.
+    snag = await json<Snag>(await act(snag, 'fix', robin, { fixBy: '2026-07-01' }));
+    expect(snag).toMatchObject({ state: 'fixed', fixBy: '2026-06-19' });
+    snag = await json<Snag>(
+      await act(snag, 'assign', robin, { responsibleEmployerId: ROOFING, fixBy: null }),
+    );
+    expect(snag.fixBy).toBeNull();
   });
 
   it('refuses a stale version and replays a repeated mutation', async () => {

@@ -53,6 +53,8 @@ test('a worker records three snags offline, one is fixed with a photo, and the s
         .locator('form')
         .getByLabel('To be fixed by')
         .selectOption({ label: 'Example Roofing Subcontractor (demo)' });
+    // Agreed for a day that has passed, so the supervisor reads it as late.
+    if (index === 2) await list.locator('form').getByLabel('Ready by').fill('2026-01-15');
     await list.getByRole('button', { name: 'Record snag' }).click();
     await expect(list.getByRole('listitem').filter({ hasText: room })).toContainText(
       'waiting to send',
@@ -93,6 +95,12 @@ test('a worker records three snags offline, one is fixed with a photo, and the s
   await sam.goto(`/sites/${HARBOUR_SITE}`);
   const site = sam.getByRole('region', { name: 'Snag list' });
   const fixed = site.getByRole('listitem').filter({ hasText: rooms[1] });
+  const late = site.getByRole('listitem').filter({ hasText: rooms[2] });
+  await expect(late).toContainText('Late: this had to be ready by');
+  await late.getByLabel('Ready by').fill('2099-01-15');
+  await late.getByRole('button', { name: 'Save the day' }).click();
+  await expect(late).not.toContainText('Late:');
+  await expect(late).not.toContainText('waiting to send');
   await fixed.getByRole('button', { name: 'Accept' }).click();
   await expect(fixed).toContainText('Accepted');
   await expectNoAxeViolations(sam);

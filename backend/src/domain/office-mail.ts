@@ -32,6 +32,8 @@ export interface OfficeCounts {
   readonly receipts: number;
   /** Flemish waste removals of an earlier month with an empty register column (BC52). */
   readonly register: number;
+  /** Open snags whose last day has passed (BC19). */
+  readonly lateSnags: number;
   /** Privacy requests to finish and data incidents to decide about (BC63). */
   readonly privacyLog: number;
   /** 1 when a setting changed since the draft privacy papers (BC63). */
@@ -109,6 +111,7 @@ const KINDS = [
   'pumping',
   'receipts',
   'register',
+  'lateSnags',
   'privacyLog',
   'privacyPapers',
   'terms',
@@ -156,6 +159,7 @@ export const NOTHING_DUE: OfficeCounts = {
   pumping: 0,
   receipts: 0,
   register: 0,
+  lateSnags: 0,
   privacyLog: 0,
   privacyPapers: 0,
   terms: 0,
@@ -192,6 +196,7 @@ export const NOTHING_DUE: OfficeCounts = {
 export const paperworkCounts = (open: {
   readonly wasteReceipts: readonly { readonly count: number }[];
   readonly wasteRegister: readonly { readonly count: number }[];
+  readonly lateSnags: readonly { readonly count: number }[];
   readonly privacyRequests: readonly unknown[];
   readonly privacyIncidents: readonly unknown[];
   readonly privacySettingsChanged: boolean;
@@ -209,6 +214,7 @@ export const paperworkCounts = (open: {
   OfficeCounts,
   | 'receipts'
   | 'register'
+  | 'lateSnags'
   | 'privacyLog'
   | 'privacyPapers'
   | 'terms'
@@ -223,6 +229,7 @@ export const paperworkCounts = (open: {
 > => ({
   receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
   register: open.wasteRegister.reduce((sum, { count }) => sum + count, 0),
+  lateSnags: open.lateSnags.reduce((sum, { count }) => sum + count, 0),
   privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
   privacyPapers: open.privacySettingsChanged ? 1 : 0,
   terms: open.termsPassed,
@@ -269,6 +276,7 @@ const WORDS: Readonly<
       pumping: 'Yearly returns for pumped groundwater to look at, before 15 March',
       receipts: 'Waste removals without a receipt recorded',
       register: 'Waste removals in Flanders with empty register columns',
+      lateSnags: 'Open snags whose last day has passed',
       privacyLog: 'Privacy requests and data incidents to answer',
       privacyPapers: 'Privacy papers to look at again, because settings changed',
       terms: 'Terms given to a subcontractor or supplier that have passed',
@@ -322,6 +330,7 @@ const WORDS: Readonly<
       pumping: 'Jaarlijkse aangiften voor opgepompt grondwater om na te kijken, vóór 15 maart',
       receipts: 'Afvalafvoeren zonder geregistreerd ontvangstbewijs',
       register: 'Afvalafvoeren in Vlaanderen met lege kolommen in het register',
+      lateSnags: 'Open opleverpunten waarvan de uiterste dag voorbij is',
       privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
       privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
       terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
@@ -378,6 +387,7 @@ const WORDS: Readonly<
       pumping: 'Déclarations annuelles d’eau souterraine pompée à vérifier, avant le 15 mars',
       receipts: 'Évacuations de déchets sans reçu enregistré',
       register: 'Évacuations de déchets en Flandre avec des colonnes vides dans le registre',
+      lateSnags: 'Réserves ouvertes dont le dernier jour est passé',
       privacyLog: 'Demandes et incidents liés aux données à traiter',
       privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
       terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',

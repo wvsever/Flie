@@ -143,8 +143,8 @@ export interface SiteReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'ch
 }
 
 /**
- * What is still open on the sites a supervisor leads today (ADR 0171): waste papers and pollution
- * to report. Administrators read every site in `readOfficeReminders`, so they are refused here.
+ * What is still open on the sites a supervisor leads today (ADR 0171): waste papers, late snags and
+ * pollution to report. Administrators read every site in `readOfficeReminders`, so they are refused here.
  */
 export async function readSiteReminders(
   deps: SiteReminderDeps,
@@ -157,12 +157,18 @@ export async function readSiteReminders(
     currentChoices(deps.choices),
     deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
   ]);
-  const none: SitePaperwork = { wasteReceipts: [], wasteRegister: [], pollution: [] };
-  if (sites.length === 0 || (!choices.wasteRegister && !choices.pollutionLog)) return ok(none);
+  const none: SitePaperwork = {
+    wasteReceipts: [],
+    wasteRegister: [],
+    lateSnags: [],
+    pollution: [],
+  };
+  if (sites.length === 0) return ok(none);
   const found = await deps.sitePaperwork(day, sites);
   return ok({
     wasteReceipts: choices.wasteRegister ? found.wasteReceipts : [],
     wasteRegister: choices.wasteRegister ? found.wasteRegister : [],
+    lateSnags: found.lateSnags,
     pollution: choices.pollutionLog ? found.pollution : [],
   });
 }

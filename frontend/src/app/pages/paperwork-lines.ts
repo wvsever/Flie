@@ -21,7 +21,7 @@ export const SITES_NAMED = 5;
 
 export function siteLines(
   i18n: I18n,
-  kind: 'review' | 'receipts' | 'register',
+  kind: 'review' | 'receipts' | 'register' | 'snags',
   sites: readonly SiteCount[],
 ): ReminderLine[] {
   const more = sites.length - SITES_NAMED;

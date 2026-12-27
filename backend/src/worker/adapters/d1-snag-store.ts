@@ -6,6 +6,7 @@ import type {
   SnagPhoto,
   SnagStore,
 } from '../../application/snag-ports';
+import type { LocalDate } from '../../domain/dates';
 import type { PhotoType } from '../../domain/photos';
 import type { SnagState } from '../../domain/snags';
 
@@ -20,6 +21,7 @@ interface Row {
   description: string;
   responsible_employer_id: string | null;
   responsible_name: string | null;
+  fix_by: string | null;
   state: SnagState;
   version: number;
   recorded_by: string;
@@ -57,6 +59,7 @@ const toSnag = (r: Row): Snag => ({
   description: r.description,
   responsibleEmployerId: r.responsible_employer_id,
   responsibleName: r.responsible_name,
+  fixBy: r.fix_by,
   state: r.state,
   version: r.version,
   recordedBy: r.recorded_by,
@@ -250,8 +253,8 @@ export class D1SnagStore implements SnagStore {
         this.db
           .prepare(
             `INSERT INTO snags (id, worksite_id, work_order_id, location, description, responsible_employer_id,
-               state, version, recorded_by, recorded_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, 'open', 1, ?, ?, ?)`,
+               fix_by, state, version, recorded_by, recorded_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, 'open', 1, ?, ?, ?)`,
           )
           .bind(
             snag.id,
@@ -260,6 +263,7 @@ export class D1SnagStore implements SnagStore {
             snag.location,
             snag.description,
             snag.responsibleEmployerId,
+            snag.fixBy,
             snag.recordedBy,
             snag.recordedAt,
             snag.recordedAt,
@@ -276,17 +280,19 @@ export class D1SnagStore implements SnagStore {
   async update(
     change: SnagChange,
     expectedVersion: number,
+    fixBy: LocalDate | null,
   ): Promise<'updated' | 'stale' | 'duplicate-id'> {
     try {
       const [result] = await this.db.batch([
         this.db
           .prepare(
-            `UPDATE snags SET state = ?, responsible_employer_id = ?, version = ?, updated_at = ?
+            `UPDATE snags SET state = ?, responsible_employer_id = ?, fix_by = ?, version = ?, updated_at = ?
              WHERE id = ? AND version = ?`,
           )
           .bind(
             change.stateAfter,
             change.responsibleEmployerId,
+            fixBy,
             change.versionAfter,
             change.occurredAt,
             change.snagId,

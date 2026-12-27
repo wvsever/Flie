@@ -643,12 +643,15 @@ describe('OfficeReminder', () => {
         wasteReceipts: [{ worksiteId: 's1', worksiteLabel: 'Harbour Lane', count: 2 }],
         wasteRegister: [],
         pollution: [{ worksiteId: 's2', worksiteLabel: 'Mill Street', happenedOn: TODAY }],
+        lateSnags: [{ worksiteId: 's3', worksiteLabel: 'Quay', count: 3 }],
       },
     ]);
     expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
       '/sites/s2/pollution',
       '/sites/s1',
+      '/sites/s3',
     ]);
+    expect(page.text()).toContain('Quay: 3 open snags whose last day has passed');
     expect(page.text()).toContain('Harbour Lane: 2 waste removals without a receipt recorded');
   });
 
