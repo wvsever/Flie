@@ -63,8 +63,15 @@ test('the foreman repairs what an inspection ordered, and the office follows the
   const snags = page.getByRole('region', { name: 'Snag list' });
   await snags.getByLabel('Where').fill(snag);
   await snags.getByLabel('What is wrong').fill('Loose rail (demo)');
+  // A slow answer, kept: a snag shows before the server has it, so the test waits for that below.
+  await page.route('**/api/v1/worksites/*/snags', async (route) => {
+    if (route.request().method() === 'POST') await new Promise((done) => setTimeout(done, 1500));
+    await route.continue();
+  });
   await snags.getByRole('button', { name: 'Record snag' }).click();
-  await expect(snags.getByRole('listitem').filter({ hasText: snag })).toBeVisible();
+  const recorded = snags.getByRole('listitem').filter({ hasText: snag });
+  await expect(recorded).toBeVisible();
+  await expect(recorded).not.toContainText('waiting to send');
   await page.goto('/sites');
   await page.getByRole('link', { name: 'Inspections and stop orders' }).click();
   const rail = `Guard rail ${String(Date.now())} (demo)`;
