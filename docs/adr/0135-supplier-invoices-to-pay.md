@@ -54,3 +54,14 @@ Accepted by the agent. The note above helps only while the invoice is still open
 - **Administrators only,** who see both lists already. No migration, no new record and no company choice.
 
 Evidence: [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](../evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md).
+
+## Amendment: a credit note still to set off (27 December 2026)
+
+Accepted by the agent. A credit note could settle an invoice, but only somebody who opened the list of sources saw that one was waiting. The office could pay the whole invoice while the supplier still owed it money.
+
+- **A note beside each open invoice,** on the invoices to pay and in the payment file: the number of the same company's credit note and what of it is still to set off. With several invoices of that supplier, each shows it.
+- **Nothing follows from it.** The amount in the payment file stays what is open. Whether the credit note belongs to this invoice is for the office, which links it as before.
+- **Also corrected:** the payment file asked for the name and account number before the company's own details had arrived, and those then replaced what somebody had typed. The form now waits for them.
+- **Administrators only,** who see both already. No migration, no new record and no company choice.
+
+Evidence: [EV-60412d91-f045-4372-81ef-73e744222a33](../evidence/ev-60412d91-f045-4372-81ef-73e744222a33.md).

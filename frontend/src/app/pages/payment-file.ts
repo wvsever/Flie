@@ -29,6 +29,7 @@ import {
   type ToPay,
 } from './supplier-to-pay-rules';
 import type { WithholdingListing } from './withholding-check-rules';
+import { OpenCreditNote } from './open-credit-note';
 import { ReceiptMatchNote } from './receipt-match';
 
 /** What the office typed for one ticked invoice; the account number is per supplier. */
@@ -46,7 +47,7 @@ const LINES_MAX = 200;
  */
 @Component({
   selector: 'flie-payment-file',
-  imports: [ReceiptMatchNote, ClaimWarning, FormField, RouterLink],
+  imports: [OpenCreditNote, ReceiptMatchNote, ClaimWarning, FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -77,7 +78,8 @@ const LINES_MAX = 200;
           {{ message.text }}
         </p>
       }
-      @if (listed() !== null) {
+      <!-- Only once the company's own details are here: they would replace what somebody typed. -->
+      @if (listed() !== null && checks() !== null) {
         <section class="card" aria-labelledby="payment-from">
           <h2 id="payment-from">{{ i18n.t('paymentFile.from') }}</h2>
           <flie-form-field
@@ -143,6 +145,7 @@ const LINES_MAX = 200;
                   @for (line of row.advice; track line) {
                     <span class="small">{{ line }}</span>
                   }
+                  <flie-open-credit-note [invoice]="row.item" [all]="listed()" />
                   <flie-receipt-match [invoiceId]="row.item.id" [matches]="listed()?.receipts" />
                   @for (one of row.filed; track one.fileId) {
                     <span class="small" data-filed>
@@ -224,7 +227,7 @@ export class PaymentFilePage implements OnInit {
 
   /** Null until the server answered. */
   protected readonly listed = signal<ToPay | null>(null);
-  private readonly checks = signal<WithholdingListing | null>(null);
+  protected readonly checks = signal<WithholdingListing | null>(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly today = computed(() => localToday(this.company.timeZone()));

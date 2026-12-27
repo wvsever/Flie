@@ -211,3 +211,4 @@
 | [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md#ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676) | Receipts that look like a supplier invoice, and two more counts in the weekly e-mail (BC14, BC35, BC80) |
 | [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md#ev-766cfee3-43bf-4cab-b30e-a771b744dbd7) | Work handed over in the weekly office e-mail, and the Walloon parking disc (BC45, BC64, BC65, BC68, BC76) |
 | [EV-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0](evidence/ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0.md#ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0) | Installer notices and written requests in the weekly office e-mail (BC56, BC91) |
+| [EV-60412d91-f045-4372-81ef-73e744222a33](evidence/ev-60412d91-f045-4372-81ef-73e744222a33.md#ev-60412d91-f045-4372-81ef-73e744222a33) | A supplier's credit note still to set off (BC70) |

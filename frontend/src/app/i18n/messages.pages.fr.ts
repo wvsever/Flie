@@ -10115,6 +10115,8 @@ export const pagesFr: PageMessages = {
   'toPay.gross': '{amount} TVA comprise',
   'toPay.obligation':
     'Le dernier contrôle signalait une obligation de retenue. Ouvrez « Avant de payer » pour les montants.',
+  'toPay.openCredit':
+    'La note de crédit {number} de ce fournisseur a encore {amount} à déduire. Choisissez « Payée » sous Factures fournisseurs à payer et liez-la avant de payer le reste.',
   'toPay.notApproved': 'Pas encore approuvée par rapport à la commande.',
   'toPay.receipt':
     'Ressemble à un ticket remis par un travailleur : {day}, {amount}. Vérifiez que l’achat n’est pas payé deux fois.',
