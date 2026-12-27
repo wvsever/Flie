@@ -2398,6 +2398,13 @@ export const pagesEn = {
     'Works at the same time: class {held} allows {max} without VAT. The recorded contract values of your active projects add up to {total} ({count} counted).',
   'publicChain.together.withoutValue': 'Active projects without a recorded value: {count}.',
   'publicChain.together.over': 'That is above the limit.',
+  'publicChain.partner': 'Working together with another contractor',
+  'publicChain.partner.same':
+    'With one more contractor who is also recognised in {category}, class {held}, your temporary partnership counts as class {needed}.',
+  'publicChain.partner.higher':
+    'A temporary partnership may do these works when one of its partners is recognised in {category}, class {needed} or higher.',
+  'publicChain.partner.how':
+    'Every partner must also meet the general conditions: based in the European Union, registered, not bankrupt, in liquidation or in judicial reorganisation, no serious convictions, and social and tax debts in order. No partner’s recognition may be suspended or withdrawn. Tender together, and check the rules in the contract documents. An AI reading of the Act of 20 March 1991, arts. 4 and 11; no lawyer checked it.',
   'publicChain.exemption': 'Asking for an exemption',
   'publicChain.exemption.class':
     'Without the class needed, an exemption is possible only in three cases: there is too little competition (always so when fewer than six companies have the recognition needed), protected heritage has to be kept or restored by a craft business, or no contractor with the right recognition made a regular tender because of unacceptable prices or breaches of the rules on normal competition.',
@@ -2406,7 +2413,7 @@ export const pagesEn = {
   'publicChain.exemption.how':
     'Add the request to your tender; you can’t ask for it later. The authority passes it on to the recognition commission, which gives advice. A minister or government then decides, or the provincial governor for works of a province, municipality, polder or similar body that get less than 25% in subsidies. An AI reading of the Act of 20 March 1991, art. 21, and the royal decree of 26 September 1991, art. 17; no lawyer checked it.',
   'publicChain.together.note':
-    'The limit covers all your works in progress when the contract is awarded, public and private, also abroad. Flie doesn’t know how far each project is, so this is a rough sum (royal decree of 26 September 1991, art. 3, § 3).',
+    'The limit covers all your works in progress when the contract is awarded, public and private, also abroad. Flie doesn’t know how far each project is, so this is a rough sum. Of works in a temporary partnership, only your own share counts (royal decree of 26 September 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Deeper than {max} levels. One more level is possible with the authority’s prior written consent, or after unforeseeable circumstances reported to it in writing within thirty days.',
   'publicChain.siteTitle': 'Subcontractors on this contract',
@@ -10807,6 +10814,14 @@ export const pagesEn = {
   'tools.check.sheet': '{company}: {place}, {date}',
   'tools.check.there': 'There',
   'tools.check.remark': 'Remark',
+  'tools.labels.title': 'Labels with a scan code',
+  'tools.labels.hint':
+    'Print, cut out and stick one on each tool. Scanning it with a phone opens that tool here, for an administrator who is signed in. Anyone else sees nothing about it. The label shows only the name and number.',
+  'tools.labels.code': 'Scan code of {name}',
+  'tools.labels.scanned': 'Scanned tool',
+  'tools.labels.change': 'Change this tool',
+  'tools.labels.unknown':
+    'This tool is no longer in the register, or the label is from another installation.',
   'tools.hireShown': 'hire ends on {date}',
   'tools.inspectionShown': 'inspection by {date}',
   'workerItems.title': 'Things handed to workers',

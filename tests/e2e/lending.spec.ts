@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { belgianDay, expectNoAxeViolations, signInAs } from './support';
 
 // BC26, ADR 0047: an own employee planned on a site whose project has a chain recorded without
 // the own company raises the lending question on the Plan page; a lending note covering the day
@@ -14,7 +14,7 @@ test('the plan asks whether an own worker is lent until a note or the chain answ
   await signInAs(page, /Alex Admin/);
   // A project, site and worker of their own, so the browser projects do not meet.
   const tag = `${test.info().project.name} ${String(Date.now())}`;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = belgianDay();
   const made = await page.evaluate(
     async ([tag, employerId, day]) => {
       const post = async (url: string, body: unknown) => {

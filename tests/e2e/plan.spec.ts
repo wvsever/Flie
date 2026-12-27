@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { belgianDay, expectNoAxeViolations, signInAs } from './support';
 
 // Goes offline: the app must come from the service worker, as on a phone.
 test.use({ serviceWorkers: 'allow' });
@@ -7,8 +7,7 @@ test.use({ serviceWorkers: 'allow' });
 /** A date a few days ahead, different per browser project, since the projects share one database. */
 function plannedDate(project: string): { iso: string } {
   const offset = project === 'mobile-chromium' ? 2 : 3;
-  const date = new Date(Date.now() + offset * 86_400_000);
-  return { iso: date.toISOString().slice(0, 10) };
+  return { iso: belgianDay(offset) };
 }
 
 function mondayOf(iso: string): string {
@@ -61,7 +60,7 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
   // While the phone is offline, the administrator moves the shift and publishes again.
   await workerContext.setOffline(true);
   // The Plan page opens on this week; the planned day falls in the next one later in the week.
-  if (mondayOf(iso) !== mondayOf(new Date().toISOString().slice(0, 10))) {
+  if (mondayOf(iso) !== mondayOf(belgianDay())) {
     await admin.getByRole('button', { name: 'Next week →' }).click();
     // A new week opens on its Monday; on a phone only that day's shifts are listed, so pick the day.
     const longMonth = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(
@@ -108,9 +107,7 @@ test('an administrator plans a catch-up rest day and opens the catch-up rest led
   const form = page.getByRole('region', { name: 'Add to the plan' });
   await form.getByLabel('What').selectOption('absence');
   await form.getByLabel('Worker').selectOption({ label: 'Kim Roofer (demo, no login)' });
-  await form
-    .getByLabel('Date')
-    .fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
+  await form.getByLabel('Date').fill(belgianDay(5));
   await form.getByLabel('From').fill('13:00');
   await form.getByLabel('Until').fill('14:00');
   await form.getByLabel(/Catch-up rest day/).check();

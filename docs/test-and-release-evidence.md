@@ -227,3 +227,5 @@
 | [EV-3db78ed4-d7d2-40ef-a82f-34e36a24c4c2](evidence/ev-3db78ed4-d7d2-40ef-a82f-34e36a24c4c2.md#ev-3db78ed4-d7d2-40ef-a82f-34e36a24c4c2) | A copy address on letters by e-mail (BC54, BC64, BC66, BC69, BC76) |
 | [EV-c81c234b-36e0-4e63-a65a-a1a697a1d120](evidence/ev-c81c234b-36e0-4e63-a65a-a1a697a1d120.md#ev-c81c234b-36e0-4e63-a65a-a1a697a1d120) | Cost list as a file, and asking for an exemption (BC10, BC31) |
 | [EV-c6d0c410-f169-456a-8bab-96a15b9a3a4d](evidence/ev-c6d0c410-f169-456a-8bab-96a15b9a3a4d.md#ev-c6d0c410-f169-456a-8bab-96a15b9a3a4d) | Earlier withholdings beside a certificate (BC34) |
+| [EV-391eb0a4-b869-494c-a176-6a4222491fc6](evidence/ev-391eb0a4-b869-494c-a176-6a4222491fc6.md#ev-391eb0a4-b869-494c-a176-6a4222491fc6) | A temporary partnership for a public contract (BC31) |
+| [EV-45948150-8430-4731-b362-1d3bd30b2bc2](evidence/ev-45948150-8430-4731-b362-1d3bd30b2bc2.md#ev-45948150-8430-4731-b362-1d3bd30b2bc2) | Tool labels with a scan code (BC72) |

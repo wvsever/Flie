@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 // BC21, ADR 0035: an administrator records a low-emission zone and its rule from a (synthetic)
 // published source, puts a site in it, plans an old van there on two days, keeps the plan with a
@@ -13,7 +13,7 @@ const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 /** A day well ahead, different per browser project, clear of the other plan tests' days. */
 function plannedDay(project: string): string {
   const offset = project === 'mobile-chromium' ? 9 : 12;
-  return new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  return belgianDay(offset);
 }
 
 /** Another day of the same Monday-to-Sunday week. */
@@ -29,7 +29,7 @@ function weeksAhead(day: string): number {
     const date = new Date(`${iso}T12:00:00Z`);
     return date.getTime() - ((date.getUTCDay() + 6) % 7) * 86_400_000;
   };
-  const today = new Date().toISOString().slice(0, 10);
+  const today = belgianDay();
   return Math.round((monday(day) - monday(today)) / (7 * 86_400_000));
 }
 

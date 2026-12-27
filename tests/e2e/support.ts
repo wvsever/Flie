@@ -11,6 +11,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
+/**
+ * The day in Belgium, some days from today. Flie shows the Belgian day; the UTC day is still
+ * yesterday in the first hour or two after midnight, and on a Monday that is another week.
+ */
+export function belgianDay(offset = 0): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+    Date.now() + offset * 86_400_000,
+  );
+}
+
 export function collectProblems(page: Page): string[] {
   const problems: string[] = [];
   page.on('console', (message: ConsoleMessage) => {
@@ -62,8 +72,13 @@ export async function signInAs(page: Page, name: RegExp): Promise<void> {
  * took under 0.9 s, one in ten over 3.4 s, the slowest 4.2 s, close to the 5 s every other
  * expectation keeps; other checks on the same machine pushed it past that. Later screens reuse
  * what this one loaded, so only this wait gets the longer limit.
+ *
+ * Where a test allows the service worker, this wait also covers saving the whole app, about 300
+ * files: on localhost Angular's worker takes over the page and answers nothing before that is done
+ * (elsewhere it saves in the background). With 300 ms per file no first screen came within 20 s,
+ * and on a slow spell of a CI runner four tests in a row ran out of 20 s.
  */
-export const FIRST_SCREEN_TIMEOUT_MS = 20_000;
+export const FIRST_SCREEN_TIMEOUT_MS = 40_000;
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 /** axe-core as @axe-core/playwright ships it, so both always run the same version. */

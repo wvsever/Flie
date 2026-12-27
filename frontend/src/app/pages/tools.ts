@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { VehicleView, Worksite } from '../api/models';
 import { formatEuro } from '../shared/expense-receipts';
 import { shiftDays } from '../shared/today';
@@ -51,6 +51,30 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
         </p>
       }
       @if (enabled()) {
+        @if (scannedId !== null) {
+          <section class="card" aria-labelledby="tool-scanned" data-scanned>
+            <h2 id="tool-scanned">{{ i18n.t('tools.labels.scanned') }}</h2>
+            @if (scanned(); as tool) {
+              <p>
+                <strong>{{ label(tool) }}</strong>
+                @for (badge of badges(tool); track badge.text) {
+                  <span class="badge" [attr.data-status]="badge.tone">{{ badge.text }}</span>
+                }
+              </p>
+              <p class="small muted">{{ details(tool) }}</p>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                [disabled]="busy()"
+                (click)="edit(tool)"
+              >
+                {{ i18n.t('tools.labels.change') }}
+              </button>
+            } @else {
+              <p>{{ i18n.t('tools.labels.unknown') }}</p>
+            }
+          </section>
+        }
         <section class="card" aria-labelledby="tool-form">
           <h2 id="tool-form">{{ i18n.t(editing() === null ? 'tools.add' : 'tools.changing') }}</h2>
           <flie-register-form
@@ -171,6 +195,11 @@ export class Tools extends RegisterPage<Tool> {
   protected readonly sites = signal<readonly Worksite[]>([]);
   protected readonly vehicles = signal<readonly VehicleView[]>([]);
   protected readonly all = signal(false);
+  /** The tool whose label was scanned (`?tool=`); null when the page was opened another way. */
+  protected readonly scannedId = inject(ActivatedRoute).snapshot.queryParamMap.get('tool');
+  protected readonly scanned = computed(
+    () => this.records().find((tool) => tool.id === this.scannedId) ?? null,
+  );
   protected readonly onHire = computed(() => stillOnHire(this.records()));
   protected readonly gone = computed(
     () => this.records().filter((tool) => tool.goneOn !== null).length,

@@ -1,5 +1,10 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
+import {
+  expectNoAxeViolations,
+  setCompanyChoices,
+  FIRST_SCREEN_TIMEOUT_MS,
+  signInAs,
+} from './support';
 
 // BC67, BC72, BC73 and BC78 (ADRs 0137 to 0140): the office's registers, from an administrator's
 // first line to the paper it prints.
@@ -46,8 +51,10 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expect(list).toContainText('Copy sent to Example Bank (demo) on');
 
   await page.goto('/');
+  // The whole app loads again before the Overview can ask for its reminders.
   await expect(page.locator('[data-office-due]')).toContainText(
     'Company papers that end or need notice: 1',
+    { timeout: FIRST_SCREEN_TIMEOUT_MS },
   );
   await page.goto('/company-papers');
   await page.getByRole('button', { name: 'Renew: Yard lease (demo)' }).click();
@@ -97,8 +104,22 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
     'Mini digger (demo)',
   );
+  await expect(page.getByRole('img', { name: 'Scan code of Mini digger (demo)' })).toBeVisible();
   await page.getByLabel('Where Mini digger (demo) was').click();
   await expect(page.locator('[data-tool-places]')).toContainText('no site or vehicle, entered on');
+  await expectNoAxeViolations(page);
+
+  // What a scanned label opens: the register at that tool.
+  const records = await page.evaluate(async () => {
+    const answer = await fetch('/api/v1/tools');
+    return ((await answer.json()) as { records: { id: string; name: string }[] }).records;
+  });
+  const digger = records.find((tool) => tool.name === 'Mini digger (demo)');
+  await page.goto(`/tools?tool=${digger?.id ?? ''}`);
+  await expect(page.getByRole('region', { name: 'Scanned tool' })).toContainText(
+    'Mini digger (demo)',
+    { timeout: FIRST_SCREEN_TIMEOUT_MS },
+  );
   await expectNoAxeViolations(page);
 
   // From a site's page: what the office recorded there.

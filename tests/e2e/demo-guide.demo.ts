@@ -611,10 +611,18 @@ test('Kevin Vermeulen finds an agency invoice two hours over the approved week',
   // Last week the agency paid Arne Verhaegen, so the payroll file leaves him out and lists him.
   await page.getByRole('button', { name: /Vorige week/ }).click();
   const paid = page.getByRole('region', { name: 'Betaald door een uitzendkantoor' });
-  await expect(paid.getByRole('row', { name: /Arne Verhaegen/ })).toContainText('38:00');
+  // Eight hours a day and six on Friday: 38, or less when a public holiday fell in that week.
+  const lastMonday = brusselsDate(-6 - isoWeekday(brusselsDate(0)));
+  const hours = [8, 8, 8, 8, 6].reduce(
+    (sum, length, index) => sum + (isWorkday(addDays(lastMonday, index)) ? length : 0),
+    0,
+  );
+  await expect(paid.getByRole('row', { name: /Arne Verhaegen/ })).toContainText(
+    `${String(hours)}:00`,
+  );
   await page.getByRole('link', { name: /^Facturen van uitzendkantoren/ }).click();
   // The page opens on the payroll page's week, last week, where the agency invoiced two hours
-  // over the approved 38.
+  // over the approved ones.
   const agency = page.getByRole('region', {
     name: 'Interim Voorbeeld (demo, uitzendkantoor)',
     exact: true,

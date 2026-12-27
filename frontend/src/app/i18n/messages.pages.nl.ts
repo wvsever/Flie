@@ -2447,6 +2447,13 @@ export const pagesNl: PageMessages = {
     'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
   'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
   'publicChain.together.over': 'Dat is boven de grens.',
+  'publicChain.partner': 'Samenwerken met een andere aannemer',
+  'publicChain.partner.same':
+    'Met nog een aannemer die ook in {category}, klasse {held} erkend is, telt jullie tijdelijke maatschap als klasse {needed}.',
+  'publicChain.partner.higher':
+    'Een tijdelijke maatschap mag deze werken uitvoeren als een van de vennoten erkend is in {category}, klasse {needed} of hoger.',
+  'publicChain.partner.how':
+    'Elke vennoot moet ook aan de algemene voorwaarden voldoen: gevestigd in de Europese Unie, ingeschreven, niet failliet, in vereffening of in gerechtelijke reorganisatie, geen zware veroordelingen, en sociale en fiscale verplichtingen in orde. Van geen enkele vennoot mag de erkenning geschorst of ingetrokken zijn. Dien samen een offerte in en kijk de regels in de opdrachtdocumenten na. Een lezing door AI van de wet van 20 maart 1991, art. 4 en 11; geen jurist keek ze na.',
   'publicChain.exemption': 'Een afwijking vragen',
   'publicChain.exemption.class':
     'Zonder de nodige klasse kan een afwijking maar in drie gevallen: er is te weinig concurrentie (altijd zo als minder dan zes ondernemingen de nodige erkenning hebben), een ambachtelijk bedrijf moet erfgoed in stand houden of herstellen, of geen enkele aannemer met de juiste erkenning diende een regelmatige offerte in, door onaanvaardbare prijzen of inbreuken op de regels voor normale mededinging.',
@@ -2455,7 +2462,7 @@ export const pagesNl: PageMessages = {
   'publicChain.exemption.how':
     'Voeg de aanvraag bij je offerte; later kan niet meer. De overheid geeft ze door aan de erkenningscommissie, die advies geeft. Daarna beslist een minister of regering, of de provinciegouverneur voor werken van een provincie, gemeente, polder of gelijkaardige instelling die voor minder dan 25% gesubsidieerd zijn. Een lezing door AI van de wet van 20 maart 1991, art. 21, en het koninklijk besluit van 26 september 1991, art. 17; geen jurist keek ze na.',
   'publicChain.together.note':
-    'De grens geldt voor al uw werken in uitvoering bij de gunning, openbare en private, ook in het buitenland. Flie weet niet hoe ver elk project staat, dus dit is een ruwe som (koninklijk besluit van 26 september 1991, art. 3, § 3).',
+    'De grens geldt voor al je werken in uitvoering bij de gunning, openbare en private, ook in het buitenland. Flie weet niet hoe ver elk project staat, dus dit is een ruwe som. Van werken in een tijdelijke maatschap telt alleen je eigen aandeel (koninklijk besluit van 26 september 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Dieper dan {max} niveaus. Eén extra niveau kan met voorafgaand schriftelijk akkoord van de overheid, of na onvoorzienbare omstandigheden die binnen dertig dagen schriftelijk gemeld zijn.',
   'publicChain.siteTitle': 'Onderaannemers op deze opdracht',
@@ -11000,6 +11007,14 @@ export const pagesNl: PageMessages = {
   'tools.check.sheet': '{company}: {place}, {date}',
   'tools.check.there': 'Aanwezig',
   'tools.check.remark': 'Opmerking',
+  'tools.labels.title': 'Labels met een scancode',
+  'tools.labels.hint':
+    'Druk ze af, knip ze uit en kleef er een op elk stuk gereedschap. Wie het label met een telefoon scant, opent hier dat gereedschap, als aangemelde beheerder. Iemand anders ziet er niets over. Op het label staan alleen de naam en het nummer.',
+  'tools.labels.code': 'Scancode van {name}',
+  'tools.labels.scanned': 'Gescand gereedschap',
+  'tools.labels.change': 'Dit gereedschap wijzigen',
+  'tools.labels.unknown':
+    'Dit gereedschap staat niet meer in het register, of het label komt van een andere installatie.',
   'tools.hireShown': 'huur eindigt op {date}',
   'tools.inspectionShown': 'keuring tegen {date}',
   'workerItems.title': 'Materiaal aan werknemers',
