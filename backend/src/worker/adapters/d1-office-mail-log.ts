@@ -10,6 +10,7 @@ import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
+import { D1PaymentHoldStore } from './d1-payment-hold-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
   CLAIMS_DUE,
@@ -85,6 +86,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
     private readonly db: D1Database,
     /** With the installation's key; without one no visit is counted. */
     private readonly visits = new D1InspectionVisitStore(db, null),
+    /** The same for letters by which a creditor claims what the company owes. */
+    private readonly claims = new D1PaymentHoldStore(db, null),
   ) {}
 
   private select(week: LocalDate): D1PreparedStatement {
@@ -101,7 +104,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
   }
 
   async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
-    const [mail, due, papers, open, holds, tenders, letters, visits] = await this.db.batch([
+    const [mail, due, papers, open, holds, tenders, letters, visits, claims] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
       this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
@@ -109,6 +112,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(TENDERS),
       this.db.prepare(LETTERS),
       this.visits.openStatement(null),
+      this.claims.openStatement(),
     ]);
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
@@ -123,6 +127,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
       visits: {
         unlocked: this.visits.unlocked,
         open: () => this.visits.opened((visits?.results ?? []) as StoredRow[]),
+      },
+      claimLetters: {
+        unlocked: this.claims.unlocked,
+        list: () => this.claims.opened((claims?.results ?? []) as StoredRow[]),
       },
     };
   }

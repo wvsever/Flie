@@ -30,4 +30,13 @@ A mark on the supplier or the invoice, which would leave a readable trace of som
 
 ## Amendment, 25 December 2026: a line on the Overview
 
-While `paymentHolds` is on, the Overview names the first last day for a declaration, passed or not, for letters that are open, not declared and not of the kind "other". The server opens the encrypted letters and returns only the days they came, never whose debt, whose claim or how much; the browser works out the last day as the page itself does. Without the right key the line is left out. The reading is not logged, like the inspection line (ADR 0159), because nothing of a letter but its day leaves the server. The weekly e-mail doesn't count them: fifteen days can pass between two of them.
+While `paymentHolds` is on, the Overview names the first last day for a declaration, passed or not, for letters that are open, not declared and not of the kind "other". The server opens the encrypted letters and returns only the days they came, never whose debt, whose claim or how much; the browser works out the last day as the page itself does. Without the right key the line is left out. The reading is not logged, like the inspection line (ADR 0159), because nothing of a letter but its day leaves the server. The weekly e-mail didn't count them then; it does since the next amendment.
+
+## Amendment, 27 December 2026: in the weekly office e-mail
+
+Accepted by the agent. The Overview helps only somebody who opens Flie, and a late declaration can make the company liable for another's debt. The weekly office e-mail ([ADR 0137](0137-office-registers.md)), where the company turned it on, now also counts the letters whose declaration is still open, by the rule of the Overview: open, not declared, not of the kind "other", and only while `paymentHolds` is on. This replaces the reason given above: an e-mail once a week still falls within the fifteen days.
+
+- **A number only.** Never whose debt, who claims, how much or by which day. The nightly run opens the letters with the installation's key to count them, as it does for inspection visits (ADR 0159), and logs nothing about them. Without the right key they are left out.
+- **All of them, not only the near ones,** because every last day is some weeks away at most, or passed.
+- **No replacement for the Overview.** The e-mail goes out once a week, on the first night something asks for a look; a letter that comes after it waits for the next one.
+- No migration, no new choice and no extra database call at night.

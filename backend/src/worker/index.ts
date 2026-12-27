@@ -6863,6 +6863,7 @@ export default {
     // The weekly e-mail about the office's own dates (BC67, ADR 0137), after the other reminders.
     const paperMails =
       paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
+    const nightlySealer = await recordSealer(env);
     const officeMail = await sendOfficeMail({
       choices: nightlySites.choices,
       paperworkSources: {
@@ -6873,7 +6874,11 @@ export default {
           demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
         ),
       },
-      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, await recordSealer(env))),
+      log: new D1OfficeMailLog(
+        env.DB,
+        new D1InspectionVisitStore(env.DB, nightlySealer),
+        new D1PaymentHoldStore(env.DB, nightlySealer),
+      ),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
       clock: deps.clock,
