@@ -83,9 +83,11 @@ export class D1EInvoiceConnectionStore implements ConnectionStore {
             .bind(...facts)
         : this.db
             .prepare(
-              `UPDATE e_invoice_connection SET provider = ?, name = ?, label = ?, test = ?,
-                 settings = ?, sealed = ?, version = ?, updated_at = ?
-               WHERE id = 1 AND version = ?`,
+              // Another provider or account has an inbox nobody looked at yet.
+              `UPDATE e_invoice_connection SET provider = ?1, name = ?2, label = ?3, test = ?4,
+                 settings = ?5, sealed = ?6, version = ?7, updated_at = ?8,
+                 inbox_read_at = CASE WHEN name = ?2 THEN inbox_read_at END
+               WHERE id = 1 AND version = ?9`,
             )
             .bind(...facts, expected);
     const [result] = await this.db.batch([

@@ -6,6 +6,7 @@ import {
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import {
   CLAIMS_DUE,
+  INBOX_UNREAD,
   LATE_INVOICES,
   QUOTATIONS_TO_ASK,
   RECEIPTS_TO_REPAY,
@@ -59,7 +60,8 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
                 WHERE b.worker_id = c.worker_id AND b.starts_on < c.starts_on)) AS starters,
            ${PLANNED_SITES} AS plannedSites,
            ${PUBLIC_LETTERS_DUE} AS publicLetters,
-           ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`,
+           ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
+           ${INBOX_UNREAD} AS inboxUnread`,
         )
         .bind(days.today, days.invoicesSince),
       ...paperworkStatements(this.db, days.today),
@@ -78,6 +80,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       starters: row?.['starters'] ?? 0,
       publicLetters: row?.['publicLetters'] ?? 0,
       publicAdvances: row?.['publicAdvances'] ?? 0,
+      inboxUnread: row?.['inboxUnread'] ?? 0,
       paperwork: readPaperwork(open, holds),
     };
   }

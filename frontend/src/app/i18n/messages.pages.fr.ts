@@ -9937,6 +9937,8 @@ export const pagesFr: PageMessages = {
   'officeReminder.supplier':
     '{count} factures fournisseurs sont à payer cette semaine ou en retard',
   'officeReminder.supplier.one': '1 facture fournisseur est à payer cette semaine ou en retard',
+  'officeReminder.inbox':
+    'Personne n’a consulté depuis une semaine les factures en attente chez le prestataire Peppol',
   'officeReminder.ask': '{count} devis sans réponse à relancer aujourd’hui',
   'officeReminder.ask.one': '1 devis sans réponse à relancer aujourd’hui',
   'officeReminder.claim': 'Faillite : déclarez votre créance au plus tard le {day}',

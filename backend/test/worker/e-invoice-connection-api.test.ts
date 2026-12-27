@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 import { file, issuedInvoice } from '../support/e-invoices';
 
@@ -324,5 +325,55 @@ describe('sending through the chosen provider', () => {
     expect(asked.at(-1)).toBe(
       'PUT https://apitest.scrada.be/v1/company/c-1/peppol/inbound/document/a-1/confirm',
     );
+  });
+});
+
+describe('the reminder to look at the inbox again (ADR 0185)', () => {
+  const REAL = { ...SCRADA, test: false };
+  const today = new Date().toISOString().slice(0, 10);
+  const look = async (): Promise<number> =>
+    (await call('/api/v1/e-invoice-inbox', { cookie: admin, env: KEYED })).status;
+  const daysAgo = (days: number) =>
+    env.DB.prepare('UPDATE e_invoice_connection SET inbox_read_at = ?')
+      .bind(new Date(Date.now() - days * 86_400_000).toISOString())
+      .run();
+  const readAt = () =>
+    env.DB.prepare('SELECT inbox_read_at FROM e_invoice_connection').first('inbox_read_at');
+  const reminded = async (): Promise<unknown[]> => {
+    const overview = await json(await call('/api/v1/office-reminders', { cookie: admin }));
+    const mail = await new D1OfficeMailLog(env.DB).open(today, today, today);
+    return [overview['inboxUnread'], mail.counts.inbox];
+  };
+
+  it('comes a week after the last look and goes with the next one', async () => {
+    answer = () => Response.json({ results: [] });
+    expect((await put(REAL)).status).toBe(200);
+    expect([await readAt(), await reminded()]).toEqual([null, [0, 0]]);
+    expect(await look()).toBe(200);
+    expect(await reminded()).toEqual([0, 0]);
+    await daysAgo(5);
+    expect(await reminded()).toEqual([0, 0]);
+    await daysAgo(9);
+    expect(await reminded()).toEqual([1, 1]);
+
+    // No answer is not a look.
+    answer = () => new Response('', { status: 503 });
+    expect(await look()).not.toBe(200);
+    expect(await reminded()).toEqual([1, 1]);
+    answer = () => Response.json({ results: [] });
+    expect(await look()).toBe(200);
+    expect(await reminded()).toEqual([0, 0]);
+  });
+
+  it('keeps the day with new keys and starts again with another account or environment', async () => {
+    await put(REAL);
+    await daysAgo(9);
+    await put({ ...REAL, secrets: { apiKey: 'KEY-2' }, version: 1 });
+    expect(await reminded()).toEqual([1, 1]);
+    expect((await put({ ...SCRADA, version: 2 })).status).toBe(200);
+    expect([await readAt(), await reminded()]).toEqual([null, [0, 0]]);
+    // The test environment holds no real invoices.
+    await daysAgo(9);
+    expect(await reminded()).toEqual([0, 0]);
   });
 });

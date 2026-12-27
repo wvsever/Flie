@@ -9,7 +9,7 @@ The office opens a supplier's invoice file on **Supplier invoices** and records 
 ## Decision
 
 - **Another way for the file to arrive, the same steps after it.** A document opened from the provider goes into the same form, with the same advice. Nothing is recorded until a person saves, and no project is linked by itself.
-- **Asked for, not collected.** Flie asks the provider when somebody presses the button. No schedule, no count on the Overview.
+- **Asked for, not collected.** Flie asks the provider when somebody presses the button. No schedule, no count on the Overview. Since 27 December 2026 the Overview does say when nobody looked for a week ([amendment](#amendment-27-december-2026-a-reminder-to-look)).
 - **Passed on, not stored.** The server hands the document to the browser and keeps no copy, so Flie is still not the archive of received invoices.
 - **Offered until dealt with.** The server remembers only the provider's reference of what was recorded or set aside (`e_invoice_receipts`, migration 0248). A record that is removed as a mistake brings its document back.
 - **Twice delivered, once booked.** The rule of ADR 0080 refuses the second one, which the office can set aside. Setting aside tells the supplier nothing.
@@ -34,3 +34,12 @@ An AI reading; no lawyer checked it. The Dutch and French texts need a native sp
 ## Amendment, 26 December 2026
 
 Real providers can now be connected by the company's administrator: [ADR 0205](0205-every-peppol-provider.md). It also says what a very large document does, and that Flie marks documents that were dealt with as read at the provider.
+
+## Amendment, 27 December 2026: a reminder to look
+
+Accepted by the agent. An invoice that waits unseen can pass its due day, and nothing told the office to look. Seven days after an administrator last saw the list, the Overview says that nobody has looked for a week, with a link to **Supplier invoices**, and the weekly office e-mail ([ADR 0137](0137-office-registers.md)) counts it, where the company turned that on.
+
+- **Flie still does not ask by itself.** It only knows when somebody last looked, not whether anything waits, and the words say no more than that. A nightly question to the provider would need its keys in the nightly run and could mark documents as seen there.
+- **Only an answer counts as looking.** When the provider does not answer, the reminder stays.
+- **It starts after the first look.** Not every provider's inbox can be read from Flie, so a connection nobody has read yet brings no reminder. Another provider, account or environment starts again; new keys do not. A test environment brings none.
+- **One day, no name.** The connection keeps the moment of the last look (migration 0297, `inbox_read_at`), not who looked. It goes when the provider is disconnected. The reminder needs no extra database call at night.
