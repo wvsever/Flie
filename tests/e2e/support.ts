@@ -62,8 +62,13 @@ export async function signInAs(page: Page, name: RegExp): Promise<void> {
  * took under 0.9 s, one in ten over 3.4 s, the slowest 4.2 s, close to the 5 s every other
  * expectation keeps; other checks on the same machine pushed it past that. Later screens reuse
  * what this one loaded, so only this wait gets the longer limit.
+ *
+ * Where a test allows the service worker, this wait also covers saving the whole app, about 300
+ * files: on localhost Angular's worker takes over the page and answers nothing before that is done
+ * (elsewhere it saves in the background). With 300 ms per file no first screen came within 20 s,
+ * and on a slow spell of a CI runner four tests in a row ran out of 20 s.
  */
-export const FIRST_SCREEN_TIMEOUT_MS = 20_000;
+export const FIRST_SCREEN_TIMEOUT_MS = 40_000;
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 /** axe-core as @axe-core/playwright ships it, so both always run the same version. */
