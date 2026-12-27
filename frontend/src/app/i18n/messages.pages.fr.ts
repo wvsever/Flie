@@ -2469,6 +2469,13 @@ export const pagesFr: PageMessages = {
     'Travaux simultanés : la classe {held} permet {max} hors TVA. Les valeurs de contrat enregistrées de vos projets actifs totalisent {total} ({count} comptés).',
   'publicChain.together.withoutValue': 'Projets actifs sans valeur enregistrée : {count}.',
   'publicChain.together.over': 'C’est au-dessus de la limite.',
+  'publicChain.exemption': 'Demander une dérogation',
+  'publicChain.exemption.class':
+    'Sans la classe nécessaire, une dérogation n’est possible que dans trois cas : la concurrence est insuffisante (toujours le cas si moins de six entreprises ont l’agréation nécessaire), une entreprise artisanale doit conserver ou restaurer du patrimoine, ou aucun entrepreneur ayant la bonne agréation n’a remis d’offre régulière, à cause de prix inacceptables ou d’infractions aux règles de concurrence normale.',
+  'publicChain.exemption.total':
+    'Si vous dépassez la limite des travaux simultanés, une dérogation est possible quand c’est ce marché qui vous la fait dépasser.',
+  'publicChain.exemption.how':
+    'Joignez la demande à votre offre ; plus tard, ce n’est plus possible. L’autorité la transmet à la commission d’agréation, qui donne un avis. Un ministre ou un gouvernement décide ensuite, ou le gouverneur de province pour les travaux d’une province, d’une commune, d’un polder ou d’un organisme semblable subventionnés à moins de 25 %. Lecture par une IA de la loi du 20 mars 1991, art. 21, et de l’arrêté royal du 26 septembre 1991, art. 17 ; aucun juriste ne l’a vérifiée.',
   'publicChain.together.note':
     'La limite couvre tous vos travaux en cours lors de l’attribution du marché, publics et privés, aussi à l’étranger. Flie ne sait pas où en est chaque projet : c’est donc une somme approximative (arrêté royal du 26 septembre 1991, art. 3, § 3).',
   'publicChain.tooDeep':
@@ -12076,6 +12083,7 @@ export const pagesFr: PageMessages = {
   'costList.invoiced': 'Facturé au client, moins les notes de crédit',
   'costList.unlinked': 'Factures de fournisseurs sans projet, donc absentes ici : {count}.',
   'costList.openInvoices': 'Ouvrir les factures de fournisseurs',
+  'costList.download': 'Télécharger comme fichier de tableur (CSV)',
   'costList.none': 'Il n’y a aucun projet actif.',
   'costs.title': 'Estimation et coûts',
   'costs.back': 'Retour aux chantiers',

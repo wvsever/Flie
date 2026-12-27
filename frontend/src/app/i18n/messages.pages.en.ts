@@ -2398,6 +2398,13 @@ export const pagesEn = {
     'Works at the same time: class {held} allows {max} without VAT. The recorded contract values of your active projects add up to {total} ({count} counted).',
   'publicChain.together.withoutValue': 'Active projects without a recorded value: {count}.',
   'publicChain.together.over': 'That is above the limit.',
+  'publicChain.exemption': 'Asking for an exemption',
+  'publicChain.exemption.class':
+    'Without the class needed, an exemption is possible only in three cases: there is too little competition (always so when fewer than six companies have the recognition needed), protected heritage has to be kept or restored by a craft business, or no contractor with the right recognition made a regular tender because of unacceptable prices or breaches of the rules on normal competition.',
+  'publicChain.exemption.total':
+    'Going above the limit for works at the same time, an exemption is possible when it is this contract that takes you over it.',
+  'publicChain.exemption.how':
+    'Add the request to your tender; you can’t ask for it later. The authority passes it on to the recognition commission, which gives advice. A minister or government then decides, or the provincial governor for works of a province, municipality, polder or similar body that get less than 25% in subsidies. An AI reading of the Act of 20 March 1991, art. 21, and the royal decree of 26 September 1991, art. 17; no lawyer checked it.',
   'publicChain.together.note':
     'The limit covers all your works in progress when the contract is awarded, public and private, also abroad. Flie doesn’t know how far each project is, so this is a rough sum (royal decree of 26 September 1991, art. 3, § 3).',
   'publicChain.tooDeep':
@@ -11759,6 +11766,7 @@ export const pagesEn = {
   'costList.invoiced': 'Invoiced to the customer, less credit notes',
   'costList.unlinked': 'Supplier invoices linked to no project, so missing here: {count}.',
   'costList.openInvoices': 'Open supplier invoices',
+  'costList.download': 'Download as a spreadsheet file (CSV)',
   'costList.none': 'There is no active project.',
   'costs.title': 'Estimate and cost',
   'costs.back': 'Back to the sites',

@@ -45,6 +45,8 @@ test('a public contract shows the class it needs and clears when it is recorded'
   const recognition = row.getByRole('region', { name: 'Recognition and subcontractors' });
   await expect(recognition).toContainText('Class 3 or higher needed');
   await expect(recognition).toContainText('recorded: class 2. That is not enough.');
+  await recognition.getByText('Asking for an exemption').click();
+  await expect(recognition.getByText('Add the request to your tender')).toBeVisible();
   await expectNoAxeViolations(page);
 
   await record('3');
@@ -52,6 +54,8 @@ test('a public contract shows the class it needs and clears when it is recorded'
   await row.getByText('Public works contract', { exact: true }).click();
   await expect(recognition).toContainText('recorded: class 3.');
   await expect(recognition).not.toContainText('not enough');
+  // This database fills up with test projects, so the limit for works may still show an exemption.
+  await expect(recognition).not.toContainText('fewer than six companies');
 });
 
 test('the Overview names a recognition that ended', async ({ page }) => {

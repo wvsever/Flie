@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { settle } from '../testing/settle';
-import ProjectCostListPage, { type ProjectCostList } from './project-cost-list';
+import ProjectCostListPage, { projectCostCsv, type ProjectCostList } from './project-cost-list';
 
 // BC10, ADR 0191: all active projects beside each other; synthetic amounts.
 const row = (projectId: string, estimatedCents: number | null, recordedCents: number) => ({
@@ -28,7 +28,11 @@ describe('ProjectCostListPage (BC10)', () => {
     http.expectOne('/api/v1/project-costs').flush(page);
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
-    return { text: root.textContent, cards: [...root.querySelectorAll('section')] };
+    return {
+      text: root.textContent,
+      cards: [...root.querySelectorAll('section')],
+      button: root.querySelector('button'),
+    };
   }
 
   it('puts the project furthest above its estimate first and links to each', async () => {
@@ -61,8 +65,49 @@ describe('ProjectCostListPage (BC10)', () => {
     expect(text).toContain('linked to no project, so missing here: 3');
   });
 
+  it('writes the rows to a file, with an unknown estimate left empty', () => {
+    const csv = projectCostCsv([
+      { ...row('b', 100_000, 110_050), invoicedCents: -50 },
+      { ...row('a', null, 150_000), projectLabel: '=Roof "A"', withoutCost: 2 },
+    ]);
+    expect(csv.split('\r\n')).toEqual([
+      '"project","acceptedExclVat","invoicedExclVat","estimatedExclVatWithoutLabour","linesWithoutCostPrice","recordedCost","aboveEstimate","currency","projectId"',
+      '"Project b (synthetic)","5000","-0.5","1000","0","1100.5","100.5","EUR","b"',
+      `"'=Roof ""A""","5000","1200","","2","1500","","EUR","a"`,
+      '',
+    ]);
+  });
+
+  it('downloads the list in the order of the page', async () => {
+    const { button } = await open({
+      projects: [row('a', 200_000, 150_000), row('b', 100_000, 110_000)],
+      unlinkedInvoices: 0,
+    });
+    let file: Blob | undefined;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
+      file = blob as Blob;
+      return 'blob:x';
+    });
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    let name = '';
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      name = this.download;
+    });
+    button?.click();
+    expect(name).toMatch(/^flie-project-costs-\d{4}-\d{2}-\d{2}\.csv$/);
+    const lines = (await file?.text())?.split('\r\n') ?? [];
+    expect(lines.slice(1, 3).map((line) => line.slice(0, 10))).toEqual([
+      '"Project b',
+      '"Project a',
+    ]);
+    vi.restoreAllMocks();
+  });
+
   it('says when there is no active project', async () => {
-    const { text } = await open({ projects: [], unlinkedInvoices: 0 });
+    const { text, button } = await open({ projects: [], unlinkedInvoices: 0 });
     expect(text).toContain('There is no active project');
+    expect(button).toBeNull();
   });
 });

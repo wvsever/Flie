@@ -27,6 +27,13 @@ BC10 asks for the difference between the estimate and the cost of a job. Flie ho
 
 Evidence: [EV-7a941836-841e-4110-bb6c-f78824215fba](../evidence/ev-7a941836-841e-4110-bb6c-f78824215fba.md).
 
+## Amendment, 27 December 2026: the list as a file
+
+- **Download as a spreadsheet file** makes a CSV of the same list and order on the device; the server gets no new request and nothing is stored.
+- An unknown estimate stays an empty cell, never 0. The file holds no subtraction of price and cost, for the reason above.
+
+Evidence: [EV-c81c234b-36e0-4e63-a65a-a1a697a1d120](../evidence/ev-c81c234b-36e0-4e63-a65a-a1a697a1d120.md).
+
 Evidence for the page per project: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
 
 ## Alternatives considered
