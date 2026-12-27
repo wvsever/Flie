@@ -138,6 +138,7 @@ describe('company choices', () => {
       siteAccidentEntry: false,
       siteDamageEntry: false,
       recoveryYearJuly: false,
+      quotationValidDays: 0,
     });
   });
 
@@ -157,6 +158,19 @@ describe('company choices', () => {
     expect(changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, pollutionLog: true })).toEqual([
       'pollutionLog',
     ]);
+  });
+
+  it('fills in no last day of a price until chosen, and at most a year (ADR 0134)', () => {
+    const { quotationValidDays, ...older } = DEFAULT_CHOICES;
+    expect(quotationValidDays).toBe(0);
+    const on = { ...DEFAULT_CHOICES, quotationValidDays: 30 };
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const days of [-1, 366, 1.5, null, '30'])
+      expect(readChoiceValues({ ...DEFAULT_CHOICES, quotationValidDays: days })).toEqual({
+        ok: false,
+        field: 'quotationValidDays',
+      });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['quotationValidDays']);
   });
 
   it('keeps the checklist, events on site and the April recovery year until chosen (ADRs 0167 and 0168)', () => {

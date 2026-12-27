@@ -12047,6 +12047,10 @@ export const pagesEn = {
   'choices.outside.years': 'Years to keep a closed one',
   'choices.outside.yearsHint':
     '1 to 10 years after it was closed. Then Flie deletes it, also while this is off. Every one also has a Remove button.',
+  'choices.quotationValidDays.title': 'How long a price in a quotation holds',
+  'choices.quotationValidDays.question': 'Days the price holds after you send a quotation',
+  'choices.quotationValidDays.hint':
+    'Flie fills in the last day when you send it, and the customer’s copy shows it. You can still change it per quotation. 0 (the default) fills in nothing.',
   'choices.companySize.title': 'Size of your company',
   'choices.companySize.question': 'How large is your company for public contracts?',
   'choices.companySize.none': 'Not chosen',

@@ -401,6 +401,11 @@ export interface CompanyChoiceValues {
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
    */
   readonly recoveryYearJuly: boolean;
+  /**
+   * Days a price holds after a quotation is sent, filled in as its last day (BC69, ADR 0134
+   * amendment). 0, the default, fills in nothing.
+   */
+  readonly quotationValidDays: number;
 }
 
 /** Under ten, fifty and two hundred and fifty people, each with its ceilings; else none of them. */
@@ -465,6 +470,8 @@ export const SICK_PAY_LIST_YEARS = [1, 10] as const;
 /** The range an administrator can choose from. */
 export const SITE_PHOTO_YEARS = [1, 30] as const;
 
+/** The range an administrator can choose from; 0 fills in no last day. */
+export const QUOTATION_VALID_DAYS = [0, 365] as const;
 /** The range an administrator can choose from. */
 export const VEHICLE_LETTER_DAYS = [30, 365] as const;
 /** The range an administrator can choose from. */
@@ -538,7 +545,8 @@ export type ChoiceCard =
   | 'apprenticeSiteNotes'
   | 'siteAccidentEntry'
   | 'siteDamageEntry'
-  | 'recoveryYear';
+  | 'recoveryYear'
+  | 'quotationValidDays';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -605,6 +613,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'siteAccidentEntry',
   'siteDamageEntry',
   'recoveryYear',
+  'quotationValidDays',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -743,6 +752,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   siteAccidentEntry: false,
   siteDamageEntry: false,
   recoveryYearJuly: false,
+  quotationValidDays: 0,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -813,6 +823,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     siteAccidentEntry: null,
     siteDamageEntry: null,
     recoveryYear: null,
+    quotationValidDays: null,
   },
   version: 0,
 };
@@ -886,6 +897,7 @@ type Added = Pick<
   | 'siteAccidentEntry'
   | 'siteDamageEntry'
   | 'recoveryYearJuly'
+  | 'quotationValidDays'
 >;
 
 /** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159), with the site's logs (ADRs 0150 to 0152); one a body leaves out keeps its current value. */
@@ -998,6 +1010,14 @@ function readAddedChoices(
   if (typeof siteDamageEntry !== 'boolean') return { field: 'siteDamageEntry' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
+  const quotationValidDays = sent('quotationValidDays');
+  if (
+    typeof quotationValidDays !== 'number' ||
+    !Number.isInteger(quotationValidDays) ||
+    quotationValidDays < QUOTATION_VALID_DAYS[0] ||
+    quotationValidDays > QUOTATION_VALID_DAYS[1]
+  )
+    return { field: 'quotationValidDays' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -1042,6 +1062,7 @@ function readAddedChoices(
       siteAccidentEntry,
       siteDamageEntry,
       recoveryYearJuly,
+      quotationValidDays,
     },
   };
 }
@@ -1450,6 +1471,7 @@ export function changedCards(
   if (differs('siteAccidentEntry')) changed.push('siteAccidentEntry');
   if (differs('siteDamageEntry')) changed.push('siteDamageEntry');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
+  if (differs('quotationValidDays')) changed.push('quotationValidDays');
   return changed;
 }
 
