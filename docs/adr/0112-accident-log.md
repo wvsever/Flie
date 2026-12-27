@@ -40,3 +40,7 @@ Accepted by the agent within [BC8](../belgian-construction/bc8.md); no migration
 - **It decides nothing.** It points to the prevention service to confirm the outcome, and blocks nothing.
 
 Still not built: entry by a foreman, the link with an absence, and a fitness status. This is an AI reading; no lawyer checked it.
+
+## Amendment, 26 December 2026: entered from the site
+
+A company can let a supervisor add an accident at their own site. Reading, changing and deciding stay with administrators ([ADR 0200](0200-entered-from-the-site.md)).

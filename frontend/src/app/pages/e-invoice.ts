@@ -7,6 +7,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { InvoiceDetail } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
@@ -37,7 +38,7 @@ import type { PublicContract } from './public-contract-rules';
  */
 @Component({
   selector: 'flie-e-invoice',
-  imports: [EInvoiceSend],
+  imports: [EInvoiceSend, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="e-invoice-heading">
@@ -47,6 +48,9 @@ import type { PublicContract } from './public-contract-rules';
       } @else {
         <p class="small">
           {{ i18n.t(connected() ? 'eInvoice.introSend' : 'eInvoice.intro') }}
+          @if (!connected()) {
+            <a routerLink="/settings/peppol">{{ i18n.t('eInvoice.connect') }}</a>
+          }
         </p>
         @if (needsReference()) {
           <div class="field">

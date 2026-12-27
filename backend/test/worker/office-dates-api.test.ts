@@ -6,8 +6,17 @@ import { addDays } from '../../src/domain/timesheets';
 import { D1CompanyChoicesStore } from '../../src/worker/adapters/d1-company-choices-store';
 import { D1InspectionVisitStore } from '../../src/worker/adapters/d1-inspection-visit-store';
 import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
+import { D1PaymentHoldStore } from '../../src/worker/adapters/d1-payment-hold-store';
 import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import { webRandom } from '../../src/worker/tokens';
+import {
+  DEVICES,
+  isDue,
+  noticeGroups,
+  type InstallerNotices,
+} from '../../../frontend/src/app/pages/installer-notices-rules';
+import { INSTALLER_NOTICES_DUE } from '../../src/worker/adapters/installer-notices-due';
+import { workerRequestStore } from '../../src/worker/adapters/d1-sealed-record-store';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // ADR 0171, amendment: hazardous products and trainings (BC49) on the Overview and in the weekly
@@ -267,6 +276,7 @@ describe('the weekly office e-mail', () => {
   async function mail(secret: string | undefined, at?: string): Promise<string> {
     const unread = () => Promise.reject(new Error('read without a draft'));
     let text = '';
+    const sealer = await recordSealer(secret === undefined ? {} : { OFFICIAL_ID_KEY: secret });
     const run = await sendOfficeMail({
       choices: new D1CompanyChoicesStore(env.DB),
       paperworkSources: {
@@ -276,10 +286,9 @@ describe('the weekly office e-mail', () => {
       },
       log: new D1OfficeMailLog(
         env.DB,
-        new D1InspectionVisitStore(
-          env.DB,
-          await recordSealer(secret === undefined ? {} : { OFFICIAL_ID_KEY: secret }),
-        ),
+        new D1InspectionVisitStore(env.DB, sealer),
+        new D1PaymentHoldStore(env.DB, sealer),
+        workerRequestStore(env.DB, () => Promise.resolve(sealer)),
       ),
       mail: {
         provider: 'mock',
@@ -306,6 +315,309 @@ describe('the weekly office e-mail', () => {
       reference: 'SYNTH-VISIT',
       lines: [{ id: crypto.randomUUID(), kind: 'papers', text: 'Synthetic proofs', dueOn }],
     });
+
+  it('counts claims still to answer, without whose debt, with the right key only (BC82)', async () => {
+    await choose({ officeMail: true, paymentHolds: true });
+    const claim = (over: Record<string, unknown>) =>
+      made('POST', '/payment-holds', {
+        id: crypto.randomUUID(),
+        partyName: 'Synthetic Roofing',
+        companyNumber: '0876543270',
+        claimantKind: 'tax',
+        claimant: 'Synthetic Tax Office',
+        reference: 'SYNTH-CLAIM-1',
+        receivedOn: addDays(today, -3),
+        kind: 'hold',
+        amountCents: 420_000,
+        declaredOn: null,
+        closedOn: null,
+        ...over,
+      });
+    // Declared, closed, or with rules of its own: nothing to send.
+    await claim({ declaredOn: today });
+    await claim({ closedOn: today });
+    await claim({ kind: 'other' });
+    expect(await mail(key(1))).toBe('nothing-due');
+    await claim({});
+    await claim({ receivedOn: addDays(today, -40) });
+    const text = await mail(key(1));
+    expect(text).toContain('Claims on what the company owes, with a declaration still to send: 2');
+    expect(text).not.toMatch(/Synthetic|SYNTH|4[.,]?200/);
+    expect(await mail(key(9))).toBe('nothing-due');
+    expect(await mail(undefined)).toBe('nothing-due');
+    await choose({ paymentHolds: false });
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts maintenance near its last day, without the customer, while it is followed (BC57)', async () => {
+    await choose({ officeMail: true, maintenanceRegister: true });
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    const appliance = async (worksiteId: string, visits: Record<string, unknown>[]) => {
+      const id = crypto.randomUUID();
+      await made('POST', '/maintained-appliances', {
+        id,
+        worksiteId,
+        kind: 'boiler',
+        label: 'Synthetic boiler',
+        fuel: 'solid',
+      });
+      for (const visit of visits)
+        await made('POST', `/maintained-appliances/${id}/visits`, {
+          id: crypto.randomUUID(),
+          kind: 'full-service',
+          reference: 'SYNTH-CERT',
+          ...visit,
+        });
+    };
+    // Unknown days don't count: no visit yet, and a site without a region.
+    await appliance(HARBOUR, []);
+    await appliance(YARD, [{ doneOn: addDays(today, -400) }]);
+    expect(await mail(key(1))).toBe('nothing-due');
+    // The next service passed, and the report on the last one was never noted.
+    await appliance(HARBOUR, [{ doneOn: addDays(today, -400) }]);
+    // Only the report: the next service is almost a year away.
+    await appliance(HARBOUR, [{ doneOn: today }]);
+    const text = await mail(undefined);
+    expect(text).toContain('Maintenance, leak checks and reports for appliances at customers: 3');
+    expect(text).not.toMatch(/Synthetic|SYNTH|Harbour/);
+    await choose({ maintenanceRegister: false });
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts starters’ category dates and sites that need more toilets, without a name (BC35, BC80)', async () => {
+    await choose({ officeMail: true });
+    const [an = '', bo = ''] = workers;
+    const category = (workerId: string, value: string, startsOn: string) =>
+      env.DB.prepare(
+        'INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?1, ?2, ?3, ?4, ?4)',
+      ).bind(crypto.randomUUID(), workerId, value, startsOn);
+    const planned = (workerId: string, day: string) =>
+      env.DB.prepare(
+        `INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+         VALUES (?1, ?2, ?3, ?4, '07:00', '15:00', ?5, ?4)`,
+      ).bind(crypto.randomUUID(), workerId, HARBOUR, day, DEMO.admin);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM shifts'),
+      // Assessed within nine months: that day is near. The other was hired long ago.
+      category(an, 'I', addDays(today, -260)),
+      category(bo, 'I', addDays(today, -900)),
+      env.DB.prepare(
+        `INSERT INTO site_facilities (worksite_id, other_workers, created_at, updated_at)
+         VALUES (?1, 14, ?2, ?2)`,
+      ).bind(HARBOUR, new Date().toISOString()),
+      planned(an, today),
+      planned(an, addDays(today, 3)),
+      planned(bo, addDays(today, 3)),
+    ]);
+    const text = await mail(undefined);
+    expect(text).toContain('Wage category dates of workers who may be starting out: 1');
+    expect(text).toContain('Sites where the plan soon asks for more toilets or urinals: 1');
+    expect(text).toContain('2 office dates to look at');
+    expect(text).not.toMatch(/Harbour|demo/);
+    // Assessed since, and the second person planned no longer.
+    await env.DB.batch([
+      category(an, 'II', addDays(today, -1)),
+      env.DB.prepare('DELETE FROM shifts WHERE worker_id = ?').bind(bo),
+    ]);
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
+  it('counts what waits after handover, without a customer or project (BC64, BC65, BC68, BC76)', async () => {
+    await choose({ officeMail: true, afterSales: true, maintenanceRegister: true });
+    await made('PUT', `/projects/${PROJECT}/acceptance`, {
+      version: 0,
+      contractOn: null,
+      singleAcceptance: false,
+      provisionalOn: addDays(today, -300),
+      finalOn: null,
+      reserved: null,
+      reservations: null,
+      guaranteeEndsOn: addDays(today, 60),
+    });
+    const repair = (nextBy: string | null, over: Record<string, unknown> = {}) =>
+      made('POST', '/after-sales', {
+        id: crypto.randomUUID(),
+        worksiteId: HARBOUR,
+        reportedOn: addDays(today, -5),
+        description: 'Synthetic leak',
+        basis: 'undecided',
+        state: 'new',
+        nextBy,
+        ...over,
+      });
+    await repair(addDays(today, -1));
+    await repair(today);
+    await repair(null);
+    // A Breyne deposit whose first half can be asked back, and money without anything to do.
+    const held = crypto.randomUUID();
+    const amount = (id: string, rule: string) =>
+      made('POST', '/held-amounts', {
+        id,
+        projectId: PROJECT,
+        side: 'ours',
+        party: 'Synthetic buyer',
+        form: 'deposit',
+        amountCents: 777_700,
+        rule,
+      });
+    await amount(held, 'breyne');
+    await amount(crypto.randomUUID(), 'contract');
+    // Renews within 45 days, and its yearly visit was never planned.
+    const contract = (endsOn: string) =>
+      made('POST', '/maintenance-contracts', {
+        id: crypto.randomUUID(),
+        worksiteId: HARBOUR,
+        label: 'Synthetic boiler care',
+        customerKind: 'business',
+        startsOn: addDays(today, -340),
+        endsOn,
+        renewalMonths: 12,
+        visitMonths: 12,
+      });
+    await contract(addDays(today, 30));
+    const text = await mail(undefined);
+    for (const line of [
+      'Contract guarantees and warranties that end soon: 1',
+      'Complaints and repairs with a step overdue: 1',
+      'Amounts held back that need attention: 1',
+      'Maintenance contracts that renew soon or need a visit planned: 2',
+      '5 office dates to look at',
+    ])
+      expect(text).toContain(line);
+    expect(text).not.toMatch(/Synthetic|Harbour|777/);
+    // Asked back: nothing to do until the buyer is late.
+    await made('POST', `/held-amounts/${held}/releases`, {
+      id: crypto.randomUUID(),
+      part: 'provisional',
+      amountCents: 388_850,
+      askedOn: today,
+      releasedOn: null,
+    });
+    await choose({ afterSales: false, maintenanceRegister: false });
+    expect(await mail(undefined)).toContain('1 office dates to look at');
+  });
+
+  it('counts installed devices to notify as the Overview does (BC56)', async () => {
+    const order = async (site: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await made('POST', `/worksites/${site}/work-orders`, {
+        id,
+        title: 'Solar roof (demo)',
+        plannedOn: today,
+      });
+      return id;
+    };
+    const orders: Readonly<Record<string, string>> = {
+      [HARBOUR]: await order(HARBOUR),
+      [YARD]: await order(YARD),
+    };
+    const days = [null, '2026-06-30', '2026-09-30', '2026-10-01', '2026-10-31', '2026-11-30'];
+    const at = new Date().toISOString();
+    const states = [
+      [null, 0],
+      ['2026-12-01', 0],
+      ['2026-12-01', 1],
+    ] as const;
+    // Every kind of device, day and state on the first site, and nothing told on the second.
+    await env.DB.batch(
+      [HARBOUR, YARD].flatMap((site) =>
+        DEVICES.flatMap((device) =>
+          days.flatMap((day) =>
+            (site === HARBOUR ? states : states.slice(0, 1)).map(([sentOn, changed]) =>
+              env.DB.prepare(
+                `INSERT INTO installed_devices (id, work_order_id, device, installed_on, sent_on,
+                   changed_after_sent, version, updated_by, created_at, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1, ?7, ?8, ?8)`,
+              ).bind(
+                crypto.randomUUID(),
+                orders[site],
+                device,
+                day,
+                sentOn,
+                changed,
+                DEMO.admin,
+                at,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await choose({ officeMail: true, installerNotices: true });
+    const place = (region: string | null, country: string) =>
+      env.DB.prepare('UPDATE worksites SET region = ?, country = ? WHERE id = ?')
+        .bind(region, country, HARBOUR)
+        .run();
+    const seen = new Set<number>();
+    for (const [region, country] of [
+      ['flanders', 'BE'],
+      ['brussels', 'BE'],
+      ['wallonia', 'BE'],
+      [null, 'BE'],
+      ['flanders', 'NL'],
+    ] as const) {
+      await place(region, country);
+      const { devices } = await json<InstallerNotices>(
+        await call('/api/v1/installer-notices', { cookie: admin }),
+      );
+      expect(devices).toHaveLength(DEVICES.length * days.length * 4);
+      for (const day of ['2026-10-01', '2026-11-30', '2026-12-31', '2027-01-01']) {
+        const shown = noticeGroups(devices, day)
+          .filter(isDue)
+          .reduce((sum, group) => sum + group.open, 0);
+        const row = await env.DB.prepare(`SELECT ${INSTALLER_NOTICES_DUE} AS due`)
+          .bind(day)
+          .first<{ due: number }>();
+        expect(row?.due, `${String(region)} ${country} ${day}`).toBe(shown);
+        seen.add(shown);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(3);
+    await place('brussels', 'BE');
+    const text = await mail(undefined);
+    expect(text).toContain('Installed devices to notify to the grid operator or energy agency: ');
+    expect(text).not.toMatch(/Solar roof|Harbour/);
+    await choose({ installerNotices: false });
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
+  it('counts written requests still to answer with the right key, never who asked (BC91)', async () => {
+    await choose({ officeMail: true, workerRequests: true, sickPayList: true });
+    const request = (over: Record<string, unknown> = {}) =>
+      made('POST', '/worker-requests', {
+        id: crypto.randomUUID(),
+        workerId: workers[0],
+        kind: 'time-credit',
+        madeOn: addDays(today, -10),
+        size: null,
+        answeredOn: null,
+        ...over,
+      });
+    await request();
+    await request({ kind: 'predictable-work' });
+    await request({ madeOn: addDays(today, -40), answeredOn: today });
+    await request({ kind: 'dismissal-reasons', alreadyGiven: true });
+    // Health data stays on the Overview: a certificate to send is not counted here.
+    await made('POST', '/sick-pay-claims', {
+      id: crypto.randomUUID(),
+      workerId: workers[1],
+      firstDay: addDays(today, -5),
+      kind: 'certificate',
+      sentOn: null,
+      confirmedOn: null,
+      outcome: null,
+      outcomeOn: null,
+    });
+    const text = await mail(key(1));
+    expect(text).toContain('Written requests from workers still to answer: 2');
+    expect(text).toContain('2 office dates to look at');
+    expect(await mail(undefined)).toBe('nothing-due');
+    expect(await mail(key(2))).toBe('nothing-due');
+    await choose({ workerRequests: false });
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
 
   it('counts visits only with the right key and while the choice is on', async () => {
     await choose({ officeMail: true, inspectionVisits: true });
@@ -337,6 +649,96 @@ describe('the weekly office e-mail', () => {
     expect(await mail(undefined, '2027-03-15T08:00:00Z')).not.toContain(line);
     await choose({ pumpingLog: false });
     expect(await mail(undefined, '2027-03-14T08:00:00Z')).not.toContain(line);
+  });
+
+  it('counts what the Overview counts about money, and names nobody (BC14, BC66, BC69, BC70, BC77)', async () => {
+    await choose({ officeMail: true, customerPayments: true, bankruptcyFiles: true });
+    const at = `${addDays(today, -40)}T09:00:00.000Z`;
+    const invoice = (id: string, issuedOn: string, sequence: number) =>
+      env.DB.prepare(
+        `INSERT INTO invoices (id, kind, project_id, bill_to_name, state, number_year,
+           number_sequence, number, issued_on, due_on, net_cents, tax_cents, gross_cents,
+           seller_name, seller_address, created_by, created_at, updated_at)
+         VALUES (?1, 'invoice', ?2, 'Customer Example (synthetic)', 'issued', 2026, ?3, ?4, ?5,
+           ?6, 100000, 0, 100000, 'Company Example (synthetic)', '', ?7, ?8, ?8)`,
+      ).bind(
+        id,
+        PROJECT,
+        sequence,
+        `SYNTH-${String(sequence)}`,
+        issuedOn,
+        addDays(today, -1),
+        DEMO.admin,
+        at,
+      );
+    const [quotation, revision] = [crypto.randomUUID(), crypto.randomUUID()];
+    await env.DB.batch([
+      invoice(crypto.randomUUID(), addDays(today, -40), 1),
+      // Older than the company follows payments.
+      invoice(crypto.randomUUID(), '2001-01-01', 2),
+      env.DB.prepare(
+        'INSERT INTO quotations (id, project_id, created_by, created_at) VALUES (?, ?, ?, ?)',
+      ).bind(quotation, PROJECT, DEMO.admin, at),
+      env.DB.prepare(
+        `INSERT INTO quotation_revisions (id, quotation_id, number, title, state, net_cents,
+           tax_cents, gross_cents, created_by, created_at, updated_at, sent_at)
+         VALUES (?1, ?2, 1, 'Roof (synthetic)', 'in-review', 1000, 210, 1210, ?3, ?4, ?4, ?4)`,
+      ).bind(revision, quotation, DEMO.admin, at),
+      env.DB.prepare(
+        `INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents,
+           category, state, decided_by, decided_at, created_at, submitted_at)
+         VALUES (?1, ?2, ?3, ?4, 1250, 'parking', 'approved', ?5, ?6, ?6, ?6)`,
+      ).bind(crypto.randomUUID(), DEMO.employee, HARBOUR, addDays(today, -41), DEMO.admin, at),
+    ]);
+    await made('PUT', `/quotation-revisions/${revision}/follow-up`, {
+      validUntil: null,
+      askAgainOn: today,
+      lostReason: null,
+      version: 0,
+    });
+    for (const [number, days] of [
+      ['SYNTH-S1', 7],
+      ['SYNTH-S2', 8],
+    ] as const)
+      await made('POST', '/supplier-invoices', {
+        id: crypto.randomUUID(),
+        kind: 'invoice',
+        companyNumber: '0876.543.270',
+        supplierName: 'Roofing Example (synthetic)',
+        number,
+        issuedOn: addDays(today, -5),
+        dueOn: addDays(today, days),
+        netCents: 100_000,
+        vatCents: 0,
+      });
+    await made('POST', '/bankruptcy-files', {
+      id: crypto.randomUUID(),
+      partyKind: 'customer',
+      partyName: 'Customer Example (synthetic)',
+      companyNumber: '0876.543.270',
+      judgmentOn: addDays(today, -10),
+      claimBy: addDays(today, 30),
+      court: null,
+      trustee: null,
+      enteredOn: null,
+      reference: null,
+      closedOn: null,
+      lines: [{ kind: 'work', invoiceId: null, description: 'Roof', amountCents: 1 }],
+    });
+    const text = await mail(key(1));
+    expect(text).toContain('5 office dates to look at');
+    for (const line of [
+      'Customer invoices past their due day: 1',
+      'Supplier invoices to pay within a week or overdue: 1',
+      'Quotations to ask the customer about: 1',
+      'Claims to enter in a bankruptcy: 1',
+      'Approved receipts to pay back: 1',
+    ])
+      expect(text).toContain(line);
+    expect(text).not.toMatch(/SYNTH|Example|1000|1250/);
+    // What the company switched off is not counted; the rest is.
+    await choose({ customerPayments: false, bankruptcyFiles: false });
+    expect(await mail(key(1))).toContain('3 office dates to look at');
   });
 
   it('counts tenders, letters, products and trainings, and names nobody', async () => {

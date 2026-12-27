@@ -88,6 +88,8 @@ export function exampleWeek(
         approvedAt: `${day(7)}T08:00:00.000Z`,
         dailyMs: worked,
         totalMs: worked.reduce((sum, ms) => sum + ms, 0),
+        supplements: [{ date: monday, supplement: 'trenches', caseNo: 0, minutes: 90 }],
+        travel: [{ date: monday, role: 'driver-staff', kilometres: 42.5 }],
       },
       {
         ...person(TWO, 'EXAMPLE Two'),

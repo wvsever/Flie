@@ -46,6 +46,12 @@ interface OfficeReminders {
   readonly publicLetters?: number;
   /** Absent in an answer from before it (BC81). */
   readonly publicAdvances?: number;
+  /** Absent in an answer from before it (BC37). */
+  readonly preventionDue?: number;
+  /** Absent in an answer from before it (BC30). */
+  readonly ownAgreements?: number;
+  /** Absent in an answer from before it (BC38). */
+  readonly inboxUnread?: number;
   /** Absent in an answer from before them (BC14, BC35). */
   readonly receiptsToRepay?: number;
   readonly starters?: number;
@@ -53,6 +59,8 @@ interface OfficeReminders {
   readonly wasteReceipts?: readonly SiteCount[];
   /** Absent in an answer from before it (BC52). */
   readonly wasteRegister?: readonly SiteCount[];
+  /** Absent in an answer from before it (BC19). */
+  readonly lateSnags?: readonly SiteCount[];
   readonly privacyRequests?: readonly { readonly receivedOn: string; readonly extended: boolean }[];
   readonly privacyIncidents?: readonly string[];
   readonly privacySettingsChanged?: boolean;
@@ -215,6 +223,8 @@ export class OfficeReminder implements OnInit {
       ...pollutionLines(this.i18n, found.pollution ?? []),
       ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
       ...counted('officeReminder.publicAdvances', found.publicAdvances ?? 0, '/sites'),
+      ...counted('officeReminder.prevention', found.preventionDue ?? 0, '/settings/prevention'),
+      ...counted('officeReminder.ownAgreements', found.ownAgreements ?? 0, '/settings/agreements'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
       ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(
@@ -222,6 +232,14 @@ export class OfficeReminder implements OnInit {
         found.supplierInvoicesDue,
         '/withholding-checks/supplier-invoices/to-pay',
       ),
+      ...((found.inboxUnread ?? 0) === 0
+        ? []
+        : [
+            {
+              link: '/withholding-checks/supplier-invoices',
+              text: this.i18n.t('officeReminder.inbox'),
+            },
+          ]),
       ...counted('officeReminder.repay', found.receiptsToRepay ?? 0, '/expense-receipts'),
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),
@@ -237,6 +255,7 @@ export class OfficeReminder implements OnInit {
       ...siteLines(this.i18n, 'review', found.assessmentsToReview ?? []),
       ...siteLines(this.i18n, 'receipts', found.wasteReceipts ?? []),
       ...siteLines(this.i18n, 'register', found.wasteRegister ?? []),
+      ...siteLines(this.i18n, 'snags', found.lateSnags ?? []),
     ];
   });
 

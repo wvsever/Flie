@@ -141,52 +141,61 @@ const text = (form: FormData, name: string): string => {
       <section class="card" aria-labelledby="invoices-seller-heading">
         <h2 id="invoices-seller-heading">{{ i18n.t('invoices.seller') }}</h2>
         <p class="small muted">{{ i18n.t('invoices.sellerHint') }}</p>
-        <form class="form" (submit)="saveSeller($event)">
-          <div class="field">
-            <label class="field-label" for="seller-name">{{ i18n.t('invoices.sellerName') }}</label>
-            <input
-              id="seller-name"
-              name="sellerName"
-              maxlength="120"
-              required
-              [value]="overview()?.settings?.sellerName ?? ''"
-            />
-          </div>
-          <div class="field">
-            <label class="field-label" for="seller-address">{{ i18n.t('invoices.address') }}</label>
-            <textarea
-              id="seller-address"
-              name="sellerAddress"
-              maxlength="300"
-              [value]="overview()?.settings?.sellerAddress ?? ''"
-            ></textarea>
-          </div>
-          <div class="field">
-            <label class="field-label" for="seller-vat">{{ i18n.t('invoices.sellerVat') }}</label>
-            <input
-              id="seller-vat"
-              name="sellerVatNumber"
-              maxlength="30"
-              autocomplete="off"
-              [value]="overview()?.settings?.sellerVatNumber ?? ''"
-            />
-          </div>
-          <div class="field">
-            <label class="field-label" for="seller-bank">{{ i18n.t('invoices.sellerBank') }}</label>
-            <input
-              id="seller-bank"
-              name="sellerBankAccount"
-              maxlength="40"
-              autocomplete="off"
-              [value]="overview()?.settings?.sellerBankAccount ?? ''"
-            />
-          </div>
-          <p>
-            <button type="submit" class="btn btn-secondary" [disabled]="busy()">
-              {{ i18n.t('invoices.saveSeller') }}
-            </button>
-          </p>
-        </form>
+        <!-- Only once the saved details are here: they would replace what somebody typed. -->
+        @if (overview() !== null) {
+          <form class="form" (submit)="saveSeller($event)">
+            <div class="field">
+              <label class="field-label" for="seller-name">{{
+                i18n.t('invoices.sellerName')
+              }}</label>
+              <input
+                id="seller-name"
+                name="sellerName"
+                maxlength="120"
+                required
+                [value]="overview()?.settings?.sellerName ?? ''"
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="seller-address">{{
+                i18n.t('invoices.address')
+              }}</label>
+              <textarea
+                id="seller-address"
+                name="sellerAddress"
+                maxlength="300"
+                [value]="overview()?.settings?.sellerAddress ?? ''"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="seller-vat">{{ i18n.t('invoices.sellerVat') }}</label>
+              <input
+                id="seller-vat"
+                name="sellerVatNumber"
+                maxlength="30"
+                autocomplete="off"
+                [value]="overview()?.settings?.sellerVatNumber ?? ''"
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="seller-bank">{{
+                i18n.t('invoices.sellerBank')
+              }}</label>
+              <input
+                id="seller-bank"
+                name="sellerBankAccount"
+                maxlength="40"
+                autocomplete="off"
+                [value]="overview()?.settings?.sellerBankAccount ?? ''"
+              />
+            </div>
+            <p>
+              <button type="submit" class="btn btn-secondary" [disabled]="busy()">
+                {{ i18n.t('invoices.saveSeller') }}
+              </button>
+            </p>
+          </form>
+        }
       </section>
 
       <flie-tax-codes [codes]="taxCodes()" (changed)="load()" />

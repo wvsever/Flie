@@ -17,6 +17,8 @@ import { formatEuro } from '../shared/expense-receipts';
 import { holdFocus } from '../shared/focus';
 import { amountText, receivedOf } from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
+import { InvoiceFileQuantities } from './invoice-file-quantities';
+import type { OrderTarget } from './invoice-file-quantities-rules';
 import { parseQuantity } from './materials';
 
 const ORDERS_PER_INVOICE = 20;
@@ -26,6 +28,11 @@ interface Chosen {
   readonly orderId: string;
   readonly quantities: readonly string[];
 }
+/** A quantity as a person would type it: "2,5". */
+const typed = (thousandths: number): string =>
+  new Intl.NumberFormat('en', { maximumFractionDigits: 3, useGrouping: false })
+    .format(thousandths / 1000)
+    .replace('.', ',');
 const NONE: Chosen = { orderId: '', quantities: [] };
 
 /**
@@ -36,7 +43,7 @@ const NONE: Chosen = { orderId: '', quantities: [] };
  */
 @Component({
   selector: 'flie-supplier-invoice-order',
-  imports: [RouterLink],
+  imports: [InvoiceFileQuantities, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -130,6 +137,11 @@ const NONE: Chosen = { orderId: '', quantities: [] };
                 </div>
               }
               @if (ready()) {
+                <flie-invoice-file-quantities
+                  [invoice]="view.invoice"
+                  [targets]="targets()"
+                  (filled)="fill($event)"
+                />
                 @if (canAdd()) {
                   <div>
                     <button
@@ -280,6 +292,16 @@ export default class SupplierInvoiceOrder implements OnInit {
   });
   /** Whether an order was chosen, so there is something to save. */
   protected readonly ready = computed(() => this.chosen().some((each) => each.orderId !== ''));
+  /** Every order line in the form, for the lines of an invoice file to count for. */
+  protected readonly targets = computed<readonly OrderTarget[]>(() =>
+    this.chosen().flatMap((each, at) =>
+      (this.orderOf(each)?.lines ?? []).map((line, index) => ({
+        key: this.lineId(at, index),
+        item: line.item,
+        unit: line.unit,
+      })),
+    ),
+  );
   protected readonly canAdd = computed(() => {
     const chosen = this.chosen();
     return (
@@ -313,14 +335,11 @@ export default class SupplierInvoiceOrder implements OnInit {
   private show(view: InvoiceMatch): void {
     this.view.set(view);
     this.reason.set('');
-    const number = new Intl.NumberFormat('en', { maximumFractionDigits: 3, useGrouping: false });
     const chosen = view.orders.map(({ order, lines }) => ({
       orderId: order.id,
       quantities: order.lines.map((_, index) => {
         const line = lines.find((each) => each.orderLine === index + 1);
-        return line === undefined
-          ? ''
-          : number.format(line.quantityThousandths / 1000).replace('.', ',');
+        return line === undefined ? '' : typed(line.quantityThousandths);
       }),
     }));
     this.chosen.set(chosen.length === 0 ? [NONE] : chosen);
@@ -455,6 +474,15 @@ export default class SupplierInvoiceOrder implements OnInit {
       quantities[index] = text;
       return { ...chosen, quantities };
     });
+  }
+
+  /** Shows the quantities of the invoice file; order lines it does not charge stay as they are. */
+  protected fill(found: ReadonlyMap<string, number>): void {
+    for (const [at, each] of this.chosen().entries())
+      for (const index of this.orderOf(each)?.lines.keys() ?? []) {
+        const quantity = found.get(this.lineId(at, index));
+        if (quantity !== undefined) this.setQuantity(at, index, typed(quantity));
+      }
   }
 
   private change(at: number, update: (chosen: Chosen) => Chosen): void {

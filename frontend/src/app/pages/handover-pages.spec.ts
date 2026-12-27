@@ -311,7 +311,7 @@ describe('MaintenanceContracts (BC76)', () => {
     await settle(fixture);
     button(root, 'Send by e-mail').click();
     await settle(fixture);
-    const text = root.querySelector<HTMLTextAreaElement>('#letter-text')?.value ?? '';
+    const text = root.querySelector<HTMLTextAreaElement>('[id$="-text"]')?.value ?? '';
     expect(text).toContain('It is then renewed by itself for');
     expect(text).toContain('and never more than two.');
     button(root, 'It renewed').click();

@@ -85,12 +85,20 @@ export const OFFICE_LINES = [
   'prevention-report',
 ] as const;
 export type OfficeLine = (typeof OFFICE_LINES)[number];
-export interface OfficeTask extends Stored {
-  readonly name: string;
+/** What comes back each year, on a day or without one. */
+interface Yearly {
   readonly dueMonth: number | null;
   readonly dueDay: number | null;
   readonly firstYear: number;
+  readonly lastYear?: number | null;
+}
+export interface OfficeTask extends Stored, Yearly {
+  readonly name: string;
   readonly lastYear: number | null;
+}
+/** The day the company chose for one of Flie's own lines. */
+export interface OfficeLineDay extends Stored, Yearly {
+  readonly line: OfficeLine;
 }
 export interface OfficeTick extends Stored {
   readonly year: number;
@@ -101,26 +109,30 @@ export interface OfficeTick extends Stored {
   readonly proof: string | null;
 }
 
-export const tasksOf = (tasks: readonly OfficeTask[], year: number): OfficeTask[] =>
+export const tasksOf = <T extends Yearly>(tasks: readonly T[], year: number): T[] =>
   tasks.filter((task) => task.firstYear <= year && (task.lastYear ?? year) >= year);
 /** The day a task is due in a year; 29 February counts as the 28th in other years. */
-export function taskDay(task: OfficeTask, year: number): string | null {
+export function taskDay(task: Yearly, year: number): string | null {
   if (task.dueMonth === null || task.dueDay === null) return null;
   const last = new Date(Date.UTC(year, task.dueMonth, 0)).getUTCDate();
   const two = (value: number): string => String(value).padStart(2, '0');
   return `${String(year)}-${two(task.dueMonth)}-${two(Math.min(task.dueDay, last))}`;
 }
-/** Next year's tasks that are due within the reminder's days and not ticked yet. */
-export function tasksDueEarly(
-  tasks: readonly OfficeTask[],
-  ticks: readonly Pick<OfficeTick, 'year' | 'taskId'>[],
+/** Next year's lines that are due within the reminder's days and not ticked yet. */
+export function tasksDueEarly<T extends Yearly & { id: string; line?: OfficeLine }>(
+  tasks: readonly T[],
+  ticks: readonly (Pick<OfficeTick, 'year' | 'taskId'> & Partial<Pick<OfficeTick, 'line'>>)[],
   today: string,
-): OfficeTask[] {
+): T[] {
   const next = Number(today.slice(0, 4)) + 1;
   const soon = shiftDays(today, PAPER_DAYS);
   return tasksOf(tasks, next).filter((task) => {
     const day = taskDay(task, next);
-    const ticked = ticks.some((tick) => tick.year === next && tick.taskId === task.id);
+    const ticked = ticks.some(
+      (tick) =>
+        tick.year === next &&
+        (task.line === undefined ? tick.taskId === task.id : tick.line === task.line),
+    );
     return day !== null && day <= soon && !ticked;
   });
 }

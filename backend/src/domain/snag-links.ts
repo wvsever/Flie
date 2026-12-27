@@ -13,6 +13,8 @@ export interface SnagForLink {
   readonly location: string;
   readonly description: string;
   readonly state: SnagState;
+  /** The last day to have it ready. */
+  readonly fixBy: string | null;
   readonly recordedAt: string;
   readonly stateSince: string;
   readonly photos: readonly { readonly id: string; readonly createdAt: string }[];
@@ -28,6 +30,8 @@ export interface LinkedSnag {
   readonly location: string;
   readonly description: string;
   readonly state: SnagState;
+  /** The last day to have it ready. */
+  readonly fixBy: string | null;
   readonly recordedAt: string;
   readonly stateSince: string;
   readonly photos: readonly { readonly id: string; readonly createdAt: string }[];
@@ -45,6 +49,7 @@ export function snagsForEmployer(snags: readonly SnagForLink[], employerId: stri
       location: snag.location,
       description: snag.description,
       state: snag.state,
+      fixBy: snag.fixBy,
       recordedAt: snag.recordedAt,
       stateSince: snag.stateSince,
       photos: snag.photos.map((photo) => ({ id: photo.id, createdAt: photo.createdAt })),

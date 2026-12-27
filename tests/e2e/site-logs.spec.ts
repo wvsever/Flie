@@ -251,6 +251,12 @@ test('pumping: a job, a reading and the list of the year', async ({ page }) => {
   const job = page.getByRole('region', { name: 'Basement (demo)' });
   await expect(job).toContainText('express consent');
   await expect(job).toContainText('No reading this week.');
+  // The Overview asks the same until a reading is there.
+  const reminder = page.getByRole('link', { name: /^Pumping at .*Basement \(demo\)/ });
+  await page.goto('/');
+  await expect(reminder).toContainText('no meter reading this week yet');
+  await expectNoAxeViolations(page);
+  await reminder.click();
   await job.getByRole('button', { name: 'Add a reading: Basement (demo)' }).click();
   await job.getByLabel('Meter number').fill('M1');
   await job.getByLabel('Reading in m³').fill('250,5');
@@ -258,6 +264,10 @@ test('pumping: a job, a reading and the list of the year', async ({ page }) => {
   await expect(job.locator('[data-reading]')).toContainText('250.5 m³');
   await expect(job).not.toContainText('No reading this week.');
   await expectNoAxeViolations(page);
+  await page.goto('/');
+  await expect(page.getByText('Working now', { exact: true })).toBeVisible();
+  await expect(reminder).toHaveCount(0);
+  await page.goto(`/sites/${HARBOUR}/pumping`);
   await page.getByRole('link', { name: 'Volumes per year on all sites' }).click();
   await page.getByLabel('Calendar year').fill(day(0).slice(0, 4));
   await expect(page.locator('[data-year-job]')).toContainText('Basement (demo)');

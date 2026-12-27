@@ -396,6 +396,7 @@ export async function assignVehicle(
   if (worker === null) return invalid('workerId', 'unknown');
   const range = { startsOn: body['startsOn'], endsOn };
   const violation = checkNewVehicleAssignment({
+    workerId,
     range,
     vehicle,
     workerActive: worker.active,

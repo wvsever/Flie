@@ -37,6 +37,58 @@ Accepted by the agent. A paper could hold one name and day of a copy, although a
 
 After a renewal the new paper names **who had the one right before it and has no copy noted of the new one**, with a button that notes a copy sent today. Names are compared without capitals. Only the paper right before counts, so somebody who no longer needs it drops off at the next renewal. Flie sends nothing, does not say that anybody must get a copy, and counts none of this as a reminder. A copy's line goes with its paper.
 
+### Amendment, 26 December 2026: the paper itself
+
+Accepted by the agent. An administrator can add the paper to its line: a PDF or a photo, at most five files per paper and 5 MB each. Adding one is never asked for.
+
+- **Encrypted and only downloaded.** Files are sealed with the installation's key as in [ADR 0188](0188-documents-of-a-project.md) and served as a download, because a policy or contract can name or be signed by someone. Without the key nothing can be added or opened, and the page says so; removing still works.
+- **Administrators only.** The audit keeps that a file was added or removed, never its name.
+- **A table of its own** (migration 0290, `company_paper_files`). In `attached_files`, the previous Worker's nightly run would take such a file for a leftover and delete it.
+- **Removal.** A file goes when an administrator removes it. When the paper goes, by hand or under retention, the next nightly run deletes row and object. The files count in the storage budget.
+- **A renewal starts without files**, because the new paper is another document.
+
+### Amendment, 26 December 2026: a day for Flie's own yearly lines
+
+Accepted by the agent. Flie's four lines had no day, so nothing reminded the office of them. **The company may now choose a day per line**, with the first year it counts for; from then on the line counts as the company's own lines do: from 30 days before, on the page, the Overview and in the weekly e-mail, until it is ticked. **Flie proposes no day** and still does not say which lines the company owes. Another list described in the same register (migration 0295, `office_line_days`), at most one day per line. Removing the day leaves the line. No extra database call at night.
+
+### Amendment, 27 December 2026: installer notices and written requests in the weekly e-mail
+
+Accepted by the agent. Two more lines of the Overview are counted, each only while the company has its choice on:
+
+- installed devices nobody told the grid operator or energy agency about, on a list the Overview names (BC56, [ADR 0122](0122-installer-notices.md)): in Brussels at once, in Flanders once the month or quarter is over. The e-mail counts devices; the Overview shows them per list;
+- written requests of workers still to answer (BC91, [ADR 0156](0156-worker-requests.md)). They are stored encrypted, so without the installation's key none is counted.
+
+**Counts only**: no worker, customer, kind of request or address. **Certificates of sick workers are left out on purpose** (BC50, [ADR 0141](0141-sick-pay-list.md)): that someone was ill is health data, and in a small company even a number in a mailbox can point to a person. The Overview keeps showing them, and the text of the choice says so. No migration and no new choice, and the nightly run makes no extra call. Evidence: [EV-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0](../evidence/ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0.md).
+
+### Amendment, 27 December 2026: work handed over in the weekly e-mail
+
+Accepted by the agent. The Overview names what waits after handover; the weekly e-mail now counts it too, by the same days:
+
+- contract guarantees and warranties that end within 60 days (BC65, [ADR 0129](0129-acceptance-dates.md));
+- open complaints and repairs whose next step was due before today, while the company keeps them here (BC64, [ADR 0130](0130-after-sales.md)). The Overview also shows how many are open; the e-mail does not, because an open file with a step still to come asks for nothing;
+- amounts held back to ask for or to chase, or whose guarantee ends within 60 days (BC68, [ADR 0131](0131-held-amounts.md));
+- maintenance contracts with a renewal, a reminder or an unplanned visit within 45 days, while the maintenance register is on (BC76, [ADR 0132](0132-maintenance-contracts.md)). A contract can count twice: for its renewal and for its visit.
+
+**Counts only**: no customer, project, amount or address. The rules for held amounts and contracts now stand on the server too (`handover-dates.ts`), and a test compares them with the browser's. The statement joins the batch that reads the others, so the nightly run makes no extra call. No migration and no new choice; the text of the choice names what is counted. Evidence: [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](../evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md).
+
+### Amendment, 27 December 2026: the company's own collective agreements in the weekly e-mail
+
+Accepted by the agent. The e-mail and the Overview now count the collective agreements a company added itself that end soon or just ended (BC30, [ADR 0074](0074-collective-agreement-sources.md)). **Counts only**, in the statement that reads the others. No migration and no new choice. Evidence: [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](../evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md).
+
+### Amendment, 27 December 2026: prevention documents in the weekly e-mail
+
+Accepted by the agent. The e-mail and the Overview now count the kinds of prevention document that end within 90 days without a next one, or that ended (BC37, [ADR 0084](0084-prevention-documents.md)). **Counts only**, read in the statement that reads the others, so the nightly run makes no extra call. No migration and no new choice. Evidence: [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](../evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md).
+
+### Amendment, 27 December 2026: starters and toilets in the weekly e-mail
+
+Accepted by the agent. The e-mail now also counts two lines the Overview already shows: dates of the categories agreement for a worker who may be starting out, from 90 days before to 30 days ahead (BC35, [ADR 0077](0077-wage-categories.md)), and sites where the plan of the coming 14 days asks for more toilets or urinals than its first planned day (BC80, [ADR 0149](0149-site-facilities.md)). **Counts only**: no worker, category or site. The nightly run has no browser, so both rules now stand on the server too (`office-dates.ts`), and a test compares them with the browser's. No migration and no new choice; the text of the choice names what is counted. Evidence: [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](../evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md).
+
+### Amendment, 26 December 2026: money in the weekly e-mail
+
+Accepted by the agent. The Overview already counted what waits about money; the weekly e-mail did not, so an office that rarely opens Flie missed it. The e-mail now also counts, by the same rules as the Overview: customer invoices past their due day, open and not disputed (BC66, only while payments are followed); supplier invoices open and due within a week or overdue (BC70); quotations whose day to ask again has come (BC69); claims to enter in a bankruptcy within 30 days or past (BC77, only while those files are kept); and approved receipts without a repayment recorded (BC14). Both places share one definition of each count.
+
+**Counts only**: no customer, supplier, worker or amount. No new choice: whoever turned the e-mail on gets the extra lines, and a week may now bring an e-mail where it brought none before. The counts join the statement that already reads the others, so the nightly run makes no extra call. Maintenance to plan (BC57) is counted since 27 December 2026 ([ADR 0116](0116-maintenance-register.md)). Declarations a creditor asked (BC82) are counted since 27 December 2026 ([ADR 0158](0158-claims-on-a-payment.md)).
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
@@ -47,4 +99,4 @@ A copy of the existing register code per list; a generic register an administrat
 
 ## Consequences
 
-Not built: attaching the paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

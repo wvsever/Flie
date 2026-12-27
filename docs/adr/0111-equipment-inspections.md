@@ -9,7 +9,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 ## Decision
 
 - **A company choice, off by default** (`equipment_register`, migration 0144): **Settings → Company choices → Equipment inspections** ([ADR 0045](0045-company-choices.md)). While it is off the server lists and adds nothing and no screen shows the register. Switching it off deletes nothing.
-- **What a line holds:** the kind from a short list, the equipment and an optional serial or fleet number, the day, the company or service that inspected it, what the report concluded (no remarks, remarks, not to be used), and optionally the site, where the report is kept and the next day the report names. Never a copy, and the form asks for no person's name.
+- **What a line holds:** the kind from a short list, the equipment and an optional serial or fleet number, the day, the company or service that inspected it, what the report concluded (no remarks, remarks, not to be used), and optionally the site, where the report is kept and the next day the report names. Never a copy (changed by the amendment on the report itself), and the form asks for no person's name.
 - **Flie works out no interval** and does not say which equipment needs an inspection. The list marks equipment whose latest report names a day that has passed. Nothing is blocked.
 - **Administrators only** read, record and remove. A line is corrected by removing it and recording it again; the audit names the kind, day and result, never what was typed.
 - **In the inspection dossier** ([ADR 0110](0110-inspection-dossier.md)): each equipment's latest inspection at that site, for both kinds of inspection, or that none is recorded. While the choice is off, the dossier keeps naming the reports among what it does not hold.
@@ -37,3 +37,12 @@ Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration 
 - **Only the latest report per name and number counts.** When it names another site, the equipment is not listed here. Equipment that moved without a new inspection therefore still shows at the old site.
 - "Remarks to deal with" and "Not to be used" are marked, as is a next day within thirty days. Who inspected it and where the report is kept stay with the office.
 - The page says that equipment without a report may still need an inspection. Flie blocks nothing.
+
+## Amendment, 26 December 2026: the report itself
+
+Accepted by the agent, for the registers of [BC37](../belgian-construction/bc37.md) that an inspector asks to see: the saved Codex asks that certain inspection reports are kept available. An administrator can add the report to its line: a PDF or a photo, at most five files per inspection and 5 MB each. Adding one is never asked for, and Flie does not read it.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget, for administrators only. Without the key nothing can be added or opened; removing still works. A table of its own (migration 0293, `equipment_inspection_files`).
+- **While the company does not keep the register**, files are neither listed, opened nor added. They can still be removed.
+- **Removal.** A file goes when an administrator removes it. When its line goes, by hand or under retention, the next nightly run deletes row and object. The audit keeps that a file was added or removed, never its name.
+- **Not for supervisors.** They keep reading what the report says, not the report, because it can name or be signed by a person. The inspection dossier does not include the files.

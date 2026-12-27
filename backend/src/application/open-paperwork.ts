@@ -32,7 +32,7 @@ export const SEND_UNTIL_DAYS = 30;
 /** Own asbestos removal is named from four weeks ahead: two before the notice's last day. */
 export const NOTICE_AHEAD_DAYS = 29;
 
-/** Waste removals, or risk assessments, of one site. */
+/** Waste removals, risk assessments or snags of one site. */
 export interface SiteRemovals {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
@@ -66,6 +66,8 @@ export interface PaperworkFound {
    * the register is completed at least monthly (VLAREMA, art. 7.2.1.1).
    */
   readonly wasteRegister: readonly SiteRemovals[];
+  /** Active sites with open snags whose last day has passed (BC19, ADR 0040). */
+  readonly lateSnags: readonly SiteRemovals[];
   /** Privacy requests nobody finished. */
   readonly privacyRequests: readonly OpenRequest[];
   /** When the company noticed each open incident it has not decided about yet. */
@@ -99,7 +101,10 @@ export interface PaperworkFound {
 }
 
 /** What a supervisor of the site can complete. */
-export type SitePaperwork = Pick<PaperworkFound, 'wasteReceipts' | 'wasteRegister' | 'pollution'>;
+export type SitePaperwork = Pick<
+  PaperworkFound,
+  'wasteReceipts' | 'wasteRegister' | 'lateSnags' | 'pollution'
+>;
 
 export interface OpenPaperwork extends Omit<PaperworkFound, 'draft' | 'holds'> {
   /** Whether a setting changed since the company last kept a draft; false without a draft. */
@@ -123,6 +128,7 @@ export async function openPaperwork(
   return {
     wasteReceipts: choices.wasteRegister ? open.wasteReceipts : [],
     wasteRegister: choices.wasteRegister ? open.wasteRegister : [],
+    lateSnags: open.lateSnags,
     privacyRequests: choices.privacyLog ? open.privacyRequests : [],
     privacyIncidents: choices.privacyLog ? open.privacyIncidents : [],
     termsPassed: open.termsPassed,

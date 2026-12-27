@@ -64,6 +64,8 @@ export interface OfficeRegisterStore {
     record: RegisterRecord,
     actorId: string,
     at: string,
+    /** `reported`: a supervisor entered it from the site (ADR 0200). */
+    action?: 'added' | 'reported',
   ): Promise<'added' | 'duplicate' | 'full' | RegisterRefusal>;
   update(
     spec: RegisterSpec,

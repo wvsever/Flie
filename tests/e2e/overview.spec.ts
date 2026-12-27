@@ -33,6 +33,8 @@ test('a supervisor sees what needs attention at their site and opens it from the
   await mine.getByRole('button', { name: 'Mark complete' }).click();
   await mine.getByRole('button', { name: 'Send' }).click();
   await expect(mine).toContainText('Completed');
+  // Shown at once, before the server has it: closing the page now could lose it.
+  await expect(mine).not.toContainText('Waiting to be sent');
   await workerContext.close();
 
   const supervisorContext = await browser.newContext();

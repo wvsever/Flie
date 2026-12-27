@@ -1,5 +1,10 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  kindState,
+  PREVENTION_KINDS,
+  type PreventionDocument,
+} from '../../../frontend/src/app/pages/prevention-rules';
 import { localDateIn } from '../../src/domain/dates';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
@@ -166,6 +171,7 @@ describe('office registers', () => {
     '/company-papers',
     '/company-paper-copies',
     '/office-tasks',
+    '/office-line-days',
     '/office-ticks',
     '/tools',
     '/worker-items',
@@ -210,6 +216,18 @@ describe('office registers', () => {
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
     ['/office-tasks', { name: 'A', firstYear: 2026, lastYear: 2025 }, 'lastYear', 'order'],
+    [
+      '/office-line-days',
+      { line: 'action-plan', firstYear: 2026, dueMonth: 2, dueDay: 30 },
+      'dueDay',
+      'date',
+    ],
+    [
+      '/office-line-days',
+      { line: 'action-plan', firstYear: 2026, dueMonth: 2 },
+      'dueDay',
+      'required',
+    ],
     ['/office-ticks', { year, outcome: 'done', doneOn: today }, 'line', 'one-of'],
     ['/tools', { ...DRILL, dayCostCents: 100 }, 'dayCostCents', 'not-allowed'],
     ['/tools', { ...DRILL, worksiteId: HARBOUR, vehicleId: NOWHERE }, 'vehicleId', 'one-of'],
@@ -331,6 +349,28 @@ describe('company papers and the office year', () => {
     expect(await on('2025-12-20')).toBe(1);
   });
 
+  it("asks for a line of Flie's from the day the company chose, until it is ticked", async () => {
+    const on = async (day: string): Promise<unknown> =>
+      (await env.DB.prepare(OFFICE_DUE).bind(day).first<{ tasks: number }>())?.tasks;
+    const day = { line: 'action-plan', dueMonth: 11, dueDay: 1, firstYear: 2026 };
+    const chosen = await add('/office-line-days', day);
+    expect(
+      await reasonOf(await api('POST', '/office-line-days', { ...day, id: crypto.randomUUID() })),
+    ).toEqual([409, undefined, 'already-recorded']);
+    expect([await on('2025-11-01'), await on('2026-10-01'), await on('2026-10-02')]).toEqual([
+      0, 0, 1,
+    ]);
+    // The tick of another line or year does not count.
+    const tick = { outcome: 'done', doneOn: today };
+    await add('/office-ticks', { ...tick, year: 2026, line: 'training-plan' });
+    await add('/office-ticks', { ...tick, year: 2025, line: 'action-plan' });
+    expect(await on('2026-10-02')).toBe(1);
+    await add('/office-ticks', { ...tick, year: 2026, line: 'action-plan' });
+    expect(await on('2026-10-02')).toBe(0);
+    await api('DELETE', `/office-line-days/${chosen.id}`);
+    expect(await on('2027-11-01')).toBe(0);
+  });
+
   it('e-mails counts once a week, only while the choice is on', async () => {
     const mail: EnvOverrides = {
       MAIL_PROVIDER: 'mock',
@@ -354,7 +394,8 @@ describe('company papers and the office year', () => {
   });
 
   it('also counts dossier documents, equipment inspections and recognitions, by the days the pages use', async () => {
-    const counts = async () => (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts;
+    const counts = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts;
     const before = await counts();
     const document = (kind: string, until: string, from = '2020-01-01', withdrawn = false) =>
       env.DB.prepare(
@@ -413,7 +454,7 @@ describe('company papers and the office year', () => {
   it('counts letters still to send on public works, near their last day or a month past it', async () => {
     const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
     const count = async () =>
-      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicLetters;
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.publicLetters;
     const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
       method: 'PUT',
       cookie: admin,
@@ -463,7 +504,7 @@ describe('company papers and the office year', () => {
   it('counts an advance asked for 30 days ago that did not come', async () => {
     const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
     const count = async () =>
-      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicAdvances;
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.publicAdvances;
     const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
       method: 'PUT',
       cookie: admin,
@@ -501,6 +542,121 @@ describe('company papers and the office year', () => {
     expect(await count()).toBe(0);
     await set(addDays(today, -30), null);
     await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
+  });
+
+  it('counts the prevention documents that end, as their page does (BC37)', async () => {
+    type Line = readonly [PreventionDocument['kind'], number, number | null];
+    const cases: readonly (readonly [number, readonly Line[]])[] = [
+      // Nothing recorded, or only a plan that starts later, is never counted.
+      [0, []],
+      [0, [['action-plan', 10, 375]]],
+      [0, [['external-service', -900, null]]],
+      [0, [['global-plan', -100, 91]]],
+      [1, [['global-plan', -100, 90]]],
+      [1, [['action-plan', -365, 0]]],
+      [1, [['action-plan', -366, -1]]],
+      // The next one follows on, or leaves a gap of a day.
+      [
+        0,
+        [
+          ['action-plan', -335, 30],
+          ['action-plan', 31, 395],
+        ],
+      ],
+      [
+        1,
+        [
+          ['action-plan', -335, 30],
+          ['action-plan', 32, 396],
+        ],
+      ],
+      // One that ended before a longer one did, both past.
+      [
+        1,
+        [
+          ['action-plan', -400, -5],
+          ['action-plan', -300, -20],
+        ],
+      ],
+      // Ended, with the next one still to start.
+      [
+        0,
+        [
+          ['action-plan', -400, -5],
+          ['action-plan', 5, 370],
+        ],
+      ],
+      // Each kind counts once.
+      [
+        2,
+        [
+          ['action-plan', -400, -5],
+          ['external-service', -400, 20],
+          ['global-plan', -9, 900],
+        ],
+      ],
+    ];
+    for (const [expected, lines] of cases) {
+      const documents = lines.map(([kind, from, to]): PreventionDocument => ({
+        id: crypto.randomUUID(),
+        kind,
+        reference: null,
+        organisation: kind === 'external-service' ? 'Service (synthetic)' : null,
+        startsOn: addDays(today, from),
+        endsOn: to === null ? null : addDays(today, to),
+      }));
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM prevention_documents'),
+        ...documents.map((one) =>
+          env.DB.prepare(
+            `INSERT INTO prevention_documents (id, kind, organisation, starts_on, ends_on, created_at)
+             VALUES (?, ?, ?, ?, ?, '2026-01-01T00:00:00Z')`,
+          ).bind(one.id, one.kind, one.organisation, one.startsOn, one.endsOn),
+        ),
+      ]);
+      const said = PREVENTION_KINDS.filter((kind) =>
+        ['ends-soon', 'ended'].includes(kindState(documents, kind, today).state),
+      );
+      expect(said).toHaveLength(expected);
+      const { counts } = await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today);
+      expect(counts.prevention, JSON.stringify(lines)).toBe(expected);
+    }
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ preventionDue: 2 });
+  });
+
+  it('counts collective agreements the company added that end (BC30)', async () => {
+    const add = (title: string, from: number, to: number | null) =>
+      env.DB.prepare(
+        `INSERT INTO company_agreements (id, title, concluded_on, starts_on, ends_on, created_at)
+         VALUES (?, ?, ?, ?, ?, '2026-01-01T00:00:00Z')`,
+      ).bind(
+        crypto.randomUUID(),
+        title,
+        addDays(today, from),
+        addDays(today, from),
+        to === null ? null : addDays(today, to),
+      );
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.ownAgreements;
+    await env.DB.prepare('DELETE FROM company_agreements').run();
+    await env.DB.batch([
+      // Not counted: no last day, still far away, long past, and not started yet.
+      add('Open-ended', -400, null),
+      add('Far', -400, 91),
+      add('Past', -400, -31),
+      add('Later', 1, 60),
+    ]);
+    expect(await count()).toBe(0);
+    await env.DB.batch([add('Shift work', -400, 90), add('Bonus', -400, -30)]);
+    expect(await count()).toBe(2);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ ownAgreements: 2 });
+    // The next one with the same subject follows it; one that ends no later does not.
+    await env.DB.batch([add('SHIFT WORK', 91, 455), add('Bonus', -40, -30)]);
+    expect(await count()).toBe(2);
+    await add('bonus', -29, null).run();
     expect(await count()).toBe(0);
   });
 

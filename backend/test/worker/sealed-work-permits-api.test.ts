@@ -344,7 +344,13 @@ describe('what else reads or deletes a permit', () => {
   it('counts an encrypted permit in the weekly mail by the days it holds', async () => {
     const sealer = await recordSealer({ OFFICIAL_ID_KEY: KEY });
     const counted = async (key = sealer) =>
-      (await new D1OfficeMailLog(env.DB, undefined, key).open('2026-01-05', today)).counts.dossier;
+      (
+        await new D1OfficeMailLog(env.DB, undefined, undefined, undefined, key).open(
+          '2026-01-05',
+          today,
+          today,
+        )
+      ).counts.dossier;
     const before = await counted();
     for (const over of [
       { validUntil: addDays(today, 120) },

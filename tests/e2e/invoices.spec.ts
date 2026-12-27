@@ -131,12 +131,18 @@ test('an administrator bills two progress claims and corrects one with a credit 
   const first = await issue();
   expect(first).toMatch(/^Invoice \d{4}-0001$/);
 
-  // The seller's address is added now; the first invoice keeps what it was issued with.
+  // The seller's address is added now; the first invoice keeps what it was issued with. The saved
+  // details arrive late: the form waits for them, so nobody types into fields they then replace.
+  await page.route('**/api/v1/invoices', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
   await page.goto('/invoices');
   await page.locator('[name="sellerAddress"]').fill('1 Example Street\n9999 Exampletown');
   const saved = page.waitForResponse((response) => response.url().endsWith('/invoice-settings'));
   await page.getByRole('button', { name: 'Save your details' }).click();
   expect((await saved).ok()).toBe(true);
+  await page.unroute('**/api/v1/invoices');
 
   // Claim 2: 25%; only three hours are left to bill.
   await startDraft('BE 0888.888.895');
@@ -198,6 +204,29 @@ test('an administrator bills two progress claims and corrects one with a credit 
   expect(credit).toMatch(/^Credit note C\d{4}-0001$/);
   await expect(sheet).toContainText(/Corrects invoice \d{4}-0002\./);
   await expectNoAxeViolations(page);
+
+  // A company whose provider has no interface loads the file there itself and notes it (ADR 0205).
+  const connect = (method: string, body: unknown): Promise<void> =>
+    page.evaluate(
+      async ([verb, facts]) => {
+        const response = await fetch('/api/v1/e-invoice-connection', {
+          method: verb,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(facts),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+      },
+      [method, body] as const,
+    );
+  await connect('PUT', { provider: 'hand', label: 'Example Portal (demo)', version: 0 });
+  await page.reload();
+  await eInvoice.getByLabel('Reference your customer asked for').fill('Order 7 (demo)');
+  await eInvoice.getByRole('button', { name: 'I loaded it at Example Portal (demo)' }).click();
+  await eInvoice.getByRole('button', { name: 'Yes, note it' }).click();
+  await expect(eInvoice).toContainText('Your provider took it.');
+  await expect(eInvoice.getByRole('button', { name: 'It did not arrive' })).toBeVisible();
+  await expectNoAxeViolations(page);
+  await connect('DELETE', { version: 1 });
 
   // Back on the list: three numbers, no gap; the corrected hours are billable again.
   await page.getByRole('link', { name: 'All invoices' }).click();

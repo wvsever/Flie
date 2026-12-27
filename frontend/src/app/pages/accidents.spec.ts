@@ -50,6 +50,9 @@ async function render(enabled: boolean, accidents: readonly Accident[] = []) {
   http
     .expectOne('/api/v1/worksites')
     .flush({ worksites: [{ id: 's1', label: 'Harbour', address: 'Quay 1', state: 'active' }] });
+  http
+    .expectOne('/api/v1/site-reports')
+    .flush({ accidents: accidents.slice(0, 1).map(({ id }) => ({ id, by: 'Sam Example' })) });
   await settle(fixture);
   http.expectOne(URL).flush({ enabled, years: 10, accidents });
   await settle(fixture);
@@ -68,6 +71,13 @@ describe('Accidents', () => {
     const { root } = await render(false);
     expect(root.querySelector('form')).toBeNull();
     expect(root.querySelector('a')?.getAttribute('href')).toBe('/settings/choices');
+  });
+
+  it('names who entered a line from the site, and nobody for the office’s own', async () => {
+    const { root } = await render(true, [accident({}), accident({})]);
+    expect([...root.querySelectorAll('[data-reported]')].map((x) => x.textContent.trim())).toEqual([
+      'Entered from the site by Sam Example',
+    ]);
   });
 
   it('shows where each declaration stands', async () => {

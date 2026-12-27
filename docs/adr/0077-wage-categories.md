@@ -100,3 +100,5 @@ Accepted by the agent; no migration and nothing new is stored. Built locally wit
 - **The year's total** towards the mobility day appears only while the company counts it (`mobilityCount`), for the current year, with the same count and threshold as the office's page. In January the total of the year before is with the office only.
 - **For reading.** A worker who misses a day tells the office. It does not replace the written monthly detail of art. 9 of the 2019 agreement, because Flie shows no rate or amount.
 - Nobody sees a colleague's kilometres, and supervisors see none of their crew's. The card needs a connection.
+
+Since 27 December 2026 the weekly office e-mail counts those dates too ([ADR 0137](0137-office-registers.md#amendment-27-december-2026-starters-and-toilets-in-the-weekly-e-mail)).

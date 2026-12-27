@@ -1,6 +1,6 @@
 import type {
-  InvoiceSend,
   InvoiceSendStore,
+  ListedSend,
   SendFailure,
   SendState,
   StoredSend,
@@ -11,16 +11,20 @@ interface SendRow {
   id: string;
   invoice_id: string;
   provider: string;
+  test: number;
+  provider_reference: string | null;
   state: SendState;
   failure: SendFailure | null;
   created_at: string;
   updated_at: string;
 }
 
-const toSend = (row: SendRow): InvoiceSend => ({
+const toSend = (row: SendRow): ListedSend => ({
   id: row.id,
   invoiceId: row.invoice_id,
   provider: row.provider,
+  test: row.test === 1,
+  providerReference: row.provider_reference,
   state: row.state,
   failure: row.failure,
   createdAt: row.created_at,
@@ -49,10 +53,10 @@ export class D1InvoiceSendStore implements InvoiceSendStore {
       .first<IssuedFacts>();
   }
 
-  async list(invoiceId: string): Promise<InvoiceSend[]> {
+  async list(invoiceId: string): Promise<ListedSend[]> {
     const { results } = await this.db
       .prepare(
-        `SELECT id, invoice_id, provider, state, failure, created_at, updated_at
+        `SELECT id, invoice_id, provider, test, provider_reference, state, failure, created_at, updated_at
          FROM invoice_sends WHERE invoice_id = ? ORDER BY created_at DESC, id`,
       )
       .bind(invoiceId)
@@ -64,10 +68,8 @@ export class D1InvoiceSendStore implements InvoiceSendStore {
     const row = await this.db
       .prepare('SELECT * FROM invoice_sends WHERE id = ?')
       .bind(id)
-      .first<SendRow & { provider_reference: string | null; file_xml: string }>();
-    return row === null
-      ? null
-      : { ...toSend(row), providerReference: row.provider_reference, xml: row.file_xml };
+      .first<SendRow & { file_xml: string }>();
+    return row === null ? null : { ...toSend(row), xml: row.file_xml };
   }
 
   private audit(value: StoredSend, actorId: string): D1PreparedStatement {
@@ -75,10 +77,17 @@ export class D1InvoiceSendStore implements InvoiceSendStore {
     return this.db
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-         SELECT ?1, ?2, 'invoice.e-invoice-sent', 'invoice', ?3, ?4, json_object('state', ?5)
+         SELECT ?1, ?2, 'invoice.e-invoice-sent', 'invoice', ?3, ?4, json_object('state', ?5, 'test', json(?6))
          WHERE changes() = 1`,
       )
-      .bind(this.newId(), actorId, value.invoiceId, value.updatedAt, value.state);
+      .bind(
+        this.newId(),
+        actorId,
+        value.invoiceId,
+        value.updatedAt,
+        value.state,
+        String(value.test),
+      );
   }
 
   async add(value: StoredSend, actorId: string): Promise<'added' | 'taken'> {
@@ -86,14 +95,15 @@ export class D1InvoiceSendStore implements InvoiceSendStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO invoice_sends (id, invoice_id, provider, state, failure,
+            `INSERT INTO invoice_sends (id, invoice_id, provider, test, state, failure,
                provider_reference, file_xml, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             value.id,
             value.invoiceId,
             value.provider,
+            value.test ? 1 : 0,
             value.state,
             value.failure,
             value.providerReference,

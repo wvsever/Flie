@@ -24,4 +24,11 @@ export class D1ReceiptStore implements ReceiptStore {
       .bind(provider, reference, at)
       .run();
   }
+
+  async looked(provider: string, at: string): Promise<void> {
+    await this.db
+      .prepare('UPDATE e_invoice_connection SET inbox_read_at = ? WHERE id = 1 AND name = ?')
+      .bind(at, provider)
+      .run();
+  }
 }

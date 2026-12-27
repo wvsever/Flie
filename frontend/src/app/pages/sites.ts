@@ -55,6 +55,7 @@ import { SitePermitReminder } from './site-permit-reminder';
         }
         @if (admin()) {
           <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
+          <a routerLink="/project-costs">{{ i18n.t('costList.title') }}</a>
         }
       </header>
 

@@ -1041,6 +1041,18 @@ export const pagesEn = {
     'Line {number} is not complete: check its description, quantity, prices and tax code.',
   'quotes.removeLine': 'Remove line',
   'quotes.removeLineOne': 'Remove line {number}',
+  'quoteChange.title': 'Change all prices by a percentage',
+  'quoteChange.intro':
+    'Lowers or raises the price per unit of every line, for example after talking to the customer or to bring an older quotation up to date. Your costs and prevention lines stay as they are. The customer sees only the new prices.',
+  'quoteChange.way': 'Change',
+  'quoteChange.lower': 'Lower the prices',
+  'quoteChange.raise': 'Raise the prices',
+  'quoteChange.rate': 'By (%)',
+  'quoteChange.apply': 'Change the prices',
+  'quoteChange.undo': 'Undo',
+  'quoteChange.done':
+    '{count} prices changed, {kept} lines left as they were. Check the totals and save.',
+  'quoteChange.undone': 'The earlier prices are back.',
   'quotes.addLine': 'Add line',
   'quotes.send': 'Send for review',
   'quotes.unsaved': 'Unsaved changes: save before sending.',
@@ -1896,7 +1908,7 @@ export const pagesEn = {
     'Your rights: you can ask to see the photos of your home, object to them or ask us to remove them. You can complain to the Data Protection Authority, Drukpersstraat 35, 1000 Brussels.',
   'siteCondition.accessTitle': 'Access over a neighbour’s land',
   'siteCondition.accessHint':
-    'A neighbour must allow access when it is needed for building or repair works, after a prior notice, unless there are legitimate reasons to refuse; damage is compensated (Civil Code, art. 3.67, § 2). The right is the neighbouring owner’s, so your client signs the notice. The article gives no form or number of days. Flie sends nothing.',
+    'A neighbour must allow access when it is needed for building or repair works, after a prior notice, unless there are legitimate reasons to refuse; damage is compensated (Civil Code, art. 3.67, § 2). The right is the neighbouring owner’s, so your client signs the notice. The article gives no form or number of days. Flie sends the neighbour nothing.',
   'siteCondition.accessNew': 'New access notice',
   'siteCondition.accessNotice': 'Notice of access to your land',
   'siteCondition.confirmAccess': 'Remove the notice for {address}?',
@@ -1917,6 +1929,12 @@ export const pagesEn = {
   'siteCondition.access.refused': 'Refused',
   'siteCondition.access.notSent': 'not sent yet',
   'siteCondition.access.sent': 'sent on {date}, no answer yet',
+  'siteCondition.mail.label': 'E-mail it to your client',
+  'siteCondition.mail.subject': 'Notice for your neighbour: {site}',
+  'siteCondition.mail.intro':
+    'Below is the notice for your neighbour about access over their land for the works. The right to ask for it is yours as the owner, so please complete it with your name and address, sign it and send it to your neighbour yourself, before the works start. Please tell {company} when you sent it and what the answer is.',
+  'siteCondition.mail.from': 'From: [your name and address]',
+  'siteCondition.mail.sign': '[Date and your signature]',
   'siteCondition.letter.from': 'From: ………………………………………… (owner)',
   'siteCondition.letter.owner': 'Address: …………………………………………',
   'siteCondition.letter.to': 'To the owner and occupant of: {address}',
@@ -3268,6 +3286,8 @@ export const pagesEn = {
   'vehicles.archived': 'Archived',
   'vehicles.unassigned': 'Not assigned to anyone.',
   'vehicles.endFor': 'End the use of {vehicle} by {name}',
+  'vehicles.handover':
+    'To hand it over, end the current use first. The next person can start on the same day; each then records their own trips.',
   'vehicles.assignTo': 'Assign {vehicle} to',
   'vehicles.chooseWorker': 'Choose a worker',
   'vehicles.startsOn': 'From',
@@ -3278,7 +3298,7 @@ export const pagesEn = {
   'vehicles.archivedDone': 'Vehicle archived.',
   'vehicles.restored': 'Vehicle restored.',
   'vehicles.error.overlapping':
-    'Someone already has this vehicle on one of those days. End their assignment first, then assign it from the next day.',
+    'Someone already has this vehicle on one of those days. End their assignment first. It can go to somebody else from that last day on.',
   'vehicles.error.assigned':
     'This vehicle is still assigned. End the assignment before archiving it.',
   'vehicles.error.archived': 'This vehicle is archived. Restore it first.',
@@ -3381,9 +3401,13 @@ export const pagesEn = {
     'Totals that differ from the approved figures: {count}. The file cannot be downloaded yet. Reload the page; if a total still differs, open the week in Hours and check the rows in bold.',
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
-    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours the last columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, whether the day is a Saturday, a Sunday or a public holiday in your calendar, and the minutes worked between 20:00 and 22:00 and between 22:00 and 6:00. Work past midnight counts on the day it started. The night minutes are empty for weeks approved before Flie kept them. They are facts: whether they are overtime or earn a supplement is for your payroll office.',
+    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours, further columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, whether the day is a Saturday, a Sunday or a public holiday in your calendar, and the minutes worked between 20:00 and 22:00 and between 22:00 and 6:00. Work past midnight counts on the day it started. The night minutes are empty for weeks approved before Flie kept them. They are facts: whether they are overtime or earn a supplement is for your payroll office.',
   'payroll.daysOffHint':
     'A day of an approved holiday that the company calendar marks as a public holiday gets a public-holiday line, and a collective rest day gets a rest-day line for a worker marked as a PC 124 blue-collar worker, with the same minutes; the day_off column names the day. A building-holiday day stays a holiday line. The minutes are the time asked for, not counted holiday days.',
+  'payroll.factsHint':
+    'On a day with worked hours, the last two columns repeat the hours with a sector supplement and the travel you recorded.',
+  'payroll.factsLeftOut':
+    'Hours with a supplement or travel were recorded for a day without approved hours in this file, so they are not in it: {days}.',
   'payroll.restDaysKept':
     'Collective rest days inside the approved holiday of a worker not marked as a PC 124 blue-collar worker stay holiday lines, named in the day_off column, for your payroll office to decide: {days}.',
   'payroll.monthTitle': 'Whole month',
@@ -4059,6 +4083,8 @@ export const pagesEn = {
     'Only a category N3 vehicle that is not equipped to carry goods and has a crane with a lifting moment of at least 400 kNm. A lorry with a loading crane is not one.',
   'emissions.lettersHint':
     'On the certificate of conformity, field 47, a lorry’s Euro VI has a letter. Choose Euro VI-D or VI-E when it shows D or E, and Euro 6 for A, B or C.',
+  'emissions.parkingDisc':
+    'In Wallonia, from 1 June 2027, a vehicle above 7.5 tonnes maximum authorised mass parked on the public road in a built-up area shows a parking disc, for at most 8 hours in a row unless local rules say otherwise. An AI reading of the decree of 17 July 2025, art. 20; no lawyer checked it.',
   'emissions.hybridCo2': 'CO₂ in g/km (hybrids only)',
   'emissions.hybridShort': 'hybrid, {co2} g CO₂/km',
   'zones.hybridUpTo': 'hybrids up to {co2} g CO₂/km',
@@ -4476,6 +4502,10 @@ export const pagesEn = {
   'snags.photoAlt': 'Photo {n} of the snag at {location}',
   'snags.responsible': 'To be fixed by',
   'snags.responsibleIs': 'Fixed by {name}',
+  'snags.fixBy': 'Ready by',
+  'snags.saveDay': 'Save the day',
+  'snags.readyBy': 'ready by {date}',
+  'snags.late': 'Late: this had to be ready by {date}.',
   'snags.nobody': 'nobody named yet',
   'snags.ownCompany': '{name} (our company)',
   'snags.none': 'No snags recorded yet.',
@@ -5401,6 +5431,11 @@ export const pagesEn = {
   'planSafety.item': '{name} at {site} on {date}',
   'planSafety.itemDays': '{name} at {site}: {days} planned days, {from} to {to}',
   'planSafety.open': 'Record it for {name} in the dossier',
+  'planTraining.title': 'Training for PU foams and glues',
+  'planTraining.hint':
+    'These workers are planned where a product with diisocyanates is in use, and no training valid on those days is recorded. Flie does not know who will handle the product. A note never blocks the plan. An AI reading; no lawyer checked it.',
+  'planTraining.text':
+    '{products}: whoever works with it or supervises that work needs the diisocyanate training first.',
   'planLending.title': "Own workers on another company's project",
   'planLending.question': 'Is {name} lent to another company?',
   'planLending.item':
@@ -5625,7 +5660,7 @@ export const pagesEn = {
   'vehiclePapers.certificateUntil': 'inspection certificate until {date}',
   'vehiclePapers.certificateEnded': 'inspection certificate ended on {date}',
   'vehiclePapers.hint':
-    'Type the dates printed on the papers. Flie keeps a reference and dates, never a copy, and works out no inspection interval or validity: the regions have changed the rules and the texts read mix their versions. The Overview reminds you before a paper ends and the Plan notes a vehicle planned after its certificate ended; nothing blocks a trip. Not checked by a specialist.',
+    'Type the dates printed on the papers. You can add the paper itself as a PDF or photo; Flie stores it encrypted, doesn’t read it and works out no inspection interval or validity: the regions have changed the rules and the texts read mix their versions. The Overview reminds you before a paper ends and the Plan notes a vehicle planned after its certificate ended; nothing blocks a trip. Not checked by a specialist.',
   'vehiclePapers.kind': 'Paper',
   'vehiclePapers.kind.inspection-certificate': 'Inspection certificate',
   'vehiclePapers.kind.exceptional-transport': 'Exceptional-transport authorisation',
@@ -5640,6 +5675,8 @@ export const pagesEn = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'The authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one. In Flanders it must be the original (royal decree of 2 June 2010, art. 36); in Wallonia the decree of 4 April 2019 applies (art. 8, § 2). For Brussels, ask the authority that gave the authorisation. Flie does not check this. Not checked by a specialist.',
+  'vehiclePapers.addFile': 'Add the paper itself',
+  'vehiclePapers.fileOf': '{name} of {vehicle}, until {date}',
   'vehiclePapers.regionalPages': 'The regions’ official pages on this paper:',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
@@ -5931,6 +5968,17 @@ export const pagesEn = {
   'purchases.refused.http-404': 'You were not on this site that day, or it no longer exists.',
   'purchases.refused.other': 'It was refused. Check it and try again.',
   'purchases.invoicesOpen': 'Invoices not approved yet',
+  'invoiceFile.choose': 'Read the quantities from the invoice file (optional)',
+  'invoiceFile.hint':
+    'The XML file of this invoice, as you receive it over Peppol. It is read on this device and not sent.',
+  'invoiceFile.lines': 'Lines of the invoice file',
+  'invoiceFile.noQuantity': 'The file has no quantity Flie can use here. Type it yourself.',
+  'invoiceFile.notOrdered': 'Not on an order',
+  'invoiceFile.fill': 'Fill in these quantities',
+  'invoiceFile.other': 'This file is {number} from {supplier}, not the document on this page.',
+  'invoiceFile.read':
+    '{matched} of {count} lines have the same name and unit as an order line. Choose the others yourself.',
+  'invoiceFile.filled': 'Quantities filled in: {count}. Check them, then save.',
   'invoiceOrder.open': 'Order',
   'invoiceOrder.openNamed': 'Match {number} to an order',
   'invoiceOrder.title': 'Invoice and order',
@@ -6099,6 +6147,8 @@ export const pagesEn = {
   'expenseReceipts.repay.day': 'Paid back on',
   'expenseReceipts.repay.record': 'Record as paid back',
   'expenseReceipts.repay.recordFor': 'Record as paid back to {name}: {amount}',
+  'expenseReceipts.repay.invoice':
+    'Looks like invoice {number} from {supplier}: {day}, {amount}. Check that it isn’t paid twice.',
   'expenseReceipts.repay.none': 'Nothing to pay back.',
   'expenseReceipts.repay.done': 'Paid back or not needed, for expenses in this period ({count})',
   'expenseReceipts.repay.line': '{name}: {amount} of {spent}, paid back on {date}',
@@ -6508,6 +6558,7 @@ export const pagesEn = {
   'equipment.save': 'Record inspection',
   'equipment.list': 'Recorded inspections',
   'equipment.none': 'No inspection recorded.',
+  'equipment.addReport': 'Add the report itself',
   'equipment.nextPassed': 'Next inspection day passed',
   'equipment.inspectedShown': 'inspected on {date} by {company}',
   'equipment.nextShown': 'next by {date}',
@@ -7336,6 +7387,11 @@ export const pagesEn = {
     'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
   'payments.never':
     'Flie makes and blocks no payment and never says one is cleared. The amounts withheld are the ones you enter or confirm. A payment to a self-employed person is personal data: record only what your company needs.',
+  'payments.forInvoice': '{amount} for invoice {number}',
+  'payments.notLinked': '{amount} is not linked to an invoice yet',
+  'payments.link': 'Link to an invoice',
+  'payments.linkNamed': 'Link the payment of {day} to an invoice',
+  'payments.linkTo': 'Supplier invoice',
   'payments.record': 'Record a payment',
   'payments.recordFor': 'Payments to {name}',
   'payments.correctTitle': 'Correct a payment',
@@ -7441,6 +7497,15 @@ export const pagesEn = {
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
   // The site diary (BC7, ADR 0051).
   // An inspection dossier per site and period (BC37, ADR 0110).
+  'inspection.earlier': 'Made earlier for this site',
+  'inspection.earlierHint':
+    'The last 50. Flie does not keep the dossier itself; made again, it shows what is recorded now.',
+  'inspection.noneEarlier': 'None made yet.',
+  'inspection.again': 'Fill in again',
+  'inspection.againFor': 'Fill in again: {what}',
+  'inspection.made': 'Made {when}',
+  'inspection.madeBy': 'Made {when} by {name}',
+  'inspection.people': 'People: {count}',
   'inspection.title': 'Inspection dossier',
   'inspection.intro':
     'What Flie holds about this site for an inspection, with what is not recorded named. You print it and hand it over yourself; Flie sends nothing.',
@@ -8875,6 +8940,7 @@ export const pagesEn = {
   'waste.photoOf': 'Photo of the receipt of {name}, in a new tab',
   'waste.addPhoto': 'Add a photo of the receipt',
   'waste.replacePhoto': 'Replace the photo',
+  'waste.addFile': 'Add the receipt as a PDF or scan',
   'waste.photoFor': 'Photo of the receipt for {name}',
   'waste.photoSaved': 'Photo stored.',
   'waste.keptAt': 'Kept at: {place}',
@@ -9158,6 +9224,7 @@ export const pagesEn = {
   'maintenance.openSite': 'Open the site',
   'maintenance.visits': 'Visits',
   'maintenance.visits.none': 'No visit recorded.',
+  'maintenance.visit.addCertificate': 'Add the certificate itself',
   'maintenance.visit.add': 'Record a visit',
   'maintenance.visit.save': 'Record visit',
   'maintenance.visit.saved': 'Visit recorded.',
@@ -9638,6 +9705,8 @@ export const pagesEn = {
   'officeReminder.late.one': '1 customer invoice is late',
   'officeReminder.supplier': '{count} supplier invoices are due this week or overdue',
   'officeReminder.supplier.one': '1 supplier invoice is due this week or overdue',
+  'officeReminder.inbox':
+    'Nobody has looked for a week at the invoices waiting at the Peppol provider',
   'officeReminder.ask': '{count} quotations without an answer to ask about today',
   'officeReminder.ask.one': '1 quotation without an answer to ask about today',
   'officeReminder.claim': 'Bankruptcy: enter your claim by {day}',
@@ -9808,7 +9877,13 @@ export const pagesEn = {
   'toPay.gross': '{amount} with VAT',
   'toPay.obligation':
     'The last check reported a duty to withhold. Open “Before you pay” for the amounts.',
+  'toPay.openCredit':
+    'Credit note {number} of this supplier still has {amount} to set off. Choose “Paid” under Supplier invoices to pay and link it before you pay the rest.',
   'toPay.notApproved': 'Not approved against its order yet.',
+  'toPay.receipt':
+    'Looks like a receipt a worker handed in: {day}, {amount}. Check that it isn’t paid twice.',
+  'toPay.receiptRepaid':
+    'Looks like a receipt a worker handed in: {day}, {amount}, paid back on {repaid}. Check that it isn’t paid twice.',
   'toPay.paid': 'Paid',
   'toPay.paidNamed': '{number} was paid',
   'toPay.source': 'Paid with',
@@ -9892,6 +9967,7 @@ export const pagesEn = {
   'lateClaim.state.no-terms':
     'Type what your terms ask for late payment. If they say nothing about it, ask your adviser what you can claim.',
   'lateClaim.letter': 'Text of the letter',
+  'lateClaim.mail': 'Send this letter by e-mail',
   'lateClaim.doc.subject': 'Late payment of invoice {number}',
   'lateClaim.doc.open': 'Invoice {number} was payable by {day}. {amount} is still open.',
   'lateClaim.doc.late': 'Invoice {number} was payable by {day}. It was paid after that day.',
@@ -10532,6 +10608,12 @@ export const pagesEn = {
   'office.due.tasks': 'Yearly tasks not ticked: {count}',
   'office.due.tools': 'Tools with a hire end or inspection day: {count}',
   'office.due.damage': 'Damage files the insurer waits for: {count}',
+  'paperFiles.add': 'Add the paper itself',
+  'paperFiles.choose': 'File for {name}',
+  'paperFiles.open': 'Download {file} of {name}',
+  'paperFiles.removeOne': 'Remove {file} of {name}',
+  'paperFiles.confirmRemove': 'Remove this file of “{name}”? {file}. It is deleted for good.',
+  'paperFiles.added': 'File added.',
   'companyPapers.title': 'Company papers',
   'companyPapers.hint':
     'Insurance, leases, recognition and contracts, with the day they end and the last day to give notice. Type the days from the paper: Flie works out no term.',
@@ -10594,8 +10676,8 @@ export const pagesEn = {
   'officeYear.title': 'The office year',
   'officeYear.hint':
     'What comes back every year. Tick a line when it is done, with the day and where the proof is.',
-  'officeYear.early': '{count} of your own lines for {year} are due soon.',
-  'officeYear.early.one': '1 of your own lines for {year} is due soon.',
+  'officeYear.early': '{count} lines for {year} are due soon.',
+  'officeYear.early.one': '1 line for {year} is due soon.',
   'officeYear.list': 'Lines for {year}',
   'officeYear.before': 'Back to {year}',
   'officeYear.after': 'On to {year}',
@@ -10631,6 +10713,13 @@ export const pagesEn = {
   'officeYear.dueDay': 'Day of the month',
   'officeYear.dueMonth': 'Month',
   'officeYear.dueHint': 'Fill in both the day and the month, or neither.',
+  'officeYear.day': 'Reminder day',
+  'officeYear.dayOf': 'Reminder day of {name}',
+  'officeYear.removeDay': 'Remove the day',
+  'officeYear.removeDayOf': 'Remove the day of {name}',
+  'officeYear.dayHint':
+    'Your choice. Flie knows no day: ask your payroll office or prevention adviser. The Overview counts the line from 30 days before.',
+  'officeYear.dayShown': 'Your day: {date}.',
   'officeYear.firstYear': 'First year',
   'officeYear.lastYear': 'Last year',
   'officeYear.noDay': 'No day given',
@@ -10889,7 +10978,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -11658,6 +11747,14 @@ export const pagesEn = {
   'shortcoming.source':
     'Rules read in the Civil Code, book 5 (in force since 1 January 2023); older contracts can follow the old Code. Not checked by a specialist. Flie sends nothing and does not say who is at fault.',
   'stop.title': 'Job stopped',
+  'costList.title': 'Cost of all projects',
+  'costList.hint':
+    'Active projects only. Amounts are without VAT, but approved receipts are with VAT. Flie holds no wage cost, so this is not a profit figure.',
+  'costList.quoted': 'Accepted quotations',
+  'costList.invoiced': 'Invoiced to the customer, less credit notes',
+  'costList.unlinked': 'Supplier invoices linked to no project, so missing here: {count}.',
+  'costList.openInvoices': 'Open supplier invoices',
+  'costList.none': 'There is no active project.',
   'costs.title': 'Estimate and cost',
   'costs.back': 'Back to the sites',
   'costs.noEstimate':
@@ -11977,6 +12074,10 @@ export const pagesEn = {
   'choices.outside.years': 'Years to keep a closed one',
   'choices.outside.yearsHint':
     '1 to 10 years after it was closed. Then Flie deletes it, also while this is off. Every one also has a Remove button.',
+  'choices.quotationValidDays.title': 'How long a price in a quotation holds',
+  'choices.quotationValidDays.question': 'Days the price holds after you send a quotation',
+  'choices.quotationValidDays.hint':
+    'Flie fills in the last day when you send it, and the customer’s copy shows it. You can still change it per quotation. 0 (the default) fills in nothing.',
   'choices.companySize.title': 'Size of your company',
   'choices.companySize.question': 'How large is your company for public contracts?',
   'choices.companySize.none': 'Not chosen',
@@ -12433,6 +12534,9 @@ export const pagesEn = {
   'pumping.startedOn': 'Pumping started on',
   'pumping.stoppedOn': 'Pumping stopped on',
   'pumping.consentOn': 'Consent to discharge given on',
+  'pumping.open.today': 'Pumping at {site}, {job}: no meter reading today yet.',
+  'pumping.open.week': 'Pumping at {site}, {job}: no meter reading this week yet.',
+  'pumping.openMore': 'And {count} more jobs that pump without a reading.',
   'pumping.asked.today':
     'No reading today. One is asked on each of the first five working days after the start.',
   'pumping.asked.week':
@@ -12548,6 +12652,9 @@ export const pagesEn = {
   'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
   'officeReminder.toilets':
     '{site}: {people} people planned together on {day}. The sector agreement then asks for more: toilets {toilets}, urinals {urinals}',
+  'officeReminder.snags': '{site}: {count} open snags whose last day has passed',
+  'officeReminder.snags.one': '{site}: 1 open snag whose last day has passed',
+  'officeReminder.snagsMore': '{count} more sites with an open snag whose last day has passed',
   'officeReminder.review': '{site}: {count} risk assessments to look at again',
   'officeReminder.review.one': '{site}: 1 risk assessment to look at again',
   'officeReminder.reviewMore': '{count} more sites with a risk assessment to look at again',
@@ -12587,6 +12694,13 @@ export const pagesEn = {
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':
     '1 pumping job of last year: check who files the return before 15 March',
+  'officeReminder.ownAgreements':
+    '{count} collective agreements your company added end soon or have just ended',
+  'officeReminder.ownAgreements.one':
+    '1 collective agreement your company added ends soon or has just ended',
+  'officeReminder.prevention': '{count} prevention plans or services end soon or have ended',
+  'officeReminder.prevention.one':
+    '1 prevention plan, or the external prevention service, ends soon or has ended',
   'officeReminder.publicAdvances':
     '{count} advances on public contracts were asked for 30 days ago or more and are not received',
   'officeReminder.publicAdvances.one':
@@ -13033,7 +13147,6 @@ export const pagesEn = {
   'letterMail.title': 'Send by e-mail',
   'letterMail.notConfigured':
     'This installation has no e-mail service, so Flie cannot send this letter.',
-  'letterMail.write': 'Send by e-mail',
   'letterMail.from': 'Goes out from {address}.',
   'letterMail.to': 'E-mail address',
   'letterMail.subject': 'Subject',
@@ -13068,7 +13181,9 @@ export const pagesEn = {
   'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
   'letterMail.error.not-renewing':
     'This contract no longer renews by itself, or the last day to object has passed.',
-  'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
+  'letterMail.error.no-claim':
+    'Interest and costs cannot be asked for this invoice yet. Check the kind of customer and the first reminder.',
+  'letterMail.error.disputed': 'The customer disputes this invoice, so no letter goes out.',
   'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
   'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
   'letterMail.error.too-many-mails': 'The limit of 50 letters in 24 hours is reached.',
@@ -13105,7 +13220,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
@@ -13121,4 +13236,208 @@ export const pagesEn = {
   'choices.apprenticeSiteNotes.law':
     'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Tell the people concerned who sees these notes. Flie only warns and blocks nothing. An AI reading; no lawyer checked it.',
   'choices.apprenticeSiteNotes.link': 'Open the apprentices and young workers',
+  'office.due.reported.accidents': 'Accidents entered from a site, to decide: {count}',
+  'office.due.reported.damage': 'Damage or theft entered from a site, to complete: {count}',
+  'siteReport.title': 'Report an accident or damage',
+  'siteReport.hint':
+    'It goes to the office, who completes it. You will not see it here again. Sending needs a connection.',
+  'siteReport.accident': 'Accident',
+  'siteReport.damage': 'Damage or theft',
+  'siteReport.call':
+    'Help first. Then phone the office at once: some accidents must be reported to the labour inspectorate immediately. This form does not replace that call.',
+  'siteReport.crewHint':
+    'Who was planned at this site that day. For anybody else, phone the office.',
+  'siteReport.send': 'Send to the office',
+  'siteReport.choose': 'Choose',
+  'siteReport.noTool': 'None of these',
+  'siteReport.sentAccident': 'Sent. The office now has the accident in its log.',
+  'siteReport.sentDamage': 'Sent. You can still add photos below.',
+  'siteReport.photo': 'Add a photo of the damage',
+  'siteReport.photoHint':
+    'Of the damage, without people. You can add photos for 24 hours, while this page stays open.',
+  'siteReport.photoSent': 'Photo sent.',
+  'siteReport.by': 'Entered from the site by {name}',
+  'siteReport.error.off': 'The company does not use this. Phone the office.',
+  'siteReport.error.archived': 'This site is archived.',
+  'siteReport.error.full': 'The office’s list is full. Phone the office.',
+  'siteReport.error.photos': 'This file already has 20 photos.',
+  'siteReport.error.storage': 'There is no room for more photos. Phone the office.',
+  'siteReport.error.notSupervised': 'You did not supervise this site that day.',
+  'siteReport.error.notOnSite':
+    'This worker was not planned at this site that day. Phone the office.',
+  'siteReport.error.future': 'That day or time has not come yet.',
+  'choices.siteAccidentEntry.title': 'Accidents entered on site',
+  'choices.siteAccidentEntry.question':
+    'May supervisors enter an accident at their own sites in the log?',
+  'choices.siteAccidentEntry.on': 'Yes, up to six days back',
+  'choices.siteAccidentEntry.what':
+    'The same facts as in your log, about somebody planned there that day: never the injury or the care. The supervisor cannot read the log or change the line afterwards. You see who entered it, and you decide whether it must be declared. This works only while you keep the log. If you choose No later, the lines stay in the log.',
+  'choices.siteAccidentEntry.law':
+    'No law asks for this. An accident at work must be declared within eight days, so it helps to know soon. A named worker’s accident is health data (GDPR, art. 9): decide who needs to enter it, and tell your workers. An AI reading; no lawyer checked it.',
+  'choices.siteAccidentEntry.link': 'Open the accident log',
+  'choices.siteDamageEntry.title': 'Damage and theft entered on site',
+  'choices.siteDamageEntry.question': 'May supervisors enter damage or theft at their own sites?',
+  'choices.siteDamageEntry.on': 'Yes, up to six days back, with photos',
+  'choices.siteDamageEntry.what':
+    'What happened, when, where, which tool, and photos without people. The supervisor adds photos for a day and reads no files. You add the policy and the day by which the insurer must know. If you choose No later, the files stay.',
+  'choices.siteDamageEntry.law':
+    'No law asks for this. Your policy names the term to tell the insurer, so it helps to know soon. An AI reading; no lawyer checked it.',
+  'choices.siteDamageEntry.link': 'Open the damage files',
+  // The company's Peppol provider (BC38, ADR 0205).
+  'peppol.title': 'Peppol provider',
+  'peppol.linkHint': 'who sends and receives your structured invoices',
+  'peppol.intro':
+    'Choose the provider your company already uses for structured invoices. Flie hands your invoices to it and, where it can, reads what your suppliers sent. What it charges is between your company and the provider.',
+  'peppol.untested':
+    'Flie’s makers had no account with these providers: each connection was built from the provider’s documentation and tried with invented answers only. Start in the test environment.',
+  'peppol.now': 'Connected now',
+  'peppol.none': 'No provider yet: Flie makes the files and sends nothing.',
+  'peppol.testNow': 'Test environment: nothing reaches your customers.',
+  'peppol.realNow': 'Real environment: invoices reach your customers.',
+  'peppol.unusable': 'The stored keys can no longer be read. Type them again below.',
+  'peppol.check': 'Check the connection',
+  'peppol.check.reached': 'Your provider answered. Documents waiting there: {count}.',
+  'peppol.check.cannot-check':
+    'This provider has nothing Flie can ask without sending. Send one invoice in its test environment, or a real one, to see whether it works.',
+  'peppol.check.unauthorized': 'Your provider did not accept the keys.',
+  'peppol.check.rate-limited': 'Your provider asks to wait a moment.',
+  'peppol.check.unavailable': 'Your provider gave no answer Flie can read.',
+  'peppol.remove': 'Disconnect',
+  'peppol.removeConfirm':
+    'Disconnect {label}? Flie forgets its keys. What was sent and received stays recorded.',
+  'peppol.removed': 'Disconnected.',
+  'peppol.saved': 'Saved.',
+  'peppol.choose': 'Your provider',
+  'peppol.chooseFirst': 'Choose…',
+  'peppol.known': 'Providers Flie knows',
+  'peppol.others': 'Any other provider',
+  'peppol.kind.other': 'Another provider with an interface (API)',
+  'peppol.kind.mail': 'By e-mail to the provider',
+  'peppol.kind.hand': 'By hand on the provider’s website',
+  'peppol.about.other':
+    'Describe the interface from your provider’s technical documentation. Whoever manages your software can help.',
+  'peppol.about.mail':
+    'For a provider that gives you an e-mail address for outgoing invoices in UBL. Flie sends it the file; you check at the provider whether it went out.',
+  'peppol.about.hand':
+    'Download each file from the invoice, load it on your provider’s website and note in Flie that you did. This works with every provider that accepts a UBL file.',
+  'peppol.noMail':
+    'This installation cannot send e-mail yet. Whoever manages it has to set that up first.',
+  'peppol.noKey':
+    'This installation has no encryption key (OFFICIAL_ID_KEY), so Flie stores no provider keys. By e-mail and by hand work without one.',
+  'peppol.demo': 'This demonstration connects no real provider.',
+  'peppol.can': 'What Flie can do with {label}',
+  'peppol.can.send': 'Send invoices and credit notes',
+  'peppol.can.ask': 'Ask whether they arrived',
+  'peppol.can.receive': 'Read invoices from suppliers',
+  'peppol.cannot.ask': 'Not: ask whether they arrived. You look at the provider.',
+  'peppol.cannot.receive': 'Not: read invoices from suppliers. You open the file yourself.',
+  'peppol.done':
+    'Once you record or set aside a received invoice, Flie marks it as read at your provider, where the provider has such a mark. Other software that takes new invoices from the same inbox may then skip it.',
+  'peppol.note.own-use':
+    'Billit’s documentation allows an API key for connecting your own company only. The number is your company’s party ID at Billit.',
+  'peppol.note.partner-key':
+    'Besides your own key, this provider asks for a key for the software itself. Ask the provider for one.',
+  'peppol.note.peppol-only': 'Sending a finished file needs Scrada’s “Peppol Only” subscription.',
+  'peppol.note.unread':
+    'Flie could not read this provider’s own documentation; the connection follows a published open-source program that uses it. Try it in the test environment first.',
+  'peppol.note.send-only':
+    'This provider reports received invoices only to a web address or by e-mail, which Flie does not take in.',
+  'peppol.docs': 'Documentation of {label}',
+  'peppol.environment': 'Environment',
+  'peppol.environment.test': 'Test: nothing reaches your customers',
+  'peppol.environment.real': 'Real: invoices reach your customers',
+  'peppol.sameAddress':
+    'This provider has one address for both: use the keys of a test company or test team for the test environment.',
+  'peppol.label': 'Name of the provider',
+  'peppol.address': 'E-mail address for outgoing invoices',
+  'peppol.field.account': 'Number of your company at the provider',
+  'peppol.field.user': 'User name',
+  'peppol.field.email': 'E-mail address you sign in with',
+  'peppol.field.clientId': 'Company ID (client_id)',
+  'peppol.field.apiKey': 'API key',
+  'peppol.field.apiSecret': 'API secret',
+  'peppol.field.password': 'Password',
+  'peppol.field.vendorKey': 'Key of the software (vendor_api_key)',
+  'peppol.field.appSecret': 'Secret of the software (application secret)',
+  'peppol.field.key': 'Key, token or password',
+  'peppol.field.secondKey': 'Second key',
+  'peppol.stored': 'Stored. Leave empty to keep it.',
+  'peppol.secretHint': 'Flie stores keys encrypted and shows them to nobody, you included.',
+  'peppol.error.required': 'Fill in: {field}.',
+  'peppol.error.format': 'This is not usable: {field}.',
+  'peppol.error.stale': 'Somebody else changed this in the meantime. Reload the page.',
+  'peppol.api.address': 'Address and sign-in',
+  'peppol.api.send': 'Sending',
+  'peppol.api.follow': 'Asking what happened (optional)',
+  'peppol.api.receive': 'Receiving (optional)',
+  'peppol.api.placeholders':
+    'A path starts with / and may hold {account}, {sender}, {receiver}, {number} and {id}; about a document also {reference}. Fields are written like data.id.',
+  'peppol.api.baseUrl': 'Address of the interface (https)',
+  'peppol.api.auth': 'Sign-in',
+  'peppol.api.auth.bearer': 'Token (Authorization: Bearer)',
+  'peppol.api.auth.headers': 'Key in a header',
+  'peppol.api.auth.basic': 'User name and password (Basic)',
+  'peppol.api.auth.oauth': 'OAuth 2 client credentials',
+  'peppol.api.headerName': 'Name of the header with the key',
+  'peppol.api.secondHeaderName': 'Header of a second key (optional)',
+  'peppol.api.tokenUrl': 'Address that gives the token (https)',
+  'peppol.api.scope': 'Scope (optional)',
+  'peppol.api.headers': 'Other headers, one per line, as Name: value (no keys)',
+  'peppol.api.sendPath': 'Path for an invoice (POST)',
+  'peppol.api.creditNotePath': 'Path for a credit note, if different',
+  'peppol.api.body': 'How the file travels',
+  'peppol.api.body.xml': 'As the XML itself',
+  'peppol.api.body.json': 'In a JSON field, as text',
+  'peppol.api.body.json-base64': 'In a JSON field, in base64',
+  'peppol.api.body.multipart': 'As an uploaded file (multipart)',
+  'peppol.api.bodyField': 'Field that holds the file',
+  'peppol.api.bodyExtra': 'Other fields, one per line, as name = value',
+  'peppol.api.referenceField': 'Field of the answer with the document’s number',
+  'peppol.api.idempotencyHeader':
+    'Header against double sending (only if the provider promises that)',
+  'peppol.api.statusPath': 'Path that tells the state (GET)',
+  'peppol.api.statusField': 'Field with the state',
+  'peppol.api.deliveredWords': 'Values that mean delivered, with commas',
+  'peppol.api.refusedWords': 'Values that mean refused, with commas',
+  'peppol.api.inboxPath': 'Path of the list of new documents (GET)',
+  'peppol.api.inboxList': 'Field with the list, empty when the answer is the list',
+  'peppol.api.inboxReference': 'Field with the document’s number',
+  'peppol.api.inboxSender': 'Field with the sender (optional)',
+  'peppol.api.inboxDate': 'Field with the date (optional)',
+  'peppol.api.documentPath': 'Path of one document (GET)',
+  'peppol.api.documentIn': 'Where the XML is',
+  'peppol.api.documentIn.body': 'The answer itself',
+  'peppol.api.documentIn.field': 'In a field, as text',
+  'peppol.api.documentIn.base64': 'In a field, in base64',
+  'peppol.api.documentIn.link': 'In a field with a link',
+  'peppol.api.documentField': 'Field with the XML or the link',
+  'peppol.api.donePath': 'Path to mark one as read (optional)',
+  'peppol.api.doneMethod': 'Method for that',
+  'inbox.testNow': 'This is the test environment of {label}: these are no real invoices.',
+  'inbox.unknownDate': 'date unknown',
+  'inbox.error.too-large':
+    'This invoice is too large for Flie. Download it at your provider and open the file below.',
+  'eInvoice.send.through': 'Through {label}.',
+  'eInvoice.send.testNow':
+    'This is the test environment of {label}: nothing reaches your customer.',
+  'eInvoice.send.test': 'Test',
+  'eInvoice.send.startTest': 'Send as a test',
+  'eInvoice.send.confirmTest': 'Send {number} to the test environment?',
+  'eInvoice.send.startHand': 'I loaded it at {label}',
+  'eInvoice.send.hand':
+    'Download the e-invoice file, load it on the website of {label} and note it here.',
+  'eInvoice.send.confirmHand':
+    'Note that you loaded {number} at {label}? Flie then offers it no more.',
+  'eInvoice.send.yesHand': 'Yes, note it',
+  'eInvoice.send.look':
+    'Look at your provider whether it went out. Flie does not send it again by itself, because your customer could get it twice.',
+  'eInvoice.send.wentOut': 'It went out',
+  'eInvoice.send.notOut': 'It did not go out',
+  'eInvoice.send.notArrived': 'It did not arrive',
+  'eInvoice.send.notArrivedConfirm':
+    'Note that this invoice did not arrive? You can then send it again. Look at your provider first: otherwise your customer could get it twice.',
+  'eInvoice.send.state.returned': 'Did not go out, as noted by the office.',
+  'eInvoice.send.error.look-first': 'Look at your provider first, and note here what happened.',
+  'eInvoice.send.error.not-open': 'Somebody already noted what happened. Reload the page.',
+  'eInvoice.connect': 'Connect your Peppol provider',
 } as const;

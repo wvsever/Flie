@@ -31,6 +31,7 @@ import {
   type ApplianceVisit,
   type CopyField,
 } from './maintenance-rules';
+import { RecordFileList, type RecordFile, type VisitFiles } from './record-files';
 import { VisitForm, type VisitFields } from './visit-form';
 
 const COPY_LABELS: Readonly<Record<CopyField, MessageKey>> = {
@@ -58,7 +59,7 @@ interface Fact {
  */
 @Component({
   selector: 'flie-appliance-detail',
-  imports: [ApplianceForm, RouterLink, VisitForm],
+  imports: [ApplianceForm, RecordFileList, RouterLink, VisitForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
@@ -160,6 +161,9 @@ interface Fact {
         }
         <section class="card" aria-labelledby="appliance-visits">
           <h2 id="appliance-visits">{{ i18n.t('maintenance.visits') }}</h2>
+          @if (!files().ready) {
+            <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+          }
           <ul class="rows">
             @for (visit of appliance.visits; track visit.id) {
               <li class="row">
@@ -193,6 +197,15 @@ interface Fact {
                       {{ i18n.t('maintenance.visit.copyMissing', { fields: missing }) }}
                     </p>
                   }
+                  <flie-record-files
+                    base="/appliance-visits"
+                    [record]="visit.id"
+                    [name]="visitName(visit)"
+                    add="maintenance.visit.addCertificate"
+                    [files]="filesOf(visit)"
+                    [ready]="files().ready"
+                    (changed)="refresh()"
+                  />
                 </div>
                 <div class="row-actions">
                   @if (due(appliance, visit)) {
@@ -302,6 +315,8 @@ export class ApplianceDetail implements OnInit {
   protected readonly appliance = computed(
     () => this.register()?.appliances.find((one) => one.id === this.id()) ?? null,
   );
+  /** The certificates themselves, by visit. */
+  protected readonly files = signal<VisitFiles>({ files: [], ready: true });
   protected readonly sites = signal<readonly Worksite[]>([]);
   protected readonly workers = signal<readonly Worker[]>([]);
   protected readonly busy = signal(false);
@@ -463,6 +478,10 @@ export class ApplianceDetail implements OnInit {
 
   private quantity(visit: ApplianceVisit): string | null {
     return visit.quantityGrams === null ? null : this.kilos(visit.quantityGrams);
+  }
+
+  protected filesOf(visit: ApplianceVisit): RecordFile[] {
+    return this.files().files.filter(({ visitId }) => visitId === visit.id);
   }
 
   protected visitDetails(visit: ApplianceVisit): string {
@@ -636,12 +655,22 @@ export class ApplianceDetail implements OnInit {
     });
   }
 
+  /** After a file was added or removed; its own line says how that went. */
+  protected refresh(): void {
+    void this.run(() => Promise.resolve());
+  }
+
   private async run(action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     this.message.set(null);
     try {
       await action();
-      this.register.set(await this.api.get<MaintenanceRegister>('/maintained-appliances'));
+      const [register, files] = await Promise.all([
+        this.api.get<MaintenanceRegister>('/maintained-appliances'),
+        this.api.get<VisitFiles>('/appliance-visit-files'),
+      ]);
+      this.register.set(register);
+      this.files.set(files);
     } catch (error: unknown) {
       this.message.set({ text: this.i18n.t(maintenanceError(error)), error: true });
     } finally {

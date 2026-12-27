@@ -25,6 +25,8 @@ import { today, type SiteDeps } from './sites';
 /** How many days ahead a supplier invoice or a claim is announced. */
 export const DUE_WITHIN_DAYS = 7;
 export const CLAIM_WITHIN_DAYS = 30;
+/** After how many days without a look the Peppol provider's inbox is named. */
+export const INBOX_DAYS = 7;
 
 /** How far ahead the plan is read for the facilities on a site. */
 export const PLAN_AHEAD_DAYS = 14;
@@ -76,6 +78,12 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly publicLetters: number;
   /** Advances on public contracts asked for 30 days ago or more, not received (BC81, ADR 0157). */
   readonly publicAdvances: number;
+  /** Kinds of prevention document that ended, or end within 90 days without a next (BC37, ADR 0084). */
+  readonly preventionDue: number;
+  /** Collective agreements the company added that end within 90 days, or just did (BC30, ADR 0074). */
+  readonly ownAgreements: number;
+  /** 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185). */
+  readonly inboxUnread: number;
 }
 
 export interface OfficeReminderStore {
@@ -83,8 +91,6 @@ export interface OfficeReminderStore {
     readonly today: LocalDate;
     /** Customer invoices issued before this day are no longer followed. */
     readonly invoicesSince: LocalDate;
-    readonly dueUntil: LocalDate;
-    readonly claimsUntil: LocalDate;
   }): Promise<
     Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
       readonly paperwork: PaperworkFound;
@@ -112,8 +118,6 @@ export async function readOfficeReminders(
   const { paperwork, ...found } = await deps.officeReminders.read({
     today: day,
     invoicesSince: checkCutoffDay(day, choices.paymentYears),
-    dueUntil: addDays(day, DUE_WITHIN_DAYS),
-    claimsUntil: addDays(day, CLAIM_WITHIN_DAYS),
   });
   const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
   return ok({
@@ -139,8 +143,8 @@ export interface SiteReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'ch
 }
 
 /**
- * What is still open on the sites a supervisor leads today (ADR 0171): waste papers and pollution
- * to report. Administrators read every site in `readOfficeReminders`, so they are refused here.
+ * What is still open on the sites a supervisor leads today (ADR 0171): waste papers, late snags and
+ * pollution to report. Administrators read every site in `readOfficeReminders`, so they are refused here.
  */
 export async function readSiteReminders(
   deps: SiteReminderDeps,
@@ -153,12 +157,18 @@ export async function readSiteReminders(
     currentChoices(deps.choices),
     deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
   ]);
-  const none: SitePaperwork = { wasteReceipts: [], wasteRegister: [], pollution: [] };
-  if (sites.length === 0 || (!choices.wasteRegister && !choices.pollutionLog)) return ok(none);
+  const none: SitePaperwork = {
+    wasteReceipts: [],
+    wasteRegister: [],
+    lateSnags: [],
+    pollution: [],
+  };
+  if (sites.length === 0) return ok(none);
   const found = await deps.sitePaperwork(day, sites);
   return ok({
     wasteReceipts: choices.wasteRegister ? found.wasteReceipts : [],
     wasteRegister: choices.wasteRegister ? found.wasteRegister : [],
+    lateSnags: found.lateSnags,
     pollution: choices.pollutionLog ? found.pollution : [],
   });
 }

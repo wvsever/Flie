@@ -6,6 +6,10 @@ import type {
 } from '../../application/reminder-mail';
 import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
+import { GUARANTEE_DAYS_AHEAD } from '../../application/handover-reminders';
+import { PLANNED_SITES, STARTERS } from './crew-dates';
+import { DATED_HELD } from './d1-held-amount-store';
+import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
@@ -13,7 +17,21 @@ import type { RecordSealer } from '../../application/sealed-records';
 import { addDays } from '../../domain/timesheets';
 import { PERMIT_SCOPE } from './d1-work-permits';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
+import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-appliance-store';
+import { D1PaymentHoldStore } from './d1-payment-hold-store';
+import { workerRequestStore, type SealedRow } from './d1-sealed-record-store';
 import { toTender, type TenderRow } from './d1-tender-store';
+import {
+  CLAIMS_DUE,
+  INBOX_UNREAD,
+  LATE_INVOICES,
+  QUOTATIONS_TO_ASK,
+  RECEIPTS_TO_REPAY,
+  SUPPLIER_INVOICES_DUE,
+} from './money-due';
+import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
+import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
+import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
@@ -31,7 +49,8 @@ interface Row {
  * `dossier-rules.ts`), where an encrypted permit is counted by `permitsDue`; the latest inspection of each piece of equipment whose next day comes within
  * 30 days or passed, only while the company keeps that register; and a recognition that ended, or a
  * provisional one a month before the last day to ask its extension, three months before it ends
- * (`renewSoon`). ?1 is today.
+ * (`renewSoon`). The counts about money are the Overview's. ?1 is today, ?2 the day from which
+ * customer invoices are followed.
  */
 const PAPERS_DUE = `SELECT
   (SELECT COUNT(*) FROM dossier_documents d
@@ -58,8 +77,42 @@ const PAPERS_DUE = `SELECT
      OR (provisional = 1 AND date(valid_until, '-3 months', '-30 days') <= ?1)
   ) AS recognitions,
   ${PUMPING_RETURNS_DUE} AS pumping,
+  ${PREVENTION_DUE} AS prevention,
+  ${OWN_AGREEMENTS_DUE} AS ownAgreements,
   ${PUBLIC_LETTERS_DUE} AS publicLetters,
-  ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`;
+  ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
+  ${LATE_INVOICES} AS lateInvoices,
+  ${SUPPLIER_INVOICES_DUE} AS supplierInvoices,
+  ${QUOTATIONS_TO_ASK} AS quotations,
+  (SELECT count(*) FROM ${CLAIMS_DUE}) AS claims,
+  ${RECEIPTS_TO_REPAY} AS repayments,
+  ${INBOX_UNREAD} AS inbox`;
+
+/**
+ * The categories of each worker who may be starting out, and the people planned per site: only what
+ * the dates and numbers are worked out from, never who or where.
+ */
+const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
+  (SELECT json_group_array(json(dated)) FROM (
+     SELECT (SELECT json_group_array(json_object('category', a.category, 'startsOn', a.starts_on))
+       FROM wage_categories a WHERE a.worker_id = c.worker_id) AS dated
+     FROM ${STARTERS})) AS starters`;
+
+/**
+ * Work that was handed over, by the days the Overview uses: contract guarantees and warranties that
+ * end within 60 days, and open repairs whose next step was due. Money held back and maintenance
+ * contracts come as dates and amounts, because their rules are worked out in code. With them the
+ * installed devices nobody told the operator or agency about.
+ */
+const HANDED_OVER = `SELECT
+  (SELECT count(*) FROM project_acceptances
+   WHERE guarantee_ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days'))
+  + (SELECT count(*) FROM project_certificates
+   WHERE ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days')) AS guarantees,
+  (SELECT count(*) FROM after_sales_files WHERE closed_on IS NULL
+     AND state NOT IN ('done', 'refused') AND next_by < ?1) AS repairs,
+  ${INSTALLER_NOTICES_DUE} AS notices,
+  ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
 
 /** Permits kept encrypted (ADR 0209): their days are compared once opened. */
 const SEALED_PERMITS = `SELECT p.id, p.sealed FROM sealed_work_permits p
@@ -77,6 +130,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
     private readonly db: D1Database,
     /** With the installation's key; without one no visit is counted. */
     private readonly visits = new D1InspectionVisitStore(db, null),
+    /** The same for letters by which a creditor claims what the company owes. */
+    private readonly claims = new D1PaymentHoldStore(db, null),
+    /** The same for written requests of workers. */
+    private readonly requests = workerRequestStore(db, () => Promise.resolve(null)),
     /** Without one, or where a permit does not open, that permit is not counted. */
     private readonly sealer: RecordSealer | null = null,
   ) {}
@@ -113,19 +170,43 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return this.select(week).first<Row>();
   }
 
-  async open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen> {
-    const [mail, due, papers, open, holds, tenders, letters, visits, permits] = await this.db.batch(
-      [
-        this.select(week),
-        this.db.prepare(OFFICE_DUE).bind(today),
-        this.db.prepare(PAPERS_DUE).bind(today),
-        ...paperworkStatements(this.db, today),
-        this.db.prepare(TENDERS),
-        this.db.prepare(LETTERS),
-        this.visits.openStatement(null),
-        this.db.prepare(SEALED_PERMITS),
-      ],
-    );
+  async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
+    const [
+      mail,
+      due,
+      papers,
+      open,
+      holds,
+      tenders,
+      letters,
+      visits,
+      claims,
+      appliances,
+      serviced,
+      crew,
+      handed,
+      requests,
+      permits,
+    ] = await this.db.batch([
+      this.select(week),
+      this.db.prepare(OFFICE_DUE).bind(today),
+      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
+      ...paperworkStatements(this.db, today),
+      this.db.prepare(TENDERS),
+      this.db.prepare(LETTERS),
+      this.visits.openStatement(null),
+      this.claims.openStatement(),
+      this.db.prepare(DATED_APPLIANCES),
+      this.db.prepare(DATED_VISITS),
+      this.db.prepare(CREW).bind(today),
+      this.db.prepare(HANDED_OVER).bind(today),
+      this.requests.listStatement(),
+      this.db.prepare(SEALED_PERMITS),
+    ]);
+    const after = handed?.results[0] as
+      | { guarantees: number; repairs: number; notices: number; held: string; agreements: string }
+      | undefined;
+    const planned = crew?.results[0] as { plannedSites: string; starters: string } | undefined;
     const counts: OfficeCounts = {
       ...NOTHING_DUE,
       ...(due?.results[0] as Partial<OfficeCounts> | undefined),
@@ -136,6 +217,9 @@ export class D1OfficeMailLog implements OfficeMailLog {
       counts: {
         ...counts,
         dossier: counts.dossier + (await this.permitsDue(permits?.results ?? [], today)),
+        guarantees: after?.guarantees ?? 0,
+        repairs: after?.repairs ?? 0,
+        notices: after?.notices ?? 0,
       },
       paperwork: readPaperwork(open, holds),
       tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),
@@ -144,6 +228,19 @@ export class D1OfficeMailLog implements OfficeMailLog {
         unlocked: this.visits.unlocked,
         open: () => this.visits.opened((visits?.results ?? []) as StoredRow[]),
       },
+      claimLetters: {
+        unlocked: this.claims.unlocked,
+        list: () => this.claims.opened((claims?.results ?? []) as StoredRow[]),
+      },
+      requests: () => this.requests.opened((requests?.results ?? []) as SealedRow[]),
+      appliances: toDated(
+        (appliances?.results ?? []) as Parameters<typeof toDated>[0],
+        (serviced?.results ?? []) as Parameters<typeof toDated>[1],
+      ),
+      starters: JSON.parse(planned?.starters ?? '[]') as OfficeMailOpen['starters'],
+      held: JSON.parse(after?.held ?? '[]') as OfficeMailOpen['held'],
+      agreements: JSON.parse(after?.agreements ?? '[]') as OfficeMailOpen['agreements'],
+      plannedSites: JSON.parse(planned?.plannedSites ?? '[]') as OfficeMailOpen['plannedSites'],
     };
   }
 

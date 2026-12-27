@@ -18,6 +18,7 @@ import { Outbox, type OutboxAction } from '../offline/outbox';
 import { PhotoQueue } from '../offline/photo-queue';
 import { Session } from '../session/session.service';
 import { resizeForUpload } from '../shared/photo-resize';
+import { localToday } from '../shared/today';
 import { scrollToHash } from '../shared/scroll-to-hash';
 import {
   availableActions,
@@ -25,6 +26,7 @@ import {
   countSnags,
   DESCRIPTION_MAX,
   forCompany,
+  isLate,
   isSnagAction,
   LOCATION_MAX,
   responsibleCompanies,
@@ -202,6 +204,11 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                 · {{ i18n.t('snags.workOrder', { title }) }}
               }
             </p>
+            @if (late(snag)) {
+              <p class="small notice-error" data-late>
+                {{ i18n.t('snags.late', { date: i18n.formatLocalDate(snag.fixBy ?? '') }) }}
+              </p>
+            }
             @if (snag.photos.length > 0) {
               <ul class="thumbs">
                 @for (photo of snag.photos; track photo.id; let p = $index) {
@@ -252,6 +259,26 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                     </option>
                   }
                 </select>
+                <label class="field-label small" [for]="'snag-ready-' + snag.id">{{
+                  i18n.t('snags.fixBy')
+                }}</label>
+                <input
+                  type="date"
+                  [id]="'snag-ready-' + snag.id"
+                  [disabled]="busy()"
+                  [value]="dayOf(snag)"
+                  (input)="typeDay(snag.id, $any($event.target).value)"
+                />
+                @if (dayOf(snag) !== (snag.fixBy ?? '')) {
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    (click)="saveDay(snag)"
+                  >
+                    {{ i18n.t('snags.saveDay') }}
+                  </button>
+                }
               } @else {
                 <span class="small">{{
                   i18n.t('snags.responsibleIs', {
@@ -333,6 +360,17 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                   </option>
                 }
               </select>
+            </div>
+            <div class="field">
+              <label class="field-label" [for]="'snag-new-ready-' + siteId()">{{
+                i18n.t('snags.fixBy')
+              }}</label>
+              <input
+                type="date"
+                [id]="'snag-new-ready-' + siteId()"
+                [value]="fixBy()"
+                (input)="fixBy.set($any($event.target).value)"
+              />
             </div>
             @if (workOrders().length > 0) {
               <div class="field">
@@ -430,7 +468,13 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                   <td>{{ n + 1 }}</td>
                   <td>{{ snag.location }}</td>
                   <td>{{ snag.description }}</td>
-                  <td>{{ snag.responsibleName ?? i18n.t('snags.nobody') }}</td>
+                  <td>
+                    {{ snag.responsibleName ?? i18n.t('snags.nobody') }}
+                    <!-- Agreed with that company; the customer's list does not show it. -->
+                    @if (printEmployer() !== '' && snag.state === 'open' && snag.fixBy) {
+                      ({{ i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) }) }})
+                    }
+                  </td>
                   <td>
                     {{ i18n.t(stateKey(snag.state)) }}
                     ({{ i18n.t('snags.since', { date: day(snag.stateSince) }) }})
@@ -480,6 +524,9 @@ export class SiteSnags implements OnInit, OnDestroy {
   protected readonly location = signal('');
   protected readonly description = signal('');
   protected readonly party = signal('');
+  protected readonly fixBy = signal('');
+  /** Days typed but not saved, by snag: a date field reports every part that is typed. */
+  private readonly typedDays = signal<ReadonlyMap<string, string>>(new Map());
   protected readonly workOrderId = signal('');
   protected readonly newPhoto = signal<Blob | null>(null);
 
@@ -602,6 +649,7 @@ export class SiteSnags implements OnInit, OnDestroy {
       description: this.description().trim(),
       responsibleEmployerId: this.party() === '' ? null : this.party(),
     };
+    if (this.fixBy() !== '') body['fixBy'] = this.fixBy();
     if (this.workOrderId() !== '') body['workOrderId'] = this.workOrderId();
     this.busy.set(true);
     try {
@@ -613,6 +661,7 @@ export class SiteSnags implements OnInit, OnDestroy {
       this.description.set('');
       this.newPhoto.set(null);
       this.workOrderId.set('');
+      this.fixBy.set('');
       if (this.message() === null)
         this.message.set({ text: this.i18n.t('snags.recordedNotice'), error: false });
     } finally {
@@ -624,6 +673,27 @@ export class SiteSnags implements OnInit, OnDestroy {
   protected async assign(snag: ShownSnag, partyId: string): Promise<void> {
     await this.queueAction(snag, 'assign', {
       responsibleEmployerId: partyId === '' ? null : partyId,
+    });
+  }
+
+  protected late(snag: ShownSnag): boolean {
+    return isLate(snag, localToday(this.company.timeZone()));
+  }
+
+  protected dayOf(snag: ShownSnag): string {
+    return this.typedDays().get(snag.id) ?? snag.fixBy ?? '';
+  }
+
+  protected typeDay(snagId: string, value: string): void {
+    this.typedDays.update((days) => new Map(days).set(snagId, value));
+  }
+
+  protected async saveDay(snag: ShownSnag): Promise<void> {
+    const day = this.dayOf(snag);
+    this.typedDays.update((days) => new Map([...days].filter(([id]) => id !== snag.id)));
+    await this.queueAction(snag, 'assign', {
+      responsibleEmployerId: snag.responsibleEmployerId,
+      fixBy: day === '' ? null : day,
     });
   }
 

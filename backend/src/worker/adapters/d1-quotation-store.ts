@@ -365,6 +365,7 @@ export class D1QuotationStore implements QuotationStore {
     revision: StoredRevision,
     expectedVersion: number,
     now: string,
+    validUntil: string | null,
   ): Promise<boolean> {
     const statement =
       revision.state === 'in-review'
@@ -403,6 +404,19 @@ export class D1QuotationStore implements QuotationStore {
         revision.version,
         now,
       ),
+      ...(validUntil === null
+        ? []
+        : [
+            // Only when this move took the version, and never over what the office saved.
+            this.db
+              .prepare(
+                `INSERT INTO quotation_follow_ups (revision_id, valid_until, version, updated_at)
+                 SELECT id, ?1, 1, ?2 FROM quotation_revisions
+                 WHERE id = ?3 AND state = 'in-review' AND version = ?4 AND sent_at = ?2
+                 ON CONFLICT (revision_id) DO NOTHING`,
+              )
+              .bind(validUntil, now, revision.id, revision.version),
+          ]),
     ]);
     return (updated?.meta.changes ?? 0) === 1;
   }

@@ -477,7 +477,8 @@ export class D1SiteConditionStore implements SiteConditionStore {
       this.db.prepare('DELETE FROM site_access_notices WHERE id = ?').bind(id),
       this.audit('remove', 'access-notice', id, by),
     ]);
-    return result?.meta.changes === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 
   async firstPlannedOn(worksiteId: string): Promise<LocalDate | null> {
@@ -537,11 +538,11 @@ export class D1SiteConditionStore implements SiteConditionStore {
         )
         .bind(beforeDay),
       this.db.prepare(`DELETE FROM site_access_notices WHERE id IN (${oldAccess})`).bind(beforeDay),
-      // Invitations e-mailed from Flie, counted from their own day (ADR 0190).
+      // Invitations and notices of access e-mailed from Flie, counted from their own day (ADR 0190).
       this.db
         .prepare(
           `DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
-             WHERE m.worksite_id IS NOT NULL AND m.written_on < ?1
+             WHERE (m.worksite_id IS NOT NULL OR m.notice_id IS NOT NULL) AND m.written_on < ?1
              ORDER BY m.written_on, m.id LIMIT 100)`,
         )
         .bind(beforeDay),

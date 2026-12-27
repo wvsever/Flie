@@ -48,7 +48,7 @@ A research note from an AI reading of the saved copies ([fourth reading](../lega
 
 - **Drivers' costs under PC 124.** The 2011 conditions agreement, made generally binding by the royal decree of 20 September 2012 (Gazette 11 October 2012), puts on the employer the cost of the medical selection and supervision of drivers (art. 33) and of the driver's personal tachograph card (art. 34). The worker repays part of these costs when leaving or being dismissed for serious cause within a set time. These are facts the office may want next to a vehicle; Flie computes no cost.
 - **Mobility is per worker, not per vehicle.** The binding decree of the 2019 travel agreement is now saved (royal decree of 6 September 2020, Gazette 7 October 2020). It confirms the update above: trips measure a vehicle, and the mobility record of [BC5](../belgian-construction-plan.md#ticket-bc5) stays per worker and day.
-- **Heavy vehicles parked in Wallonia from 1 June 2027.** Inside built-up areas, a vehicle with a maximum authorised mass above 7.5 tonnes parked on the public road uses a parking disc, for at most 8 consecutive hours unless local rules say otherwise (Walloon government decree of 17 July 2025, art. 20, § 3). Proposed, not built: an optional help line on the vehicle page, advice only.
+- **Heavy vehicles parked in Wallonia from 1 June 2027.** Inside built-up areas, a vehicle with a maximum authorised mass above 7.5 tonnes parked on the public road uses a parking disc, for at most 8 consecutive hours unless local rules say otherwise (Walloon government decree of 17 July 2025, art. 20, § 3). Built on 27 December 2026 as a help line ([amendment](#amendment-27-december-2026-the-walloon-parking-disc)).
 - **Euro standard and exceptional transport.** See the [ADR 0035 update](0035-low-emission-zones.md#update-6-december-2026-fourth-reading-euro-codes-and-exceptional-vehicles): the Euro sub-stage on the papers is a two-letter code, Flie's list has no Euro 6e or 6e-bis, and the royal decree of 2 June 2010 on exceptional vehicles is repealed in Wallonia, not Brussels.
 
 ## Amendment, 26 December 2026: a trip without a signal
@@ -71,3 +71,18 @@ Accepted by the agent under the owner's wishes of 23 and 24 December 2026 (open 
 - **Nothing is edited away.** The reading checks, the readings as first recorded, the correction's own row, the audit event and the CSV's correction count are the same as for an administrator, and the list names who corrected.
 - `GET /trips` names the trips the reader may correct, so the page offers the button only there. A supervisor who drives corrects their own trips the same way, never those of their crew.
 - It needs a connection.
+
+## Amendment, 27 December 2026: the Walloon parking disc
+
+Accepted by the agent, as the note of 6 December proposed. Under a vehicle's emission facts, a lorry of category N2 or N3 now shows one line: from 1 June 2027, in a built-up area in Wallonia, a vehicle above 7.5 tonnes parked on the public road shows a parking disc, for at most 8 hours in a row unless local rules say otherwise (Walloon government decree of 17 July 2025, art. 20, § 3; in force by art. 30, as amended on 25 June 2026). It is advice from an AI reading; no lawyer checked it. Flie does not record the maximum mass, so the line names the limit and the office judges whether it applies. No migration, no choice and nothing recorded. Evidence: [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](../evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md).
+
+## Amendment, 27 December 2026: a vehicle that changes hands during the day
+
+Accepted by the agent. The consequences above named it as a limit: a van that one crew left at the depot at noon could go to another worker only from the next day, so somebody's afternoon trips were refused.
+
+- **The last day of one worker can be the first of the next.** Two assignments of one vehicle may share that single day, and no other. The same worker twice on a day is still refused, as are longer overlaps (409 `overlapping-vehicle-assignment`).
+- **Both record their own trips that day.** The readings keep them apart: two trips of a vehicle can never overlap, whoever drove.
+- **Flie does not know the hour.** A letter about a fine on that day names both workers as assigned, with who recorded a trip ([ADR 0128](0128-vehicle-fine-letters.md)); the office decides who drove.
+- No migration, no company choice and no new record.
+
+Evidence: [EV-291a2613-3894-4324-9dbd-092f5fae5bee](../evidence/ev-291a2613-3894-4324-9dbd-092f5fae5bee.md).

@@ -35,6 +35,7 @@ import {
   type OidcProviders,
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
+import * as recordFiles from '../application/record-files';
 import * as sites from '../application/sites';
 import * as declarations from '../application/declarations';
 import {
@@ -121,6 +122,7 @@ import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
 import { D1CompanyChoicesStore } from './adapters/d1-company-choices-store';
 import { myDayWithScreens } from '../application/worker-screens';
 import {
+  currentChoices,
   getCompanyChoices,
   updateCompanyChoices,
   type CompanyChoicesDeps,
@@ -150,6 +152,7 @@ import {
 } from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
+import { D1RecordFileStore } from './adapters/d1-record-file-store';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
 import { D1AttachedFileStore } from './adapters/d1-attached-file-store';
@@ -279,7 +282,7 @@ import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-s
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
-import { getProjectCosts } from '../application/project-costs';
+import { getProjectCosts, listProjectCosts } from '../application/project-costs';
 import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -317,8 +320,10 @@ import { D1HazardousProductStore } from './adapters/d1-hazardous-product-store';
 import * as wasteRemovals from '../application/waste-removals';
 import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
+import * as siteReports from '../application/site-reports';
 import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
+import { D1SiteReportStore } from './adapters/d1-site-report-store';
 import * as siteCondition from '../application/site-condition';
 import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
 import * as officeRecords from '../application/office-records';
@@ -348,7 +353,10 @@ import { D1ReceiptStore } from './adapters/d1-receipt-store';
 import * as letterMails from '../application/letter-mails';
 import { D1LetterMailStore } from './adapters/d1-letter-mail-store';
 import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
-import { eInvoiceProvider } from './e-invoice-provider';
+import * as eInvoiceConnection from '../application/e-invoice-connection';
+import type { EInvoiceProvider } from '../application/e-invoice-ports';
+import { D1EInvoiceConnectionStore } from './adapters/d1-e-invoice-connection-store';
+import { eInvoiceProvider, isDemo, providerCatalog } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
 import * as interestRates from '../application/interest-rates';
 import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
@@ -2111,6 +2119,8 @@ function quotationDeps(c: Context): quotations.QuotationDeps {
     quotations: new D1QuotationStore(c.env.DB),
     taxCodes: c.sites.taxCodes,
     sites: c.sites.store,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    companyTimeZone: c.sites.companyTimeZone,
     clock: c.sites.clock,
     newId: () => crypto.randomUUID(),
   };
@@ -2426,6 +2436,7 @@ const damageDeps = (c: Context): damagePhotos.DamagePhotoDeps => ({
 const companyPapersRoutes = registerRoutes(REGISTERS.companyPapers);
 const paperCopiesRoutes = registerRoutes(REGISTERS.paperCopies);
 const officeTasksRoutes = registerRoutes(REGISTERS.officeTasks);
+const officeLineDaysRoutes = registerRoutes(REGISTERS.officeLineDays);
 const officeTicksRoutes = registerRoutes(REGISTERS.officeTicks);
 const toolsRoutes = registerRoutes(REGISTERS.tools);
 const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
@@ -2446,6 +2457,10 @@ const OFFICE_HANDLERS = {
   'officeTasks.add': officeTasksRoutes.add,
   'officeTask.update': officeTasksRoutes.update,
   'officeTask.remove': officeTasksRoutes.remove,
+  'officeLineDays.list': officeLineDaysRoutes.list,
+  'officeLineDays.add': officeLineDaysRoutes.add,
+  'officeLineDay.update': officeLineDaysRoutes.update,
+  'officeLineDay.remove': officeLineDaysRoutes.remove,
   'officeTicks.list': officeTicksRoutes.list,
   'officeTicks.add': officeTicksRoutes.add,
   'officeTick.update': officeTicksRoutes.update,
@@ -2545,6 +2560,31 @@ const ACCIDENT_HANDLERS = {
     (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+const siteReportDeps = (c: Context): siteReports.SiteReportDeps => ({
+  ...officeDeps(c),
+  ...accidentDeps(c),
+  reports: new D1SiteReportStore(c.env.DB),
+  crewMessages: new D1CrewMessageStore(c.env.DB),
+});
+
+/** Accidents, damage and theft a supervisor enters from the site (BC37, BC73, ADR 0200). */
+const SITE_REPORT_HANDLERS = {
+  'siteReports.list': siteRead(
+    (c) => siteReports.listSiteReports(siteReportDeps(c), c.actor),
+    (value) => value,
+  ),
+  'worksite.report.form': siteRead(
+    (c) =>
+      siteReports.siteReportForm(siteReportDeps(c), c.actor, id(c), c.url.searchParams.get('day')),
+    (value) => value,
+  ),
+  'worksite.report.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteReports.addSiteReport(siteReportDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 function deviceDeps(c: Context): installedDevices.InstalledDeviceDeps {
@@ -3019,6 +3059,15 @@ const SITE_SAFETY_RECORD_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   // An inspection dossier for a site and period (BC37, from BC7, ADR 0110): each one is audited.
+  'worksite.inspectionDossiers.list': siteRead(
+    (c) =>
+      inspectionDossier.listInspectionDossiers(
+        { ...c.sites, dossiers: new D1InspectionDossierLog(c.env.DB) },
+        c.actor,
+        id(c),
+      ),
+    (value) => value,
+  ),
   'worksite.inspectionDossier.make': siteMutation((c, b) =>
     inspectionDossier.makeInspectionDossier(
       {
@@ -3312,6 +3361,10 @@ const SITE_LOG_HANDLERS = {
     (c) => siteLogs.removeFromLog(logDeps(c), { store: pumpingStores(c).readings }, c.actor, id(c)),
     (value) => value,
   ),
+  'runningPumps.list': siteRead(
+    (c) => siteLogs.runningPumps(logDeps(c), pumpingStores(c), c.actor),
+    (value) => value,
+  ),
   'pumpingYear.get': siteRead(
     (c) =>
       siteLogs.readPumpingYear(
@@ -3372,6 +3425,10 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.costs.get': siteRead(
     (c) => getProjectCosts({ ...c.sites, costs: new D1ProjectCostStore(c.env.DB) }, c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.costs.list': siteRead(
+    (c) => listProjectCosts({ costs: new D1ProjectCostStore(c.env.DB) }, c.actor),
     (value) => value,
   ),
   'project.stop.save': siteMutation((c, b) =>
@@ -3843,14 +3900,31 @@ const COUNTERPARTY_PAYMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** The company's own Peppol provider, or null (ADR 0205). */
+const peppolProvider = (c: Context): Promise<EInvoiceProvider | null> =>
+  eInvoiceProvider(c.env, new URL(c.request.url).hostname, mailSender(c.env));
+
+const connectionDeps = async (c: Context): Promise<eInvoiceConnection.ConnectionDeps> => ({
+  clock: c.sites.clock,
+  connections: new D1EInvoiceConnectionStore(c.env.DB),
+  catalog: providerCatalog,
+  sealer: await recordSealer(c.env),
+  mail: mailSender(c.env) !== null,
+  demo: isDemo(c.env),
+  provider: () => peppolProvider(c),
+});
+
 /** Invoices received from suppliers (BC38, ADR 0080). */
-function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
+async function supplierInvoiceDeps(c: Context): Promise<supplierInvoices.SupplierInvoiceDeps> {
+  const provider = await peppolProvider(c);
   return {
     supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
     store: c.sites.store,
     clock: c.sites.clock,
     years: new D1RetentionStore(c.env.DB),
-    provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname)?.name ?? null,
+    provider: provider?.receives === true ? provider.name : null,
+    providerLabel: provider?.label ?? null,
+    providerTest: provider?.test ?? false,
   };
 }
 
@@ -3886,23 +3960,24 @@ const SUPPLIER_INVOICE_HANDLERS = {
     purchaseInvoices.decideInvoice(purchaseInvoiceDeps(c), c.actor, id(c), b),
   ),
   'supplierInvoices.list': siteRead(
-    (c) => supplierInvoices.listSupplierInvoices(supplierInvoiceDeps(c), c.actor),
+    async (c) => supplierInvoices.listSupplierInvoices(await supplierInvoiceDeps(c), c.actor),
     (value) => value,
   ),
   'supplierInvoices.record': (c) =>
     withJson(c, async (body) => {
       const result = await supplierInvoices.recordSupplierInvoice(
-        supplierInvoiceDeps(c),
+        await supplierInvoiceDeps(c),
         c.actor,
         body,
       );
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
-  'supplierInvoice.link': siteMutation((c, b) =>
-    supplierInvoices.linkSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c), b),
+  'supplierInvoice.link': siteMutation(async (c, b) =>
+    supplierInvoices.linkSupplierInvoice(await supplierInvoiceDeps(c), c.actor, id(c), b),
   ),
   'supplierInvoice.remove': siteRead(
-    (c) => supplierInvoices.removeSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c)),
+    async (c) =>
+      supplierInvoices.removeSupplierInvoice(await supplierInvoiceDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3921,16 +3996,16 @@ function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
   return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
 }
 
-const invoiceSendDeps = (c: Context): invoiceSends.EInvoiceSendDeps => ({
+const invoiceSendDeps = async (c: Context): Promise<invoiceSends.EInvoiceSendDeps> => ({
   clock: c.sites.clock,
   sends: new D1InvoiceSendStore(c.env.DB),
-  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+  provider: await peppolProvider(c),
 });
 
-const inboxDeps = (c: Context): eInvoiceInbox.InboxDeps => ({
+const inboxDeps = async (c: Context): Promise<eInvoiceInbox.InboxDeps> => ({
   clock: c.sites.clock,
   receipts: new D1ReceiptStore(c.env.DB),
-  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+  provider: await peppolProvider(c),
 });
 
 const letterMailDeps = (c: Context): letterMails.LetterMailDeps => ({
@@ -4048,40 +4123,61 @@ const OFFICE_MONEY_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     }),
   'eInvoiceInbox.list': siteRead(
-    (c) => eInvoiceInbox.listInbox(inboxDeps(c), c.actor),
+    async (c) => eInvoiceInbox.listInbox(await inboxDeps(c), c.actor),
     (value) => value,
   ),
   'eInvoiceInbox.read': siteRead(
-    (c) =>
+    async (c) =>
       eInvoiceInbox.readInboxDocument(
-        inboxDeps(c),
+        await inboxDeps(c),
         c.actor,
         new URL(c.request.url).searchParams.get('reference'),
       ),
     (value) => value,
   ),
-  'eInvoiceInbox.setAside': siteMutation((c, b) =>
-    eInvoiceInbox.setInboxDocumentAside(inboxDeps(c), c.actor, b),
+  'eInvoiceInbox.setAside': siteMutation(async (c, b) =>
+    eInvoiceInbox.setInboxDocumentAside(await inboxDeps(c), c.actor, b),
   ),
   'invoiceSends.list': siteRead(
-    (c) => invoiceSends.listInvoiceSends(invoiceSendDeps(c), c.actor, id(c)),
+    async (c) => invoiceSends.listInvoiceSends(await invoiceSendDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'invoiceSends.send': (c) =>
     withJson(
       c,
       async (body) => {
-        const result = await invoiceSends.sendInvoice(invoiceSendDeps(c), c.actor, id(c), body);
+        const result = await invoiceSends.sendInvoice(
+          await invoiceSendDeps(c),
+          c.actor,
+          id(c),
+          body,
+        );
         return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
       },
       // The file, with room for the characters JSON escapes.
       1_100_000,
     ),
-  'invoiceSends.followUp': siteMutation((c) =>
-    invoiceSends.followUpSend(invoiceSendDeps(c), c.actor, id(c)),
+  'invoiceSends.followUp': siteMutation(async (c) =>
+    invoiceSends.followUpSend(await invoiceSendDeps(c), c.actor, id(c)),
+  ),
+  'invoiceSends.settle': siteMutation(async (c, b) =>
+    invoiceSends.settleSend(await invoiceSendDeps(c), c.actor, id(c), b),
+  ),
+  'eInvoiceConnection.get': siteRead(
+    async (c) => eInvoiceConnection.getConnection(await connectionDeps(c), c.actor),
+    (value) => value,
+  ),
+  'eInvoiceConnection.save': siteMutation(async (c, b) =>
+    eInvoiceConnection.saveConnection(await connectionDeps(c), c.actor, b),
+  ),
+  'eInvoiceConnection.remove': siteMutation(async (c, b) =>
+    eInvoiceConnection.removeConnection(await connectionDeps(c), c.actor, b),
+  ),
+  'eInvoiceConnection.check': siteMutation(async (c) =>
+    eInvoiceConnection.checkConnection(await connectionDeps(c), c.actor),
   ),
   'invoiceSends.file': siteRead(
-    (c) => invoiceSends.readSentFile(invoiceSendDeps(c), c.actor, id(c)),
+    async (c) => invoiceSends.readSentFile(await invoiceSendDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'letterMails.list': siteRead(
@@ -4375,9 +4471,13 @@ type AttachedPhotoCall<D, T> = (
 ) => Promise<Result<T>>;
 
 /** Downloaded, never shown in Flie's own origin: a file from outside may hold anything. */
-function documentResponse(c: Context, { file, bytes }: attachedFiles.OpenedFile): Response {
+function documentResponse(
+  c: Context,
+  { file, bytes }: attachedFiles.OpenedFile,
+  title = file.document?.title ?? '',
+): Response {
   const { contentType } = file.content;
-  const name = downloadName(file.document?.title ?? '', contentType);
+  const name = downloadName(title, contentType);
   const response = photoResponse(c, contentType, bytes.byteLength, bytes);
   response.headers.set('content-disposition', `attachment; filename="${name}"`);
   response.headers.set('content-security-policy', "default-src 'none'; sandbox");
@@ -4397,8 +4497,133 @@ const signedCopies = attachedPhotoHandlers({
   remove: firePermissions.removeSignedCopy,
 });
 
-/** Files attached to a record (BC40, BC43, BC61 and BC62; ADRs 0188 and 0189). */
+const paperFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'company-paper'),
+  kind: 'company-paper',
+  nameOf: async (paperId) => {
+    const paper = await new D1OfficeRegisterStore(c.env.DB).get(REGISTERS.companyPapers, paperId);
+    const name = paper?.['name'] ?? '';
+    return paper === null ? null : typeof name === 'string' ? name : '';
+  },
+  enabled: () => Promise.resolve(true),
+});
+const visitFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'appliance-visit'),
+  kind: 'appliance-visit',
+  nameOf: async (visitId) => {
+    const { appliances } = applianceDeps(c);
+    const visit = await appliances.getVisit(visitId);
+    const appliance = visit === null ? null : await appliances.get(visit.applianceId);
+    return visit === null || appliance === null ? null : `${appliance.label} ${visit.doneOn}`;
+  },
+  enabled: async () => (await currentChoices(applianceDeps(c).choices)).maintenanceRegister,
+});
+const inspectionFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'equipment-inspection'),
+  kind: 'equipment-inspection',
+  nameOf: async (inspectionId) => {
+    const one = await equipmentDeps(c).equipment.get(inspectionId);
+    return one === null ? null : `${one.equipment} ${one.inspectedOn}`;
+  },
+  enabled: async () => (await currentChoices(equipmentDeps(c).choices)).equipmentRegister,
+});
+const vehiclePaperFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'vehicle-paper'),
+  kind: 'vehicle-paper',
+  nameOf: async (paperId) => {
+    const { papers, vehicles } = vehiclePaperDeps(c);
+    const paper = await papers.get(paperId);
+    const vehicle = paper === null ? null : await vehicles.getVehicle(paper.vehicleId);
+    return paper === null ? null : `${vehicle?.label ?? ''} ${paper.validUntil}`.trim();
+  },
+  enabled: () => Promise.resolve(true),
+});
+
+const wasteFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'waste-removal'),
+  kind: 'waste-removal',
+  nameOf: async (removalId) => {
+    const removal = await wasteDeps(c).waste.get(removalId);
+    return removal === null ? null : `waste ${removal.stream} ${removal.removedOn}`;
+  },
+  enabled: async () => (await currentChoices(wasteDeps(c).choices)).wasteRegister,
+});
+
+/** The files of one kind of record; `owner` is what the answer calls the record's id. */
+function recordFileHandlers(
+  deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
+  owner: 'paperId' | 'visitId' | 'inspectionId' | 'removalId',
+): Record<'list' | 'get' | 'put' | 'remove', Handler> {
+  const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
+    id,
+    [owner]: recordId,
+    ...rest,
+  });
+  const fileId = (c: Context): string => c.params['fileId'] ?? '';
+  return {
+    list: siteRead(
+      async (c) => recordFiles.listRecordFiles(await deps(c), c.actor),
+      ({ files, ready }) => ({ files: files.map(shown), ready }),
+    ),
+    get: async (c) => {
+      const result = await recordFiles.openRecordFile(await deps(c), c.actor, id(c), fileId(c));
+      return result.ok
+        ? documentResponse(c, result.value, result.value.name)
+        : respond(c, result, () => null);
+    },
+    put: async (c) => {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+      const bytes = await uploadedBytes(c, DOCUMENT_MAX_BYTES);
+      if (bytes instanceof Response) return bytes;
+      const upload = { id: fileId(c), bytes };
+      const result = await recordFiles.addRecordFile(await deps(c), c.actor, id(c), upload);
+      return respond(
+        c,
+        result,
+        ({ file, replayed }) => ({ file: shown(file), replayed }),
+        result.ok && !result.value.replayed ? 201 : 200,
+      );
+    },
+    remove: siteRead(
+      async (c) => recordFiles.removeRecordFile(await deps(c), c.actor, id(c), fileId(c)),
+      (value) => value,
+    ),
+  };
+}
+const paperFiles = recordFileHandlers(paperFileDeps, 'paperId');
+const visitFiles = recordFileHandlers(visitFileDeps, 'visitId');
+const inspectionFiles = recordFileHandlers(inspectionFileDeps, 'inspectionId');
+const vehiclePaperFiles = recordFileHandlers(vehiclePaperFileDeps, 'paperId');
+const wasteRemovalFiles = recordFileHandlers(wasteFileDeps, 'removalId');
+
+/** Files attached to a record (BC37, BC40, BC43, BC45, BC52, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0115, 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
+  'companyPaperFiles.list': paperFiles.list,
+  'companyPaperFile.get': paperFiles.get,
+  'companyPaperFile.put': paperFiles.put,
+  'companyPaperFile.remove': paperFiles.remove,
+  'applianceVisitFiles.list': visitFiles.list,
+  'applianceVisitFile.get': visitFiles.get,
+  'applianceVisitFile.put': visitFiles.put,
+  'applianceVisitFile.remove': visitFiles.remove,
+  'equipmentInspectionFiles.list': inspectionFiles.list,
+  'equipmentInspectionFile.get': inspectionFiles.get,
+  'equipmentInspectionFile.put': inspectionFiles.put,
+  'equipmentInspectionFile.remove': inspectionFiles.remove,
+  'vehiclePaperFiles.list': vehiclePaperFiles.list,
+  'vehiclePaperFile.get': vehiclePaperFiles.get,
+  'vehiclePaperFile.put': vehiclePaperFiles.put,
+  'vehiclePaperFile.remove': vehiclePaperFiles.remove,
+  'wasteRemovalFiles.list': wasteRemovalFiles.list,
+  'wasteRemovalFile.get': wasteRemovalFiles.get,
+  'wasteRemovalFile.put': wasteRemovalFiles.put,
+  'wasteRemovalFile.remove': wasteRemovalFiles.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,
@@ -6171,6 +6396,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...HAZARDOUS_PRODUCT_HANDLERS,
   ...WASTE_REMOVAL_HANDLERS,
   ...ACCIDENT_HANDLERS,
+  ...SITE_REPORT_HANDLERS,
   ...MAINTENANCE_HANDLERS,
   ...SERVICE_JOB_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
@@ -6330,6 +6556,8 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),
     wageCategories: new D1WageCategoryStore(env.DB),
+    payRecords: new D1PayRecordStore(env.DB),
+    travel: new D1TravelDayStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,
@@ -6658,7 +6886,7 @@ export default {
     // The weekly e-mail about the office's own dates (BC67, ADR 0137), after the other reminders.
     const paperMails =
       paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
-    const sealer = await recordSealer(env);
+    const nightlySealer = await recordSealer(env);
     const officeMail = await sendOfficeMail({
       choices: nightlySites.choices,
       paperworkSources: {
@@ -6669,7 +6897,13 @@ export default {
           demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
         ),
       },
-      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, sealer), sealer),
+      log: new D1OfficeMailLog(
+        env.DB,
+        new D1InspectionVisitStore(env.DB, nightlySealer),
+        new D1PaymentHoldStore(env.DB, nightlySealer),
+        workerRequestStore(env.DB, () => Promise.resolve(nightlySealer)),
+        nightlySealer,
+      ),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
       clock: deps.clock,
@@ -6703,7 +6937,7 @@ export default {
     // go. A night that sent the weekly e-mail has no calls to D1 left for it; the next one does it.
     // Counts only.
     if (officeMail.run === 'done') return;
-    const sealed = await sealOlderPermits(env.DB, sealer);
+    const sealed = await sealOlderPermits(env.DB, nightlySealer);
     console.log(JSON.stringify({ level: 'info', message: 'work permits sealed', ...sealed }));
   },
 } satisfies ExportedHandler<Env>;

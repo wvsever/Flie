@@ -34,8 +34,9 @@ export type ConditionDocument =
 
 /**
  * The papers of BC54 (ADR 0127), printed through the browser's own dialog. The person signs and
- * sends them; an administrator can e-mail the invitation where the company chose that (ADR 0190). The access notice is in the client's name, because the right is the neighbouring
- * owner's (Civil Code, art. 3.67, § 2). Nothing typed here is kept.
+ * sends them; an administrator can e-mail the invitation, and the access notice
+ * to the client, where the company chose that (ADR 0190). That notice is in the client's name,
+ * because the right is the neighbouring owner's (Civil Code, art. 3.67, § 2). Nothing typed here is kept.
  */
 @Component({
   selector: 'flie-site-condition-print',
@@ -229,6 +230,18 @@ export type ConditionDocument =
         [writtenOn]="today()"
       />
     }
+    @if (notice(); as notice) {
+      @if (session.isAdmin()) {
+        <flie-letter-mail
+          kind="access-notice"
+          label="siteCondition.mail.label"
+          [subjectId]="notice.id"
+          [title]="accessTitle()"
+          [paragraphs]="accessText()"
+          [writtenOn]="today()"
+        />
+      }
+    }
   `,
 })
 export class SiteConditionPrint implements OnInit {
@@ -262,6 +275,9 @@ export class SiteConditionPrint implements OnInit {
     this.i18n.t('siteCondition.invite.present'),
     this.i18n.t('siteCondition.invite.contact'),
   ]);
+  protected readonly accessTitle = computed(() =>
+    this.i18n.t('siteCondition.mail.subject', { site: this.site().siteLabel }).slice(0, 200),
+  );
   protected readonly inviteBody = computed(() =>
     this.i18n.t('siteCondition.invite.body', {
       date: this.visitOn() === '' ? '……………' : this.i18n.formatLocalDate(this.visitOn()),
@@ -276,6 +292,34 @@ export class SiteConditionPrint implements OnInit {
   protected readonly notice = computed(() => {
     const doc = this.doc();
     return doc.kind === 'access' ? doc.notice : null;
+  });
+  /**
+   * The notice as text for the client, who completes, signs and sends it. Computed, because a new
+   * list on every render would take back the question whether to send.
+   */
+  protected readonly accessText = computed((): string[] => {
+    const notice = this.notice();
+    if (notice === null) return [];
+    const t = this.i18n.t.bind(this.i18n);
+    return [
+      t('siteCondition.mail.intro', { company: this.company.name() }),
+      '---',
+      t('siteCondition.mail.from'),
+      t('siteCondition.letter.to', { address: notice.address }),
+      t('siteCondition.letter.body', {
+        address: this.site().address || this.site().siteLabel,
+        from: this.i18n.formatLocalDate(notice.fromOn),
+        to: this.i18n.formatLocalDate(notice.untilOn),
+      }),
+      t('siteCondition.letter.purpose', { purpose: notice.purpose }),
+      ...(notice.area ? [t('siteCondition.letter.area', { area: notice.area })] : []),
+      ...(notice.protection
+        ? [t('siteCondition.letter.protection', { protection: notice.protection })]
+        : []),
+      t('siteCondition.letter.law'),
+      t('siteCondition.letter.contractor', { company: this.company.name() }),
+      t('siteCondition.mail.sign'),
+    ];
   });
   /** Photos of the report not shown yet, so nothing is printed with an empty frame. */
   private readonly open = linkedSignal<ReadonlySet<string>>(

@@ -206,7 +206,7 @@ const SECTIONS: readonly Section[] = [
     name: 'snagsRecorded',
     by: 'user',
     sql: `SELECT n.id, s.label AS worksite, n.location, n.description, e.display_name AS responsible,
-            n.state, n.recorded_at AS recordedAt, n.updated_at AS updatedAt
+            n.fix_by AS fixBy, n.state, n.recorded_at AS recordedAt, n.updated_at AS updatedAt
           FROM snags n JOIN worksites s ON s.id = n.worksite_id
           LEFT JOIN employers e ON e.id = n.responsible_employer_id
           WHERE n.recorded_by = ?1 ORDER BY n.recorded_at`,

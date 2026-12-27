@@ -29,8 +29,8 @@ const select = (spec: RegisterSpec): string =>
 
 /**
  * What asks for a look on the day ?1: a paper whose notice or end day is within 30 days or past; a
- * yearly task of the company due within 30 days or past and not ticked, also one of next year that is
- * due early in January; a hired item due back
+ * yearly task of the company, or a line of Flie's with a day the company chose, due within 30 days or
+ * past and not ticked, also one of next year that is due early in January; a hired item due back
  * within 7 days, or any item whose inspection day is within 30; and an open damage file with a day
  * to tell or answer the insurer within 14. `office-rules.ts` in the browser marks the same lines.
  */
@@ -40,13 +40,16 @@ export const OFFICE_DUE = `SELECT
      AND NOT EXISTS (SELECT 1 FROM company_papers n WHERE n.replaces_id = p.id)
      AND MIN(COALESCE(p.notice_by, '9999'), COALESCE(p.ends_on, '9999')) <= date(?1, '+30 days')
   ) AS papers,
-  (SELECT COUNT(*) FROM office_tasks t
+  (SELECT COUNT(*) FROM (
+     SELECT id, NULL AS line, due_month, due_day, first_year, last_year FROM office_tasks
+     UNION ALL SELECT NULL, line, due_month, due_day, first_year, NULL FROM office_line_days) t
    JOIN (SELECT CAST(substr(?1, 1, 4) AS INTEGER) AS year
      UNION ALL SELECT CAST(substr(?1, 1, 4) AS INTEGER) + 1) y
      ON y.year BETWEEN t.first_year AND COALESCE(t.last_year, 9999)
    WHERE t.due_month IS NOT NULL
      AND printf('%04d-%02d-%02d', y.year, t.due_month, t.due_day) <= date(?1, '+30 days')
-     AND NOT EXISTS (SELECT 1 FROM office_ticks k WHERE k.task_id = t.id AND k.year = y.year)
+     AND NOT EXISTS (SELECT 1 FROM office_ticks k WHERE k.year = y.year
+       AND (k.task_id = t.id OR k.line = t.line))
   ) AS tasks,
   (SELECT COUNT(*) FROM tools
    WHERE gone_on IS NULL
@@ -91,7 +94,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
   /** Written after a change, only when that change was made; before a removal with `always`. */
   private audit(
     spec: RegisterSpec,
-    action: 'added' | 'changed' | 'removed',
+    action: 'added' | 'reported' | 'changed' | 'removed',
     id: string,
     actorId: string,
     at: string,
@@ -158,6 +161,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
     record: RegisterRecord,
     actorId: string,
     at: string,
+    action: 'added' | 'reported' = 'added',
   ): Promise<'added' | 'duplicate' | 'full' | RegisterRefusal> {
     const names = columns(spec);
     try {
@@ -171,7 +175,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
              ON CONFLICT (id) DO NOTHING`,
           )
           .bind(...names.map(([name]) => record[name] ?? null), record.id, at, at, spec.max),
-        this.audit(spec, 'added', record.id, actorId, at),
+        this.audit(spec, action, record.id, actorId, at),
         ...(spec.keepsPlaces ? this.places(record.id, at) : []),
       ]);
       if (changed(result)) return 'added';

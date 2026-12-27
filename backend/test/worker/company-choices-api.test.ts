@@ -127,7 +127,10 @@ const DEFAULTS = {
   workerCatchUp: false,
   weatherReturn: false,
   apprenticeSiteNotes: false,
+  siteAccidentEntry: false,
+  siteDamageEntry: false,
   recoveryYearJuly: false,
+  quotationValidDays: 0,
 };
 
 let admin = '';
@@ -212,7 +215,10 @@ describe('company choices (ADR 0045)', () => {
         workerCatchUp: null,
         weatherReturn: null,
         apprenticeSiteNotes: null,
+        siteAccidentEntry: null,
+        siteDamageEntry: null,
         recoveryYear: null,
+        quotationValidDays: null,
         wasteRegister: null,
       },
       version: 0,
@@ -461,7 +467,10 @@ describe('company choices (ADR 0045)', () => {
         workerCatchUp: 0,
         weatherReturn: 0,
         apprenticeSiteNotes: 0,
+        siteAccidentEntry: 0,
+        siteDamageEntry: 0,
         recoveryYearJuly: 0,
+        quotationValidDays: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -583,7 +592,10 @@ describe('company choices (ADR 0045)', () => {
         workerCatchUp: 0,
         weatherReturn: 0,
         apprenticeSiteNotes: 0,
+        siteAccidentEntry: 0,
+        siteDamageEntry: 0,
         recoveryYearJuly: 0,
+        quotationValidDays: 0,
       },
     ]);
   });

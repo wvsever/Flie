@@ -51,6 +51,7 @@ test('a worker adds a photo offline, it uploads on reconnect and the supervisor 
   await mine.getByRole('button', { name: 'Mark complete' }).click();
   await mine.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(mine).toContainText('Completed');
+  await expect(mine).not.toContainText('Waiting to be sent');
   await workerContext.close();
 
   const supervisorContext = await browser.newContext();

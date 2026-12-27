@@ -104,10 +104,16 @@ test('an administrator sees what to pay a supplier and records what was paid', a
   await expect(page.locator(`[data-invoice="${number}"]`)).toBeVisible();
 
   await page.getByRole('link', { name: 'Supplier invoices to pay' }).click();
+  // The page waits for the company's own details, so they never replace what somebody typed.
+  await page.route('**/api/v1/invoices', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
   // The account number is an example from public documentation; it reaches only the download.
   await page.getByRole('link', { name: 'Payment file for the bank' }).click();
   await page.getByLabel('Name of your account').fill('Builders Example');
   await page.getByLabel('Your account number (IBAN)').fill('BE68 5390 0754 7034');
+  await expect(page.getByLabel('Name of your account')).toHaveValue('Builders Example');
   const payable = page.locator(`[data-invoice="${number}"]`);
   await payable.getByRole('checkbox').check();
   await payable.getByLabel('Account number of the supplier (IBAN)').fill('BE68539007547034');

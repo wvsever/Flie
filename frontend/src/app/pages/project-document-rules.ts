@@ -11,7 +11,6 @@ export const DOCUMENT_KINDS = [
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 export const DOCUMENT_TITLE_MAX = 120;
 /** 5 MiB; the server decides. */
-export const DOCUMENT_MAX_BYTES = 5 * 1024 * 1024;
 
 export interface ProjectDocument {
   readonly id: string;

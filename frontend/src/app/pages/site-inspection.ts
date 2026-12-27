@@ -32,6 +32,16 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'not-after-today': 'inspection.error.future',
 };
 
+/** That a dossier was made; its contents are not stored. */
+interface MadeDossier {
+  readonly madeAt: string;
+  readonly inspector: Inspector;
+  readonly from: string;
+  readonly to: string;
+  readonly people: number;
+  readonly byName: string | null;
+}
+
 /**
  * An inspection dossier for one site and period (BC37, from BC7, ADR 0110), for administrators.
  * The server returns only what the chosen kind of inspector's dossier holds and audits that it was
@@ -252,6 +262,35 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           </section>
         </article>
       }
+
+      @if (earlier(); as earlier) {
+        <section class="card" aria-labelledby="inspection-earlier">
+          <h2 id="inspection-earlier">{{ i18n.t('inspection.earlier') }}</h2>
+          <p class="small muted">{{ i18n.t('inspection.earlierHint') }}</p>
+          <ul class="rows">
+            @for (one of earlier; track $index) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title"
+                    >{{ i18n.t(kindKey(one.inspector)) }} · {{ period(one) }}</span
+                  >
+                  <span class="row-meta">{{ madeBy(one) }}</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [attr.aria-label]="i18n.t('inspection.againFor', { what: again(one) })"
+                  (click)="fill(one)"
+                >
+                  {{ i18n.t('inspection.again') }}
+                </button>
+              </li>
+            } @empty {
+              <li class="muted">{{ i18n.t('inspection.noneEarlier') }}</li>
+            }
+          </ul>
+        </section>
+      }
     </div>
   `,
 })
@@ -272,6 +311,8 @@ export class SiteInspection implements OnInit {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly dossier = signal<InspectionDossier | null>(null);
+  /** Null until read; a failed read leaves the list out. */
+  protected readonly earlier = signal<readonly MadeDossier[] | null>(null);
   private readonly lines = computed(() => {
     const dossier = this.dossier();
     return dossier === null ? [] : evidence(dossier);
@@ -306,6 +347,16 @@ export class SiteInspection implements OnInit {
     this.to.set(this.today());
     this.from.set(shiftDays(this.today(), -6));
     void this.load();
+    void this.loadEarlier();
+  }
+
+  private async loadEarlier(): Promise<void> {
+    try {
+      const path = `/worksites/${this.id()}/inspection-dossiers`;
+      this.earlier.set((await this.api.get<{ dossiers: MadeDossier[] }>(path)).dossiers);
+    } catch {
+      this.earlier.set(null);
+    }
   }
 
   private async load(): Promise<void> {
@@ -343,6 +394,7 @@ export class SiteInspection implements OnInit {
           { inspector: this.inspector(), from: this.from(), to: this.to() },
         ),
       );
+      void this.loadEarlier();
     } catch (error: unknown) {
       this.fail(error);
     } finally {
@@ -350,14 +402,36 @@ export class SiteInspection implements OnInit {
     }
   }
 
-  protected period(dossier: InspectionDossier): string {
+  /** Puts an earlier one's choices in the form; nothing is made until the person asks. */
+  protected fill(one: MadeDossier): void {
+    this.inspector.set(one.inspector);
+    this.from.set(one.from);
+    this.to.set(one.to);
+    this.dossier.set(null);
+    document.getElementById('inspection-kind')?.focus();
+  }
+
+  protected again(one: MadeDossier): string {
+    return `${this.i18n.t(this.kindKey(one.inspector))}, ${this.period(one)}`;
+  }
+
+  protected madeBy(one: MadeDossier): string {
+    const when = this.moment(one);
+    const made =
+      one.byName === null
+        ? this.i18n.t('inspection.made', { when })
+        : this.i18n.t('inspection.madeBy', { when, name: one.byName });
+    return `${made} · ${this.i18n.t('inspection.people', { count: one.people })}`;
+  }
+
+  protected period(dossier: Pick<InspectionDossier, 'from' | 'to'>): string {
     return this.i18n.t('common.fromTo', {
       from: this.i18n.formatLocalDate(dossier.from),
       to: this.i18n.formatLocalDate(dossier.to),
     });
   }
 
-  protected moment(dossier: InspectionDossier): string {
+  protected moment(dossier: Pick<InspectionDossier, 'madeAt'>): string {
     return new Intl.DateTimeFormat(this.i18n.locale(), {
       dateStyle: 'medium',
       timeStyle: 'short',

@@ -29,7 +29,7 @@ export type EmployerRegister = 'working-partner' | 'company-contact';
 /** What the sealed text is bound to, beside the record's id. */
 const SCOPE = 'sealed_worker_records.sealed';
 
-interface Row {
+export interface SealedRow {
   readonly id: string;
   readonly sealed: string;
   readonly version: number;
@@ -80,7 +80,7 @@ export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<
   }
 
   /** The facts a row holds with the ids it is filed under. */
-  private async toRecord(sealer: RecordSealer, row: Row): Promise<OfficeRecord<F>> {
+  private async toRecord(sealer: RecordSealer, row: SealedRow): Promise<OfficeRecord<F>> {
     const facts = await openRecord<F>(sealer, this.scope, row.id, row.sealed);
     const ids = this.filing.ids.flatMap(([column, field]) => {
       const id = row[column];
@@ -126,20 +126,29 @@ export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<
       .bind(this.newId(), actorId, `${this.register}.${action}`, this.register, id, at, metadata);
   }
 
-  async list(): Promise<OfficeRecord<F>[]> {
-    const sealer = await this.sealer();
-    const rows = await this.db
+  /** The records as stored, for a batch with other reads; `opened` reads them. */
+  listStatement(): D1PreparedStatement {
+    return this.db
       .prepare(`${this.select} WHERE register = ? ORDER BY created_at DESC, id LIMIT ?`)
-      .bind(this.register, RECORDS_MAX)
-      .all<Row>();
-    return Promise.all(rows.results.map((row) => this.toRecord(sealer, row)));
+      .bind(this.register, RECORDS_MAX);
+  }
+
+  async opened(rows: readonly SealedRow[]): Promise<OfficeRecord<F>[]> {
+    const sealer = await this.sealer();
+    return Promise.all(rows.map((row) => this.toRecord(sealer, row)));
+  }
+
+  async list(): Promise<OfficeRecord<F>[]> {
+    // Without a key nothing is read at all.
+    await this.sealer();
+    return this.opened((await this.listStatement().all<SealedRow>()).results);
   }
 
   async get(id: string): Promise<OfficeRecord<F> | null> {
     const row = await this.db
       .prepare(`${this.select} WHERE id = ? AND register = ?`)
       .bind(id, this.register)
-      .first<Row>();
+      .first<SealedRow>();
     return row === null ? null : this.toRecord(await this.sealer(), row);
   }
 
@@ -221,7 +230,7 @@ export const studentContractStore = (
   key: Key,
 ): OfficeRecordStore<StudentContract> =>
   new D1SealedRecordStore<StudentContract>(db, key, 'student-contract');
-export const workerRequestStore = (db: D1Database, key: Key): OfficeRecordStore<WorkerRequest> =>
+export const workerRequestStore = (db: D1Database, key: Key): D1SealedRecordStore<WorkerRequest> =>
   new D1SealedRecordStore<WorkerRequest>(db, key, 'worker-request', requestKeptFrom);
 export const noticeNumberStore = (
   db: D1Database,

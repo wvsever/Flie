@@ -1,7 +1,7 @@
 /**
  * The weekly e-mail about the office's own dates (BC67, ADR 0137), in the company's language: how
  * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections,
- * recognitions and letters on public works ask for a look, which paperwork is still open and what
+ * invoices, quotations, recognitions and letters on public works ask for a look, which paperwork is still open and what
  * is due for tenders, vehicle fines and inspections (ADR 0171), and where to find them. Counts
  * only: never the name of a paper, a site or a person. Pure functions, no I/O.
  */
@@ -18,6 +18,10 @@ export interface OfficeCounts {
   readonly inspections: number;
   /** The company's own recognitions that ended, or whose extension must be asked soon. */
   readonly recognitions: number;
+  /** Kinds of prevention document that ended or end within 90 days (BC37). */
+  readonly prevention: number;
+  /** Collective agreements the company added itself that end soon or just ended (BC30). */
+  readonly ownAgreements: number;
   /** Letters still to send about something that happened on a public works contract. */
   readonly publicLetters: number;
   /** Advances on public contracts asked for 30 days ago or more, not received (BC81). */
@@ -28,6 +32,8 @@ export interface OfficeCounts {
   readonly receipts: number;
   /** Flemish waste removals of an earlier month with an empty register column (BC52). */
   readonly register: number;
+  /** Open snags whose last day has passed (BC19). */
+  readonly lateSnags: number;
   /** Privacy requests to finish and data incidents to decide about (BC63). */
   readonly privacyLog: number;
   /** 1 when a setting changed since the draft privacy papers (BC63). */
@@ -56,6 +62,38 @@ export interface OfficeCounts {
   readonly letters: number;
   /** Visits by an inspectorate with a last day that is near or past (BC92). */
   readonly visits: number;
+  /** Customer invoices past their due day, still open and not disputed (BC66). */
+  readonly lateInvoices: number;
+  /** Supplier invoices still open and due within a week, or overdue (BC70). */
+  readonly supplierInvoices: number;
+  /** Quotations without an answer whose day to ask again has come (BC69). */
+  readonly quotations: number;
+  /** Claims in a bankruptcy to enter within 30 days, or whose last day passed (BC77). */
+  readonly claims: number;
+  /** Approved receipts nobody recorded a repayment for (BC14). */
+  readonly repayments: number;
+  /** 1 when nobody looked for a week at the Peppol provider's inbox (BC38). */
+  readonly inbox: number;
+  /** Letters of a creditor whose declaration is still open (BC82). */
+  readonly declarations: number;
+  /** Services, leak checks and reports of appliances in service within 30 days or passed (BC57). */
+  readonly maintenance: number;
+  /** Dates of the categories agreement for workers who may be starting out (BC35). */
+  readonly starters: number;
+  /** Sites where the plan soon asks for more toilets or urinals (BC80). */
+  readonly toilets: number;
+  /** Contract guarantees and warranties that end within 60 days (BC65). */
+  readonly guarantees: number;
+  /** Open complaints and repairs whose next step was due (BC64). */
+  readonly repairs: number;
+  /** Amounts held back to ask for, to chase or whose guarantee ends (BC68). */
+  readonly held: number;
+  /** Maintenance contracts that renew soon, or whose next visit is not planned (BC76). */
+  readonly agreements: number;
+  /** Installed devices still to tell the grid operator or energy agency about (BC56). */
+  readonly notices: number;
+  /** Written requests of workers still to answer (BC91). */
+  readonly requests: number;
 }
 
 const KINDS = [
@@ -66,11 +104,14 @@ const KINDS = [
   'dossier',
   'inspections',
   'recognitions',
+  'prevention',
+  'ownAgreements',
   'publicLetters',
   'publicAdvances',
   'pumping',
   'receipts',
   'register',
+  'lateSnags',
   'privacyLog',
   'privacyPapers',
   'terms',
@@ -85,6 +126,22 @@ const KINDS = [
   'tenders',
   'letters',
   'visits',
+  'lateInvoices',
+  'supplierInvoices',
+  'quotations',
+  'claims',
+  'repayments',
+  'inbox',
+  'declarations',
+  'maintenance',
+  'starters',
+  'toilets',
+  'guarantees',
+  'repairs',
+  'held',
+  'agreements',
+  'notices',
+  'requests',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -95,11 +152,14 @@ export const NOTHING_DUE: OfficeCounts = {
   dossier: 0,
   inspections: 0,
   recognitions: 0,
+  prevention: 0,
+  ownAgreements: 0,
   publicLetters: 0,
   publicAdvances: 0,
   pumping: 0,
   receipts: 0,
   register: 0,
+  lateSnags: 0,
   privacyLog: 0,
   privacyPapers: 0,
   terms: 0,
@@ -114,12 +174,29 @@ export const NOTHING_DUE: OfficeCounts = {
   tenders: 0,
   letters: 0,
   visits: 0,
+  lateInvoices: 0,
+  supplierInvoices: 0,
+  quotations: 0,
+  claims: 0,
+  repayments: 0,
+  inbox: 0,
+  declarations: 0,
+  maintenance: 0,
+  starters: 0,
+  toilets: 0,
+  guarantees: 0,
+  repairs: 0,
+  held: 0,
+  agreements: 0,
+  notices: 0,
+  requests: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
 export const paperworkCounts = (open: {
   readonly wasteReceipts: readonly { readonly count: number }[];
   readonly wasteRegister: readonly { readonly count: number }[];
+  readonly lateSnags: readonly { readonly count: number }[];
   readonly privacyRequests: readonly unknown[];
   readonly privacyIncidents: readonly unknown[];
   readonly privacySettingsChanged: boolean;
@@ -137,6 +214,7 @@ export const paperworkCounts = (open: {
   OfficeCounts,
   | 'receipts'
   | 'register'
+  | 'lateSnags'
   | 'privacyLog'
   | 'privacyPapers'
   | 'terms'
@@ -151,6 +229,7 @@ export const paperworkCounts = (open: {
 > => ({
   receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
   register: open.wasteRegister.reduce((sum, { count }) => sum + count, 0),
+  lateSnags: open.lateSnags.reduce((sum, { count }) => sum + count, 0),
   privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
   privacyPapers: open.privacySettingsChanged ? 1 : 0,
   terms: open.termsPassed,
@@ -190,11 +269,14 @@ const WORDS: Readonly<
       dossier: 'Papers of workers and subcontractors that end or have ended',
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
+      prevention: 'Prevention plans, or the external prevention service, that end soon or ended',
+      ownAgreements: 'Collective agreements your company added that end soon or just ended',
       publicLetters: 'Letters still to send on public works',
       publicAdvances: 'Advances on public contracts asked for and not received',
       pumping: 'Yearly returns for pumped groundwater to look at, before 15 March',
       receipts: 'Waste removals without a receipt recorded',
       register: 'Waste removals in Flanders with empty register columns',
+      lateSnags: 'Open snags whose last day has passed',
       privacyLog: 'Privacy requests and data incidents to answer',
       privacyPapers: 'Privacy papers to look at again, because settings changed',
       terms: 'Terms given to a subcontractor or supplier that have passed',
@@ -209,6 +291,22 @@ const WORDS: Readonly<
       tenders: 'Dates of public tenders',
       letters: 'Letters about vehicle fines to answer or pay',
       visits: 'Inspection visits with something still to do',
+      lateInvoices: 'Customer invoices past their due day',
+      supplierInvoices: 'Supplier invoices to pay within a week or overdue',
+      quotations: 'Quotations to ask the customer about',
+      claims: 'Claims to enter in a bankruptcy',
+      repayments: 'Approved receipts to pay back',
+      inbox: 'Peppol inbox nobody looked at for a week',
+      declarations: 'Claims on what the company owes, with a declaration still to send',
+      maintenance: 'Maintenance, leak checks and reports for appliances at customers',
+      starters: 'Wage category dates of workers who may be starting out',
+      toilets: 'Sites where the plan soon asks for more toilets or urinals',
+      guarantees: 'Contract guarantees and warranties that end soon',
+      repairs: 'Complaints and repairs with a step overdue',
+      held: 'Amounts held back that need attention',
+      agreements: 'Maintenance contracts that renew soon or need a visit planned',
+      notices: 'Installed devices to notify to the grid operator or energy agency',
+      requests: 'Written requests from workers still to answer',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -224,11 +322,15 @@ const WORDS: Readonly<
       dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
+      prevention:
+        'Preventieplannen, of de externe preventiedienst, die binnenkort aflopen of voorbij zijn',
+      ownAgreements: 'Cao’s die je bedrijf toevoegde en die binnenkort aflopen of net voorbij zijn',
       publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
       publicAdvances: 'Gevraagde voorschotten op overheidsopdrachten die nog niet betaald zijn',
       pumping: 'Jaarlijkse aangiften voor opgepompt grondwater om na te kijken, vóór 15 maart',
       receipts: 'Afvalafvoeren zonder geregistreerd ontvangstbewijs',
       register: 'Afvalafvoeren in Vlaanderen met lege kolommen in het register',
+      lateSnags: 'Open opleverpunten waarvan de uiterste dag voorbij is',
       privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
       privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
       terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
@@ -244,6 +346,23 @@ const WORDS: Readonly<
       tenders: 'Data van offertes voor overheidsopdrachten',
       letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
       visits: 'Inspectiebezoeken waarvoor nog iets moet gebeuren',
+      lateInvoices: 'Klantenfacturen voorbij hun vervaldag',
+      supplierInvoices: 'Leveranciersfacturen om binnen een week te betalen of al vervallen',
+      quotations: 'Offertes om bij de klant na te vragen',
+      claims: 'Schuldvorderingen om in een faillissement in te dienen',
+      repayments: 'Goedgekeurde bonnetjes om terug te betalen',
+      inbox: 'Peppol-inbox waar al een week niemand naar keek',
+      declarations:
+        'Beslagen op wat het bedrijf verschuldigd is, met een verklaring die nog weg moet',
+      maintenance: 'Onderhoud, lekcontroles en meldingen voor toestellen bij klanten',
+      starters: 'Data voor de looncategorie van werknemers die misschien starters zijn',
+      toilets: 'Werven waar de planning binnenkort meer toiletten of urinoirs vraagt',
+      guarantees: 'Contractuele waarborgen en garanties die binnenkort aflopen',
+      repairs: 'Klachten en herstellingen met een stap die te laat is',
+      held: 'Ingehouden bedragen die aandacht vragen',
+      agreements: 'Onderhoudscontracten die binnenkort verlengen of een bezoek nodig hebben',
+      notices: 'Geplaatste toestellen om te melden aan de netbeheerder of het energieagentschap',
+      requests: 'Schriftelijke vragen van werknemers om te beantwoorden',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -259,11 +378,16 @@ const WORDS: Readonly<
       dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
+      prevention:
+        'Plans de prévention, ou service externe de prévention, qui se terminent bientôt ou sont terminés',
+      ownAgreements:
+        'CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer',
       publicLetters: 'Lettres encore à envoyer pour des marchés publics',
       publicAdvances: 'Avances demandées sur des marchés publics et non reçues',
       pumping: 'Déclarations annuelles d’eau souterraine pompée à vérifier, avant le 15 mars',
       receipts: 'Évacuations de déchets sans reçu enregistré',
       register: 'Évacuations de déchets en Flandre avec des colonnes vides dans le registre',
+      lateSnags: 'Réserves ouvertes dont le dernier jour est passé',
       privacyLog: 'Demandes et incidents liés aux données à traiter',
       privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
       terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
@@ -278,6 +402,24 @@ const WORDS: Readonly<
       tenders: 'Échéances d’offres pour des marchés publics',
       letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',
       visits: 'Visites d’inspection avec quelque chose encore à faire',
+      lateInvoices: 'Factures clients dont l’échéance est dépassée',
+      supplierInvoices: 'Factures fournisseurs à payer dans la semaine ou échues',
+      quotations: 'Devis à relancer auprès du client',
+      claims: 'Créances à déclarer dans une faillite',
+      repayments: 'Tickets approuvés à rembourser',
+      inbox: 'Boîte Peppol que personne n’a consultée depuis une semaine',
+      declarations: 'Saisies sur ce que l’entreprise doit, avec une déclaration encore à envoyer',
+      maintenance:
+        'Entretiens, contrôles d’étanchéité et rapports pour des appareils chez des clients',
+      starters: 'Dates de catégorie salariale de travailleurs peut-être débutants',
+      toilets: 'Chantiers où le planning demande bientôt plus de toilettes ou d’urinoirs',
+      guarantees: 'Garanties contractuelles et commerciales qui se terminent bientôt',
+      repairs: 'Plaintes et réparations avec une étape en retard',
+      held: 'Retenues à suivre',
+      agreements: 'Contrats d’entretien bientôt reconduits ou avec une visite à planifier',
+      notices:
+        'Appareils installés à signaler au gestionnaire de réseau ou à l’agence de l’énergie',
+      requests: 'Demandes écrites de travailleurs auxquelles répondre',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

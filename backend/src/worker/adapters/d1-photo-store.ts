@@ -89,6 +89,16 @@ const FILE_TABLES = [
   'site_permits',
   // Files attached to a record (BC40, BC43, BC61 and BC62, ADRs 0188 and 0189).
   'attached_files',
+  // The company's own papers (BC67, ADR 0137).
+  'company_paper_files',
+  // The certificates of maintenance visits (BC57, ADR 0116).
+  'appliance_visit_files',
+  // The reports of equipment inspections (BC37, ADR 0111).
+  'equipment_inspection_files',
+  // The papers of vehicles (BC45, ADR 0049).
+  'vehicle_paper_files',
+  // The receipts of waste removals (BC52, ADR 0115).
+  'waste_removal_files',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

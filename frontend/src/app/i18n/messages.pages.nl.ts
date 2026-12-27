@@ -1053,6 +1053,18 @@ export const pagesNl: PageMessages = {
     'Lijn {number} is niet volledig: controleer de omschrijving, hoeveelheid, prijzen en btw-code.',
   'quotes.removeLine': 'Lijn verwijderen',
   'quotes.removeLineOne': 'Lijn {number} verwijderen',
+  'quoteChange.title': 'Alle prijzen met een percentage wijzigen',
+  'quoteChange.intro':
+    'Verlaagt of verhoogt de prijs per eenheid van elke lijn, bijvoorbeeld na overleg met de klant of om een oudere offerte bij te werken. Uw kosten en preventielijnen blijven zoals ze zijn. De klant ziet alleen de nieuwe prijzen.',
+  'quoteChange.way': 'Wijziging',
+  'quoteChange.lower': 'Prijzen verlagen',
+  'quoteChange.raise': 'Prijzen verhogen',
+  'quoteChange.rate': 'Met (%)',
+  'quoteChange.apply': 'Prijzen wijzigen',
+  'quoteChange.undo': 'Ongedaan maken',
+  'quoteChange.done':
+    '{count} prijzen gewijzigd, {kept} lijnen ongewijzigd. Controleer de totalen en bewaar.',
+  'quoteChange.undone': 'De vorige prijzen staan er weer.',
   'quotes.addLine': 'Lijn toevoegen',
   'quotes.send': 'Ter beoordeling sturen',
   'quotes.unsaved': 'Niet-bewaarde wijzigingen: bewaar voor u verstuurt.',
@@ -1934,7 +1946,7 @@ export const pagesNl: PageMessages = {
     'Uw rechten: u kunt vragen de foto’s van uw woning te zien, bezwaar maken of vragen ze te verwijderen. U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
   'siteCondition.accessTitle': 'Toegang over het terrein van een buur',
   'siteCondition.accessHint':
-    'Een buur moet toegang dulden als die nodig is voor bouw- of herstellingswerken, na voorafgaande kennisgeving, tenzij er rechtmatige redenen zijn om te weigeren; schade wordt vergoed (Burgerlijk Wetboek, art. 3.67, § 2). Het recht is dat van de naburige eigenaar, dus uw klant tekent de kennisgeving. Het artikel geeft geen vorm of aantal dagen. Flie verstuurt niets.',
+    'Een buur moet toegang dulden als die nodig is voor bouw- of herstellingswerken, na voorafgaande kennisgeving, tenzij er rechtmatige redenen zijn om te weigeren; schade wordt vergoed (Burgerlijk Wetboek, art. 3.67, § 2). Het recht is dat van de naburige eigenaar, dus uw klant tekent de kennisgeving. Het artikel geeft geen vorm of aantal dagen. Flie verstuurt niets naar de buur.',
   'siteCondition.accessNew': 'Nieuwe kennisgeving',
   'siteCondition.accessNotice': 'Kennisgeving van toegang tot uw terrein',
   'siteCondition.confirmAccess': 'De kennisgeving voor {address} verwijderen?',
@@ -1955,6 +1967,12 @@ export const pagesNl: PageMessages = {
   'siteCondition.access.refused': 'Geweigerd',
   'siteCondition.access.notSent': 'nog niet verstuurd',
   'siteCondition.access.sent': 'verstuurd op {date}, nog geen antwoord',
+  'siteCondition.mail.label': 'Naar uw klant mailen',
+  'siteCondition.mail.subject': 'Kennisgeving voor uw buur: {site}',
+  'siteCondition.mail.intro':
+    'Hieronder staat de kennisgeving voor uw buur over de toegang tot zijn of haar terrein voor de werken. Het recht om die te vragen is van u als eigenaar. Vul dus uw naam en adres in, teken en bezorg ze zelf aan uw buur, vóór de werken beginnen. Laat {company} weten wanneer u ze verstuurd hebt en wat het antwoord is.',
+  'siteCondition.mail.from': 'Van: [uw naam en adres]',
+  'siteCondition.mail.sign': '[Datum en uw handtekening]',
   'siteCondition.letter.from': 'Van: ………………………………………… (eigenaar)',
   'siteCondition.letter.owner': 'Adres: …………………………………………',
   'siteCondition.letter.to': 'Aan de eigenaar en bewoner van: {address}',
@@ -3338,6 +3356,8 @@ export const pagesNl: PageMessages = {
   'vehicles.archived': 'Gearchiveerd',
   'vehicles.unassigned': 'Aan niemand toegewezen.',
   'vehicles.endFor': 'Gebruik van {vehicle} door {name} beëindigen',
+  'vehicles.handover':
+    'Om het door te geven, beëindigt u eerst het huidige gebruik. De volgende persoon kan dezelfde dag beginnen; elk noteert dan de eigen ritten.',
   'vehicles.assignTo': '{vehicle} toewijzen aan',
   'vehicles.chooseWorker': 'Kies een werknemer',
   'vehicles.startsOn': 'Vanaf',
@@ -3348,7 +3368,7 @@ export const pagesNl: PageMessages = {
   'vehicles.archivedDone': 'Voertuig gearchiveerd.',
   'vehicles.restored': 'Voertuig hersteld.',
   'vehicles.error.overlapping':
-    'Iemand heeft dit voertuig al op een van die dagen. Beëindig eerst die toewijzing en wijs het dan toe vanaf de volgende dag.',
+    'Iemand heeft dit voertuig al op een van die dagen. Beëindig eerst die toewijzing. Vanaf die laatste dag kan het naar iemand anders.',
   'vehicles.error.assigned':
     'Dit voertuig is nog toegewezen. Beëindig de toewijzing voor je het archiveert.',
   'vehicles.error.archived': 'Dit voertuig is gearchiveerd. Herstel het eerst.',
@@ -3453,9 +3473,13 @@ export const pagesNl: PageMessages = {
     'Totalen die verschillen van de goedgekeurde cijfers: {count}. Het bestand kan nog niet gedownload worden. Laad de pagina opnieuw; verschilt een totaal nog, open dan de week in Uren en bekijk de vetgedrukte rijen.',
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
-    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel. Bij gewerkte uren geven de laatste kolommen de minuten boven 8 en 9 uur per dag, de minuten na 40 uur in de week, of het een zaterdag, een zondag of een feestdag uit je kalender is, en de minuten gewerkt tussen 20 en 22 uur en tussen 22 en 6 uur. Werk na middernacht telt op de dag waarop het begon. De nachtminuten zijn leeg voor weken die zijn goedgekeurd voordat Flie ze bijhield. Het zijn feiten: of het overuren zijn of recht geven op een toeslag, beslist je loonadministratie.',
+    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel. Bij gewerkte uren geven verdere kolommen de minuten boven 8 en 9 uur per dag, de minuten na 40 uur in de week, of het een zaterdag, een zondag of een feestdag uit je kalender is, en de minuten gewerkt tussen 20 en 22 uur en tussen 22 en 6 uur. Werk na middernacht telt op de dag waarop het begon. De nachtminuten zijn leeg voor weken die zijn goedgekeurd voordat Flie ze bijhield. Het zijn feiten: of het overuren zijn of recht geven op een toeslag, beslist je loonadministratie.',
   'payroll.daysOffHint':
     'Een dag van een goedgekeurde vakantie die de bedrijfskalender als feestdag aanduidt, krijgt een feestdaglijn, en een collectieve rustdag krijgt een rustdaglijn voor een werknemer die als arbeider van een PC 124-werkgever is aangeduid, met dezelfde minuten; de kolom day_off noemt de dag. Een dag bouwverlof blijft een vakantielijn. De minuten zijn de aangevraagde tijd, geen getelde vakantiedagen.',
+  'payroll.factsHint':
+    'Op een dag met gewerkte uren herhalen de laatste twee kolommen de uren met een sectortoeslag en de verplaatsingen die je vastlegde.',
+  'payroll.factsLeftOut':
+    'Voor een dag zonder goedgekeurde uren in dit bestand zijn uren met een toeslag of verplaatsingen vastgelegd. Die staan er dus niet in: {days}.',
   'payroll.restDaysKept':
     'Collectieve rustdagen in de goedgekeurde vakantie van een werknemer die niet als arbeider van een PC 124-werkgever is aangeduid, blijven vakantielijnen, genoemd in de kolom day_off, zodat je sociaal secretariaat kan beslissen: {days}.',
   'payroll.monthTitle': 'Hele maand',
@@ -4139,6 +4163,8 @@ export const pagesNl: PageMessages = {
     'Alleen een voertuig van categorie N3 dat niet is uitgerust om goederen te vervoeren en een kraan heeft met een hefmoment van minstens 400 kNm. Een vrachtwagen met een laadkraan is er geen.',
   'emissions.lettersHint':
     'Op het certificaat van overeenstemming, vak 47, staat bij Euro VI van een vrachtwagen een letter. Kies Euro VI-D of VI-E als er D of E staat, en Euro 6 voor A, B of C.',
+  'emissions.parkingDisc':
+    'In Wallonië legt een voertuig met een maximale toegelaten massa boven 7,5 ton vanaf 1 juni 2027 een parkeerschijf als het binnen de bebouwde kom op de openbare weg staat, voor ten hoogste 8 uur na elkaar, tenzij plaatselijke regels anders bepalen. Een AI-lezing van het besluit van 17 juli 2025, art. 20; geen jurist keek dit na.',
   'emissions.hybridCo2': 'CO₂ in g/km (alleen hybride)',
   'emissions.hybridShort': 'hybride, {co2} g CO₂/km',
   'zones.hybridUpTo': 'hybrides tot {co2} g CO₂/km',
@@ -4564,6 +4590,10 @@ export const pagesNl: PageMessages = {
   'snags.photoAlt': 'Foto {n} van het punt bij {location}',
   'snags.responsible': 'Te herstellen door',
   'snags.responsibleIs': 'Hersteld door {name}',
+  'snags.fixBy': 'Klaar tegen',
+  'snags.saveDay': 'Dag bewaren',
+  'snags.readyBy': 'klaar tegen {date}',
+  'snags.late': 'Te laat: dit moest klaar zijn tegen {date}.',
   'snags.nobody': 'nog niemand aangeduid',
   'snags.ownCompany': '{name} (ons bedrijf)',
   'snags.none': 'Nog geen opleverpunten genoteerd.',
@@ -5499,6 +5529,11 @@ export const pagesNl: PageMessages = {
   'planSafety.item': '{name} op {site} op {date}',
   'planSafety.itemDays': '{name} op {site}: {days} geplande dagen, van {from} tot {to}',
   'planSafety.open': 'Vul het in voor {name} in het dossier',
+  'planTraining.title': 'Opleiding voor PU-schuim en lijm',
+  'planTraining.hint':
+    'Deze medewerkers staan gepland waar een product met diisocyanaten in gebruik is, en er is geen opleiding genoteerd die op die dagen geldt. Flie weet niet wie het product zal gebruiken. Een opmerking blokkeert de planning nooit. Gelezen door AI; geen jurist keek dit na.',
+  'planTraining.text':
+    '{products}: wie ermee werkt of dat werk leidt, heeft eerst de opleiding over diisocyanaten nodig.',
   'planLending.title': 'Eigen werknemers op het project van een ander bedrijf',
   'planLending.question': 'Wordt {name} ter beschikking gesteld van een ander bedrijf?',
   'planLending.item':
@@ -5728,7 +5763,7 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.certificateUntil': 'keuringsbewijs tot {date}',
   'vehiclePapers.certificateEnded': 'keuringsbewijs verlopen op {date}',
   'vehiclePapers.hint':
-    'Typ de datums die op de documenten staan. Flie bewaart een referentie en datums, nooit een kopie, en berekent geen keuringstermijn of geldigheid: de gewesten hebben de regels gewijzigd en de gelezen teksten mengen hun versies. Het Overzicht herinnert u eraan voor een document verloopt en de Planning meldt een voertuig dat gepland is na het einde van zijn keuringsbewijs; niets houdt een rit tegen. Niet nagekeken door een specialist.',
+    'Typ de datums die op de documenten staan. U kunt het document zelf toevoegen als PDF of foto; Flie bewaart het versleuteld, leest het niet en berekent geen keuringstermijn of geldigheid: de gewesten hebben de regels gewijzigd en de gelezen teksten mengen hun versies. Het Overzicht herinnert u eraan voor een document verloopt en de Planning meldt een voertuig dat gepland is na het einde van zijn keuringsbewijs; niets houdt een rit tegen. Niet nagekeken door een specialist.',
   'vehiclePapers.kind': 'Document',
   'vehiclePapers.kind.inspection-certificate': 'Keuringsbewijs',
   'vehiclePapers.kind.exceptional-transport': 'Vergunning uitzonderlijk vervoer',
@@ -5743,6 +5778,8 @@ export const pagesNl: PageMessages = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'De vergunning en de eventuele bijlagen moeten aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is. In Vlaanderen moet het de originele zijn (koninklijk besluit van 2 juni 2010, art. 36); in Wallonië geldt het decreet van 4 april 2019 (art. 8, § 2). Vraag het voor Brussel aan de overheid die de vergunning gaf. Flie controleert dit niet. Niet nagekeken door een specialist.',
+  'vehiclePapers.addFile': 'Het document zelf toevoegen',
+  'vehiclePapers.fileOf': '{name} van {vehicle}, tot {date}',
   'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
@@ -6045,6 +6082,18 @@ export const pagesNl: PageMessages = {
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
   'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
+  'invoiceFile.choose': 'De hoeveelheden uit het factuurbestand lezen (optioneel)',
+  'invoiceFile.hint':
+    'Het XML-bestand van deze factuur, zoals u het via Peppol ontvangt. Het wordt op dit toestel gelezen en niet verstuurd.',
+  'invoiceFile.lines': 'Lijnen van het factuurbestand',
+  'invoiceFile.noQuantity':
+    'Het bestand heeft hier geen hoeveelheid die Flie kan gebruiken. Typ ze zelf.',
+  'invoiceFile.notOrdered': 'Niet op een bestelling',
+  'invoiceFile.fill': 'Deze hoeveelheden invullen',
+  'invoiceFile.other': 'Dit bestand is {number} van {supplier}, niet het document op deze pagina.',
+  'invoiceFile.read':
+    '{matched} van {count} lijnen hebben dezelfde naam en eenheid als een bestellijn. Kies de andere zelf.',
+  'invoiceFile.filled': 'Hoeveelheden ingevuld: {count}. Kijk ze na en bewaar.',
   'invoiceOrder.open': 'Bestelling',
   'invoiceOrder.openNamed': '{number} aan een bestelling koppelen',
   'invoiceOrder.title': 'Factuur en bestelling',
@@ -6216,6 +6265,8 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.repay.day': 'Terugbetaald op',
   'expenseReceipts.repay.record': 'Registreer als terugbetaald',
   'expenseReceipts.repay.recordFor': 'Registreer als terugbetaald aan {name}: {amount}',
+  'expenseReceipts.repay.invoice':
+    'Lijkt op factuur {number} van {supplier}: {day}, {amount}. Kijk na dat het niet twee keer betaald wordt.',
   'expenseReceipts.repay.none': 'Niets terug te betalen.',
   'expenseReceipts.repay.done':
     'Terugbetaald of niet nodig, voor uitgaven in deze periode ({count})',
@@ -6635,6 +6686,7 @@ export const pagesNl: PageMessages = {
   'equipment.save': 'Keuring noteren',
   'equipment.list': 'Genoteerde keuringen',
   'equipment.none': 'Geen keuring genoteerd.',
+  'equipment.addReport': 'Het verslag zelf toevoegen',
   'equipment.nextPassed': 'Dag van de volgende keuring voorbij',
   'equipment.inspectedShown': 'gekeurd op {date} door {company}',
   'equipment.nextShown': 'volgende uiterlijk op {date}',
@@ -7477,6 +7529,11 @@ export const pagesNl: PageMessages = {
     'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
   'payments.never':
     'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. De ingehouden bedragen zijn die welke jij invult of bevestigt. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+  'payments.forInvoice': '{amount} voor factuur {number}',
+  'payments.notLinked': '{amount} is nog niet aan een factuur gekoppeld',
+  'payments.link': 'Aan een factuur koppelen',
+  'payments.linkNamed': 'De betaling van {day} aan een factuur koppelen',
+  'payments.linkTo': 'Leveranciersfactuur',
   'payments.record': 'Een betaling vastleggen',
   'payments.recordFor': 'Betalingen aan {name}',
   'payments.correctTitle': 'Een betaling verbeteren',
@@ -7584,6 +7641,15 @@ export const pagesNl: PageMessages = {
   'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
   // The site diary (BC7, ADR 0051).
   // An inspection dossier per site and period (BC37, ADR 0110).
+  'inspection.earlier': 'Eerder gemaakt voor deze werf',
+  'inspection.earlierHint':
+    'De laatste 50. Flie bewaart het dossier zelf niet; opnieuw gemaakt toont het wat nu geregistreerd is.',
+  'inspection.noneEarlier': 'Nog geen gemaakt.',
+  'inspection.again': 'Opnieuw invullen',
+  'inspection.againFor': 'Opnieuw invullen: {what}',
+  'inspection.made': 'Gemaakt op {when}',
+  'inspection.madeBy': 'Gemaakt op {when} door {name}',
+  'inspection.people': 'Personen: {count}',
   'inspection.title': 'Inspectiedossier',
   'inspection.intro':
     'Wat Flie over deze werf bijhoudt voor een controle, met wat niet ingevuld is erbij. Je drukt het zelf af en geeft het zelf; Flie verstuurt niets.',
@@ -9042,6 +9108,7 @@ export const pagesNl: PageMessages = {
   'waste.photoOf': 'Foto van het ontvangstbewijs van {name}, in een nieuw tabblad',
   'waste.addPhoto': 'Foto van het ontvangstbewijs toevoegen',
   'waste.replacePhoto': 'Foto vervangen',
+  'waste.addFile': 'Het ontvangstbewijs toevoegen als PDF of scan',
   'waste.photoFor': 'Foto van het ontvangstbewijs voor {name}',
   'waste.photoSaved': 'Foto opgeslagen.',
   'waste.keptAt': 'Bewaard: {place}',
@@ -9324,6 +9391,7 @@ export const pagesNl: PageMessages = {
   'maintenance.openSite': 'Werf openen',
   'maintenance.visits': 'Beurten',
   'maintenance.visits.none': 'Geen beurt genoteerd.',
+  'maintenance.visit.addCertificate': 'Het attest zelf toevoegen',
   'maintenance.visit.add': 'Een beurt noteren',
   'maintenance.visit.save': 'Beurt noteren',
   'maintenance.visit.saved': 'Beurt genoteerd.',
@@ -9814,6 +9882,8 @@ export const pagesNl: PageMessages = {
   'officeReminder.late.one': '1 klantfactuur is te laat betaald',
   'officeReminder.supplier': '{count} leveranciersfacturen zijn deze week of eerder te betalen',
   'officeReminder.supplier.one': '1 leveranciersfactuur is deze week of eerder te betalen',
+  'officeReminder.inbox':
+    'Al een week keek niemand naar de facturen die bij de Peppol-provider wachten',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',
@@ -9986,7 +10056,13 @@ export const pagesNl: PageMessages = {
   'toPay.gross': '{amount} met btw',
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
+  'toPay.openCredit':
+    'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor u de rest betaalt.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
+  'toPay.receipt':
+    'Lijkt op een bonnetje dat een werknemer indiende: {day}, {amount}. Kijk na dat het niet twee keer betaald wordt.',
+  'toPay.receiptRepaid':
+    'Lijkt op een bonnetje dat een werknemer indiende: {day}, {amount}, terugbetaald op {repaid}. Kijk na dat het niet twee keer betaald wordt.',
   'toPay.paid': 'Betaald',
   'toPay.paidNamed': '{number} is betaald',
   'toPay.source': 'Betaald met',
@@ -10070,6 +10146,7 @@ export const pagesNl: PageMessages = {
   'lateClaim.state.no-terms':
     'Vul in wat jullie voorwaarden bij te late betaling vragen. Staat daar niets over in, vraag dan je adviseur wat je kunt eisen.',
   'lateClaim.letter': 'Tekst van de brief',
+  'lateClaim.mail': 'Deze brief versturen per e-mail',
   'lateClaim.doc.subject': 'Te late betaling van factuur {number}',
   'lateClaim.doc.open':
     'Factuur {number} moest uiterlijk op {day} betaald zijn. Er staat nog {amount} open.',
@@ -10723,6 +10800,13 @@ export const pagesNl: PageMessages = {
   'office.due.tasks': 'Jaarlijkse taken die niet afgevinkt zijn: {count}',
   'office.due.tools': 'Gereedschap met een einde van huur of een keuringsdag: {count}',
   'office.due.damage': 'Schadedossiers waarop de verzekeraar wacht: {count}',
+  'paperFiles.add': 'Het document zelf toevoegen',
+  'paperFiles.choose': 'Bestand voor {name}',
+  'paperFiles.open': '{file} van {name} downloaden',
+  'paperFiles.removeOne': '{file} van {name} verwijderen',
+  'paperFiles.confirmRemove':
+    'Dit bestand van “{name}” verwijderen? {file}. Het wordt definitief gewist.',
+  'paperFiles.added': 'Bestand toegevoegd.',
   'companyPapers.title': 'Bedrijfspapieren',
   'companyPapers.hint':
     'Verzekeringen, huur, erkenning en contracten, met de dag waarop ze eindigen en de laatste dag om op te zeggen. Typ de dagen over van het papier: Flie berekent geen termijn.',
@@ -10785,8 +10869,8 @@ export const pagesNl: PageMessages = {
   'officeYear.title': 'Het kantoorjaar',
   'officeYear.hint':
     'Wat elk jaar terugkomt. Vink een regel af als die klaar is, met de dag en waar het bewijs ligt.',
-  'officeYear.early': '{count} van je eigen regels voor {year} moeten binnenkort klaar zijn.',
-  'officeYear.early.one': '1 van je eigen regels voor {year} moet binnenkort klaar zijn.',
+  'officeYear.early': '{count} regels voor {year} moeten binnenkort klaar zijn.',
+  'officeYear.early.one': '1 regel voor {year} moet binnenkort klaar zijn.',
   'officeYear.list': 'Regels voor {year}',
   'officeYear.before': 'Terug naar {year}',
   'officeYear.after': 'Naar {year}',
@@ -10822,6 +10906,13 @@ export const pagesNl: PageMessages = {
   'officeYear.dueDay': 'Dag van de maand',
   'officeYear.dueMonth': 'Maand',
   'officeYear.dueHint': 'Vul de dag en de maand in, of geen van beide.',
+  'officeYear.day': 'Herinneringsdag',
+  'officeYear.dayOf': 'Herinneringsdag van {name}',
+  'officeYear.removeDay': 'Dag verwijderen',
+  'officeYear.removeDayOf': 'Dag verwijderen van {name}',
+  'officeYear.dayHint':
+    'Uw eigen keuze. Flie kent geen dag: vraag het uw sociaal secretariaat of preventieadviseur. Het Overzicht telt de regel mee vanaf 30 dagen ervoor.',
+  'officeYear.dayShown': 'Uw dag: {date}.',
   'officeYear.firstYear': 'Eerste jaar',
   'officeYear.lastYear': 'Laatste jaar',
   'officeYear.noDay': 'Geen dag ingevuld',
@@ -11082,7 +11173,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, open opleverpunten over hun dag, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden, en preventieplannen of een externe preventiedienst die binnenkort aflopen of voorbij zijn. Ook cao’s die je bedrijf toevoegde en die binnenkort aflopen of net voorbij zijn. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -11859,6 +11950,14 @@ export const pagesNl: PageMessages = {
   'shortcoming.source':
     'Regels gelezen in het Burgerlijk Wetboek, boek 5 (van kracht sinds 1 januari 2023); oudere contracten kunnen het oude wetboek volgen. Niet nagekeken door een specialist. Flie verstuurt niets en zegt niet wie in fout is.',
   'stop.title': 'Werk stopgezet',
+  'costList.title': 'Kosten van alle projecten',
+  'costList.hint':
+    'Alleen actieve projecten. De bedragen zijn zonder btw, maar goedgekeurde bonnen zijn met btw. Flie bewaart geen loonkost, dus dit is geen winstcijfer.',
+  'costList.quoted': 'Aanvaarde offertes',
+  'costList.invoiced': 'Gefactureerd aan de klant, min creditnota’s',
+  'costList.unlinked': 'Leveranciersfacturen zonder project, die hier dus ontbreken: {count}.',
+  'costList.openInvoices': 'Open de leveranciersfacturen',
+  'costList.none': 'Er is geen actief project.',
   'costs.title': 'Raming en kosten',
   'costs.back': 'Terug naar de werven',
   'costs.noEstimate':
@@ -12182,6 +12281,11 @@ export const pagesNl: PageMessages = {
   'choices.outside.years': 'Jaren om een afgesloten te bewaren',
   'choices.outside.yearsHint':
     '1 tot 10 jaar na het afsluiten. Daarna wist Flie het, ook als dit uit staat. Elk heeft ook een knop Verwijderen.',
+  'choices.quotationValidDays.title': 'Hoelang een prijs in een offerte geldt',
+  'choices.quotationValidDays.question':
+    'Aantal dagen dat de prijs geldt nadat u een offerte verstuurt',
+  'choices.quotationValidDays.hint':
+    'Flie vult de laatste dag in wanneer u ze verstuurt, en het exemplaar van de klant toont die. U kunt de dag per offerte nog wijzigen. 0 (de standaardwaarde) vult niets in.',
   'choices.companySize.title': 'Grootte van je bedrijf',
   'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
   'choices.companySize.none': 'Niet gekozen',
@@ -12648,6 +12752,9 @@ export const pagesNl: PageMessages = {
   'pumping.startedOn': 'Bemaling gestart op',
   'pumping.stoppedOn': 'Bemaling gestopt op',
   'pumping.consentOn': 'Toelating om te lozen gegeven op',
+  'pumping.open.today': 'Bemaling op {site}, {job}: vandaag nog geen meterstand genoteerd.',
+  'pumping.open.week': 'Bemaling op {site}, {job}: deze week nog geen meterstand genoteerd.',
+  'pumping.openMore': 'En nog {count} bemalingen zonder meterstand.',
   'pumping.asked.today':
     'Vandaag geen meterstand. Op elk van de eerste vijf werkdagen na de start wordt er een gevraagd.',
   'pumping.asked.week':
@@ -12767,6 +12874,10 @@ export const pagesNl: PageMessages = {
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
   'officeReminder.toilets':
     '{site}: {people} mensen samen gepland op {day}. De sector-cao vraagt dan meer: toiletten {toilets}, urinoirs {urinals}',
+  'officeReminder.snags': '{site}: {count} open opleverpunten waarvan de uiterste dag voorbij is',
+  'officeReminder.snags.one': '{site}: 1 open opleverpunt waarvan de uiterste dag voorbij is',
+  'officeReminder.snagsMore':
+    'Nog {count} werven met een open opleverpunt waarvan de uiterste dag voorbij is',
   'officeReminder.review': '{site}: {count} risicoanalyses om opnieuw te bekijken',
   'officeReminder.review.one': '{site}: 1 risicoanalyse om opnieuw te bekijken',
   'officeReminder.reviewMore': 'Nog {count} werven met een risicoanalyse om opnieuw te bekijken',
@@ -12808,6 +12919,14 @@ export const pagesNl: PageMessages = {
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':
     '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.ownAgreements':
+    '{count} cao’s die je bedrijf toevoegde, lopen binnenkort af of zijn net voorbij',
+  'officeReminder.ownAgreements.one':
+    '1 cao die je bedrijf toevoegde, loopt binnenkort af of is net voorbij',
+  'officeReminder.prevention':
+    '{count} preventieplannen of -diensten lopen binnenkort af of zijn voorbij',
+  'officeReminder.prevention.one':
+    '1 preventieplan, of de externe preventiedienst, loopt binnenkort af of is voorbij',
   'officeReminder.publicAdvances':
     '{count} voorschotten op overheidsopdrachten zijn 30 dagen of langer geleden gevraagd en nog niet ontvangen',
   'officeReminder.publicAdvances.one':
@@ -13262,7 +13381,6 @@ export const pagesNl: PageMessages = {
   'letterMail.title': 'Versturen per e-mail',
   'letterMail.notConfigured':
     'Deze installatie heeft geen e-maildienst, dus Flie kan deze brief niet versturen.',
-  'letterMail.write': 'Versturen per e-mail',
   'letterMail.from': 'Vertrekt van {address}.',
   'letterMail.to': 'E-mailadres',
   'letterMail.subject': 'Onderwerp',
@@ -13298,7 +13416,9 @@ export const pagesNl: PageMessages = {
   'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
   'letterMail.error.not-renewing':
     'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
-  'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen herinnering.',
+  'letterMail.error.no-claim':
+    'Voor deze factuur kun je nog geen rente en kosten vragen. Kijk het soort klant en de eerste herinnering na.',
+  'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen brief.',
   'letterMail.error.nothing-open': 'Op deze factuur staat niets meer open.',
   'letterMail.error.too-many-records': 'Op deze factuur is geen plaats meer voor een notitie.',
   'letterMail.error.too-many-mails': 'De grens van 50 brieven in 24 uur is bereikt.',
@@ -13335,7 +13455,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',
@@ -13351,4 +13471,211 @@ export const pagesNl: PageMessages = {
   'choices.apprenticeSiteNotes.law':
     'De Arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Zeg de betrokkenen wie deze meldingen ziet. Flie waarschuwt alleen en blokkeert niets. Een AI-lezing; geen jurist keek ze na.',
   'choices.apprenticeSiteNotes.link': 'Open de leerlingen en jonge werknemers',
+  'office.due.reported.accidents': 'Ongevallen gemeld vanaf een werf, nog te beslissen: {count}',
+  'office.due.reported.damage':
+    'Schade of diefstal gemeld vanaf een werf, nog aan te vullen: {count}',
+  'siteReport.title': 'Ongeval of schade melden',
+  'siteReport.hint':
+    'De melding gaat naar kantoor, dat ze aanvult. Je ziet ze hier niet meer terug. Versturen kan alleen met verbinding.',
+  'siteReport.accident': 'Ongeval',
+  'siteReport.damage': 'Schade of diefstal',
+  'siteReport.call':
+    'Help eerst. Bel daarna meteen het kantoor: sommige ongevallen moeten onmiddellijk aan de arbeidsinspectie gemeld worden. Dit formulier vervangt dat telefoontje niet.',
+  'siteReport.crewHint':
+    'Wie die dag op deze werf gepland was. Bel het kantoor voor iemand anders.',
+  'siteReport.send': 'Versturen naar kantoor',
+  'siteReport.choose': 'Kies',
+  'siteReport.noTool': 'Geen van deze',
+  'siteReport.sentAccident': 'Verstuurd. Het ongeval staat nu in het logboek van het kantoor.',
+  'siteReport.sentDamage': 'Verstuurd. Hieronder kun je nog foto’s toevoegen.',
+  'siteReport.photo': 'Foto van de schade toevoegen',
+  'siteReport.photoHint':
+    'Van de schade, zonder mensen. Je kunt 24 uur lang foto’s toevoegen, zolang deze pagina open blijft.',
+  'siteReport.photoSent': 'Foto verstuurd.',
+  'siteReport.by': 'Gemeld vanaf de werf door {name}',
+  'siteReport.error.off': 'Het bedrijf gebruikt dit niet. Bel het kantoor.',
+  'siteReport.error.archived': 'Deze werf is gearchiveerd.',
+  'siteReport.error.full': 'De lijst van het kantoor is vol. Bel het kantoor.',
+  'siteReport.error.photos': 'Dit dossier heeft al 20 foto’s.',
+  'siteReport.error.storage': 'Er is geen plaats voor meer foto’s. Bel het kantoor.',
+  'siteReport.error.notSupervised': 'Je was die dag geen werfleider van deze werf.',
+  'siteReport.error.notOnSite':
+    'Deze werknemer was die dag niet op deze werf gepland. Bel het kantoor.',
+  'siteReport.error.future': 'Die dag of dat uur moet nog komen.',
+  'choices.siteAccidentEntry.title': 'Ongevallen gemeld op de werf',
+  'choices.siteAccidentEntry.question':
+    'Mogen werfleiders een ongeval op hun eigen werven in het logboek zetten?',
+  'choices.siteAccidentEntry.on': 'Ja, tot zes dagen terug',
+  'choices.siteAccidentEntry.what':
+    'Dezelfde feiten als in uw logboek, over iemand die daar die dag gepland was: nooit het letsel of de verzorging. De werfleider kan het logboek niet lezen en de lijn achteraf niet wijzigen. U ziet wie ze meldde en beslist of er aangifte nodig is. Dit werkt alleen zolang u het logboek bijhoudt. Kiest u later Nee, dan blijven de lijnen in het logboek.',
+  'choices.siteAccidentEntry.law':
+    'Geen wet vraagt dit. Een arbeidsongeval moet binnen acht dagen aangegeven worden, dus het helpt om het snel te weten. Een ongeval van een werknemer met naam is een gezondheidsgegeven (AVG, art. 9): beslis wie het moet kunnen melden, en zeg het uw werknemers. Een AI-lezing; geen jurist keek ze na.',
+  'choices.siteAccidentEntry.link': 'Open het ongevallenlogboek',
+  'choices.siteDamageEntry.title': 'Schade en diefstal gemeld op de werf',
+  'choices.siteDamageEntry.question':
+    'Mogen werfleiders schade of diefstal op hun eigen werven melden?',
+  'choices.siteDamageEntry.on': 'Ja, tot zes dagen terug, met foto’s',
+  'choices.siteDamageEntry.what':
+    'Wat er gebeurde, wanneer, waar, welk gereedschap, en foto’s zonder mensen. De werfleider voegt een dag lang foto’s toe en leest geen dossiers. U vult de polis aan en de dag waarop de verzekeraar het moet weten. Kiest u later Nee, dan blijven de dossiers.',
+  'choices.siteDamageEntry.law':
+    'Geen wet vraagt dit. Uw polis bepaalt binnen welke termijn u de verzekeraar verwittigt, dus het helpt om het snel te weten. Een AI-lezing; geen jurist keek ze na.',
+  'choices.siteDamageEntry.link': 'Open de schadedossiers',
+  // The company's Peppol provider (BC38, ADR 0205).
+  'peppol.title': 'Peppol-aanbieder',
+  'peppol.linkHint': 'wie je gestructureerde facturen verstuurt en ontvangt',
+  'peppol.intro':
+    'Kies de aanbieder die je bedrijf al gebruikt voor gestructureerde facturen. Flie geeft er je facturen aan en leest, waar dat kan, wat je leveranciers stuurden. Wat dat kost, regelt je bedrijf met de aanbieder.',
+  'peppol.untested':
+    'De makers van Flie hadden bij deze aanbieders geen account: elke verbinding is gebouwd op de documentatie van de aanbieder en alleen met verzonnen antwoorden geprobeerd. Begin in de testomgeving.',
+  'peppol.now': 'Nu verbonden',
+  'peppol.none': 'Nog geen aanbieder: Flie maakt de bestanden en verstuurt niets.',
+  'peppol.testNow': 'Testomgeving: er komt niets bij je klanten aan.',
+  'peppol.realNow': 'Echte omgeving: facturen komen bij je klanten aan.',
+  'peppol.unusable': 'De bewaarde sleutels zijn niet meer leesbaar. Vul ze hieronder opnieuw in.',
+  'peppol.check': 'Verbinding controleren',
+  'peppol.check.reached': 'Je aanbieder antwoordde. Documenten die er wachten: {count}.',
+  'peppol.check.cannot-check':
+    'Deze aanbieder heeft niets dat Flie kan vragen zonder te versturen. Verstuur één factuur in de testomgeving, of een echte, om te zien of het werkt.',
+  'peppol.check.unauthorized': 'Je aanbieder aanvaardde de sleutels niet.',
+  'peppol.check.rate-limited': 'Je aanbieder vraagt om even te wachten.',
+  'peppol.check.unavailable': 'Je aanbieder gaf geen antwoord dat Flie kan lezen.',
+  'peppol.remove': 'Verbinding verbreken',
+  'peppol.removeConfirm':
+    'Verbinding met {label} verbreken? Flie vergeet de sleutels. Wat verstuurd en ontvangen is, blijft genoteerd.',
+  'peppol.removed': 'Verbinding verbroken.',
+  'peppol.saved': 'Opgeslagen.',
+  'peppol.choose': 'Je aanbieder',
+  'peppol.chooseFirst': 'Kies…',
+  'peppol.known': 'Aanbieders die Flie kent',
+  'peppol.others': 'Elke andere aanbieder',
+  'peppol.kind.other': 'Een andere aanbieder met een koppeling (API)',
+  'peppol.kind.mail': 'Per e-mail naar de aanbieder',
+  'peppol.kind.hand': 'Zelf op de website van de aanbieder',
+  'peppol.about.other':
+    'Beschrijf de koppeling volgens de technische documentatie van je aanbieder. Wie je software beheert, kan helpen.',
+  'peppol.about.mail':
+    'Voor een aanbieder die je een e-mailadres geeft voor uitgaande facturen in UBL. Flie stuurt het bestand daarheen; bij de aanbieder zie je of het vertrok.',
+  'peppol.about.hand':
+    'Download elk bestand bij de factuur, laad het op de website van je aanbieder en noteer in Flie dat je dat deed. Dit werkt met elke aanbieder die een UBL-bestand aanvaardt.',
+  'peppol.noMail':
+    'Deze installatie kan nog geen e-mail versturen. Wie ze beheert, moet dat eerst instellen.',
+  'peppol.noKey':
+    'Deze installatie heeft geen encryptiesleutel (OFFICIAL_ID_KEY), dus bewaart Flie geen sleutels van aanbieders. Per e-mail en zelf versturen werkt zonder.',
+  'peppol.demo': 'Deze demonstratie verbindt geen echte aanbieder.',
+  'peppol.can': 'Wat Flie met {label} kan',
+  'peppol.can.send': 'Facturen en creditnota’s versturen',
+  'peppol.can.ask': 'Vragen of ze aankwamen',
+  'peppol.can.receive': 'Facturen van leveranciers lezen',
+  'peppol.cannot.ask': 'Niet: vragen of ze aankwamen. Dat bekijk je bij de aanbieder.',
+  'peppol.cannot.receive': 'Niet: facturen van leveranciers lezen. Je opent het bestand zelf.',
+  'peppol.done':
+    'Zodra je een ontvangen factuur noteert of opzijlegt, markeert Flie ze bij je aanbieder als gelezen, als die zo’n markering heeft. Andere software die nieuwe facturen uit dezelfde postbus haalt, kan ze dan overslaan.',
+  'peppol.note.own-use':
+    'Volgens de documentatie van Billit dient een API-sleutel alleen om je eigen bedrijf te verbinden. Het nummer is het partij-ID van je bedrijf bij Billit.',
+  'peppol.note.partner-key':
+    'Naast je eigen sleutel vraagt deze aanbieder een sleutel voor de software zelf. Vraag die aan bij de aanbieder.',
+  'peppol.note.peppol-only':
+    'Een kant-en-klaar bestand versturen vraagt het abonnement “Peppol Only” van Scrada.',
+  'peppol.note.unread':
+    'Flie kon de documentatie van deze aanbieder zelf niet lezen; de verbinding volgt een gepubliceerd opensourceprogramma dat ze gebruikt. Probeer eerst de testomgeving.',
+  'peppol.note.send-only':
+    'Deze aanbieder meldt ontvangen facturen alleen aan een webadres of per e-mail, en dat neemt Flie niet op.',
+  'peppol.docs': 'Documentatie van {label}',
+  'peppol.environment': 'Omgeving',
+  'peppol.environment.test': 'Test: er komt niets bij je klanten aan',
+  'peppol.environment.real': 'Echt: facturen komen bij je klanten aan',
+  'peppol.sameAddress':
+    'Deze aanbieder heeft één adres voor beide: gebruik voor de testomgeving de sleutels van een testbedrijf of testteam.',
+  'peppol.label': 'Naam van de aanbieder',
+  'peppol.address': 'E-mailadres voor uitgaande facturen',
+  'peppol.field.account': 'Nummer van je bedrijf bij de aanbieder',
+  'peppol.field.user': 'Gebruikersnaam',
+  'peppol.field.email': 'E-mailadres waarmee je aanmeldt',
+  'peppol.field.clientId': 'Bedrijfs-ID (client_id)',
+  'peppol.field.apiKey': 'API-sleutel',
+  'peppol.field.apiSecret': 'API-geheim',
+  'peppol.field.password': 'Wachtwoord',
+  'peppol.field.vendorKey': 'Sleutel van de software (vendor_api_key)',
+  'peppol.field.appSecret': 'Geheim van de software (application secret)',
+  'peppol.field.key': 'Sleutel, token of wachtwoord',
+  'peppol.field.secondKey': 'Tweede sleutel',
+  'peppol.stored': 'Bewaard. Laat leeg om hem te houden.',
+  'peppol.secretHint':
+    'Flie bewaart sleutels versleuteld en toont ze aan niemand, ook niet aan jou.',
+  'peppol.error.required': 'Vul in: {field}.',
+  'peppol.error.format': 'Dit is niet bruikbaar: {field}.',
+  'peppol.error.stale': 'Iemand anders wijzigde dit intussen. Laad de pagina opnieuw.',
+  'peppol.api.address': 'Adres en aanmelding',
+  'peppol.api.send': 'Versturen',
+  'peppol.api.follow': 'Vragen wat ermee gebeurde (optioneel)',
+  'peppol.api.receive': 'Ontvangen (optioneel)',
+  'peppol.api.placeholders':
+    'Een pad begint met / en mag {account}, {sender}, {receiver}, {number} en {id} bevatten; over een document ook {reference}. Velden schrijf je als data.id.',
+  'peppol.api.baseUrl': 'Adres van de koppeling (https)',
+  'peppol.api.auth': 'Aanmelding',
+  'peppol.api.auth.bearer': 'Token (Authorization: Bearer)',
+  'peppol.api.auth.headers': 'Sleutel in een header',
+  'peppol.api.auth.basic': 'Gebruikersnaam en wachtwoord (Basic)',
+  'peppol.api.auth.oauth': 'OAuth 2 client credentials',
+  'peppol.api.headerName': 'Naam van de header met de sleutel',
+  'peppol.api.secondHeaderName': 'Header van een tweede sleutel (optioneel)',
+  'peppol.api.tokenUrl': 'Adres dat het token geeft (https)',
+  'peppol.api.scope': 'Scope (optioneel)',
+  'peppol.api.headers': 'Andere headers, één per regel, als Naam: waarde (geen sleutels)',
+  'peppol.api.sendPath': 'Pad voor een factuur (POST)',
+  'peppol.api.creditNotePath': 'Pad voor een creditnota, als dat anders is',
+  'peppol.api.body': 'Hoe het bestand meegaat',
+  'peppol.api.body.xml': 'Als de XML zelf',
+  'peppol.api.body.json': 'In een JSON-veld, als tekst',
+  'peppol.api.body.json-base64': 'In een JSON-veld, in base64',
+  'peppol.api.body.multipart': 'Als geüpload bestand (multipart)',
+  'peppol.api.bodyField': 'Veld met het bestand',
+  'peppol.api.bodyExtra': 'Andere velden, één per regel, als naam = waarde',
+  'peppol.api.referenceField': 'Veld van het antwoord met het nummer van het document',
+  'peppol.api.idempotencyHeader':
+    'Header tegen dubbel versturen (alleen als de aanbieder dat belooft)',
+  'peppol.api.statusPath': 'Pad dat de status geeft (GET)',
+  'peppol.api.statusField': 'Veld met de status',
+  'peppol.api.deliveredWords': 'Waarden die ‘afgeleverd’ betekenen, met komma’s',
+  'peppol.api.refusedWords': 'Waarden die ‘geweigerd’ betekenen, met komma’s',
+  'peppol.api.inboxPath': 'Pad van de lijst met nieuwe documenten (GET)',
+  'peppol.api.inboxList': 'Veld met de lijst, leeg als het antwoord de lijst is',
+  'peppol.api.inboxReference': 'Veld met het nummer van het document',
+  'peppol.api.inboxSender': 'Veld met de afzender (optioneel)',
+  'peppol.api.inboxDate': 'Veld met de datum (optioneel)',
+  'peppol.api.documentPath': 'Pad van één document (GET)',
+  'peppol.api.documentIn': 'Waar de XML staat',
+  'peppol.api.documentIn.body': 'Het antwoord zelf',
+  'peppol.api.documentIn.field': 'In een veld, als tekst',
+  'peppol.api.documentIn.base64': 'In een veld, in base64',
+  'peppol.api.documentIn.link': 'In een veld met een link',
+  'peppol.api.documentField': 'Veld met de XML of de link',
+  'peppol.api.donePath': 'Pad om er één als gelezen te markeren (optioneel)',
+  'peppol.api.doneMethod': 'Methode daarvoor',
+  'inbox.testNow': 'Dit is de testomgeving van {label}: dit zijn geen echte facturen.',
+  'inbox.unknownDate': 'datum onbekend',
+  'inbox.error.too-large':
+    'Deze factuur is te groot voor Flie. Download ze bij je aanbieder en open het bestand hieronder.',
+  'eInvoice.send.through': 'Via {label}.',
+  'eInvoice.send.testNow': 'Dit is de testomgeving van {label}: er komt niets bij je klant aan.',
+  'eInvoice.send.test': 'Test',
+  'eInvoice.send.startTest': 'Als test versturen',
+  'eInvoice.send.confirmTest': '{number} naar de testomgeving versturen?',
+  'eInvoice.send.startHand': 'Ik heb ze bij {label} geladen',
+  'eInvoice.send.hand':
+    'Download het e-factuurbestand, laad het op de website van {label} en noteer het hier.',
+  'eInvoice.send.confirmHand':
+    'Noteren dat je {number} bij {label} hebt geladen? Flie biedt ze dan niet meer aan.',
+  'eInvoice.send.yesHand': 'Ja, noteren',
+  'eInvoice.send.look':
+    'Kijk bij je aanbieder of ze vertrokken is. Flie verstuurt ze niet zelf opnieuw, want je klant zou ze twee keer kunnen krijgen.',
+  'eInvoice.send.wentOut': 'Ze is vertrokken',
+  'eInvoice.send.notOut': 'Ze is niet vertrokken',
+  'eInvoice.send.notArrived': 'Ze is niet aangekomen',
+  'eInvoice.send.notArrivedConfirm':
+    'Noteren dat deze factuur niet aankwam? Daarna kun je ze opnieuw versturen. Kijk eerst bij je aanbieder: anders kan je klant ze twee keer krijgen.',
+  'eInvoice.send.state.returned': 'Niet vertrokken, zoals het kantoor noteerde.',
+  'eInvoice.send.error.look-first': 'Kijk eerst bij je aanbieder en noteer hier wat er gebeurde.',
+  'eInvoice.send.error.not-open': 'Iemand noteerde al wat er gebeurde. Laad de pagina opnieuw.',
+  'eInvoice.connect': 'Je Peppol-aanbieder verbinden',
 };

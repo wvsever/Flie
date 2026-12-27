@@ -38,6 +38,8 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'sites/:id/pumping', loadComponent: () => import('./site-pumping') },
   // What may cost time or money on public works, a company choice (BC43, ADR 0097).
   { path: 'sites/:id/public-events', loadComponent: () => import('./site-public-events') },
+  // An accident, damage or theft entered from the site, company choices (BC37, BC73, ADR 0200).
+  { path: 'sites/:id/report', loadComponent: () => import('./site-report') },
   // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
   { path: 'purchases', loadComponent: () => import('./purchases') },
   // Subcontractors and suppliers who do not deliver (BC86, ADR 0146), linked from the site page.

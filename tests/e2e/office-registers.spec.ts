@@ -26,6 +26,19 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expect(list).toContainText('Notice day soon');
   await expectNoAxeViolations(page);
 
+  // The lease itself, stored encrypted and only ever downloaded.
+  await list.getByText('Add the paper itself').click();
+  await expectNoAxeViolations(page);
+  await list.getByLabel('File for Yard lease (demo)').setInputFiles({
+    name: 'lease.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7\nInvented lease\n%%EOF'),
+  });
+  await expect(list.getByRole('status')).toContainText('File added.');
+  const downloading = page.waitForEvent('download');
+  await list.getByRole('link', { name: /^Download PDF.* of Yard lease/ }).click();
+  expect((await downloading).suggestedFilename()).toBe('Yard-lease-demo.pdf');
+
   await page.getByRole('button', { name: 'Note a copy: Yard lease (demo)' }).click();
   await list.getByLabel('Copy sent to').fill('Example Bank (demo)');
   await expectNoAxeViolations(page);
@@ -51,7 +64,18 @@ test('company papers, the office year and the reminder on the Overview', async (
   await page.getByLabel('Where the proof is').fill('Green binder');
   await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Save', exact: true }).first().click();
-  await expect(page.getByRole('region', { name: /^Lines for/ })).toContainText('Green binder');
+  const lines = page.getByRole('region', { name: /^Lines for/ });
+  await expect(lines).toContainText('Green binder');
+  // A day the office chooses for one of Flie's own lines.
+  await lines.getByRole('button', { name: 'Reminder day of Training plan' }).click();
+  await lines.getByLabel('Day of the month').fill('1');
+  await lines.getByLabel('Month', { exact: true }).selectOption('1');
+  await expectNoAxeViolations(page);
+  await lines.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(lines).toContainText('Your day:');
+  await expect(lines.getByRole('listitem').filter({ hasText: 'Training plan' })).toContainText(
+    'To do',
+  );
 });
 
 test('a hired machine, and things handed to a worker once the company turns it on', async ({

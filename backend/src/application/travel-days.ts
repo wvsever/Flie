@@ -25,6 +25,8 @@ export const MOBILITY_DAY_FROM_KM = 28_500;
 export interface TravelDayStore {
   /** The travel of one month (YYYY-MM), by date and worker. */
   month(month: string): Promise<TravelDay[]>;
+  /** Everybody's travel from one day to another, both included. */
+  between(from: string, to: string): Promise<TravelDay[]>;
   get(id: string): Promise<TravelDay | null>;
   /**
    * Each worker's kilometres of one calendar year that count towards the mobility day, by worker.

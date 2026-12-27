@@ -75,6 +75,15 @@ describe('interest and costs on a late invoice', () => {
       expect(page.text('[data-interest]')).toContain('Interest at 10.5% on €1,000.00');
       expect(page.text('[data-costs]')).toContain('€40.00');
       expect(page.text('flie-late-claim article')).toContain('Late payment of invoice 2026-0001');
+      await page.answer('/letter-mails?kind=late-claim&subjectId=i1', {
+        enabled: true,
+        from: 'office@example.invalid',
+        suggested: 'ann@example.invalid',
+        mails: [],
+      });
+      page.click('Send this letter by e-mail');
+      const text = page.root.querySelector<HTMLTextAreaElement>('#late-claim-text')?.value ?? '';
+      expect(text).toContain('Interest at 10.5%');
     }
     // The page only asks whether letters can be e-mailed (ADR 0190).
     page.http.expectOne({
@@ -256,6 +265,25 @@ describe('PaymentFilePage', () => {
     });
   };
   const read = async (blob: Blob | undefined): Promise<string> => (await blob?.text()) ?? '';
+
+  it('asks nothing before the company’s own details are there to fill in', async () => {
+    const page = await render(
+      PaymentFilePage,
+      [
+        '/withholding-checks',
+        { checks: [], counterparties: [], projects: [], staleAfterDays: 7, settingsVersion: 1 },
+      ],
+      [PATH, toPay()],
+    );
+    expect(page.root.querySelector('input')).toBeNull();
+    await page.answer('/invoices', {
+      invoices: [],
+      settings: { sellerName: 'Builders Example', sellerBankAccount: null },
+    });
+    expect(page.root.querySelector<HTMLInputElement>('#field-payer-name')?.value).toBe(
+      'Builders Example',
+    );
+  });
 
   it('reads the account number from the invoice file and keeps it off the server', async () => {
     let made: Blob | undefined;

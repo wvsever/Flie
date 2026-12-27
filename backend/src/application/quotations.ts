@@ -6,6 +6,7 @@
  * total by the same rule, keeps only drafts changeable, freezes an accepted version as the
  * project budget, and audits each change without amounts or text.
  */
+import { localDateIn, type LocalDate } from '../domain/dates';
 import {
   budgetRevision,
   canMove,
@@ -28,6 +29,8 @@ import {
 import { hasPermission } from '../domain/roles';
 import type { Project } from '../domain/sites';
 import type { TaxCode } from '../domain/tax-codes';
+import { addDays } from '../domain/timesheets';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
 
@@ -75,12 +78,16 @@ export interface QuotationStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
-  /** Moves a version to its next state; false when the stored version no longer matches. */
+  /**
+   * Moves a version to its next state; false when the stored version no longer matches. With
+   * `validUntil`, that last day of the price is kept too, unless its follow-up was saved before.
+   */
   move(
     actorId: string,
     revision: StoredRevision,
     expectedVersion: number,
     now: string,
+    validUntil: LocalDate | null,
   ): Promise<boolean>;
 }
 
@@ -88,6 +95,8 @@ export interface QuotationDeps {
   readonly quotations: QuotationStore;
   readonly taxCodes: { list(): Promise<TaxCode[]> };
   readonly sites: { getProject(id: string): Promise<Project | null> };
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
+  readonly companyTimeZone: () => Promise<string>;
   readonly clock: Clock;
   /** Ids for lines copied into an amendment. */
   readonly newId: () => string;
@@ -382,6 +391,14 @@ export async function saveDraft(
 
 const MOVES: ReadonlySet<string> = new Set(['in-review', 'accepted', 'rejected']);
 
+/** The last day the company's own period gives a price sent now, or null when it chose none. */
+async function lastDayOfPrice(deps: QuotationDeps, now: string): Promise<LocalDate | null> {
+  const { quotationValidDays } = await currentChoices(deps.choices);
+  if (quotationValidDays === 0) return null;
+  // The day of sending is not counted.
+  return addDays(localDateIn(new Date(now), await deps.companyTimeZone()), quotationValidDays);
+}
+
 /**
  * Sends a draft for review, or records the customer's acceptance or refusal of a sent version.
  * Sending stores the recomputed totals; an accepted version is frozen and becomes the project
@@ -431,7 +448,8 @@ export async function moveRevision(
         }
       : { decidedAt: now, decidedBy: allowed.value.userId }),
   };
-  if (!(await deps.quotations.move(allowed.value.userId, moved, version, now)))
+  const validUntil = to === 'in-review' ? await lastDayOfPrice(deps, now) : null;
+  if (!(await deps.quotations.move(allowed.value.userId, moved, version, now, validUntil)))
     return fail({ kind: 'conflict', reason: 'stale-version' });
   return ok({ ...moved, lines, computed, replayed: false });
 }

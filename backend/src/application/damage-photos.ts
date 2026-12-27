@@ -1,5 +1,6 @@
 /**
- * Photos in a damage or theft file (BC73, ADR 0139), for administrators. They are private, count
+ * Photos in a damage or theft file (BC73, ADR 0139), for administrators; the supervisor who entered
+ * the file from the site adds photos for a day, and reads none (ADR 0200). They are private, count
  * towards the photo budget, and stay as long as their file: the shorter period of photos of work
  * does not touch them, because an insurer may ask for them long after.
  */
@@ -38,6 +39,8 @@ export interface DamagePhotoStore {
   /** The photos of a file, oldest first, those not stored yet included; null without that file. */
   forFile(fileId: string): Promise<DamagePhoto[] | null>;
   get(id: string): Promise<DamagePhoto | null>;
+  /** Whether this member entered the file from the site at or after `since` (ADR 0200). */
+  reportedBy(fileId: string, userId: string, since: string): Promise<boolean>;
   /** Names a photo's key, type and size before it is written, not readable yet. */
   reserve(photo: Omit<DamagePhoto, 'stored'>, at: string): Promise<boolean>;
   markStored(id: string, actorId: string, at: string): Promise<void>;
@@ -59,6 +62,22 @@ const now = (deps: DamagePhotoDeps): string => new Date(deps.clock.now()).toISOS
 function administrator(actor: Actor | null): Result<Actor> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   return hasPermission(actor.role, 'sites:manage') ? ok(actor) : fail({ kind: 'forbidden' });
+}
+
+const REPORT_PHOTO_MS = 86_400_000;
+
+/** An administrator, or for a day the supervisor who entered the file; the choice may be off by then. */
+async function mayAddPhoto(
+  deps: DamagePhotoDeps,
+  actor: Actor | null,
+  fileId: string,
+): Promise<Result<Actor>> {
+  if (actor === null || !hasPermission(actor.role, 'sites:read-supervised'))
+    return administrator(actor);
+  const since = new Date(Date.parse(now(deps)) - REPORT_PHOTO_MS).toISOString();
+  return isRecordId(fileId) && (await deps.damage.reportedBy(fileId, actor.userId, since))
+    ? ok(actor)
+    : fail({ kind: 'forbidden' });
 }
 
 export async function listDamagePhotos(
@@ -83,7 +102,7 @@ export async function storeDamagePhoto(
   declaredType: string | null,
   bytes: Uint8Array,
 ): Promise<Result<{ readonly id: string }>> {
-  const allowed = administrator(actor);
+  const allowed = await mayAddPhoto(deps, actor, fileId);
   if (!allowed.ok) return allowed;
   if (!isRecordId(fileId) || !isRecordId(id)) return fail({ kind: 'not-found' });
   if (bytes.byteLength === 0 || bytes.byteLength > PHOTO_MAX_BYTES)

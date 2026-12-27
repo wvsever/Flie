@@ -87,6 +87,15 @@ export const typedUnits = (lines: readonly Pick<InvoiceLine, 'unit'>[]): string[
   ...new Set(lines.map((line) => line.unit).filter((unit) => !Object.hasOwn(UNIT_CODES, unit))),
 ];
 
+/** Other codes suppliers use for a plain piece: one, each, article and piece. */
+const PIECES = ['C62', 'EA', 'NAR', 'PCE'];
+
+/** The unit of an order that a code on a received invoice stands for; null when Flie has none. */
+export function unitOfCode(code: string): string | null {
+  if (PIECES.includes(code)) return 'piece';
+  return Object.entries(UNIT_CODES).find(([, known]) => known === code)?.[0] ?? null;
+}
+
 function unitCode(unit: string, choices: EInvoiceChoices): string | null {
   const meant = Object.hasOwn(UNIT_CODES, unit) ? unit : (choices.units[unit] ?? '');
   return Object.hasOwn(UNIT_CODES, meant) ? (UNIT_CODES[meant] ?? null) : null;

@@ -36,8 +36,21 @@ test('an administrator follows a boiler and prints the owner’s copy of a top-u
   await expect(page.getByText('Flie does not hold a rule for boilers at this site')).toBeVisible();
   await page.getByRole('button', { name: 'Record visit' }).click();
   await expect(page.getByRole('status')).toContainText('Visit recorded.');
+  // The certificate itself, stored encrypted and only downloaded.
+  await page.getByText('Add the certificate itself').click();
+  await page.getByLabel(/^File for Full service/).setInputFiles({
+    name: 'certificate.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic certificate'),
+  });
+  const certificate = page.getByRole('link', { name: /^Download PDF.* of Full service/ });
+  await expect(certificate).toBeVisible();
+  const download = page.waitForEvent('download');
+  await certificate.click();
+  expect((await download).suggestedFilename()).toMatch(/^Gas-boiler-demo-.*\.pdf$/);
+  await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Plan a work order' }).click();
-  await expect(page.getByRole('status')).toContainText('Work order made for');
+  await expect(page.getByRole('status').filter({ hasText: 'Work order made for' })).toBeVisible();
 
   await page.goto('/maintenance');
   await page.getByLabel('Kind').selectOption('heat-pump');

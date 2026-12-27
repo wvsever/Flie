@@ -8,6 +8,7 @@ import { EquipmentInspections } from './equipment-inspections';
 import type { EquipmentInspection } from './inspection-rules';
 
 const URL = '/api/v1/equipment-inspections';
+const FILES = '/api/v1/equipment-inspection-files';
 const TODAY = localToday('Europe/Brussels');
 const inspection = (over: Partial<EquipmentInspection>): EquipmentInspection => ({
   id: crypto.randomUUID(),
@@ -38,6 +39,7 @@ async function render(
   enabled: boolean,
   inspections: readonly EquipmentInspection[] = [],
   tools: readonly object[] = [],
+  files: readonly object[] = [],
 ) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
@@ -52,6 +54,7 @@ async function render(
   http.expectOne('/api/v1/tools').flush({ enabled: true, records: tools });
   await settle(fixture);
   http.expectOne(URL).flush({ enabled, inspections });
+  http.expectOne(FILES).flush({ files, ready: true });
   await settle(fixture);
   return { http, fixture, root: fixture.nativeElement as HTMLElement };
 }
@@ -75,6 +78,40 @@ describe('EquipmentInspections', () => {
     );
     expect(badges).toEqual([['Remarks to deal with'], [], ['Next inspection day passed']]);
     expect(root.querySelector('li')?.textContent).toContain('Harbour');
+  });
+
+  it('offers each report to download or remove, by inspection', async () => {
+    const crane = inspection({});
+    const stored = {
+      id: 'f1',
+      inspectionId: crane.id,
+      contentType: 'application/pdf',
+      sizeBytes: 2048,
+      addedAt: `${TODAY}T10:00:00.000Z`,
+    };
+    const { http, fixture, root } = await render(
+      true,
+      [crane],
+      [],
+      [stored, { ...stored, id: 'f2', inspectionId: 'other' }],
+    );
+    const link = `/api/v1/equipment-inspections/${crane.id}/files/f1`;
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-paper-file] a')];
+    expect(links.map((one) => one.getAttribute('href'))).toEqual([link]);
+    expect(root.textContent).toContain('Add the report itself');
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    root.querySelector<HTMLButtonElement>('[data-paper-file] button')?.click();
+    await settle(fixture);
+    http.expectOne({ method: 'DELETE', url: link }).flush({ removed: true });
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, inspections: [crane] });
+    http.expectOne(FILES).flush({ files: [], ready: false });
+    await settle(fixture);
+    expect(root.querySelector('[data-paper-file]')).toBeNull();
+    // Without the installation's key nothing can be added, and the page says why.
+    expect(root.querySelector('input[type="file"]')).toBeNull();
+    expect(root.textContent).toContain('must first set the key');
+    confirm.mockRestore();
   });
 
   it.each([
@@ -122,6 +159,7 @@ describe('EquipmentInspections', () => {
     http.expectOne('/api/v1/tools').flush({ enabled: true, records: [DIGGER] });
     await settle(fixture);
     http.expectOne(URL).flush({ enabled: true, inspections: [] });
+    http.expectOne(FILES).flush({ files: [], ready: true });
     await settle(fixture);
     expect(root.querySelector('.notice')?.textContent).toContain(said);
     http.verify();
@@ -151,6 +189,7 @@ describe('EquipmentInspections', () => {
     second.flush({});
     await settle(fixture);
     http.expectOne(URL).flush({ enabled: true, inspections: [] });
+    http.expectOne(FILES).flush({ files: [], ready: true });
     await settle(fixture);
     expect(root.querySelector('[role="status"]')?.textContent).toContain('Inspection recorded.');
   });

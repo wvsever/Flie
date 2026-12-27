@@ -55,11 +55,61 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-222f08e18c23360bf25d3be9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-4c42de263b20eef7e80a0c15",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "21. Verordening (EU) 2023/1230 van het Europees Parlement en de Raad van 14 juni 2023 betreffende machines en tot intrekking van Richtlijn 2006/42/EG van het Europees Parlement en de Raad en Richtlijn 73/361/EEG van de Raad (PB L 165 van 29.6.2023, blz. 1, ELI: http://data.europa.eu/eli/reg/2023/1230/oj)."
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onverminderd de toepassing van artikel 5 als bedoeld in artikel 113, derde alinea, punt a), is deze verordening alleen van toepassing op operatoren van AI-systemen met een hoog risico, met uitzondering van de in lid 1 van dit artikel bedoelde systemen, die vóór de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III in de handel zijn gebracht of in gebruik zijn gesteld, indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan."
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In ieder geval ondernemen de aanbieders en gebruiksverantwoordelijken van AI-systemen met een hoog risico die bedoeld zijn om door overheidsinstanties te worden gebruikt, de nodige stappen om uiterlijk op 2 augustus 2030 aan de eisen en verplichtingen van deze verordening te voldoen."
     }
   ],
   "actor": {
-    "text": "Providers of high-risk AI systems.",
-    "evidenceIds": ["e1"]
+    "text": "Providers of high-risk AI systems, except AI systems that are high-risk under Article 6(1) and related to products under the Annex I, Section B legislation (Article 2(2)).",
+    "evidenceIds": ["e1", "e6"]
   },
   "action": {
     "text": "Give market surveillance authorities full access to relevant documentation and development training, validation and test datasets.",
@@ -71,25 +121,35 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Does not apply to AI systems that are high-risk under Article 6(1) and related to products covered by the Union harmonisation legislation in Annex I, Section B: of the Regulation, only Article 6(1), Article 60a and Articles 102 to 112 apply to them, so not Article 74(12) (Article 2(2)). Section B includes the Machinery Regulation (EU) 2023/1230 (Annex I, point 21).",
+      "evidenceIds": ["e6", "e7", "e8"]
+    },
+    {
+      "text": "High-risk systems placed on the market or put into service before the Chapter III application date given in Article 113: without prejudice to Article 5, the Regulation applies to their operators only if those systems undergo significant changes in their design from that date; the systems of Article 111(1) are excepted from this rule. Providers and deployers of high-risk systems intended to be used by public authorities take the necessary steps to comply by 2 August 2030 in any case (Article 111(2)).",
+      "evidenceIds": ["e9", "e10"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived consolidated text of 27 July 2026; verify authentic acts, commencement dates, roles, system classification and linked provisions. For the sectoral authority, consult the derogation in Article 74(3), second subparagraph. No classification of Flie is inferred.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; no executable compliance rule. Empty arrays do not establish absence of other conditions or exceptions."
+    "UNKNOWN: Article 111(2) refers to 'the application date for Chapter III mentioned in Article 113', while Article 113 gives different dates for parts of Chapter III and, within point (c), for Annex III and Annex I systems; which date counts for a given system is not settled in the archived text.",
+    "Research proposition, not validated; no executable compliance rule. Empty arrays do not establish absence of other conditions or exceptions."
   ],
   "review": null,
   "legalValidity": {
     "applicationFrom": {
       "status": "KNOWN",
       "value": "2028-08-02",
-      "evidenceIds": ["e2", "e3", "e4", "e5"],
-      "note": "Latest start among the parts the rule needs. Article 74(12) of Regulation (EU) 2024/1689 (AI Act) is in Chapter IX, which falls under the general application date of 2 August 2026. It concerns high-risk systems, and the classification and requirements of Chapter III, Sections 1 to 3, apply only from 2 December 2027 (Annex III) and 2 August 2028 (Article 6(1) and Annex I) under Article 113, as changed by Regulation (EU) 2026/1744. From 2 August 2028 the rule applies to every group in the record. It applies earlier to Annex III systems, and whether it already has effect between 2 August 2026 and 2 December 2027 is not settled in the archived text."
+      "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+      "note": "Latest start among the groups the record covers. Article 74(12) of Regulation (EU) 2024/1689 (AI Act) is in Chapter IX, which falls under the general application date of 2 August 2026 (Article 113, second paragraph). It concerns high-risk systems, whose classification and requirements in Chapter III, Sections 1 to 3, apply under Article 113, third paragraph, point (c), as changed by Regulation (EU) 2026/1744, on two dates: from 2 December 2027 for Annex III systems (Article 6(2)), and from 2 August 2028 for Article 6(1) systems under Annex I. Under Article 2(2), Article 74(12) does not apply to Article 6(1) systems related to products under the Annex I, Section B legislation, so the 2 August 2028 date concerns only Article 6(1) systems under Annex I, Section A. Whether the rule already has effect between 2 August 2026 and 2 December 2027 is not settled in the archived text."
     },
     "applicationUntil": {
       "status": "OPEN_ENDED",
       "note": "No end date in the archived consolidated text of 27 July 2026; later amendments not checked."
     },
-    "verifiedOn": "2026-12-24"
+    "verifiedOn": "2026-12-26"
   }
 }

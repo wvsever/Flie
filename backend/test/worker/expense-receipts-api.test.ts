@@ -1252,13 +1252,57 @@ describe('paying receipts back (ADR 0037 amendment of 24 December 2026)', () => 
     ]);
   });
 
+  it('names supplier invoices that look like the same purchase, paid or not (ADR 0135)', async () => {
+    const receipt = await created(await submit(robin));
+    await decide(admin, receipt, 'approve');
+    await env.DB.prepare(
+      "UPDATE expense_receipts SET spent_on = '2026-03-10', amount_cents = 12100, invoice_number = 'SYNTH 77'",
+    ).run();
+    const add = async (number: string, issuedOn: string, kind = 'invoice', netCents = 10_000) => {
+      expect(
+        (
+          await call('/api/v1/supplier-invoices', {
+            method: 'POST',
+            cookie: admin,
+            body: {
+              id: crypto.randomUUID(),
+              kind,
+              companyNumber: '0876.543.270',
+              supplierName: 'Tool Shop Example (synthetic)',
+              number,
+              issuedOn,
+              dueOn: null,
+              netCents,
+              vatCents: netCents * 0.21,
+            },
+          })
+        ).status,
+      ).toBe(201);
+    };
+    await add('SYNTH-77', '2026-03-31');
+    await add('SYNTH-78', '2026-03-10');
+    // Another day and number, a credit note, another amount, and one from long before.
+    await add('SYNTH-79', '2026-03-11');
+    await add('SYNTH-80', '2026-03-10', 'credit-note');
+    await add('SYNTH-81', '2026-03-10', 'invoice', 20_000);
+    await add('SYNTH-77', '2025-12-01');
+    const { invoices } = await json<{ invoices: unknown[] }>(
+      await call('/api/v1/expense-receipts/repayment', { cookie: admin }),
+    );
+    const like = { receiptId: receipt.id, supplierName: 'Tool Shop Example (synthetic)' };
+    expect(invoices).toEqual([
+      { ...like, number: 'SYNTH-77', issuedOn: '2026-03-31', amountCents: 12_100 },
+      { ...like, number: 'SYNTH-78', issuedOn: '2026-03-10', amountCents: 12_100 },
+    ]);
+  });
+
   it('lists what is to pay back from any period, until a day or no need is recorded', async () => {
     const receipt = await created(await submit(robin));
     const open = async () =>
       json<{ complete: boolean; receipts: { id: string }[] }>(
         await call('/api/v1/expense-receipts/repayment', { cookie: admin }),
       );
-    expect(await open()).toEqual({ complete: true, receipts: [] });
+    expect(await open()).toEqual({ complete: true, receipts: [], invoices: [] });
     await decide(admin, receipt, 'approve');
     await env.DB.prepare("UPDATE expense_receipts SET spent_on = '2024-01-05'").run();
     expect((await open()).receipts.map((one) => one.id)).toEqual([receipt.id]);

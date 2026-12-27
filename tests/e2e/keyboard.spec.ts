@@ -157,6 +157,7 @@ test('a work order is created, assigned, done and accepted by keyboard, keeping 
   await worker.keyboard.press('Enter');
   await expect(mine).toContainText('Completed');
   await expectFocusOn(worker, mine.getByText(title, { exact: true }), 'Send');
+  await expect(mine).not.toContainText('Waiting to be sent');
 
   const supervisor = await (await browser.newContext()).newPage();
   opened.push(supervisor);

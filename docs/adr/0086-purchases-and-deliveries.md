@@ -42,7 +42,7 @@ Accepted by the agent on 23 December 2026, on the same grounds as above: no new 
 - **Nothing follows from it.** Approving pays, books and blocks nothing. **Before a payment** does not look at it.
 - **Administrators only**, because it shows prices. A supervisor's list of purchases carries no invoices. **Purchases** shows an administrator the invoices not approved yet, and each order its documents.
 - **Records.** The audit trail says that a document was matched, approved, reopened or taken off its order, without the supplier, number, amount or reason. The match goes with its invoice when that is removed or its retention period ends. An order deleted by its own period takes its matches with it; the invoice stays.
-- **Not in this slice:** an invoice that covers several orders (built since: see the next amendment), reading quantities from a file, prices per delivery, and a role for approvers other than administrators.
+- **Not in this slice:** an invoice that covers several orders (built since: see the next amendment), reading quantities from a file (built since: see the last amendment), prices per delivery, and a role for approvers other than administrators.
 
 ## Amendment: an invoice over several orders (25 December 2026)
 
@@ -53,3 +53,12 @@ Accepted by the agent on 25 December 2026, on the same grounds: no new kind of p
 - **One approval.** The document is approved as a whole, and leaving out or adding an order opens it again. **Purchases** names it under each of its orders and once among the invoices not approved yet.
 - **Storage.** The first order stays in the tables of migration 0149, so the previous Worker still runs on the new schema; it would show the first order only. The requests and answers of the page's own endpoints changed shape, so a page opened before an update must be reloaded.
 - **Limits.** When the first order is deleted by its own period, the whole match goes; when another one is, only its lines go. In the cost overview a document still counts for the one project it is linked to.
+
+## Amendment: quantities from the invoice file (26 December 2026)
+
+Accepted by the agent on 26 December 2026, on the same grounds: no new kind of personal data, and no legal rule. No migration and no new endpoint. Typing every quantity of a long invoice was the slowest part of matching it.
+
+- **Read on the device, never sent.** After choosing the orders, an administrator can open the invoice's XML file (UBL, as Peppol carries it). A PDF cannot be read. Flie still stores no invoice lines ([ADR 0080](0080-supplier-invoices.md)).
+- **Only the document on the page.** A file with another number, kind or supplier number is refused, and the message names what it is.
+- **Equal lines are proposed, the rest is chosen.** A line counts for an order line when name and unit are the same and only one order line fits. For every other line a person picks the order line or leaves it as not ordered. A line in another unit that Flie knows is not offered, because Flie converts nothing.
+- **Filled in, not saved.** Lines for the same order line are added up, corrections below zero included. The quantities appear in the form, and the office checks and saves them as before.

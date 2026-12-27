@@ -3172,6 +3172,8 @@ async function companyChoices(): Promise<{
     trainingRecords: true,
     apprentices: true,
     apprenticeSiteNotes: true,
+    siteAccidentEntry: true,
+    siteDamageEntry: true,
     version: 0,
   });
 }
@@ -5551,7 +5553,7 @@ async function weatherStop(): Promise<{ workers: number; resumed: boolean }> {
 }
 
 /**
- * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
+ * Snags at the Bruges house's handover (BC19): one open for the roofer, to be ready within a week, one fixed and waiting
  * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
  * list does not depend on who works there today. No photos: the public demo has no storage.
  */
@@ -5568,6 +5570,7 @@ async function snags(): Promise<number> {
       location: item.location,
       description: item.description,
       responsibleEmployerId: index === 0 ? employerIds.roofer : employerIds.own,
+      fixBy: index === 0 ? addDays(today, 6) : null,
     };
     recorded.push(await api<Recorded>('admin', 'POST', `/worksites/${site}/snags`, body));
   }
@@ -6024,6 +6027,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'sign_records',
 ]);
 const DATE_COLUMNS = new Set([
+  // The last day to have a snag ready (BC19).
+  'fix_by',
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
   'accepted_on',
   'contract_on',

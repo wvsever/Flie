@@ -146,7 +146,11 @@ export class D1AccidentStore implements AccidentStore {
       .bind(this.newId(), actorId, action, id, at, version);
   }
 
-  async add(value: Accident, actorId: string): Promise<'added' | 'duplicate'> {
+  async add(
+    value: Accident,
+    actorId: string,
+    action: 'accident.added' | 'accident.reported' = 'accident.added',
+  ): Promise<'added' | 'duplicate'> {
     try {
       await this.db.batch([
         this.db
@@ -155,7 +159,7 @@ export class D1AccidentStore implements AccidentStore {
              VALUES (?, ${COLUMNS.map(() => '?').join(', ')}, 1, ?, ?)`,
           )
           .bind(value.id, ...values(value), value.recordedAt, value.recordedAt),
-        this.audit('accident.added', value.id, null, actorId, value.recordedAt),
+        this.audit(action, value.id, null, actorId, value.recordedAt),
       ]);
       return 'added';
     } catch (error: unknown) {

@@ -80,12 +80,65 @@ describe('open paperwork on the Overview', () => {
     expect((await reminders()).wasteReceipts).toEqual([]);
   });
 
+  it('names sites with open snags whose last day has passed (BC19)', async () => {
+    const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+    const late = async (cookie?: string) =>
+      (
+        await json<{ lateSnags: { worksiteId: string; count: number }[] }>(
+          await send(
+            'GET',
+            cookie === undefined ? '/office-reminders' : '/site-reminders',
+            undefined,
+            cookie,
+          ),
+        )
+      ).lateSnags.map(({ worksiteId, count }) => [worksiteId, count]);
+    const snag = async (site: string, fixBy: string | null): Promise<string> => {
+      const id = crypto.randomUUID();
+      await made('POST', `/worksites/${site}/snags`, {
+        id,
+        location: 'Hall (demo)',
+        description: 'Tile cracked.',
+        fixBy,
+      });
+      return id;
+    };
+    await snag(HARBOUR, null);
+    await snag(HARBOUR, today);
+    expect(await late()).toEqual([]);
+    await snag(HARBOUR, addDays(today, -1));
+    const other = await snag(HARBOUR, addDays(today, -9));
+    await snag(YARD, addDays(today, -1));
+    expect(await late()).toEqual([
+      [HARBOUR, 2],
+      [YARD, 1],
+    ]);
+    // A supervisor reads it for the sites they lead, whatever the company chose.
+    await choose({ wasteRegister: false, pollutionLog: false });
+    expect(await late(supervisor)).toEqual([[HARBOUR, 2]]);
+    const { counts, paperwork } = await new D1OfficeMailLog(env.DB).open(
+      '2026-01-05',
+      today,
+      today,
+    );
+    expect(counts.lateSnags).toBe(0);
+    expect(paperwork.lateSnags.map(({ count }) => count)).toEqual([2, 1]);
+    // Reported fixed, or on an archived site: no longer late.
+    await made('POST', `/snags/${other}/actions`, {
+      mutationId: crypto.randomUUID(),
+      action: 'fix',
+      version: 1,
+    });
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?").bind(YARD).run();
+    expect(await late()).toEqual([[HARBOUR, 1]]);
+  });
+
   it('gives a supervisor the lists of their own sites, and nobody else', async () => {
     const mine = async () =>
       json<Pick<Reminders, 'wasteReceipts' | 'wasteRegister'> & { pollution: unknown[] }>(
         await send('GET', '/site-reminders', undefined, supervisor),
       );
-    const nothing = { wasteReceipts: [], wasteRegister: [], pollution: [] };
+    const nothing = { wasteReceipts: [], wasteRegister: [], lateSnags: [], pollution: [] };
     await choose({ wasteRegister: true, pollutionLog: false });
     await removal(addDays(today, -40));
     await env.DB.prepare(
@@ -371,7 +424,7 @@ describe('open paperwork in the weekly office e-mail', () => {
       requestType: 'access',
       who: 'Jan (demo)',
     });
-    const { paperwork } = await new D1OfficeMailLog(env.DB).open(weekStart(today), today);
+    const { paperwork } = await new D1OfficeMailLog(env.DB).open(weekStart(today), today, today);
     const open = await openPaperwork(
       paperwork,
       await currentChoices(new D1CompanyChoicesStore(env.DB)),

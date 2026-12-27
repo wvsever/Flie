@@ -12,17 +12,37 @@ import {
   paperworkCounts,
   type OfficeCounts,
 } from '../domain/office-mail';
-import { letterWaits, tenderDatesDue } from '../domain/office-dates';
+import { maintenanceDue, type DatedAppliance } from '../domain/maintenance-dates';
+import {
+  letterWaits,
+  moreToiletsNeeded,
+  starterDatesDue,
+  tenderDatesDue,
+  type DatedCategory,
+} from '../domain/office-dates';
+import {
+  contractDaysDue,
+  heldNeedsLook,
+  type DatedContract,
+  type DatedHeld,
+} from '../domain/handover-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
+import { requestOpen } from '../domain/worker-requests';
 import { addDays } from '../domain/timesheets';
+import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import type { MailSender } from './mail-ports';
-import { CLAIM_WITHIN_DAYS, pumpingSeason } from './office-reminders';
+import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
+import { undeclaredSince } from './payment-holds';
+import { MissingRecordKey, UnreadableRecord } from './sealed-records';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
+
+/** As on the Overview (`office-reminder.ts`): a choice, not a legal period. */
+const MAINTENANCE_DAYS = 30;
 
 export type WaitingLetter = Parameters<typeof letterWaits>[0];
 
@@ -35,12 +55,29 @@ export interface OfficeMailOpen {
   readonly letters: readonly WaitingLetter[];
   /** The open visits by an inspectorate; stored encrypted, so read only when they count. */
   readonly visits: OpenVisits;
+  /** The open letters of creditors (BC82, ADR 0158); stored encrypted alike. */
+  readonly claimLetters: Parameters<typeof undeclaredSince>[0];
+  /** Workers' written requests (BC91, ADR 0156); stored encrypted alike. */
+  requests(): Promise<Parameters<typeof requestOpen>[0][]>;
+  /** Appliances the company keeps in service, with their visits; none while it does not. */
+  readonly appliances: readonly DatedAppliance[];
+  /** Per active worker whose first category is I or I A and recent: every category recorded. */
+  readonly starters: readonly (readonly DatedCategory[])[];
+  /** People planned per day on sites with a facilities card. */
+  readonly plannedSites: readonly Pick<PlannedSite, 'others' | 'planned'>[];
+  /** Money held back that did not all come free yet. */
+  readonly held: readonly DatedHeld[];
+  /** Maintenance contracts that run and renew by themselves or promise visits. */
+  readonly agreements: readonly DatedContract[];
 }
 
 /** The log, by the Monday of the week. */
 export interface OfficeMailLog extends ReminderMailLog<LocalDate, LoggedReminder> {
-  /** The week's e-mail, when there is one, and what asks for a look today, in one read. */
-  open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen>;
+  /**
+   * The week's e-mail, when there is one, and what asks for a look today, in one read. Customer
+   * invoices issued before `invoicesSince` are no longer followed.
+   */
+  open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen>;
 }
 
 export interface OfficeMailDeps {
@@ -66,6 +103,16 @@ export function weekStart(day: LocalDate): LocalDate {
   return date.toISOString().slice(0, 10);
 }
 
+/** Requests still to answer; none without the right key, as their page then says so. */
+async function openRequests(found: Pick<OfficeMailOpen, 'requests'>): Promise<number> {
+  try {
+    return (await found.requests()).filter(requestOpen).length;
+  } catch (error: unknown) {
+    if (error instanceof MissingRecordKey || error instanceof UnreadableRecord) return 0;
+    throw error;
+  }
+}
+
 /** Counts only, so the log names nothing. */
 export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRun> {
   const choices = await currentChoices(deps.choices);
@@ -75,12 +122,14 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
   const company = await deps.company();
   const today = localDateIn(new Date(deps.clock.now()), company?.timezone ?? 'Europe/Brussels');
   const week = weekStart(today);
-  const found = await deps.log.open(week, today);
+  const found = await deps.log.open(week, today, checkCutoffDay(today, choices.paymentYears));
   const { before } = found;
   if (before?.state === 'sent') return { run: 'sent-this-week' };
   const counts: OfficeCounts = {
     ...found.counts,
     ...paperworkCounts(await openPaperwork(found.paperwork, choices, deps.paperworkSources)),
+    lateInvoices: choices.customerPayments ? found.counts.lateInvoices : 0,
+    claims: choices.bankruptcyFiles ? found.counts.claims : 0,
     pumping: choices.pumpingLog && pumpingSeason(today) ? found.counts.pumping : 0,
     tenders: found.tenders.reduce((sum, tender) => sum + tenderDatesDue(tender, today), 0),
     letters: choices.vehicleLetters
@@ -89,6 +138,24 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
     visits: choices.inspectionVisits
       ? await openVisitsDue(found.visits, addDays(today, CLAIM_WITHIN_DAYS))
       : 0,
+    // Every one counts: its last day is at most some weeks away, or passed.
+    declarations: choices.paymentHolds ? (await undeclaredSince(found.claimLetters)).length : 0,
+    maintenance: choices.maintenanceRegister
+      ? found.appliances.reduce(
+          (sum, appliance) => sum + maintenanceDue(appliance, addDays(today, MAINTENANCE_DAYS)),
+          0,
+        )
+      : 0,
+    starters: found.starters.reduce((sum, values) => sum + starterDatesDue(values, today), 0),
+    requests: choices.workerRequests ? await openRequests(found) : 0,
+    notices: choices.installerNotices ? found.counts.notices : 0,
+    repairs: choices.afterSales ? found.counts.repairs : 0,
+    held: found.held.filter((amount) => heldNeedsLook(amount, today)).length,
+    agreements: choices.maintenanceRegister
+      ? found.agreements.reduce((sum, contract) => sum + contractDaysDue(contract, today), 0)
+      : 0,
+    toilets: found.plannedSites.filter(({ planned, others }) => moreToiletsNeeded(planned, others))
+      .length,
   };
   if (officeTotal(counts) === 0) return { run: 'nothing-due' };
   const result = await mailReminders({

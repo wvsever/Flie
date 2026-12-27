@@ -136,4 +136,37 @@ describe('PlanSafety', () => {
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toContain('Kim (demo) at Harbour Lane 12 (demo): 3 planned days,');
   });
+
+  it('asks once per worker and site about the training where a product needs it', async () => {
+    const training = (workerId: string, validUntil: string) => ({
+      ...record(workerId, validUntil),
+      kind: 'diisocyanate-training' as const,
+      trainingLevel: 'general' as const,
+    });
+    await render({
+      requirements: [],
+      temporaryMobile: [],
+      firstSiteDays: [],
+      profiles: [],
+      qualifications: [training('robin', '2026-12-07'), training('sam', '2028-12-31')],
+      diisocyanateProducts: [
+        { worksiteId: 'harbour', name: 'PU foam (demo)' },
+        { worksiteId: 'harbour', name: 'Glue (demo)' },
+        { worksiteId: 'yard', name: 'Coating (demo)' },
+      ],
+    });
+    const kim = SHIFTS[1];
+    if (kim === undefined) throw new Error('no shift');
+    fixture.componentRef.setInput('shifts', [...SHIFTS, kim, { ...kim, date: '2026-12-10' }]);
+    await settle(fixture);
+    const notes = [...root.querySelectorAll('[data-training]')].map((li) => li.textContent);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toContain('Robin (demo) at Harbour Lane 12 (demo) on');
+    expect(notes[0]).toContain('PU foam (demo), Glue (demo): whoever works with it');
+    expect(notes[1]).toContain('Kim (demo) at Harbour Lane 12 (demo): 2 planned days,');
+    expect(root.textContent).not.toContain('Coating');
+    // The card about the company's own requirements stays away.
+    expect(root.querySelector('#plan-safety-heading')).toBeNull();
+    expect(root.querySelector('button')).toBeNull();
+  });
 });

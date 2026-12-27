@@ -1,7 +1,7 @@
 /**
- * The log of accidents and first aid (BC37, ADR 0112), for administrators only, while the company
+ * The log of accidents and first aid (BC37, ADR 0112), read by administrators only, while the company
  * choice `accidentLog` is on. It is health data: each reading that returns a line is audited, no
- * other route, dossier or message reads it, and an audit event never holds what was typed or whom
+ * other route, dossier or message reads it (a supervisor can add to it: `site-reports.ts`), and an audit event never holds what was typed or whom
  * it is about. While the choice is off nothing is listed, added or changed; what was recorded stays
  * under its own number of years, and a line can still be removed. Flie declares nothing.
  */
@@ -16,7 +16,12 @@ export interface AccidentStore {
   /** Latest accident first. */
   list(): Promise<Accident[]>;
   get(id: string): Promise<Accident | null>;
-  add(value: Accident, actorId: string): Promise<'added' | 'duplicate'>;
+  /** `accident.reported`: a supervisor entered it from the site (ADR 0200). */
+  add(
+    value: Accident,
+    actorId: string,
+    action?: 'accident.added' | 'accident.reported',
+  ): Promise<'added' | 'duplicate'>;
   /** Writes the next version; false when `value.version` is no longer the stored one. */
   update(value: Accident, actorId: string, at: string): Promise<boolean>;
   /** False when there was nothing to remove. */

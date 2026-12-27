@@ -66,6 +66,13 @@ test('an administrator prepares, accepts and amends a quotation', async ({ page 
   await expect(page.getByText('New draft made from this version.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Version 2: draft' })).toBeVisible();
   await page.getByRole('group', { name: 'Line 1' }).getByLabel('Quantity').fill('4');
+  // Every price of the draft goes down by 10% in one step; the accepted version keeps its own.
+  const change = page.getByRole('region', { name: 'Change all prices by a percentage' });
+  await change.getByLabel('By (%)').fill('10');
+  await change.getByRole('button', { name: 'Change the prices' }).click();
+  await expect(line.getByLabel('Price per unit (€)')).toHaveValue('40.50');
+  await expect(line.getByLabel('Your cost per unit (€)')).toHaveValue('30.00');
+  await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Draft saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Version 1: accepted' }).click();

@@ -115,17 +115,27 @@ describe('tripConflict', () => {
 });
 
 describe('vehicle assignments', () => {
-  it('keep a vehicle with one worker per day; reassignment starts after the last day', () => {
+  it('keep a vehicle with one worker at a time, who may hand it over on their last day', () => {
     const robin = assignment('robin', '2026-11-01', '2026-11-15');
-    const check = (startsOn: string, endsOn: string | null) =>
+    const check = (startsOn: string, endsOn: string | null, workerId = 'kim') =>
       checkNewVehicleAssignment({
         range: { startsOn, endsOn },
         vehicle: van,
+        workerId,
         workerActive: true,
         existing: [robin],
       });
-    expect(check('2026-11-15', null)).toBe('overlapping-vehicle-assignment');
-    expect(check('2026-10-01', '2026-11-01')).toBe('overlapping-vehicle-assignment');
+    expect(check('2026-11-15', null)).toBeNull();
+    expect(check('2026-10-01', '2026-11-01')).toBeNull();
+    // More than the day of the handover, or the same worker twice, is still refused.
+    for (const [from, to] of [
+      ['2026-11-14', null],
+      ['2026-10-01', '2026-11-02'],
+      ['2026-10-01', '2026-11-15'],
+      ['2026-11-05', '2026-11-05'],
+    ] as const)
+      expect(check(from, to)).toBe('overlapping-vehicle-assignment');
+    expect(check('2026-11-15', null, 'robin')).toBe('overlapping-vehicle-assignment');
     expect(check('2026-11-16', null)).toBeNull();
     expect(check('2026-10-01', '2026-10-31')).toBeNull();
     expect(check('2026-11-20', '2026-11-19')).toBe('invalid-range');
@@ -135,18 +145,31 @@ describe('vehicle assignments', () => {
     const other = assignment('robin', '2026-11-01', null, 'truck');
     const range = { startsOn: '2026-11-01', endsOn: null };
     expect(
-      checkNewVehicleAssignment({ range, vehicle: van, workerActive: true, existing: [other] }),
+      checkNewVehicleAssignment({
+        range,
+        vehicle: van,
+        workerId: 'kim',
+        workerActive: true,
+        existing: [other],
+      }),
     ).toBeNull();
     expect(
       checkNewVehicleAssignment({
         range,
         vehicle: { ...van, state: 'archived' },
+        workerId: 'kim',
         workerActive: true,
         existing: [],
       }),
     ).toBe('vehicle-archived');
     expect(
-      checkNewVehicleAssignment({ range, vehicle: van, workerActive: false, existing: [] }),
+      checkNewVehicleAssignment({
+        range,
+        vehicle: van,
+        workerId: 'kim',
+        workerActive: false,
+        existing: [],
+      }),
     ).toBe('worker-inactive');
   });
 

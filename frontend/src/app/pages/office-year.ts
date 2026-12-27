@@ -7,6 +7,7 @@ import {
   tasksDueEarly,
   tasksOf,
   type OfficeLine,
+  type OfficeLineDay,
   type OfficeTask,
   type OfficeTick,
 } from './office-rules';
@@ -21,6 +22,8 @@ interface YearLine {
   readonly link: string | null;
   readonly line: OfficeLine | null;
   readonly task: OfficeTask | null;
+  /** The day the company chose for a line of Flie's. */
+  readonly day: OfficeLineDay | null;
   readonly tick: OfficeTick | null;
   readonly late: boolean;
 }
@@ -30,7 +33,8 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
 /**
  * The office year (BC67, ADR 0137), for administrators: what a construction company does once a
  * year, four lines from Flie and the company's own, each ticked with a day and where the proof is
- * kept. Flie gives its own lines no day, since it does not know which of them the company owes.
+ * kept. Flie gives its own lines no day, since it does not know which of them the company owes; the
+ * company may choose one, and is then reminded as of its own lines.
  */
 @Component({
   selector: 'flie-office-year',
@@ -111,6 +115,17 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
                       (cancelled)="ticking.set(null)"
                     />
                   }
+                  @if (dating() !== null && dating() === line.line) {
+                    <flie-register-form
+                      prefix="day"
+                      [fields]="dayFields()"
+                      [value]="dayValue()"
+                      [busy]="busy()"
+                      [cancellable]="true"
+                      (saved)="saveDay(line, $event)"
+                      (cancelled)="dating.set(null)"
+                    />
+                  }
                 </div>
                 <div class="row-actions">
                   @if (line.tick; as tick) {
@@ -133,6 +148,29 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
                       (click)="ticking.set(ticking() === line.key ? null : line.key)"
                     >
                       {{ i18n.t('officeYear.tick') }}
+                    </button>
+                  }
+                  @if (line.line; as own) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-expanded]="dating() === own"
+                      [attr.aria-label]="i18n.t('officeYear.dayOf', { name: line.name })"
+                      (click)="dating.set(dating() === own ? null : own)"
+                    >
+                      {{ i18n.t('officeYear.day') }}
+                    </button>
+                  }
+                  @if (line.day; as day) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-label]="i18n.t('officeYear.removeDayOf', { name: line.name })"
+                      (click)="remove(day, line.name + ': ' + dayShown(day), '/office-line-days')"
+                    >
+                      {{ i18n.t('officeYear.removeDay') }}
                     </button>
                   }
                   @if (line.task; as task) {
@@ -183,6 +221,14 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
   protected readonly path = '/office-ticks';
   protected readonly year = linkedSignal(() => Number(this.today().slice(0, 4)));
   private readonly tasks = signal<readonly OfficeTask[]>([]);
+  private readonly days = signal<readonly OfficeLineDay[]>([]);
+  /** The line of Flie's whose day is being chosen. */
+  protected readonly dating = signal<OfficeLine | null>(null);
+  protected readonly dayValue = computed(
+    (): FieldValues =>
+      (this.days().find(({ line }) => line === this.dating()) as unknown as
+        FieldValues | undefined) ?? { firstYear: this.year() },
+  );
   /** The key of the line whose tick is being filled in. */
   protected readonly ticking = signal<string | null>(null);
   protected readonly tickValue = computed((): FieldValues => ({ doneOn: this.today() }));
@@ -211,36 +257,44 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
       max: 160,
     },
   ]);
+  private yearlyDay(required: boolean): FormField[] {
+    return [
+      {
+        name: 'dueDay',
+        label: 'officeYear.dueDay',
+        hint: required ? 'officeYear.dayHint' : 'officeYear.dueHint',
+        type: 'number',
+        min: 1,
+        max: 31,
+        required,
+      },
+      {
+        name: 'dueMonth',
+        label: 'officeYear.dueMonth',
+        type: 'select',
+        required,
+        options: Array.from({ length: 12 }, (_, index) => ({
+          value: String(index + 1),
+          label: new Intl.DateTimeFormat(this.i18n.locale(), {
+            month: 'long',
+            timeZone: 'UTC',
+          }).format(new Date(Date.UTC(2026, index, 1))),
+        })),
+      },
+      {
+        name: 'firstYear',
+        label: 'officeYear.firstYear',
+        type: 'number',
+        min: 2020,
+        max: 2100,
+        required: true,
+      },
+    ];
+  }
+  protected readonly dayFields = computed((): FormField[] => this.yearlyDay(true));
   protected readonly taskFields = computed((): FormField[] => [
     { name: 'name', label: 'officeYear.name', type: 'text', max: 100, required: true },
-    {
-      name: 'dueDay',
-      label: 'officeYear.dueDay',
-      hint: 'officeYear.dueHint',
-      type: 'number',
-      min: 1,
-      max: 31,
-    },
-    {
-      name: 'dueMonth',
-      label: 'officeYear.dueMonth',
-      type: 'select',
-      options: Array.from({ length: 12 }, (_, index) => ({
-        value: String(index + 1),
-        label: new Intl.DateTimeFormat(this.i18n.locale(), {
-          month: 'long',
-          timeZone: 'UTC',
-        }).format(new Date(Date.UTC(2026, index, 1))),
-      })),
-    },
-    {
-      name: 'firstYear',
-      label: 'officeYear.firstYear',
-      type: 'number',
-      min: 2020,
-      max: 2100,
-      required: true,
-    },
+    ...this.yearlyDay(false),
     { name: 'lastYear', label: 'officeYear.lastYear', type: 'number', min: 2020, max: 2100 },
   ]);
   protected readonly lines = computed((): YearLine[] => {
@@ -248,16 +302,25 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
     const ticks = this.records().filter((tick) => tick.year === year);
     const soon = shiftDays(this.today(), PAPER_DAYS);
     return [
-      ...OFFICE_LINES.map((line) => ({
-        key: line,
-        name: this.i18n.t(`officeYear.line.${line}`),
-        note: this.i18n.t(`officeYear.note.${line}`),
-        link: LINKS[line] ?? null,
-        line,
-        task: null,
-        tick: ticks.find((tick) => tick.line === line) ?? null,
-        late: false,
-      })),
+      ...OFFICE_LINES.map((line) => {
+        const chosen = this.days().find((one) => one.line === line) ?? null;
+        const due = chosen === null || chosen.firstYear > year ? null : taskDay(chosen, year);
+        const note = this.i18n.t(`officeYear.note.${line}`);
+        return {
+          key: line,
+          name: this.i18n.t(`officeYear.line.${line}`),
+          note:
+            due === null
+              ? note
+              : `${note} ${this.i18n.t('officeYear.dayShown', { date: this.date(due) })}`,
+          link: LINKS[line] ?? null,
+          line,
+          task: null,
+          day: chosen,
+          tick: ticks.find((tick) => tick.line === line) ?? null,
+          late: due !== null && due <= soon,
+        };
+      }),
       ...tasksOf(this.tasks(), year).map((task) => {
         const day = taskDay(task, year);
         return {
@@ -270,6 +333,7 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
           link: null,
           line: null,
           task,
+          day: null,
           tick: ticks.find((tick) => tick.taskId === task.id) ?? null,
           late: day !== null && day <= soon,
         };
@@ -280,23 +344,27 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
   /** Lines of next year that are due soon, while this year is shown. */
   protected readonly early = computed((): number =>
     this.year() === Number(this.today().slice(0, 4))
-      ? tasksDueEarly(this.tasks(), this.records(), this.today()).length
+      ? tasksDueEarly(this.tasks(), this.records(), this.today()).length +
+        tasksDueEarly(this.days(), this.records(), this.today()).length
       : 0,
   );
 
   protected go(step: number): void {
     this.ticking.set(null);
+    this.dating.set(null);
     this.year.update((year) => Math.min(2100, Math.max(2020, year + step)));
   }
   protected ticked(tick: OfficeTick): string {
     return [this.date(tick.doneOn), tick.proof].filter((part) => part !== null).join(' · ');
   }
   protected override async load(): Promise<void> {
-    const [tasks] = await Promise.all([
+    const [tasks, days] = await Promise.all([
       this.api.get<Register<OfficeTask>>('/office-tasks'),
+      this.api.get<Register<OfficeLineDay>>('/office-line-days'),
       super.load(),
     ]);
     this.tasks.set(tasks.records);
+    this.days.set(days.records);
   }
   protected tick({ line, task }: YearLine, fields: FieldValues): Promise<void> {
     return this.run(async () => {
@@ -307,6 +375,20 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
         taskId: task?.id ?? null,
       });
       this.ticking.set(null);
+      return 'office.saved';
+    });
+  }
+  protected dayShown(day: OfficeLineDay): string {
+    return this.date(taskDay(day, Math.max(day.firstYear, this.year())) ?? '');
+  }
+  protected saveDay({ line, day }: YearLine, fields: FieldValues): Promise<void> {
+    return this.run(async () => {
+      await this.store('/office-line-days', day, {
+        ...fields,
+        line,
+        dueMonth: Number(fields['dueMonth']),
+      });
+      this.dating.set(null);
       return 'office.saved';
     });
   }

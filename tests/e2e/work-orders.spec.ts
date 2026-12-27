@@ -49,6 +49,7 @@ test('an administrator plans a work order, the worker does it and the supervisor
   await mine.getByLabel('Note for the supervisor (optional)').fill('Fitted and tested');
   await mine.getByRole('button', { name: 'Send' }).click();
   await expect(mine).toContainText('Completed');
+  await expect(mine).not.toContainText('Waiting to be sent');
   await expectNoAxeViolations(worker);
   await workerContext.close();
 
@@ -202,6 +203,7 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await mine.getByLabel('Note for the supervisor (optional)').fill('Two coats');
   await mine.getByRole('button', { name: 'Send' }).click();
   await expect(mine).toContainText('Completed');
+  await expect(mine).not.toContainText('Waiting to be sent');
   const signature = mine.getByRole('region', { name: 'Customer signature' });
   await workerContext.setOffline(true);
   await signature.getByRole('button', { name: 'Ask the customer to sign' }).click();

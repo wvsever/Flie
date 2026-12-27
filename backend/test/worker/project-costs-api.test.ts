@@ -142,3 +142,74 @@ describe('GET /projects/{id}/costs', () => {
     expect((await call(unknown, { cookie: admin })).status).toBe(404);
   });
 });
+
+describe('GET /project-costs', () => {
+  const issued = (kind: 'invoice' | 'credit-note', credits: string | null, cents: number) => {
+    const id = crypto.randomUUID();
+    return env.DB.prepare(
+      `INSERT INTO invoices (id, kind, project_id, credits_invoice_id, bill_to_name, state,
+         number_year, number_sequence, number, issued_on, net_cents, tax_cents, gross_cents,
+         created_by, created_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, 'Customer (synthetic)', 'issued', 2026, 900, ?1, '2026-05-04', ?5, 0,
+         ?5, ?6, ?7, ?7)`,
+    )
+      .bind(id, kind, PROJECT, credits, cents, DEMO.admin, NOW)
+      .run()
+      .then(() => id);
+  };
+  const list = async () => {
+    const response = await call('/api/v1/project-costs', { cookie: admin });
+    expect(response.status, await response.clone().text()).toBe(200);
+    const page = (await json(response)) as unknown as {
+      projects: { projectId: string }[];
+      unlinkedInvoices: number;
+    };
+    return { ...page, own: page.projects.find(({ projectId }) => projectId === PROJECT) };
+  };
+
+  it('puts price, invoiced, estimate and recorded cost of each active project together', async () => {
+    const before = await list();
+    expect(before.own).toMatchObject({
+      quotedCents: 0,
+      invoicedCents: 0,
+      estimatedCents: null,
+      withoutCost: 0,
+      recordedCents: 0,
+    });
+
+    await quotation(true);
+    await env.DB.prepare(
+      `UPDATE quotation_revisions SET net_cents = 135000, gross_cents = 135000
+       WHERE state = 'accepted'`,
+    ).run();
+    // A quotation nobody accepted counts for nothing.
+    await quotation(false);
+    const own = await issued('invoice', null, 60_000);
+    await issued('credit-note', own, -10_000);
+    await invoice('invoice', 50_000, PROJECT);
+    await invoice('credit-note', 8_000, PROJECT);
+    await invoice('invoice', 99_000, null);
+    await receipt('approved', 1_250);
+    await receipt('submitted', 7_000);
+
+    const after = await list();
+    // The labour lines stay out of the estimate, and so does their missing cost.
+    expect(after.own).toMatchObject({
+      quotedCents: 135_000,
+      invoicedCents: 50_000,
+      estimatedCents: 4_500,
+      withoutCost: 0,
+      recordedCents: 43_250,
+    });
+    expect(after.unlinkedInvoices).toBe(before.unlinkedInvoices + 1);
+
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect((await list()).own).toBeUndefined();
+  });
+
+  it('is for administrators only', async () => {
+    expect((await call('/api/v1/project-costs')).status).toBe(401);
+    const supervisor = await signIn(DEMO.supervisor);
+    expect((await call('/api/v1/project-costs', { cookie: supervisor })).status).toBe(403);
+  });
+});

@@ -11,6 +11,7 @@ import type {
   PhotoOwner,
   PollutionStores,
   PumpingStores,
+  RunningJob,
   ReadingFields,
   ShownRecord,
   SignStores,
@@ -185,6 +186,25 @@ export function d1PumpingStores(db: D1Database): PumpingStores {
         })),
         readings: (read?.results ?? []).map((row) => readings.shown(row)),
       };
+    },
+    async running(scope, day) {
+      const own = scope === 'active' ? '' : 'AND s.id IN (SELECT value FROM json_each(?2))';
+      const { results } = await db
+        .prepare(
+          `SELECT j.id, j.label, s.id AS worksiteId, s.label AS siteLabel,
+             j.acknowledged_on AS acknowledgedOn, j.started_on AS startedOn,
+             j.stopped_on AS stoppedOn,
+             (SELECT max(r.read_on) FROM pumping_readings r
+              WHERE r.job_id = j.id AND r.read_on <= ?1) AS lastReadOn
+           FROM pumping_jobs j JOIN worksites s ON s.id = j.worksite_id
+           WHERE j.started_on <= ?1 AND (j.stopped_on IS NULL OR j.stopped_on >= ?1)
+             AND s.state = 'active' AND s.country = 'BE' AND coalesce(s.region, 'flanders') = 'flanders'
+             ${own}
+           ORDER BY s.label, j.started_on, j.id`,
+        )
+        .bind(day, ...(scope === 'active' ? [] : [JSON.stringify(scope)]))
+        .all<RunningJob>();
+      return results;
     },
   };
 }
@@ -574,16 +594,35 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
       )
       .bind(permitFilesBefore),
     // Attached files (ADRs 0188 and 0189): an upload nobody finished, a record that is gone, and
-    // the photo of a signed fire permission past its period.
+    // the photo of a signed fire permission past its period. Files of company papers, maintenance visits,
+    // equipment inspections and vehicles' papers go alike. D1 takes at most five SELECTs in one
+    // UNION, so a further table needs a statement of its own.
     db
       .prepare(
-        `SELECT id, object_key AS objectKey FROM attached_files
+        `SELECT id, objectKey FROM (
+         SELECT id, object_key AS objectKey, created_at FROM attached_files
          WHERE (state = 'reserved' AND created_at < ?1)
            OR (public_event_id IS NULL AND work_order_id IS NULL AND project_id IS NULL)
            OR (work_order_id IS NOT NULL AND created_at < ?2)
+         UNION ALL SELECT id, object_key, created_at FROM company_paper_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR paper_id IS NULL
+         UNION ALL SELECT id, object_key, created_at FROM appliance_visit_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR visit_id IS NULL
+         UNION ALL SELECT id, object_key, created_at FROM equipment_inspection_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR inspection_id IS NULL
+         UNION ALL SELECT id, object_key, created_at FROM vehicle_paper_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR paper_id IS NULL)
          ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
       )
       .bind(reservedBefore, permitFilesBefore),
+    // The receipts of waste removals (BC52, ADR 0115): the statement of its own said above.
+    db
+      .prepare(
+        `SELECT id, object_key AS objectKey FROM waste_removal_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR removal_id IS NULL
+         ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
+      )
+      .bind(reservedBefore),
   ];
 }
 
@@ -597,7 +636,7 @@ export function readSweptLogs(results: readonly D1Result<Record<string, string>>
     pollution: ids(1),
     signs: ids(2),
     permitFiles: files(3),
-    attached: files(4),
+    attached: [...files(4), ...files(5)],
   };
 }
 
@@ -628,8 +667,28 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
       swept.permitFiles.map(({ objectKey }) => objectKey),
     ),
     run(
-      `DELETE FROM attached_files WHERE id ${listed}`,
-      swept.attached.map(({ id }) => id),
+      `DELETE FROM attached_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM company_paper_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM appliance_visit_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM equipment_inspection_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM vehicle_paper_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM waste_removal_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
     ),
   ];
 }

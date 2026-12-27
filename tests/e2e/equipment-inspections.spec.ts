@@ -23,6 +23,18 @@ test('an administrator switches the register on and records an inspection', asyn
   await expect(page.getByRole('status')).toContainText('Inspection recorded.');
   const list = page.getByRole('region', { name: 'Recorded inspections' });
   await expect(list.getByRole('listitem')).toContainText('Remarks to deal with');
+  // The report itself, stored encrypted and only downloaded.
+  await list.getByText('Add the report itself').click();
+  await list.getByLabel(/^File for Tower crane 2/).setInputFiles({
+    name: 'report.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic report'),
+  });
+  const report = list.getByRole('link', { name: /^Download PDF.* of Tower crane 2/ });
+  await expect(report).toBeVisible();
+  const download = page.waitForEvent('download');
+  await report.click();
+  expect((await download).suggestedFilename()).toMatch(/^Tower-crane-2-.*\.pdf$/);
   await expectNoAxeViolations(page);
 
   await page.goto(`/sites/${HARBOUR}/inspection`);

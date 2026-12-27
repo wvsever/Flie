@@ -18,7 +18,7 @@ Supplier invoices ([ADR 0080](0080-supplier-invoices.md)), payments and withhold
 
 ## Not in this slice
 
-A payment file for the bank, a link made from the payment screen, and an e-mailed reminder.
+A payment file for the bank (added the same day, see below), a link made from the payment screen (added on 26 December 2026, see below), and an e-mailed reminder (counted in the weekly office e-mail since 26 December 2026, [ADR 0137](0137-office-registers.md)).
 
 ## Alternatives considered
 
@@ -28,3 +28,40 @@ A payment file for the bank, a link made from the payment screen, and an e-maile
 ## Amendment: a payment file (24 December 2026)
 
 The browser can make a file with transfers for the bank, and the server remembers which invoices went into it ([ADR 0179](0179-payment-file-for-the-bank.md), migration 0241). Flie still pays nothing and never says that a payment may be made.
+
+## Amendment: linking from the payments page (26 December 2026)
+
+Accepted by the agent. The page with the payments to a company ([ADR 0053](0053-advice-before-a-payment.md)) now shows under each payment which supplier invoices it settled and what of it no invoice names. With something left and an open invoice of the same company, the office links one there: first the invoice whose number the payment's reference names, then one of exactly that amount, then by due day. It uses the same request and the same refusals as the list of invoices to pay, where a link is undone. If the invoices cannot be read, the payments stay as they were. No migration and no new data. Evidence: [EV-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0](../evidence/ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0.md).
+
+## Amendment: an invoice that looks like a worker's receipt (27 December 2026)
+
+Accepted by the agent, for the matching of receipts with purchases that [BC14](../belgian-construction/bc14.md) left open. A worker pays for something on site and hands in the receipt; the supplier's invoice for the same purchase also reaches the office, which then pays it a second time.
+
+- **A note on the invoices to pay and in the payment file:** the day and amount of the receipt, and the day it was paid back. Never the worker's name.
+- **What counts as alike:** the same amount with VAT and the same number or the same day; or the same number and supplier when the amount differs. Numbers and names are compared without spaces, signs and capitals. An amount alone says too little.
+- **Compared:** receipts that wait or were approved ([ADR 0037](0037-expense-receipts.md)), from 60 days before the oldest invoice still open, with invoices still open. A receipt often has no number, because typing it is optional, so a missing note proves nothing.
+- **Nothing follows from it.** The office decides. When it is the same purchase, it records the invoice as paid on that day, or doesn't pay the receipt back.
+- **Administrators only,** who see both lists already. No migration, no new record and no company choice.
+
+Evidence: [EV-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9](../evidence/ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9.md).
+
+## Amendment: the same note where receipts are paid back (27 December 2026)
+
+Accepted by the agent. The note above helps only while the invoice is still open. When the company paid the invoice first, the office could still pay the worker back for the same purchase. The list of receipts to pay back ([ADR 0037](0037-expense-receipts.md)) now names each supplier invoice that looks like a receipt: supplier, number, day and amount with VAT.
+
+- **The same comparison** as above, with every approved receipt still to pay back and with invoices from 60 days before the oldest of them, **paid or not**. Credit notes are left out.
+- **Nothing follows from it.** The box stays ticked. When it is the same purchase and the company paid it, the office marks that no repayment is needed.
+- **Administrators only,** who see both lists already. No migration, no new record and no company choice.
+
+Evidence: [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](../evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md).
+
+## Amendment: a credit note still to set off (27 December 2026)
+
+Accepted by the agent. A credit note could settle an invoice, but only somebody who opened the list of sources saw that one was waiting. The office could pay the whole invoice while the supplier still owed it money.
+
+- **A note beside each open invoice,** on the invoices to pay and in the payment file: the number of the same company's credit note and what of it is still to set off. With several invoices of that supplier, each shows it.
+- **Nothing follows from it.** The amount in the payment file stays what is open. Whether the credit note belongs to this invoice is for the office, which links it as before.
+- **Also corrected:** the payment file asked for the name and account number before the company's own details had arrived, and those then replaced what somebody had typed. The form now waits for them.
+- **Administrators only,** who see both already. No migration, no new record and no company choice.
+
+Evidence: [EV-60412d91-f045-4372-81ef-73e744222a33](../evidence/ev-60412d91-f045-4372-81ef-73e744222a33.md).

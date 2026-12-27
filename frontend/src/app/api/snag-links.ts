@@ -45,6 +45,8 @@ export interface LinkedSnag {
   readonly location: string;
   readonly description: string;
   readonly state: SnagState;
+  /** The last day to have it ready. */
+  readonly fixBy: string | null;
   readonly recordedAt: string;
   readonly stateSince: string;
   readonly photos: readonly { readonly id: string; readonly createdAt: string }[];

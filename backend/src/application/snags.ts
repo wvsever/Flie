@@ -7,6 +7,7 @@
  * one fixed. Accepting and reopening are for managers. Anyone else gets not-found, so other ids
  * reveal nothing. Photos follow the work-order photo rules (ADR 0010) and share their budget.
  */
+import { isLocalDate, type LocalDate } from '../domain/dates';
 import {
   DEFAULT_PHOTO_POLICY,
   exceedsBudget,
@@ -147,6 +148,12 @@ async function readParty(deps: SnagDeps, value: unknown): Promise<Result<string 
     : fail({ kind: 'invalid', field: 'responsibleEmployerId', reason: 'unknown' });
 }
 
+/** The last day to have it ready; null for none. */
+function readFixBy(value: unknown): Result<LocalDate | null> {
+  if (value === undefined || value === null) return ok(null);
+  return isLocalDate(value) ? ok(value) : fail({ kind: 'invalid', field: 'fixBy', reason: 'date' });
+}
+
 /**
  * Records a snag on a site. The id is the browser's, so a repeated send with the same content
  * returns the stored snag; a different one under the same id is `mutation-reused`.
@@ -168,6 +175,8 @@ export async function recordSnag(
   if (!text.ok) return fail({ kind: 'invalid', ...text.refusal });
   const party = await readParty(deps, body['responsibleEmployerId']);
   if (!party.ok) return party;
+  const fixBy = readFixBy(body['fixBy']);
+  if (!fixBy.ok) return fixBy;
   const workOrderId = body['workOrderId'] ?? null;
   if (workOrderId !== null) {
     // Only a manager links a work order: others may not see the site's orders.
@@ -205,6 +214,7 @@ export async function recordSnag(
       workOrderId: typeof workOrderId === 'string' ? workOrderId : null,
       ...text.text,
       responsibleEmployerId: party.value,
+      fixBy: fixBy.value,
       recordedBy: recorder.userId,
       recordedAt: now,
     },
@@ -230,7 +240,7 @@ export async function recordSnag(
 }
 
 /**
- * Names who must fix a snag (`assign`), reports it fixed, accepts it or reopens it, from the
+ * Names who must fix a snag and by when (`assign`; a day left out stays as it is), reports it fixed, accepts it or reopens it, from the
  * version the person saw. A repeated mutation id returns the snag as it is now.
  */
 export async function actOnSnag(
@@ -259,10 +269,17 @@ export async function actOnSnag(
   const next = nextSnagState(snag.state, action);
   if (next === null) return fail({ kind: 'conflict', reason: 'invalid-transition' });
   let responsible = snag.responsibleEmployerId;
+  let { fixBy } = snag;
   if (action === 'assign') {
     const party = await readParty(deps, body['responsibleEmployerId']);
     if (!party.ok) return party;
     responsible = party.value;
+    // A phone that still runs the previous version sends no day; it must not wipe one.
+    if (body['fixBy'] !== undefined) {
+      const day = readFixBy(body['fixBy']);
+      if (!day.ok) return day;
+      fixBy = day.value;
+    }
   }
 
   const result = await deps.snags.update(
@@ -277,6 +294,7 @@ export async function actOnSnag(
       occurredAt: new Date(deps.clock.now()).toISOString(),
     },
     version,
+    fixBy,
   );
   if (result === 'stale') return fail({ kind: 'conflict', reason: 'stale-version' });
   if (result === 'duplicate-id') return fail({ kind: 'conflict', reason: 'mutation-reused' });

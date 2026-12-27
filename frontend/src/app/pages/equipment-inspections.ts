@@ -23,6 +23,7 @@ import {
   type InspectionResult,
 } from './inspection-rules';
 import type { Tool } from './office-rules';
+import { RecordFileList, type InspectionFiles, type RecordFile } from './record-files';
 import type { Register } from './register-page';
 
 interface Draft {
@@ -51,7 +52,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-equipment-inspections',
-  imports: [RouterLink],
+  imports: [RecordFileList, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -242,6 +243,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 
         <section class="card" aria-labelledby="equipment-list">
           <h2 id="equipment-list">{{ i18n.t('equipment.list') }}</h2>
+          @if (!files().ready) {
+            <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+          }
           <ul class="rows">
             @for (line of lines(); track line.inspection.id) {
               <li class="row" [id]="'inspection-' + line.inspection.id">
@@ -260,6 +264,15 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     }
                   </span>
                   <span class="row-meta">{{ details(line.inspection) }}</span>
+                  <flie-record-files
+                    base="/equipment-inspections"
+                    [record]="line.inspection.id"
+                    [name]="named(line.inspection)"
+                    add="equipment.addReport"
+                    [files]="filesOf(line.inspection)"
+                    [ready]="files().ready"
+                    (changed)="refresh()"
+                  />
                 </div>
                 <div class="row-actions">
                   <button
@@ -297,6 +310,8 @@ export class EquipmentInspections implements OnInit {
   /** Null until the server answered. */
   protected readonly enabled = signal<boolean | null>(null);
   private readonly inspections = signal<readonly EquipmentInspection[]>([]);
+  /** The reports themselves, by inspection. */
+  protected readonly files = signal<InspectionFiles>({ files: [], ready: true });
   private readonly sites = signal<readonly Worksite[]>([]);
   protected readonly activeSites = computed(() =>
     this.sites().filter((site) => site.state === 'active'),
@@ -410,6 +425,15 @@ export class EquipmentInspections implements OnInit {
       : `${inspection.equipment} (${inspection.identifier})`;
   }
 
+  /** With its day, because one piece of equipment has many reports. */
+  protected named(inspection: EquipmentInspection): string {
+    return `${this.name(inspection)}, ${this.i18n.formatLocalDate(inspection.inspectedOn)}`;
+  }
+
+  protected filesOf(inspection: EquipmentInspection): RecordFile[] {
+    return this.files().files.filter(({ inspectionId }) => inspectionId === inspection.id);
+  }
+
   protected details(inspection: EquipmentInspection): string {
     const day = (value: string): string => this.i18n.formatLocalDate(value);
     return [
@@ -477,15 +501,23 @@ export class EquipmentInspections implements OnInit {
     });
   }
 
+  /** After a file was added or removed; its own line says how that went. */
+  protected refresh(): void {
+    void this.run(() => Promise.resolve());
+  }
+
   private async run(action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     this.message.set(null);
     try {
       await action();
-      const register = await this.api.get<{
-        enabled: boolean;
-        inspections: EquipmentInspection[];
-      }>('/equipment-inspections');
+      const [register, files] = await Promise.all([
+        this.api.get<{ enabled: boolean; inspections: EquipmentInspection[] }>(
+          '/equipment-inspections',
+        ),
+        this.api.get<InspectionFiles>('/equipment-inspection-files'),
+      ]);
+      this.files.set(files);
       this.inspections.set(register.inspections);
       this.enabled.set(register.enabled);
     } catch (error: unknown) {

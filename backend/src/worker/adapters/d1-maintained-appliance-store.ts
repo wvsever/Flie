@@ -10,6 +10,7 @@ import {
   type MaintainedAppliance,
   type VisitFields,
 } from '../../domain/maintained-appliances';
+import type { DatedAppliance } from '../../domain/maintenance-dates';
 
 /** Each field with its column, in the order both statements bind them. */
 const APPLIANCE = {
@@ -76,6 +77,31 @@ const toVisit = (row: Row): ApplianceVisit =>
     reportedOn: row['reported_on'],
     recordedAt: row['created_at'],
   }) as unknown as ApplianceVisit;
+
+/** Only while the company follows maintenance, so the nightly run reads nothing otherwise. */
+const REGISTER_ON = `EXISTS (SELECT 1 FROM company_choice_values c
+  WHERE c.name = 'maintenanceRegister' AND c.value = 1)`;
+/** What decides a last day, for the weekly office e-mail: no label, address or technician. */
+export const DATED_APPLIANCES = `SELECT a.id, a.kind, a.fuel, a.power_watts, a.gas_group,
+    a.charge_grams, a.co2e_kg, a.sealed, a.residential, a.leak_detection, a.ended_on, w.region
+  FROM maintained_appliances a JOIN worksites w ON w.id = a.worksite_id
+  WHERE ${REGISTER_ON} ORDER BY a.label, a.id LIMIT ${String(APPLIANCES_MAX)}`;
+export const DATED_VISITS = `SELECT appliance_id, kind, done_on, reported_on FROM appliance_visits
+  WHERE kind IN ('first-inspection', 'full-service', 'installed', 'leak-check', 'leak-repair')
+    AND ${REGISTER_ON}`;
+export function toDated(appliances: readonly Row[], visits: readonly Row[]): DatedAppliance[] {
+  const byAppliance = new Map<Cell | undefined, ApplianceVisit[]>();
+  for (const row of visits) {
+    const list = byAppliance.get(row['appliance_id']);
+    if (list === undefined) byAppliance.set(row['appliance_id'], [toVisit(row)]);
+    else list.push(toVisit(row));
+  }
+  return appliances.map((row) => ({
+    ...toAppliance(row),
+    region: row['region'] as DatedAppliance['region'],
+    visits: byAppliance.get(row['id']) ?? [],
+  }));
+}
 
 const duplicate = (error: unknown): boolean =>
   error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message);
@@ -215,7 +241,8 @@ export class D1MaintainedApplianceStore implements MaintainedApplianceStore {
       this.db.prepare('DELETE FROM appliance_visits WHERE appliance_id = ?').bind(id),
       this.db.prepare('DELETE FROM maintained_appliances WHERE id = ?').bind(id),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 
   async addVisit(value: ApplianceVisit, actorId: string): Promise<'added' | 'duplicate'> {
@@ -260,6 +287,7 @@ export class D1MaintainedApplianceStore implements MaintainedApplianceStore {
       this.auditVisit('maintained-appliance.visit-removed', id, actorId, at),
       this.db.prepare('DELETE FROM appliance_visits WHERE id = ?').bind(id),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 }

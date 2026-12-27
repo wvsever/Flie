@@ -38,3 +38,12 @@ Accepted by the agent for [BC69](../belgian-construction/bc69.md). No migration 
 
 - Three buttons fill in the last day of the price as 30, 60 or 90 days after the day of sending, which is not counted. The office still saves it. Flie fills in nothing by itself, and no saved text sets a period.
 - The count per reason also shows the amounts of those quotations, including VAT, with each quotation's newest version only.
+
+## Amendment: a period the company chooses (27 December 2026)
+
+Accepted by the agent for [BC69](../belgian-construction/bc69.md). No migration and no new route.
+
+- A company choice (`quotationValidDays`, 0 to 365) says how many days a price holds. 0 is the default and fills in nothing, so the statement above that Flie fills in nothing by itself now holds only until a company chooses a period.
+- Sending a version stores its last day in the same batch: the day of sending in the company's time zone, not counted, plus the days chosen. Quotations sent earlier stay as they are.
+- A day the office saved before sending stays, and so does one it clears or changes afterwards.
+- The number is the company's own. No saved legal text sets a period, and the last day still changes nothing on the quotation.

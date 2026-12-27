@@ -10,22 +10,18 @@ import {
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import type { MessageKey } from '../i18n/messages';
+import { preparedDocument } from '../shared/file-upload';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
-import { resizeForUpload } from '../shared/photo-resize';
 import { localToday } from '../shared/today';
 import { ENERGY_PARTS, type EnergyPart } from './energy-rules';
 import {
   DOCUMENT_KINDS,
-  DOCUMENT_MAX_BYTES,
   DOCUMENT_TITLE_MAX,
   type DocumentKind,
   type ProjectDocument,
   type ProjectDocuments,
 } from './project-document-rules';
-
-const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 /**
  * A project's documents for administrators (BC40, BC62, ADR 0188): the list with each file to
@@ -182,7 +178,7 @@ export class ProjectDocumentList {
   protected async add(): Promise<void> {
     const file = this.file();
     if (file === null || this.run.busy()) return;
-    const bytes = await this.prepared(file);
+    const bytes = await preparedDocument(file);
     if (typeof bytes === 'string') {
       this.run.message.set({ text: this.i18n.t(bytes), error: true });
       return;
@@ -206,20 +202,6 @@ export class ProjectDocumentList {
     this.file.set(null);
     const chooser = document.querySelector<HTMLInputElement>('#document-file');
     if (chooser !== null) chooser.value = '';
-  }
-
-  /** A PDF as it is; a photo made smaller only when Flie would refuse it. */
-  private async prepared(file: File): Promise<Blob | MessageKey> {
-    const keep = file.type === 'application/pdf' || PHOTO_TYPES.includes(file.type);
-    if (file.size === 0) return 'products.refused.size';
-    if (keep && file.size <= DOCUMENT_MAX_BYTES) return file;
-    if (file.type === 'application/pdf') return 'products.refused.size';
-    if (!file.type.startsWith('image/')) return 'documents.wrongType';
-    try {
-      return await resizeForUpload(file, 3200);
-    } catch {
-      return 'photos.unreadable';
-    }
   }
 
   protected async remove(one: ProjectDocument): Promise<void> {

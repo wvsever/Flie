@@ -36,6 +36,7 @@ import {
   type ReceiptDetails,
 } from '../domain/expense-receipts';
 import { isLocalDate, localDateIn, startOfLocalDay, type LocalDate } from '../domain/dates';
+import { receiptMatches, type ComparedInvoice } from '../domain/receipt-matches';
 import { addDays } from '../domain/timesheets';
 import { hasPermission } from '../domain/roles';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
@@ -160,6 +161,8 @@ export interface ExpenseReceiptStore {
   ): Promise<boolean>;
   /** Approved receipts with nothing recorded about their repayment, oldest expense first. */
   listToRepay(limit: number): Promise<ExpenseReceiptRow[]>;
+  /** Supplier invoices dated that day or later, settled or not, latest first. */
+  supplierInvoicesSince(since: LocalDate): Promise<ComparedInvoice[]>;
   /**
    * Records the day these approved receipts were paid back, or that they need no repayment, or
    * clears both, with one audit event per receipt that changes, in one batch. Other receipts are
@@ -689,21 +692,53 @@ export async function decideReceipt(
   return ok({ receipt: view(stored, me), replayed: false });
 }
 
+/** A supplier's invoice that looks like the purchase on a receipt (BC14, ADR 0135). */
+export interface InvoiceLikeReceipt {
+  readonly receiptId: string;
+  readonly supplierName: string;
+  readonly number: string;
+  readonly issuedOn: LocalDate;
+  /** With VAT. */
+  readonly amountCents: number;
+}
+/** An invoice can be dated before the purchase was paid; one much older is not compared. */
+const INVOICE_DAYS = 60;
+
 /**
  * What is still to pay back, whatever the day of the expense (ADR 0037 amendment of 26 December
  * 2026): approved receipts with neither a day of repayment nor "no repayment needed", oldest
- * first. Administrators only.
+ * first. With them the supplier invoices that look like the same purchase, paid or not: a note, so
+ * that the company doesn't pay twice (ADR 0135). Administrators only.
  */
 export async function receiptsToRepay(
   deps: ExpenseReceiptDeps,
   actor: Actor | null,
-): Promise<Result<{ complete: boolean; receipts: ExpenseReceiptView[] }>> {
+): Promise<
+  Result<{
+    complete: boolean;
+    receipts: ExpenseReceiptView[];
+    invoices: InvoiceLikeReceipt[];
+  }>
+> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
   const rows = await deps.expenseReceipts.listToRepay(RECEIPTS_PER_LIST + 1);
+  const listed = rows.slice(0, RECEIPTS_PER_LIST);
+  const oldest = listed[0]?.spentOn;
+  const invoices =
+    oldest === undefined
+      ? []
+      : await deps.expenseReceipts.supplierInvoicesSince(addDays(oldest, -INVOICE_DAYS));
+  const byId = new Map(invoices.map((invoice) => [invoice.id, invoice]));
   return ok({
     complete: rows.length <= RECEIPTS_PER_LIST,
-    receipts: rows.slice(0, RECEIPTS_PER_LIST).map((row) => view(row, actor)),
+    receipts: listed.map((row) => view(row, actor)),
+    invoices: receiptMatches(invoices, listed).flatMap(({ invoiceId, receiptId }) => {
+      const invoice = byId.get(invoiceId);
+      if (invoice === undefined) return [];
+      const { supplierName, number, issuedOn, totalCents } = invoice;
+      return [{ receiptId, supplierName, number, issuedOn, amountCents: totalCents }];
+    }),
   });
 }
 

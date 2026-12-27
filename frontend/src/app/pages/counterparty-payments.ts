@@ -27,6 +27,8 @@ import {
   type PaymentListing,
 } from './counterparty-payment-rules';
 import { isDay, type AdviceKind } from './payment-advice-rules';
+import { PaymentInvoices } from './payment-invoices';
+import type { ToPay } from './supplier-to-pay-rules';
 import {
   counterpartyLines,
   readCompanyNumber,
@@ -54,7 +56,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-counterparty-payments',
-  imports: [RouterLink],
+  imports: [PaymentInvoices, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .payments {
@@ -260,6 +262,13 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     </p>
                   }
                 }
+                @if (toPay(); as all) {
+                  <flie-payment-invoices
+                    [paymentId]="payment.current.paymentId"
+                    [all]="all"
+                    (linkedNow)="invoiceLinked()"
+                  />
+                }
                 <p class="small muted">
                   {{
                     i18n.t('payments.recordedBy', {
@@ -302,6 +311,13 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
               <li class="muted">{{ i18n.t('payments.none') }}</li>
             }
           </ul>
+          @if (toPay() !== null) {
+            <p class="small">
+              <a routerLink="/withholding-checks/supplier-invoices/to-pay">{{
+                i18n.t('toPay.title')
+              }}</a>
+            </p>
+          }
           @if (lines().length > 0) {
             <button type="button" class="btn btn-secondary" (click)="download()">
               {{ i18n.t('payments.download') }}
@@ -337,6 +353,8 @@ export class CounterpartyPaymentsPage implements OnInit {
   private readonly companies = signal<PaymentListing['companies']>([]);
   /** The chosen company's payments; null until they are read. */
   protected readonly listing = signal<PaymentListing | null>(null);
+  /** Supplier invoices and their links; null without a payment, or when they could not be read. */
+  protected readonly toPay = signal<ToPay | null>(null);
   protected readonly companyNumber = signal('');
   protected readonly paidOn = signal('');
   protected readonly amount = signal('');
@@ -433,6 +451,7 @@ export class CounterpartyPaymentsPage implements OnInit {
   protected async choose(companyNumber: string): Promise<void> {
     this.companyNumber.set(companyNumber);
     this.listing.set(null);
+    this.toPay.set(null);
     this.message.set(null);
     await this.refresh();
   }
@@ -449,9 +468,27 @@ export class CounterpartyPaymentsPage implements OnInit {
       this.companies.set(listing.companies);
       this.listing.set(listing);
       this.error.set(null);
+      void this.loadInvoices(listing);
     } catch (error: unknown) {
       if (this.companyNumber() === number) this.error.set(this.failure(error));
     }
+  }
+
+  /** Beside the payments, which stay usable when this fails. */
+  private async loadInvoices(listing: PaymentListing): Promise<void> {
+    let all: ToPay | null = null;
+    try {
+      if (listing.entries.length > 0) all = await this.api.get<ToPay>('/supplier-invoices-to-pay');
+    } catch {
+      // Nothing is shown then: the page with the invoices to pay says what is wrong.
+    }
+    // Another company chosen, or the list read again meanwhile: that answer counts.
+    if (this.listing() === listing) this.toPay.set(all);
+  }
+
+  protected async invoiceLinked(): Promise<void> {
+    this.message.set({ text: this.i18n.t('toPay.saved'), error: false });
+    await this.refresh();
   }
 
   protected correct(payment: Payment): void {

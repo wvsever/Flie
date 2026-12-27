@@ -5,6 +5,7 @@ import type {
   SettlementStore,
   UnlinkedPayment,
 } from '../../application/supplier-settlements';
+import type { ComparedReceipt } from '../../domain/receipt-matches';
 import type { Settlement } from '../../domain/supplier-settlements';
 
 /** What a recorded payment came to, by its latest correction, with what was withheld. */
@@ -87,6 +88,19 @@ export class D1SettlementStore implements SettlementStore {
          ORDER BY paidOn DESC, paymentId LIMIT 1000`,
       )
       .all<UnlinkedPayment>();
+    return rows.results;
+  }
+
+  async receipts(since: string): Promise<ComparedReceipt[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, spent_on AS spentOn, amount_cents AS amountCents,
+           supplier_name AS supplierName, invoice_number AS invoiceNumber, repaid_on AS repaidOn
+         FROM expense_receipts WHERE state IN ('submitted', 'approved') AND spent_on >= ?
+         ORDER BY spent_on DESC, id LIMIT 5000`,
+      )
+      .bind(since)
+      .all<ComparedReceipt>();
     return rows.results;
   }
 

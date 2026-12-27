@@ -1,7 +1,7 @@
 /**
  * Vehicles and mileage (E3, ADR 0021). A company vehicle has one odometer unit for life.
  * Administrators assign it to one worker at a time over dated ranges, so a shared vehicle is
- * reassigned by ending one assignment and starting the next. A worker records a trip as two
+ * reassigned by ending one assignment and starting the next, on the same day or later. A worker records a trip as two
  * odometer readings; mileage never comes from location. Readings of one vehicle never overlap
  * and never go back in time, and a reading is changed only by a reasoned correction that keeps
  * what was recorded.
@@ -116,13 +116,19 @@ export function tripConflict(trip: TripSpan, others: readonly TripSpan[]): TripC
 export type VehicleAssignmentViolation =
   'invalid-range' | 'vehicle-archived' | 'worker-inactive' | 'overlapping-vehicle-assignment';
 
+/** The day one worker hands the vehicle to another: the last of the one, the first of the other. */
+const isHandover = (first: DateRange, next: DateRange): boolean =>
+  first.endsOn !== null && first.endsOn === next.startsOn;
+
 /**
- * A vehicle is with one worker on any day. Reassigning a shared vehicle means ending the
- * current assignment and starting the next one on a later day.
+ * A vehicle is with one worker at a time. Reassigning a shared vehicle means ending the current
+ * assignment and starting the next one, at the earliest on that last day: then both hold it that
+ * day, and the odometer readings keep their trips apart.
  */
 export function checkNewVehicleAssignment(input: {
   readonly range: DateRange;
   readonly vehicle: Vehicle;
+  readonly workerId: string;
   readonly workerActive: boolean;
   readonly existing: readonly VehicleAssignment[];
 }): VehicleAssignmentViolation | null {
@@ -130,7 +136,11 @@ export function checkNewVehicleAssignment(input: {
   if (input.vehicle.state !== 'active') return 'vehicle-archived';
   if (!input.workerActive) return 'worker-inactive';
   return input.existing.some(
-    (other) => other.vehicleId === input.vehicle.id && overlaps(other, input.range),
+    (other) =>
+      other.vehicleId === input.vehicle.id &&
+      overlaps(other, input.range) &&
+      (other.workerId === input.workerId ||
+        !(isHandover(other, input.range) || isHandover(input.range, other))),
   )
     ? 'overlapping-vehicle-assignment'
     : null;

@@ -7,6 +7,7 @@ import type { Routes } from '@angular/router';
 export const ADMIN_ROUTES: Routes = [
   // The estimate against what was recorded for a project (BC10, ADR 0191).
   { path: 'projects/:id/costs', loadComponent: () => import('./project-costs') },
+  { path: 'project-costs', loadComponent: () => import('./project-cost-list') },
   {
     path: 'official-identifiers',
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),
@@ -200,6 +201,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // The company's Peppol provider (BC38, ADR 0205), linked from Settings and from an e-invoice.
+  { path: 'settings/peppol', loadComponent: () => import('./peppol-provider') },
   // The company's privacy papers, and its log of requests and incidents (BC63, ADR 0119).
   {
     path: 'settings/privacy-papers',

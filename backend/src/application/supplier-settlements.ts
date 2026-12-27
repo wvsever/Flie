@@ -6,6 +6,7 @@
  * which invoices went into one, never an account number (ADR 0179).
  */
 import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
+import { receiptMatches, type ComparedReceipt, type ReceiptMatch } from '../domain/receipt-matches';
 import { hasPermission } from '../domain/roles';
 import type { SupplierInvoice, SupplierInvoiceKind } from '../domain/supplier-invoices';
 import {
@@ -14,6 +15,7 @@ import {
   type Settlement,
   type SettlementFields,
 } from '../domain/supplier-settlements';
+import { addDays } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import { asBody } from './records';
 import { fail, ok, type Result } from './result';
@@ -64,6 +66,8 @@ export interface FiledInvoice {
   readonly payOn: LocalDate;
   readonly madeAt: string;
 }
+/** An invoice can follow the purchase; one much later is not compared. */
+const RECEIPT_DAYS = 60;
 /** At most this many invoices in one payment file. */
 export const PAYMENT_FILE_LINES_MAX = 200;
 
@@ -78,6 +82,8 @@ export interface SettlementStore {
   documents(limit: number): Promise<PayableDocument[]>;
   settlements(): Promise<ListedSettlement[]>;
   unlinkedPayments(): Promise<UnlinkedPayment[]>;
+  /** Receipts waiting or approved, spent on that day or later, latest first. */
+  receipts(since: LocalDate): Promise<ComparedReceipt[]>;
   get(id: string): Promise<Settlement | null>;
   /** What an invoice still asks or a credit note still holds; null when there is none. */
   openCents(documentId: string): Promise<number | null>;
@@ -102,6 +108,8 @@ export interface ToPay {
   readonly settlements: readonly ListedSettlement[];
   readonly payments: readonly UnlinkedPayment[];
   readonly filed: readonly FiledInvoice[];
+  /** Receipts of workers that look like an invoice still open: a note, never a link (BC14). */
+  readonly receipts: readonly ReceiptMatch[];
   /** Whether older documents were left out. */
   readonly truncated: boolean;
 }
@@ -122,7 +130,19 @@ export async function listToPay(deps: SettlementDeps, actor: Actor | null): Prom
     deps.settlements.unlinkedPayments(),
     deps.settlements.filed(),
   ]);
+  const open = documents
+    .slice(0, SUPPLIER_INVOICES_LIMIT)
+    .filter(({ kind, openCents }) => kind === 'invoice' && openCents > 0);
+  const oldest = open.at(-1)?.issuedOn;
+  const receipts =
+    oldest === undefined
+      ? []
+      : receiptMatches(
+          open.map((one) => ({ ...one, totalCents: one.netCents + one.vatCents })),
+          await deps.settlements.receipts(addDays(oldest, -RECEIPT_DAYS)),
+        );
   return ok({
+    receipts,
     documents: documents.slice(0, SUPPLIER_INVOICES_LIMIT),
     settlements,
     payments,

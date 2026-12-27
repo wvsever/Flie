@@ -191,6 +191,7 @@ import {
         }
         @if (category() === 'n2' || category() === 'n3') {
           <p class="muted small">{{ i18n.t('emissions.lettersHint') }}</p>
+          <p class="muted small" data-parking-disc>{{ i18n.t('emissions.parkingDisc') }}</p>
         }
         <p class="muted small">{{ i18n.t('emissions.estimateHint') }}</p>
         <div class="row-actions">

@@ -24,6 +24,8 @@ export interface Snag {
   readonly description: string;
   readonly responsibleEmployerId: string | null;
   readonly responsibleName: string | null;
+  /** The last day to have it ready; absent in a list this phone kept from before it. */
+  readonly fixBy?: string | null;
   readonly state: SnagState;
   readonly version: number;
   readonly recordedByName: string;
@@ -90,6 +92,12 @@ export function availableActions(state: SnagState, canManage: boolean): SnagActi
   );
 }
 
+const day = (value: unknown): string | null => (typeof value === 'string' ? value : null);
+
+/** An open snag whose last day has passed. */
+export const isLate = (snag: Pick<Snag, 'state' | 'fixBy'>, today: string): boolean =>
+  snag.state === 'open' && typeof snag.fixBy === 'string' && snag.fixBy < today;
+
 const str = (value: unknown): string => (typeof value === 'string' ? value : '');
 
 /**
@@ -127,6 +135,7 @@ export function withQueuedSnags(
         description: str(action.body['description']),
         responsibleEmployerId: typeof responsible === 'string' ? responsible : null,
         responsibleName: partyName(responsible),
+        fixBy: day(action.body['fixBy']),
         state: 'open',
         version: 1,
         recordedByName: recorder,
@@ -149,6 +158,11 @@ export function withQueuedSnags(
       state: next,
       responsibleEmployerId: typeof responsible === 'string' ? responsible : null,
       responsibleName: kind === 'assign' ? partyName(responsible) : snag.responsibleName,
+      // As on the server, a day that is not sent stays as it is.
+      fixBy:
+        kind === 'assign' && action.body['fixBy'] !== undefined
+          ? day(action.body['fixBy'])
+          : (snag.fixBy ?? null),
       version: snag.version + 1,
       stateSince: kind === 'assign' ? snag.stateSince : action.capturedAt,
       waiting: true,

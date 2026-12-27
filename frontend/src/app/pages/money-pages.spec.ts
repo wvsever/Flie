@@ -1,3 +1,5 @@
+import type { Type } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { localToday, shiftDays } from '../shared/today';
 import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
@@ -9,6 +11,7 @@ import { OfficeReminder } from './office-reminder';
 import { SitePaperworkReminder } from './site-paperwork-reminder';
 import { QuotationFollowUp } from './quotation-follow-up';
 import { groupOf, reasonCounts, type FollowUp } from './quotation-follow-up-rules';
+import { PaymentFilePage } from './payment-file';
 import { SupplierToPay } from './supplier-to-pay';
 import {
   groupOf as payGroup,
@@ -303,6 +306,74 @@ describe('SupplierToPay', () => {
     ]);
   });
 
+  /** The payment file also asks for the company's own details. */
+  const own = (page: Type<unknown>): [string, object][] =>
+    page === PaymentFilePage ? [['/invoices', { invoices: [], settings: null }]] : [];
+
+  it('says on both payment pages that a credit note of the supplier is still to set off', async () => {
+    const note = (id: string, over: Partial<PayableDocument> = {}) =>
+      invoice({ id, kind: 'credit-note', number: id, openCents: 30_000, ...over });
+    const list = all({
+      documents: [
+        invoice(),
+        invoice({ id: 's9', number: 'SETTLED', openCents: 0 }),
+        note('CN-1'),
+        note('CN-USED', { openCents: 0 }),
+        note('CN-OTHER', { companyNumber: '0102030439' }),
+      ],
+    });
+    const pages: readonly Type<unknown>[] = [SupplierToPay, PaymentFilePage];
+    for (const page of pages) {
+      const { root } = await render(
+        page,
+        ['/withholding-checks', checks('clear')],
+        ['/supplier-invoices-to-pay', list],
+        ...own(page),
+      );
+      const lines = [...root.querySelectorAll('[data-open-credit]')].map(
+        (line) => line.textContent,
+      );
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('Credit note CN-1 of this supplier still has €300.00 to set off');
+      TestBed.resetTestingModule();
+    }
+  });
+
+  it('says on both payment pages that an invoice looks like a worker’s receipt (BC14)', async () => {
+    const match = {
+      invoiceId: invoice().id,
+      receiptId: 'r1',
+      spentOn: TODAY,
+      amountCents: 12_345,
+      repaidOn: null,
+    };
+    const listed = all({
+      receipts: [
+        match,
+        { ...match, receiptId: 'r2', repaidOn: TODAY },
+        { ...match, receiptId: 'r3', invoiceId: 'another' },
+      ],
+    });
+    const pages: readonly Type<unknown>[] = [SupplierToPay, PaymentFilePage];
+    for (const component of pages) {
+      const page = await render(
+        component,
+        ['/withholding-checks', checks('clear')],
+        ['/supplier-invoices-to-pay', listed],
+        ...own(component),
+      );
+      const notes = [...page.root.querySelectorAll('[data-receipt-match]')].map(
+        ({ textContent }) => textContent,
+      );
+      expect(notes).toHaveLength(2);
+      expect(notes[0]).toContain('123.45');
+      expect(notes[0]).not.toContain('paid back');
+      expect(notes[1]).toContain('paid back');
+      expect(notes.join()).not.toContain('{');
+      TestBed.resetTestingModule();
+    }
+  });
+
   it('names the company’s own period beside a check that is too old', async () => {
     const old = checks('obligation');
     const page = await render(
@@ -529,7 +600,10 @@ describe('OfficeReminder', () => {
     });
     const page = await render(
       OfficeReminder,
-      ['/office-reminders', { ...none, inspectionDay: null, receiptsToRepay: 2, starters: 3 }],
+      [
+        '/office-reminders',
+        { ...none, inspectionDay: null, receiptsToRepay: 2, starters: 3, inboxUnread: 1 },
+      ],
       [
         '/payroll/wage-categories',
         {
@@ -554,6 +628,9 @@ describe('OfficeReminder', () => {
     expect(page.root.querySelector('a[href="/expense-receipts"]')?.textContent).toContain(
       '2 approved receipts without a recorded repayment',
     );
+    expect(
+      page.root.querySelector('a[href="/withholding-checks/supplier-invoices"]')?.textContent,
+    ).toContain('Nobody has looked for a week at the invoices waiting at the Peppol provider');
     expect(page.root.querySelector('a[href="/payroll/wage-categories"]')?.textContent).toContain(
       '1 date about a worker’s wage category, if they are starting out in the trade:',
     );
@@ -566,12 +643,15 @@ describe('OfficeReminder', () => {
         wasteReceipts: [{ worksiteId: 's1', worksiteLabel: 'Harbour Lane', count: 2 }],
         wasteRegister: [],
         pollution: [{ worksiteId: 's2', worksiteLabel: 'Mill Street', happenedOn: TODAY }],
+        lateSnags: [{ worksiteId: 's3', worksiteLabel: 'Quay', count: 3 }],
       },
     ]);
     expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
       '/sites/s2/pollution',
       '/sites/s1',
+      '/sites/s3',
     ]);
+    expect(page.text()).toContain('Quay: 3 open snags whose last day has passed');
     expect(page.text()).toContain('Harbour Lane: 2 waste removals without a receipt recorded');
   });
 
@@ -615,6 +695,8 @@ describe('OfficeReminder', () => {
         pumpingReturns: 1,
         publicLetters: 2,
         publicAdvances: 1,
+        preventionDue: 1,
+        ownAgreements: 2,
       },
     ]);
     expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
@@ -624,6 +706,14 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('2 letters on public works contracts must go out soon');
     // An advance that did not come (BC81).
     expect(page.text()).toContain('1 advance on a public contract was asked for');
+    // Agreements the company added itself (BC30).
+    expect(page.root.querySelector('a[href="/settings/agreements"]')?.textContent).toContain(
+      '2 collective agreements your company added',
+    );
+    // A prevention plan that ends (BC37).
+    expect(page.root.querySelector('a[href="/settings/prevention"]')?.textContent).toContain(
+      '1 prevention plan',
+    );
   });
 
   it('lists the paperwork that is still open, with the first day to answer (ADR 0171)', async () => {

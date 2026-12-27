@@ -844,6 +844,23 @@ export interface PumpingStores {
     readonly jobs: readonly SiteJob[];
     readonly readings: readonly ShownRecord<ReadingFields>[];
   }>;
+  /**
+   * The jobs that pump on the day, on active sites where the Flemish rules may apply: every site's,
+   * or only these sites'.
+   */
+  running(scope: 'active' | readonly string[], day: LocalDate): Promise<RunningJob[]>;
+}
+/** What the reminder needs of a job: which one it is, and when its meters were last read. */
+export interface RunningJob {
+  readonly id: string;
+  readonly label: string;
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly acknowledgedOn: LocalDate | null;
+  readonly startedOn: LocalDate;
+  readonly stoppedOn: LocalDate | null;
+  /** Null where no reading was ever recorded. */
+  readonly lastReadOn: LocalDate | null;
 }
 export const pumpingLog = (stores: PumpingStores): SiteLog<PumpingJob> => ({
   choice: 'pumpingLog',
@@ -915,6 +932,28 @@ export async function readPumpingYear(
   const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
   if (!choices.pumpingLog) return ok({ enabled: false, year, today: day, jobs: [], readings: [] });
   return ok({ enabled: true, year, today: day, ...(await stores.year(year)) });
+}
+
+/**
+ * The jobs that pump today with the day of their last reading: every site's for administrators, a
+ * supervisor's own. The page works out whether a reading is asked, as the site's own page does.
+ */
+export async function runningPumps(
+  deps: SiteLogDeps,
+  stores: Pick<PumpingStores, 'running'>,
+  actor: Actor | null,
+): Promise<Result<{ readonly today: LocalDate; readonly jobs: readonly RunningJob[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const day = await today(deps);
+  const [choices, scope] = await Promise.all([
+    currentChoices(deps.choices),
+    admin ? ('active' as const) : deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
+  ]);
+  const jobs = !choices.pumpingLog || scope.length === 0 ? [] : await stores.running(scope, day);
+  return ok({ today: day, jobs });
 }
 
 // ---- Nightly ----------------------------------------------------------------

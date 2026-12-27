@@ -191,6 +191,8 @@ describe('CompanyChoicesPage', () => {
       'Trainings',
       'Apprentices and young workers',
       'Notes about apprentices for supervisors',
+      'Accidents entered on site',
+      'Damage and theft entered on site',
       'Flexi-job workers',
       'Student contracts',
       'Written requests of workers',
@@ -199,6 +201,7 @@ describe('CompanyChoicesPage', () => {
       'Working partners and helpers',
       'Contact persons at other companies',
       'Size of your company',
+      'How long a price in a quotation holds',
       'Letters that a creditor claims what you owe',
       'Visits by an inspector',
       'Pollution on site',
@@ -336,6 +339,8 @@ describe('CompanyChoicesPage', () => {
       'trainingRecords',
       'apprentices',
       'apprenticeSiteNotes',
+      'siteAccidentEntry',
+      'siteDamageEntry',
       'flexiJobs',
       'studentContracts',
       'workerRequests',
@@ -533,7 +538,10 @@ describe('CompanyChoicesPage', () => {
       workerCatchUp: false,
       weatherReturn: false,
       apprenticeSiteNotes: false,
+      siteAccidentEntry: false,
+      siteDamageEntry: false,
       recoveryYearJuly: false,
+      quotationValidDays: 0,
       teamWork: false,
       version: 0,
     });
@@ -551,6 +559,32 @@ describe('CompanyChoicesPage', () => {
     expect(root.textContent).toContain('Choices saved.');
     expect(root.textContent).toContain('by Alex Admin.');
     expect(root.textContent).toContain('Switching this off later deletes nothing');
+  });
+
+  // BC69, ADR 0134 amendment.
+  it('saves how many days a price holds, and refuses an empty or too long period', async () => {
+    await render();
+    const days = root.querySelector<HTMLInputElement>('#quotation-valid-days');
+    const save = root.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (days === null || save === null) throw new Error('no field');
+    expect(days.value).toBe('0');
+    const type = (value: string): void => {
+      days.value = value;
+      days.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    for (const wrong of ['', '366']) {
+      type(wrong);
+      expect(save.disabled).toBe(true);
+    }
+    type('30');
+    expect(save.disabled).toBe(false);
+    save.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ quotationValidDays: 30, version: 0 });
+    request.flush({ ...DEFAULTS, quotationValidDays: 30, version: 1 });
+    await settle(fixture);
   });
 
   // ADR 0064 amendment, D-047877e9: no legal instrument says which days count, so the notice

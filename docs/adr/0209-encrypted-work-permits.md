@@ -1,6 +1,6 @@
 # ADR 0209 — Work permits are encrypted, the older ones too
 
-Status: accepted by the agent on 26 December 2026, following the owner's standing condition that new personal data is encrypted and can be deleted ([ADR 0153](0153-encrypted-personal-records.md)). The owner did not separately decide that the older permits move as well. Built locally with synthetic data; nothing is deployed.
+Status: the owner agreed on 27 December 2026 to encrypting the work permits already recorded ([D-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93](../decisions/d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93.md#d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93)); how was accepted by the agent on 26 December 2026. Built locally with synthetic data; nothing is deployed.
 
 ## Context
 

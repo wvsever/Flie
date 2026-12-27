@@ -113,7 +113,12 @@ export type RouteId =
   | 'invoiceSends.list'
   | 'invoiceSends.send'
   | 'invoiceSends.followUp'
+  | 'invoiceSends.settle'
   | 'invoiceSends.file'
+  | 'eInvoiceConnection.get'
+  | 'eInvoiceConnection.save'
+  | 'eInvoiceConnection.remove'
+  | 'eInvoiceConnection.check'
   | 'letterMails.list'
   | 'letterMails.send'
   | 'letterMails.retry'
@@ -191,6 +196,7 @@ export type RouteId =
   | 'project.stop.remove'
   | 'project.stopHours.get'
   | 'project.costs.get'
+  | 'project.costs.list'
   | 'shortcomings.list'
   | 'shortcomings.add'
   | 'shortcoming.update'
@@ -226,6 +232,18 @@ export type RouteId =
   | 'companyPapers.add'
   | 'companyPaper.update'
   | 'companyPaper.remove'
+  | 'companyPaperFiles.list'
+  | 'companyPaperFile.get'
+  | 'companyPaperFile.put'
+  | 'companyPaperFile.remove'
+  | 'applianceVisitFiles.list'
+  | 'applianceVisitFile.get'
+  | 'applianceVisitFile.put'
+  | 'applianceVisitFile.remove'
+  | 'equipmentInspectionFiles.list'
+  | 'equipmentInspectionFile.get'
+  | 'equipmentInspectionFile.put'
+  | 'equipmentInspectionFile.remove'
   | 'paperCopies.list'
   | 'paperCopies.add'
   | 'paperCopy.update'
@@ -234,6 +252,10 @@ export type RouteId =
   | 'officeTasks.add'
   | 'officeTask.update'
   | 'officeTask.remove'
+  | 'officeLineDays.list'
+  | 'officeLineDays.add'
+  | 'officeLineDay.update'
+  | 'officeLineDay.remove'
   | 'officeTicks.list'
   | 'officeTicks.add'
   | 'officeTick.update'
@@ -292,6 +314,9 @@ export type RouteId =
   | 'wasteRemoval.photo.get'
   | 'wasteRemoval.photo.put'
   | 'accidents.list'
+  | 'siteReports.list'
+  | 'worksite.report.form'
+  | 'worksite.report.add'
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
@@ -386,6 +411,7 @@ export type RouteId =
   | 'pumpingJob.addReading'
   | 'pumpingReading.remove'
   | 'pumpingYear.get'
+  | 'runningPumps.list'
   | 'worksite.condition.get'
   | 'worksite.condition.addRound'
   | 'conditionRound.update'
@@ -398,6 +424,7 @@ export type RouteId =
   | 'worksite.accessNotices.add'
   | 'accessNotice.update'
   | 'accessNotice.remove'
+  | 'worksite.inspectionDossiers.list'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -718,6 +745,14 @@ export type RouteId =
   | 'vehiclePaper.update'
   | 'vehiclePaper.remove'
   | 'vehiclePaperReminders.list'
+  | 'vehiclePaperFiles.list'
+  | 'vehiclePaperFile.get'
+  | 'vehiclePaperFile.put'
+  | 'vehiclePaperFile.remove'
+  | 'wasteRemovalFiles.list'
+  | 'wasteRemovalFile.get'
+  | 'wasteRemovalFile.put'
+  | 'wasteRemovalFile.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -983,6 +1018,17 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'invoiceSends.list', POST: 'invoiceSends.send' },
   },
   { path: '/invoice-sends/:id/follow-up', methods: { POST: 'invoiceSends.followUp' } },
+  { path: '/invoice-sends/:id/settle', methods: { POST: 'invoiceSends.settle' } },
+  // The company's Peppol provider (BC38, ADR 0205).
+  {
+    path: '/e-invoice-connection',
+    methods: {
+      GET: 'eInvoiceConnection.get',
+      PUT: 'eInvoiceConnection.save',
+      DELETE: 'eInvoiceConnection.remove',
+    },
+  },
+  { path: '/e-invoice-connection/check', methods: { POST: 'eInvoiceConnection.check' } },
   { path: '/e-invoice-inbox', methods: { GET: 'eInvoiceInbox.list' } },
   { path: '/e-invoice-inbox/document', methods: { GET: 'eInvoiceInbox.read' } },
   { path: '/e-invoice-inbox/set-aside', methods: { POST: 'eInvoiceInbox.setAside' } },
@@ -1053,7 +1099,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   {
     path: '/worksites/:id/inspection-dossiers',
-    methods: { POST: 'worksite.inspectionDossier.make' },
+    methods: {
+      GET: 'worksite.inspectionDossiers.list',
+      POST: 'worksite.inspectionDossier.make',
+    },
   },
   { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
   // The register of equipment inspections, a company choice (BC37, ADR 0111).
@@ -1062,6 +1111,15 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  { path: '/equipment-inspection-files', methods: { GET: 'equipmentInspectionFiles.list' } },
+  {
+    path: '/equipment-inspections/:id/files/:fileId',
+    methods: {
+      GET: 'equipmentInspectionFile.get',
+      PUT: 'equipmentInspectionFile.put',
+      DELETE: 'equipmentInspectionFile.remove',
+    },
+  },
   // Acceptance and guarantee dates (BC65), complaints after handover (BC64), money held back
   // (BC68), maintenance contracts (BC76), and what the overview shows of them.
   {
@@ -1090,6 +1148,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/projects/:id/stop-hours', methods: { GET: 'project.stopHours.get' } },
   // The estimate against what was recorded (BC10, ADR 0191): administrators only.
   { path: '/projects/:id/costs', methods: { GET: 'project.costs.get' } },
+  { path: '/project-costs', methods: { GET: 'project.costs.list' } },
   // A subcontractor or supplier who does not deliver (BC86, ADR 0146).
   { path: '/shortcomings', methods: { GET: 'shortcomings.list', POST: 'shortcomings.add' } },
   {
@@ -1149,6 +1208,15 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/company-papers/:id',
     methods: { PUT: 'companyPaper.update', DELETE: 'companyPaper.remove' },
   },
+  { path: '/company-paper-files', methods: { GET: 'companyPaperFiles.list' } },
+  {
+    path: '/company-papers/:id/files/:fileId',
+    methods: {
+      GET: 'companyPaperFile.get',
+      PUT: 'companyPaperFile.put',
+      DELETE: 'companyPaperFile.remove',
+    },
+  },
   { path: '/company-paper-copies', methods: { GET: 'paperCopies.list', POST: 'paperCopies.add' } },
   {
     path: '/company-paper-copies/:id',
@@ -1156,6 +1224,14 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/office-tasks', methods: { GET: 'officeTasks.list', POST: 'officeTasks.add' } },
   { path: '/office-tasks/:id', methods: { PUT: 'officeTask.update', DELETE: 'officeTask.remove' } },
+  {
+    path: '/office-line-days',
+    methods: { GET: 'officeLineDays.list', POST: 'officeLineDays.add' },
+  },
+  {
+    path: '/office-line-days/:id',
+    methods: { PUT: 'officeLineDay.update', DELETE: 'officeLineDay.remove' },
+  },
   { path: '/office-ticks', methods: { GET: 'officeTicks.list', POST: 'officeTicks.add' } },
   { path: '/office-ticks/:id', methods: { PUT: 'officeTick.update', DELETE: 'officeTick.remove' } },
   { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },
@@ -1203,6 +1279,15 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/appliance-visits/:id', methods: { DELETE: 'applianceVisit.remove' } },
   { path: '/appliance-visits/:id/report', methods: { PUT: 'applianceVisit.report' } },
+  { path: '/appliance-visit-files', methods: { GET: 'applianceVisitFiles.list' } },
+  {
+    path: '/appliance-visits/:id/files/:fileId',
+    methods: {
+      GET: 'applianceVisitFile.get',
+      PUT: 'applianceVisitFile.put',
+      DELETE: 'applianceVisitFile.remove',
+    },
+  },
   {
     path: '/projects/:id/energy-evidence',
     methods: {
@@ -1297,6 +1382,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/pumping-jobs/:id/readings', methods: { POST: 'pumpingJob.addReading' } },
   { path: '/pumping-readings/:id', methods: { DELETE: 'pumpingReading.remove' } },
   { path: '/pumping-years', methods: { GET: 'pumpingYear.get' } },
+  { path: '/running-pumps', methods: { GET: 'runningPumps.list' } },
   { path: '/worksites/:id/condition', methods: { GET: 'worksite.condition.get' } },
   {
     path: '/worksites/:id/condition-rounds',
@@ -1424,6 +1510,12 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
+  // What supervisors enter from the site, company choices (BC37, BC73, ADR 0200).
+  { path: '/site-reports', methods: { GET: 'siteReports.list' } },
+  {
+    path: '/worksites/:id/site-reports',
+    methods: { GET: 'worksite.report.form', POST: 'worksite.report.add' },
+  },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
@@ -1739,6 +1831,25 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // Their e-mailed reminders (ADR 0049 amendment of 7 December 2026); administrators only.
   { path: '/vehicle-paper-reminders', methods: { GET: 'vehiclePaperReminders.list' } },
+  { path: '/vehicle-paper-files', methods: { GET: 'vehiclePaperFiles.list' } },
+  {
+    path: '/vehicle-papers/:id/files/:fileId',
+    methods: {
+      GET: 'vehiclePaperFile.get',
+      PUT: 'vehiclePaperFile.put',
+      DELETE: 'vehiclePaperFile.remove',
+    },
+  },
+  // The receipt itself with a waste removal (BC52, ADR 0115); administrators only.
+  { path: '/waste-removal-files', methods: { GET: 'wasteRemovalFiles.list' } },
+  {
+    path: '/waste-removals/:id/files/:fileId',
+    methods: {
+      GET: 'wasteRemovalFile.get',
+      PUT: 'wasteRemovalFile.put',
+      DELETE: 'wasteRemovalFile.remove',
+    },
+  },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },

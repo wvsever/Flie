@@ -326,6 +326,11 @@ export interface SafetyAnswer {
   /** Per worker and site; absent where the page has not read them. */
   readonly siteFirstDays?: readonly SiteFirstDay[];
   readonly profiles: readonly SafetyProfile[];
+  /** Products in use that somebody marked as containing diisocyanates; absent from an older server. */
+  readonly diisocyanateProducts?: readonly {
+    readonly worksiteId: string;
+    readonly name: string;
+  }[];
 }
 
 /** A site's requirements and its crew's validity, for administrators and its supervisors. */
@@ -2051,6 +2056,10 @@ export interface InvoiceSend {
   id: string;
   invoiceId: string;
   provider: string;
+  /** It went to the provider's test environment. */
+  test: boolean;
+  /** What the office can do about it (ADR 0205). */
+  next: 'retry' | 'ask' | 'check' | 'return' | null;
   state: 'unconfirmed' | 'sent' | 'delivered' | 'refused';
   failure: 'rejected' | 'unknown-receiver' | 'unauthorized' | 'rate-limited' | 'unavailable' | null;
   createdAt: string;
@@ -2058,6 +2067,6 @@ export interface InvoiceSend {
 }
 
 export interface InvoiceSends {
-  provider: string | null;
+  provider: { label: string; kind: 'api' | 'mail' | 'hand' | 'mock'; test: boolean } | null;
   sends: InvoiceSend[];
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { moreToilets } from '../../../frontend/src/app/pages/facility-rules';
 import {
   tenderReminders,
   type Tender as BrowserTender,
@@ -8,8 +9,18 @@ import {
   type DueLetter,
 } from '../../../frontend/src/app/pages/vehicle-letter-rules';
 import { lastDayAfter as browserLastDay } from '../../../frontend/src/app/shared/last-day';
+import {
+  starterDates,
+  WAGE_CATEGORIES,
+  type DatedWageCategory,
+} from '../../../frontend/src/app/shared/wage-categories';
 import { lastDayAfter } from '../../src/domain/last-day';
-import { letterWaits, tenderDatesDue } from '../../src/domain/office-dates';
+import {
+  letterWaits,
+  moreToiletsNeeded,
+  starterDatesDue,
+  tenderDatesDue,
+} from '../../src/domain/office-dates';
 import { TENDER_PROCEDURES } from '../../src/domain/tenders';
 import { addDays } from '../../src/domain/timesheets';
 import { HOLDERS, SENDERS } from '../../src/domain/vehicle-letters';
@@ -127,5 +138,50 @@ describe('dates the weekly office e-mail counts', () => {
     expect(waiting).toBeGreaterThan(0);
     const closed = { sender: 'brussels-zone', sentOn: TODAY, outcome: 'contested' } as const;
     expect(letterWaits({ ...closed, closedOn: TODAY }, TODAY)).toBe(false);
+  });
+
+  it('counts a starter’s category dates as the Overview lists them (BC35)', () => {
+    const counted = new Set<number>();
+    const compare = (values: readonly DatedWageCategory[]): void => {
+      const listed = starterDates(values, TODAY).filter(
+        (day) => day >= addDays(TODAY, -90) && day <= addDays(TODAY, 30),
+      );
+      counted.add(listed.length);
+      expect(starterDatesDue(values, TODAY), JSON.stringify(values)).toBe(listed.length);
+    };
+    const value = (category: DatedWageCategory['category'], startsOn: string) => ({
+      category,
+      crewLeader: false,
+      startsOn,
+    });
+    compare([]);
+    // Every day of the past 28 months, so month ends and leap days are in it.
+    for (let back = -5; back < 860; back += 1) {
+      const first = addDays(TODAY, -back);
+      for (const category of [...WAGE_CATEGORIES, null]) compare([value(category, first)]);
+      for (const from of ['I', 'I-A'] as const)
+        for (const next of [...WAGE_CATEGORIES, null])
+          for (const later of [40, 400])
+            compare([value(next, addDays(first, later)), value(from, first)]);
+    }
+    expect([...counted].sort()).toEqual([0, 1]);
+  });
+
+  it('counts a site that needs more toilets as the Overview names it (BC80)', () => {
+    const counted = new Set<boolean>();
+    const compare = (workers: readonly number[], others: number): void => {
+      const planned = workers.map((count, at) => ({ date: addDays(TODAY, at), workers: count }));
+      const named = moreToilets(planned, others) !== null;
+      counted.add(named);
+      expect(moreToiletsNeeded(planned, others), `${workers.join()}+${String(others)}`).toBe(named);
+    };
+    compare([], 4);
+    for (const others of [0, 6, 14])
+      for (let first = 1; first < 34; first += 1)
+        for (let next = 1; next < 34; next += 1) {
+          compare([first, next], others);
+          compare([first, 1, next, 2], others);
+        }
+    expect(counted.size).toBe(2);
   });
 });

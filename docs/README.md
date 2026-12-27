@@ -179,6 +179,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
 | Handing invoices to a Peppol provider decision | [docs/adr/0184-handing-invoices-to-a-peppol-provider.md](adr/0184-handing-invoices-to-a-peppol-provider.md) |
 | Invoices waiting at the Peppol provider decision | [docs/adr/0185-invoices-waiting-at-the-peppol-provider.md](adr/0185-invoices-waiting-at-the-peppol-provider.md) |
+| Every Peppol provider decision | [docs/adr/0205-every-peppol-provider.md](adr/0205-every-peppol-provider.md) |
+| Keys of the Peppol provider decision | [docs/adr/0206-keys-of-the-peppol-provider.md](adr/0206-keys-of-the-peppol-provider.md) |
 | Declaring subcontractors in Catena decision | [docs/adr/0187-declaring-subcontractors-in-catena.md](adr/0187-declaring-subcontractors-in-catena.md) |
 | Documents of a project decision | [docs/adr/0188-documents-of-a-project.md](adr/0188-documents-of-a-project.md) |
 | Photos of events and signed papers decision | [docs/adr/0189-photos-of-events-and-signed-papers.md](adr/0189-photos-of-events-and-signed-papers.md) |
@@ -198,6 +200,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Acceptance records per phase and signed on screen decision | [docs/adr/0194-acceptance-records.md](adr/0194-acceptance-records.md) |
 | Asbestos, pumped water, working hours and dewatering per region decision | [docs/adr/0197-more-regional-rules.md](adr/0197-more-regional-rules.md) |
 | Own asbestos removal and the coordinator's file decision | [docs/adr/0198-own-asbestos-removal-and-coordinator-file.md](adr/0198-own-asbestos-removal-and-coordinator-file.md) |
+| Accidents, damage and theft entered from the site decision | [docs/adr/0200-entered-from-the-site.md](adr/0200-entered-from-the-site.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

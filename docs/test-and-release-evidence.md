@@ -186,7 +186,39 @@
 | [EV-a35701be-6f31-41a6-8d6c-8a4331998e2f](evidence/ev-a35701be-6f31-41a6-8d6c-8a4331998e2f.md#ev-a35701be-6f31-41a6-8d6c-8a4331998e2f) | A toolbox talk recorded without a signal (BC37) |
 | [EV-e32cc8d6-bd83-4579-af7c-2a7175f4728e](evidence/ev-e32cc8d6-bd83-4579-af7c-2a7175f4728e.md#ev-e32cc8d6-bd83-4579-af7c-2a7175f4728e) | A trip entered without a signal (BC45) |
 | [EV-1170a1a4-1ffe-46fa-8c18-c32498c1513f](evidence/ev-1170a1a4-1ffe-46fa-8c18-c32498c1513f.md#ev-1170a1a4-1ffe-46fa-8c18-c32498c1513f) | A driver corrects their own trip (BC45) |
+| [EV-16e1e7ba-e577-4da4-a664-078ff85415fa](evidence/ev-16e1e7ba-e577-4da4-a664-078ff85415fa.md#ev-16e1e7ba-e577-4da4-a664-078ff85415fa) | The letter with interest and costs by e-mail (BC66) |
+| [EV-bbab95e1-99f6-48ef-8276-5ce8c5c3158c](evidence/ev-bbab95e1-99f6-48ef-8276-5ce8c5c3158c.md#ev-bbab95e1-99f6-48ef-8276-5ce8c5c3158c) | Accidents, damage and theft entered from the site (BC37, BC73) |
 | [EV-0d93e712-048e-46d4-90e7-ddcb7e76814e](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md#ev-0d93e712-048e-46d4-90e7-ddcb7e76814e) | The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10) |
 | [EV-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md#ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e) | Notes about apprentices for supervisors (BC75) |
 | [EV-af96aceb-aabb-44e2-acc6-5f7358731700](evidence/ev-af96aceb-aabb-44e2-acc6-5f7358731700.md#ev-af96aceb-aabb-44e2-acc6-5f7358731700) | Papers beside an engagement and people at a company (BC4, BC11, BC36) |
+| [EV-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916](evidence/ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916.md#ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916) | Every Peppol provider (BC38) |
+| [EV-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0](evidence/ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0.md#ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0) | A payment linked to a supplier invoice from the payments page (BC70) |
+| [EV-5202a7ba-6174-470f-975e-fab336af60ee](evidence/ev-5202a7ba-6174-470f-975e-fab336af60ee.md#ev-5202a7ba-6174-470f-975e-fab336af60ee) | The paper itself with a company paper (BC67) |
+| [EV-24ed5d42-2a2c-4554-82b1-ba0d61b52fd9](evidence/ev-24ed5d42-2a2c-4554-82b1-ba0d61b52fd9.md#ev-24ed5d42-2a2c-4554-82b1-ba0d61b52fd9) | Order quantities read from the invoice file (BC13) |
+| [EV-0938458a-2f8c-4727-93e4-12584354382e](evidence/ev-0938458a-2f8c-4727-93e4-12584354382e.md#ev-0938458a-2f8c-4727-93e4-12584354382e) | The notice of access e-mailed to the client (BC54) |
+| [EV-baadaef9-d044-4b24-b74b-b8f6d7dc7a02](evidence/ev-baadaef9-d044-4b24-b74b-b8f6d7dc7a02.md#ev-baadaef9-d044-4b24-b74b-b8f6d7dc7a02) | Pumping jobs without a meter reading on the Overview (BC88) |
+| [EV-909a5346-52cb-49cb-b16b-ee2942488948](evidence/ev-909a5346-52cb-49cb-b16b-ee2942488948.md#ev-909a5346-52cb-49cb-b16b-ee2942488948) | Training for PU foams and glues on the Plan page (BC49) |
+| [EV-0215e2c6-e2f5-4e0f-a43f-0c4aea51214e](evidence/ev-0215e2c6-e2f5-4e0f-a43f-0c4aea51214e.md#ev-0215e2c6-e2f5-4e0f-a43f-0c4aea51214e) | The certificate itself with a maintenance visit (BC57) |
+| [EV-6614bcf4-ef43-4a21-85a6-68e3001cabd9](evidence/ev-6614bcf4-ef43-4a21-85a6-68e3001cabd9.md#ev-6614bcf4-ef43-4a21-85a6-68e3001cabd9) | The report itself with an equipment inspection (BC37) |
+| [EV-5371595f-3bfa-4c63-a882-103e64ad4846](evidence/ev-5371595f-3bfa-4c63-a882-103e64ad4846.md#ev-5371595f-3bfa-4c63-a882-103e64ad4846) | The paper itself with a vehicle's paper (BC45) |
+| [EV-12c5b81e-8ffb-4c71-8ade-c5ffa1757d23](evidence/ev-12c5b81e-8ffb-4c71-8ade-c5ffa1757d23.md#ev-12c5b81e-8ffb-4c71-8ade-c5ffa1757d23) | A day for Flie's own yearly lines (BC67) |
+| [EV-7c05d7fa-42b7-4f52-be75-a9805cf6a795](evidence/ev-7c05d7fa-42b7-4f52-be75-a9805cf6a795.md#ev-7c05d7fa-42b7-4f52-be75-a9805cf6a795) | Money in the weekly office e-mail (BC14, BC66, BC69, BC70, BC77) |
+| [EV-29f9232a-d2d0-4254-93c1-9d0ea47bdef6](evidence/ev-29f9232a-d2d0-4254-93c1-9d0ea47bdef6.md#ev-29f9232a-d2d0-4254-93c1-9d0ea47bdef6) | The receipt itself with a waste removal (BC52) |
+| [EV-aa0e9b78-0e92-47dc-82db-c621ab727577](evidence/ev-aa0e9b78-0e92-47dc-82db-c621ab727577.md#ev-aa0e9b78-0e92-47dc-82db-c621ab727577) | A reminder to look at the Peppol inbox (BC38) |
+| [EV-6c2cd782-f160-4a20-acbd-0bc4b3f130ad](evidence/ev-6c2cd782-f160-4a20-acbd-0bc4b3f130ad.md#ev-6c2cd782-f160-4a20-acbd-0bc4b3f130ad) | Creditors' claims in the weekly office e-mail (BC82) |
+| [EV-15cb22e0-2c75-4237-966d-6ebde9891dbe](evidence/ev-15cb22e0-2c75-4237-966d-6ebde9891dbe.md#ev-15cb22e0-2c75-4237-966d-6ebde9891dbe) | Maintenance in the weekly office e-mail (BC57) |
+| [EV-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9](evidence/ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9.md#ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9) | Supplier invoices that look like a worker's receipt (BC14, BC70) |
+| [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md#ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676) | Receipts that look like a supplier invoice, and two more counts in the weekly e-mail (BC14, BC35, BC80) |
+| [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md#ev-766cfee3-43bf-4cab-b30e-a771b744dbd7) | Work handed over in the weekly office e-mail, and the Walloon parking disc (BC45, BC64, BC65, BC68, BC76) |
+| [EV-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0](evidence/ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0.md#ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0) | Installer notices and written requests in the weekly office e-mail (BC56, BC91) |
+| [EV-60412d91-f045-4372-81ef-73e744222a33](evidence/ev-60412d91-f045-4372-81ef-73e744222a33.md#ev-60412d91-f045-4372-81ef-73e744222a33) | A supplier's credit note still to set off (BC70) |
+| [EV-291a2613-3894-4324-9dbd-092f5fae5bee](evidence/ev-291a2613-3894-4324-9dbd-092f5fae5bee.md#ev-291a2613-3894-4324-9dbd-092f5fae5bee) | A vehicle that changes hands during the day (BC45) |
+| [EV-8fd54632-e872-4424-a1cd-5a55cd41f78c](evidence/ev-8fd54632-e872-4424-a1cd-5a55cd41f78c.md#ev-8fd54632-e872-4424-a1cd-5a55cd41f78c) | All prices of a draft quotation by a percentage (BC69) |
+| [EV-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4](evidence/ev-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4.md#ev-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4) | How long a price holds, filled in on sending (BC69) |
+| [EV-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2](evidence/ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2.md#ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2) | Inspection dossiers made earlier (BC37) |
+| [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md#ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069) | A reminder when a prevention document ends (BC37) |
+| [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md#ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14) | A reminder when an added collective agreement ends (BC30) |
+| [EV-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35](evidence/ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35.md#ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35) | The day a snag must be ready by (BC19) |
+| [EV-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43](evidence/ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43.md#ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43) | Supplements and travel in the payroll file (BC35) |
+| [EV-7a941836-841e-4110-bb6c-f78824215fba](evidence/ev-7a941836-841e-4110-bb6c-f78824215fba.md#ev-7a941836-841e-4110-bb6c-f78824215fba) | Cost of all projects (BC10) |
 | [EV-f9d96416-82f4-4953-8708-d45a0215d8e7](evidence/ev-f9d96416-82f4-4953-8708-d45a0215d8e7.md#ev-f9d96416-82f4-4953-8708-d45a0215d8e7) | Encrypted work permits (BC4, BC36) |

@@ -8,7 +8,7 @@ Status: accepted by the agent on 24 December 2026 for tickets [BC66](../belgian-
 
 ## Decision
 
-- **Only when the office asks.** A button on a late invoice opens the calculation and the text of a letter. The invoice, what is open and the first reminder do not change, and nothing of the calculation is stored.
+- **Only when the office asks.** A button on a late invoice opens the calculation and the text of a letter. The invoice, what is open and the first reminder do not change, and nothing of the calculation is stored. The letter can go by e-mail since 26 December 2026 ([ADR 0190 amendment](0190-letters-by-email.md#amendment-the-letter-with-interest-and-costs-26-december-2026)); Flie then keeps that letter as it went.
 - **Worked out in the browser**, as simple interest over 365 days a year, rounded to the cent per line. A line ends where the rate or the unpaid amount changes. The day of a payment still counts.
 - **Never too much where the law leaves room.** A part payment lowers the invoice first, credit notes count from the first day, and money held back bears no interest.
 - **Rates.** The published rates of 2016 to 2026 are in the code. For a later period the office types the official rate once for the company (`interest_rates`); Flie shows no total until it has, and guesses none. A typed rate never replaces a published one.

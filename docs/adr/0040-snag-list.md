@@ -64,3 +64,15 @@ Off by default ([ADR 0045 amendment of 6 December 2026](0045-company-choices.md#
 ## Note: 24 December 2026, defects known at provisional acceptance
 
 Beside the handover list administrators read that the mandatory ten-year insurance excludes defects that are visible or known to the insured at provisional acceptance (Act of 31 May 2017, art. 3, 5°), and that the list printed that day is worth keeping. The line is not printed, because the list goes to the customer. Flie draws no legal conclusion. Text only; not validated by a specialist.
+
+## Amendment, 27 December 2026: the day a snag must be ready by
+
+Status: accepted by the agent on 27 December 2026 for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6): the due dates and reminders the first slice left out. Migration `0298_snag_fix_by.sql`. Built locally with synthetic data.
+
+- **One optional day per snag**, `fixBy`, given when it is recorded or later beside the name of who must fix it. Whoever may name that company may set the day, also offline. It is a day the company agreed; Flie proposes none and draws no legal conclusion.
+- **It travels with `assign`.** A day left out of the request stays as it is, so a phone that still runs the previous version cannot wipe one. `null` removes it. The history keeps the change, not the earlier day.
+- **Late** is an open snag whose day has passed. One reported fixed is no longer late; reopened, it is again.
+- **Reminders:** the Overview names the active sites with late snags, for administrators and for a supervisor on the sites they lead today; the weekly office e-mail counts them. No message goes to the subcontractor.
+- **The subcontractor's link** shows the day of an open snag, and so does the list printed for one company. The full handover list does not, because it goes to the customer.
+
+No new personal data. Not in this amendment: a message to the subcontractor, and a history of earlier days. Evidence: [EV-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35](../evidence/ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35.md).

@@ -12,15 +12,18 @@ import { SelectField, TextField, type SelectOption } from '../shared/text-field'
 import type { CompanyChoices } from './company-choices';
 import type { CompanySize } from './public-advance-rules';
 
-/** The company's size and its registers of letters from outside (ADRs 0157 to 0159). */
+/** The company's size, how long its prices hold and its registers of letters from outside (ADRs 0157 to 0159). */
 export interface LetterChoices {
   readonly companySize: CompanySize | null;
   readonly paymentHolds: boolean;
   readonly paymentHoldYears: number;
   readonly inspectionVisits: boolean;
   readonly inspectionVisitYears: number;
+  /** Days a price holds after sending, filled in then; 0 fills in nothing (BC69, ADR 0134). */
+  readonly quotationValidDays: number;
 }
-export type LetterChoiceCard = 'companySize' | 'paymentHolds' | 'inspectionVisits';
+export type LetterChoiceCard =
+  'companySize' | 'paymentHolds' | 'inspectionVisits' | 'quotationValidDays';
 
 const CARDS = [
   { card: 'paymentHolds', years: 'paymentHoldYears', link: '/payment-holds' },
@@ -29,8 +32,14 @@ const CARDS = [
 type Register = (typeof CARDS)[number]['card'];
 const SIZES: readonly CompanySize[] = ['micro', 'small', 'medium', 'large'];
 
+const within = (text: string, low: number, high: number): boolean => {
+  const value = Number(text);
+  return text.trim() !== '' && Number.isInteger(value) && value >= low && value <= high;
+};
+
 /**
- * Three cards of Company choices (ADR 0045): the size for public contracts, not chosen by default,
+ * Four cards of Company choices (ADR 0045): the size for public contracts, not chosen by default,
+ * how long a quotation's price holds, not filled in by default,
  * and the registers of creditors' letters and of inspectors' visits, each off until an
  * administrator turns it on. The page reads `values()` when it saves.
  */
@@ -92,6 +101,21 @@ const SIZES: readonly CompanySize[] = ['micro', 'small', 'medium', 'large'];
       </dl>
       <p class="muted small" data-changed>{{ changed()('companySize') }}</p>
     </section>
+    <section class="card" aria-labelledby="choice-quotationValidDays">
+      <h2 id="choice-quotationValidDays">{{ i18n.t('choices.quotationValidDays.title') }}</h2>
+      <flie-text-field
+        fieldId="quotation-valid-days"
+        type="number"
+        min="0"
+        max="365"
+        [label]="i18n.t('choices.quotationValidDays.question')"
+        [hint]="i18n.t('choices.quotationValidDays.hint')"
+        [required]="true"
+        [value]="validDays()"
+        (valueChange)="validDays.set($event)"
+      />
+      <p class="muted small" data-changed>{{ changed()('quotationValidDays') }}</p>
+    </section>
     @for (one of cards; track one.card) {
       <section class="card" [attr.aria-labelledby]="'choice-' + one.card">
         <h2 [id]="'choice-' + one.card">{{ i18n.t(key(one.card, 'title')) }}</h2>
@@ -152,6 +176,7 @@ export class CompanyChoicesLetters {
   protected readonly cards = CARDS;
   /** What the form shows; it starts again from what is stored whenever that changes. */
   protected readonly size = linkedSignal<string>(() => this.stored().companySize ?? '');
+  protected readonly validDays = linkedSignal(() => String(this.stored().quotationValidDays ?? 0));
   protected readonly draft = linkedSignal(() => ({
     paymentHolds: this.stored().paymentHolds ?? false,
     inspectionVisits: this.stored().inspectionVisits ?? false,
@@ -169,12 +194,12 @@ export class CompanyChoicesLetters {
     ...this.draft(),
     paymentHoldYears: Number(this.years().paymentHolds),
     inspectionVisitYears: Number(this.years().inspectionVisits),
+    quotationValidDays: Number(this.validDays()),
   }));
-  readonly valid = computed(() =>
-    Object.values(this.years()).every((text) => {
-      const years = Number(text);
-      return Number.isInteger(years) && years >= 1 && years <= 10;
-    }),
+  readonly valid = computed(
+    () =>
+      within(this.validDays(), 0, 365) &&
+      Object.values(this.years()).every((text) => within(text, 1, 10)),
   );
 
   protected key<P extends 'title' | 'question' | 'on' | 'what' | 'law' | 'link'>(

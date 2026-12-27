@@ -74,7 +74,8 @@ async function list(enabled: boolean, appliances: readonly Appliance[] = []) {
   await settle(fixture);
   return { http, fixture, root: fixture.nativeElement as HTMLElement };
 }
-async function detail(one: Appliance) {
+const FILES = '/api/v1/appliance-visit-files';
+async function detail(one: Appliance, files: readonly unknown[] = [], ready = true) {
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(ApplianceDetail);
   fixture.componentRef.setInput('id', 'a1');
@@ -83,6 +84,7 @@ async function detail(one: Appliance) {
   http.expectOne('/api/v1/workers').flush({ workers: [] });
   await settle(fixture);
   http.expectOne(URL).flush({ enabled: true, appliances: [one] });
+  http.expectOne(FILES).flush({ files, ready });
   await settle(fixture);
   return { http, fixture, root: fixture.nativeElement as HTMLElement };
 }
@@ -164,6 +166,7 @@ describe('ApplianceDetail', () => {
       enabled: true,
       appliances: [appliance({ visits: [visit({ reportedOn: TODAY })] })],
     });
+    http.expectOne(FILES).flush({ files: [], ready: true });
     await settle(fixture);
     expect(root.textContent).toContain('Noted as reported');
     expect(root.textContent).not.toContain('Reported today');
@@ -185,6 +188,40 @@ describe('ApplianceDetail', () => {
     expect(root.textContent).toContain('from 3 kg of a refrigerant in safety group A2L');
     expect(root.textContent).toContain('acceptance check within a month');
     expect(root.textContent).not.toContain('That guide explains the rules');
+  });
+
+  it('offers each certificate to download or remove, by visit', async () => {
+    const stored = {
+      id: 'f1',
+      visitId: 'v1',
+      contentType: 'application/pdf',
+      sizeBytes: 2048,
+      addedAt: `${TODAY}T10:00:00.000Z`,
+    };
+    const { http, fixture, root } = await detail(appliance({ visits: [visit({})] }), [
+      stored,
+      { ...stored, id: 'f2', visitId: 'v2' },
+    ]);
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-paper-file] a')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/api/v1/appliance-visits/v1/files/f1',
+    ]);
+    expect(root.textContent).toContain('Add the certificate itself');
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    root.querySelector<HTMLButtonElement>('[data-paper-file] button')?.click();
+    await settle(fixture);
+    http
+      .expectOne({ method: 'DELETE', url: '/api/v1/appliance-visits/v1/files/f1' })
+      .flush({ removed: true });
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, appliances: [appliance({ visits: [visit({})] })] });
+    http.expectOne(FILES).flush({ files: [], ready: false });
+    await settle(fixture);
+    expect(root.querySelector('[data-paper-file]')).toBeNull();
+    // Without the installation's key nothing can be added, and the page says why.
+    expect(root.querySelector('input[type="file"]')).toBeNull();
+    expect(root.textContent).toContain('must first set the key');
+    confirm.mockRestore();
   });
 
   it('makes a work order in one tap', async () => {

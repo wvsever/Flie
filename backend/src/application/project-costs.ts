@@ -34,12 +34,44 @@ export interface ProjectCosts {
   readonly ordersWithoutInvoice: number;
 }
 
+/** One active project in the list of all projects. Euro cents without VAT, receipts excepted. */
+export interface ProjectCostSummary {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  /** The current accepted version of the project's quotations: the price to the customer. */
+  readonly quotedCents: number;
+  /** The company's own issued invoices less its credit notes. */
+  readonly invoicedCents: number;
+  /** The estimate without labour, or null when no accepted line outside labour has a cost. */
+  readonly estimatedCents: number | null;
+  /** Lines outside labour without a cost per unit, which `estimatedCents` leaves out. */
+  readonly withoutCost: number;
+  /** Suppliers' invoices less credit notes, and approved receipts with VAT. */
+  readonly recordedCents: number;
+}
+
+export interface ProjectCostList {
+  readonly projects: readonly ProjectCostSummary[];
+  /** Suppliers' invoices and credit notes linked to no project, which no project counts. */
+  readonly unlinkedInvoices: number;
+}
+
 export interface ProjectCostStore {
   read(projectId: string): Promise<ProjectCosts>;
+  list(): Promise<ProjectCostList>;
 }
 
 export interface ProjectCostDeps extends Pick<ProjectStopDeps, 'store'> {
   readonly costs: ProjectCostStore;
+}
+
+/** Every active project beside each other. */
+export async function listProjectCosts(
+  deps: Pick<ProjectCostDeps, 'costs'>,
+  actor: Actor | null,
+): Promise<Result<ProjectCostList>> {
+  const allowed = administrator(actor);
+  return allowed.ok ? ok(await deps.costs.list()) : allowed;
 }
 
 export async function getProjectCosts(

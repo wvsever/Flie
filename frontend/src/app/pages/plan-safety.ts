@@ -15,8 +15,10 @@ import {
   anyRequired,
   isAdvice,
   planWarnings,
+  trainingNotes,
   type PlannedVisit,
   type SafetyWarning,
+  type TrainingNote,
 } from './safety-rules';
 import { lacksText } from './safety-text';
 
@@ -27,7 +29,8 @@ import { lacksText } from './safety-text';
  * worker in the dossier (amendment of 4 December 2026). A warning never blocks the plan,
  * publishing or the hours worked. Shown only once the company has required something on a site.
  * Basic safety training missing in a worker's first month on a construction site is shown as due
- * by a day, not as a gap (amendment of 5 December 2026).
+ * by a day, not as a gap (amendment of 5 December 2026). A second card asks about the training for
+ * diisocyanates where a product with them is in use (BC49, ADR 0114).
  */
 @Component({
   selector: 'flie-plan-safety',
@@ -81,6 +84,27 @@ import { lacksText } from './safety-text';
         }
       </section>
     }
+    @if (notes().length > 0) {
+      <section class="card" aria-labelledby="plan-training-heading">
+        <h2 id="plan-training-heading">{{ i18n.t('planTraining.title') }}</h2>
+        <p class="muted small">{{ i18n.t('planTraining.hint') }}</p>
+        <ul class="warnings">
+          @for (note of notes(); track note.key) {
+            <li class="warning due" data-training>
+              <p>
+                <strong>{{ title(note) }}</strong>
+              </p>
+              <p class="small">{{ i18n.t('planTraining.text', { products: note.products }) }}</p>
+              <p class="small">
+                <a routerLink="/dossier" [fragment]="'worker-' + note.workerId">{{
+                  i18n.t('planSafety.open', { name: note.workerName })
+                }}</a>
+              </p>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   `,
 })
 export class PlanSafety implements OnInit {
@@ -99,6 +123,7 @@ export class PlanSafety implements OnInit {
   protected readonly required = computed(() => anyRequired(this.safety()));
   protected readonly error = signal<string | null>(null);
   protected readonly warnings = computed(() => planWarnings(this.shifts(), this.safety()));
+  protected readonly notes = computed(() => trainingNotes(this.shifts(), this.safety()));
 
   ngOnInit(): void {
     void this.load();
@@ -113,7 +138,12 @@ export class PlanSafety implements OnInit {
   }
 
   /** The worker and site, with the day, or the first and last of the planned days. */
-  protected title(warning: SafetyWarning): string {
+  protected title(
+    warning: Pick<
+      SafetyWarning & TrainingNote,
+      'workerName' | 'worksiteLabel' | 'days' | 'from' | 'to'
+    >,
+  ): string {
     const date = (day: string): string => this.i18n.formatLocalDate(day);
     return warning.days === 1
       ? this.i18n.t('planSafety.item', {
