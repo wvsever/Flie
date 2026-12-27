@@ -110,11 +110,10 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expectNoAxeViolations(page);
 
   // What a scanned label opens: the register at that tool.
-  const reading = page.waitForResponse((answer) => answer.url().endsWith('/api/v1/tools'));
-  await page.reload();
-  const { records } = (await (await reading).json()) as {
-    records: { id: string; name: string }[];
-  };
+  const records = await page.evaluate(async () => {
+    const answer = await fetch('/api/v1/tools');
+    return ((await answer.json()) as { records: { id: string; name: string }[] }).records;
+  });
   const digger = records.find((tool) => tool.name === 'Mini digger (demo)');
   await page.goto(`/tools?tool=${digger?.id ?? ''}`);
   await expect(page.getByRole('region', { name: 'Scanned tool' })).toContainText(
