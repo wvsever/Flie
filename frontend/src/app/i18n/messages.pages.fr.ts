@@ -1070,6 +1070,18 @@ export const pagesFr: PageMessages = {
     'La ligne {number} est incomplète : vérifiez sa description, sa quantité, ses prix et son code TVA.',
   'quotes.removeLine': 'Supprimer la ligne',
   'quotes.removeLineOne': 'Supprimer la ligne {number}',
+  'quoteChange.title': 'Modifier tous les prix d’un pourcentage',
+  'quoteChange.intro':
+    'Baisse ou augmente le prix unitaire de chaque ligne, par exemple après un échange avec le client ou pour actualiser un ancien devis. Vos coûts et les lignes de prévention restent inchangés. Le client ne voit que les nouveaux prix.',
+  'quoteChange.way': 'Modification',
+  'quoteChange.lower': 'Baisser les prix',
+  'quoteChange.raise': 'Augmenter les prix',
+  'quoteChange.rate': 'De (%)',
+  'quoteChange.apply': 'Modifier les prix',
+  'quoteChange.undo': 'Annuler',
+  'quoteChange.done':
+    '{count} prix modifiés, {kept} lignes inchangées. Vérifiez les totaux et enregistrez.',
+  'quoteChange.undone': 'Les prix précédents sont rétablis.',
   'quotes.addLine': 'Ajouter une ligne',
   'quotes.send': 'Envoyer pour examen',
   'quotes.unsaved': 'Modifications non enregistrées : enregistrez avant d’envoyer.',

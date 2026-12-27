@@ -1053,6 +1053,18 @@ export const pagesNl: PageMessages = {
     'Lijn {number} is niet volledig: controleer de omschrijving, hoeveelheid, prijzen en btw-code.',
   'quotes.removeLine': 'Lijn verwijderen',
   'quotes.removeLineOne': 'Lijn {number} verwijderen',
+  'quoteChange.title': 'Alle prijzen met een percentage wijzigen',
+  'quoteChange.intro':
+    'Verlaagt of verhoogt de prijs per eenheid van elke lijn, bijvoorbeeld na overleg met de klant of om een oudere offerte bij te werken. Uw kosten en preventielijnen blijven zoals ze zijn. De klant ziet alleen de nieuwe prijzen.',
+  'quoteChange.way': 'Wijziging',
+  'quoteChange.lower': 'Prijzen verlagen',
+  'quoteChange.raise': 'Prijzen verhogen',
+  'quoteChange.rate': 'Met (%)',
+  'quoteChange.apply': 'Prijzen wijzigen',
+  'quoteChange.undo': 'Ongedaan maken',
+  'quoteChange.done':
+    '{count} prijzen gewijzigd, {kept} lijnen ongewijzigd. Controleer de totalen en bewaar.',
+  'quoteChange.undone': 'De vorige prijzen staan er weer.',
   'quotes.addLine': 'Lijn toevoegen',
   'quotes.send': 'Ter beoordeling sturen',
   'quotes.unsaved': 'Niet-bewaarde wijzigingen: bewaar voor u verstuurt.',

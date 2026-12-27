@@ -76,3 +76,15 @@ Accepted by the agent on 23 December 2026 with [ADR 0068's amendment of the same
 ## Amendment: extra work the customer answers (24 December 2026)
 
 A quotation can be marked as extra work for one customer ([ADR 0163](0163-extra-work-approved-by-the-customer.md)). Their answer in the customer area moves a sent version to accepted or rejected as the office's own move does, with `decidedBy` null. The office can still record the answer itself.
+
+## Amendment: all prices changed by a percentage (27 December 2026)
+
+Accepted by the agent. After talking to a customer, or to bring an older quotation up to date, the office had to type every price again.
+
+- **On a draft only.** The office lowers or raises every price per unit by a percentage with at most two decimals. Each price is rounded to the cent, so the total can differ slightly from the percentage of the old total.
+- **What stays:** the company's own costs, so the margin shows what the change does; a prevention line of a safety plan, which is priced apart ([ADR 0120](0120-quotation-safety-plan.md)); a line without a price.
+- **Nothing is stored by the step itself.** It fills the form; the office checks and saves. Undo brings back the prices nobody changed since.
+- **The customer sees only the new prices.** A discount line of its own, and negative amounts, stay out: a stored line has no negative price, and billing part of an accepted line builds on that.
+- No migration and no server change.
+
+Evidence: [EV-8fd54632-e872-4424-a1cd-5a55cd41f78c](../evidence/ev-8fd54632-e872-4424-a1cd-5a55cd41f78c.md).
