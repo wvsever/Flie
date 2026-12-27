@@ -72,6 +72,10 @@ export interface OfficeCounts {
   readonly declarations: number;
   /** Services, leak checks and reports of appliances in service within 30 days or passed (BC57). */
   readonly maintenance: number;
+  /** Dates of the categories agreement for workers who may be starting out (BC35). */
+  readonly starters: number;
+  /** Sites where the plan soon asks for more toilets or urinals (BC80). */
+  readonly toilets: number;
 }
 
 const KINDS = [
@@ -109,6 +113,8 @@ const KINDS = [
   'inbox',
   'declarations',
   'maintenance',
+  'starters',
+  'toilets',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -146,6 +152,8 @@ export const NOTHING_DUE: OfficeCounts = {
   inbox: 0,
   declarations: 0,
   maintenance: 0,
+  starters: 0,
+  toilets: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -249,6 +257,8 @@ const WORDS: Readonly<
       inbox: 'Peppol inbox nobody looked at for a week',
       declarations: 'Claims on what the company owes, with a declaration still to send',
       maintenance: 'Maintenance, leak checks and reports for appliances at customers',
+      starters: 'Wage category dates of workers who may be starting out',
+      toilets: 'Sites where the plan soon asks for more toilets or urinals',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -293,6 +303,8 @@ const WORDS: Readonly<
       declarations:
         'Beslagen op wat het bedrijf verschuldigd is, met een verklaring die nog weg moet',
       maintenance: 'Onderhoud, lekcontroles en meldingen voor toestellen bij klanten',
+      starters: 'Data voor de looncategorie van werknemers die misschien starters zijn',
+      toilets: 'Werven waar de planning binnenkort meer toiletten of urinoirs vraagt',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -336,6 +348,8 @@ const WORDS: Readonly<
       declarations: 'Saisies sur ce que l’entreprise doit, avec une déclaration encore à envoyer',
       maintenance:
         'Entretiens, contrôles d’étanchéité et rapports pour des appareils chez des clients',
+      starters: 'Dates de catégorie salariale de travailleurs peut-être débutants',
+      toilets: 'Chantiers où le planning demande bientôt plus de toilettes ou d’urinoirs',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

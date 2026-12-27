@@ -20,6 +20,14 @@ import { localToday } from '../shared/today';
 interface ReceiptsToRepay {
   readonly complete: boolean;
   readonly receipts: readonly ExpenseReceipt[];
+  /** Absent in an answer from before it. */
+  readonly invoices?: readonly {
+    readonly receiptId: string;
+    readonly supplierName: string;
+    readonly number: string;
+    readonly issuedOn: string;
+    readonly amountCents: number;
+  }[];
 }
 
 /**
@@ -61,6 +69,9 @@ interface ReceiptsToRepay {
               <label class="check small">
                 <input
                   type="checkbox"
+                  [attr.aria-describedby]="
+                    invoicesLike(receipt).length > 0 ? 'receipt-invoice-' + receipt.id : null
+                  "
                   [checked]="!skipped().has(receipt.id)"
                   (change)="tick(receipt.id, $any($event.target).checked)"
                 />
@@ -69,6 +80,13 @@ interface ReceiptsToRepay {
                   {{ category(receipt) }}</span
                 >
               </label>
+              @if (invoicesLike(receipt); as alike) {
+                @if (alike.length > 0) {
+                  <span class="small" data-receipt-invoice [id]="'receipt-invoice-' + receipt.id">{{
+                    alike.join(' ')
+                  }}</span>
+                }
+              }
             }
           </div>
           <div class="row-actions">
@@ -183,6 +201,20 @@ export class ReceiptRepayments {
 
   protected category(receipt: ExpenseReceipt): string {
     return this.i18n.t(`expenseReceipts.category.${receipt.category}` as MessageKey);
+  }
+
+  /** Invoices that look like the same purchase, so that the office checks first (ADR 0135). */
+  protected invoicesLike({ id }: ExpenseReceipt): string[] {
+    return (this.open()?.invoices ?? [])
+      .filter(({ receiptId }) => receiptId === id)
+      .map(({ supplierName, number, issuedOn, amountCents }) =>
+        this.i18n.t('expenseReceipts.repay.invoice', {
+          supplier: supplierName,
+          number,
+          day: this.i18n.formatLocalDate(issuedOn),
+          amount: this.euro(amountCents),
+        }),
+      );
   }
 
   protected chosen(person: PersonToRepay): ExpenseReceipt[] {

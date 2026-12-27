@@ -34,6 +34,8 @@ Changing rooms are a seventh item on the card (migration 0216; sector agreement 
 
 For an active Belgian site with a card, the Overview names the first day in the coming 14 days on which the draft plans more people together than on its first planned day, when the sector agreement then asks for more toilets or urinals. Taps, showers and the canteen change with every few people and are left to the page. The server returns people per day and never a name; the browser counts, as on the page. A company recorded under another committee gets no line. The fourteen days are a choice of this agent. The line goes when that day has come: Flie doesn't know what was really placed.
 
+Since 27 December 2026 the weekly office e-mail counts those sites too ([ADR 0137](0137-office-registers.md#amendment-27-december-2026-starters-and-toilets-in-the-weekly-e-mail)).
+
 ## Amendment, 26 December 2026: supervisors read the card
 
 The site's supervisor today opens the same page from the site and reads who provides each item, from which day and where the agreement is kept. They change nothing. The people planned per day, the committee and another site's card are left out of their answer, because the draft plan and other sites are the office's. Another site is "not found". Still not built: facilities near a site.

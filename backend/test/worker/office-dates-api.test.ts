@@ -377,6 +377,44 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).toBe('nothing-due');
   });
 
+  it('counts starters’ category dates and sites that need more toilets, without a name (BC35, BC80)', async () => {
+    await choose({ officeMail: true });
+    const [an = '', bo = ''] = workers;
+    const category = (workerId: string, value: string, startsOn: string) =>
+      env.DB.prepare(
+        'INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?1, ?2, ?3, ?4, ?4)',
+      ).bind(crypto.randomUUID(), workerId, value, startsOn);
+    const planned = (workerId: string, day: string) =>
+      env.DB.prepare(
+        `INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+         VALUES (?1, ?2, ?3, ?4, '07:00', '15:00', ?5, ?4)`,
+      ).bind(crypto.randomUUID(), workerId, HARBOUR, day, DEMO.admin);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM shifts'),
+      // Assessed within nine months: that day is near. The other was hired long ago.
+      category(an, 'I', addDays(today, -260)),
+      category(bo, 'I', addDays(today, -900)),
+      env.DB.prepare(
+        `INSERT INTO site_facilities (worksite_id, other_workers, created_at, updated_at)
+         VALUES (?1, 14, ?2, ?2)`,
+      ).bind(HARBOUR, new Date().toISOString()),
+      planned(an, today),
+      planned(an, addDays(today, 3)),
+      planned(bo, addDays(today, 3)),
+    ]);
+    const text = await mail(undefined);
+    expect(text).toContain('Wage category dates of workers who may be starting out: 1');
+    expect(text).toContain('Sites where the plan soon asks for more toilets or urinals: 1');
+    expect(text).toContain('2 office dates to look at');
+    expect(text).not.toMatch(/Harbour|demo/);
+    // Assessed since, and the second person planned no longer.
+    await env.DB.batch([
+      category(an, 'II', addDays(today, -1)),
+      env.DB.prepare('DELETE FROM shifts WHERE worker_id = ?').bind(bo),
+    ]);
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
   it('counts visits only with the right key and while the choice is on', async () => {
     await choose({ officeMail: true, inspectionVisits: true });
     await visit(addDays(today, 31));

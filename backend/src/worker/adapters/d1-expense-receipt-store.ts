@@ -13,6 +13,7 @@ import type {
 import type { LocalDate } from '../../domain/dates';
 import type { ExpenseCategory, ExpenseReceiptState } from '../../domain/expense-receipts';
 import type { PhotoType } from '../../domain/photos';
+import type { ComparedInvoice } from '../../domain/receipt-matches';
 
 interface Row {
   id: string;
@@ -412,6 +413,19 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
       .bind(limit)
       .all<JoinedRow>();
     return rows.results.map(toRow);
+  }
+
+  async supplierInvoicesSince(since: LocalDate): Promise<ComparedInvoice[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, supplier_name AS supplierName, number, issued_on AS issuedOn,
+           net_cents + vat_cents AS totalCents
+         FROM supplier_invoices WHERE kind = 'invoice' AND issued_on >= ?
+         ORDER BY issued_on DESC, id LIMIT 5000`,
+      )
+      .bind(since)
+      .all<ComparedInvoice>();
+    return rows.results;
   }
 
   async setRepaid(

@@ -6,6 +6,7 @@ import type {
 } from '../../application/reminder-mail';
 import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
+import { PLANNED_SITES, STARTERS } from './crew-dates';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
@@ -75,6 +76,16 @@ const PAPERS_DUE = `SELECT
   ${RECEIPTS_TO_REPAY} AS repayments,
   ${INBOX_UNREAD} AS inbox`;
 
+/**
+ * The categories of each worker who may be starting out, and the people planned per site: only what
+ * the dates and numbers are worked out from, never who or where.
+ */
+const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
+  (SELECT json_group_array(json(dated)) FROM (
+     SELECT (SELECT json_group_array(json_object('category', a.category, 'startsOn', a.starts_on))
+       FROM wage_categories a WHERE a.worker_id = c.worker_id) AS dated
+     FROM ${STARTERS})) AS starters`;
+
 /** As many tenders as the Overview reads, latest last day first. */
 const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';
 /** Only what decides whether a letter waits: no vehicle, reference or worker. */
@@ -105,19 +116,33 @@ export class D1OfficeMailLog implements OfficeMailLog {
   }
 
   async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
-    const [mail, due, papers, open, holds, tenders, letters, visits, claims, appliances, serviced] =
-      await this.db.batch([
-        this.select(week),
-        this.db.prepare(OFFICE_DUE).bind(today),
-        this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
-        ...paperworkStatements(this.db, today),
-        this.db.prepare(TENDERS),
-        this.db.prepare(LETTERS),
-        this.visits.openStatement(null),
-        this.claims.openStatement(),
-        this.db.prepare(DATED_APPLIANCES),
-        this.db.prepare(DATED_VISITS),
-      ]);
+    const [
+      mail,
+      due,
+      papers,
+      open,
+      holds,
+      tenders,
+      letters,
+      visits,
+      claims,
+      appliances,
+      serviced,
+      crew,
+    ] = await this.db.batch([
+      this.select(week),
+      this.db.prepare(OFFICE_DUE).bind(today),
+      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
+      ...paperworkStatements(this.db, today),
+      this.db.prepare(TENDERS),
+      this.db.prepare(LETTERS),
+      this.visits.openStatement(null),
+      this.claims.openStatement(),
+      this.db.prepare(DATED_APPLIANCES),
+      this.db.prepare(DATED_VISITS),
+      this.db.prepare(CREW).bind(today),
+    ]);
+    const planned = crew?.results[0] as { plannedSites: string; starters: string } | undefined;
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
       counts: {
@@ -140,6 +165,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
         (appliances?.results ?? []) as Parameters<typeof toDated>[0],
         (serviced?.results ?? []) as Parameters<typeof toDated>[1],
       ),
+      starters: JSON.parse(planned?.starters ?? '[]') as OfficeMailOpen['starters'],
+      plannedSites: JSON.parse(planned?.plannedSites ?? '[]') as OfficeMailOpen['plannedSites'],
     };
   }
 

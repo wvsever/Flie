@@ -44,3 +44,13 @@ Accepted by the agent, for the matching of receipts with purchases that [BC14](.
 - **Administrators only,** who see both lists already. No migration, no new record and no company choice.
 
 Evidence: [EV-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9](../evidence/ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9.md).
+
+## Amendment: the same note where receipts are paid back (27 December 2026)
+
+Accepted by the agent. The note above helps only while the invoice is still open. When the company paid the invoice first, the office could still pay the worker back for the same purchase. The list of receipts to pay back ([ADR 0037](0037-expense-receipts.md)) now names each supplier invoice that looks like a receipt: supplier, number, day and amount with VAT.
+
+- **The same comparison** as above, with every approved receipt still to pay back and with invoices from 60 days before the oldest of them, **paid or not**. Credit notes are left out.
+- **Nothing follows from it.** The box stays ticked. When it is the same purchase and the company paid it, the office marks that no repayment is needed.
+- **Administrators only,** who see both lists already. No migration, no new record and no company choice.
+
+Evidence: [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](../evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md).
