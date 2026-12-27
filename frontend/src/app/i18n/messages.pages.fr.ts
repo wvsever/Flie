@@ -3374,6 +3374,8 @@ export const pagesFr: PageMessages = {
   'vehicles.archived': 'Archivé',
   'vehicles.unassigned': 'Attribué à personne.',
   'vehicles.endFor': 'Terminer l’utilisation de {vehicle} par {name}',
+  'vehicles.handover':
+    'Pour le transmettre, terminez d’abord l’utilisation en cours. La personne suivante peut commencer le même jour ; chacune enregistre alors ses propres trajets.',
   'vehicles.assignTo': 'Attribuer {vehicle} à',
   'vehicles.chooseWorker': 'Choisir un travailleur',
   'vehicles.startsOn': 'À partir du',
@@ -3384,7 +3386,7 @@ export const pagesFr: PageMessages = {
   'vehicles.archivedDone': 'Véhicule archivé.',
   'vehicles.restored': 'Véhicule restauré.',
   'vehicles.error.overlapping':
-    'Quelqu’un a déjà ce véhicule l’un de ces jours. Terminez d’abord son attribution, puis attribuez-le à partir du jour suivant.',
+    'Quelqu’un a déjà ce véhicule l’un de ces jours. Terminez d’abord son attribution. Il peut passer à quelqu’un d’autre dès ce dernier jour.',
   'vehicles.error.assigned':
     'Ce véhicule est encore attribué. Terminez l’attribution avant de l’archiver.',
   'vehicles.error.archived': 'Ce véhicule est archivé. Restaurez-le d’abord.',

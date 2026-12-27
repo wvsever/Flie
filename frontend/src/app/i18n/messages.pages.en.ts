@@ -3274,6 +3274,8 @@ export const pagesEn = {
   'vehicles.archived': 'Archived',
   'vehicles.unassigned': 'Not assigned to anyone.',
   'vehicles.endFor': 'End the use of {vehicle} by {name}',
+  'vehicles.handover':
+    'To hand it over, end the current use first. The next person can start on the same day; each then records their own trips.',
   'vehicles.assignTo': 'Assign {vehicle} to',
   'vehicles.chooseWorker': 'Choose a worker',
   'vehicles.startsOn': 'From',
@@ -3284,7 +3286,7 @@ export const pagesEn = {
   'vehicles.archivedDone': 'Vehicle archived.',
   'vehicles.restored': 'Vehicle restored.',
   'vehicles.error.overlapping':
-    'Someone already has this vehicle on one of those days. End their assignment first, then assign it from the next day.',
+    'Someone already has this vehicle on one of those days. End their assignment first. It can go to somebody else from that last day on.',
   'vehicles.error.assigned':
     'This vehicle is still assigned. End the assignment before archiving it.',
   'vehicles.error.archived': 'This vehicle is archived. Restore it first.',

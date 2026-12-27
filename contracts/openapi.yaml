@@ -6371,9 +6371,9 @@ paths:
       operationId: assignVehicle
       summary: Give a vehicle to one worker over an inclusive date range (administrators).
       description: >-
-        A vehicle is with one worker on any day: an assignment overlapping another of the same vehicle is 409
-        overlapping-vehicle-assignment. To reassign a shared vehicle, end the current assignment and start the next on a
-        later day. 409 vehicle-archived or worker-inactive otherwise.
+        A vehicle is with one worker at a time: an assignment overlapping another of the same vehicle is 409
+        overlapping-vehicle-assignment. To reassign a shared vehicle, end the current assignment and start the next on
+        that last day or later; two workers may share only that day. 409 vehicle-archived or worker-inactive otherwise.
       parameters: [{ $ref: '#/components/parameters/Id' }]
       requestBody:
         required: true
