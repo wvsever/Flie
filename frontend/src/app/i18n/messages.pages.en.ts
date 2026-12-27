@@ -3401,9 +3401,13 @@ export const pagesEn = {
     'Totals that differ from the approved figures: {count}. The file cannot be downloaded yet. Reload the page; if a total still differs, open the week in Hours and check the rows in bold.',
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
-    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours the last columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, whether the day is a Saturday, a Sunday or a public holiday in your calendar, and the minutes worked between 20:00 and 22:00 and between 22:00 and 6:00. Work past midnight counts on the day it started. The night minutes are empty for weeks approved before Flie kept them. They are facts: whether they are overtime or earn a supplement is for your payroll office.',
+    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours, further columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, whether the day is a Saturday, a Sunday or a public holiday in your calendar, and the minutes worked between 20:00 and 22:00 and between 22:00 and 6:00. Work past midnight counts on the day it started. The night minutes are empty for weeks approved before Flie kept them. They are facts: whether they are overtime or earn a supplement is for your payroll office.',
   'payroll.daysOffHint':
     'A day of an approved holiday that the company calendar marks as a public holiday gets a public-holiday line, and a collective rest day gets a rest-day line for a worker marked as a PC 124 blue-collar worker, with the same minutes; the day_off column names the day. A building-holiday day stays a holiday line. The minutes are the time asked for, not counted holiday days.',
+  'payroll.factsHint':
+    'On a day with worked hours, the last two columns repeat the hours with a sector supplement and the travel you recorded.',
+  'payroll.factsLeftOut':
+    'Hours with a supplement or travel were recorded for a day without approved hours in this file, so they are not in it: {days}.',
   'payroll.restDaysKept':
     'Collective rest days inside the approved holiday of a worker not marked as a PC 124 blue-collar worker stay holiday lines, named in the day_off column, for your payroll office to decide: {days}.',
   'payroll.monthTitle': 'Whole month',

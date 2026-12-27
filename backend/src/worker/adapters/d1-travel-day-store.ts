@@ -27,13 +27,17 @@ export class D1TravelDayStore implements TravelDayStore {
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {}
 
-  async month(month: string): Promise<TravelDay[]> {
+  month(month: string): Promise<TravelDay[]> {
+    return this.between(`${month}-01`, `${month}-31`);
+  }
+
+  async between(from: string, to: string): Promise<TravelDay[]> {
     const rows = await this.db
       .prepare(
-        `SELECT * FROM travel_days WHERE travel_date BETWEEN ?1 || '-01' AND ?1 || '-31'
+        `SELECT * FROM travel_days WHERE travel_date BETWEEN ? AND ?
          ORDER BY travel_date, worker_id, role LIMIT 20000`,
       )
-      .bind(month)
+      .bind(from, to)
       .all<Row>();
     return rows.results.map(toDay);
   }

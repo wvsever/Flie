@@ -14,18 +14,22 @@ import {
   type AgencyPayrollChoice,
   type PayrollPolicy,
 } from '../domain/payroll';
+import type { SupplementHours } from '../domain/pay-records';
 import { hasPermission } from '../domain/roles';
 import { addDays, isWeekStart, type NightWork } from '../domain/timesheets';
+import type { TravelDay } from '../domain/travel-days';
 import type { WageCategory } from '../domain/wage-categories';
 import type { WeatherListActivity } from '../domain/company-choices';
 import type { CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
+import { takes, type PayRecordStore } from './pay-records';
 import type { PayrollMapping, PayrollStore } from './payroll-ports';
 import type { DayOff } from './planning';
 import type { PlanningStore } from './planning-ports';
 import { stopsWithTime, type WeatherStopDeps, type WeatherStopJson } from './weather-stops';
 import { fail, ok, type Result } from './result';
 import { listTimesheets, type TimesheetDeps } from './timesheets';
+import type { TravelDayStore } from './travel-days';
 import type { WageCategoryStore } from './wage-categories';
 
 export interface PayrollDeps
@@ -34,6 +38,8 @@ export interface PayrollDeps
   readonly planning: Pick<PlanningStore, 'calendarBetween' | 'latestRevisions'>;
   readonly choices: Pick<CompanyChoicesStore, 'get'>;
   readonly wageCategories: Pick<WageCategoryStore, 'between'>;
+  readonly payRecords: Pick<PayRecordStore, 'hoursBetween'>;
+  readonly travel: Pick<TravelDayStore, 'between'>;
 }
 
 export interface MappingOutcome {
@@ -167,6 +173,10 @@ export interface PayrollWorker {
    * ADR 0077), as recorded now. Each counts until the next; null states none.
    */
   readonly wageCategories: readonly PayrollWageCategory[];
+  /** Hours with a sector supplement on a day of the week, of the kinds the company records (ADR 0118). */
+  readonly supplements: readonly Omit<SupplementHours, 'id' | 'workerId'>[];
+  /** Daily travel on a day of the week, as recorded now (ADR 0077). */
+  readonly travel: readonly Omit<TravelDay, 'id' | 'workerId'>[];
 }
 
 export interface PayrollWageCategory {
@@ -239,6 +249,8 @@ export async function payrollWeek(
     categories,
     stops,
     choices,
+    supplementHours,
+    travelDays,
   ] = await Promise.all([
     listTimesheets(deps, actor, week),
     deps.timesheets.listWeek(week),
@@ -252,6 +264,8 @@ export async function payrollWeek(
     deps.wageCategories.between(week, range.endsOn),
     stopsWithTime(deps, week, range.endsOn),
     deps.choices.get(),
+    deps.payRecords.hoursBetween(week, range.endsOn),
+    deps.travel.between(week, range.endsOn),
   ]);
   const pc124 = new Set(marked);
   if (!rows.ok) return rows;
@@ -275,6 +289,18 @@ export async function payrollWeek(
     categories
       .filter((value) => value.workerId === workerId)
       .map(({ category, crewLeader, startsOn }) => ({ category, crewLeader, startsOn }));
+
+  /** What the office recorded per day beside the approved time. */
+  const recorded = (workerId: string): Pick<PayrollWorker, 'supplements' | 'travel'> => ({
+    supplements: supplementHours
+      .filter(
+        (one) => one.workerId === workerId && choices !== null && takes(choices, one.supplement),
+      )
+      .map(({ date, supplement, caseNo, minutes }) => ({ date, supplement, caseNo, minutes })),
+    travel: travelDays
+      .filter((day) => day.workerId === workerId)
+      .map(({ date, role, kilometres }) => ({ date, role, kilometres })),
+  });
 
   const workers = new Map<string, PayrollWorker>();
   const absent = (workerId: string): PayrollAbsenceDay[] =>
@@ -307,12 +333,16 @@ export async function payrollWeek(
       engagements: engaged(record.workerId),
       pc124BlueCollar: pc124.has(record.workerId),
       wageCategories: categoriesOf(record.workerId),
+      ...recorded(record.workerId),
     });
   }
   for (const row of rows.value) {
     if (workers.has(row.workerId)) continue;
     const absences = absent(row.workerId);
-    if (row.sessionCount === 0 && absences.length === 0) continue;
+    // Someone with only recorded facts is sent too, so the page can say they are in no line.
+    const facts = recorded(row.workerId);
+    const nothing = facts.supplements.length === 0 && facts.travel.length === 0;
+    if (row.sessionCount === 0 && absences.length === 0 && nothing) continue;
     workers.set(row.workerId, {
       workerId: row.workerId,
       workerName: row.workerName,
@@ -326,10 +356,22 @@ export async function payrollWeek(
       engagements: engaged(row.workerId),
       pc124BlueCollar: pc124.has(row.workerId),
       wageCategories: categoriesOf(row.workerId),
+      ...facts,
     });
   }
-  // A worker with approved absence days but no engagement listed this week is still exported.
-  for (const day of absenceDays) {
+  // A worker with approved absence days or recorded facts but no engagement listed this week is
+  // still sent. Only those with facts alone need their name read.
+  const unlisted = new Map(
+    absenceDays.map(({ workerId, workerName }) => [workerId, { workerId, workerName }]),
+  );
+  for (const { workerId } of [...supplementHours, ...travelDays]) {
+    if (workers.has(workerId) || unlisted.has(workerId)) continue;
+    const facts = recorded(workerId);
+    if (facts.supplements.length === 0 && facts.travel.length === 0) continue;
+    const worker = await deps.store.getWorker(workerId);
+    unlisted.set(workerId, { workerId, workerName: worker?.displayName ?? '' });
+  }
+  for (const day of unlisted.values()) {
     if (workers.has(day.workerId)) continue;
     workers.set(day.workerId, {
       workerId: day.workerId,
@@ -344,6 +386,7 @@ export async function payrollWeek(
       engagements: engaged(day.workerId),
       pc124BlueCollar: pc124.has(day.workerId),
       wageCategories: categoriesOf(day.workerId),
+      ...recorded(day.workerId),
     });
   }
   return ok({

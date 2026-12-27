@@ -195,4 +195,41 @@ describe('pay records per worker', () => {
     await choose({ payShiftHours: false });
     expect(await mine(DEMO.employee)).toEqual({ enabled: true, hours: special });
   });
+
+  it('sends the payroll week what was recorded in it, by the kinds the company records', async () => {
+    interface Sent {
+      workers: { workerId: string; timesheet: string; supplements: unknown[]; travel: unknown[] }[];
+    }
+    const week = async (): Promise<Sent['workers'][number] | undefined> => {
+      const answer = await call('/api/v1/payroll/week?week=2025-06-09', { cookie: admin });
+      return (await json<Sent>(answer)).workers.find((one) => one.workerId === ROBIN);
+    };
+    expect(await week()).toBeUndefined();
+    await choose({ paySpecialWork: true, payShiftHours: true });
+    for (const body of [
+      hours(),
+      hours({ supplement: 'night', minutes: 60 }),
+      hours({ date: '2025-06-16' }),
+    ])
+      expect((await post(HOURS, body)).status).toBe(201);
+    const travel = {
+      id: crypto.randomUUID(),
+      workerId: ROBIN,
+      date: '2025-06-15',
+      role: 'driver-staff',
+      kilometres: 42.5,
+    };
+    expect((await post('/api/v1/payroll/travel-days', travel)).status).toBe(201);
+    const night = { date: '2025-06-10', supplement: 'night', caseNo: 0, minutes: 60 };
+    const special = { date: '2025-06-10', supplement: 'trenches', caseNo: 0, minutes: 90 };
+    const driven = [{ date: '2025-06-15', role: 'driver-staff', kilometres: 42.5 }];
+    // Without any time that week the person is still sent, so the page can name the days.
+    expect(await week()).toMatchObject({
+      timesheet: 'no-time',
+      supplements: [night, special],
+      travel: driven,
+    });
+    await choose({ payShiftHours: false });
+    expect(await week()).toMatchObject({ supplements: [special], travel: driven });
+  });
 });

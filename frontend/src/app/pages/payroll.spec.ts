@@ -50,6 +50,22 @@ describe('Payroll', () => {
     fixture.destroy();
   });
 
+  it('names a day whose recorded travel is in no line, and still builds the file (BC35)', async () => {
+    const [first, ...others] = REFERENCE_WEEK.workers;
+    if (first === undefined) throw new Error('no worker');
+    await render({
+      ...REFERENCE_WEEK,
+      workers: [
+        { ...first, travel: [{ date: '2026-06-06', role: 'own', kilometres: 12 }] },
+        ...others,
+      ],
+    });
+    const note = root.querySelector('[data-facts-left-out]')?.textContent;
+    expect(note).toContain('so they are not in it');
+    expect(note).toContain('Ana Example');
+    expect(download()?.disabled).toBe(false);
+  });
+
   it('shows a matching reconciliation and builds the file on this device', async () => {
     await render(REFERENCE_WEEK);
     expect(root.textContent).toContain('Mapping version 3 (Example payroll CSV)');

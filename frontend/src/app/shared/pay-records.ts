@@ -65,7 +65,7 @@ export function supplementArticle(one: Supplement): string {
   }
 }
 
-export const supplementPercent = (hours: SupplementHours): number =>
+export const supplementPercent = (hours: Pick<SupplementHours, 'supplement' | 'caseNo'>): number =>
   supplementOf(hours.supplement)?.percents[hours.caseNo] ?? 0;
 
 /** Time as typed: 1:30, 1.5 or 1,5 hours; null when not readable, zero or more than a day. */
