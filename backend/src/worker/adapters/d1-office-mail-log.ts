@@ -10,6 +10,7 @@ import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
+import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-appliance-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
@@ -104,16 +105,19 @@ export class D1OfficeMailLog implements OfficeMailLog {
   }
 
   async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
-    const [mail, due, papers, open, holds, tenders, letters, visits, claims] = await this.db.batch([
-      this.select(week),
-      this.db.prepare(OFFICE_DUE).bind(today),
-      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
-      ...paperworkStatements(this.db, today),
-      this.db.prepare(TENDERS),
-      this.db.prepare(LETTERS),
-      this.visits.openStatement(null),
-      this.claims.openStatement(),
-    ]);
+    const [mail, due, papers, open, holds, tenders, letters, visits, claims, appliances, serviced] =
+      await this.db.batch([
+        this.select(week),
+        this.db.prepare(OFFICE_DUE).bind(today),
+        this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
+        ...paperworkStatements(this.db, today),
+        this.db.prepare(TENDERS),
+        this.db.prepare(LETTERS),
+        this.visits.openStatement(null),
+        this.claims.openStatement(),
+        this.db.prepare(DATED_APPLIANCES),
+        this.db.prepare(DATED_VISITS),
+      ]);
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
       counts: {
@@ -132,6 +136,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
         unlocked: this.claims.unlocked,
         list: () => this.claims.opened((claims?.results ?? []) as StoredRow[]),
       },
+      appliances: toDated(
+        (appliances?.results ?? []) as Parameters<typeof toDated>[0],
+        (serviced?.results ?? []) as Parameters<typeof toDated>[1],
+      ),
     };
   }
 

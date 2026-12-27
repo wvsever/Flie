@@ -340,6 +340,43 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).toBe('nothing-due');
   });
 
+  it('counts maintenance near its last day, without the customer, while it is followed (BC57)', async () => {
+    await choose({ officeMail: true, maintenanceRegister: true });
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    const appliance = async (worksiteId: string, visits: Record<string, unknown>[]) => {
+      const id = crypto.randomUUID();
+      await made('POST', '/maintained-appliances', {
+        id,
+        worksiteId,
+        kind: 'boiler',
+        label: 'Synthetic boiler',
+        fuel: 'solid',
+      });
+      for (const visit of visits)
+        await made('POST', `/maintained-appliances/${id}/visits`, {
+          id: crypto.randomUUID(),
+          kind: 'full-service',
+          reference: 'SYNTH-CERT',
+          ...visit,
+        });
+    };
+    // Unknown days don't count: no visit yet, and a site without a region.
+    await appliance(HARBOUR, []);
+    await appliance(YARD, [{ doneOn: addDays(today, -400) }]);
+    expect(await mail(key(1))).toBe('nothing-due');
+    // The next service passed, and the report on the last one was never noted.
+    await appliance(HARBOUR, [{ doneOn: addDays(today, -400) }]);
+    // Only the report: the next service is almost a year away.
+    await appliance(HARBOUR, [{ doneOn: today }]);
+    const text = await mail(undefined);
+    expect(text).toContain('Maintenance, leak checks and reports for appliances at customers: 3');
+    expect(text).not.toMatch(/Synthetic|SYNTH|Harbour/);
+    await choose({ maintenanceRegister: false });
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
+
   it('counts visits only with the right key and while the choice is on', async () => {
     await choose({ officeMail: true, inspectionVisits: true });
     await visit(addDays(today, 31));

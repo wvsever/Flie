@@ -12,6 +12,7 @@ import {
   paperworkCounts,
   type OfficeCounts,
 } from '../domain/office-mail';
+import { maintenanceDue, type DatedAppliance } from '../domain/maintenance-dates';
 import { letterWaits, tenderDatesDue } from '../domain/office-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
@@ -26,6 +27,9 @@ import { openPaperwork, type PaperworkFound, type PaperworkSources } from './ope
 import { undeclaredSince } from './payment-holds';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
 
+/** As on the Overview (`office-reminder.ts`): a choice, not a legal period. */
+const MAINTENANCE_DAYS = 30;
+
 export type WaitingLetter = Parameters<typeof letterWaits>[0];
 
 export interface OfficeMailOpen {
@@ -39,6 +43,8 @@ export interface OfficeMailOpen {
   readonly visits: OpenVisits;
   /** The open letters of creditors (BC82, ADR 0158); stored encrypted alike. */
   readonly claimLetters: Parameters<typeof undeclaredSince>[0];
+  /** Appliances the company keeps in service, with their visits; none while it does not. */
+  readonly appliances: readonly DatedAppliance[];
 }
 
 /** The log, by the Monday of the week. */
@@ -100,6 +106,12 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
       : 0,
     // Every one counts: its last day is at most some weeks away, or passed.
     declarations: choices.paymentHolds ? (await undeclaredSince(found.claimLetters)).length : 0,
+    maintenance: choices.maintenanceRegister
+      ? found.appliances.reduce(
+          (sum, appliance) => sum + maintenanceDue(appliance, addDays(today, MAINTENANCE_DAYS)),
+          0,
+        )
+      : 0,
   };
   if (officeTotal(counts) === 0) return { run: 'nothing-due' };
   const result = await mailReminders({
