@@ -3053,6 +3053,15 @@ const SITE_SAFETY_RECORD_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   // An inspection dossier for a site and period (BC37, from BC7, ADR 0110): each one is audited.
+  'worksite.inspectionDossiers.list': siteRead(
+    (c) =>
+      inspectionDossier.listInspectionDossiers(
+        { ...c.sites, dossiers: new D1InspectionDossierLog(c.env.DB) },
+        c.actor,
+        id(c),
+      ),
+    (value) => value,
+  ),
   'worksite.inspectionDossier.make': siteMutation((c, b) =>
     inspectionDossier.makeInspectionDossier(
       {

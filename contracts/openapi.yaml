@@ -9656,6 +9656,34 @@ paths:
   /worksites/{id}/inspection-dossiers:
     parameters:
       - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listInspectionDossiers
+      summary: Which inspection dossiers were made for a site (administrators, BC37, ADR 0110).
+      description: >-
+        The last 50, newest first, read back from the audit. Never what a dossier held: it is not stored.
+      responses:
+        '200':
+          description: The dossiers made.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [dossiers]
+                properties:
+                  dossiers:
+                    type: array
+                    items:
+                      type: object
+                      required: [madeAt, inspector, from, to, people, byName]
+                      properties:
+                        madeAt: { type: string, format: date-time }
+                        inspector: { type: string, enum: [social, well-being] }
+                        from: { $ref: '#/components/schemas/LocalDate' }
+                        to: { $ref: '#/components/schemas/LocalDate' }
+                        people: { type: integer }
+                        byName: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
     post:
       operationId: makeInspectionDossier
       summary: Make an inspection dossier for a site and period (administrators, BC37, ADR 0110).

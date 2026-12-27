@@ -422,6 +422,7 @@ export type RouteId =
   | 'worksite.accessNotices.add'
   | 'accessNotice.update'
   | 'accessNotice.remove'
+  | 'worksite.inspectionDossiers.list'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -1093,7 +1094,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   {
     path: '/worksites/:id/inspection-dossiers',
-    methods: { POST: 'worksite.inspectionDossier.make' },
+    methods: {
+      GET: 'worksite.inspectionDossiers.list',
+      POST: 'worksite.inspectionDossier.make',
+    },
   },
   { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
   // The register of equipment inspections, a company choice (BC37, ADR 0111).

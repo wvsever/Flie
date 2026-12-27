@@ -28,6 +28,10 @@ test('an administrator makes a dossier for each kind of inspection', async ({ pa
   await expect(dossier).not.toContainText('Limosa');
   await expectNoAxeViolations(page);
 
+  const earlier = page.getByRole('region', { name: 'Made earlier for this site' });
+  await expect(earlier).toContainText('by Alex Admin');
+  await expect(earlier.getByText('Social inspection', { exact: false }).first()).toBeVisible();
+
   // On paper only the dossier shows.
   await page.evaluate(() => {
     document.body.classList.add('printing-inspection');
@@ -37,6 +41,7 @@ test('an administrator makes a dossier for each kind of inspection', async ({ pa
     dossier.getByRole('heading', { name: 'Well-being at work inspection' }),
   ).toBeVisible();
   await expect(make).toBeHidden();
+  await expect(earlier).toBeHidden();
 });
 
 test('a supervisor has no inspection dossier', async ({ page }) => {
