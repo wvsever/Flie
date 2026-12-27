@@ -160,11 +160,41 @@ describe('ClaimStatementPage (BC25)', () => {
     expect(text('[data-total]')).toContain('€0.00');
     await click('Use 12.5 m: Zinc gutter');
     expect(text('[data-item]')).toContain('To date: 112.5 m · this claim: €531.25');
-    type('Recorded on work orders', 'Downpipe');
+    type('Recorded in Flie', 'Downpipe');
     await settle(fixture);
     // Less than the earlier claims already hold: nothing to propose.
     expect(text('[data-recorded]')).toContain('Not in earlier claims: 0 m.');
     expect(root().querySelector('flie-claim-recorded button')).toBeNull();
+  });
+
+  it('proposes approved hours only for an item in hours, and never by itself', async () => {
+    const hourly = { ...QUOTED, key: 'regie', description: 'Work by the hour', unit: 'hour' };
+    const claimed = { ...GUTTER, itemKey: 'regie', unit: 'hour', quantityThousandths: 10_000 };
+    await load([SECOND, FIRST], [{ claimId: 'c1', lines: [claimed] }], [QUOTED, hourly]);
+    http
+      .expectOne('/api/v1/projects/p1/stop-hours?until=2026-04-01')
+      .flush({ minutes: 2_430, from: '2026-01-05', complete: true });
+    await settle(fixture);
+    expect(text('[data-hours]')).toContain('all workers and all kinds of work together');
+    expect(root().querySelectorAll('flie-claim-recorded select')).toHaveLength(1);
+    expect(root().querySelector('[data-recorded]')).toBeNull();
+    type('Recorded in Flie', 'Approved hours at this project’s sites');
+    await settle(fixture);
+    expect(text('[data-recorded]')).toBe(
+      'Recorded to date: 40.5 h. Not in earlier claims: 30.5 h.',
+    );
+    await click('Use 30.5 h: Work by the hour');
+    expect(text('[data-total]')).toContain('€1,296.25');
+  });
+
+  it('proposes no hours when the job is longer than they were counted for', async () => {
+    await load([SECOND], [], [{ ...QUOTED, unit: 'hour' }]);
+    http
+      .expectOne('/api/v1/projects/p1/stop-hours?until=2026-04-01')
+      .flush({ minutes: 600, from: '2025-04-01', complete: false });
+    await settle(fixture);
+    expect(text('[data-hours]')).toContain('Type the hours yourself');
+    expect(root().querySelector('flie-claim-recorded select')).toBeNull();
   });
 
   it('adds the earlier claim, shows what passes the list and saves the lines with their total', async () => {

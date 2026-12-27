@@ -1645,13 +1645,18 @@ export const pagesFr: PageMessages = {
   'claimStatement.quantity': 'Quantité dans cette déclaration ({unit})',
   'claimStatement.toDate': 'À ce jour : {quantity} · cette déclaration : {amount}',
   'claimStatement.above': 'Au-delà de la quantité présumée : {quantity}',
-  'claimStatement.recorded': 'Enregistré sur les bons de travail',
-  'claimStatement.recordedNone': 'Choisissez un matériau',
+  'claimStatement.recorded': 'Enregistré dans Flie',
+  'claimStatement.recordedNone': 'Choisissez ce qui convient',
   'claimStatement.recordedLeft':
     'Enregistré à ce jour : {total}. Pas dans les déclarations précédentes : {left}.',
   'claimStatement.recordedUse': 'Reprendre {quantity}',
   'claimStatement.recordedHint':
     'Vos équipes ont enregistré des matériaux sur les bons de travail de ce projet. Ce qu’elles ont utilisé n’est pas toujours ce qui a été exécuté : vérifiez une quantité avant de la reprendre.',
+  'claimStatement.hours': 'Heures approuvées sur les chantiers de ce projet',
+  'claimStatement.hoursHint':
+    'Les heures approuvées sont celles de tous les travailleurs et de tous les types de travail, jusqu’au jour où l’autorité a reçu cette déclaration. Ne les utilisez que pour un poste que le marché paie à l’heure, et pour un seul poste.',
+  'claimStatement.hoursTooLong':
+    'Ce chantier dure plus longtemps que ce que Flie compte en une fois ; aucune heure n’est donc proposée. Indiquez les heures vous-même.',
   'claimStatement.recordedCut':
     'Seuls les 500 enregistrements les plus récents comptent ici. Ajoutez vous-même les plus anciens.',
   'claimStatement.others': 'Autres lignes',

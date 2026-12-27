@@ -29,6 +29,7 @@ import {
   lineCents,
   LINES_PER_STATEMENT,
   quantitiesOf,
+  recordedHours,
   recordedMaterials,
   revisionLine,
   statementCents,
@@ -136,8 +137,11 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
                 i18n.t(items().length === 0 ? 'claimStatement.noItems' : 'claimStatement.itemsHint')
               }}
             </p>
-            @if (recorded().length > 0) {
+            @if (hasMaterial()) {
               <p class="small muted">{{ i18n.t('claimStatement.recordedHint') }}</p>
+            }
+            @if (hoursNote(); as note) {
+              <p class="notice small" role="note" data-hours>{{ i18n.t(note) }}</p>
             }
             @if (recordedCut()) {
               <p class="notice small">{{ i18n.t('claimStatement.recordedCut') }}</p>
@@ -361,10 +365,13 @@ export class ClaimStatementPage implements OnInit {
   protected readonly busy = signal(false);
   private readonly quoted = signal<BillableSources['quotationLines']>([]);
   private readonly before = signal<readonly StoredStatement[]>([]);
-  /** Material recorded on the project's work orders up to this claim. */
+  /** Material recorded on the project's work orders, and the approved hours, up to this claim. */
   protected readonly recorded = signal<readonly RecordedMaterial[]>([]);
+  protected readonly hasMaterial = signal(false);
   /** The server lists the newest 500 bookings; with that many, an older one can be missing. */
   protected readonly recordedCut = signal(false);
+  /** What to know about the approved hours; null without an item in hours. */
+  protected readonly hoursNote = signal<MessageKey | null>(null);
   /** The lines as last saved. */
   protected readonly stored = signal<readonly ClaimLine[]>([]);
   protected readonly draft = signal<Draft>({ quantities: {}, others: [], factor: '', base: '' });
@@ -718,12 +725,29 @@ export class ClaimStatementPage implements OnInit {
       this.recorded.set(
         recordedMaterials(billable.materials, claim.receivedOn, this.company.timeZone()),
       );
+      this.hasMaterial.set(this.recorded().length > 0);
       this.recordedCut.set(billable.materials.length >= BOOKINGS_LISTED);
       this.before.set(earlierStatements(claim, claims, statements));
       this.reset(statements.find((each) => each.claimId === claim.id)?.lines ?? []);
       this.claim.set(claim);
+      if (this.items().some(({ unit }) => unit === 'hour')) await this.loadHours(claim.receivedOn);
     } catch (error: unknown) {
       this.say(this.failure(error));
     }
+  }
+
+  /** The statement works without the hours, so a failed read only leaves the proposal out. */
+  private async loadHours(until: string): Promise<void> {
+    const hours = await this.api
+      .get<{ minutes: number; complete: boolean }>(
+        `/projects/${this.id()}/stop-hours?until=${until}`,
+      )
+      .catch(() => null);
+    if (hours === null || hours.minutes === 0) return;
+    this.hoursNote.set(hours.complete ? 'claimStatement.hoursHint' : 'claimStatement.hoursTooLong');
+    this.recorded.update((recorded) => [
+      ...recorded,
+      ...recordedHours(hours, this.i18n.t('claimStatement.hours')),
+    ]);
   }
 }

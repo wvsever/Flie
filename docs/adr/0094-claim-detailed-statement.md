@@ -22,7 +22,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 The lines go with their claim, also in the retention run. The audit names the claim and the number of lines, not amounts or text.
 
-Not built: approved hours as a source for the statement. A proposal from recorded material, a CSV of the statement, price revision and the authority's corrections came later, see the amendments; a project billed both by progress invoice and by claim gets a note since 25 December 2026 ([BC10](../belgian-construction/bc10.md)). The contract documents can ask for another form, and whether an authority wants more references on the e-invoice was not read.
+Approved hours as a source, a proposal from recorded material, a CSV of the statement, price revision and the authority's corrections came later, see the amendments; a project billed both by progress invoice and by claim gets a note since 25 December 2026 ([BC10](../belgian-construction/bc10.md)). The contract documents can ask for another form, and whether an authority wants more references on the e-invoice was not read.
 
 The Dutch and French texts need a native speaker's review.
 
@@ -34,7 +34,7 @@ The Dutch and French texts need a native speaker's review.
 
 ## Amendment, 24 December 2026: a proposal from recorded material
 
-Accepted by the agent within the ticket. An item can show the material crews recorded on the project's work orders in the same unit, up to the day the authority received the claim. A material with the item's own name is chosen at first; otherwise the office chooses. Flie shows the total to date and what the earlier claims do not hold yet, and one button takes that quantity over. The objection above still stands, so nothing is filled in by itself, the page says that material used is not always work carried out, and the choice is not stored. A booking that was taken back does not count, and with 500 bookings or more the page says that older ones are missing. Approved hours stay out, because they hold no quantity.
+Accepted by the agent within the ticket. An item can show the material crews recorded on the project's work orders in the same unit, up to the day the authority received the claim. A material with the item's own name is chosen at first; otherwise the office chooses. Flie shows the total to date and what the earlier claims do not hold yet, and one button takes that quantity over. The objection above still stands, so nothing is filled in by itself, the page says that material used is not always work carried out, and the choice is not stored. A booking that was taken back does not count, and with 500 bookings or more the page says that older ones are missing. Approved hours stayed out, because they hold no quantity of an item; see the amendment of 27 December for an item that is itself in hours.
 
 ## Amendment, 25 December 2026: the statement as a file
 
@@ -56,3 +56,14 @@ The authority may correct the statement. Its record names the works it accepts f
 - **The claim stays.** Its amount, the document and the CSV file are what was handed over.
 - **A correction belongs to the line as claimed.** It goes when that line's text, price or quantity is changed later, and stays when only other lines change.
 - **Not decided by Flie:** whether a correction is right, or what the contractor can do against it.
+
+## Amendment, 27 December 2026: approved hours for an item in hours
+
+Accepted by the agent within the ticket. Evidence: [EV-555cfb80-1ac7-4d79-9ba4-94796c2c6597](../evidence/ev-555cfb80-1ac7-4d79-9ba4-94796c2c6597.md).
+
+Hours are still no quantity of a wall or a gutter. An item the contract pays **by the hour** is different: its quantity is hours, and Flie holds them. Such an item now offers the approved hours at the project's sites beside the recorded material in hours. `GET /projects/{id}/stop-hours` ([ADR 0147](0147-stopped-jobs.md)) takes a last day, here the day the authority received the claim.
+
+- **The office chooses.** Nothing is chosen at first and nothing is filled in by itself. The page says that the total covers all workers and all kinds of work, and fits one item only.
+- **Less the earlier claims,** as with material, so hours approved late come in the next claim.
+- **None for a long job.** The server reads at most 371 days. For a longer job a part of the hours, less all earlier claims, would propose too little, so the page proposes none and says why.
+- **One total without names.** The statement never shows who worked.
