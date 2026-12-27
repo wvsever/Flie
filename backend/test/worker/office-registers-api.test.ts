@@ -1,5 +1,10 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  kindState,
+  PREVENTION_KINDS,
+  type PreventionDocument,
+} from '../../../frontend/src/app/pages/prevention-rules';
 import { localDateIn } from '../../src/domain/dates';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
@@ -538,6 +543,87 @@ describe('company papers and the office year', () => {
     await set(addDays(today, -30), null);
     await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
     expect(await count()).toBe(0);
+  });
+
+  it('counts the prevention documents that end, as their page does (BC37)', async () => {
+    type Line = readonly [PreventionDocument['kind'], number, number | null];
+    const cases: readonly (readonly [number, readonly Line[]])[] = [
+      // Nothing recorded, or only a plan that starts later, is never counted.
+      [0, []],
+      [0, [['action-plan', 10, 375]]],
+      [0, [['external-service', -900, null]]],
+      [0, [['global-plan', -100, 91]]],
+      [1, [['global-plan', -100, 90]]],
+      [1, [['action-plan', -365, 0]]],
+      [1, [['action-plan', -366, -1]]],
+      // The next one follows on, or leaves a gap of a day.
+      [
+        0,
+        [
+          ['action-plan', -335, 30],
+          ['action-plan', 31, 395],
+        ],
+      ],
+      [
+        1,
+        [
+          ['action-plan', -335, 30],
+          ['action-plan', 32, 396],
+        ],
+      ],
+      // One that ended before a longer one did, both past.
+      [
+        1,
+        [
+          ['action-plan', -400, -5],
+          ['action-plan', -300, -20],
+        ],
+      ],
+      // Ended, with the next one still to start.
+      [
+        0,
+        [
+          ['action-plan', -400, -5],
+          ['action-plan', 5, 370],
+        ],
+      ],
+      // Each kind counts once.
+      [
+        2,
+        [
+          ['action-plan', -400, -5],
+          ['external-service', -400, 20],
+          ['global-plan', -9, 900],
+        ],
+      ],
+    ];
+    for (const [expected, lines] of cases) {
+      const documents = lines.map(([kind, from, to]): PreventionDocument => ({
+        id: crypto.randomUUID(),
+        kind,
+        reference: null,
+        organisation: kind === 'external-service' ? 'Service (synthetic)' : null,
+        startsOn: addDays(today, from),
+        endsOn: to === null ? null : addDays(today, to),
+      }));
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM prevention_documents'),
+        ...documents.map((one) =>
+          env.DB.prepare(
+            `INSERT INTO prevention_documents (id, kind, organisation, starts_on, ends_on, created_at)
+             VALUES (?, ?, ?, ?, ?, '2026-01-01T00:00:00Z')`,
+          ).bind(one.id, one.kind, one.organisation, one.startsOn, one.endsOn),
+        ),
+      ]);
+      const said = PREVENTION_KINDS.filter((kind) =>
+        ['ends-soon', 'ended'].includes(kindState(documents, kind, today).state),
+      );
+      expect(said).toHaveLength(expected);
+      const { counts } = await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today);
+      expect(counts.prevention, JSON.stringify(lines)).toBe(expected);
+    }
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ preventionDue: 2 });
   });
 
   it('e-mails nothing while nothing is due', async () => {

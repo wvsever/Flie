@@ -216,3 +216,4 @@
 | [EV-8fd54632-e872-4424-a1cd-5a55cd41f78c](evidence/ev-8fd54632-e872-4424-a1cd-5a55cd41f78c.md#ev-8fd54632-e872-4424-a1cd-5a55cd41f78c) | All prices of a draft quotation by a percentage (BC69) |
 | [EV-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4](evidence/ev-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4.md#ev-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4) | How long a price holds, filled in on sending (BC69) |
 | [EV-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2](evidence/ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2.md#ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2) | Inspection dossiers made earlier (BC37) |
+| [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md#ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069) | A reminder when a prevention document ends (BC37) |

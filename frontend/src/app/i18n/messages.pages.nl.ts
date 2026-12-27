@@ -11163,7 +11163,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden, en preventieplannen of een externe preventiedienst die binnenkort aflopen of voorbij zijn. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -12897,6 +12897,10 @@ export const pagesNl: PageMessages = {
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':
     '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.prevention':
+    '{count} preventieplannen of -diensten lopen binnenkort af of zijn voorbij',
+  'officeReminder.prevention.one':
+    '1 preventieplan, of de externe preventiedienst, loopt binnenkort af of is voorbij',
   'officeReminder.publicAdvances':
     '{count} voorschotten op overheidsopdrachten zijn 30 dagen of langer geleden gevraagd en nog niet ontvangen',
   'officeReminder.publicAdvances.one':

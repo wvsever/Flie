@@ -18,6 +18,8 @@ export interface OfficeCounts {
   readonly inspections: number;
   /** The company's own recognitions that ended, or whose extension must be asked soon. */
   readonly recognitions: number;
+  /** Kinds of prevention document that ended or end within 90 days (BC37). */
+  readonly prevention: number;
   /** Letters still to send about something that happened on a public works contract. */
   readonly publicLetters: number;
   /** Advances on public contracts asked for 30 days ago or more, not received (BC81). */
@@ -98,6 +100,7 @@ const KINDS = [
   'dossier',
   'inspections',
   'recognitions',
+  'prevention',
   'publicLetters',
   'publicAdvances',
   'pumping',
@@ -143,6 +146,7 @@ export const NOTHING_DUE: OfficeCounts = {
   dossier: 0,
   inspections: 0,
   recognitions: 0,
+  prevention: 0,
   publicLetters: 0,
   publicAdvances: 0,
   pumping: 0,
@@ -254,6 +258,7 @@ const WORDS: Readonly<
       dossier: 'Papers of workers and subcontractors that end or have ended',
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
+      prevention: 'Prevention plans, or the external prevention service, that end soon or ended',
       publicLetters: 'Letters still to send on public works',
       publicAdvances: 'Advances on public contracts asked for and not received',
       pumping: 'Yearly returns for pumped groundwater to look at, before 15 March',
@@ -304,6 +309,8 @@ const WORDS: Readonly<
       dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
+      prevention:
+        'Preventieplannen, of de externe preventiedienst, die binnenkort aflopen of voorbij zijn',
       publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
       publicAdvances: 'Gevraagde voorschotten op overheidsopdrachten die nog niet betaald zijn',
       pumping: 'Jaarlijkse aangiften voor opgepompt grondwater om na te kijken, vóór 15 maart',
@@ -356,6 +363,8 @@ const WORDS: Readonly<
       dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
+      prevention:
+        'Plans de prévention, ou service externe de prévention, qui se terminent bientôt ou sont terminés',
       publicLetters: 'Lettres encore à envoyer pour des marchés publics',
       publicAdvances: 'Avances demandées sur des marchés publics et non reçues',
       pumping: 'Déclarations annuelles d’eau souterraine pompée à vérifier, avant le 15 mars',

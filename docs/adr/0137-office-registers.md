@@ -71,6 +71,10 @@ Accepted by the agent. The Overview names what waits after handover; the weekly 
 
 **Counts only**: no customer, project, amount or address. The rules for held amounts and contracts now stand on the server too (`handover-dates.ts`), and a test compares them with the browser's. The statement joins the batch that reads the others, so the nightly run makes no extra call. No migration and no new choice; the text of the choice names what is counted. Evidence: [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](../evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md).
 
+### Amendment, 27 December 2026: prevention documents in the weekly e-mail
+
+Accepted by the agent. The e-mail and the Overview now count the kinds of prevention document that end within 90 days without a next one, or that ended (BC37, [ADR 0084](0084-prevention-documents.md)). **Counts only**, read in the statement that reads the others, so the nightly run makes no extra call. No migration and no new choice. Evidence: [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](../evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md).
+
 ### Amendment, 27 December 2026: starters and toilets in the weekly e-mail
 
 Accepted by the agent. The e-mail now also counts two lines the Overview already shows: dates of the categories agreement for a worker who may be starting out, from 90 days before to 30 days ahead (BC35, [ADR 0077](0077-wage-categories.md)), and sites where the plan of the coming 14 days asks for more toilets or urinals than its first planned day (BC80, [ADR 0149](0149-site-facilities.md)). **Counts only**: no worker, category or site. The nightly run has no browser, so both rules now stand on the server too (`office-dates.ts`), and a test compares them with the browser's. No migration and no new choice; the text of the choice names what is counted. Evidence: [EV-f08cac65-fa19-4f2e-9862-3ad5f9fd1676](../evidence/ev-f08cac65-fa19-4f2e-9862-3ad5f9fd1676.md).

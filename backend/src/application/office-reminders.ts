@@ -78,6 +78,8 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly publicLetters: number;
   /** Advances on public contracts asked for 30 days ago or more, not received (BC81, ADR 0157). */
   readonly publicAdvances: number;
+  /** Kinds of prevention document that ended, or end within 90 days without a next (BC37, ADR 0084). */
+  readonly preventionDue: number;
   /** 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185). */
   readonly inboxUnread: number;
 }
