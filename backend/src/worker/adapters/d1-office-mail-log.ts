@@ -13,6 +13,9 @@ import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
+import type { RecordSealer } from '../../application/sealed-records';
+import { addDays } from '../../domain/timesheets';
+import { PERMIT_SCOPE } from './d1-work-permits';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-appliance-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
@@ -43,7 +46,7 @@ interface Row {
 /**
  * What else the e-mail counts, by the rules the pages show: a dossier document of an active worker
  * or subcontractor that ended or ends within 30 days, 120 for a work permit (`validity` in
- * `dossier-rules.ts`); the latest inspection of each piece of equipment whose next day comes within
+ * `dossier-rules.ts`), where an encrypted permit is counted by `permitsDue`; the latest inspection of each piece of equipment whose next day comes within
  * 30 days or passed, only while the company keeps that register; and a recognition that ended, or a
  * provisional one a month before the last day to ask its extension, three months before it ends
  * (`renewSoon`). The counts about money are the Overview's. ?1 is today, ?2 the day from which
@@ -111,6 +114,10 @@ const HANDED_OVER = `SELECT
   ${INSTALLER_NOTICES_DUE} AS notices,
   ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
 
+/** Permits kept encrypted (ADR 0209): their days are compared once opened. */
+const SEALED_PERMITS = `SELECT p.id, p.sealed FROM sealed_work_permits p
+  JOIN workers w ON w.id = p.worker_id WHERE p.withdrawn = 0 AND w.active = 1 LIMIT 4000`;
+
 /** As many tenders as the Overview reads, latest last day first. */
 const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';
 /** Only what decides whether a letter waits: no vehicle, reference or worker. */
@@ -127,7 +134,28 @@ export class D1OfficeMailLog implements OfficeMailLog {
     private readonly claims = new D1PaymentHoldStore(db, null),
     /** The same for written requests of workers. */
     private readonly requests = workerRequestStore(db, () => Promise.resolve(null)),
+    /** Without one, or where a permit does not open, that permit is not counted. */
+    private readonly sealer: RecordSealer | null = null,
   ) {}
+
+  /** The encrypted permits that ended or end within 120 days. */
+  private async permitsDue(rows: readonly unknown[], today: LocalDate): Promise<number> {
+    const { sealer } = this;
+    if (sealer === null) return 0;
+    const due = await Promise.all(
+      (rows as { id: string; sealed: string }[]).map(async ({ id, sealed }) => {
+        const facts = (await sealer.open(PERMIT_SCOPE, id, sealed)) as
+          { validFrom: LocalDate; validUntil: LocalDate | null } | undefined;
+        return (
+          facts !== undefined &&
+          facts.validFrom <= today &&
+          facts.validUntil !== null &&
+          facts.validUntil <= addDays(today, 120)
+        );
+      }),
+    );
+    return due.filter(Boolean).length;
+  }
 
   private select(week: LocalDate): D1PreparedStatement {
     return this.db
@@ -158,6 +186,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       crew,
       handed,
       requests,
+      permits,
     ] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
@@ -172,17 +201,22 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(CREW).bind(today),
       this.db.prepare(HANDED_OVER).bind(today),
       this.requests.listStatement(),
+      this.db.prepare(SEALED_PERMITS),
     ]);
     const after = handed?.results[0] as
       | { guarantees: number; repairs: number; notices: number; held: string; agreements: string }
       | undefined;
     const planned = crew?.results[0] as { plannedSites: string; starters: string } | undefined;
+    const counts: OfficeCounts = {
+      ...NOTHING_DUE,
+      ...(due?.results[0] as Partial<OfficeCounts> | undefined),
+      ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
+    };
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
       counts: {
-        ...NOTHING_DUE,
-        ...(due?.results[0] as Partial<OfficeCounts> | undefined),
-        ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
+        ...counts,
+        dossier: counts.dossier + (await this.permitsDue(permits?.results ?? [], today)),
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,

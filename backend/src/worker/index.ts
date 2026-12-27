@@ -190,6 +190,7 @@ import {
   setPosting,
   updateDocument,
   type DossierDeps,
+  removeWorkPermit,
 } from '../application/dossier';
 import * as agents from '../application/agents';
 import * as proposals from '../application/agent-proposals';
@@ -274,6 +275,7 @@ import { sendOfficeMail } from '../application/office-mail';
 import * as officeRegisters from '../application/office-registers';
 import { REGISTERS, type RegisterSpec } from '../domain/office-registers';
 import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
+import { sealOlderPermits } from './adapters/d1-work-permits';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
@@ -948,7 +950,7 @@ async function shownRequest(
 
 const proposalDeps = (context: Context): proposals.ProposalDeps => ({
   ...context.sites,
-  proposals: new D1AgentProposalStore(context.env.DB),
+  proposals: new D1AgentProposalStore(context.env.DB, () => recordSealer(context.env)),
 });
 
 /** Body-taking site handlers: parse JSON, run the use case, map the result. */
@@ -1054,6 +1056,10 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'dossierDocument.remove': siteRead(
+    (c) => removeWorkPermit(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.regionalRules.get': siteRead(
     (c) => readRegionalRules(c.sites, c.actor, id(c)),
     (value) => value,
@@ -6534,7 +6540,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     purchases: new D1PurchaseStore(env.DB),
     purchaseInvoices: new D1PurchaseInvoiceStore(env.DB),
     chain: new D1ChainStore(env.DB),
-    dossier: new D1DossierStore(env.DB),
+    dossier: new D1DossierStore(env.DB, () => recordSealer(env)),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
     invoices: new D1InvoiceStore(env.DB),
     taxCodes: new D1TaxCodeStore(env.DB),
@@ -6897,6 +6903,7 @@ export default {
         new D1InspectionVisitStore(env.DB, nightlySealer),
         new D1PaymentHoldStore(env.DB, nightlySealer),
         workerRequestStore(env.DB, () => Promise.resolve(nightlySealer)),
+        nightlySealer,
       ),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
@@ -6905,17 +6912,6 @@ export default {
       limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails - paperMails),
     });
     console.log(JSON.stringify({ level: 'info', message: 'office mail', ...officeMail }));
-    // Lines of the accident log from before they were encrypted (BC37, ADR 0201), one batch a night;
-    // opening the log moves the rest. Nothing moves without the key. The night of the weekly e-mail
-    // has no call to D1 to spare. Counts only.
-    const sealedAccidents =
-      officeMail.run === 'done'
-        ? 0
-        : await new D1AccidentStore(env.DB, () => recordSealer(env)).sealOldLines();
-    if (sealedAccidents > 0)
-      console.log(
-        JSON.stringify({ level: 'info', message: 'accident lines sealed', sealedAccidents }),
-      );
     const kept = await retention.retentionMaintenance(nightlySites, now);
     console.log(
       JSON.stringify({
@@ -6938,5 +6934,19 @@ export default {
         auditEvents: kept.records?.audit?.deleted ?? null,
       }),
     );
+    // Records from before they were encrypted, after retention deleted what may go. A night that
+    // sent the weekly e-mail has no calls to D1 left for it; the next one does it. Lines of the
+    // accident log (ADR 0201) go first, and the work permits (ADR 0209) wait for a night that moved
+    // none, because one night has no calls for both. Counts only.
+    if (officeMail.run === 'done') return;
+    const accidents = await new D1AccidentStore(env.DB, () =>
+      Promise.resolve(nightlySealer),
+    ).sealOldLines();
+    if (accidents > 0) {
+      console.log(JSON.stringify({ level: 'info', message: 'accident lines sealed', accidents }));
+      return;
+    }
+    const sealed = await sealOlderPermits(env.DB, nightlySealer);
+    console.log(JSON.stringify({ level: 'info', message: 'work permits sealed', ...sealed }));
   },
 } satisfies ExportedHandler<Env>;

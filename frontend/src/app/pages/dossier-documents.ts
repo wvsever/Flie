@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { DossierDocument, DossierKind } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { registerErrorKey } from './people-register-page';
 import {
   A1_COUNTRIES,
   ownWords,
@@ -27,6 +28,38 @@ const BADGE: Readonly<Record<Validity, string>> = {
   future: 'draft',
 };
 
+/** Deletes a work permit for good after a second press (ADR 0209). */
+@Component({
+  selector: 'flie-remove-permit',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <button
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="busy()"
+      [attr.aria-label]="
+        i18n.t(asked() ? 'officeRecords.removeSure' : 'officeRecords.removeOne', {
+          what: i18n.t('dossier.kind.work-permit'),
+        })
+      "
+      (click)="press()"
+    >
+      {{ i18n.t(asked() ? 'officeRecords.sure' : 'officeRecords.remove') }}
+    </button>
+  `,
+})
+export class RemovePermit {
+  protected readonly i18n = inject(I18n);
+  readonly busy = input(false);
+  readonly confirmed = output();
+  protected readonly asked = signal(false);
+
+  protected press(): void {
+    if (this.asked()) this.confirmed.emit();
+    this.asked.update((asked) => !asked);
+  }
+}
+
 /**
  * The documents of one worker or one employer in the dossier (BC4, ADR 0031): each with how it
  * stands today, a form to correct or withdraw it, and a form to add one. References and dates
@@ -34,6 +67,7 @@ const BADGE: Readonly<Record<Validity, string>> = {
  */
 @Component({
   selector: 'flie-dossier-documents',
+  imports: [RemovePermit],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -136,11 +170,27 @@ const BADGE: Readonly<Record<Validity, string>> = {
               >
                 {{ i18n.t('dossier.withdraw') }}
               </button>
+              @if (document.kind === 'work-permit') {
+                <flie-remove-permit [busy]="busy()" (confirmed)="remove(document.id)" />
+              }
             </div>
           }
         </li>
       } @empty {
-        <li class="row small muted">{{ i18n.t('dossier.none') }}</li>
+        @if (unreadable().length === 0) {
+          <li class="row small muted">{{ i18n.t('dossier.none') }}</li>
+        }
+      }
+      @for (id of unreadable(); track id) {
+        <li class="row" data-unreadable>
+          <div class="row-main">
+            <span class="row-title">{{ i18n.t('dossier.kind.work-permit') }}</span>
+            <span class="notice notice-error small">{{ i18n.t('dossier.unreadable') }}</span>
+          </div>
+          <div class="row-actions">
+            <flie-remove-permit [busy]="busy()" (confirmed)="remove(id)" />
+          </div>
+        </li>
       }
     </ul>
     <details>
@@ -232,6 +282,8 @@ export class DossierDocuments {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly documents = input.required<readonly DossierDocument[]>();
+  /** Work permits the installation's key does not open (ADR 0209): only removing them works. */
+  readonly unreadable = input<readonly string[]>([]);
   readonly kinds = input.required<readonly DossierKind[]>();
   /** Whose documents: exactly one of the two. */
   readonly workerId = input<string | null>(null);
@@ -372,6 +424,11 @@ export class DossierDocuments {
     );
   }
 
+  /** Deletes a work permit for good (ADR 0209); any other document is only withdrawn. */
+  protected async remove(id: string): Promise<void> {
+    await this.send(() => this.api.send('DELETE', `/dossier-documents/${id}`));
+  }
+
   protected async add(event: Event): Promise<void> {
     event.preventDefault();
     const kind = this.kind();
@@ -426,7 +483,7 @@ export class DossierDocuments {
         ? this.i18n.t(`dossier.refused.${key}` as MessageKey)
         : field !== null
           ? this.i18n.t('dossier.refused.field')
-          : this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),
+          : this.i18n.t(registerErrorKey(error)),
     );
   }
 }

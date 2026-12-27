@@ -315,6 +315,12 @@ describe('accident and first-aid log', () => {
       await night();
       expect(await rows('accident_log')).toEqual([]);
       expect(await rows('accident_records')).toHaveLength(1);
+      // The previous Worker, after a rollback, erases a worker without knowing the sealed lines.
+      await env.DB.prepare('UPDATE workers SET erased_at = ?1 WHERE id = ?2')
+        .bind(`${today}T00:00:00.000Z`, workerId)
+        .run();
+      await night();
+      expect(await rows('accident_records')).toEqual([]);
     });
 
     it('stores and reads nothing without the key, and still removes', async () => {

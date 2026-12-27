@@ -1,6 +1,7 @@
 import type { AccidentStore } from '../../application/accident-log';
 import { MissingRecordKey, openRecord, type RecordSealer } from '../../application/sealed-records';
 import { ACCIDENTS_MAX, type Accident } from '../../domain/accident-log';
+import { sealChecked } from './d1-work-permits';
 
 /** What the sealed text is bound to, beside the line's id. */
 export const ACCIDENT_SCOPE = 'accident_records.sealed';
@@ -88,26 +89,33 @@ export class D1AccidentStore implements AccidentStore {
   /**
    * Moves lines from before the encryption into the sealed table; how many it moved. A line leaves
    * the old table only in the batch that wrote it, and only as it was read, so a failure or a
-   * change in between loses nothing. Without a key nothing moves.
+   * change in between loses nothing. Without a key nothing moves. The same call to D1 clears what
+   * the previous Worker, after a rollback, left of a worker it erased: it does not know this table.
    */
   async sealOldLines(): Promise<number> {
-    const { results } = await this.db
-      .prepare(
+    const [found] = await this.db.batch<{
+      id: string;
+      version: number;
+      updated_at: string;
+      happened_on: string;
+      facts: string;
+    }>([
+      this.db.prepare(
         `SELECT id, version, updated_at, happened_on, ${UNSEALED_FACTS} AS facts
          FROM accident_log ORDER BY id LIMIT ${String(MOVED_AT_ONCE)}`,
-      )
-      .all<{
-        id: string;
-        version: number;
-        updated_at: string;
-        happened_on: string;
-        facts: string;
-      }>();
+      ),
+      this.db.prepare(
+        `DELETE FROM accident_records WHERE worker_id IN (
+           SELECT id FROM workers WHERE erased_at IS NOT NULL)`,
+      ),
+    ]);
+    const results = found?.results ?? [];
     const sealer = results.length === 0 ? null : await this.key();
     if (sealer === null) return 0;
     const moves = await Promise.all(
       results.map(async (row) => {
-        const sealed = await sealer.seal(ACCIDENT_SCOPE, row.id, JSON.parse(row.facts));
+        const facts = JSON.parse(row.facts) as object;
+        const sealed = await sealChecked(sealer, ACCIDENT_SCOPE, row.id, facts);
         return [
           this.db
             .prepare(

@@ -1,5 +1,6 @@
 import type { AgentStore, NewAgent, StoredAgent } from '../../application/agent-ports';
 import { CLEAR_PROPOSAL } from './d1-agent-proposal-store';
+import { CLEAR_SEALED_PROPOSALS } from './d1-work-permits';
 
 interface Row {
   id: string;
@@ -214,6 +215,7 @@ export class D1AgentStore implements AgentStore {
            WHERE agent_id = ? AND state = 'waiting'`,
         )
         .bind(now, actorId, id),
+      this.db.prepare(CLEAR_SEALED_PROPOSALS),
       // The tokens of a connected assistant (ADR 0076). ';' is the character after ':'.
       this.db
         .prepare(

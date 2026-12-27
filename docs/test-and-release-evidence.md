@@ -223,3 +223,4 @@
 | [EV-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43](evidence/ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43.md#ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43) | Supplements and travel in the payroll file (BC35) |
 | [EV-7a941836-841e-4110-bb6c-f78824215fba](evidence/ev-7a941836-841e-4110-bb6c-f78824215fba.md#ev-7a941836-841e-4110-bb6c-f78824215fba) | Cost of all projects (BC10) |
 | [EV-555cfb80-1ac7-4d79-9ba4-94796c2c6597](evidence/ev-555cfb80-1ac7-4d79-9ba4-94796c2c6597.md#ev-555cfb80-1ac7-4d79-9ba4-94796c2c6597) | Approved hours in a claim's statement (BC25) |
+| [EV-f9d96416-82f4-4953-8708-d45a0215d8e7](evidence/ev-f9d96416-82f4-4953-8708-d45a0215d8e7.md#ev-f9d96416-82f4-4953-8708-d45a0215d8e7) | Encrypted work permits (BC4, BC36) |
