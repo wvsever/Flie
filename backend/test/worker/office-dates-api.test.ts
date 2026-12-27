@@ -9,6 +9,14 @@ import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import { D1PaymentHoldStore } from '../../src/worker/adapters/d1-payment-hold-store';
 import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import { webRandom } from '../../src/worker/tokens';
+import {
+  DEVICES,
+  isDue,
+  noticeGroups,
+  type InstallerNotices,
+} from '../../../frontend/src/app/pages/installer-notices-rules';
+import { INSTALLER_NOTICES_DUE } from '../../src/worker/adapters/installer-notices-due';
+import { workerRequestStore } from '../../src/worker/adapters/d1-sealed-record-store';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // ADR 0171, amendment: hazardous products and trainings (BC49) on the Overview and in the weekly
@@ -280,6 +288,7 @@ describe('the weekly office e-mail', () => {
         env.DB,
         new D1InspectionVisitStore(env.DB, sealer),
         new D1PaymentHoldStore(env.DB, sealer),
+        workerRequestStore(env.DB, () => Promise.resolve(sealer)),
       ),
       mail: {
         provider: 'mock',
@@ -488,6 +497,126 @@ describe('the weekly office e-mail', () => {
     });
     await choose({ afterSales: false, maintenanceRegister: false });
     expect(await mail(undefined)).toContain('1 office dates to look at');
+  });
+
+  it('counts installed devices to notify as the Overview does (BC56)', async () => {
+    const order = async (site: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await made('POST', `/worksites/${site}/work-orders`, {
+        id,
+        title: 'Solar roof (demo)',
+        plannedOn: today,
+      });
+      return id;
+    };
+    const orders: Readonly<Record<string, string>> = {
+      [HARBOUR]: await order(HARBOUR),
+      [YARD]: await order(YARD),
+    };
+    const days = [null, '2026-06-30', '2026-09-30', '2026-10-01', '2026-10-31', '2026-11-30'];
+    const at = new Date().toISOString();
+    const states = [
+      [null, 0],
+      ['2026-12-01', 0],
+      ['2026-12-01', 1],
+    ] as const;
+    // Every kind of device, day and state on the first site, and nothing told on the second.
+    await env.DB.batch(
+      [HARBOUR, YARD].flatMap((site) =>
+        DEVICES.flatMap((device) =>
+          days.flatMap((day) =>
+            (site === HARBOUR ? states : states.slice(0, 1)).map(([sentOn, changed]) =>
+              env.DB.prepare(
+                `INSERT INTO installed_devices (id, work_order_id, device, installed_on, sent_on,
+                   changed_after_sent, version, updated_by, created_at, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1, ?7, ?8, ?8)`,
+              ).bind(
+                crypto.randomUUID(),
+                orders[site],
+                device,
+                day,
+                sentOn,
+                changed,
+                DEMO.admin,
+                at,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await choose({ officeMail: true, installerNotices: true });
+    const place = (region: string | null, country: string) =>
+      env.DB.prepare('UPDATE worksites SET region = ?, country = ? WHERE id = ?')
+        .bind(region, country, HARBOUR)
+        .run();
+    const seen = new Set<number>();
+    for (const [region, country] of [
+      ['flanders', 'BE'],
+      ['brussels', 'BE'],
+      ['wallonia', 'BE'],
+      [null, 'BE'],
+      ['flanders', 'NL'],
+    ] as const) {
+      await place(region, country);
+      const { devices } = await json<InstallerNotices>(
+        await call('/api/v1/installer-notices', { cookie: admin }),
+      );
+      expect(devices).toHaveLength(DEVICES.length * days.length * 4);
+      for (const day of ['2026-10-01', '2026-11-30', '2026-12-31', '2027-01-01']) {
+        const shown = noticeGroups(devices, day)
+          .filter(isDue)
+          .reduce((sum, group) => sum + group.open, 0);
+        const row = await env.DB.prepare(`SELECT ${INSTALLER_NOTICES_DUE} AS due`)
+          .bind(day)
+          .first<{ due: number }>();
+        expect(row?.due, `${String(region)} ${country} ${day}`).toBe(shown);
+        seen.add(shown);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(3);
+    await place('brussels', 'BE');
+    const text = await mail(undefined);
+    expect(text).toContain('Installed devices to notify to the grid operator or energy agency: ');
+    expect(text).not.toMatch(/Solar roof|Harbour/);
+    await choose({ installerNotices: false });
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
+  it('counts written requests still to answer with the right key, never who asked (BC91)', async () => {
+    await choose({ officeMail: true, workerRequests: true, sickPayList: true });
+    const request = (over: Record<string, unknown> = {}) =>
+      made('POST', '/worker-requests', {
+        id: crypto.randomUUID(),
+        workerId: workers[0],
+        kind: 'time-credit',
+        madeOn: addDays(today, -10),
+        size: null,
+        answeredOn: null,
+        ...over,
+      });
+    await request();
+    await request({ kind: 'predictable-work' });
+    await request({ madeOn: addDays(today, -40), answeredOn: today });
+    await request({ kind: 'dismissal-reasons', alreadyGiven: true });
+    // Health data stays on the Overview: a certificate to send is not counted here.
+    await made('POST', '/sick-pay-claims', {
+      id: crypto.randomUUID(),
+      workerId: workers[1],
+      firstDay: addDays(today, -5),
+      kind: 'certificate',
+      sentOn: null,
+      confirmedOn: null,
+      outcome: null,
+      outcomeOn: null,
+    });
+    const text = await mail(key(1));
+    expect(text).toContain('Written requests from workers still to answer: 2');
+    expect(text).toContain('2 office dates to look at');
+    expect(await mail(undefined)).toBe('nothing-due');
+    expect(await mail(key(2))).toBe('nothing-due');
+    await choose({ workerRequests: false });
+    expect(await mail(key(1))).toBe('nothing-due');
   });
 
   it('counts visits only with the right key and while the choice is on', async () => {

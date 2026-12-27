@@ -16,6 +16,7 @@ import type { Row as StoredRow } from './d1-records';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-appliance-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
+import { workerRequestStore, type SealedRow } from './d1-sealed-record-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
   CLAIMS_DUE,
@@ -25,6 +26,7 @@ import {
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
+import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
@@ -92,7 +94,8 @@ const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
 /**
  * Work that was handed over, by the days the Overview uses: contract guarantees and warranties that
  * end within 60 days, and open repairs whose next step was due. Money held back and maintenance
- * contracts come as dates and amounts, because their rules are worked out in code.
+ * contracts come as dates and amounts, because their rules are worked out in code. With them the
+ * installed devices nobody told the operator or agency about.
  */
 const HANDED_OVER = `SELECT
   (SELECT count(*) FROM project_acceptances
@@ -101,6 +104,7 @@ const HANDED_OVER = `SELECT
    WHERE ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days')) AS guarantees,
   (SELECT count(*) FROM after_sales_files WHERE closed_on IS NULL
      AND state NOT IN ('done', 'refused') AND next_by < ?1) AS repairs,
+  ${INSTALLER_NOTICES_DUE} AS notices,
   ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
 
 /** As many tenders as the Overview reads, latest last day first. */
@@ -117,6 +121,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
     private readonly visits = new D1InspectionVisitStore(db, null),
     /** The same for letters by which a creditor claims what the company owes. */
     private readonly claims = new D1PaymentHoldStore(db, null),
+    /** The same for written requests of workers. */
+    private readonly requests = workerRequestStore(db, () => Promise.resolve(null)),
   ) {}
 
   private select(week: LocalDate): D1PreparedStatement {
@@ -147,6 +153,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       serviced,
       crew,
       handed,
+      requests,
     ] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
@@ -160,9 +167,11 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(DATED_VISITS),
       this.db.prepare(CREW).bind(today),
       this.db.prepare(HANDED_OVER).bind(today),
+      this.requests.listStatement(),
     ]);
     const after = handed?.results[0] as
-      { guarantees: number; repairs: number; held: string; agreements: string } | undefined;
+      | { guarantees: number; repairs: number; notices: number; held: string; agreements: string }
+      | undefined;
     const planned = crew?.results[0] as { plannedSites: string; starters: string } | undefined;
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
@@ -172,6 +181,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
         ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
+        notices: after?.notices ?? 0,
       },
       paperwork: readPaperwork(open, holds),
       tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),
@@ -184,6 +194,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
         unlocked: this.claims.unlocked,
         list: () => this.claims.opened((claims?.results ?? []) as StoredRow[]),
       },
+      requests: () => this.requests.opened((requests?.results ?? []) as SealedRow[]),
       appliances: toDated(
         (appliances?.results ?? []) as Parameters<typeof toDated>[0],
         (serviced?.results ?? []) as Parameters<typeof toDated>[1],

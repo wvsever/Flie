@@ -51,6 +51,15 @@ Accepted by the agent. An administrator can add the paper to its line: a PDF or 
 
 Accepted by the agent. Flie's four lines had no day, so nothing reminded the office of them. **The company may now choose a day per line**, with the first year it counts for; from then on the line counts as the company's own lines do: from 30 days before, on the page, the Overview and in the weekly e-mail, until it is ticked. **Flie proposes no day** and still does not say which lines the company owes. Another list described in the same register (migration 0295, `office_line_days`), at most one day per line. Removing the day leaves the line. No extra database call at night.
 
+### Amendment, 27 December 2026: installer notices and written requests in the weekly e-mail
+
+Accepted by the agent. Two more lines of the Overview are counted, each only while the company has its choice on:
+
+- installed devices nobody told the grid operator or energy agency about, on a list the Overview names (BC56, [ADR 0122](0122-installer-notices.md)): in Brussels at once, in Flanders once the month or quarter is over. The e-mail counts devices; the Overview shows them per list;
+- written requests of workers still to answer (BC91, [ADR 0156](0156-worker-requests.md)). They are stored encrypted, so without the installation's key none is counted.
+
+**Counts only**: no worker, customer, kind of request or address. **Certificates of sick workers are left out on purpose** (BC50, [ADR 0141](0141-sick-pay-list.md)): that someone was ill is health data, and in a small company even a number in a mailbox can point to a person. The Overview keeps showing them, and the text of the choice says so. No migration and no new choice, and the nightly run makes no extra call. Evidence: [EV-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0](../evidence/ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0.md).
+
 ### Amendment, 27 December 2026: work handed over in the weekly e-mail
 
 Accepted by the agent. The Overview names what waits after handover; the weekly e-mail now counts it too, by the same days:
