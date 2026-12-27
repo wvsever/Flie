@@ -29,6 +29,16 @@ const COLUMNS = {
 /** Visits listed per contract, the latest ones. */
 const VISITS_SHOWN = 12;
 
+/** Contracts that run, with only what decides which day is near; never a customer or site. */
+export const DATED_CONTRACTS = `(SELECT json_group_array(json_object(
+    'customerKind', c.customer_kind, 'startsOn', c.starts_on, 'endsOn', c.ends_on,
+    'renewalMonths', c.renewal_months, 'objectBy', c.object_by, 'remindedOn', c.reminded_on,
+    'endedOn', c.ended_on, 'visitMonths', c.visit_months,
+    'lastVisitOn', (SELECT max(h.shift_date) FROM contract_visits v
+      JOIN shifts h ON h.id = v.shift_id WHERE v.contract_id = c.id)))
+  FROM maintenance_contracts c
+  WHERE c.ended_on IS NULL AND (c.renewal_months IS NOT NULL OR c.visit_months IS NOT NULL))`;
+
 /** Maintenance contracts (BC76, ADR 0132). */
 export class D1MaintenanceContractStore
   extends D1Records<ContractFields>

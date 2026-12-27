@@ -168,6 +168,16 @@ describe('Vehicles', () => {
     expect(root.textContent).toContain('Emissions saved.');
   });
 
+  it('names the Walloon parking disc for a lorry only (ADR 0021)', async () => {
+    await render([VAN]);
+    const disc = () => root.querySelector('[data-parking-disc]')?.textContent;
+    expect(disc()).toBeUndefined();
+    type('#category-v1', 'n3');
+    await settle(fixture);
+    expect(disc()).toContain('from 1 June 2027');
+    expect(disc()).toContain('no lawyer checked it');
+  });
+
   // BC45, ADR 0049: the papers' end dates, typed; never a copy.
   it('shows when the inspection certificate ended, and records an authorisation', async () => {
     await render(

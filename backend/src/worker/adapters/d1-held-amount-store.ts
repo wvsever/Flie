@@ -26,6 +26,27 @@ const toRelease = (row: Row): HeldRelease => ({
   releasedOn: row['released_on'] as string | null,
 });
 
+/**
+ * The acceptance days that count for amount `h`: those of a public contract win over the ones typed
+ * for the project, and those over the latest quotation marked as falling under the Breyne Act.
+ */
+const acceptedOn = (column: 'provisional_on' | 'final_on'): string => `COALESCE(
+  (SELECT c.${column} FROM public_contracts c WHERE c.project_id = h.project_id),
+  (SELECT a.${column} FROM project_acceptances a WHERE a.project_id = h.project_id),
+  (SELECT k.${column} FROM quotation_contract_checks k JOIN quotations q ON q.id = k.quotation_id
+   WHERE q.project_id = h.project_id AND k.breyne = 'yes'
+   ORDER BY k.updated_at DESC, q.id LIMIT 1))`;
+
+/** What is still held, with only what decides whether it needs a look; never a party or project. */
+export const DATED_HELD = `(SELECT json_group_array(json_object('rule', h.rule,
+    'amountCents', h.amount_cents, 'endsOn', h.ends_on,
+    'provisionalOn', ${acceptedOn('provisional_on')}, 'finalOn', ${acceptedOn('final_on')},
+    'releases', (SELECT json_group_array(json_object('part', r.part, 'amountCents', r.amount_cents,
+      'askedOn', r.asked_on, 'releasedOn', r.released_on))
+      FROM held_releases r WHERE r.held_id = h.id)))
+  FROM held_amounts h WHERE h.amount_cents > COALESCE((SELECT SUM(b.amount_cents)
+    FROM held_releases b WHERE b.held_id = h.id AND b.released_on IS NOT NULL), 0))`;
+
 /** Money held back and guarantees, with the requests to release them (BC68, ADR 0131). */
 export class D1HeldAmountStore extends D1Records<HeldFields> implements HeldAmountStore {
   constructor(db: D1Database, newId?: () => string) {
@@ -33,21 +54,13 @@ export class D1HeldAmountStore extends D1Records<HeldFields> implements HeldAmou
   }
 
   async list(): Promise<HeldView[]> {
-    // The days of a public contract win over the ones typed for the project, and those over the
-    // latest quotation marked as falling under the Breyne Act.
-    const breyne = (column: string): string =>
-      `(SELECT k.${column} FROM quotation_contract_checks k JOIN quotations q
-          ON q.id = k.quotation_id WHERE q.project_id = h.project_id AND k.breyne = 'yes'
-        ORDER BY k.updated_at DESC, q.id LIMIT 1)`;
     const [amounts, releases] = await this.db.batch<Row>([
       this.db.prepare(
         `SELECT h.*, p.label AS project_label,
-           COALESCE(c.provisional_on, a.provisional_on, ${breyne('provisional_on')}) AS provisional_on,
-           COALESCE(c.final_on, a.final_on, ${breyne('final_on')}) AS final_on,
+           ${acceptedOn('provisional_on')} AS provisional_on,
+           ${acceptedOn('final_on')} AS final_on,
            COALESCE(i.number, s.number) AS invoice_number
          FROM held_amounts h JOIN projects p ON p.id = h.project_id
-         LEFT JOIN project_acceptances a ON a.project_id = h.project_id
-         LEFT JOIN public_contracts c ON c.project_id = h.project_id
          LEFT JOIN invoices i ON i.id = h.invoice_id
          LEFT JOIN supplier_invoices s ON s.id = h.supplier_invoice_id
          ORDER BY p.label, h.party, h.id LIMIT ${String(HELD_MAX)}`,
