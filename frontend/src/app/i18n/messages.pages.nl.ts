@@ -2447,6 +2447,13 @@ export const pagesNl: PageMessages = {
     'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
   'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
   'publicChain.together.over': 'Dat is boven de grens.',
+  'publicChain.exemption': 'Een afwijking vragen',
+  'publicChain.exemption.class':
+    'Zonder de nodige klasse kan een afwijking maar in drie gevallen: er is te weinig concurrentie (altijd zo als minder dan zes ondernemingen de nodige erkenning hebben), een ambachtelijk bedrijf moet erfgoed in stand houden of herstellen, of geen enkele aannemer met de juiste erkenning diende een regelmatige offerte in, door onaanvaardbare prijzen of inbreuken op de regels voor normale mededinging.',
+  'publicChain.exemption.total':
+    'Ga je boven de grens voor werken tegelijk, dan kan een afwijking als het deze opdracht is die je erboven brengt.',
+  'publicChain.exemption.how':
+    'Voeg de aanvraag bij je offerte; later kan niet meer. De overheid geeft ze door aan de erkenningscommissie, die advies geeft. Daarna beslist een minister of regering, of de provinciegouverneur voor werken van een provincie, gemeente, polder of gelijkaardige instelling die voor minder dan 25% gesubsidieerd zijn. Een lezing door AI van de wet van 20 maart 1991, art. 21, en het koninklijk besluit van 26 september 1991, art. 17; geen jurist keek ze na.',
   'publicChain.together.note':
     'De grens geldt voor al uw werken in uitvoering bij de gunning, openbare en private, ook in het buitenland. Flie weet niet hoe ver elk project staat, dus dit is een ruwe som (koninklijk besluit van 26 september 1991, art. 3, § 3).',
   'publicChain.tooDeep':
@@ -11962,6 +11969,7 @@ export const pagesNl: PageMessages = {
   'costList.invoiced': 'Gefactureerd aan de klant, min creditnota’s',
   'costList.unlinked': 'Leveranciersfacturen zonder project, die hier dus ontbreken: {count}.',
   'costList.openInvoices': 'Open de leveranciersfacturen',
+  'costList.download': 'Downloaden als rekenbladbestand (CSV)',
   'costList.none': 'Er is geen actief project.',
   'costs.title': 'Raming en kosten',
   'costs.back': 'Terug naar de werven',

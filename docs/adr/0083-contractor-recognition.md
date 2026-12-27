@@ -49,6 +49,17 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 - **The sum** adds the recorded contract values of the company's active projects and says how many it counted and how many have no value. Above the limit it says so; it does not block.
 - **A rough sum, and the page says it.** Flie does not know how much of each project is still to be carried out, works outside Flie, or the company's share in a temporary partnership. An active project can also be one that is not yet awarded.
 - **Not shown** without a class for the category, for a contract ordered before 1 June 2024, or below the recognition threshold.
-- **The exemption** an authority can ask for when the limit is exceeded (the decree's derogation procedure) is not explained on the page.
+- **The exemption** an authority can ask for when the limit is exceeded (the decree's derogation procedure) is not explained on the page (built since: see the amendment of 27 December 2026).
 
 Still not built: temporary partnerships and equivalence without a recognition. The weekly office e-mail has counted recognitions that end since [ADR 0137](0137-office-registers.md).
+
+## Amendment, 27 December 2026: asking for an exemption
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Text on the page only: no migration, nothing stored or sent.
+
+- **When it shows.** Only when no recorded recognition covers the class needed, or when the sum of works is above the limit; each names its own cases. It stays folded.
+- **The cases** are those of art. 17 of the royal decree of 26 September 1991: too little competition, always so below six recognised companies; craft restoration of heritage; no regular tender by a sufficiently recognised contractor; and a contract that takes the contractor above the limit for works at the same time.
+- **The request goes with the tender** (art. 17, last paragraphs), and who decides follows art. 21 of the Act of 20 March 1991. The page says so because it is too late once the tender is in.
+- **Not on the page:** the separate rule for Proximus. An AI reading of the saved texts; no lawyer checked it.
+
+Evidence: [EV-c81c234b-36e0-4e63-a65a-a1a697a1d120](../evidence/ev-c81c234b-36e0-4e63-a65a-a1a697a1d120.md).

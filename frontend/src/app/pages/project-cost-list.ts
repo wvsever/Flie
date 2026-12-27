@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { downloadText } from '../shared/download';
 import { formatEuro } from '../shared/expense-receipts';
 import { PageRun, RunMessage } from '../shared/page-run';
+import { localToday } from '../shared/today';
+import { csvField } from '../shared/trip-csv';
 
 interface ProjectRow {
   readonly projectId: string;
@@ -24,6 +28,36 @@ export interface ProjectCostList {
 /** How far a project's recorded cost is above its estimate; 0 when it isn't or none is known. */
 export const overBy = ({ estimatedCents, recordedCents }: ProjectRow): number =>
   estimatedCents === null ? 0 : Math.max(0, recordedCents - estimatedCents);
+
+const COLUMNS = [
+  'project',
+  'acceptedExclVat',
+  'invoicedExclVat',
+  'estimatedExclVatWithoutLabour',
+  'linesWithoutCostPrice',
+  'recordedCost',
+  'aboveEstimate',
+  'currency',
+  'projectId',
+];
+/**
+ * The list as a CSV file. An unknown estimate stays empty, never 0. Amounts are written as numbers,
+ * because credit notes can make one negative and a text with a minus would be read as a formula.
+ */
+export function projectCostCsv(rows: readonly ProjectRow[]): string {
+  const lines = rows.map((row) => [
+    row.projectLabel,
+    row.quotedCents / 100,
+    row.invoicedCents / 100,
+    row.estimatedCents === null ? '' : row.estimatedCents / 100,
+    row.withoutCost,
+    row.recordedCents / 100,
+    row.estimatedCents === null ? '' : overBy(row) / 100,
+    'EUR',
+    row.projectId,
+  ]);
+  return [COLUMNS, ...lines].map((line) => `${line.map(csvField).join(',')}\r\n`).join('');
+}
 
 /**
  * All active projects beside each other (BC10, ADR 0191), for administrators: the accepted price
@@ -63,6 +97,11 @@ export const overBy = ({ estimatedCents, recordedCents }: ProjectRow): number =>
               i18n.t('costList.openInvoices')
             }}</a>
           </p>
+        }
+        @if (rows().length > 0) {
+          <button type="button" class="btn btn-secondary" (click)="download()">
+            {{ i18n.t('costList.download') }}
+          </button>
         }
         @for (row of rows(); track row.projectId) {
           <section class="card" [attr.aria-labelledby]="'cost-' + row.projectId">
@@ -104,6 +143,7 @@ export const overBy = ({ estimatedCents, recordedCents }: ProjectRow): number =>
 export default class ProjectCostListPage {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly page = signal<ProjectCostList | null>(null);
   protected readonly over = overBy;
@@ -118,6 +158,11 @@ export default class ProjectCostListPage {
 
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
+  }
+
+  protected download(): void {
+    const today = localToday(this.company.timeZone());
+    downloadText(`flie-project-costs-${today}.csv`, 'text/csv', projectCostCsv(this.rows()));
   }
 
   private async load(): Promise<void> {

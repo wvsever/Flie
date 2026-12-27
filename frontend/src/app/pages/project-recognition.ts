@@ -100,6 +100,18 @@ import {
             <span class="muted">{{ i18n.t('publicChain.together.note') }}</span>
           </p>
         }
+        @if (tooLow() || together()?.over) {
+          <details data-exemption>
+            <summary>{{ i18n.t('publicChain.exemption') }}</summary>
+            @if (tooLow()) {
+              <p>{{ i18n.t('publicChain.exemption.class') }}</p>
+            }
+            @if (together()?.over) {
+              <p>{{ i18n.t('publicChain.exemption.total') }}</p>
+            }
+            <p>{{ i18n.t('publicChain.exemption.how') }}</p>
+          </details>
+        }
         @if (lines().length > 0) {
           <ul>
             @for (line of lines(); track line.party.id) {
@@ -215,6 +227,9 @@ export class ProjectRecognition {
       },
     };
   });
+
+  /** No recognition, or one of too low a class: an exemption is then possible in few cases. */
+  protected readonly tooLow = computed(() => this.advice().kind === 'not-covered');
 
   protected readonly classLine = computed((): string => {
     const advice = this.advice();

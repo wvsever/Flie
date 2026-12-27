@@ -133,8 +133,13 @@ describe('ProjectRecognition (BC31)', () => {
       'Class 3 or higher needed in D for €400,000.00; recorded: class 2. That is not enough.',
     );
     expect(tidy(root())).toContain('No subcontractors in this project’s chain');
+    const exemption = (): string => tidy(root().querySelector('[data-exemption]'));
+    expect(exemption()).toContain('fewer than six companies');
+    expect(exemption()).toContain('Add the request to your tender');
+    expect(exemption()).not.toContain('takes you over');
     fixture.componentRef.setInput('contract', { ...CONTRACT, category: null });
     await settle(fixture);
+    expect(exemption()).toBe('');
     expect(tidy(root())).toContain('Choose the category from the contract documents');
   });
 
@@ -155,6 +160,20 @@ describe('ProjectRecognition (BC31)', () => {
     fixture.componentRef.setInput('contract', { ...CONTRACT, category: 'S1' });
     await settle(fixture);
     expect(root().querySelector('[data-together]')).toBeNull();
+  });
+
+  it('explains an exemption only when the class or the limit is a problem', async () => {
+    const over = { ...PROJECT, id: 'p2', contractValueExclVatCents: 900_000_000 };
+    await show({ ...CONTRACT, category: 'D' }, [own('D', 3)], [], [PROJECT, over]);
+    const exemption = (): string => tidy(root().querySelector('[data-exemption]'));
+    expect(exemption()).toContain('this contract that takes you over it');
+    expect(exemption()).not.toContain('fewer than six companies');
+  });
+
+  it('explains no exemption when the class is enough and the works are within the limit', async () => {
+    await show({ ...CONTRACT, category: 'D' }, [own('D', 3)], []);
+    expect(tidy(root())).toContain('recorded: class 3');
+    expect(root().querySelector('[data-exemption]')).toBeNull();
   });
 
   it('shows each subcontractor’s recognition, and the level that is too deep', async () => {
