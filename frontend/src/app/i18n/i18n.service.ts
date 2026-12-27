@@ -89,9 +89,7 @@ export class I18n {
   private once(key: string, load: () => Promise<void>): Promise<void> {
     const running = this.inFlight.get(key);
     if (running !== undefined) return running;
-    // Once more at once: a browser sometimes drops a file it has.
     const job = load()
-      .catch(load)
       .catch(() => undefined)
       .finally(() => this.inFlight.delete(key));
     this.inFlight.set(key, job);

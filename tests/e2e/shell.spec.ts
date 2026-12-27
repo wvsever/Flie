@@ -197,26 +197,6 @@ test.describe('a file of the app that fails to load', () => {
   // Routed below, so the service worker must not answer it from its cache.
   test.use({ serviceWorkers: 'block' });
 
-  test('the pages keep their texts when the browser drops the messages file once', async ({
-    page,
-  }) => {
-    await signInAs(page, /Robin Worker/);
-    let dropped = 0;
-    await page.route('**/chunk-*.js', async (route) => {
-      if (dropped > 0) return route.continue();
-      const response = await route.fetch();
-      if (dropped > 0 || !(await response.text()).includes('"today.greeting":'))
-        return route.fulfill({ response });
-      dropped += 1;
-      return route.abort('aborted');
-    });
-    await page.reload();
-    await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible({
-      timeout: FIRST_SCREEN_TIMEOUT_MS,
-    });
-    expect(dropped).toBe(1);
-  });
-
   test('the app opens by itself when the browser drops a file of the first page once', async ({
     page,
   }) => {
