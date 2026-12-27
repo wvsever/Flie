@@ -18,7 +18,16 @@ BC10 asks for the difference between the estimate and the cost of a job. Flie ho
 - It is not a profit figure and not bookkeeping. An invoice linked to no project does not appear.
 - The cost of labour stays out until a company can record its own rate, which would need its own decision.
 
-Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+## Amendment, 27 December 2026: all projects in one list
+
+- **Cost of all projects**, linked from **Sites**, for administrators only. `GET /project-costs` gives the sums of every active project in one read: the accepted price, what the company invoiced less its credit notes, the estimate without labour, and the recorded cost. Nothing is stored and there is no migration.
+- The project furthest above its estimate comes first. Without a cost on any accepted line outside labour the estimate is unknown, never zero, so such a project is not called too expensive.
+- Supplier invoices linked to no project are counted in one line, because every project misses them.
+- Price and recorded cost stand beside each other, but Flie does not subtract them: without wage cost the result would look like a profit.
+
+Evidence: [EV-7a941836-841e-4110-bb6c-f78824215fba](../evidence/ev-7a941836-841e-4110-bb6c-f78824215fba.md).
+
+Evidence for the page per project: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
 
 ## Alternatives considered
 

@@ -11509,6 +11509,60 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /project-costs:
+    get:
+      operationId: listProjectCosts
+      summary: Every active project's price, estimate and recorded cost (administrators, BC10, ADR 0191).
+      description: >-
+        Sums only, without VAT except receipts, and without labour cost. Not a profit figure. Nothing is stored.
+      responses:
+        '200':
+          description: The active projects by name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projects, unlinkedInvoices]
+                properties:
+                  projects:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          projectId,
+                          projectLabel,
+                          quotedCents,
+                          invoicedCents,
+                          estimatedCents,
+                          withoutCost,
+                          recordedCents,
+                        ]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        quotedCents:
+                          description: The current accepted version of the project's quotations.
+                          type: integer
+                          minimum: 0
+                        invoicedCents:
+                          description: The company's own issued invoices less credit notes.
+                          type: integer
+                        estimatedCents:
+                          description: The accepted cost without labour; null when no such line has a cost.
+                          type: [integer, 'null']
+                          minimum: 0
+                        withoutCost:
+                          description: Lines outside labour without a cost per unit, left out of estimatedCents.
+                          type: integer
+                          minimum: 0
+                        recordedCents:
+                          description: Suppliers' invoices less credit notes, and approved receipts with VAT.
+                          type: integer
+                  unlinkedInvoices:
+                    description: Suppliers' invoices and credit notes linked to no project.
+                    type: integer
+                    minimum: 0
   /projects/{id}/costs:
     parameters:
       - $ref: '#/components/parameters/Id'

@@ -11745,6 +11745,14 @@ export const pagesEn = {
   'shortcoming.source':
     'Rules read in the Civil Code, book 5 (in force since 1 January 2023); older contracts can follow the old Code. Not checked by a specialist. Flie sends nothing and does not say who is at fault.',
   'stop.title': 'Job stopped',
+  'costList.title': 'Cost of all projects',
+  'costList.hint':
+    'Active projects only. Amounts are without VAT, but approved receipts are with VAT. Flie holds no wage cost, so this is not a profit figure.',
+  'costList.quoted': 'Accepted quotations',
+  'costList.invoiced': 'Invoiced to the customer, less credit notes',
+  'costList.unlinked': 'Supplier invoices linked to no project, so missing here: {count}.',
+  'costList.openInvoices': 'Open supplier invoices',
+  'costList.none': 'There is no active project.',
   'costs.title': 'Estimate and cost',
   'costs.back': 'Back to the sites',
   'costs.noEstimate':

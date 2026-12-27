@@ -7,6 +7,7 @@ import type { Routes } from '@angular/router';
 export const ADMIN_ROUTES: Routes = [
   // The estimate against what was recorded for a project (BC10, ADR 0191).
   { path: 'projects/:id/costs', loadComponent: () => import('./project-costs') },
+  { path: 'project-costs', loadComponent: () => import('./project-cost-list') },
   {
     path: 'official-identifiers',
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),

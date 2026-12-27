@@ -11948,6 +11948,14 @@ export const pagesNl: PageMessages = {
   'shortcoming.source':
     'Regels gelezen in het Burgerlijk Wetboek, boek 5 (van kracht sinds 1 januari 2023); oudere contracten kunnen het oude wetboek volgen. Niet nagekeken door een specialist. Flie verstuurt niets en zegt niet wie in fout is.',
   'stop.title': 'Werk stopgezet',
+  'costList.title': 'Kosten van alle projecten',
+  'costList.hint':
+    'Alleen actieve projecten. De bedragen zijn zonder btw, maar goedgekeurde bonnen zijn met btw. Flie bewaart geen loonkost, dus dit is geen winstcijfer.',
+  'costList.quoted': 'Aanvaarde offertes',
+  'costList.invoiced': 'Gefactureerd aan de klant, min creditnota’s',
+  'costList.unlinked': 'Leveranciersfacturen zonder project, die hier dus ontbreken: {count}.',
+  'costList.openInvoices': 'Open de leveranciersfacturen',
+  'costList.none': 'Er is geen actief project.',
   'costs.title': 'Raming en kosten',
   'costs.back': 'Terug naar de werven',
   'costs.noEstimate':

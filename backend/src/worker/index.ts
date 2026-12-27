@@ -280,7 +280,7 @@ import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-s
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
-import { getProjectCosts } from '../application/project-costs';
+import { getProjectCosts, listProjectCosts } from '../application/project-costs';
 import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -3419,6 +3419,10 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.costs.get': siteRead(
     (c) => getProjectCosts({ ...c.sites, costs: new D1ProjectCostStore(c.env.DB) }, c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.costs.list': siteRead(
+    (c) => listProjectCosts({ costs: new D1ProjectCostStore(c.env.DB) }, c.actor),
     (value) => value,
   ),
   'project.stop.save': siteMutation((c, b) =>
