@@ -35,3 +35,13 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 ## Note, 24 December 2026: the copy of the declaration
 
 Under a recorded declaration of works the dossier says that a copy belongs on the site, in a place easy to reach (agreement of joint committee 124 of 4 December 2014, 125599/CO/124, art. 4). The site page already reminds of it ([ADR 0030](0030-project-chain.md)). Flie does not record whether the copy is there. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+
+## Amendment: the ones made earlier (27 December 2026)
+
+Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration.
+
+- Under the form, the page lists the last 50 dossiers made for the site: the inspection, the days, the number of people, when and by which member. It reads the audit events that already existed; nothing new is stored, and reading the list is not audited.
+- Administrators only, as for the dossier. The events follow the audit's own retention ([ADR 0012](0012-record-retention.md)): those of a site that is kept stay.
+- The contents are still not stored. A button fills in the same inspection and days, and the person makes the dossier again; the page says that it then shows what is recorded now, which can differ from what was handed over.
+
+Evidence: [EV-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2](../evidence/ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2.md).

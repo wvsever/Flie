@@ -7487,6 +7487,15 @@ export const pagesEn = {
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
   // The site diary (BC7, ADR 0051).
   // An inspection dossier per site and period (BC37, ADR 0110).
+  'inspection.earlier': 'Made earlier for this site',
+  'inspection.earlierHint':
+    'The last 50. Flie does not keep the dossier itself; made again, it shows what is recorded now.',
+  'inspection.noneEarlier': 'None made yet.',
+  'inspection.again': 'Fill in again',
+  'inspection.againFor': 'Fill in again: {what}',
+  'inspection.made': 'Made {when}',
+  'inspection.madeBy': 'Made {when} by {name}',
+  'inspection.people': 'People: {count}',
   'inspection.title': 'Inspection dossier',
   'inspection.intro':
     'What Flie holds about this site for an inspection, with what is not recorded named. You print it and hand it over yourself; Flie sends nothing.',

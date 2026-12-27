@@ -200,6 +200,31 @@ describe('inspection dossiers', () => {
     });
   });
 
+  it('lists the ones made before for the site, newest first, to administrators', async () => {
+    const list = (cookie: string | null, site = HARBOUR) =>
+      call(`/api/v1/worksites/${site}/inspection-dossiers`, { cookie });
+    expect(await json(await list(admin))).toEqual({ dossiers: [] });
+    const { people } = await ask('social');
+    await ask('well-being');
+    expect((await make({ inspector: 'social', from: day, to: day }, admin, YARD)).status).toBe(200);
+    const { dossiers } = await json<{ dossiers: Record<string, unknown>[] }>(await list(admin));
+    expect(dossiers.map((one) => one['inspector'])).toEqual(['well-being', 'social']);
+    expect(dossiers[1]).toEqual({
+      madeAt: expect.any(String) as string,
+      inspector: 'social',
+      from: addDays(day, -6),
+      to: day,
+      people: people.length,
+      byName: 'Alex Admin (demo)',
+    });
+    // Reading the list makes no dossier.
+    expect(await audits()).toHaveLength(3);
+    for (const person of [DEMO.supervisor, DEMO.employee])
+      expect((await list(await signIn(person))).status).toBe(403);
+    expect((await list(null)).status).toBe(401);
+    expect((await list(admin, UNKNOWN)).status).toBe(404);
+  });
+
   it.each([
     [{ inspector: 'tax' }, 'inspector', 'unknown'],
     [{ from: 'x' }, 'from', 'date'],

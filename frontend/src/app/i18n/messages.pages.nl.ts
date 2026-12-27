@@ -7631,6 +7631,15 @@ export const pagesNl: PageMessages = {
   'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
   // The site diary (BC7, ADR 0051).
   // An inspection dossier per site and period (BC37, ADR 0110).
+  'inspection.earlier': 'Eerder gemaakt voor deze werf',
+  'inspection.earlierHint':
+    'De laatste 50. Flie bewaart het dossier zelf niet; opnieuw gemaakt toont het wat nu geregistreerd is.',
+  'inspection.noneEarlier': 'Nog geen gemaakt.',
+  'inspection.again': 'Opnieuw invullen',
+  'inspection.againFor': 'Opnieuw invullen: {what}',
+  'inspection.made': 'Gemaakt op {when}',
+  'inspection.madeBy': 'Gemaakt op {when} door {name}',
+  'inspection.people': 'Personen: {count}',
   'inspection.title': 'Inspectiedossier',
   'inspection.intro':
     'Wat Flie over deze werf bijhoudt voor een controle, met wat niet ingevuld is erbij. Je drukt het zelf af en geeft het zelf; Flie verstuurt niets.',

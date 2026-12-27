@@ -7700,6 +7700,15 @@ export const pagesFr: PageMessages = {
   'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
   // The site diary (BC7, ADR 0051).
   // An inspection dossier per site and period (BC37, ADR 0110).
+  'inspection.earlier': 'Établis auparavant pour ce chantier',
+  'inspection.earlierHint':
+    'Les 50 derniers. Flie ne conserve pas le dossier lui-même ; établi à nouveau, il montre ce qui est enregistré maintenant.',
+  'inspection.noneEarlier': 'Aucun pour le moment.',
+  'inspection.again': 'Remplir à nouveau',
+  'inspection.againFor': 'Remplir à nouveau : {what}',
+  'inspection.made': 'Établi le {when}',
+  'inspection.madeBy': 'Établi le {when} par {name}',
+  'inspection.people': 'Personnes : {count}',
   'inspection.title': 'Dossier d’inspection',
   'inspection.intro':
     'Ce que Flie contient sur ce chantier pour un contrôle, avec ce qui n’est pas renseigné. Vous l’imprimez et le remettez vous-même ; Flie n’envoie rien.',

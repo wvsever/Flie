@@ -135,6 +135,19 @@ export interface InspectionDossierLog {
     readonly to: LocalDate;
     readonly people: number;
   }): Promise<void>;
+  /** The latest ones made for a site, newest first, read back from the audit. */
+  list(worksiteId: string, limit: number): Promise<readonly MadeDossier[]>;
+}
+
+/** That a dossier was made: never its contents, which are not stored. */
+export interface MadeDossier {
+  readonly madeAt: string;
+  readonly inspector: Inspector;
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+  readonly people: number;
+  /** The member as named now; null when nobody is known any more. */
+  readonly byName: string | null;
 }
 
 export type InspectionDossierDeps = TimeDeps &
@@ -149,7 +162,29 @@ export type InspectionDossierDeps = TimeDeps &
     readonly prevention: Pick<PreventionDocumentStore, 'list'>;
   };
 
+/** Enough for one page; older ones stay in the audit. */
+const LISTED = 50;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+function office(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  return hasPermission(actor.role, 'sites:manage') && hasPermission(actor.role, 'workers:manage')
+    ? ok(actor)
+    : fail({ kind: 'forbidden' });
+}
+
+/** Which dossiers were made for a site before: for whom, which days, when and by which member. */
+export async function listInspectionDossiers(
+  deps: Pick<InspectionDossierDeps, 'store' | 'dossiers'>,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<{ readonly dossiers: readonly MadeDossier[] }>> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(worksiteId) || (await deps.store.getWorksite(worksiteId)) === null)
+    return fail({ kind: 'not-found' });
+  return ok({ dossiers: await deps.dossiers.list(worksiteId, LISTED) });
+}
 
 export async function makeInspectionDossier(
   deps: InspectionDossierDeps,
@@ -157,9 +192,8 @@ export async function makeInspectionDossier(
   worksiteId: string,
   raw: unknown,
 ): Promise<Result<InspectionDossier>> {
-  if (actor === null) return fail({ kind: 'unauthenticated' });
-  if (!hasPermission(actor.role, 'sites:manage') || !hasPermission(actor.role, 'workers:manage'))
-    return fail({ kind: 'forbidden' });
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
   const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
   if (site === null) return fail({ kind: 'not-found' });
   const body =
@@ -335,7 +369,7 @@ export async function makeInspectionDossier(
   };
   await deps.dossiers.made({
     worksiteId,
-    actorId: actor.userId,
+    actorId: allowed.value.userId,
     at: madeAt,
     inspector,
     from,

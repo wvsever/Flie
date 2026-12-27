@@ -23,6 +23,18 @@ describe('SiteInspection', () => {
     fixture.componentRef.setInput('id', 's1');
     fixture.detectChanges();
     http.expectOne('/api/v1/worksites/s1').flush({ id: 's1', label: 'Harbour' });
+    http.expectOne({ method: 'GET', url: URL }).flush({
+      dossiers: [
+        {
+          madeAt: '2026-01-10T08:00:00.000Z',
+          inspector: 'well-being',
+          from: '2026-01-05',
+          to: '2026-01-09',
+          people: 4,
+          byName: 'Alex Admin',
+        },
+      ],
+    });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   });
@@ -92,6 +104,26 @@ describe('SiteInspection', () => {
     await settle(fixture);
     expect(root.querySelector('article')).toBeNull();
     expect(text()).toContain('Leaves out hours, posting papers and insurance.');
+  });
+
+  it('lists what was made earlier and fills its choices in again', async () => {
+    const list = (): string =>
+      root.querySelector('[aria-labelledby="inspection-earlier"]')?.textContent ?? '';
+    expect(list()).toContain('Well-being at work inspection');
+    expect(list()).toMatch(/Made 10 Jan 2026.* by Alex Admin · People: 4/);
+    root.querySelector<HTMLButtonElement>('[aria-labelledby="inspection-earlier"] button')?.click();
+    fixture.detectChanges();
+    submit();
+    const request = http.expectOne({ method: 'POST', url: URL });
+    expect(request.request.body).toEqual({
+      inspector: 'well-being',
+      from: '2026-01-05',
+      to: '2026-01-09',
+    });
+    // Refused: nothing was made, so the list is not read again.
+    request.flush({ field: 'to', reason: 'too-long' }, { status: 422, statusText: 'x' });
+    await settle(fixture);
+    http.expectNone({ method: 'GET', url: URL });
   });
 
   it('words a refused period and shows no dossier', async () => {
