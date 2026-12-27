@@ -1,5 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { addDays } from '../../src/domain/timesheets';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // B1, ADR 0067: itemised quotations. Administrators only; the server recomputes every amount,
@@ -367,6 +369,52 @@ describe('quotations', () => {
       .bind(revisionId)
       .first<{ n: number }>();
     expect(lines?.n).toBe(1);
+  });
+
+  it('fills in the last day of the price when a version is sent, once the company chose a period', async () => {
+    const followUp = async (id: string) =>
+      json(await call(`/api/v1/quotation-revisions/${id}/follow-up`, { cookie: admin }));
+    const draft = async () => {
+      const { revisionId } = await start();
+      expect((await save(revisionId, 1, [lineBody()])).status).toBe(200);
+      return revisionId;
+    };
+    const without = await draft();
+    expect((await move(without, 2, 'in-review')).status).toBe(200);
+    expect(await followUp(without)).toMatchObject({ validUntil: null, version: 0 });
+
+    const choices = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const chosen = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...choices, quotationValidDays: 30 },
+    });
+    expect(chosen.status).toBe(200);
+    const sent = await draft();
+    const answer = await json<{ sentAt: string }>(await move(sent, 2, 'in-review'));
+    const validUntil = addDays(localDateIn(new Date(answer.sentAt), 'Europe/Brussels'), 30);
+    expect(await followUp(sent)).toMatchObject({ validUntil, askAgainOn: null, version: 1 });
+    // The office can clear it, and neither a repeat nor the customer's answer brings it back.
+    const cleared = await call(`/api/v1/quotation-revisions/${sent}/follow-up`, {
+      method: 'PUT',
+      cookie: admin,
+      body: { validUntil: null, askAgainOn: null, lostReason: null, version: 1 },
+    });
+    expect(cleared.status).toBe(200);
+    expect((await move(sent, 2, 'in-review')).status).toBe(200);
+    expect((await move(sent, 3, 'accepted')).status).toBe(200);
+    expect(await followUp(sent)).toMatchObject({ validUntil: null, version: 2 });
+
+    // A day the office saved on the draft stays.
+    const own = await draft();
+    const saved = await call(`/api/v1/quotation-revisions/${own}/follow-up`, {
+      method: 'PUT',
+      cookie: admin,
+      body: { validUntil: '2027-12-31', askAgainOn: null, lostReason: null, version: 0 },
+    });
+    expect(saved.status).toBe(200);
+    expect((await move(own, 2, 'in-review')).status).toBe(200);
+    expect(await followUp(own)).toMatchObject({ validUntil: '2027-12-31', version: 1 });
   });
 
   it('replays a creation by its ids and refuses an id reused for something else', async () => {

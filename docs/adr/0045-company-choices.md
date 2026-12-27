@@ -263,3 +263,7 @@ Two more questions, off by default, each a row of `company_choice_values`: wheth
 ## Amendment: papers beside an engagement and people at a company (26 December 2026)
 
 Agreed by the owner on 26 December 2026. Four choices, off by default, each a row of `company_choice_values`: `dimonaReferences` and `permitRenewals` ([ADR 0202](0202-papers-beside-an-engagement.md)), `workingPartners` and `companyContacts` ([ADR 0203](0203-people-at-a-company.md)). A body without the fields keeps the stored values.
+
+## Amendment: how long a price holds (27 December 2026)
+
+Accepted by the agent on 27 December 2026 with the [amendment of ADR 0134](0134-quotation-follow-up.md#amendment-a-period-the-company-chooses-27-december-2026). One number, a row of `company_choice_values`: `quotationValidDays`, 0 (nothing filled in) by default. A body without the field keeps its stored value.

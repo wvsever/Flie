@@ -2113,6 +2113,8 @@ function quotationDeps(c: Context): quotations.QuotationDeps {
     quotations: new D1QuotationStore(c.env.DB),
     taxCodes: c.sites.taxCodes,
     sites: c.sites.store,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    companyTimeZone: c.sites.companyTimeZone,
     clock: c.sites.clock,
     newId: () => crypto.randomUUID(),
   };

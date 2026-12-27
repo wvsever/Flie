@@ -17777,6 +17777,7 @@ paths:
                 siteAccidentEntry: { type: boolean }
                 siteDamageEntry: { type: boolean }
                 recoveryYearJuly: { type: boolean }
+                quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -18762,6 +18763,7 @@ paths:
         draft → in-review stores the recomputed totals (409 no-lines for an empty draft); in-review → accepted freezes
         the version as the quotation's part of the project budget; in-review → rejected. Any other move is 409
         invalid-transition. The same move against the same version again answers 200 with `replayed: true`.
+        Sending also fills in the last day of the price where the company chose a period and nothing was saved yet.
       requestBody:
         required: true
         content:
@@ -25702,6 +25704,7 @@ components:
           siteAccidentEntry,
           siteDamageEntry,
           recoveryYearJuly,
+          quotationValidDays,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -25998,6 +26001,13 @@ components:
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
+        quotationValidDays:
+          type: integer
+          minimum: 0
+          maximum: 365
+          description: >-
+            Days a price holds after its quotation is sent, the day of sending not counted; the last day is then filled
+            in (BC69, ADR 0134). 0, the default, fills in nothing.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -26281,6 +26291,7 @@ components:
               apprenticeSiteNotes,
               siteAccidentEntry,
               siteDamageEntry,
+              quotationValidDays,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -26387,6 +26398,7 @@ components:
             siteAccidentEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteDamageEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:

@@ -12369,6 +12369,11 @@ export const pagesFr: PageMessages = {
   'choices.outside.years': 'Années de conservation après clôture',
   'choices.outside.yearsHint':
     'De 1 à 10 ans après la clôture. Ensuite Flie supprime, même si ceci est désactivé. Chacun a aussi un bouton Supprimer.',
+  'choices.quotationValidDays.title': 'Durée de validité du prix d’un devis',
+  'choices.quotationValidDays.question':
+    'Nombre de jours pendant lesquels le prix reste valable après l’envoi d’un devis',
+  'choices.quotationValidDays.hint':
+    'Flie remplit le dernier jour quand vous envoyez le devis, et l’exemplaire du client l’indique. Vous pouvez encore le modifier pour chaque devis. 0 (la valeur par défaut) ne remplit rien.',
   'choices.companySize.title': 'Taille de votre entreprise',
   'choices.companySize.question':
     'Quelle est la taille de votre entreprise pour les marchés publics ?',

@@ -12254,6 +12254,11 @@ export const pagesNl: PageMessages = {
   'choices.outside.years': 'Jaren om een afgesloten te bewaren',
   'choices.outside.yearsHint':
     '1 tot 10 jaar na het afsluiten. Daarna wist Flie het, ook als dit uit staat. Elk heeft ook een knop Verwijderen.',
+  'choices.quotationValidDays.title': 'Hoelang een prijs in een offerte geldt',
+  'choices.quotationValidDays.question':
+    'Aantal dagen dat de prijs geldt nadat u een offerte verstuurt',
+  'choices.quotationValidDays.hint':
+    'Flie vult de laatste dag in wanneer u ze verstuurt, en het exemplaar van de klant toont die. U kunt de dag per offerte nog wijzigen. 0 (de standaardwaarde) vult niets in.',
   'choices.companySize.title': 'Grootte van je bedrijf',
   'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
   'choices.companySize.none': 'Niet gekozen',

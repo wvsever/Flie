@@ -130,6 +130,7 @@ const DEFAULTS = {
   siteAccidentEntry: false,
   siteDamageEntry: false,
   recoveryYearJuly: false,
+  quotationValidDays: 0,
 };
 
 let admin = '';
@@ -217,6 +218,7 @@ describe('company choices (ADR 0045)', () => {
         siteAccidentEntry: null,
         siteDamageEntry: null,
         recoveryYear: null,
+        quotationValidDays: null,
         wasteRegister: null,
       },
       version: 0,
@@ -468,6 +470,7 @@ describe('company choices (ADR 0045)', () => {
         siteAccidentEntry: 0,
         siteDamageEntry: 0,
         recoveryYearJuly: 0,
+        quotationValidDays: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -592,6 +595,7 @@ describe('company choices (ADR 0045)', () => {
         siteAccidentEntry: 0,
         siteDamageEntry: 0,
         recoveryYearJuly: 0,
+        quotationValidDays: 0,
       },
     ]);
   });
