@@ -8903,6 +8903,7 @@ export const pagesEn = {
   'waste.photoOf': 'Photo of the receipt of {name}, in a new tab',
   'waste.addPhoto': 'Add a photo of the receipt',
   'waste.replacePhoto': 'Replace the photo',
+  'waste.addFile': 'Add the receipt as a PDF or scan',
   'waste.photoFor': 'Photo of the receipt for {name}',
   'waste.photoSaved': 'Photo stored.',
   'waste.keptAt': 'Kept at: {place}',

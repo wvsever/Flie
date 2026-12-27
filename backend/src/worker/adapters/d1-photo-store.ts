@@ -97,6 +97,8 @@ const FILE_TABLES = [
   'equipment_inspection_files',
   // The papers of vehicles (BC45, ADR 0049).
   'vehicle_paper_files',
+  // The receipts of waste removals (BC52, ADR 0115).
+  'waste_removal_files',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

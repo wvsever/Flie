@@ -23,3 +23,13 @@ Photos count towards the storage limit. The nightly run may make fewer than 50 d
 Unknown, and for a specialist: who the producer is when a subcontractor makes the waste, how long Brussels papers must be kept, and whether the download is enough as a register. Not built: a site abroad's own rules, the official digital form, and reading a collector's file. The Overview reminds of missing receipts and of register columns still empty when the month is over ([ADR 0171](0171-open-paperwork-reminders.md)). The Dutch and French texts need a native speaker's review.
 
 *24 December 2026:* a new load and the photo of its receipt can be recorded without a signal ([ADR 0175](0175-site-records-without-a-signal.md)).
+
+## Amendment, 27 December 2026: the receipt itself
+
+Accepted by the agent under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. A collector often sends the receipt or identification form as a PDF, days after the load left, and a line held one photo only. An administrator can now add the paper itself to its line under **Waste removals**: a PDF or a scan, at most five files per line and 5 MB each, also when the site is archived. Adding one is never asked for, and Flie does not read it: which paper came and its number are still typed, and only those end the note that a receipt is missing.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget. Without the key nothing can be added or opened; removing still works. A table of its own (migration 0296, `waste_removal_files`).
+- **Administrators only.** The site's supervisor keeps the photo taken on site, as before, and does not see these files: a collector's paper can show other customers' or drivers' details, and it reaches the office.
+- **While the register is off**, the files are not shown or opened, and an administrator can still remove one.
+- **Removal.** A file goes when an administrator removes it. When its line goes, by hand or with ended records (never sooner than five years), the next nightly run deletes row and object. The audit keeps that a file was added or removed, never its name.
+- **The nightly run** looks for these files in a statement of its own, because D1 joins at most five tables in one.

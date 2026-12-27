@@ -203,3 +203,4 @@
 | [EV-5371595f-3bfa-4c63-a882-103e64ad4846](evidence/ev-5371595f-3bfa-4c63-a882-103e64ad4846.md#ev-5371595f-3bfa-4c63-a882-103e64ad4846) | The paper itself with a vehicle's paper (BC45) |
 | [EV-12c5b81e-8ffb-4c71-8ade-c5ffa1757d23](evidence/ev-12c5b81e-8ffb-4c71-8ade-c5ffa1757d23.md#ev-12c5b81e-8ffb-4c71-8ade-c5ffa1757d23) | A day for Flie's own yearly lines (BC67) |
 | [EV-7c05d7fa-42b7-4f52-be75-a9805cf6a795](evidence/ev-7c05d7fa-42b7-4f52-be75-a9805cf6a795.md#ev-7c05d7fa-42b7-4f52-be75-a9805cf6a795) | Money in the weekly office e-mail (BC14, BC66, BC69, BC70, BC77) |
+| [EV-29f9232a-d2d0-4254-93c1-9d0ea47bdef6](evidence/ev-29f9232a-d2d0-4254-93c1-9d0ea47bdef6.md#ev-29f9232a-d2d0-4254-93c1-9d0ea47bdef6) | The receipt itself with a waste removal (BC52) |

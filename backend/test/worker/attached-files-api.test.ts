@@ -820,3 +820,80 @@ describe("the paper itself with a vehicle's paper (BC45, ADR 0049)", () => {
     expect([await keys(), await rows('SELECT id FROM vehicle_paper_files')]).toEqual([[], []]);
   });
 });
+
+describe('the receipt itself with a waste removal (BC52, ADR 0115)', () => {
+  const REMOVAL = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000403';
+  const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const file = (id: string): string => `/waste-removals/${REMOVAL}/files/${id}`;
+  const files = async (): Promise<unknown> =>
+    (await json(await raw('GET', '/waste-removal-files')))['files'];
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  beforeEach(async () => {
+    await choose({ wasteRegister: true });
+    const load = { id: REMOVAL, removedOn: today, stream: 'rubble', carrier: 'collector' };
+    await send('POST', `/worksites/${HARBOUR}/waste-removals`, load, 201);
+  });
+
+  it('is stored sealed, downloaded under the waste and its day, and audited on the line', async () => {
+    const id = await add();
+    expect(await files()).toEqual([
+      expect.objectContaining({ id, removalId: REMOVAL, sizeBytes: PDF.length }),
+    ]);
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', file(id));
+    expect(read.headers.get('content-disposition')).toBe(
+      `attachment; filename="waste-rubble-${today}.pdf"`,
+    );
+    expect(await read.text()).toBe(TEXT);
+    await send('DELETE', file(id));
+    expect([await files(), await keys()]).toEqual([[], []]);
+    expect(
+      await rows(
+        "SELECT action, resource_id, metadata FROM audit_events WHERE action LIKE 'waste-removal.file-%' ORDER BY action",
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `waste-removal.file-${change}`,
+        resource_id: REMOVAL,
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('is for administrators only, also for the supervisor who records the lines', async () => {
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/waste-removal-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', file(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', file(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', file(id), { cookie })).status).toBe(403);
+    }
+  });
+
+  it('is closed while the register is off, and can still be removed', async () => {
+    const id = await add();
+    await choose({ wasteRegister: false });
+    expect(await files()).toEqual([]);
+    expect((await raw('GET', file(id))).status).toBe(409);
+    expect((await raw('PUT', file(crypto.randomUUID()), pdf)).status).toBe(409);
+    await send('DELETE', file(id));
+    expect(await keys()).toEqual([]);
+  });
+
+  it('goes at night once its line is gone, and not before', async () => {
+    const id = await add();
+    await nightly();
+    expect(await keys()).toHaveLength(1);
+    await send('DELETE', `/waste-removals/${REMOVAL}`);
+    expect((await raw('GET', file(id))).status).toBe(404);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM waste_removal_files')]).toEqual([[], []]);
+  });
+});

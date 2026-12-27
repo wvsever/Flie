@@ -7,9 +7,11 @@ import { PHOTO_UPLOADER, PhotoQueue, type UploadResult } from '../offline/photo-
 import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { SiteWasteRemovals } from './site-waste-removals';
+import type { RemovalFiles } from './record-files';
 import type { WasteInvoice, WasteRemoval } from './waste-rules';
 
 const URL = '/api/v1/worksites/s1/waste-removals';
+const FILES = '/api/v1/waste-removal-files';
 const line: WasteRemoval = {
   id: 'r1',
   removedOn: '2026-12-01',
@@ -45,7 +47,11 @@ const invoice: WasteInvoice = {
 const uploads: string[] = [];
 let uploaded: UploadResult = { status: 201, body: null };
 
-async function render(answer: object, canManage = false) {
+async function render(
+  answer: object,
+  canManage = false,
+  files: RemovalFiles = { files: [], ready: true },
+) {
   TestBed.configureTestingModule({
     providers: [
       provideHttpClient(),
@@ -73,6 +79,9 @@ async function render(answer: object, canManage = false) {
   fixture.detectChanges();
   await settle(fixture);
   http.expectOne(URL).flush(answer);
+  await settle(fixture);
+  if (canManage) http.expectOne(FILES).flush(files);
+  else http.expectNone(FILES);
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   const type = (id: string, value: string, event = 'input'): void => {
@@ -110,6 +119,33 @@ describe('SiteWasteRemovals', () => {
     const named = { ...line, supplierInvoiceId: 'i1' };
     const done = await render({ enabled: true, removals: [named], invoices: [invoice] }, true);
     expect(done.root.textContent).not.toContain('that no line names');
+  });
+
+  it('offers the office the receipt itself, by line, and a supervisor only the photo', async () => {
+    const stored = {
+      id: 'f1',
+      removalId: 'r1',
+      contentType: 'application/pdf',
+      sizeBytes: 2048,
+      addedAt: '2026-12-05T10:00:00.000Z',
+    };
+    const files = { files: [stored, { ...stored, id: 'f2', removalId: 'other' }], ready: true };
+    const answer = { enabled: true, removals: [line] };
+    const office = await render(answer, true, files);
+    const links = [...office.root.querySelectorAll<HTMLAnchorElement>('[data-paper-file] a')];
+    expect(links.map((one) => one.getAttribute('href'))).toEqual([
+      '/api/v1/waste-removals/r1/files/f1',
+    ]);
+    expect(links[0]?.getAttribute('aria-label')).toContain('Wood');
+    expect(office.root.textContent).toContain('Add the receipt as a PDF or scan');
+    TestBed.resetTestingModule();
+    const noKey = await render(answer, true, { files: [], ready: false });
+    expect(noKey.root.textContent).toContain('must first set the key');
+    expect(noKey.root.textContent).not.toContain('Add the receipt as a PDF or scan');
+    TestBed.resetTestingModule();
+    const supervisor = await render(answer);
+    expect(supervisor.root.textContent).toContain('Add a photo of the receipt');
+    expect(supervisor.root.textContent).not.toContain('Add the receipt as a PDF or scan');
   });
 
   it('fills in a known collector, and keeps the id when a failed line is sent again', async () => {
