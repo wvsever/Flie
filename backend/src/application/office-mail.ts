@@ -28,6 +28,7 @@ import {
 } from '../domain/handover-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
+import { requestOpen } from '../domain/worker-requests';
 import { addDays } from '../domain/timesheets';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
@@ -37,6 +38,7 @@ import type { MailSender } from './mail-ports';
 import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { undeclaredSince } from './payment-holds';
+import { MissingRecordKey, UnreadableRecord } from './sealed-records';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
 
 /** As on the Overview (`office-reminder.ts`): a choice, not a legal period. */
@@ -55,6 +57,8 @@ export interface OfficeMailOpen {
   readonly visits: OpenVisits;
   /** The open letters of creditors (BC82, ADR 0158); stored encrypted alike. */
   readonly claimLetters: Parameters<typeof undeclaredSince>[0];
+  /** Workers' written requests (BC91, ADR 0156); stored encrypted alike. */
+  requests(): Promise<Parameters<typeof requestOpen>[0][]>;
   /** Appliances the company keeps in service, with their visits; none while it does not. */
   readonly appliances: readonly DatedAppliance[];
   /** Per active worker whose first category is I or I A and recent: every category recorded. */
@@ -99,6 +103,16 @@ export function weekStart(day: LocalDate): LocalDate {
   return date.toISOString().slice(0, 10);
 }
 
+/** Requests still to answer; none without the right key, as their page then says so. */
+async function openRequests(found: Pick<OfficeMailOpen, 'requests'>): Promise<number> {
+  try {
+    return (await found.requests()).filter(requestOpen).length;
+  } catch (error: unknown) {
+    if (error instanceof MissingRecordKey || error instanceof UnreadableRecord) return 0;
+    throw error;
+  }
+}
+
 /** Counts only, so the log names nothing. */
 export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRun> {
   const choices = await currentChoices(deps.choices);
@@ -133,6 +147,8 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
         )
       : 0,
     starters: found.starters.reduce((sum, values) => sum + starterDatesDue(values, today), 0),
+    requests: choices.workerRequests ? await openRequests(found) : 0,
+    notices: choices.installerNotices ? found.counts.notices : 0,
     repairs: choices.afterSales ? found.counts.repairs : 0,
     held: found.held.filter((amount) => heldNeedsLook(amount, today)).length,
     agreements: choices.maintenanceRegister

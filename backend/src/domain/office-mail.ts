@@ -84,6 +84,10 @@ export interface OfficeCounts {
   readonly held: number;
   /** Maintenance contracts that renew soon, or whose next visit is not planned (BC76). */
   readonly agreements: number;
+  /** Installed devices still to tell the grid operator or energy agency about (BC56). */
+  readonly notices: number;
+  /** Written requests of workers still to answer (BC91). */
+  readonly requests: number;
 }
 
 const KINDS = [
@@ -127,6 +131,8 @@ const KINDS = [
   'repairs',
   'held',
   'agreements',
+  'notices',
+  'requests',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -170,6 +176,8 @@ export const NOTHING_DUE: OfficeCounts = {
   repairs: 0,
   held: 0,
   agreements: 0,
+  notices: 0,
+  requests: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -279,6 +287,8 @@ const WORDS: Readonly<
       repairs: 'Complaints and repairs with a step overdue',
       held: 'Amounts held back that need attention',
       agreements: 'Maintenance contracts that renew soon or need a visit planned',
+      notices: 'Installed devices to notify to the grid operator or energy agency',
+      requests: 'Written requests from workers still to answer',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -329,6 +339,8 @@ const WORDS: Readonly<
       repairs: 'Klachten en herstellingen met een stap die te laat is',
       held: 'Ingehouden bedragen die aandacht vragen',
       agreements: 'Onderhoudscontracten die binnenkort verlengen of een bezoek nodig hebben',
+      notices: 'Geplaatste toestellen om te melden aan de netbeheerder of het energieagentschap',
+      requests: 'Schriftelijke vragen van werknemers om te beantwoorden',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -378,6 +390,9 @@ const WORDS: Readonly<
       repairs: 'Plaintes et réparations avec une étape en retard',
       held: 'Retenues à suivre',
       agreements: 'Contrats d’entretien bientôt reconduits ou avec une visite à planifier',
+      notices:
+        'Appareils installés à signaler au gestionnaire de réseau ou à l’agence de l’énergie',
+      requests: 'Demandes écrites de travailleurs auxquelles répondre',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

@@ -6878,6 +6878,7 @@ export default {
         env.DB,
         new D1InspectionVisitStore(env.DB, nightlySealer),
         new D1PaymentHoldStore(env.DB, nightlySealer),
+        workerRequestStore(env.DB, () => Promise.resolve(nightlySealer)),
       ),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
