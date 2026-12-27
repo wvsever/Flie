@@ -189,6 +189,12 @@ describe('project stops', () => {
       from: lastWeek,
       complete: true,
     });
+    // Up to a day, as a public claim counts them (BC25): the day itself still counts.
+    const until = async (day: string) =>
+      json(await call(`${HOURS}?until=${day}`, { cookie: admin }));
+    expect(await until(lastWeek)).toMatchObject({ minutes: 480, complete: true });
+    expect(await until(addDays(lastWeek, -1))).toEqual({ minutes: 0, from: null, complete: true });
+    expect((await call(`${HOURS}?until=soon`, { cookie: admin })).status).toBe(422);
 
     await put(stop());
     const seen = await read(supervisor);

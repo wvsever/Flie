@@ -11494,6 +11494,11 @@ paths:
       description: >-
         For administrators, and for a supervisor over the sites they supervise today. A session counts when its worker's
         week was approved. At most 371 days are read; complete is false when the job is longer.
+      parameters:
+        - name: until
+          in: query
+          description: Counts only work started on or before this day (BC25, ADR 0094).
+          schema: { type: string, format: date }
       responses:
         '200':
           description: The total.

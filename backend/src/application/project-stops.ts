@@ -4,12 +4,11 @@
  * hours as a total, the material and the later shifts, and never an amount or the reason. Flie
  * cancels no shift and no order, and sends nothing.
  */
-import type { LocalDate } from '../domain/dates';
 import { readProjectStop, type ProjectStopFields } from '../domain/project-stops';
 import { UUID } from '../domain/record-fields';
 import { hasPermission } from '../domain/roles';
 import { addDays, weekStart } from '../domain/timesheets';
-import { localDateIn } from '../domain/dates';
+import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
 import type { Actor } from './identity-ports';
 import { administrator, asBody } from './records';
 import { fail, ok, type Result } from './result';
@@ -170,12 +169,14 @@ export async function getProjectStop(
 
 /**
  * The approved hours at the project's sites, as one total without names. A session counts when its
- * worker's week was approved. `from` is the first day read: a longer job is counted in part.
+ * worker's week was approved. `from` is the first day read: a longer job is counted in part. With
+ * `until`, only work started on or before that day counts.
  */
 export async function projectStopHours(
   deps: ProjectStopDeps,
   actor: Actor | null,
   projectId: string,
+  until: string | null = null,
 ): Promise<
   Result<{
     readonly minutes: number;
@@ -185,9 +186,13 @@ export async function projectStopHours(
 > {
   const scope = await scopeOf(deps, actor, projectId);
   if (!scope.ok) return scope;
+  if (until !== null && !isLocalDate(until))
+    return fail({ kind: 'invalid', field: 'until', reason: 'date' });
   const span = await deps.stops.approvedSpan(scope.value.siteIds);
-  if (span === null) return ok({ minutes: 0, from: null, complete: true });
-  const last = addDays(span.last, 6);
+  if (span === null || (until !== null && until < span.first))
+    return ok({ minutes: 0, from: null, complete: true });
+  const lastWeek = until !== null && until < span.last ? weekStart(until) : span.last;
+  const last = addDays(lastWeek, 6);
   const earliest = weekStart(addDays(last, -STOP_HOURS_DAYS));
   const first = span.first < earliest ? earliest : span.first;
   const [{ sessions, from, to }, weeks, timeZone] = await Promise.all([
@@ -197,6 +202,7 @@ export async function projectStopHours(
   ]);
   const approved = new Set(weeks.map((week) => `${week.workerId}/${week.weekStart}`));
   const sites = new Set(scope.value.siteIds);
+  const day = (instant: string): LocalDate => localDateIn(new Date(instant), timeZone);
   const worked = sessions
     .filter(
       (session) =>
@@ -204,9 +210,8 @@ export async function projectStopHours(
         sites.has(session.worksiteId) &&
         session.startedAt >= from &&
         session.startedAt < to &&
-        approved.has(
-          `${session.workerId}/${weekStart(localDateIn(new Date(session.startedAt), timeZone))}`,
-        ),
+        (until === null || day(session.startedAt) <= until) &&
+        approved.has(`${session.workerId}/${weekStart(day(session.startedAt))}`),
     )
     .reduce((sum, session) => sum + session.workedMs, 0);
   return ok({ minutes: Math.round(worked / 60_000), from: first, complete: first === span.first });

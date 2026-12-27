@@ -3414,7 +3414,8 @@ const HANDED_OVER_HANDLERS = {
     (value) => value,
   ),
   'project.stopHours.get': siteRead(
-    (c) => projectStops.projectStopHours(stopDeps(c), c.actor, id(c)),
+    (c) =>
+      projectStops.projectStopHours(stopDeps(c), c.actor, id(c), c.url.searchParams.get('until')),
     (value) => value,
   ),
   'project.costs.get': siteRead(

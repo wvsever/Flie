@@ -1601,12 +1601,17 @@ export const pagesEn = {
   'claimStatement.quantity': 'Quantity in this claim ({unit})',
   'claimStatement.toDate': 'To date: {quantity} · this claim: {amount}',
   'claimStatement.above': 'Above the listed quantity: {quantity}',
-  'claimStatement.recorded': 'Recorded on work orders',
-  'claimStatement.recordedNone': 'Choose a material',
+  'claimStatement.recorded': 'Recorded in Flie',
+  'claimStatement.recordedNone': 'Choose what fits',
   'claimStatement.recordedLeft': 'Recorded to date: {total}. Not in earlier claims: {left}.',
   'claimStatement.recordedUse': 'Use {quantity}',
   'claimStatement.recordedHint':
     'Your crews recorded material on this project’s work orders. What they used is not always what was carried out: check a quantity before you use it.',
+  'claimStatement.hours': 'Approved hours at this project’s sites',
+  'claimStatement.hoursHint':
+    'The approved hours are those of all workers and all kinds of work together, up to the day the authority received this claim. Use them only for an item the contract pays by the hour, and for one item only.',
+  'claimStatement.hoursTooLong':
+    'This job is longer than Flie counts hours for at once, so it proposes none. Type the hours yourself.',
   'claimStatement.recordedCut': 'Only the newest 500 records count here. Add older ones yourself.',
   'claimStatement.others': 'Other lines',
   'claimStatement.kind': 'Kind of line',

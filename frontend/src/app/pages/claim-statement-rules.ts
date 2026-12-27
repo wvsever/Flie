@@ -133,6 +133,18 @@ export function recordedMaterials(
   return [...sums.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/**
+ * The approved hours at the project's sites as something an item in hours can be. Nothing when the
+ * job is longer than the server reads: less the earlier claims, a part would propose too little.
+ */
+export const recordedHours = (
+  { minutes, complete }: { readonly minutes: number; readonly complete: boolean },
+  name: string,
+): RecordedMaterial[] =>
+  complete && minutes > 0
+    ? [{ name, unit: 'hour', quantityThousandths: Math.round((minutes * 1000) / 60) }]
+    : [];
+
 /** The materials an item can be, by its unit; `sameName` marks the one with the item's own name. */
 export const recordedFor = (
   item: Pick<StatementItem, 'description' | 'unit'>,
