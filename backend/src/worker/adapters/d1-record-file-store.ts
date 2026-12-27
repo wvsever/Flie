@@ -50,11 +50,19 @@ const TABLES = {
     action: 'vehicle-paper.file',
     audited: '?4',
   },
+  'waste-removal': {
+    table: 'waste_removal_files',
+    column: 'removal_id',
+    resource: 'waste-removal',
+    action: 'waste-removal.file',
+    audited: '?4',
+  },
 } as const satisfies Record<RecordKind, unknown>;
 
 /**
  * The files of the company's papers (BC67, ADR 0137), of maintenance visits (BC57, ADR 0116), of
- * equipment inspections (BC37, ADR 0111) and of vehicles' papers (BC45, ADR 0049).
+ * equipment inspections (BC37, ADR 0111), of vehicles' papers (BC45, ADR 0049) and of waste
+ * removals (BC52, ADR 0115).
  * Each change is written with an audit event on the record that holds the file's id only.
  */
 export class D1RecordFileStore implements RecordFileStore {

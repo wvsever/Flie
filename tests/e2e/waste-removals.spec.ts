@@ -44,4 +44,21 @@ test('a supervisor records a load without its receipt, then adds the receipt', a
   expect(csv).toContain('"1.25"');
   expect(csv).toContain('"Not recorded"');
   await expectNoAxeViolations(page);
+
+  // The office adds the PDF the collector sent, stored encrypted and only downloaded.
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR}`);
+  const line = card.locator('[data-removal]').first();
+  await line.getByText(/^\s*Add the receipt as a PDF or scan/).click();
+  await line.getByLabel(/^File for Rubble/).setInputFiles({
+    name: 'receipt.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic receipt'),
+  });
+  const receipt = line.getByRole('link', { name: /^Download PDF.* of Rubble/ });
+  await expect(receipt).toBeVisible();
+  const saved = page.waitForEvent('download');
+  await receipt.click();
+  expect((await saved).suggestedFilename()).toMatch(/^waste-rubble-.*\.pdf$/);
+  await expectNoAxeViolations(page);
 });

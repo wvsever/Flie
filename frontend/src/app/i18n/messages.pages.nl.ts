@@ -9071,6 +9071,7 @@ export const pagesNl: PageMessages = {
   'waste.photoOf': 'Foto van het ontvangstbewijs van {name}, in een nieuw tabblad',
   'waste.addPhoto': 'Foto van het ontvangstbewijs toevoegen',
   'waste.replacePhoto': 'Foto vervangen',
+  'waste.addFile': 'Het ontvangstbewijs toevoegen als PDF of scan',
   'waste.photoFor': 'Foto van het ontvangstbewijs voor {name}',
   'waste.photoSaved': 'Foto opgeslagen.',
   'waste.keptAt': 'Bewaard: {place}',

@@ -746,6 +746,10 @@ export type RouteId =
   | 'vehiclePaperFile.get'
   | 'vehiclePaperFile.put'
   | 'vehiclePaperFile.remove'
+  | 'wasteRemovalFiles.list'
+  | 'wasteRemovalFile.get'
+  | 'wasteRemovalFile.put'
+  | 'wasteRemovalFile.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -1824,6 +1828,16 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'vehiclePaperFile.get',
       PUT: 'vehiclePaperFile.put',
       DELETE: 'vehiclePaperFile.remove',
+    },
+  },
+  // The receipt itself with a waste removal (BC52, ADR 0115); administrators only.
+  { path: '/waste-removal-files', methods: { GET: 'wasteRemovalFiles.list' } },
+  {
+    path: '/waste-removals/:id/files/:fileId',
+    methods: {
+      GET: 'wasteRemovalFile.get',
+      PUT: 'wasteRemovalFile.put',
+      DELETE: 'wasteRemovalFile.remove',
     },
   },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },

@@ -22,6 +22,7 @@ import { PhotoQueue, type QueuedPhoto } from '../offline/photo-queue';
 import { refusalError } from '../offline/refusal';
 import { resizeForUpload } from '../shared/photo-resize';
 import { localToday } from '../shared/today';
+import { RecordFileList, type RecordFile, type RemovalFiles } from './record-files';
 import { withWaiting, type Shown } from './site-log-rules';
 import {
   COLLECTOR_ROLES,
@@ -80,10 +81,12 @@ const photoPath = (removalId: string): string => `/waste-removals/${removalId}/p
  * line and fill in the receipt when it comes; the card names what is not recorded and builds the
  * register file on the device. No official form is made or sent, and nothing is refused for a gap.
  * A new line and the photo of a receipt also work without a signal (ADR 0175): they wait on the
- * phone, the photo until the server has its line. Changes and removals need a connection.
+ * phone, the photo until the server has its line. Changes and removals need a connection. The
+ * office can also add the receipt a collector sends as a PDF.
  */
 @Component({
   selector: 'flie-site-waste-removals',
+  imports: [RecordFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (answer()?.enabled) {
@@ -118,6 +121,9 @@ const photoPath = (removalId: string): string => `/waste-removals/${removalId}/p
               <li>{{ invoiceText(invoice) }}</li>
             }
           </ul>
+        }
+        @if (removals().length > 0 && files()?.ready === false) {
+          <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
         }
         <ul class="rows">
           @for (removal of removals(); track removal.id) {
@@ -168,6 +174,17 @@ const photoPath = (removalId: string): string => `/waste-removals/${removalId}/p
                     (change)="upload(removal, $any($event.target))"
                   />
                 </label>
+                @if (canManage() && !offline() && !removal.waiting && files(); as stored) {
+                  <flie-record-files
+                    base="/waste-removals"
+                    [record]="removal.id"
+                    [name]="name(removal)"
+                    add="waste.addFile"
+                    [files]="filesOf(removal, stored)"
+                    [ready]="stored.ready"
+                    (changed)="loadFiles()"
+                  />
+                }
               </div>
               @if (!removal.waiting) {
                 <div class="row-actions">
@@ -497,6 +514,8 @@ export class SiteWasteRemovals implements OnInit, OnDestroy {
     { field: 'documentKind', values: WASTE_DOCUMENTS },
   ];
   protected readonly answer = signal<Answer | null>(null);
+  /** The files the office added to the lines; null for a supervisor and until they are read. */
+  protected readonly files = signal<RemovalFiles | null>(null);
   /** Whether what is shown is what this phone kept. */
   protected readonly offline = signal(false);
   /** The lines this phone adds to the site. */
@@ -721,6 +740,10 @@ export class SiteWasteRemovals implements OnInit, OnDestroy {
       stream: this.i18n.t(this.valueKey('stream', removal.stream)),
       date: this.i18n.formatLocalDate(removal.removedOn),
     });
+  }
+
+  protected filesOf(removal: WasteRemoval, stored: RemovalFiles): readonly RecordFile[] {
+    return stored.files.filter((file) => file.removalId === removal.id);
   }
 
   protected details(removal: WasteRemoval): string {
@@ -972,6 +995,7 @@ export class SiteWasteRemovals implements OnInit, OnDestroy {
       // Without the invoices: those are for the office, at a desk.
       const { enabled, removals } = answer;
       await this.cache.put(`waste:${siteId}`, { enabled, removals } satisfies Answer);
+      if (enabled && this.canManage()) await this.loadFiles();
       await this.sendPhotos(siteId, attempts);
     } catch (error: unknown) {
       if (error instanceof ApiError && error.status === 0 && siteId === this.siteId()) {
@@ -986,6 +1010,15 @@ export class SiteWasteRemovals implements OnInit, OnDestroy {
       }
       // A site the person cannot read shows nothing; the page already says why.
       if (error instanceof ApiError && (error.status === 403 || error.status === 404)) return;
+      this.fail(error);
+    }
+  }
+
+  /** For administrators only; the lines stay usable when the files cannot be read. */
+  protected async loadFiles(): Promise<void> {
+    try {
+      this.files.set(await this.api.get<RemovalFiles>('/waste-removal-files'));
+    } catch (error: unknown) {
       this.fail(error);
     }
   }

@@ -9151,6 +9151,7 @@ export const pagesFr: PageMessages = {
   'waste.photoOf': 'Photo du reçu de {name}, dans un nouvel onglet',
   'waste.addPhoto': 'Ajouter une photo du reçu',
   'waste.replacePhoto': 'Remplacer la photo',
+  'waste.addFile': 'Ajouter le reçu en PDF ou en scan',
   'waste.photoFor': 'Photo du reçu pour {name}',
   'waste.photoSaved': 'Photo enregistrée.',
   'waste.keptAt': 'Conservé : {place}',
