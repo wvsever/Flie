@@ -193,6 +193,38 @@ test('offline after install: the app opens for the remembered member and says it
   await context.setOffline(false);
 });
 
+test.describe('a file of the app that fails to load', () => {
+  // Routed below, so the service worker must not answer it from its cache.
+  test.use({ serviceWorkers: 'block' });
+
+  test('the app opens by itself when the browser drops a file of the first page once', async ({
+    page,
+  }) => {
+    await signInAs(page, /Robin Worker/);
+    // The files the start page names itself load before any page; drop one of the page's own.
+    // Without its messages file a page still opens, so that one does not count.
+    let dropped = 0;
+    let started = false;
+    await page.route('**/api/v1/session', async (route) => {
+      started = true;
+      await route.continue();
+    });
+    await page.route('**/chunk-*.js', async (route) => {
+      if (!started || dropped > 0) return route.continue();
+      const response = await route.fetch();
+      if (dropped > 0 || (await response.text()).includes('"today.greeting":'))
+        return route.fulfill({ response });
+      dropped += 1;
+      return route.abort('aborted');
+    });
+    await page.reload();
+    await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible({
+      timeout: FIRST_SCREEN_TIMEOUT_MS,
+    });
+    expect(dropped).toBe(1);
+  });
+});
+
 test('offline without a remembered member: the sign-in page says it is offline', async ({
   page,
   context,

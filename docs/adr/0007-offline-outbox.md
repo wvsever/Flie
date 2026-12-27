@@ -19,3 +19,11 @@ Field workers often have no signal when they arrive on site. One-tap **Start wor
 ## Consequences
 
 A worker can start, pause and stop with no signal, close the app, and have the actions sent later, at most once each. Late actions are still subject to the 7-day window and ordering rules in ADR 0006, so a phone left offline too long produces rejected actions for a supervisor to correct (T3). Anyone who picks up an unlocked phone within the grace period can record time as the remembered member. That is the shared-device risk [K-498defbb-8d00-437f-a994-b2f989101601](../risks-details.md#k-498defbb-8d00-437f-a994-b2f989101601), and shared devices need their own mode (C2). Background sync is not used because it is unavailable on iOS.
+
+## Amendment, 27 December 2026: a first page that cannot open is loaded once more
+
+Accepted by the agent. In repeated local runs Chromium dropped one of the app's own scripts right after a reload in 7 of 308 openings (`net::ERR_ABORTED`), online as well as offline and with every file in the service worker's cache. The router then had no page to show and the screen stayed blank until someone reloaded it. Why the browser drops the request is not known.
+
+- When the very first navigation fails, the app reloads itself once, and not again within 30 seconds, so a lasting fault cannot loop.
+- Once a page showed, nothing reloads by itself: what someone is typing stays.
+- With the change, 140 of 140 openings in the same kind of run succeeded. A dropped messages file is not covered: the page then opens with its text keys, as before.
