@@ -100,6 +100,16 @@ import {
             <span class="muted">{{ i18n.t('publicChain.together.note') }}</span>
           </p>
         }
+        @if (partner(); as partner) {
+          <details data-partner>
+            <summary>{{ i18n.t('publicChain.partner') }}</summary>
+            @if (partner.same) {
+              <p>{{ i18n.t('publicChain.partner.same', partner.values) }}</p>
+            }
+            <p>{{ i18n.t('publicChain.partner.higher', partner.values) }}</p>
+            <p>{{ i18n.t('publicChain.partner.how') }}</p>
+          </details>
+        }
         @if (tooLow() || together()?.over) {
           <details data-exemption>
             <summary>{{ i18n.t('publicChain.exemption') }}</summary>
@@ -230,6 +240,20 @@ export class ProjectRecognition {
 
   /** No recognition, or one of too low a class: an exemption is then possible in few cases. */
   protected readonly tooLow = computed(() => this.advice().kind === 'not-covered');
+
+  /**
+   * A temporary partnership can reach the class (Act of 20 March 1991, art. 11): one partner has it,
+   * or two partners share the class just below, which does not work from the lowest class.
+   */
+  protected readonly partner = computed(() => {
+    const advice = this.advice();
+    if (advice.kind !== 'not-covered') return null;
+    const { needed, held } = advice;
+    return {
+      same: held !== null && held > 1 && held === needed - 1,
+      values: { category: this.contract().category ?? '', needed, held: held ?? 0 },
+    };
+  });
 
   protected readonly classLine = computed((): string => {
     const advice = this.advice();

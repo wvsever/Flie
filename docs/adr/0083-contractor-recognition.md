@@ -63,3 +63,16 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 - **Not on the page:** the separate rule for Proximus. An AI reading of the saved texts; no lawyer checked it.
 
 Evidence: [EV-c81c234b-36e0-4e63-a65a-a1a697a1d120](../evidence/ev-c81c234b-36e0-4e63-a65a-a1a697a1d120.md).
+
+## Amendment, 27 December 2026: a temporary partnership
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Text on the page only: no migration, nothing stored or sent.
+
+- **When it shows.** Only when no recorded recognition covers the class needed, folded, before the text about an exemption.
+- **What the Act of 20 March 1991, art. 11 says.** A partnership may do the works when one partner has the class and category needed and the others meet art. 4, § 1, 1° to 4° and 7°. Two partners of the same class and category count as one class higher, except from the lowest class. The page names that second way only when the class recorded is exactly one below the class needed and is not class 1.
+- **Works at the same time** now say that only the company's own share in a partnership counts (royal decree of 26 September 1991, art. 3, § 3). Flie still counts the whole recorded value, because it does not know the share.
+- Flie does not look for partners and records none.
+
+Still not built: equivalence without a recognition, and the share in a partnership.
+
+Evidence: [EV-391eb0a4-b869-494c-a176-6a4222491fc6](../evidence/ev-391eb0a4-b869-494c-a176-6a4222491fc6.md).

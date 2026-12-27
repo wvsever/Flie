@@ -162,6 +162,28 @@ describe('ProjectRecognition (BC31)', () => {
     expect(root().querySelector('[data-together]')).toBeNull();
   });
 
+  it('says when a temporary partnership reaches the class needed', async () => {
+    const partner = (): string => tidy(root().querySelector('[data-partner]'));
+    const hold = async (classes: CompanyRecognition[]): Promise<void> => {
+      fixture.destroy();
+      fixture = TestBed.createComponent(ProjectRecognition);
+      await show({ ...CONTRACT, category: 'D' }, classes, []);
+    };
+    // Class 3 is needed: two partners of class 2 reach it together.
+    await hold([own('D', 2)]);
+    expect(partner()).toContain('also recognised in D, class 2, your temporary partnership counts');
+    expect(partner()).toContain('one of its partners is recognised in D, class 3 or higher');
+    // One class is all that sharing the same class adds.
+    await hold([own('D', 1)]);
+    expect(partner()).not.toContain('also recognised');
+    expect(partner()).toContain('class 3 or higher');
+    await hold([]);
+    expect(partner()).not.toContain('also recognised');
+    expect(partner()).toContain('class 3 or higher');
+    await hold([own('D', 3)]);
+    expect(partner()).toBe('');
+  });
+
   it('explains an exemption only when the class or the limit is a problem', async () => {
     const over = { ...PROJECT, id: 'p2', contractValueExclVatCents: 900_000_000 };
     await show({ ...CONTRACT, category: 'D' }, [own('D', 3)], [], [PROJECT, over]);
