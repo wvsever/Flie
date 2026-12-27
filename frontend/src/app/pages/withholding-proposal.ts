@@ -2,19 +2,24 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   linkedSignal,
+  signal,
+  untracked,
   type WritableSignal,
   type OnInit,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { PaymentDrafts } from '../shared/payment-draft';
 import { InvoicePrefills } from '../shared/payment-prefill';
 import { localToday } from '../shared/today';
+import type { PaymentEntry, PaymentListing } from './counterparty-payment-rules';
 import { formatMoney, parseCents, plainAmount } from './invoice-rules';
 import type { RetainmentMode } from './withholding-check-rules';
 import { WithholdingConsult } from './withholding-consult';
@@ -22,6 +27,7 @@ import {
   proposalCsv,
   proposeWithholding,
   REGIMES,
+  withheldSince,
   WITHHOLDING_RATES,
   type Certificate,
   type PaymentKind,
@@ -183,6 +189,20 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
             />
           </div>
         </div>
+        @if (alreadyWithheld()[regime]; as cents) {
+          <p class="small notice" role="note" [attr.data-already]="regime">
+            {{
+              i18n.t('withholdingProposal.already', {
+                name: i18n.t(regimeKey(regime)),
+                day: i18n.formatLocalDate(certificateDay()[regime] ?? ''),
+                amount: money(cents),
+              })
+            }}
+          </p>
+        }
+      }
+      @if (certificateRegimes().length > 0 && recorded() === 'failed') {
+        <p class="small muted" role="status">{{ i18n.t('withholdingProposal.alreadyUnread') }}</p>
       }
 
       <div aria-live="polite">
@@ -258,6 +278,7 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
 })
 export class WithholdingProposal implements OnInit {
   protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
   private readonly router = inject(Router);
   private readonly drafts = inject(PaymentDrafts);
   private readonly prefills = inject(InvoicePrefills);
@@ -312,6 +333,49 @@ export class WithholdingProposal implements OnInit {
         (parseCents(this.invoice()) ?? 0) >= WITHHOLDING_RATES.certificateFromCents,
     ),
   );
+
+  /** The payments recorded for this company, read only once a certificate can limit an amount. */
+  protected readonly recorded = signal<readonly PaymentEntry[] | 'failed'>([]);
+  protected readonly alreadyWithheld = computed(() => {
+    const entries = this.recorded();
+    const sums: Partial<Record<Regime, number>> = {};
+    if (entries === 'failed') return sums;
+    for (const regime of this.certificateRegimes())
+      sums[regime] = withheldSince(
+        entries,
+        regime,
+        this.certificateDay()[regime] ?? '',
+        this.paymentDay(),
+      );
+    return sums;
+  });
+  /** The company whose payments are needed; null while no certificate field is shown. */
+  private readonly paymentsOf = computed(() =>
+    this.certificateRegimes().length > 0 ? this.companyNumber() : null,
+  );
+
+  constructor() {
+    effect(() => {
+      const number = this.paymentsOf();
+      untracked(() => {
+        this.recorded.set([]);
+        if (number !== null) void this.loadPayments(number);
+      });
+    });
+  }
+
+  private async loadPayments(number: string): Promise<void> {
+    let entries: readonly PaymentEntry[] | 'failed' = 'failed';
+    try {
+      entries = (
+        await this.api.get<PaymentListing>(`/counterparty-payments?companyNumber=${number}`)
+      ).entries;
+    } catch {
+      // The proposal stays usable; the page says that it could not look.
+    }
+    // Another company chosen meanwhile: its own payments count.
+    if (this.paymentsOf() === number) this.recorded.set(entries);
+  }
 
   protected readonly proposal = computed(() => {
     const paymentCents = parseCents(this.payment());

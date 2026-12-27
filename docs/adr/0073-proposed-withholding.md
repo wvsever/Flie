@@ -50,3 +50,13 @@ The owner accepted payments recorded by hand on 23 December 2026 (item 177) and 
 - **What is not kept:** the proposed amounts beside the confirmed ones, the rate version, the certificate and the debts the service showed. The downloaded list holds the first two.
 - **Personal data.** The amounts follow the payment: administrators only, the company's own number of years, the CSV per company (three columns at the end) and early deletion. The audit still holds the revision only.
 - Flie withholds, sends and pays nothing, and blocks no payment for its amounts. It does not compare the saved amounts with a proposal.
+
+## Amendment, 27 December 2026: earlier withholdings beside a certificate
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), for the point left open under *Not in this slice*. No migration and nothing stored; the page reads payments the office can already read.
+
+- When the office fills in the day a certificate was issued, the page adds up what the payments recorded for that company say was withheld for that debt, from that day up to the payment day. A corrected payment counts once, as corrected.
+- **It is a note, never a subtraction.** A certificate can be issued after a payment of the same day, and only payments recorded in Flie are known. The office asks what is left and fills it in.
+- The payments are read only once a certificate can limit an amount. When they cannot be read the page says so, and the proposal stays usable.
+
+Evidence: [EV-c6d0c410-f169-456a-8bab-96a15b9a3a4d](../evidence/ev-c6d0c410-f169-456a-8bab-96a15b9a3a4d.md).

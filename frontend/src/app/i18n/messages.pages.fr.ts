@@ -7154,6 +7154,10 @@ export const pagesFr: PageMessages = {
   'withholdingProposal.regime.rsvz': 'Cotisations d’indépendant (INASTI)',
   'withholdingProposal.certificateDebt': 'Dette sur l’attestation (€, facultatif) : {name}',
   'withholdingProposal.certificateDay': 'Attestation délivrée le : {name}',
+  'withholdingProposal.already':
+    '{name} : Flie contient {amount} de retenues enregistrées pour cette entreprise depuis le {day}. L’attestation n’en tient peut-être pas compte. Demandez quelle dette il reste et indiquez-la ; Flie ne déduit rien lui-même.',
+  'withholdingProposal.alreadyUnread':
+    'Flie n’a pas pu lire ce qui a déjà été retenu pour cette entreprise.',
   'withholdingProposal.confirm': 'Retenir (€) : {name}',
   'withholdingProposal.why': 'Proposition : {amount}, {percent} % hors TVA. {source}.',
   'withholdingProposal.note.limited-by-certificate': 'Limité à la dette sur l’attestation.',

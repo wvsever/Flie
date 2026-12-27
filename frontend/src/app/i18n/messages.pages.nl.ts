@@ -7095,6 +7095,10 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.regime.rsvz': 'Sociale bijdragen zelfstandigen (RSVZ)',
   'withholdingProposal.certificateDebt': 'Schuld op het attest (€, optioneel): {name}',
   'withholdingProposal.certificateDay': 'Attest afgeleverd op: {name}',
+  'withholdingProposal.already':
+    '{name}: in Flie staat {amount} als ingehouden bij dit bedrijf sinds {day}. Misschien telt het attest dat niet mee. Vraag hoeveel schuld er nog is en vul dat in; Flie trekt zelf niets af.',
+  'withholdingProposal.alreadyUnread':
+    'Flie kon niet lezen wat eerder bij dit bedrijf is ingehouden.',
   'withholdingProposal.confirm': 'Inhouden (€): {name}',
   'withholdingProposal.why': 'Voorstel: {amount}, {percent}% zonder btw. {source}.',
   'withholdingProposal.note.limited-by-certificate': 'Beperkt tot de schuld op het attest.',

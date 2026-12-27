@@ -6958,6 +6958,10 @@ export const pagesEn = {
   'withholdingProposal.regime.rsvz': 'Self-employed contributions (RSVZ)',
   'withholdingProposal.certificateDebt': 'Debt on the certificate (€, optional): {name}',
   'withholdingProposal.certificateDay': 'Certificate issued on: {name}',
+  'withholdingProposal.already':
+    '{name}: Flie has {amount} recorded as withheld from this company since {day}. The certificate may not count that. Ask how much of the debt is left and fill that in; Flie subtracts nothing itself.',
+  'withholdingProposal.alreadyUnread':
+    'Flie could not read what was withheld from this company before.',
   'withholdingProposal.confirm': 'Withhold (€): {name}',
   'withholdingProposal.why': 'Proposed: {amount}, {percent}% without VAT. {source}.',
   'withholdingProposal.note.limited-by-certificate': 'Limited to the debt on the certificate.',

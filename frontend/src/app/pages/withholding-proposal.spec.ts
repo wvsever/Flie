@@ -153,6 +153,71 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
     expect(field('confirm-rsz').value).toBe('175.00');
   });
 
+  it('names what was already withheld since the certificate, and subtracts nothing', async () => {
+    const paid = (
+      paymentId: string,
+      revision: number,
+      paidOn: string,
+      taxCents: number | null,
+    ) => ({
+      id: `${paymentId}-${String(revision)}`,
+      paymentId,
+      revision,
+      companyNumber: '0417497106',
+      paidOn,
+      amountCents: 100_000,
+      invoiceReference: null,
+      withheld: taxCents === null ? null : { rszCents: 0, taxCents, rsvzCents: 0 },
+      check: null,
+      recordedBy: 'u1',
+      recordedByName: 'Alex (synthetic)',
+      recordedAt: `${paidOn}T09:00:00.000Z`,
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const url = '/api/v1/counterparty-payments?companyNumber=0417497106';
+    http.expectNone(url);
+    await fill('proposal-invoice', '8000');
+    await fill('proposal-payment', '4000');
+    await tick(1);
+    http.expectOne(url).flush({
+      companies: [],
+      entries: [
+        // Before the certificate, corrected, without a record of withholding, and after this payment.
+        paid('a', 1, '2026-12-19', 5_000),
+        paid('b', 1, '2026-12-21', 9_000),
+        paid('b', 2, '2026-12-21', 7_000),
+        paid('c', 1, '2026-12-22', null),
+        paid('d', 1, '2026-12-23', 1_000),
+        paid('e', 1, '2026-12-24', 2_000),
+      ],
+      truncated: false,
+      years: 7,
+    });
+    await settle(fixture);
+    await fill('certificate-debt-tax', '120');
+    expect(root.querySelector('[data-already]')).toBeNull();
+    await fill('certificate-day-tax', '2026-12-20');
+    expect(text('[data-already="tax"]')).toContain('has €80.00 recorded as withheld');
+    expect(field('confirm-tax').value).toBe('120.00');
+    // Another company starts again, without the first one's payments.
+    fixture.componentRef.setInput('companyNumber', '0403170701');
+    await settle(fixture);
+    expect(root.querySelector('[data-already]')).toBeNull();
+    http.verify();
+  });
+
+  it('says when it could not read the earlier payments, and still proposes', async () => {
+    await fill('proposal-invoice', '8000');
+    await fill('proposal-payment', '8000');
+    await tick(1);
+    TestBed.inject(HttpTestingController)
+      .expectOne((request) => request.url.startsWith('/api/v1/counterparty-payments'))
+      .flush(null, { status: 503, statusText: 'Unavailable' });
+    await settle(fixture);
+    expect(root.textContent).toContain('could not read what was withheld');
+    expect(field('confirm-tax').value).toBe('1200.00');
+  });
+
   it('limits the amount to a valid certificate from 7,143 euro', async () => {
     await fill('proposal-invoice', '10000');
     await fill('proposal-payment', '10000');
