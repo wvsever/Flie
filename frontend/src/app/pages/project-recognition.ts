@@ -41,6 +41,9 @@ import {
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
   styles: `
+    [data-recognition] summary {
+      padding-block: 0.25rem;
+    }
     .chain-list {
       display: none;
     }
