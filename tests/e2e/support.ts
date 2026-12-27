@@ -11,6 +11,16 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
+/**
+ * The day in Belgium, some days from today. Flie shows the Belgian day; the UTC day is still
+ * yesterday in the first hour or two after midnight, and on a Monday that is another week.
+ */
+export function belgianDay(offset = 0): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+    Date.now() + offset * 86_400_000,
+  );
+}
+
 export function collectProblems(page: Page): string[] {
   const problems: string[] = [];
   page.on('console', (message: ConsoleMessage) => {

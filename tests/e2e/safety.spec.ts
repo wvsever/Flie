@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { belgianDay, expectNoAxeViolations, signInAs } from './support';
 
 // BC8, ADR 0039: the company requires a qualification on a site; the plan warns for a planned
 // worker who lacks it until it is recorded; a supervisor reads validity only; a worker sees their
@@ -21,7 +21,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await signInAs(page, /Alex Admin/);
   // A worker of their own, planned today at Harbour Lane, so the browser projects do not meet.
   const name = `Noor ${test.info().project.name} ${String(Date.now())} (demo)`;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = belgianDay();
   const { assignmentId, statuses } = await page.evaluate(
     async ([displayName, employerId, site, day, robin]) => {
       const post = (url: string, body: unknown, method = 'POST') =>
@@ -199,7 +199,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await robinContext.close();
 
   // Tests that count Harbour Lane's crew share this worker's database: take Noor off it again.
-  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  const yesterday = belgianDay(-1);
   const ended = await page.evaluate(
     async ([id, day]) =>
       (
