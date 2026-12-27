@@ -244,6 +244,12 @@ describe('Vehicles', () => {
     expect(root.textContent).toContain('Vehicle added.');
   });
 
+  it('says that a vehicle in use can change hands on the last day', async () => {
+    await render([VAN]);
+    expect(root.querySelector('[data-handover-hint]')?.textContent).toContain('on the same day');
+    fixture.destroy();
+  });
+
   it('explains an overlapping assignment of a shared vehicle in words', async () => {
     await render([VAN]);
     type('#assign-worker-v1', 'w2');
@@ -262,7 +268,7 @@ describe('Vehicles', () => {
     flushLoad([VAN]);
     await settle(fixture);
     expect(root.querySelector('.notice-error')?.textContent).toContain(
-      'End their assignment first, then assign it from the next day.',
+      'End their assignment first. It can go to somebody else from that last day on.',
     );
   });
 });

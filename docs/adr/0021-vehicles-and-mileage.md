@@ -75,3 +75,14 @@ Accepted by the agent under the owner's wishes of 23 and 24 December 2026 (open 
 ## Amendment, 27 December 2026: the Walloon parking disc
 
 Accepted by the agent, as the note of 6 December proposed. Under a vehicle's emission facts, a lorry of category N2 or N3 now shows one line: from 1 June 2027, in a built-up area in Wallonia, a vehicle above 7.5 tonnes parked on the public road shows a parking disc, for at most 8 hours in a row unless local rules say otherwise (Walloon government decree of 17 July 2025, art. 20, § 3; in force by art. 30, as amended on 25 June 2026). It is advice from an AI reading; no lawyer checked it. Flie does not record the maximum mass, so the line names the limit and the office judges whether it applies. No migration, no choice and nothing recorded. Evidence: [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](../evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md).
+
+## Amendment, 27 December 2026: a vehicle that changes hands during the day
+
+Accepted by the agent. The consequences above named it as a limit: a van that one crew left at the depot at noon could go to another worker only from the next day, so somebody's afternoon trips were refused.
+
+- **The last day of one worker can be the first of the next.** Two assignments of one vehicle may share that single day, and no other. The same worker twice on a day is still refused, as are longer overlaps (409 `overlapping-vehicle-assignment`).
+- **Both record their own trips that day.** The readings keep them apart: two trips of a vehicle can never overlap, whoever drove.
+- **Flie does not know the hour.** A letter about a fine on that day names both workers as assigned, with who recorded a trip ([ADR 0128](0128-vehicle-fine-letters.md)); the office decides who drove.
+- No migration, no company choice and no new record.
+
+Evidence: [EV-291a2613-3894-4324-9dbd-092f5fae5bee](../evidence/ev-291a2613-3894-4324-9dbd-092f5fae5bee.md).

@@ -214,6 +214,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     }
                   </ul>
                   @if (vehicle.state === 'active') {
+                    @if (inUse(vehicle)) {
+                      <p class="muted small" data-handover-hint>
+                        {{ i18n.t('vehicles.handover') }}
+                      </p>
+                    }
                     <form class="form-row" (submit)="assign($event, vehicle)">
                       <div class="field grow">
                         <label class="field-label" [for]="'assign-worker-' + vehicle.id">{{
@@ -361,6 +366,10 @@ export class Vehicles implements OnInit {
       ...all,
       [vehicleId]: { ...this.draft(vehicleId), [field]: value },
     }));
+  }
+
+  protected inUse(vehicle: VehicleView): boolean {
+    return vehicle.assignments.some(({ endsOn }) => endsOn === null || endsOn >= this.today);
   }
 
   protected period(assignment: { startsOn: string; endsOn: string | null }): string {

@@ -3344,6 +3344,8 @@ export const pagesNl: PageMessages = {
   'vehicles.archived': 'Gearchiveerd',
   'vehicles.unassigned': 'Aan niemand toegewezen.',
   'vehicles.endFor': 'Gebruik van {vehicle} door {name} beëindigen',
+  'vehicles.handover':
+    'Om het door te geven, beëindigt u eerst het huidige gebruik. De volgende persoon kan dezelfde dag beginnen; elk noteert dan de eigen ritten.',
   'vehicles.assignTo': '{vehicle} toewijzen aan',
   'vehicles.chooseWorker': 'Kies een werknemer',
   'vehicles.startsOn': 'Vanaf',
@@ -3354,7 +3356,7 @@ export const pagesNl: PageMessages = {
   'vehicles.archivedDone': 'Voertuig gearchiveerd.',
   'vehicles.restored': 'Voertuig hersteld.',
   'vehicles.error.overlapping':
-    'Iemand heeft dit voertuig al op een van die dagen. Beëindig eerst die toewijzing en wijs het dan toe vanaf de volgende dag.',
+    'Iemand heeft dit voertuig al op een van die dagen. Beëindig eerst die toewijzing. Vanaf die laatste dag kan het naar iemand anders.',
   'vehicles.error.assigned':
     'Dit voertuig is nog toegewezen. Beëindig de toewijzing voor je het archiveert.',
   'vehicles.error.archived': 'Dit voertuig is gearchiveerd. Herstel het eerst.',

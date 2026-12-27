@@ -158,7 +158,25 @@ describe('vehicles', () => {
 });
 
 describe('a shared vehicle', () => {
-  it('is with one worker a day, and is reassigned by ending one assignment and starting the next', async () => {
+  it('changes hands during a day: both record their own trips, kept apart by the readings', async () => {
+    const id = await van();
+    const assignment = await json<Assignment>(await assign(id, ROBIN, addDays(today(), -10)));
+    const ended = await call(`/api/v1/vehicle-assignments/${assignment.id}/end`, {
+      method: 'POST',
+      cookie: admin,
+      body: { endsOn: today(), version: assignment.version },
+    });
+    expect(ended.status).toBe(200);
+    expect((await assign(id, SAM, today())).status).toBe(201);
+    expect((await record(tripBody(id, { startReading: 1000, endReading: 1030 }))).status).toBe(201);
+    const over = await record(tripBody(id, { startReading: 1020, endReading: 1060 }), supervisor);
+    expect(await reason(over)).toBe('overlapping-trip');
+    expect(
+      (await record(tripBody(id, { startReading: 1030, endReading: 1060 }), supervisor)).status,
+    ).toBe(201);
+  });
+
+  it('is with one worker at a time, and is reassigned by ending one assignment and starting the next', async () => {
     const id = await van();
     const yesterday = addDays(today(), -1);
     const robinAssigned = await assign(id, ROBIN, addDays(today(), -10));
