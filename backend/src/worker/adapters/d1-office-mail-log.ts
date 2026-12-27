@@ -13,6 +13,7 @@ import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
   CLAIMS_DUE,
+  INBOX_UNREAD,
   LATE_INVOICES,
   QUOTATIONS_TO_ASK,
   RECEIPTS_TO_REPAY,
@@ -69,7 +70,8 @@ const PAPERS_DUE = `SELECT
   ${SUPPLIER_INVOICES_DUE} AS supplierInvoices,
   ${QUOTATIONS_TO_ASK} AS quotations,
   (SELECT count(*) FROM ${CLAIMS_DUE}) AS claims,
-  ${RECEIPTS_TO_REPAY} AS repayments`;
+  ${RECEIPTS_TO_REPAY} AS repayments,
+  ${INBOX_UNREAD} AS inbox`;
 
 /** As many tenders as the Overview reads, latest last day first. */
 const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';

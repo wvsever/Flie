@@ -124,4 +124,6 @@ export interface ReceiptStore {
   handled(provider: string, references: readonly string[]): Promise<ReadonlySet<string>>;
   /** Marks one as set aside; an earlier mark stays. */
   setAside(provider: string, reference: string, at: string): Promise<void>;
+  /** Remembers when the office last saw what waits at the connected provider. */
+  looked(provider: string, at: string): Promise<void>;
 }

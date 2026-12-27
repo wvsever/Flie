@@ -16120,6 +16120,7 @@ paths:
                     pumpingReturns,
                     publicLetters,
                     publicAdvances,
+                    inboxUnread,
                     wasteReceipts,
                     wasteRegister,
                     privacyRequests,
@@ -16184,6 +16185,11 @@ paths:
                     type: integer
                     minimum: 0
                     description: Letters still to send on public works, near or past their last day (ADR 0097).
+                  inboxUnread:
+                    type: integer
+                    minimum: 0
+                    maximum: 1
+                    description: 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185).
                   publicAdvances:
                     type: integer
                     minimum: 0

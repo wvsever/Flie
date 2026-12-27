@@ -529,7 +529,10 @@ describe('OfficeReminder', () => {
     });
     const page = await render(
       OfficeReminder,
-      ['/office-reminders', { ...none, inspectionDay: null, receiptsToRepay: 2, starters: 3 }],
+      [
+        '/office-reminders',
+        { ...none, inspectionDay: null, receiptsToRepay: 2, starters: 3, inboxUnread: 1 },
+      ],
       [
         '/payroll/wage-categories',
         {
@@ -554,6 +557,9 @@ describe('OfficeReminder', () => {
     expect(page.root.querySelector('a[href="/expense-receipts"]')?.textContent).toContain(
       '2 approved receipts without a recorded repayment',
     );
+    expect(
+      page.root.querySelector('a[href="/withholding-checks/supplier-invoices"]')?.textContent,
+    ).toContain('Nobody has looked for a week at the invoices waiting at the Peppol provider');
     expect(page.root.querySelector('a[href="/payroll/wage-categories"]')?.textContent).toContain(
       '1 date about a worker’s wage category, if they are starting out in the trade:',
     );

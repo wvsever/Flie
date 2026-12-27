@@ -66,6 +66,8 @@ export interface OfficeCounts {
   readonly claims: number;
   /** Approved receipts nobody recorded a repayment for (BC14). */
   readonly repayments: number;
+  /** 1 when nobody looked for a week at the Peppol provider's inbox (BC38). */
+  readonly inbox: number;
 }
 
 const KINDS = [
@@ -100,6 +102,7 @@ const KINDS = [
   'quotations',
   'claims',
   'repayments',
+  'inbox',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -134,6 +137,7 @@ export const NOTHING_DUE: OfficeCounts = {
   quotations: 0,
   claims: 0,
   repayments: 0,
+  inbox: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -234,6 +238,7 @@ const WORDS: Readonly<
       quotations: 'Quotations to ask the customer about',
       claims: 'Claims to enter in a bankruptcy',
       repayments: 'Approved receipts to pay back',
+      inbox: 'Peppol inbox nobody looked at for a week',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -274,6 +279,7 @@ const WORDS: Readonly<
       quotations: 'Offertes om bij de klant na te vragen',
       claims: 'Schuldvorderingen om in een faillissement in te dienen',
       repayments: 'Goedgekeurde bonnetjes om terug te betalen',
+      inbox: 'Peppol-inbox waar al een week niemand naar keek',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -313,6 +319,7 @@ const WORDS: Readonly<
       quotations: 'Devis à relancer auprès du client',
       claims: 'Créances à déclarer dans une faillite',
       repayments: 'Tickets approuvés à rembourser',
+      inbox: 'Boîte Peppol que personne n’a consultée depuis une semaine',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

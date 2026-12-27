@@ -46,6 +46,8 @@ interface OfficeReminders {
   readonly publicLetters?: number;
   /** Absent in an answer from before it (BC81). */
   readonly publicAdvances?: number;
+  /** Absent in an answer from before it (BC38). */
+  readonly inboxUnread?: number;
   /** Absent in an answer from before them (BC14, BC35). */
   readonly receiptsToRepay?: number;
   readonly starters?: number;
@@ -222,6 +224,14 @@ export class OfficeReminder implements OnInit {
         found.supplierInvoicesDue,
         '/withholding-checks/supplier-invoices/to-pay',
       ),
+      ...((found.inboxUnread ?? 0) === 0
+        ? []
+        : [
+            {
+              link: '/withholding-checks/supplier-invoices',
+              text: this.i18n.t('officeReminder.inbox'),
+            },
+          ]),
       ...counted('officeReminder.repay', found.receiptsToRepay ?? 0, '/expense-receipts'),
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),

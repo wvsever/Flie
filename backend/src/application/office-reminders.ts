@@ -25,6 +25,8 @@ import { today, type SiteDeps } from './sites';
 /** How many days ahead a supplier invoice or a claim is announced. */
 export const DUE_WITHIN_DAYS = 7;
 export const CLAIM_WITHIN_DAYS = 30;
+/** After how many days without a look the Peppol provider's inbox is named. */
+export const INBOX_DAYS = 7;
 
 /** How far ahead the plan is read for the facilities on a site. */
 export const PLAN_AHEAD_DAYS = 14;
@@ -76,6 +78,8 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly publicLetters: number;
   /** Advances on public contracts asked for 30 days ago or more, not received (BC81, ADR 0157). */
   readonly publicAdvances: number;
+  /** 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185). */
+  readonly inboxUnread: number;
 }
 
 export interface OfficeReminderStore {

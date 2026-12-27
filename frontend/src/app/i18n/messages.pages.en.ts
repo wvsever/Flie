@@ -9668,6 +9668,8 @@ export const pagesEn = {
   'officeReminder.late.one': '1 customer invoice is late',
   'officeReminder.supplier': '{count} supplier invoices are due this week or overdue',
   'officeReminder.supplier.one': '1 supplier invoice is due this week or overdue',
+  'officeReminder.inbox':
+    'Nobody has looked for a week at the invoices waiting at the Peppol provider',
   'officeReminder.ask': '{count} quotations without an answer to ask about today',
   'officeReminder.ask.one': '1 quotation without an answer to ask about today',
   'officeReminder.claim': 'Bankruptcy: enter your claim by {day}',

@@ -47,6 +47,8 @@ export async function listInbox(
     allowed.value.name,
     readable.map((document) => document.reference),
   );
+  // Only an answer counts as looking: without one, invoices may still be waiting.
+  await deps.receipts.looked(allowed.value.name, new Date(deps.clock.now()).toISOString());
   // Told only now, not when the office saves: a provider that is down never holds up that work.
   await Promise.all(
     readable

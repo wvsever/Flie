@@ -1,10 +1,10 @@
-import { CLAIM_WITHIN_DAYS, DUE_WITHIN_DAYS } from '../../application/office-reminders';
+import { CLAIM_WITHIN_DAYS, DUE_WITHIN_DAYS, INBOX_DAYS } from '../../application/office-reminders';
 import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
 
 /**
- * What asks for a look about money (BC14, BC66, BC69, BC70 and BC77), counted alike on the Overview
+ * What asks for a look about money (BC14, BC38, BC66, BC69, BC70 and BC77), counted alike on the Overview
  * and in the weekly office e-mail. ?1 is today; customer invoices issued before ?2 are no longer
  * followed.
  */
@@ -32,3 +32,10 @@ export const CLAIMS_DUE = `bankruptcy_files b
 /** Approved receipts nobody recorded a repayment for. */
 export const RECEIPTS_TO_REPAY = `(SELECT count(*) FROM expense_receipts e
   WHERE e.state = 'approved' AND e.repaid_on IS NULL AND e.repayment_not_needed = 0)`;
+
+/**
+ * 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185), after
+ * somebody did before. Its test environment holds no real invoices.
+ */
+export const INBOX_UNREAD = `(SELECT count(*) FROM e_invoice_connection
+  WHERE test = 0 AND date(inbox_read_at) <= date(?1, '-${String(INBOX_DAYS)} days'))`;

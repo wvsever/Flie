@@ -9845,6 +9845,8 @@ export const pagesNl: PageMessages = {
   'officeReminder.late.one': '1 klantfactuur is te laat betaald',
   'officeReminder.supplier': '{count} leveranciersfacturen zijn deze week of eerder te betalen',
   'officeReminder.supplier.one': '1 leveranciersfactuur is deze week of eerder te betalen',
+  'officeReminder.inbox':
+    'Al een week keek niemand naar de facturen die bij de Peppol-provider wachten',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',
