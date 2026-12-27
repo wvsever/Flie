@@ -224,3 +224,4 @@
 | [EV-7a941836-841e-4110-bb6c-f78824215fba](evidence/ev-7a941836-841e-4110-bb6c-f78824215fba.md#ev-7a941836-841e-4110-bb6c-f78824215fba) | Cost of all projects (BC10) |
 | [EV-555cfb80-1ac7-4d79-9ba4-94796c2c6597](evidence/ev-555cfb80-1ac7-4d79-9ba4-94796c2c6597.md#ev-555cfb80-1ac7-4d79-9ba4-94796c2c6597) | Approved hours in a claim's statement (BC25) |
 | [EV-f9d96416-82f4-4953-8708-d45a0215d8e7](evidence/ev-f9d96416-82f4-4953-8708-d45a0215d8e7.md#ev-f9d96416-82f4-4953-8708-d45a0215d8e7) | Encrypted work permits (BC4, BC36) |
+| [EV-3db78ed4-d7d2-40ef-a82f-34e36a24c4c2](evidence/ev-3db78ed4-d7d2-40ef-a82f-34e36a24c4c2.md#ev-3db78ed4-d7d2-40ef-a82f-34e36a24c4c2) | A copy address on letters by e-mail (BC54, BC64, BC66, BC69, BC76) |

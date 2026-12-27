@@ -12,6 +12,7 @@ const URL = '/api/v1/letter-mails';
 const mail = (over: Record<string, unknown> = {}) => ({
   id: 'm1',
   recipient: 'ann@example.invalid',
+  copyTo: null,
   subject: 'Reminder',
   text: 'Dear customer',
   state: 'sent',
@@ -101,6 +102,7 @@ describe('LetterMail', () => {
       kind: 'payment-reminder',
       subjectId: 'i1',
       recipient: 'ann@example.invalid',
+      copyTo: null,
       subject: 'Reminder',
       text: 'Hello,\n\nPlease pay.',
       writtenOn: '2026-12-01',
@@ -123,6 +125,29 @@ describe('LetterMail', () => {
     await press('Send…');
     await type('[id$="-to"]', 'other@example.invalid');
     expect(find('Yes, send it')).toBeNull();
+  });
+
+  it('names the copy address in the question and in the list, and asks again when it changes', async () => {
+    await show({ suggested: 'ann@example.invalid' });
+    await press('Send by e-mail');
+    await type('[id$="-copy"]', ' partner@example.invalid ');
+    await press('Send…');
+    expect(page().textContent).toContain(
+      'Send this letter to ann@example.invalid, with a copy to partner@example.invalid?',
+    );
+    await type('[id$="-copy"]', 'architect@example.invalid');
+    expect(find('Yes, send it')).toBeNull();
+    await press('Send…');
+    await press('Yes, send it');
+    const request = posted();
+    expect(request.request.body).toMatchObject({ copyTo: 'architect@example.invalid' });
+    const went = mail({ copyTo: 'architect@example.invalid' });
+    request.flush({ mail: went, replayed: false });
+    await settle(fixture);
+    await list({ mails: [went] });
+    expect(page().querySelector('[data-letter]')?.textContent).toContain(
+      'ann@example.invalid, copy to architect@example.invalid',
+    );
   });
 
   it('does not call a letter sent without an answer, and offers the same one again', async () => {

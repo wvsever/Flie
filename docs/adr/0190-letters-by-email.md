@@ -29,7 +29,7 @@ The mail provider is the company's processor. The privacy papers name both.
 
 ## Limits
 
-Replies go to `MAIL_FROM`, not to Flie. Flie does not know whether a letter was read or bounced. Not in this slice: attachments and PDF, more than one recipient, the letter with interest and costs, the access notice in the client's name, and automatic sending.
+Replies go to `MAIL_FROM`, not to Flie. Flie does not know whether a letter was read or bounced. Not in this slice: attachments and PDF, more than one recipient (one copy since 27 December 2026), the letter with interest and costs, the access notice in the client's name, and automatic sending.
 
 An AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
 
@@ -67,3 +67,13 @@ Accepted by the agent for [BC54](../belgian-construction/bc54.md) under the deci
 - It needs the choice `neighbourPhotos` too, and is refused for an archived site.
 - An address is proposed as for a quotation: the last one used for the site's project, or its only customer with access.
 - It goes with its notice, and after the years for photos of the street, like an invitation. An AI reading; no lawyer checked it.
+
+## Amendment: a copy to a second address (27 December 2026)
+
+Accepted by the agent for [BC54](../belgian-construction/bc54.md), [BC64](../belgian-construction/bc64.md), [BC66](../belgian-construction/bc66.md), [BC69](../belgian-construction/bc69.md) and [BC76](../belgian-construction/bc76.md) under the decision above. Migration `0299_letter_mail_copy.sql`. An owner often wants a letter to reach a partner or an architect too, and a second letter would count as a second reminder.
+
+- The office may type one second address. It gets the same e-mail as a visible copy, and the page says that both addresses see each other.
+- The question before sending names both addresses. A copy to the first address again is refused.
+- Flie never proposes a copy address, and never proposes one later as the address of a letter.
+- One letter stays one letter: one entry, one reminder, one of the 50 a day.
+- A customer's export also holds letters they got as a copy. Their erasure takes their address off those letters; the letter itself stays, because it went to somebody else.

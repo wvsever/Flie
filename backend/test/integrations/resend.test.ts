@@ -43,6 +43,15 @@ describe('Resend adapter', () => {
     });
   });
 
+  it('adds the one copy address when there is one', async () => {
+    const { resend, calls } = sender(() => Response.json({ id: 'msg-2' }));
+    await resend.send({ ...message, cc: 'partner@example.invalid' });
+    expect(JSON.parse(calls[0]?.init.body as string)).toMatchObject({
+      to: ['ann@example.invalid'],
+      cc: ['partner@example.invalid'],
+    });
+  });
+
   it('names why a send failed, and never throws', async () => {
     for (const [status, reason] of [
       [401, 'unauthorized'],

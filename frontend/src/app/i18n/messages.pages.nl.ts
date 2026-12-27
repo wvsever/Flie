@@ -13388,6 +13388,12 @@ export const pagesNl: PageMessages = {
     'Deze installatie heeft geen e-maildienst, dus Flie kan deze brief niet versturen.',
   'letterMail.from': 'Vertrekt van {address}.',
   'letterMail.to': 'E-mailadres',
+  'letterMail.copy': 'Kopie aan (niet verplicht)',
+  'letterMail.copyHint': 'Beide adressen zien elkaar.',
+  'letterMail.confirmCopy':
+    'Deze brief versturen naar {address}, met een kopie aan {copy}? Een e-mail kun je niet terughalen.',
+  'letterMail.toCopy': '{address}, kopie aan {copy}',
+  'letterMail.error.copyTo': 'Vul één geldig adres in voor de kopie, een ander dan het eerste.',
   'letterMail.subject': 'Onderwerp',
   'letterMail.text': 'Tekst',
   'letterMail.openPlaces': 'Vul eerst de plaatsen met puntjes in of haal ze weg.',

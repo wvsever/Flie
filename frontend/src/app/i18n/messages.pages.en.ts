@@ -13154,6 +13154,12 @@ export const pagesEn = {
     'This installation has no e-mail service, so Flie cannot send this letter.',
   'letterMail.from': 'Goes out from {address}.',
   'letterMail.to': 'E-mail address',
+  'letterMail.copy': 'Copy to (optional)',
+  'letterMail.copyHint': 'Both addresses see each other.',
+  'letterMail.confirmCopy':
+    'Send this letter to {address}, with a copy to {copy}? An e-mail cannot be taken back.',
+  'letterMail.toCopy': '{address}, copy to {copy}',
+  'letterMail.error.copyTo': 'Fill in one valid address for the copy, other than the first one.',
   'letterMail.subject': 'Subject',
   'letterMail.text': 'Text',
   'letterMail.openPlaces': 'Fill in or remove the dotted places first.',

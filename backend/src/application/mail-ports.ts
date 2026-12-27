@@ -2,6 +2,8 @@
 export interface MailMessage {
   readonly from: string;
   readonly to: string;
+  /** One address that gets a visible copy; without it only `to` gets the message. */
+  readonly cc?: string | null;
   readonly subject: string;
   readonly text: string;
   readonly attachments: readonly {

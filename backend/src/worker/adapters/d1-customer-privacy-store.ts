@@ -79,10 +79,10 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
           WHERE r.customer_id = ?1 ORDER BY r.created_at`,
   },
   {
-    // Letters e-mailed to the address they have now (ADR 0190).
+    // Letters e-mailed to the address they have now, also as a copy (ADR 0190).
     name: 'letterMails',
-    sql: `SELECT m.id, m.kind, m.recipient, m.subject, m.body, m.state, m.created_at AS createdAt
-          FROM letter_mails m JOIN customers c ON lower(c.email) = m.recipient
+    sql: `SELECT m.id, m.kind, m.recipient, m.copy_to AS copyTo, m.subject, m.body, m.state, m.created_at AS createdAt
+          FROM letter_mails m JOIN customers c ON lower(c.email) IN (m.recipient, m.copy_to)
           WHERE c.id = ?1 AND c.erased_at IS NULL ORDER BY m.created_at`,
   },
   {
@@ -197,6 +197,13 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
       this.db
         .prepare(
           `DELETE FROM letter_mails WHERE recipient = (SELECT lower(email) FROM customers
+             WHERE id = ?1 AND erased_at IS NULL AND state = 'deactivated')`,
+        )
+        .bind(customerId),
+      // A letter to somebody else stays; only the address its copy went to is forgotten.
+      this.db
+        .prepare(
+          `UPDATE letter_mails SET copy_to = NULL WHERE copy_to = (SELECT lower(email) FROM customers
              WHERE id = ?1 AND erased_at IS NULL AND state = 'deactivated')`,
         )
         .bind(customerId),
