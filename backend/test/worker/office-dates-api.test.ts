@@ -6,6 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import { D1CompanyChoicesStore } from '../../src/worker/adapters/d1-company-choices-store';
 import { D1InspectionVisitStore } from '../../src/worker/adapters/d1-inspection-visit-store';
 import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
+import { D1PaymentHoldStore } from '../../src/worker/adapters/d1-payment-hold-store';
 import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import { webRandom } from '../../src/worker/tokens';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
@@ -267,6 +268,7 @@ describe('the weekly office e-mail', () => {
   async function mail(secret: string | undefined, at?: string): Promise<string> {
     const unread = () => Promise.reject(new Error('read without a draft'));
     let text = '';
+    const sealer = await recordSealer(secret === undefined ? {} : { OFFICIAL_ID_KEY: secret });
     const run = await sendOfficeMail({
       choices: new D1CompanyChoicesStore(env.DB),
       paperworkSources: {
@@ -276,10 +278,8 @@ describe('the weekly office e-mail', () => {
       },
       log: new D1OfficeMailLog(
         env.DB,
-        new D1InspectionVisitStore(
-          env.DB,
-          await recordSealer(secret === undefined ? {} : { OFFICIAL_ID_KEY: secret }),
-        ),
+        new D1InspectionVisitStore(env.DB, sealer),
+        new D1PaymentHoldStore(env.DB, sealer),
       ),
       mail: {
         provider: 'mock',
@@ -306,6 +306,39 @@ describe('the weekly office e-mail', () => {
       reference: 'SYNTH-VISIT',
       lines: [{ id: crypto.randomUUID(), kind: 'papers', text: 'Synthetic proofs', dueOn }],
     });
+
+  it('counts claims still to answer, without whose debt, with the right key only (BC82)', async () => {
+    await choose({ officeMail: true, paymentHolds: true });
+    const claim = (over: Record<string, unknown>) =>
+      made('POST', '/payment-holds', {
+        id: crypto.randomUUID(),
+        partyName: 'Synthetic Roofing',
+        companyNumber: '0876543270',
+        claimantKind: 'tax',
+        claimant: 'Synthetic Tax Office',
+        reference: 'SYNTH-CLAIM-1',
+        receivedOn: addDays(today, -3),
+        kind: 'hold',
+        amountCents: 420_000,
+        declaredOn: null,
+        closedOn: null,
+        ...over,
+      });
+    // Declared, closed, or with rules of its own: nothing to send.
+    await claim({ declaredOn: today });
+    await claim({ closedOn: today });
+    await claim({ kind: 'other' });
+    expect(await mail(key(1))).toBe('nothing-due');
+    await claim({});
+    await claim({ receivedOn: addDays(today, -40) });
+    const text = await mail(key(1));
+    expect(text).toContain('Claims on what the company owes, with a declaration still to send: 2');
+    expect(text).not.toMatch(/Synthetic|SYNTH|4[.,]?200/);
+    expect(await mail(key(9))).toBe('nothing-due');
+    expect(await mail(undefined)).toBe('nothing-due');
+    await choose({ paymentHolds: false });
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
 
   it('counts visits only with the right key and while the choice is on', async () => {
     await choose({ officeMail: true, inspectionVisits: true });

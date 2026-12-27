@@ -205,3 +205,4 @@
 | [EV-7c05d7fa-42b7-4f52-be75-a9805cf6a795](evidence/ev-7c05d7fa-42b7-4f52-be75-a9805cf6a795.md#ev-7c05d7fa-42b7-4f52-be75-a9805cf6a795) | Money in the weekly office e-mail (BC14, BC66, BC69, BC70, BC77) |
 | [EV-29f9232a-d2d0-4254-93c1-9d0ea47bdef6](evidence/ev-29f9232a-d2d0-4254-93c1-9d0ea47bdef6.md#ev-29f9232a-d2d0-4254-93c1-9d0ea47bdef6) | The receipt itself with a waste removal (BC52) |
 | [EV-aa0e9b78-0e92-47dc-82db-c621ab727577](evidence/ev-aa0e9b78-0e92-47dc-82db-c621ab727577.md#ev-aa0e9b78-0e92-47dc-82db-c621ab727577) | A reminder to look at the Peppol inbox (BC38) |
+| [EV-6c2cd782-f160-4a20-acbd-0bc4b3f130ad](evidence/ev-6c2cd782-f160-4a20-acbd-0bc4b3f130ad.md#ev-6c2cd782-f160-4a20-acbd-0bc4b3f130ad) | Creditors' claims in the weekly office e-mail (BC82) |

@@ -23,6 +23,7 @@ import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import type { MailSender } from './mail-ports';
 import { CLAIM_WITHIN_DAYS, pumpingSeason } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
+import { undeclaredSince } from './payment-holds';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
 
 export type WaitingLetter = Parameters<typeof letterWaits>[0];
@@ -36,6 +37,8 @@ export interface OfficeMailOpen {
   readonly letters: readonly WaitingLetter[];
   /** The open visits by an inspectorate; stored encrypted, so read only when they count. */
   readonly visits: OpenVisits;
+  /** The open letters of creditors (BC82, ADR 0158); stored encrypted alike. */
+  readonly claimLetters: Parameters<typeof undeclaredSince>[0];
 }
 
 /** The log, by the Monday of the week. */
@@ -95,6 +98,8 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
     visits: choices.inspectionVisits
       ? await openVisitsDue(found.visits, addDays(today, CLAIM_WITHIN_DAYS))
       : 0,
+    // Every one counts: its last day is at most some weeks away, or passed.
+    declarations: choices.paymentHolds ? (await undeclaredSince(found.claimLetters)).length : 0,
   };
   if (officeTotal(counts) === 0) return { run: 'nothing-due' };
   const result = await mailReminders({
