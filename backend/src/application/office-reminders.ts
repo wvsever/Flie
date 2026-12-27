@@ -80,6 +80,8 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly publicAdvances: number;
   /** Kinds of prevention document that ended, or end within 90 days without a next (BC37, ADR 0084). */
   readonly preventionDue: number;
+  /** Collective agreements the company added that end within 90 days, or just did (BC30, ADR 0074). */
+  readonly ownAgreements: number;
   /** 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185). */
   readonly inboxUnread: number;
 }

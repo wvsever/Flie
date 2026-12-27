@@ -27,6 +27,7 @@ import {
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
 import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
+import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
@@ -74,6 +75,7 @@ const PAPERS_DUE = `SELECT
   ) AS recognitions,
   ${PUMPING_RETURNS_DUE} AS pumping,
   ${PREVENTION_DUE} AS prevention,
+  ${OWN_AGREEMENTS_DUE} AS ownAgreements,
   ${PUBLIC_LETTERS_DUE} AS publicLetters,
   ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
   ${LATE_INVOICES} AS lateInvoices,

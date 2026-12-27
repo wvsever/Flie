@@ -16166,6 +16166,7 @@ paths:
                     publicLetters,
                     publicAdvances,
                     preventionDue,
+                    ownAgreements,
                     inboxUnread,
                     wasteReceipts,
                     wasteRegister,
@@ -16236,6 +16237,10 @@ paths:
                     minimum: 0
                     maximum: 1
                     description: 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185).
+                  ownAgreements:
+                    type: integer
+                    minimum: 0
+                    description: Collective agreements the company added that end within 90 days or ended in the last 30 (ADR 0074).
                   preventionDue:
                     type: integer
                     minimum: 0

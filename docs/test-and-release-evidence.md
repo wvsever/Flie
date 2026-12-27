@@ -217,3 +217,4 @@
 | [EV-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4](evidence/ev-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4.md#ev-34c2f0a8-6d57-4be1-9f0e-7a1c5b92d3e4) | How long a price holds, filled in on sending (BC69) |
 | [EV-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2](evidence/ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2.md#ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2) | Inspection dossiers made earlier (BC37) |
 | [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md#ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069) | A reminder when a prevention document ends (BC37) |
+| [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md#ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14) | A reminder when an added collective agreement ends (BC30) |

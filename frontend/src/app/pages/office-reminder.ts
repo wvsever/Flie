@@ -48,6 +48,8 @@ interface OfficeReminders {
   readonly publicAdvances?: number;
   /** Absent in an answer from before it (BC37). */
   readonly preventionDue?: number;
+  /** Absent in an answer from before it (BC30). */
+  readonly ownAgreements?: number;
   /** Absent in an answer from before it (BC38). */
   readonly inboxUnread?: number;
   /** Absent in an answer from before them (BC14, BC35). */
@@ -220,6 +222,7 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
       ...counted('officeReminder.publicAdvances', found.publicAdvances ?? 0, '/sites'),
       ...counted('officeReminder.prevention', found.preventionDue ?? 0, '/settings/prevention'),
+      ...counted('officeReminder.ownAgreements', found.ownAgreements ?? 0, '/settings/agreements'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
       ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(
