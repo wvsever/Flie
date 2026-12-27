@@ -1041,6 +1041,18 @@ export const pagesEn = {
     'Line {number} is not complete: check its description, quantity, prices and tax code.',
   'quotes.removeLine': 'Remove line',
   'quotes.removeLineOne': 'Remove line {number}',
+  'quoteChange.title': 'Change all prices by a percentage',
+  'quoteChange.intro':
+    'Lowers or raises the price per unit of every line, for example after talking to the customer or to bring an older quotation up to date. Your costs and prevention lines stay as they are. The customer sees only the new prices.',
+  'quoteChange.way': 'Change',
+  'quoteChange.lower': 'Lower the prices',
+  'quoteChange.raise': 'Raise the prices',
+  'quoteChange.rate': 'By (%)',
+  'quoteChange.apply': 'Change the prices',
+  'quoteChange.undo': 'Undo',
+  'quoteChange.done':
+    '{count} prices changed, {kept} lines left as they were. Check the totals and save.',
+  'quoteChange.undone': 'The earlier prices are back.',
   'quotes.addLine': 'Add line',
   'quotes.send': 'Send for review',
   'quotes.unsaved': 'Unsaved changes: save before sending.',

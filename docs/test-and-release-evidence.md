@@ -213,3 +213,4 @@
 | [EV-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0](evidence/ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0.md#ev-446c14eb-fab2-4c6a-ae98-18bee2ebe1e0) | Installer notices and written requests in the weekly office e-mail (BC56, BC91) |
 | [EV-60412d91-f045-4372-81ef-73e744222a33](evidence/ev-60412d91-f045-4372-81ef-73e744222a33.md#ev-60412d91-f045-4372-81ef-73e744222a33) | A supplier's credit note still to set off (BC70) |
 | [EV-291a2613-3894-4324-9dbd-092f5fae5bee](evidence/ev-291a2613-3894-4324-9dbd-092f5fae5bee.md#ev-291a2613-3894-4324-9dbd-092f5fae5bee) | A vehicle that changes hands during the day (BC45) |
+| [EV-8fd54632-e872-4424-a1cd-5a55cd41f78c](evidence/ev-8fd54632-e872-4424-a1cd-5a55cd41f78c.md#ev-8fd54632-e872-4424-a1cd-5a55cd41f78c) | All prices of a draft quotation by a percentage (BC69) |

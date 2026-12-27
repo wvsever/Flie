@@ -52,6 +52,7 @@ import {
 } from './quotation-premium';
 import { QuotationMeasures } from './quotation-measures';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
+import { QuotationPriceChange, type NewPrices } from './quotation-price-change';
 import { QuotationVat } from './quotation-vat';
 import { RenovationLoanCard } from './renovation-loan';
 import { TenderCard } from './tender';
@@ -94,6 +95,7 @@ type Parsed = TotalsLine & {
     EarlyStartCard,
     QuotationAsbestos,
     QuotationPremium,
+    QuotationPriceChange,
     QuotationVat,
     ContractCopy,
     SafetyPlanForm,
@@ -410,6 +412,11 @@ type Parsed = TotalsLine & {
           @if (lines().length > 0) {
             <!-- Kept per version, so answers about another version are not used here. -->
             @for (each of [shown]; track each.id) {
+              <flie-quotation-price-change
+                [lines]="pricedLines()"
+                [busy]="busy()"
+                (pricesChosen)="setPrices($event)"
+              />
               <flie-quotation-vat
                 [lines]="lines()"
                 [codes]="taxCodes()"
@@ -677,6 +684,16 @@ export class QuotationPage {
     ),
   );
 
+  /** A prevention mark counts only while the quotation holds a safety plan. */
+  protected readonly pricedLines = computed(() => {
+    const { requested } = this.plan();
+    return this.lines().map(({ id, price, prevention }) => ({
+      id,
+      price,
+      prevention: prevention && requested,
+    }));
+  });
+
   /** Each typed line, read as the server would, or null while it cannot be read. */
   private readonly parsed = computed<(Parsed | null)[]>(() => {
     const codes = new Map(this.taxCodes().map((code) => [code.id, code]));
@@ -797,6 +814,13 @@ export class QuotationPage {
   ): void {
     this.lines.update((lines) =>
       lines.map((line, at) => (at === index ? { ...line, [field]: value } : line)),
+    );
+    this.dirty.set(true);
+  }
+
+  protected setPrices(prices: NewPrices): void {
+    this.lines.update((lines) =>
+      lines.map((line) => ({ ...line, price: prices[line.id] ?? line.price })),
     );
     this.dirty.set(true);
   }
