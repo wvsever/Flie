@@ -9,6 +9,7 @@ const base = {
   state: 'open',
   recordedAt: '2026-12-01T09:00:00.000Z',
   stateSince: '2026-12-01T09:00:00.000Z',
+  fixBy: '2026-12-20',
   photos: [],
 } as const;
 
@@ -43,6 +44,7 @@ describe('snags for one employer', () => {
       state: 'open',
       recordedAt: '2026-12-01T09:00:00.000Z',
       stateSince: '2026-12-01T09:00:00.000Z',
+      fixBy: '2026-12-20',
       photos: [{ id: 'p1', createdAt: '2026-12-02T10:00:00.000Z' }],
     });
   });

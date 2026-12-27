@@ -40,6 +40,14 @@ const REGISTER: SiteList = (
            || r.collector_address || r.collector_number) IS NULL))
      GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
   )`;
+/** Open snags whose last day has passed; one marked fixed waits for the site's own look. */
+const LATE_SNAGS: SiteList = (
+  scope,
+) => `(SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
+     SELECT s.id, s.label, COUNT(*) AS n FROM snags g JOIN worksites s ON s.id = g.worksite_id
+     WHERE g.state = 'open' AND g.fix_by < ?1 AND s.state = 'active' ${scope}
+     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
+  )`;
 const POLLUTION: SiteList = (
   scope,
 ) => `(SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label,
@@ -68,6 +76,7 @@ const POLLUTION: SiteList = (
 const OPEN = `SELECT
   ${RECEIPTS('')} AS wasteReceipts,
   ${REGISTER('')} AS wasteRegister,
+  ${LATE_SNAGS('')} AS lateSnags,
   (SELECT json_group_array(json_object('receivedOn', received_on, 'extended', extended))
    FROM privacy_log WHERE kind = 'request' AND closed_on IS NULL) AS privacyRequests,
   (SELECT json_group_array(noticed_at ORDER BY noticed_at) FROM privacy_log
@@ -155,6 +164,7 @@ export function readPaperwork(
   return {
     wasteReceipts: parse('wasteReceipts') as SiteRemovals[],
     wasteRegister: parse('wasteRegister') as SiteRemovals[],
+    lateSnags: parse('lateSnags') as SiteRemovals[],
     privacyRequests: (
       parse('privacyRequests') as (Omit<OpenRequest, 'extended'> & { extended: number })[]
     ).map(({ receivedOn, extended }) => ({ receivedOn, extended: extended === 1 })),
@@ -186,13 +196,14 @@ export async function readSitePaperwork(
   const row = await db
     .prepare(
       `SELECT ${RECEIPTS(mine)} AS wasteReceipts, ${REGISTER(mine)} AS wasteRegister,
-         ${POLLUTION(mine)} AS pollution`,
+         ${LATE_SNAGS(mine)} AS lateSnags, ${POLLUTION(mine)} AS pollution`,
     )
     .bind(today, JSON.stringify(worksiteIds))
     .first<Record<keyof SitePaperwork, string>>();
   return {
     wasteReceipts: JSON.parse(row?.wasteReceipts ?? '[]') as SiteRemovals[],
     wasteRegister: JSON.parse(row?.wasteRegister ?? '[]') as SiteRemovals[],
+    lateSnags: JSON.parse(row?.lateSnags ?? '[]') as SiteRemovals[],
     pollution: JSON.parse(row?.pollution ?? '[]') as OpenPollution[],
   };
 }

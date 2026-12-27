@@ -1,3 +1,4 @@
+import type { LocalDate } from '../domain/dates';
 import type { PhotoType } from '../domain/photos';
 import type { SnagState } from '../domain/snags';
 
@@ -19,6 +20,8 @@ export interface Snag {
   readonly description: string;
   readonly responsibleEmployerId: string | null;
   readonly responsibleName: string | null;
+  /** The last day to have it ready; null while none is agreed. */
+  readonly fixBy: LocalDate | null;
   readonly state: SnagState;
   readonly version: number;
   readonly recordedBy: string;
@@ -37,6 +40,7 @@ export interface NewSnag {
   readonly location: string;
   readonly description: string;
   readonly responsibleEmployerId: string | null;
+  readonly fixBy: LocalDate | null;
   readonly recordedBy: string;
   readonly recordedAt: string;
 }
@@ -100,6 +104,7 @@ export interface SnagStore {
   update(
     change: SnagChange,
     expectedVersion: number,
+    fixBy: LocalDate | null,
   ): Promise<'updated' | 'stale' | 'duplicate-id'>;
 
   getPhoto(id: string): Promise<SnagPhoto | null>;

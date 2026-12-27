@@ -133,6 +133,50 @@ describe('SiteSnags', () => {
     expect(root.textContent).toContain('1 open');
   });
 
+  it('shows an open snag as late after its day and saves another day (BC19)', async () => {
+    const roof = { responsibleEmployerId: 'roof', responsibleName: 'Roofing' };
+    await render(
+      DATA(
+        [
+          snag('a', { ...roof, fixBy: '2026-06-05' }),
+          snag('b', { ...roof, fixBy: '2026-06-05', state: 'fixed' }),
+          snag('c', { ...roof, fixBy: '2999-01-01' }),
+        ],
+        true,
+      ),
+    );
+    expect(root.querySelectorAll('[data-late]')).toHaveLength(1);
+    expect(root.querySelector('#snag-a [data-late]')?.textContent).toContain('Late: this had to');
+    // On the customer's list nobody reads the day; on that company's own list it stands.
+    const handover = (): string => root.querySelector('.snag-handover')?.textContent ?? '';
+    expect(handover()).not.toContain('ready by');
+    const only = must(root.querySelector<HTMLSelectElement>('#snag-print-for-s1'));
+    only.value = 'roof';
+    only.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(handover()).toContain('ready by');
+
+    expect(() => button('Save the day')).toThrow();
+    type('#snag-ready-a', '2999-02-03');
+    fixture.detectChanges();
+    button('Save the day').click();
+    await settle(fixture);
+    const sent = http.expectOne('/api/v1/snags/a/actions');
+    expect(sent.request.body).toMatchObject({
+      action: 'assign',
+      responsibleEmployerId: 'roof',
+      fixBy: '2999-02-03',
+    });
+    sent.error(new ProgressEvent('error'), { status: 0 });
+    await settle(fixture);
+    answer('offline');
+    await settle(fixture);
+    // Waiting on this phone, and already shown as it will be.
+    expect(root.querySelectorAll('[data-late]')).toHaveLength(0);
+    expect(must(root.querySelector<HTMLInputElement>('#snag-ready-a')).value).toBe('2999-02-03');
+    expect(() => button('Save the day')).toThrow();
+  });
+
   it('builds the handover list with every snag and its state', async () => {
     await render(
       DATA([snag('a'), snag('b', { state: 'accepted', responsibleName: 'Roofing' })], true),

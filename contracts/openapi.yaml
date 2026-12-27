@@ -4989,6 +4989,12 @@ paths:
                 location: { type: string, minLength: 1, maxLength: 200 }
                 description: { type: string, minLength: 1, maxLength: 1000 }
                 responsibleEmployerId: { type: [string, 'null'], format: uuid }
+                fixBy:
+                  {
+                    type: [string, 'null'],
+                    format: date,
+                    description: The last day to have it ready.,
+                  }
                 workOrderId: { type: [string, 'null'], format: uuid }
       responses:
         '201':
@@ -5027,7 +5033,7 @@ paths:
   /snags/{id}/actions:
     post:
       operationId: actOnSnag
-      summary: Name who must fix a snag, report it fixed, accept it or reopen it, from the version the person saw.
+      summary: Name who must fix a snag and by when, report it fixed, accept it or reopen it, from the version the person saw.
       description: >-
         assign (open or fixed) and fix (open) are for anyone who may see the snag; accept (fixed) and reopen (fixed or
         accepted) for managers, 403 for others. A repeated mutation id with the same action answers 200 with the snag
@@ -5051,6 +5057,10 @@ paths:
                   type: [string, 'null']
                   format: uuid
                   description: For assign; null names nobody.
+                fixBy:
+                  type: [string, 'null']
+                  format: date
+                  description: For assign, the last day to have it ready; null for none, left out to keep it.
       responses:
         '200':
           description: The snag after the change.
@@ -16111,7 +16121,7 @@ paths:
   /site-reminders:
     get:
       operationId: readSiteReminders
-      summary: Open waste papers and pollution to report on the sites a supervisor leads today (ADR 0171).
+      summary: Open waste papers, late snags and pollution to report on the sites a supervisor leads today (ADR 0171).
       description: >-
         Supervisors only; administrators read every site in /office-reminders. The same rules per list. What belongs to
         a company choice that is off is empty.
@@ -16122,10 +16132,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [wasteReceipts, wasteRegister, pollution]
+                required: [wasteReceipts, wasteRegister, lateSnags, pollution]
                 properties:
                   wasteReceipts: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
                   wasteRegister: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
+                  lateSnags: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
                   pollution:
                     type: array
                     items:
@@ -16170,6 +16181,7 @@ paths:
                     inboxUnread,
                     wasteReceipts,
                     wasteRegister,
+                    lateSnags,
                     privacyRequests,
                     privacyIncidents,
                     privacySettingsChanged,
@@ -16260,6 +16272,10 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         worksiteLabel: { type: string }
                         count: { type: integer, minimum: 1 }
+                  lateSnags:
+                    type: array
+                    description: Active sites with open snags whose last day has passed (BC19), the most first.
+                    items: { $ref: '#/components/schemas/SiteCount' }
                   wasteRegister:
                     type: array
                     description: >-
@@ -28619,12 +28635,13 @@ components:
     LinkedSnag:
       type: object
       description: A snag as a subcontractor's read-only link shows it. No names of people and no work order.
-      required: [id, location, description, state, recordedAt, stateSince, photos]
+      required: [id, location, description, state, fixBy, recordedAt, stateSince, photos]
       properties:
         id: { type: string, format: uuid }
         location: { type: string, maxLength: 200 }
         description: { type: string, maxLength: 1000 }
         state: { type: string, enum: [open, fixed, accepted] }
+        fixBy: { type: [string, 'null'], format: date }
         recordedAt: { type: string, format: date-time }
         stateSince: { type: string, format: date-time }
         photos:
@@ -28896,6 +28913,7 @@ components:
         - description
         - responsibleEmployerId
         - responsibleName
+        - fixBy
         - state
         - version
         - recordedByName
@@ -28914,6 +28932,7 @@ components:
         description: { type: string }
         responsibleEmployerId: { type: [string, 'null'], format: uuid }
         responsibleName: { type: [string, 'null'] }
+        fixBy: { type: [string, 'null'], format: date, description: The last day to have it ready. }
         state: { type: string, enum: [open, fixed, accepted] }
         version: { type: integer }
         recordedBy: { type: string, format: uuid }

@@ -79,6 +79,9 @@ import { SharedPhotoGrid, type PhotoLoader } from './shared-photo-grid';
                     {{ i18n.t('snagLink.recorded', { date: day(snag.recordedAt) }) }}</span
                   >
                 </p>
+                @if (snag.state === 'open' && snag.fixBy !== null) {
+                  <p>{{ i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) }) }}</p>
+                }
                 @if (snag.photos.length > 0) {
                   <flie-shared-photo-grid [photos]="photosOf(snag)" [load]="loadPhoto" />
                 }

@@ -4630,6 +4630,10 @@ export const pagesFr: PageMessages = {
   'snags.photoAlt': 'Photo {n} de la réserve à {location}',
   'snags.responsible': 'À corriger par',
   'snags.responsibleIs': 'Corrigée par {name}',
+  'snags.fixBy': 'Prêt pour le',
+  'snags.saveDay': 'Enregistrer le jour',
+  'snags.readyBy': 'prêt pour le {date}',
+  'snags.late': 'En retard : ceci devait être prêt pour le {date}.',
   'snags.nobody': 'personne n’est encore désigné',
   'snags.ownCompany': '{name} (notre entreprise)',
   'snags.none': 'Aucune réserve notée.',
@@ -11261,7 +11265,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -12981,6 +12985,10 @@ export const pagesFr: PageMessages = {
     '1 contrat avec un client particulier a un dernier jour à respecter',
   'officeReminder.toilets':
     '{site} : {people} personnes prévues ensemble le {day}. La CCT sectorielle en demande alors plus : toilettes {toilets}, urinoirs {urinals}',
+  'officeReminder.snags': '{site} : {count} réserves ouvertes dont le dernier jour est passé',
+  'officeReminder.snags.one': '{site} : 1 réserve ouverte dont le dernier jour est passé',
+  'officeReminder.snagsMore':
+    'Encore {count} chantiers avec une réserve ouverte dont le dernier jour est passé',
   'officeReminder.review': '{site} : {count} analyses des risques à revoir',
   'officeReminder.review.one': '{site} : 1 analyse des risques à revoir',
   'officeReminder.reviewMore': '{count} autres chantiers avec une analyse des risques à revoir',

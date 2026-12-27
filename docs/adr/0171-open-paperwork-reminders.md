@@ -93,3 +93,7 @@ Accepted by the agent. No migration, no new record and no new legal reading. Evi
 - **Receipts to pay back** ([ADR 0037](0037-expense-receipts.md)), for administrators: the number of approved receipts with nothing recorded about a repayment.
 - **Dates for a worker who is starting out** ([ADR 0077](0077-wage-categories.md)), for administrators: from 30 days before a date of the categories agreement until 90 days after it. The line keeps "if they are starting out", names nobody and suggests no category. The browser works out the dates, and reads the categories only when a worker's first one is I or I A and at most 28 months old.
 - **Not in the weekly e-mail.** The nightly run is unchanged.
+
+### Amendment, 27 December 2026: late snags
+
+Accepted by the agent. The Overview of the office and of a site's supervisor, and the weekly office e-mail, also name open snags whose last day has passed (BC19, [ADR 0040](0040-snag-list.md)). They follow no company choice, so a supervisor's list is now read whatever the company chose about waste and pollution. Evidence: [EV-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35](../evidence/ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35.md).

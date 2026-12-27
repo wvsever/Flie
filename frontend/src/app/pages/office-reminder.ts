@@ -59,6 +59,8 @@ interface OfficeReminders {
   readonly wasteReceipts?: readonly SiteCount[];
   /** Absent in an answer from before it (BC52). */
   readonly wasteRegister?: readonly SiteCount[];
+  /** Absent in an answer from before it (BC19). */
+  readonly lateSnags?: readonly SiteCount[];
   readonly privacyRequests?: readonly { readonly receivedOn: string; readonly extended: boolean }[];
   readonly privacyIncidents?: readonly string[];
   readonly privacySettingsChanged?: boolean;
@@ -253,6 +255,7 @@ export class OfficeReminder implements OnInit {
       ...siteLines(this.i18n, 'review', found.assessmentsToReview ?? []),
       ...siteLines(this.i18n, 'receipts', found.wasteReceipts ?? []),
       ...siteLines(this.i18n, 'register', found.wasteRegister ?? []),
+      ...siteLines(this.i18n, 'snags', found.lateSnags ?? []),
     ];
   });
 

@@ -288,7 +288,16 @@ describe('opening a snag link', () => {
     });
     expect(shown.snags.map((item) => item.id)).toEqual([roofing]);
     expect(Object.keys(shown.snags[0] ?? {}).sort()).toEqual(
-      ['description', 'id', 'location', 'photos', 'recordedAt', 'state', 'stateSince'].sort(),
+      [
+        'description',
+        'fixBy',
+        'id',
+        'location',
+        'photos',
+        'recordedAt',
+        'state',
+        'stateSince',
+      ].sort(),
     );
     // No member or worker name, no address and no other company anywhere in the answer.
     const text = JSON.stringify(shown);

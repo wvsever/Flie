@@ -14,12 +14,14 @@ import { pollutionLines, siteLines, type OpenPollution, type SiteCount } from '.
 interface SitePaperwork {
   readonly wasteReceipts: readonly SiteCount[];
   readonly wasteRegister: readonly SiteCount[];
+  /** Absent in an answer from before it (BC19). */
+  readonly lateSnags?: readonly SiteCount[];
   readonly pollution: readonly OpenPollution[];
 }
 
 /**
- * The Overview's lines for a supervisor about their own sites (BC52, BC84, ADR 0171): waste papers
- * to complete and pollution to report. The office has the same lines for every site. A failure
+ * The Overview's lines for a supervisor about their own sites (BC19, BC52, BC84, ADR 0171): late
+ * snags, waste papers to complete and pollution to report. The office has the same lines for every site. A failure
  * leaves them out.
  */
 @Component({
@@ -55,6 +57,7 @@ export class SitePaperworkReminder implements OnInit {
           ...pollutionLines(this.i18n, found.pollution),
           ...siteLines(this.i18n, 'receipts', found.wasteReceipts),
           ...siteLines(this.i18n, 'register', found.wasteRegister),
+          ...siteLines(this.i18n, 'snags', found.lateSnags ?? []),
         ];
   });
 
