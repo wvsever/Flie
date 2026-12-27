@@ -51,4 +51,11 @@ test('an administrator records the clauses of a contract and opens the cost of t
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Estimate and cost');
   await expect(page.locator('[data-recorded]')).toContainText('0.00');
   await expectNoAxeViolations(page);
+
+  // All projects beside each other (BC10), from the same page of sites.
+  await page.getByRole('link', { name: 'Back to the sites' }).click();
+  await page.getByRole('link', { name: 'Cost of all projects' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cost of all projects');
+  await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+  await expectNoAxeViolations(page);
 });

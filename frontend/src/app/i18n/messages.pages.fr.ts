@@ -12062,6 +12062,14 @@ export const pagesFr: PageMessages = {
   'shortcoming.source':
     'Règles lues dans le Code civil, livre 5 (en vigueur depuis le 1er janvier 2023) ; les contrats plus anciens peuvent suivre l’ancien Code. Non vérifié par un spécialiste. Flie n’envoie rien et ne dit pas qui est en faute.',
   'stop.title': 'Travaux arrêtés',
+  'costList.title': 'Coûts de tous les projets',
+  'costList.hint':
+    'Projets actifs uniquement. Les montants sont hors TVA, mais les reçus approuvés sont TVA comprise. Flie ne conserve aucun coût salarial ; ce n’est donc pas un bénéfice.',
+  'costList.quoted': 'Devis acceptés',
+  'costList.invoiced': 'Facturé au client, moins les notes de crédit',
+  'costList.unlinked': 'Factures de fournisseurs sans projet, donc absentes ici : {count}.',
+  'costList.openInvoices': 'Ouvrir les factures de fournisseurs',
+  'costList.none': 'Il n’y a aucun projet actif.',
   'costs.title': 'Estimation et coûts',
   'costs.back': 'Retour aux chantiers',
   'costs.noEstimate':

@@ -1,6 +1,8 @@
 import type {
   EstimatedKind,
+  ProjectCostList,
   ProjectCosts,
+  ProjectCostSummary,
   ProjectCostStore,
 } from '../../application/project-costs';
 
@@ -50,6 +52,55 @@ export class D1ProjectCostStore implements ProjectCostStore {
       invoices: { count: row['invoices'] ?? 0, netCents: row['invoicedCents'] ?? 0 },
       receipts: { count: row['receipts'] ?? 0, amountCents: row['receiptCents'] ?? 0 },
       ordersWithoutInvoice: row['orders'] ?? 0,
+    };
+  }
+
+  async list(): Promise<ProjectCostList> {
+    const [projects, unlinked] = await this.db.batch([
+      this.db.prepare(
+        `WITH current AS (
+           SELECT q.project_id, r.id, r.net_cents FROM quotation_revisions r
+           JOIN quotations q ON q.id = r.quotation_id
+           WHERE r.state = 'accepted' AND r.number = (
+             SELECT max(n.number) FROM quotation_revisions n
+             WHERE n.quotation_id = q.id AND n.state = 'accepted')),
+         quoted AS (SELECT project_id, sum(net_cents) AS cents FROM current GROUP BY project_id),
+         planned AS (
+           SELECT c.project_id, count(l.unit_cost_cents) AS costed,
+             sum(l.unit_cost_cents IS NULL) AS withoutCost,
+             CAST(COALESCE(sum(round(l.quantity_thousandths * l.unit_cost_cents / 1000.0)), 0)
+               AS INTEGER) AS cents
+           FROM current c JOIN quotation_lines l ON l.revision_id = c.id
+           WHERE l.kind <> 'labour' GROUP BY c.project_id),
+         -- A credit note's own total is negative on the company's invoices, not on a supplier's.
+         invoiced AS (SELECT project_id, sum(net_cents) AS cents FROM invoices
+           WHERE state = 'issued' GROUP BY project_id),
+         bought AS (
+           SELECT project_id,
+             sum(CASE kind WHEN 'credit-note' THEN -net_cents ELSE net_cents END) AS cents
+           FROM supplier_invoices WHERE project_id IS NOT NULL GROUP BY project_id),
+         paid AS (SELECT s.project_id, sum(e.amount_cents) AS cents
+           FROM expense_receipts e JOIN worksites s ON s.id = e.worksite_id
+           WHERE e.state = 'approved' GROUP BY s.project_id)
+         SELECT p.id AS projectId, p.label AS projectLabel,
+           COALESCE(quoted.cents, 0) AS quotedCents,
+           COALESCE(invoiced.cents, 0) AS invoicedCents,
+           CASE WHEN planned.costed > 0 THEN planned.cents END AS estimatedCents,
+           COALESCE(planned.withoutCost, 0) AS withoutCost,
+           COALESCE(bought.cents, 0) + COALESCE(paid.cents, 0) AS recordedCents
+         FROM projects p
+         LEFT JOIN quoted ON quoted.project_id = p.id
+         LEFT JOIN planned ON planned.project_id = p.id
+         LEFT JOIN invoiced ON invoiced.project_id = p.id
+         LEFT JOIN bought ON bought.project_id = p.id
+         LEFT JOIN paid ON paid.project_id = p.id
+         WHERE p.state = 'active' ORDER BY p.label COLLATE NOCASE, p.id`,
+      ),
+      this.db.prepare('SELECT count(*) AS count FROM supplier_invoices WHERE project_id IS NULL'),
+    ]);
+    return {
+      projects: (projects?.results ?? []) as ProjectCostSummary[],
+      unlinkedInvoices: (unlinked?.results[0] as { count: number } | undefined)?.count ?? 0,
     };
   }
 }

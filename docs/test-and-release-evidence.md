@@ -220,3 +220,4 @@
 | [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md#ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14) | A reminder when an added collective agreement ends (BC30) |
 | [EV-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35](evidence/ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35.md#ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35) | The day a snag must be ready by (BC19) |
 | [EV-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43](evidence/ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43.md#ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43) | Supplements and travel in the payroll file (BC35) |
+| [EV-7a941836-841e-4110-bb6c-f78824215fba](evidence/ev-7a941836-841e-4110-bb6c-f78824215fba.md#ev-7a941836-841e-4110-bb6c-f78824215fba) | Cost of all projects (BC10) |
