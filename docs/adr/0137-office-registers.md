@@ -55,7 +55,7 @@ Accepted by the agent. Flie's four lines had no day, so nothing reminded the off
 
 Accepted by the agent. The Overview already counted what waits about money; the weekly e-mail did not, so an office that rarely opens Flie missed it. The e-mail now also counts, by the same rules as the Overview: customer invoices past their due day, open and not disputed (BC66, only while payments are followed); supplier invoices open and due within a week or overdue (BC70); quotations whose day to ask again has come (BC69); claims to enter in a bankruptcy within 30 days or past (BC77, only while those files are kept); and approved receipts without a repayment recorded (BC14). Both places share one definition of each count.
 
-**Counts only**: no customer, supplier, worker or amount. No new choice: whoever turned the e-mail on gets the extra lines, and a week may now bring an e-mail where it brought none before. The counts join the statement that already reads the others, so the nightly run makes no extra call. Not counted: maintenance to plan (BC57), which the browser works out. Declarations a creditor asked (BC82) are counted since 27 December 2026 ([ADR 0158](0158-claims-on-a-payment.md)).
+**Counts only**: no customer, supplier, worker or amount. No new choice: whoever turned the e-mail on gets the extra lines, and a week may now bring an e-mail where it brought none before. The counts join the statement that already reads the others, so the nightly run makes no extra call. Maintenance to plan (BC57) is counted since 27 December 2026 ([ADR 0116](0116-maintenance-register.md)). Declarations a creditor asked (BC82) are counted since 27 December 2026 ([ADR 0158](0158-claims-on-a-payment.md)).
 
 ## Retention
 

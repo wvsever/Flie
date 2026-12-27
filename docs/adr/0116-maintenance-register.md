@@ -45,7 +45,7 @@ Evidence: [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](../evidence/ev-7b0e2c41-5d3f
 
 ## Amendment, 25 December 2026: maintenance on the Overview
 
-While `maintenanceRegister` is on and holds appliances, the Overview says how many jobs have a last day within 30 days or passed, and the first of those days. The server returns only the number of appliances; the browser then reads the register and the sites and works the days out with the same rules as the Maintenance page. Appliances whose next day is unknown are left out of the line; the page lists them. The thirty days are a choice, not a legal period. Not built: a reminder by e-mail, because the server doesn't know the regional rules.
+While `maintenanceRegister` is on and holds appliances, the Overview says how many jobs have a last day within 30 days or passed, and the first of those days. The server returns only the number of appliances; the browser then reads the register and the sites and works the days out with the same rules as the Maintenance page. Appliances whose next day is unknown are left out of the line; the page lists them. The thirty days are a choice, not a legal period. The server doesn't know the regional rules here; for the weekly e-mail it does since the amendment of 27 December 2026.
 
 ### Amendment, 26 December 2026: the certificate itself
 
@@ -56,3 +56,14 @@ Accepted by the agent. The accepted ticket says that the certificate is attached
 - **Removal.** A file goes when an administrator removes it. When its visit or appliance goes, by hand or under retention, the next nightly run deletes row and object. The audit keeps that a file was added or removed, on the appliance, never its name.
 - **Erasure.** A certificate names the technician and the customer. Erasing either leaves the file, because the company may have to keep the certificate; an administrator removes it by hand when it need not be kept. For how long it must be kept is not settled here.
 - **The technician** still adds no file from the job page ([ADR 0176](0176-technicians-job-page.md)).
+
+### Amendment, 27 December 2026: in the weekly office e-mail
+
+Accepted by the agent. The Overview helps only somebody who opens Flie, and a customer's service or a report to the region can pass unseen. The weekly office e-mail ([ADR 0137](0137-office-registers.md)), where the company turned it on, now also counts the jobs the Overview counts: a service, a leak check, a check after a repair or a report whose last day falls within 30 days or passed, while `maintenanceRegister` is on.
+
+- **A second copy of the rules.** The nightly run has no browser, so the rules that decide a last day now also stand on the server (`maintenance-dates.ts`), as those for tenders and fines do ([ADR 0171](0171-open-paperwork-reminders.md)). A test compares the two over every region, fuel, refrigerant list and threshold, so a rule changed on one side only fails there. The pages keep working from the browser's rules.
+- **A number only:** no appliance, address, customer or technician, and none of these is read for it.
+- **Unknown stays out.** An appliance whose next day is unknown, as everywhere in Wallonia, is not counted; the Maintenance page lists it.
+- No migration and no new choice. Nothing is sent to the customer.
+
+Evidence: [EV-15cb22e0-2c75-4237-966d-6ebde9891dbe](../evidence/ev-15cb22e0-2c75-4237-966d-6ebde9891dbe.md).
