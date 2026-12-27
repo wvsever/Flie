@@ -46,17 +46,46 @@ it('sends the weekly office e-mail within the calls of one nightly run', async (
       "INSERT INTO damage_files (id, kind, happened_on, place, description, closed_on, created_at, updated_at) VALUES ('d', 'theft', '2020-01-01', 'x', 'y', '2020-02-01', ?1, ?1)",
     ).bind(at),
   ]);
-  const meter = newMeter();
-  await worker.scheduled(
-    { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
-    workerEnv({
-      DB: meteredD1(env.DB, meter),
-      ...SECRET,
-      MAIL_PROVIDER: 'mock',
-      MAIL_FROM: 'Office <office@example.invalid>',
-    }),
+  // Older work permits in plain text wait for a night without the e-mail (ADR 0209).
+  const permit = env.DB.prepare(
+    "INSERT INTO dossier_documents (id, worker_id, kind, valid_from, created_at, updated_at) SELECT ?1, id, 'work-permit', '2026-01-01', ?2, ?2 FROM workers LIMIT 1",
   );
+  await env.DB.batch([permit.bind('older-1', at), permit.bind('older-2', at)]);
+  // So does a line of the accident log (ADR 0201), which goes before the permits.
+  await env.DB.prepare(
+    `INSERT INTO accident_log (id, worker_id, place, happened_on, happened_at, told_on, commuting,
+       activity, event, protection, police, third_party, witnesses, handling, version, created_at,
+       updated_at)
+     SELECT 'older-3', id, 'Depot', ?2, '10:20', ?2, 0, 'Climbing', 'Slipped', '[]', 'no', 'no',
+       'no', 'undecided', 1, ?1, ?1 FROM workers LIMIT 1`,
+  )
+    .bind(at, at.slice(0, 10))
+    .run();
+  const night = async (): Promise<number> => {
+    const meter = newMeter();
+    await worker.scheduled(
+      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+      workerEnv({
+        DB: meteredD1(env.DB, meter),
+        ...SECRET,
+        MAIL_PROVIDER: 'mock',
+        MAIL_FROM: 'Office <office@example.invalid>',
+      }),
+    );
+    return meter.calls;
+  };
+  const sealed = () => env.DB.prepare('SELECT count(*) AS n FROM sealed_work_permits').first('n');
+  const accidents = () => env.DB.prepare('SELECT count(*) AS n FROM accident_records').first('n');
+  const calls = await night();
   expect(await env.DB.prepare('SELECT state FROM office_mails').first('state')).toBe('sent');
   expect(await env.DB.prepare('SELECT count(*) AS n FROM damage_files').first('n')).toBe(0);
-  expect(meter.calls).toBeLessThan(50);
+  expect(calls).toBeLessThan(50);
+  expect([await accidents(), await sealed()]).toEqual([0, 0]);
+  const second = await night();
+  expect([await accidents(), await sealed()]).toEqual([1, 0]);
+  const third = await night();
+  expect([await accidents(), await sealed()]).toEqual([1, 2]);
+  console.log(`D1 calls: ${[calls, second, third].join(', ')}, the first with the e-mail`);
+  expect(second).toBeLessThan(50);
+  expect(third).toBeLessThan(50);
 });

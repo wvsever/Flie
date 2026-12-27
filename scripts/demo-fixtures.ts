@@ -474,12 +474,6 @@ export interface DemoText {
     readonly destination: string;
     readonly paperPlace: string;
   };
-  /** Two invented accidents, without an injury (BC37, ADR 0112). */
-  readonly accidents: {
-    readonly place: string;
-    readonly ladder: { readonly activity: string; readonly event: string };
-    readonly pallet: { readonly activity: string; readonly event: string };
-  };
   /** The street and a neighbouring house before the work, and a scaffold there (BC54, ADR 0127). */
   readonly condition: {
     readonly remarks: string;
@@ -835,17 +829,6 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       destination: 'Sorteercentrum Voorbeeld (demo)',
       paperPlace: 'Map werf Mechelen (demo)',
     },
-    accidents: {
-      place: 'Werf Mechelen, trappenhuis (demo)',
-      ladder: {
-        activity: 'Een ladder opgaan met een emmer (demo)',
-        event: 'De ladder schoof weg (demo)',
-      },
-      pallet: {
-        activity: 'Dozen van een pallet tillen (demo)',
-        event: 'Een doos gleed van de stapel (demo)',
-      },
-    },
     condition: {
       remarks: 'Droog weer, straat vrij (demo)',
       places: [
@@ -1190,17 +1173,6 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       address: 'Rue de l’Exemple 1, 0000 Exemple',
       destination: 'Centre de tri Exemple (démo)',
       paperPlace: 'Classeur chantier de Malines (démo)',
-    },
-    accidents: {
-      place: 'Chantier de Malines, cage d’escalier (démo)',
-      ladder: {
-        activity: 'Monter à une échelle avec un seau (démo)',
-        event: 'L’échelle a glissé (démo)',
-      },
-      pallet: {
-        activity: 'Décharger des boîtes d’une palette (démo)',
-        event: 'Une boîte a glissé de la pile (démo)',
-      },
     },
     condition: {
       remarks: 'Temps sec, rue dégagée (démo)',

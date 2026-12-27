@@ -178,3 +178,7 @@ These examples are not implemented tools, new permissions or a reversal of the p
 Treat every agent call and document-derived instruction as untrusted. A compromised assistant must not bypass scope, human review, record validity, revocation, replay protection or rate limits. Test REST and MCP parity and application independence using deterministic clients and synthetic fixtures, including malicious payloads, conflicting updates, missing facts, revoked credentials and knowledge versions, and attempts to bypass proposal review. The [legal production acceptance contract](../legal-knowledge/production-acceptance.md) and [versioned distribution](0070-versioned-legal-distribution.md) remain binding; no legal production approval is implied.
 
 Intensive pre-release development continues without a production pilot or real company data. Pilot and live operation require separate approval as already specified. See [architecture](../../ARCHITECTURE.md#company-owned-ai-agents) and [roadmap](../../ROADMAP.md#intensive-pre-release-development-owner-direction-25-december-2026).
+
+## Amendment, 26 December 2026: a proposed work permit waits encrypted
+
+The reference, the dates and the source text of a proposed work permit are stored encrypted until an administrator decides ([ADR 0209](0209-encrypted-work-permits.md)). Without the installation's key the proposal is refused with 503. What an agent sends and sees does not change.

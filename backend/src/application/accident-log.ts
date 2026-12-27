@@ -13,9 +13,12 @@ import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
 export interface AccidentStore {
-  /** Latest accident first. */
+  /** Whether the installation has the key that encrypts the lines (ADR 0201). */
+  available(): Promise<boolean>;
+  /** Latest accident first. Without the key this and the next three throw `MissingRecordKey`. */
   list(): Promise<Accident[]>;
   get(id: string): Promise<Accident | null>;
+  count(): Promise<number>;
   /** `accident.reported`: a supervisor entered it from the site (ADR 0200). */
   add(
     value: Accident,
@@ -24,7 +27,7 @@ export interface AccidentStore {
   ): Promise<'added' | 'duplicate'>;
   /** Writes the next version; false when `value.version` is no longer the stored one. */
   update(value: Accident, actorId: string, at: string): Promise<boolean>;
-  /** False when there was nothing to remove. */
+  /** Needs no key. False when there was nothing to remove. */
   remove(id: string, actorId: string, at: string): Promise<boolean>;
   /** Records that somebody read the log; written before the lines are returned. */
   viewed(actorId: string, at: string, lines: number): Promise<void>;
@@ -104,7 +107,7 @@ export async function addAccident(
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   const unknown = await unknownReference(deps, read.fields);
   if (unknown !== null) return fail({ kind: 'invalid', field: unknown, reason: 'unknown' });
-  if ((await deps.accidents.list()).length >= ACCIDENTS_MAX)
+  if ((await deps.accidents.count()) >= ACCIDENTS_MAX)
     return fail({ kind: 'conflict', reason: 'too-many-records' });
   const accident: Accident = {
     id,

@@ -19,7 +19,7 @@ The office keeps the accident log ([ADR 0112](0112-accident-log.md)) and the dam
 
 ## Privacy
 
-No new kind of data and no new table. What changes is who may enter it: with the choice on, a supervisor learns nothing new from Flie, but the company decides that supervisors write down an accident of a named worker. The choice says so and asks to tell the workers. Export, retention and erasure are those of the two registers. `accident_log` and `damage_files` are not sealed with the key of [ADR 0153](0153-encrypted-personal-records.md): they existed before that rule.
+No new kind of data. What changes is who may enter it: with the choice on, a supervisor learns nothing new from Flie, but the company decides that supervisors write down an accident of a named worker. The choice says so and asks to tell the workers. Export, retention and erasure are those of the two registers. The accident log is encrypted since [ADR 0201](0201-encrypted-accident-log.md), so entering an accident needs the installation's key.
 
 ## Alternatives considered
 

@@ -1,7 +1,18 @@
 import type { AgentProposalStore, StoredProposal } from '../../application/agent-proposals';
 import type { ProposalContent, ProposalState } from '../../domain/agent-proposals';
 import type { DocumentKind, DossierDocument } from '../../domain/dossier';
+import { openRecord } from '../../application/sealed-records';
 import { D1DossierStore } from './d1-dossier-store';
+import {
+  CLEAR_SEALED_PROPOSALS,
+  noSealer,
+  PROPOSAL_SCOPE,
+  requireKey,
+  SEALED_SOURCE,
+  sealProposal,
+  type ProposalFacts,
+  type Sealer,
+} from './d1-work-permits';
 
 interface Row {
   id: string;
@@ -17,12 +28,15 @@ interface Row {
   valid_from: string | null;
   valid_until: string | null;
   source: string | null;
+  /** The facts of a work permit, encrypted (ADR 0209). */
+  sealed: string | null;
   created_at: string;
   decided_at: string | null;
 }
 
-const SELECT = `SELECT p.*, a.display_name AS agent_name
-  FROM agent_proposals p JOIN agents a ON a.id = p.agent_id`;
+const SELECT = `SELECT p.*, a.display_name AS agent_name, s.sealed
+  FROM agent_proposals p JOIN agents a ON a.id = p.agent_id
+  LEFT JOIN sealed_permit_proposals s ON s.id = p.id`;
 
 /** What a proposal said goes as soon as it no longer waits. */
 export const CLEAR_PROPOSAL = `worker_id = NULL, employer_id = NULL, label = NULL, reference = NULL,
@@ -59,9 +73,24 @@ export class D1AgentProposalStore implements AgentProposalStore {
 
   constructor(
     private readonly db: D1Database,
+    /** Asked only when a work permit is read or saved, so the rest works without a key. */
+    private readonly sealer: Sealer = noSealer,
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {
-    this.dossier = new D1DossierStore(db, newId);
+    this.dossier = new D1DossierStore(db, sealer, newId);
+  }
+
+  private async opened(row: Row): Promise<StoredProposal> {
+    if (row.sealed === null || row.state !== 'waiting') return toProposal(row);
+    const key = await requireKey(this.sealer);
+    const facts = await openRecord<ProposalFacts>(key, PROPOSAL_SCOPE, row.id, row.sealed);
+    return toProposal({
+      ...row,
+      reference: facts.reference,
+      valid_from: facts.validFrom,
+      valid_until: facts.validUntil,
+      source: facts.source,
+    });
   }
 
   /**
@@ -94,7 +123,7 @@ export class D1AgentProposalStore implements AgentProposalStore {
 
   async get(id: string): Promise<StoredProposal | null> {
     const row = await this.db.prepare(`${SELECT} WHERE p.id = ?`).bind(id).first<Row>();
-    return row === null ? null : toProposal(row);
+    return row === null ? null : this.opened(row);
   }
 
   async listOf(agentId: string): Promise<StoredProposal[]> {
@@ -105,7 +134,7 @@ export class D1AgentProposalStore implements AgentProposalStore {
       )
       .bind(agentId)
       .all<Row>();
-    return rows.results.map(toProposal);
+    return Promise.all(rows.results.map((row) => this.opened(row)));
   }
 
   async waiting(limit: number): Promise<StoredProposal[]> {
@@ -113,7 +142,7 @@ export class D1AgentProposalStore implements AgentProposalStore {
       .prepare(`${SELECT} WHERE p.state = 'waiting' ORDER BY p.created_at, p.id LIMIT ?`)
       .bind(limit)
       .all<Row>();
-    return rows.results.map(toProposal);
+    return Promise.all(rows.results.map((row) => this.opened(row)));
   }
 
   async countWaiting(): Promise<number> {
@@ -131,6 +160,16 @@ export class D1AgentProposalStore implements AgentProposalStore {
     maxWaiting: number,
     now: string,
   ): Promise<'created' | 'duplicate-id' | 'too-many'> {
+    const { reference, validFrom, validUntil, source } = content;
+    const facts: ProposalFacts = { reference, validFrom, validUntil, source };
+    const sealed =
+      content.kind === 'work-permit'
+        ? await (await requireKey(this.sealer)).seal(PROPOSAL_SCOPE, id, facts)
+        : null;
+    const row: ProposalFacts =
+      sealed === null
+        ? facts
+        : { reference: null, validFrom: null, validUntil: null, source: SEALED_SOURCE };
     try {
       const [inserted] = await this.db.batch([
         this.db
@@ -149,15 +188,16 @@ export class D1AgentProposalStore implements AgentProposalStore {
             content.workerId,
             content.employerId,
             content.label,
-            content.reference,
+            row.reference,
             content.issuingCountry,
-            content.validFrom,
-            content.validUntil,
-            content.source,
+            row.validFrom,
+            row.validUntil,
+            row.source,
             now,
             maxWaiting,
           ),
         this.audit({ agentId }, 'agent-proposal.created', id, now),
+        ...(sealed === null ? [] : sealProposal(this.db, id, sealed)),
       ]);
       return changed(inserted) ? 'created' : 'too-many';
     } catch (error: unknown) {
@@ -176,6 +216,7 @@ export class D1AgentProposalStore implements AgentProposalStore {
         )
         .bind(now, id, agentId),
       this.audit({ agentId }, 'agent-proposal.withdrawn', id, now),
+      this.db.prepare(CLEAR_SEALED_PROPOSALS),
     ]);
     return changed(updated);
   }
@@ -198,6 +239,7 @@ export class D1AgentProposalStore implements AgentProposalStore {
     const [updated] = await this.db.batch([
       this.decide(actorId, id, 'rejected', now),
       this.audit({ userId: actorId }, 'agent-proposal.rejected', id, now),
+      this.db.prepare(CLEAR_SEALED_PROPOSALS),
     ]);
     return changed(updated);
   }
@@ -213,11 +255,12 @@ export class D1AgentProposalStore implements AgentProposalStore {
     // meanwhile adds nothing.
     const [updated] = await this.db.batch([
       this.decide(actorId, id, 'recorded', now),
-      ...this.dossier.adding(actorId, document, now, 'after-a-change'),
+      ...(await this.dossier.adding(actorId, document, now, 'after-a-change')),
       this.audit({ userId: actorId }, 'agent-proposal.recorded', id, now, {
         documentId: document.id,
         changed: changedNames,
       }),
+      this.db.prepare(CLEAR_SEALED_PROPOSALS),
     ]);
     return changed(updated);
   }

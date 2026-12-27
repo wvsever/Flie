@@ -4756,6 +4756,8 @@ export const pagesFr: PageMessages = {
   'dossier.withdraw': 'Retirer',
   'dossier.withdrawOf': 'Retirer {document}',
   'dossier.none': 'Aucun document renseigné.',
+  'dossier.unreadable':
+    'Flie ne peut pas déchiffrer ce permis : la clé de l’installation manque ou n’est pas celle de l’enregistrement. Vous pouvez toujours le supprimer.',
   'dossier.add': 'Ajouter un document',
   'dossier.addButton': 'Ajouter',
   'dossier.kind': 'Document',
@@ -6761,7 +6763,7 @@ export const pagesFr: PageMessages = {
   'choices.accidents.off': 'Non : le bureau le tient ailleurs',
   'choices.accidents.on': 'Oui : les administrateurs notent chaque accident dans Flie',
   'choices.accidents.note':
-    'Ce sont des données sur la santé d’un travailleur nommé. Le journal contient qui, quand, où, ce qui s’est passé et la décision du bureau, sans lésion, soins, incapacité ni salaire. Seuls les administrateurs le voient, et chaque consultation est enregistrée. Demandez à votre conseiller ce que la législation sur la vie privée exige avant de l’activer. Le désactiver masque le journal et ne supprime rien.',
+    'Ce sont des données sur la santé d’un travailleur nommé. Le journal contient qui, quand, où, ce qui s’est passé et la décision du bureau, sans lésion, soins, incapacité ni salaire. Seuls les administrateurs le voient, et chaque consultation est enregistrée. Il est conservé chiffré, ce qui demande la clé de l’installation pour les données personnelles. Demandez à votre conseiller ce que la législation sur la vie privée exige avant de l’activer. Le désactiver masque le journal et ne supprime rien.',
   'choices.accidents.years': 'Années de conservation d’une ligne',
   'choices.accidents.yearsHint':
     'De 1 à 30. Les lignes plus anciennes sont supprimées la nuit, même si le journal est désactivé.',

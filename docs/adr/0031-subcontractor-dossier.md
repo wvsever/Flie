@@ -214,3 +214,7 @@ Accepted by the agent and built locally for [BC36](../belgian-construction-plan.
 ## Amendment, 26 December 2026: encrypted lines in the dossier
 
 While the company switches them on, the dossier also shows a Dimona reference and a permit's renewal per engagement ([ADR 0202](0202-papers-beside-an-engagement.md)), and working partners, helpers and contact persons per company ([ADR 0203](0203-people-at-a-company.md)). The documents of this ADR do not change.
+
+## Amendment, 26 December 2026: work permits are encrypted
+
+A work permit is stored encrypted in a table of its own and can be removed, not only withdrawn ([ADR 0209](0209-encrypted-work-permits.md)). It never becomes another kind of document, or the other way round. The dossier's other documents do not change.

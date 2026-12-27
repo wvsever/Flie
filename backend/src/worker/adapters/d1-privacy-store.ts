@@ -7,6 +7,7 @@ import type {
   PrivacyStore,
 } from '../../application/privacy-ports';
 import type { RecordSealer } from '../../application/sealed-records';
+import { ACCIDENT_SCOPE, UNSEALED_FACTS } from './d1-accident-store';
 import type { ErasureFacts } from '../../domain/erasure';
 import { exportSealedRecords } from './d1-sealed-record-store';
 
@@ -587,19 +588,25 @@ const SECTIONS: readonly Section[] = [
     // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
     name: 'dossierDocuments',
     by: 'worker',
+    // Its work permits (ADR 0209).
+    opens: 'sealed_work_permits.sealed',
     sql: `SELECT id, kind, label, reference, issuing_country AS issuingCountry,
             valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
-            withdrawn_on AS withdrawnOn
-          FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
+            withdrawn_on AS withdrawnOn, NULL AS sealed
+          FROM dossier_documents WHERE worker_id = ?1
+          UNION ALL SELECT id, 'work-permit', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, sealed
+          FROM sealed_work_permits WHERE worker_id = ?1 ORDER BY validFrom`,
   },
   {
     // What the company's agents propose about them and still waits (ADR 0071).
     name: 'agentProposals',
     by: 'worker',
+    opens: 'sealed_permit_proposals.sealed',
     sql: `SELECT p.id, a.display_name AS agent, p.kind, p.label, p.reference,
             p.issuing_country AS issuingCountry, p.valid_from AS validFrom,
-            p.valid_until AS validUntil, p.source, p.created_at AS createdAt
+            p.valid_until AS validUntil, p.source, p.created_at AS createdAt, s.sealed
           FROM agent_proposals p JOIN agents a ON a.id = p.agent_id
+          LEFT JOIN sealed_permit_proposals s ON s.id = p.id
           WHERE p.worker_id = ?1 ORDER BY p.created_at`,
   },
   {
@@ -676,14 +683,15 @@ const SECTIONS: readonly Section[] = [
           FROM privacy_log WHERE worker_id = ?1 ORDER BY received_on`,
   },
   {
-    // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off.
+    // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off;
+    // `facts` holds a line that was not sealed yet (ADR 0201).
     name: 'accidents',
     by: 'worker',
-    sql: `SELECT id, place, happened_on AS happenedOn, happened_at AS happenedAt, told_on AS toldOn,
-            commuting, activity, event, protection, police, third_party AS thirdParty, witnesses,
-            measures, handling, worsened_on AS worsenedOn, declared_on AS declaredOn,
-            insurer_reference AS insurerReference, created_at AS recordedAt
-          FROM accident_log WHERE worker_id = ?1 ORDER BY happened_on, happened_at`,
+    opens: ACCIDENT_SCOPE,
+    sql: `SELECT id, sealed, NULL AS facts, created_at AS recordedAt
+          FROM accident_records WHERE worker_id = ?1
+          UNION ALL SELECT id, NULL, ${UNSEALED_FACTS}, created_at
+          FROM accident_log WHERE worker_id = ?1 ORDER BY 4, 1`,
   },
   {
     // Work they did on boilers and cooling in service (BC57, ADR 0116).
@@ -847,12 +855,18 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
     const sealer = await this.sealer();
     // Without the key the export still says that the record exists and could not be read.
     return Promise.all(
-      rows.map(async ({ sealed, ...row }) => {
-        const facts = await sealer?.open(scope, String(row['id']), String(sealed));
-        return {
-          ...row,
-          ...(typeof facts === 'object' && facts !== null ? facts : { unreadable: true }),
-        };
+      rows.map(async ({ sealed, facts: readable, ...row }) => {
+        // Neither where only some records are encrypted, such as the dossier (ADR 0209).
+        if (typeof readable !== 'string' && typeof sealed !== 'string') return row;
+        const facts: unknown =
+          typeof readable === 'string'
+            ? JSON.parse(readable)
+            : await sealer?.open(scope, String(row['id']), String(sealed));
+        if (typeof facts !== 'object' || facts === null) return { ...row, unreadable: true };
+        const all: Record<string, unknown> = { ...row, ...facts };
+        // Another member's id, as in the dossier's other documents.
+        delete all['checkedBy'];
+        return all;
       }),
     );
   }
@@ -1134,6 +1148,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM sealed_work_permits WHERE worker_id = ?1').bind(w),
       // What an agent proposed about them (ADR 0071); decided proposals no longer name anyone.
       this.db.prepare('DELETE FROM agent_proposals WHERE worker_id = ?1').bind(w),
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
@@ -1145,9 +1160,11 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (
-             SELECT id FROM accident_log WHERE worker_id = ?1)`,
+             SELECT id FROM accident_records WHERE worker_id = ?1
+             UNION ALL SELECT id FROM accident_log WHERE worker_id = ?1)`,
         )
         .bind(w),
+      this.db.prepare('DELETE FROM accident_records WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM accident_log WHERE worker_id = ?1').bind(w),
       // Letters about a vehicle's fine (BC60, ADR 0128): the link to them ends for good, and the
       // letter no longer shows whom the vehicle was assigned to.

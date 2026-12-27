@@ -28,8 +28,8 @@ export interface SiteReportLine {
   readonly open: boolean;
 }
 export interface SiteReportStore {
-  /** Newest first. */
-  accidents(): Promise<SiteReportLine[]>;
+  /** Newest first; the facts are encrypted, so whether one is open is not known here. */
+  accidents(): Promise<Omit<SiteReportLine, 'open'>[]>;
   damage(): Promise<SiteReportLine[]>;
 }
 
@@ -46,13 +46,14 @@ export interface SiteReportForm {
   readonly crew: readonly { readonly id: string; readonly displayName: string }[];
 }
 
-/** What the company lets supervisors enter; an accident only while it keeps the log. */
+/** What the company lets supervisors enter; an accident only while it keeps the log and has its key. */
 async function entries(
   deps: SiteReportDeps,
 ): Promise<{ readonly accident: boolean; readonly damage: boolean }> {
   const choices = await currentChoices(deps.choices);
   return {
-    accident: choices.accidentLog && choices.siteAccidentEntry,
+    accident:
+      choices.accidentLog && choices.siteAccidentEntry && (await deps.accidents.available()),
     damage: choices.siteDamageEntry,
   };
 }
@@ -177,7 +178,7 @@ async function addAccident(
   const crew = await deps.crewMessages.crewOn(site.id, fields.happenedOn);
   if (!crew.some(({ workerId }) => workerId === fields.workerId))
     return fail({ kind: 'invalid', field: 'workerId', reason: 'not-on-site' });
-  if ((await deps.accidents.list()).length >= ACCIDENTS_MAX)
+  if ((await deps.accidents.count()) >= ACCIDENTS_MAX)
     return fail({ kind: 'conflict', reason: 'too-many-records' });
   const line: Accident = {
     id,
@@ -236,7 +237,7 @@ async function addDamage(
 
 /** For administrators: which lines came from a site, and which still wait for the office. */
 export async function listSiteReports(
-  deps: Pick<SiteReportDeps, 'choices' | 'reports'>,
+  deps: Pick<SiteReportDeps, 'accidents' | 'choices' | 'reports'>,
   actor: Actor | null,
 ): Promise<Result<{ readonly accidents: SiteReportLine[]; readonly damage: SiteReportLine[] }>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
@@ -247,5 +248,16 @@ export async function listSiteReports(
     accidentLog ? deps.reports.accidents() : [],
     deps.reports.damage(),
   ]);
-  return ok({ accidents, damage });
+  // The lines are opened only to see which still wait; nothing of them is returned.
+  const undecided = new Set(
+    accidents.length === 0 || !(await deps.accidents.available())
+      ? []
+      : (await deps.accidents.list())
+          .filter(({ handling }) => handling === 'undecided')
+          .map(({ id }) => id),
+  );
+  return ok({
+    accidents: accidents.map((line) => ({ ...line, open: undecided.has(line.id) })),
+    damage,
+  });
 }
