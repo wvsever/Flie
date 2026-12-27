@@ -306,6 +306,39 @@ describe('SupplierToPay', () => {
     ]);
   });
 
+  /** The payment file also asks for the company's own details. */
+  const own = (page: Type<unknown>): [string, object][] =>
+    page === PaymentFilePage ? [['/invoices', { invoices: [], settings: null }]] : [];
+
+  it('says on both payment pages that a credit note of the supplier is still to set off', async () => {
+    const note = (id: string, over: Partial<PayableDocument> = {}) =>
+      invoice({ id, kind: 'credit-note', number: id, openCents: 30_000, ...over });
+    const list = all({
+      documents: [
+        invoice(),
+        invoice({ id: 's9', number: 'SETTLED', openCents: 0 }),
+        note('CN-1'),
+        note('CN-USED', { openCents: 0 }),
+        note('CN-OTHER', { companyNumber: '0102030439' }),
+      ],
+    });
+    const pages: readonly Type<unknown>[] = [SupplierToPay, PaymentFilePage];
+    for (const page of pages) {
+      const { root } = await render(
+        page,
+        ['/withholding-checks', checks('clear')],
+        ['/supplier-invoices-to-pay', list],
+        ...own(page),
+      );
+      const lines = [...root.querySelectorAll('[data-open-credit]')].map(
+        (line) => line.textContent,
+      );
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('Credit note CN-1 of this supplier still has €300.00 to set off');
+      TestBed.resetTestingModule();
+    }
+  });
+
   it('says on both payment pages that an invoice looks like a worker’s receipt (BC14)', async () => {
     const match = {
       invoiceId: invoice().id,
@@ -327,6 +360,7 @@ describe('SupplierToPay', () => {
         component,
         ['/withholding-checks', checks('clear')],
         ['/supplier-invoices-to-pay', listed],
+        ...own(component),
       );
       const notes = [...page.root.querySelectorAll('[data-receipt-match]')].map(
         ({ textContent }) => textContent,

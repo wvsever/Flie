@@ -9844,6 +9844,8 @@ export const pagesEn = {
   'toPay.gross': '{amount} with VAT',
   'toPay.obligation':
     'The last check reported a duty to withhold. Open “Before you pay” for the amounts.',
+  'toPay.openCredit':
+    'Credit note {number} of this supplier still has {amount} to set off. Choose “Paid” under Supplier invoices to pay and link it before you pay the rest.',
   'toPay.notApproved': 'Not approved against its order yet.',
   'toPay.receipt':
     'Looks like a receipt a worker handed in: {day}, {amount}. Check that it isn’t paid twice.',

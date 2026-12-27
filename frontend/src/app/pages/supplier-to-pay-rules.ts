@@ -74,6 +74,17 @@ export function groupOf(document: PayableDocument, today: string): Group {
   return document.dueOn <= shiftDays(today, 7) ? 'week' : 'later';
 }
 
+/** The same company's credit notes with something left to set off, for an invoice still open. */
+export const creditsFor = (invoice: PayableDocument, all: ToPay): PayableDocument[] =>
+  invoice.kind !== 'invoice' || invoice.openCents <= 0
+    ? []
+    : all.documents.filter(
+        (note) =>
+          note.kind === 'credit-note' &&
+          note.companyNumber === invoice.companyNumber &&
+          note.openCents > 0,
+      );
+
 /** What can settle an invoice: `day` is a payment that is not recorded in Flie. */
 export interface Source {
   /** `payment:<id>`, `credit:<id>` or `day`, as the field's value. */
@@ -110,19 +121,12 @@ export function sourcesFor(invoice: PayableDocument, all: ToPay): Source[] {
         creditNote: null,
         cents: most(payment.leftCents),
       })),
-    ...all.documents
-      .filter(
-        (note) =>
-          note.kind === 'credit-note' &&
-          note.companyNumber === invoice.companyNumber &&
-          note.openCents > 0,
-      )
-      .map((creditNote) => ({
-        value: `credit:${creditNote.id}`,
-        payment: null,
-        creditNote,
-        cents: most(creditNote.openCents),
-      })),
+    ...creditsFor(invoice, all).map((creditNote) => ({
+      value: `credit:${creditNote.id}`,
+      payment: null,
+      creditNote,
+      cents: most(creditNote.openCents),
+    })),
     { value: 'day', payment: null, creditNote: null, cents: invoice.openCents },
   ];
 }

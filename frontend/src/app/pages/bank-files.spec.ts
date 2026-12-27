@@ -266,6 +266,25 @@ describe('PaymentFilePage', () => {
   };
   const read = async (blob: Blob | undefined): Promise<string> => (await blob?.text()) ?? '';
 
+  it('asks nothing before the company’s own details are there to fill in', async () => {
+    const page = await render(
+      PaymentFilePage,
+      [
+        '/withholding-checks',
+        { checks: [], counterparties: [], projects: [], staleAfterDays: 7, settingsVersion: 1 },
+      ],
+      [PATH, toPay()],
+    );
+    expect(page.root.querySelector('input')).toBeNull();
+    await page.answer('/invoices', {
+      invoices: [],
+      settings: { sellerName: 'Builders Example', sellerBankAccount: null },
+    });
+    expect(page.root.querySelector<HTMLInputElement>('#field-payer-name')?.value).toBe(
+      'Builders Example',
+    );
+  });
+
   it('reads the account number from the invoice file and keeps it off the server', async () => {
     let made: Blob | undefined;
     vi.stubGlobal(

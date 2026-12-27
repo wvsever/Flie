@@ -10023,6 +10023,8 @@ export const pagesNl: PageMessages = {
   'toPay.gross': '{amount} met btw',
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
+  'toPay.openCredit':
+    'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor u de rest betaalt.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
   'toPay.receipt':
     'Lijkt op een bonnetje dat een werknemer indiende: {day}, {amount}. Kijk na dat het niet twee keer betaald wordt.',
