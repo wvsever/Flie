@@ -10020,6 +10020,10 @@ export const pagesNl: PageMessages = {
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
+  'toPay.receipt':
+    'Lijkt op een bonnetje dat een werknemer indiende: {day}, {amount}. Kijk na dat het niet twee keer betaald wordt.',
+  'toPay.receiptRepaid':
+    'Lijkt op een bonnetje dat een werknemer indiende: {day}, {amount}, terugbetaald op {repaid}. Kijk na dat het niet twee keer betaald wordt.',
   'toPay.paid': 'Betaald',
   'toPay.paidNamed': '{number} is betaald',
   'toPay.source': 'Betaald met',

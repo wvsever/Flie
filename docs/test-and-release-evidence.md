@@ -207,3 +207,4 @@
 | [EV-aa0e9b78-0e92-47dc-82db-c621ab727577](evidence/ev-aa0e9b78-0e92-47dc-82db-c621ab727577.md#ev-aa0e9b78-0e92-47dc-82db-c621ab727577) | A reminder to look at the Peppol inbox (BC38) |
 | [EV-6c2cd782-f160-4a20-acbd-0bc4b3f130ad](evidence/ev-6c2cd782-f160-4a20-acbd-0bc4b3f130ad.md#ev-6c2cd782-f160-4a20-acbd-0bc4b3f130ad) | Creditors' claims in the weekly office e-mail (BC82) |
 | [EV-15cb22e0-2c75-4237-966d-6ebde9891dbe](evidence/ev-15cb22e0-2c75-4237-966d-6ebde9891dbe.md#ev-15cb22e0-2c75-4237-966d-6ebde9891dbe) | Maintenance in the weekly office e-mail (BC57) |
+| [EV-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9](evidence/ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9.md#ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9) | Supplier invoices that look like a worker's receipt (BC14, BC70) |

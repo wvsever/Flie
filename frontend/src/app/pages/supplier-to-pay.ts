@@ -27,6 +27,7 @@ import {
   type Source,
   type ToPay,
 } from './supplier-to-pay-rules';
+import { ReceiptMatchNote } from './receipt-match';
 import type { WithholdingListing } from './withholding-check-rules';
 
 const REFUSALS: ReadonlySet<string> = new Set([
@@ -45,7 +46,7 @@ const REFUSALS: ReadonlySet<string> = new Set([
  */
 @Component({
   selector: 'flie-supplier-to-pay',
-  imports: [RouterLink],
+  imports: [ReceiptMatchNote, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -130,6 +131,7 @@ const REFUSALS: ReadonlySet<string> = new Set([
                       <span class="small">{{ i18n.t('supplierInvoices.notKnown') }}</span>
                     }
                   }
+                  <flie-receipt-match [invoiceId]="item.id" [matches]="listed()?.receipts" />
                   @if (item.openCents > 0) {
                     @for (one of filedOf(item); track one.fileId) {
                       <span class="small" data-filed>{{
