@@ -10112,6 +10112,10 @@ export const pagesFr: PageMessages = {
   'toPay.obligation':
     'Le dernier contrôle signalait une obligation de retenue. Ouvrez « Avant de payer » pour les montants.',
   'toPay.notApproved': 'Pas encore approuvée par rapport à la commande.',
+  'toPay.receipt':
+    'Ressemble à un ticket remis par un travailleur : {day}, {amount}. Vérifiez que l’achat n’est pas payé deux fois.',
+  'toPay.receiptRepaid':
+    'Ressemble à un ticket remis par un travailleur : {day}, {amount}, remboursé le {repaid}. Vérifiez que l’achat n’est pas payé deux fois.',
   'toPay.paid': 'Payée',
   'toPay.paidNamed': '{number} est payée',
   'toPay.source': 'Payée avec',

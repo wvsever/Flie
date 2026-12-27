@@ -43,11 +43,21 @@ export interface FiledInvoice {
   readonly amountCents: number;
   readonly payOn: string;
 }
+/** A worker's receipt that looks like an open invoice; the server compares them (BC14). */
+export interface ReceiptMatch {
+  readonly invoiceId: string;
+  readonly receiptId: string;
+  readonly spentOn: string;
+  readonly amountCents: number;
+  readonly repaidOn: string | null;
+}
 export interface ToPay {
   readonly documents: readonly PayableDocument[];
   readonly settlements: readonly ListedSettlement[];
   readonly payments: readonly UnlinkedPayment[];
   readonly filed: readonly FiledInvoice[];
+  /** Absent in an answer from before it. */
+  readonly receipts?: readonly ReceiptMatch[];
   readonly truncated: boolean;
 }
 

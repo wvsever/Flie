@@ -342,3 +342,58 @@ describe('invoices in a payment file', () => {
     }
   });
 });
+
+describe('receipts that look like an invoice to pay (BC14)', () => {
+  const receipt = (state: 'submitted' | 'approved' | 'rejected', invoiceNumber: string | null) => {
+    const id = crypto.randomUUID();
+    const decided = state === 'submitted' ? null : DEMO.admin;
+    return env.DB.prepare(
+      `INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents,
+         category, state, decision_reason, decided_by, decided_at, created_at, submitted_at,
+         invoice_number)
+       VALUES (?1, ?2, '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01', ?3, 100000, 'tools', ?4, ?5, ?6, ?7,
+         ?8, ?8, ?9)`,
+    )
+      .bind(
+        id,
+        DEMO.employee,
+        addDays(today, -33),
+        state,
+        state === 'rejected' ? 'Synthetic reason' : null,
+        decided,
+        decided === null ? null : `${today}T08:00:00Z`,
+        `${today}T07:00:00Z`,
+        invoiceNumber,
+      )
+      .run()
+      .then(() => id);
+  };
+  const found = async () =>
+    json<{ receipts: Record<string, unknown>[] }>(
+      await call('/api/v1/supplier-invoices-to-pay', { cookie: admin }),
+    ).then(({ receipts }) => receipts);
+
+  it('names waiting and approved receipts of an open invoice, without the worker', async () => {
+    expect(await found()).toEqual([]);
+    const invoiceId = await document({ number: 'SYNTH-2026/7' });
+    await receipt('approved', null);
+    await receipt('rejected', 'SYNTH-2026/7');
+    expect(await found()).toEqual([]);
+    const ids = [
+      await receipt('approved', 'synth 2026 7'),
+      await receipt('submitted', 'SYNTH-20267'),
+    ];
+    const listed = await found();
+    expect(listed.map(({ receiptId }) => receiptId).sort()).toEqual(ids.sort());
+    expect(listed[0]).toEqual({
+      invoiceId,
+      receiptId: listed[0]?.['receiptId'],
+      spentOn: addDays(today, -33),
+      amountCents: 100_000,
+      repaidOn: null,
+    });
+    // Once the invoice is settled there is nothing left to pay twice.
+    expect((await settle(invoiceId, link({ paidOn: today }))).status).toBe(201);
+    expect(await found()).toEqual([]);
+  });
+});

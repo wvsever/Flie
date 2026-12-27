@@ -29,6 +29,7 @@ import {
   type ToPay,
 } from './supplier-to-pay-rules';
 import type { WithholdingListing } from './withholding-check-rules';
+import { ReceiptMatchNote } from './receipt-match';
 
 /** What the office typed for one ticked invoice; the account number is per supplier. */
 interface Typed {
@@ -45,7 +46,7 @@ const LINES_MAX = 200;
  */
 @Component({
   selector: 'flie-payment-file',
-  imports: [ClaimWarning, FormField, RouterLink],
+  imports: [ReceiptMatchNote, ClaimWarning, FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -142,6 +143,7 @@ const LINES_MAX = 200;
                   @for (line of row.advice; track line) {
                     <span class="small">{{ line }}</span>
                   }
+                  <flie-receipt-match [invoiceId]="row.item.id" [matches]="listed()?.receipts" />
                   @for (one of row.filed; track one.fileId) {
                     <span class="small" data-filed>
                       <strong>{{ filedText(one) }}</strong>

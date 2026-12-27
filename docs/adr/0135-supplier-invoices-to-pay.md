@@ -32,3 +32,15 @@ The browser can make a file with transfers for the bank, and the server remember
 ## Amendment: linking from the payments page (26 December 2026)
 
 Accepted by the agent. The page with the payments to a company ([ADR 0053](0053-advice-before-a-payment.md)) now shows under each payment which supplier invoices it settled and what of it no invoice names. With something left and an open invoice of the same company, the office links one there: first the invoice whose number the payment's reference names, then one of exactly that amount, then by due day. It uses the same request and the same refusals as the list of invoices to pay, where a link is undone. If the invoices cannot be read, the payments stay as they were. No migration and no new data. Evidence: [EV-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0](../evidence/ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0.md).
+
+## Amendment: an invoice that looks like a worker's receipt (27 December 2026)
+
+Accepted by the agent, for the matching of receipts with purchases that [BC14](../belgian-construction/bc14.md) left open. A worker pays for something on site and hands in the receipt; the supplier's invoice for the same purchase also reaches the office, which then pays it a second time.
+
+- **A note on the invoices to pay and in the payment file:** the day and amount of the receipt, and the day it was paid back. Never the worker's name.
+- **What counts as alike:** the same amount with VAT and the same number or the same day; or the same number and supplier when the amount differs. Numbers and names are compared without spaces, signs and capitals. An amount alone says too little.
+- **Compared:** receipts that wait or were approved ([ADR 0037](0037-expense-receipts.md)), from 60 days before the oldest invoice still open, with invoices still open. A receipt often has no number, because typing it is optional, so a missing note proves nothing.
+- **Nothing follows from it.** The office decides. When it is the same purchase, it records the invoice as paid on that day, or doesn't pay the receipt back.
+- **Administrators only,** who see both lists already. No migration, no new record and no company choice.
+
+Evidence: [EV-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9](../evidence/ev-d45bd359-97b0-43d3-a0f6-dd42ca65c1c9.md).

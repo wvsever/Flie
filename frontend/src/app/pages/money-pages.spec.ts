@@ -1,3 +1,5 @@
+import type { Type } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { localToday, shiftDays } from '../shared/today';
 import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
@@ -9,6 +11,7 @@ import { OfficeReminder } from './office-reminder';
 import { SitePaperworkReminder } from './site-paperwork-reminder';
 import { QuotationFollowUp } from './quotation-follow-up';
 import { groupOf, reasonCounts, type FollowUp } from './quotation-follow-up-rules';
+import { PaymentFilePage } from './payment-file';
 import { SupplierToPay } from './supplier-to-pay';
 import {
   groupOf as payGroup,
@@ -301,6 +304,40 @@ describe('SupplierToPay', () => {
       ['credit:s2', 30_000],
       ['day', 100_000],
     ]);
+  });
+
+  it('says on both payment pages that an invoice looks like a worker’s receipt (BC14)', async () => {
+    const match = {
+      invoiceId: invoice().id,
+      receiptId: 'r1',
+      spentOn: TODAY,
+      amountCents: 12_345,
+      repaidOn: null,
+    };
+    const listed = all({
+      receipts: [
+        match,
+        { ...match, receiptId: 'r2', repaidOn: TODAY },
+        { ...match, receiptId: 'r3', invoiceId: 'another' },
+      ],
+    });
+    const pages: readonly Type<unknown>[] = [SupplierToPay, PaymentFilePage];
+    for (const component of pages) {
+      const page = await render(
+        component,
+        ['/withholding-checks', checks('clear')],
+        ['/supplier-invoices-to-pay', listed],
+      );
+      const notes = [...page.root.querySelectorAll('[data-receipt-match]')].map(
+        ({ textContent }) => textContent,
+      );
+      expect(notes).toHaveLength(2);
+      expect(notes[0]).toContain('123.45');
+      expect(notes[0]).not.toContain('paid back');
+      expect(notes[1]).toContain('paid back');
+      expect(notes.join()).not.toContain('{');
+      TestBed.resetTestingModule();
+    }
   });
 
   it('names the company’s own period beside a check that is too old', async () => {

@@ -9841,6 +9841,10 @@ export const pagesEn = {
   'toPay.obligation':
     'The last check reported a duty to withhold. Open “Before you pay” for the amounts.',
   'toPay.notApproved': 'Not approved against its order yet.',
+  'toPay.receipt':
+    'Looks like a receipt a worker handed in: {day}, {amount}. Check that it isn’t paid twice.',
+  'toPay.receiptRepaid':
+    'Looks like a receipt a worker handed in: {day}, {amount}, paid back on {repaid}. Check that it isn’t paid twice.',
   'toPay.paid': 'Paid',
   'toPay.paidNamed': '{number} was paid',
   'toPay.source': 'Paid with',

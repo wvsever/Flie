@@ -15652,7 +15652,8 @@ paths:
       description: >-
         openCents is what an invoice still asks, or what a credit note still has to set off. payments are recorded payments with
         an amount no invoice is linked to yet. filed says which
-        invoices went into a payment file made in the browser; Flie pays nothing and does not know whether the bank did.
+        invoices went into a payment file made in the browser; Flie pays nothing and does not know whether the bank did. receipts are
+        workers' receipts that look like an invoice still open, as a note and without the worker.
       responses:
         '200':
           description: The documents, the links and the payments without one.
@@ -15660,7 +15661,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [documents, settlements, payments, filed, truncated]
+                required: [documents, settlements, payments, filed, receipts, truncated]
                 properties:
                   documents:
                     { type: array, items: { $ref: '#/components/schemas/PayableDocument' } }
@@ -15673,6 +15674,8 @@ paths:
                     { type: array, items: { $ref: '#/components/schemas/UnlinkedSupplierPayment' } }
                   filed:
                     { type: array, items: { $ref: '#/components/schemas/FiledSupplierInvoice' } }
+                  receipts:
+                    { type: array, items: { $ref: '#/components/schemas/ReceiptLikeInvoice' } }
                   truncated: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
@@ -23731,6 +23734,15 @@ components:
         amountCents: { type: integer, minimum: 1 }
         payOn: { type: string, format: date }
         madeAt: { type: string, format: date-time }
+    ReceiptLikeInvoice:
+      type: object
+      required: [invoiceId, receiptId, spentOn, amountCents, repaidOn]
+      properties:
+        invoiceId: { type: string, format: uuid }
+        receiptId: { type: string, format: uuid }
+        spentOn: { type: string, format: date }
+        amountCents: { type: integer, minimum: 1 }
+        repaidOn: { type: [string, 'null'], format: date }
     BankruptcyClaimLine:
       type: object
       required: [kind, description]
