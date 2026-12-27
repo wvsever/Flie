@@ -5,6 +5,7 @@
  * (docs/legal-sources.md); what no text read answers gives no amount, only a reason.
  */
 import { csvField } from '../shared/trip-csv';
+import { payments, type PaymentEntry } from './counterparty-payment-rules';
 import { plainAmount } from './invoice-rules';
 import { daysBetween, isDay } from './payment-advice-rules';
 import type { RetainmentStatus } from './withholding-consult';
@@ -120,6 +121,26 @@ export function certificateValid(certificate: Certificate, paymentDay: string): 
   if (!isDay(certificate.issuedOn)) return false;
   const age = daysBetween(certificate.issuedOn, paymentDay);
   return age >= 0 && age <= WITHHOLDING_RATES.certificateDays;
+}
+
+const WITHHELD = { rsz: 'rszCents', tax: 'taxCents', rsvz: 'rsvzCents' } as const;
+
+/**
+ * What the recorded payments to a company say was withheld from the day its certificate was issued
+ * up to the payment day. The certificate may not count it, so the office asks what is left; Flie
+ * subtracts nothing.
+ */
+export function withheldSince(
+  entries: readonly PaymentEntry[],
+  regime: Regime,
+  issuedOn: string,
+  paymentDay: string,
+): number {
+  if (!isDay(issuedOn)) return 0;
+  return payments(entries)
+    .map(({ current }) => current)
+    .filter(({ paidOn }) => paidOn >= issuedOn && paidOn <= paymentDay)
+    .reduce((sum, { withheld }) => sum + (withheld?.[WITHHELD[regime]] ?? 0), 0);
 }
 
 export function proposeWithholding(input: ProposalInput): Proposal {
