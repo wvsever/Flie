@@ -104,8 +104,23 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
     'Mini digger (demo)',
   );
+  await expect(page.getByRole('img', { name: 'Scan code of Mini digger (demo)' })).toBeVisible();
   await page.getByLabel('Where Mini digger (demo) was').click();
   await expect(page.locator('[data-tool-places]')).toContainText('no site or vehicle, entered on');
+  await expectNoAxeViolations(page);
+
+  // What a scanned label opens: the register at that tool.
+  const reading = page.waitForResponse((answer) => answer.url().endsWith('/api/v1/tools'));
+  await page.reload();
+  const { records } = (await (await reading).json()) as {
+    records: { id: string; name: string }[];
+  };
+  const digger = records.find((tool) => tool.name === 'Mini digger (demo)');
+  await page.goto(`/tools?tool=${digger?.id ?? ''}`);
+  await expect(page.getByRole('region', { name: 'Scanned tool' })).toContainText(
+    'Mini digger (demo)',
+    { timeout: FIRST_SCREEN_TIMEOUT_MS },
+  );
   await expectNoAxeViolations(page);
 
   // From a site's page: what the office recorded there.

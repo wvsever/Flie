@@ -26,7 +26,7 @@ Linking a tool to a worker, which would make the whole register personal data; s
 
 ## Consequences
 
-Not built: a scan code. A supervisor sees the tools at their site since 25 December 2026, and a worker their own items since 26 December 2026 (amendments below). An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
+A scan code was left out at first and built on 27 December 2026 (last amendment). A supervisor sees the tools at their site since 25 December 2026, and a worker their own items since 26 December 2026 (amendments below). An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
 
 ## Amendment: a list per place, and tools at a closed site (25 December 2026)
 
@@ -61,3 +61,13 @@ Accepted by the agent for [BC72](../belgian-construction/bc72.md). No migration 
 - Today then shows the signed-in worker what the office recorded for them and is not back: the name, how many, the kind, the number and the day (`GET /me/worker-items`). Nobody sees a colleague's lines, and a supervisor sees none of their crew's.
 - It is for reading. It asks for no confirmation and is no receipt; the signature stays on paper. A worker who sees a mistake tells the office.
 - It needs a connection, and the card is hidden while there is nothing to show.
+
+## Amendment: labels with a scan code (27 December 2026)
+
+Accepted by the agent for [BC72](../belgian-construction/bc72.md). No migration, no new route and no personal data.
+
+- Under **Check what is there** the office prints a label for each tool of the chosen place: its name, number and a QR code, made in the browser by the library that already makes the site codes.
+- The code holds only the address of the tool in Flie (`/tools?tool=…`). It carries no owner, cost, place or person, and gives no access: the page still needs a signed-in administrator, and the server checks that on every read.
+- Scanning opens the register with that tool on top, and a button to change it. It records nothing: no scan, no person and no location. Tracking who scanned what, where, was not considered further, because it would follow workers.
+- A supervisor or worker who scans a label sees nothing about the tool. Somebody who is not signed in signs in first and then scans again, as with a site's code.
+- A label of a tool that was removed, or of another installation, says that the tool is not in the register.

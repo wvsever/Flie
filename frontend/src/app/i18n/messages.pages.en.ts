@@ -10814,6 +10814,14 @@ export const pagesEn = {
   'tools.check.sheet': '{company}: {place}, {date}',
   'tools.check.there': 'There',
   'tools.check.remark': 'Remark',
+  'tools.labels.title': 'Labels with a scan code',
+  'tools.labels.hint':
+    'Print, cut out and stick one on each tool. Scanning it with a phone opens that tool here, for an administrator who is signed in. Anyone else sees nothing about it. The label shows only the name and number.',
+  'tools.labels.code': 'Scan code of {name}',
+  'tools.labels.scanned': 'Scanned tool',
+  'tools.labels.change': 'Change this tool',
+  'tools.labels.unknown':
+    'This tool is no longer in the register, or the label is from another installation.',
   'tools.hireShown': 'hire ends on {date}',
   'tools.inspectionShown': 'inspection by {date}',
   'workerItems.title': 'Things handed to workers',

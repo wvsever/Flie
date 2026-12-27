@@ -11104,6 +11104,14 @@ export const pagesFr: PageMessages = {
   'tools.check.sheet': '{company} : {place}, {date}',
   'tools.check.there': 'Présent',
   'tools.check.remark': 'Remarque',
+  'tools.labels.title': 'Étiquettes avec un code à scanner',
+  'tools.labels.hint':
+    'Imprimez-les, découpez-les et collez-en une sur chaque outil. La scanner avec un téléphone ouvre cet outil ici, pour un administrateur connecté. Toute autre personne n’en voit rien. L’étiquette ne montre que le nom et le numéro.',
+  'tools.labels.code': 'Code à scanner de {name}',
+  'tools.labels.scanned': 'Outil scanné',
+  'tools.labels.change': 'Modifier cet outil',
+  'tools.labels.unknown':
+    'Cet outil ne figure plus dans le registre, ou l’étiquette vient d’une autre installation.',
   'tools.hireShown': 'la location se termine le {date}',
   'tools.inspectionShown': 'contrôle au plus tard le {date}',
   'workerItems.title': 'Matériel remis aux travailleurs',

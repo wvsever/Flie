@@ -2,7 +2,7 @@ import type { Type } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CompanyPapers } from './company-papers';
@@ -11,6 +11,7 @@ import { DamageLetter } from './damage-letter';
 import type { CompanyPaper, DamageFile } from './office-rules';
 import { OfficeDue } from './office-due';
 import { OfficeYear } from './office-year';
+import { toolCodeUrl } from './tool-labels';
 import { Tools } from './tools';
 import { VehicleLoads } from './vehicle-loads';
 import { WorkerItems } from './worker-items';
@@ -22,9 +23,17 @@ const YEAR = Number(TODAY.slice(0, 4));
 type Answers = Readonly<Record<string, unknown>>;
 const list = (...records: unknown[]) => ({ enabled: true, records });
 
-async function render<T>(page: Type<T>, answers: Answers) {
+async function render<T>(page: Type<T>, answers: Answers, query: Record<string, string> = {}) {
   TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    providers: [
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      provideRouter([]),
+      {
+        provide: ActivatedRoute,
+        useValue: { snapshot: { queryParamMap: convertToParamMap(query) } },
+      },
+    ],
   });
   const http = TestBed.inject(HttpTestingController);
   const fixture: ComponentFixture<T> = TestBed.createComponent(page);
@@ -415,6 +424,35 @@ describe('office pages', () => {
     expect(sheet).toContain('Digger');
     expect(sheet).not.toContain('Old drill');
     expect(sheet).not.toContain('Laser');
+    // The labels are for the same place, and show no cost, owner or place.
+    const labels = [...page.root.querySelectorAll('flie-tool-labels li')];
+    expect(labels.map((one) => one.textContent.trim())).toEqual(['Digger']);
+    expect(labels[0]?.querySelector('path')?.getAttribute('d')).toMatch(/^M0 0h1v1h-1z/);
+  });
+
+  it('opens the tool whose label was scanned, and says when it is unknown', async () => {
+    const answers = { ...LOOKUPS, '/tools': list(DIGGER) };
+    const page = await render(Tools, answers, { tool: 't1' });
+    const card = page.root.querySelector('[data-scanned]');
+    expect(card?.textContent).toContain('Mini digger (demo) (SYNTH-9)');
+    expect(card?.textContent).toContain('Harbour');
+    await page.press('Change this tool');
+    await page.submit();
+    page.http.expectOne({ method: 'PUT', url: '/api/v1/tools/t1' });
+    TestBed.resetTestingModule();
+    const other = await render(Tools, answers, { tool: 'gone' });
+    expect(other.root.querySelector('[data-scanned]')?.textContent).toContain(
+      'no longer in the register',
+    );
+    TestBed.resetTestingModule();
+    const plain = await render(Tools, answers);
+    expect(plain.root.querySelector('[data-scanned]')).toBeNull();
+  });
+
+  it('puts only the address of the tool in a scan code', () => {
+    expect(toolCodeUrl('https://flie.example.invalid', 'a b')).toBe(
+      'https://flie.example.invalid/tools?tool=a%20b',
+    );
   });
 
   it('says that things handed over are not recorded while the choice is off', async () => {

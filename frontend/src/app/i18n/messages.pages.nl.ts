@@ -11007,6 +11007,14 @@ export const pagesNl: PageMessages = {
   'tools.check.sheet': '{company}: {place}, {date}',
   'tools.check.there': 'Aanwezig',
   'tools.check.remark': 'Opmerking',
+  'tools.labels.title': 'Labels met een scancode',
+  'tools.labels.hint':
+    'Druk ze af, knip ze uit en kleef er een op elk stuk gereedschap. Wie het label met een telefoon scant, opent hier dat gereedschap, als aangemelde beheerder. Iemand anders ziet er niets over. Op het label staan alleen de naam en het nummer.',
+  'tools.labels.code': 'Scancode van {name}',
+  'tools.labels.scanned': 'Gescand gereedschap',
+  'tools.labels.change': 'Dit gereedschap wijzigen',
+  'tools.labels.unknown':
+    'Dit gereedschap staat niet meer in het register, of het label komt van een andere installatie.',
   'tools.hireShown': 'huur eindigt op {date}',
   'tools.inspectionShown': 'keuring tegen {date}',
   'workerItems.title': 'Materiaal aan werknemers',

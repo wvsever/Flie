@@ -4,6 +4,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { Tool } from './office-rules';
 import { PrintButton } from './print-button';
+import { ToolLabels } from './tool-labels';
 
 interface Place {
   /** The id of the site or vehicle; empty for tools without a place. */
@@ -18,7 +19,7 @@ interface Place {
  */
 @Component({
   selector: 'flie-tool-place-list',
-  imports: [PrintButton],
+  imports: [PrintButton, ToolLabels],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="tool-check">
@@ -83,6 +84,7 @@ interface Place {
             </tbody>
           </table>
         </article>
+        <flie-tool-labels [tools]="place.tools" />
       }
     </section>
   `,
