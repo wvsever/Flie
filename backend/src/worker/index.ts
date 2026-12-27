@@ -6546,6 +6546,8 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),
     wageCategories: new D1WageCategoryStore(env.DB),
+    payRecords: new D1PayRecordStore(env.DB),
+    travel: new D1TravelDayStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,

@@ -49,13 +49,17 @@ export class D1PayRecordStore implements PayRecordStore {
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {}
 
-  async hours(month: string): Promise<SupplementHours[]> {
+  hours(month: string): Promise<SupplementHours[]> {
+    return this.hoursBetween(`${month}-01`, `${month}-31`);
+  }
+
+  async hoursBetween(from: string, to: string): Promise<SupplementHours[]> {
     const rows = await this.db
       .prepare(
-        `SELECT * FROM supplement_hours WHERE work_date BETWEEN ?1 || '-01' AND ?1 || '-31'
+        `SELECT * FROM supplement_hours WHERE work_date BETWEEN ? AND ?
          ORDER BY work_date, worker_id, supplement, case_no LIMIT 20000`,
       )
-      .bind(month)
+      .bind(from, to)
       .all<HoursRow>();
     return rows.results.map(toHours);
   }

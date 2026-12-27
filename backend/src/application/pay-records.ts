@@ -30,6 +30,8 @@ type Added = 'added' | 'duplicate' | 'taken';
 export interface PayRecordStore {
   /** The hours of one month (YYYY-MM), by date and worker. */
   hours(month: string): Promise<SupplementHours[]>;
+  /** Everybody's hours from one day to another, both included. */
+  hoursBetween(from: LocalDate, to: LocalDate): Promise<SupplementHours[]>;
   /** One worker's hours from a day on, newest first. */
   hoursOf(workerId: string, from: LocalDate): Promise<SupplementHours[]>;
   getHours(id: string): Promise<SupplementHours | null>;
@@ -64,7 +66,10 @@ function administrator(actor: Actor | null): Result<Actor> {
 }
 
 /** Whether the company records this kind of work: shifts and special work are two choices. */
-const takes = (choices: CompanyChoiceValues, supplement: string): boolean =>
+export const takes = (
+  choices: Pick<CompanyChoiceValues, 'payShiftHours' | 'paySpecialWork'>,
+  supplement: string,
+): boolean =>
   supplementGroup(supplement) === 'hours' ? choices.payShiftHours : choices.paySpecialWork;
 
 const nowIso = (deps: PayRecordDeps): string => new Date(deps.clock.now()).toISOString();

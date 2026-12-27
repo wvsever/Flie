@@ -28,6 +28,7 @@ import {
   payrollKindLabel,
   type AgencyPayrollChoice,
   type AgencyWorker,
+  type FactsLeftOut,
   type PayrollKind,
   type PayPeriod,
   type PayrollMapping,
@@ -208,6 +209,11 @@ import { PayrollMappingEditor } from './payroll-mapping';
                 <a routerLink="wage-categories">{{ i18n.t('payroll.withoutWageLink') }}</a>
               </p>
             }
+            @if (file().factsLeftOut.length > 0) {
+              <p class="notice" data-facts-left-out>
+                {{ i18n.t('payroll.factsLeftOut', { days: factsText(file().factsLeftOut) }) }}
+              </p>
+            }
             @if (data.agencyWorkers === 'leave-out' && file().agency.length > 0) {
               <p class="muted small">{{ i18n.t('payroll.agencyLeftOut') }}</p>
             }
@@ -266,6 +272,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
               </button>
             </p>
             <p class="muted small">{{ i18n.t('payroll.downloadHint') }}</p>
+            <p class="muted small">{{ i18n.t('payroll.factsHint') }}</p>
             <p class="muted small">{{ i18n.t('payroll.daysOffHint') }}</p>
             @if (downloadable()) {
               <flie-payroll-given
@@ -471,6 +478,7 @@ export class Payroll implements OnInit {
     return data === null
       ? {
           lines: [],
+          factsLeftOut: [],
           restDaysKept: [],
           withoutWageCategory: [],
           missing: [],
@@ -595,6 +603,12 @@ export class Payroll implements OnInit {
       .join('; ');
   }
 
+  protected factsText(days: readonly FactsLeftOut[]): string {
+    return days
+      .map((day) => `${day.workerName}, ${this.i18n.formatLocalDate(day.date)}`)
+      .join('; ');
+  }
+
   protected hours(minutes: number): string {
     return hoursAndMinutes(minutes);
   }
@@ -693,22 +707,22 @@ export class Payroll implements OnInit {
       else {
         this.save(result.csv, name);
         approvals.set(weeksEndingIn(period, weeks));
-        const ready = this.i18n.t('payroll.monthReady', { n: result.lines });
-        const withoutCode =
-          result.withoutCode.length === 0
-            ? ready
-            : `${ready} ${this.i18n.t('payroll.monthWithoutCode', {
-                weeks: result.withoutCode.map((week) => this.i18n.formatLocalDate(week)).join(', '),
-              })}`;
-        message.set({
-          text:
-            result.restDaysKept.length === 0
-              ? withoutCode
-              : `${withoutCode} ${this.i18n.t('payroll.restDaysKept', {
-                  days: this.restDaysText(result.restDaysKept),
-                })}`,
-          error: false,
-        });
+        const parts = [this.i18n.t('payroll.monthReady', { n: result.lines })];
+        if (result.withoutCode.length > 0)
+          parts.push(
+            this.i18n.t('payroll.monthWithoutCode', {
+              weeks: result.withoutCode.map((week) => this.i18n.formatLocalDate(week)).join(', '),
+            }),
+          );
+        if (result.restDaysKept.length > 0)
+          parts.push(
+            this.i18n.t('payroll.restDaysKept', { days: this.restDaysText(result.restDaysKept) }),
+          );
+        if (result.factsLeftOut.length > 0)
+          parts.push(
+            this.i18n.t('payroll.factsLeftOut', { days: this.factsText(result.factsLeftOut) }),
+          );
+        message.set({ text: parts.join(' '), error: false });
       }
     } catch (error: unknown) {
       message.set({

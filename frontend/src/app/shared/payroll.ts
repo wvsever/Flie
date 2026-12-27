@@ -6,7 +6,14 @@
 import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
 import type { DayOff } from './calendar';
 import { notHolidayDayOn, type NamedDay } from './holiday-days';
+import {
+  supplementArticle,
+  supplementOf,
+  supplementPercent,
+  type SupplementHours,
+} from './pay-records';
 import { mondayOf, shiftDays } from './today';
+import type { TravelDay } from './travel-days';
 import { wageCategoryOn, type DatedWageCategory } from './wage-categories';
 import { lostDays, type WeatherListActivity, type WeatherStop } from './weather-stops';
 
@@ -77,6 +84,10 @@ export interface PayrollEngagement {
   readonly endsOn: string | null;
 }
 
+/** What the office recorded for one day beside the approved time (ADRs 0077 and 0118). */
+export type SupplementFact = Pick<SupplementHours, 'date' | 'supplement' | 'caseNo' | 'minutes'>;
+export type TravelFact = Pick<TravelDay, 'date' | 'role' | 'kilometres'>;
+
 export interface PayrollWorker {
   readonly workerId: string;
   readonly workerName: string;
@@ -98,6 +109,9 @@ export interface PayrollWorker {
    * ADR 0077); absent from older answers, which then read as none recorded.
    */
   readonly wageCategories?: readonly DatedWageCategory[];
+  /** Hours with a sector supplement and daily travel (BC35); absent from older answers. */
+  readonly supplements?: readonly SupplementFact[];
+  readonly travel?: readonly TravelFact[];
   /** Night work per day, Monday first (BC5); null or absent where the approved week has none kept. */
   readonly night?: {
     readonly from20Ms: readonly number[];
@@ -152,6 +166,9 @@ export interface PayrollLine {
   readonly wage: DatedWageCategory | null;
   /** What the clock says about a line of worked hours; null for every other kind. */
   readonly time: TimeFacts | null;
+  /** The day's recorded supplements and travel, on its line of worked hours only. */
+  readonly supplements: readonly SupplementFact[];
+  readonly travel: readonly TravelFact[];
 }
 
 /**
@@ -217,8 +234,18 @@ export interface RestDayKept {
   readonly name: string;
 }
 
+/**
+ * A day with recorded supplements or travel but no line of worked hours to carry them: the file
+ * leaves them out and the page names the day once.
+ */
+export interface FactsLeftOut {
+  readonly workerName: string;
+  readonly date: string;
+}
+
 export interface PayrollFile {
   readonly lines: readonly PayrollLine[];
+  readonly factsLeftOut: readonly FactsLeftOut[];
   /** Rest days kept as holiday lines because the worker is not marked as PC 124 blue-collar. */
   readonly restDaysKept: readonly RestDayKept[];
   /**
@@ -464,6 +491,24 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
   return entries;
 }
 
+/** The days whose recorded supplements or travel no line of worked hours carries. */
+function factsLeftOut(week: PayrollWeek, lines: readonly PayrollLine[]): FactsLeftOut[] {
+  const worked = new Set(
+    lines.filter((line) => line.kind === 'worked').map((line) => `${line.workerId} ${line.date}`),
+  );
+  // A week that waits for approval is named on its own; its facts follow with its hours.
+  return exportable(week).flatMap((worker) =>
+    [...new Set([...(worker.supplements ?? []), ...(worker.travel ?? [])].map((one) => one.date))]
+      .sort()
+      .filter(
+        (date) =>
+          !worked.has(`${worker.workerId} ${date}`) &&
+          !(leftOut(week) && agencyOn(worker, date) !== null),
+      )
+      .map((date) => ({ workerName: worker.workerName, date })),
+  );
+}
+
 /**
  * The payroll lines of a week under its mapping. A kind used this week without a code, or every
  * kind when no mapping is in force, keeps its lines with an empty code and is listed as missing,
@@ -500,11 +545,20 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       dayOff: entry.dayOff,
       wage: wageCategoryOn(entry.worker.wageCategories ?? [], entry.date),
       time: entry.time,
+      supplements:
+        entry.kind === 'worked'
+          ? (entry.worker.supplements ?? []).filter(({ date }) => date === entry.date)
+          : [],
+      travel:
+        entry.kind === 'worked'
+          ? (entry.worker.travel ?? []).filter(({ date }) => date === entry.date)
+          : [],
     });
   }
   const marked = new Set(week.workers.filter((w) => w.pc124BlueCollar).map((w) => w.workerId));
   return {
     lines,
+    factsLeftOut: factsLeftOut(week, lines),
     withoutWageCategory: [
       ...new Set(
         lines
@@ -664,7 +718,7 @@ export const PAYROLL_CSV_HEADER = [
 /** After the earlier columns, so those keep their place (BC35, ADR 0077). */
 export const PAYROLL_WAGE_HEADER = ['wage_category', 'crew_leader'] as const;
 
-/** The last columns: facts about worked minutes, empty for every other kind (BC5, ADR 0023). */
+/** Facts about worked minutes, empty for every other kind (BC5, ADR 0023). */
 export const PAYROLL_TIME_HEADER = [
   'minutes_over_8h_day',
   'minutes_over_9h_day',
@@ -674,12 +728,22 @@ export const PAYROLL_TIME_HEADER = [
   'minutes_22h_06h',
 ] as const;
 
+/** The last columns: what the office recorded for a worked day (BC35, ADRs 0077 and 0118). */
+export const PAYROLL_FACTS_HEADER = ['supplements', 'travel'] as const;
+
+/** `trenches art. 2 10% 1:30`: the kind of work, its article and percentage, and the time. */
+function supplementText(one: SupplementFact): string {
+  const known = supplementOf(one.supplement);
+  const article = known === null ? '' : ` ${supplementArticle(known)}`;
+  return `${one.supplement}${article} ${String(supplementPercent(one))}% ${hoursAndMinutes(one.minutes)}`;
+}
+
 /**
  * The payroll file as CSV, with the mapping version on every line so it can be built again; with
  * no mapping in force the version and format columns are empty, like the codes. When the company chose to mark agency days, an `agency` column at the end names the agency
  * that pays the line's day, empty for every other line. The wage category and whether the worker
- * leads a crew follow, empty where the company recorded none for the day, and the facts about the
- * worked minutes come last.
+ * leads a crew follow, empty where the company recorded none for the day, then the facts about the
+ * worked minutes, and last the day's recorded supplements and travel, each separated by `; `.
  */
 export function payrollCsv(
   week: string,
@@ -693,6 +757,7 @@ export function payrollCsv(
     ...(marked ? ['agency'] : []),
     ...PAYROLL_WAGE_HEADER,
     ...PAYROLL_TIME_HEADER,
+    ...PAYROLL_FACTS_HEADER,
   ];
   const rows = [header.map(csvField).join(',')];
   for (const line of lines)
@@ -719,6 +784,8 @@ export function payrollCsv(
         line.time?.day.join(' ') ?? '',
         line.time?.night?.from20 ?? '',
         line.time?.night?.from22 ?? '',
+        line.supplements.map(supplementText).join('; '),
+        line.travel.map((one) => `${one.role} ${String(one.kilometres)} km`).join('; '),
       ]
         .map(csvField)
         .join(','),
@@ -801,6 +868,8 @@ export interface PeriodFile {
   readonly lines: number;
   /** Rest days inside the period kept as holiday lines (see `RestDayKept`). */
   readonly restDaysKept: readonly RestDayKept[];
+  /** Days inside the period whose supplements or travel are in no line. */
+  readonly factsLeftOut: readonly FactsLeftOut[];
 }
 
 /** The month's file has the same shape as any period's. */
@@ -819,6 +888,7 @@ export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek
   const withoutCode: string[] = [];
   const parts: string[] = [];
   const restDaysKept: RestDayKept[] = [];
+  const left: FactsLeftOut[] = [];
   let header: string | null = null;
   let count = 0;
   for (const week of weeks) {
@@ -828,6 +898,7 @@ export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek
       continue;
     }
     const lines = file.lines.filter((line) => line.date >= period.from && line.date <= period.to);
+    left.push(...file.factsLeftOut.filter(({ date }) => date >= period.from && date <= period.to));
     if (lines.length === 0) continue;
     restDaysKept.push(
       ...file.restDaysKept.filter((day) => day.date >= period.from && day.date <= period.to),
@@ -843,7 +914,7 @@ export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek
   }
   const csv =
     notReady.length > 0 || header === null ? null : `${[header, ...parts].join('\r\n')}\r\n`;
-  return { csv, notReady, withoutCode, lines: count, restDaysKept };
+  return { csv, notReady, withoutCode, lines: count, restDaysKept, factsLeftOut: left };
 }
 
 /** The payroll file of a whole month (`YYYY-MM`): the period from its first to its last day. */

@@ -85,10 +85,10 @@ describe('the payroll file of the reference crew week', () => {
     const csv = payrollCsv(week.week, REFERENCE_MAPPING, buildPayrollFile(week).lines);
     const lines = csv.trimEnd().split('\r\n');
     expect(lines[0]).toBe(
-      '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name","day_off","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h"',
+      '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name","day_off","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h","supplements","travel"',
     );
     expect(lines[1]).toBe(
-      `"2026-06-01","00000000-0000-4000-8000-00000000000b","'=HYPERLINK(""x"")","2026-06-01","worked","EX-100","456","7:36","no","3","Example payroll CSV","","","","0","0","0","","",""`,
+      `"2026-06-01","00000000-0000-4000-8000-00000000000b","'=HYPERLINK(""x"")","2026-06-01","worked","EX-100","456","7:36","no","3","Example payroll CSV","","","","0","0","0","","","","",""`,
     );
     expect(lines).toHaveLength(1 + 5 + 1);
     expect(csv.endsWith('\r\n')).toBe(true);
@@ -116,13 +116,13 @@ describe('the payroll file of the reference crew week', () => {
     expect(file.withoutWageCategory).toEqual(['Ana Example']);
     const rows = payrollCsv(week.week, REFERENCE_MAPPING, file.lines, 'mark').split('\r\n');
     expect(rows[0]).toMatch(
-      /"day_off","agency","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h"$/,
+      /"day_off","agency","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h","supplements","travel"$/,
     );
     const last = (date: string) =>
       rows
         .find((row) => row.includes(`"Ana Example","${date}"`))
         ?.split(',')
-        .slice(-8, -6);
+        .slice(-10, -8);
     expect(last('2026-06-01')).toEqual(['""', '""']);
     expect(last('2026-06-02')).toEqual(['"II"', '"no"']);
     expect(last('2026-06-04')).toEqual(['"II-A"', '"yes"']);
@@ -183,8 +183,8 @@ describe('facts about the worked minutes (ADR 0023, amendment of 24 December 202
     ]);
     const last = (w: PayrollWeek) =>
       payrollCsv(w.week, null, buildPayrollFile(w).lines).trimEnd().split('\r\n').at(-1);
-    expect(last(night)?.endsWith('"","60","420"')).toBe(true);
-    expect(last(week)?.endsWith('"","",""')).toBe(true);
+    expect(last(night)?.endsWith('"","60","420","",""')).toBe(true);
+    expect(last(week)?.endsWith('"","","","",""')).toBe(true);
   });
 
   it('names a Saturday, a Sunday and a public holiday, and counts a day wholly past 40 hours once', () => {
@@ -194,7 +194,7 @@ describe('facts about the worked minutes (ADR 0023, amendment of 24 December 202
       { over8: 0, over9: 0, over40: 120, day: ['sunday', 'public-holiday'], night: null },
     ]);
     const rows = payrollCsv(week.week, null, buildPayrollFile(week).lines).trimEnd().split('\r\n');
-    expect(rows.at(-1)?.endsWith('"0","0","120","sunday public-holiday","",""')).toBe(true);
+    expect(rows.at(-1)?.endsWith('"0","0","120","sunday public-holiday","","","",""')).toBe(true);
   });
 
   it('leaves the columns empty on a line of leave', () => {
@@ -203,7 +203,85 @@ describe('facts about the worked minutes (ADR 0023, amendment of 24 December 202
     expect(leave.length).toBeGreaterThan(0);
     expect(leave.every((line) => line.time === null)).toBe(true);
     const rows = payrollCsv(REFERENCE_WEEK.week, REFERENCE_MAPPING, leave).split('\r\n');
-    expect(rows[1]?.endsWith('"","","","","",""')).toBe(true);
+    expect(rows[1]?.endsWith('"","","","","","","",""')).toBe(true);
+  });
+});
+
+describe('recorded supplements and travel in the file (BC35, ADRs 0077 and 0118)', () => {
+  const friday = '2026-06-05';
+  const week: PayrollWeek = {
+    ...REFERENCE_WEEK,
+    workers: [
+      {
+        // Works Monday to Wednesday and Friday; Thursday is a holiday.
+        ...workerAt(0),
+        supplements: [
+          { date: '2026-06-01', supplement: 'trenches', caseNo: 0, minutes: 90 },
+          { date: '2026-06-01', supplement: 'night', caseNo: 0, minutes: 60 },
+          { date: '2026-06-04', supplement: 'trenches', caseNo: 0, minutes: 30 },
+        ],
+        travel: [
+          { date: friday, role: 'driver-staff', kilometres: 42.5 },
+          { date: friday, role: 'passenger', kilometres: 10 },
+          { date: '2026-06-06', role: 'own', kilometres: 12 },
+        ],
+      },
+    ],
+  };
+  const rowOf = (csv: string, date: string, kind: string) =>
+    csv.split('\r\n').find((row) => row.includes(`"Ana Example","${date}","${kind}"`));
+
+  it('writes them on the line of worked hours of their day, and nowhere else', () => {
+    const file = buildPayrollFile(week);
+    const csv = payrollCsv(week.week, REFERENCE_MAPPING, file.lines);
+    expect(rowOf(csv, '2026-06-01', 'worked')).toMatch(
+      /,"trenches art\. 2 10% 1:30; night art\. 7 \d+% 1:00",""$/,
+    );
+    expect(rowOf(csv, friday, 'worked')).toMatch(/,"","driver-staff 42\.5 km; passenger 10 km"$/);
+    expect(rowOf(csv, '2026-06-02', 'worked')).toMatch(/,"",""$/);
+    expect(rowOf(csv, '2026-06-04', 'holiday')).toMatch(/,"",""$/);
+    // They add no hours of their own.
+    expect(reconcile(file.lines, expectedTotals(week)).matches).toBe(true);
+  });
+
+  it('names a day without worked hours, also in the file of a period that holds the day', () => {
+    const days = [
+      { workerName: 'Ana Example', date: '2026-06-04' },
+      { workerName: 'Ana Example', date: '2026-06-06' },
+    ];
+    expect(buildPayrollFile(week).factsLeftOut).toEqual(days);
+    const period = (from: string, to: string) => periodPayrollFile({ from, to }, [week]);
+    expect(period('2026-06-01', friday).factsLeftOut).toEqual(days.slice(0, 1));
+    expect(period('2026-06-01', '2026-06-03').factsLeftOut).toEqual([]);
+  });
+
+  it('says nothing about a week that waits for approval, or a day an agency pays', () => {
+    const [worker] = week.workers;
+    if (worker === undefined) throw new Error('no worker');
+    const waiting: PayrollWeek = {
+      ...week,
+      workers: [{ ...worker, timesheet: 'not-approved', dailyMs: null, totalMs: null }],
+    };
+    expect(buildPayrollFile(waiting).factsLeftOut).toEqual([]);
+    const agency: PayrollWeek = {
+      ...week,
+      agencyWorkers: 'leave-out',
+      workers: [
+        {
+          ...worker,
+          engagements: [
+            {
+              employerId: 'agency',
+              employerName: 'Example Interim',
+              temporaryAgency: true,
+              startsOn: '2026-01-01',
+              endsOn: null,
+            },
+          ],
+        },
+      ],
+    };
+    expect(buildPayrollFile(agency).factsLeftOut).toEqual([]);
   });
 });
 
@@ -276,7 +354,7 @@ describe('a mismatch', () => {
     expect(reconcile(file.lines, referenceRows()).matches).toBe(true);
     const csv = payrollCsv(REFERENCE_WEEK.week, null, file.lines);
     // The version and format columns are empty, like the codes.
-    expect(csv.split('\r\n')[1]).toMatch(/,"no","","","","","","0","0","0","","",""$/);
+    expect(csv.split('\r\n')[1]).toMatch(/,"no","","","","","","0","0","0","","","","",""$/);
   });
 
   it('detects a line added, changed or lost against the reference file', () => {
@@ -408,20 +486,20 @@ describe('agency workers in the payroll file (ADR 0038, amendment of 3 December 
     const csv = payrollCsv(data.week, REFERENCE_MAPPING, file.lines, 'mark').split('\r\n');
     expect(
       csv[0]?.endsWith(
-        ',"agency","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h"',
+        ',"agency","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h","supplements","travel"',
       ),
     ).toBe(true);
     expect(
       csv
         .find((row) => row.includes('"Worker 2"'))
         ?.split(',')
-        .slice(-9, -6),
+        .slice(-11, -8),
     ).toEqual(['"Example Interim"', '""', '""']);
     expect(
       csv
         .find((row) => row.includes('"Worker 1"'))
         ?.split(',')
-        .slice(-9, -6),
+        .slice(-11, -8),
     ).toEqual(['""', '""', '""']);
   });
 
@@ -504,6 +582,7 @@ describe('the payroll file of a whole month', () => {
       withoutCode: [],
       lines: 0,
       restDaysKept: [],
+      factsLeftOut: [],
     });
     const unmapped: PayrollWeek = { ...REFERENCE_WEEK, mapping: null };
     const month = monthPayrollFile('2026-06', [unmapped]);
@@ -673,6 +752,7 @@ describe('the payroll file of a pay period (ADR 0023, amendment of 5 December 20
       withoutCode: [],
       lines: 0,
       restDaysKept: [],
+      factsLeftOut: [],
     });
     const unmapped: PayrollWeek = { ...referenceWeekAt('2026-06-08'), mapping: null };
     const file = periodPayrollFile(first, [REFERENCE_WEEK, unmapped]);

@@ -148,3 +148,15 @@ Accepted by the agent for [BC35](../belgian-construction/bc35.md). Below the map
 - Three people who do not exist and every kind of hours. The totals are written down apart from the lines, so a fault in the sums shows.
 - The page names codes used for several kinds and kinds without a code. The office types back what payroll read per code, and the page compares to the minute.
 - Nothing is stored or sent, and nothing holds back the real file. The example shows whether codes and hours arrive, not whether the pay is right.
+
+## Amendment: recorded supplements and travel (27 December 2026)
+
+Accepted by the agent for [BC35](../belgian-construction/bc35.md). No migration and no new record. Two more columns follow at the end, `supplements` and `travel`, on lines of worked hours.
+
+- **What the office recorded for that worker and day**, as recorded when the file is made: each supplement with Flie's name for the work, the article and percentage of agreement 123049/CO/124 and the time ([ADR 0118](0118-pay-records-per-worker.md)), and each way of travelling with its kilometres ([ADR 0077](0077-wage-categories.md)). Several stand in one cell, separated by a semicolon. No amount.
+- **They add no hours.** The minutes, codes and reconciliation stay as they were. Whether two supplements hold for the same time is still for the payroll office.
+- **Nothing disappears silently.** The page, and the message of a month or period file, name the days with a supplement or travel but without a line of worked hours. A week that waits for approval is already named; a day an agency pays and that is left out is not named.
+- **A kind the company no longer records is left out**, as on its own page. The monthly files stay.
+- **Known limit.** A record added after the file was made does not change the mark that a week was given to payroll.
+
+Evidence: [EV-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43](../evidence/ev-3d9a6f12-58c4-4b07-9e61-c2f7a08d5b43.md).
