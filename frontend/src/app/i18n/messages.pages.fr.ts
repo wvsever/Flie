@@ -6287,6 +6287,8 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.repay.day': 'Remboursé le',
   'expenseReceipts.repay.record': 'Enregistrer comme remboursé',
   'expenseReceipts.repay.recordFor': 'Enregistrer comme remboursé à {name} : {amount}',
+  'expenseReceipts.repay.invoice':
+    'Ressemble à la facture {number} de {supplier} : {day}, {amount}. Vérifiez que l’achat n’est pas payé deux fois.',
   'expenseReceipts.repay.none': 'Rien à rembourser.',
   'expenseReceipts.repay.done':
     'Remboursés ou sans remboursement, pour les dépenses de cette période ({count})',
@@ -11232,7 +11234,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants et les chantiers qui demandent bientôt plus de toilettes. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',

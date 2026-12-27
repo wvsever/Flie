@@ -13,7 +13,13 @@ import {
   type OfficeCounts,
 } from '../domain/office-mail';
 import { maintenanceDue, type DatedAppliance } from '../domain/maintenance-dates';
-import { letterWaits, tenderDatesDue } from '../domain/office-dates';
+import {
+  letterWaits,
+  moreToiletsNeeded,
+  starterDatesDue,
+  tenderDatesDue,
+  type DatedCategory,
+} from '../domain/office-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
 import { addDays } from '../domain/timesheets';
@@ -22,7 +28,7 @@ import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import type { MailSender } from './mail-ports';
-import { CLAIM_WITHIN_DAYS, pumpingSeason } from './office-reminders';
+import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { undeclaredSince } from './payment-holds';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
@@ -45,6 +51,10 @@ export interface OfficeMailOpen {
   readonly claimLetters: Parameters<typeof undeclaredSince>[0];
   /** Appliances the company keeps in service, with their visits; none while it does not. */
   readonly appliances: readonly DatedAppliance[];
+  /** Per active worker whose first category is I or I A and recent: every category recorded. */
+  readonly starters: readonly (readonly DatedCategory[])[];
+  /** People planned per day on sites with a facilities card. */
+  readonly plannedSites: readonly Pick<PlannedSite, 'others' | 'planned'>[];
 }
 
 /** The log, by the Monday of the week. */
@@ -112,6 +122,9 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
           0,
         )
       : 0,
+    starters: found.starters.reduce((sum, values) => sum + starterDatesDue(values, today), 0),
+    toilets: found.plannedSites.filter(({ planned, others }) => moreToiletsNeeded(planned, others))
+      .length,
   };
   if (officeTotal(counts) === 0) return { run: 'nothing-due' };
   const result = await mailReminders({

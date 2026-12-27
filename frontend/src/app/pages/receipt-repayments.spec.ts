@@ -38,7 +38,11 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
 });
 const PATH = '/api/v1/expense-receipts/repayment';
 
-async function render(period: ExpenseReceipt[], open: ExpenseReceipt[] = period) {
+async function render(
+  period: ExpenseReceipt[],
+  open: ExpenseReceipt[] = period,
+  invoices?: unknown[],
+) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting()],
   });
@@ -49,7 +53,7 @@ async function render(period: ExpenseReceipt[], open: ExpenseReceipt[] = period)
   await settle(fixture);
   TestBed.inject(HttpTestingController)
     .expectOne({ method: 'GET', url: PATH })
-    .flush({ complete: open.length < 3, receipts: open });
+    .flush({ complete: open.length < 3, receipts: open, ...(invoices && { invoices }) });
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
   return {
@@ -64,6 +68,23 @@ async function render(period: ExpenseReceipt[], open: ExpenseReceipt[] = period)
 }
 
 describe('ReceiptRepayments (BC14)', () => {
+  it('says when a receipt looks like a supplier invoice, tied to its box (ADR 0135)', async () => {
+    const page = await render([receipt({}), receipt({ id: 'r2' })], undefined, [
+      {
+        receiptId: 'r2',
+        supplierName: 'Tool Shop Example',
+        number: 'SYNTH-77',
+        issuedOn: '2026-12-01',
+        amountCents: 1250,
+      },
+    ]);
+    const notes = page.root.querySelectorAll('[data-receipt-invoice]');
+    expect(notes).toHaveLength(1);
+    expect(notes[0]?.textContent).toContain('Looks like invoice SYNTH-77 from Tool Shop Example');
+    const boxes = [...page.root.querySelectorAll('input[type="checkbox"]')];
+    expect(boxes.map((box) => box.getAttribute('aria-describedby'))).toEqual([null, notes[0]?.id]);
+  });
+
   it('records only the receipts still ticked, for the day chosen', async () => {
     const page = await render([
       receipt({}),

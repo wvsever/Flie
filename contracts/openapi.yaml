@@ -8552,10 +8552,24 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [complete, receipts]
+                required: [complete, receipts, invoices]
                 properties:
                   complete: { type: boolean }
                   receipts: { type: array, items: { $ref: '#/components/schemas/ExpenseReceipt' } }
+                  invoices:
+                    type: array
+                    description: >-
+                      Supplier invoices, paid or not, that look like a purchase on one of these receipts (ADR 0135). A
+                      note only.
+                    items:
+                      type: object
+                      required: [receiptId, supplierName, number, issuedOn, amountCents]
+                      properties:
+                        receiptId: { type: string, format: uuid }
+                        supplierName: { type: string }
+                        number: { type: string }
+                        issuedOn: { type: string, format: date }
+                        amountCents: { type: integer, description: With VAT. }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
     post:
