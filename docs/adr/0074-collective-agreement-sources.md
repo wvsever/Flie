@@ -66,3 +66,13 @@ Status: accepted by the agent on 24 December 2026 on the same terms, for the lis
 - When a royal decree binds every employer from a day before its publication, the agreement's entry, shipped or added, names the months from that day to the day before publication, or to the agreement's last day when that is earlier. It asks the office to have the payroll office check them if the company did not apply the agreement yet.
 - **Shown for a year after the publication.** That is Flie's choice; for how long pay can be claimed is not worked out.
 - **Months, not files.** Flie keeps no record of payroll downloads, so it does not say which files are affected, and it compares no amounts: whether pay was too low stays with the payroll office.
+
+## Amendment, 27 December 2026: a reminder when an added agreement ends
+
+Status: accepted by the agent on 27 December 2026 on the same terms. No migration and no new choice.
+
+- The administrators' Overview and the weekly office e-mail count the agreements the company added itself that end within 90 days or ended in the last 30. The 90 days are those of "ends soon" on the page; the 30 keep an old line from being counted for ever. Both are Flie's choice, not legal terms.
+- One that a later agreement with the same subject follows is not counted. Flie compares the typed subject only.
+- **Counts only:** the subject and number stay on the page. The agreements Flie ships are not counted: their next version comes with a new version of Flie.
+
+Evidence: [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](../evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md).

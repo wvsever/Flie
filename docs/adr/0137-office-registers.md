@@ -71,6 +71,10 @@ Accepted by the agent. The Overview names what waits after handover; the weekly 
 
 **Counts only**: no customer, project, amount or address. The rules for held amounts and contracts now stand on the server too (`handover-dates.ts`), and a test compares them with the browser's. The statement joins the batch that reads the others, so the nightly run makes no extra call. No migration and no new choice; the text of the choice names what is counted. Evidence: [EV-766cfee3-43bf-4cab-b30e-a771b744dbd7](../evidence/ev-766cfee3-43bf-4cab-b30e-a771b744dbd7.md).
 
+### Amendment, 27 December 2026: the company's own collective agreements in the weekly e-mail
+
+Accepted by the agent. The e-mail and the Overview now count the collective agreements a company added itself that end soon or just ended (BC30, [ADR 0074](0074-collective-agreement-sources.md)). **Counts only**, in the statement that reads the others. No migration and no new choice. Evidence: [EV-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14](../evidence/ev-3f0a9c57-41de-4b86-8d1c-95e2b7c06a14.md).
+
 ### Amendment, 27 December 2026: prevention documents in the weekly e-mail
 
 Accepted by the agent. The e-mail and the Overview now count the kinds of prevention document that end within 90 days without a next one, or that ended (BC37, [ADR 0084](0084-prevention-documents.md)). **Counts only**, read in the statement that reads the others, so the nightly run makes no extra call. No migration and no new choice. Evidence: [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](../evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md).

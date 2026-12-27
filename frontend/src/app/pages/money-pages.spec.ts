@@ -693,6 +693,7 @@ describe('OfficeReminder', () => {
         publicLetters: 2,
         publicAdvances: 1,
         preventionDue: 1,
+        ownAgreements: 2,
       },
     ]);
     expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
@@ -702,6 +703,10 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('2 letters on public works contracts must go out soon');
     // An advance that did not come (BC81).
     expect(page.text()).toContain('1 advance on a public contract was asked for');
+    // Agreements the company added itself (BC30).
+    expect(page.root.querySelector('a[href="/settings/agreements"]')?.textContent).toContain(
+      '2 collective agreements your company added',
+    );
     // A prevention plan that ends (BC37).
     expect(page.root.querySelector('a[href="/settings/prevention"]')?.textContent).toContain(
       '1 prevention plan',

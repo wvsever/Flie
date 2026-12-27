@@ -9,6 +9,7 @@ import {
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
+import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
@@ -37,6 +38,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${PUBLIC_LETTERS_DUE} AS publicLetters,
            ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
            ${PREVENTION_DUE} AS preventionDue,
+           ${OWN_AGREEMENTS_DUE} AS ownAgreements,
            ${INBOX_UNREAD} AS inboxUnread`,
         )
         .bind(days.today, days.invoicesSince),
@@ -56,6 +58,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       starters: row?.['starters'] ?? 0,
       publicLetters: row?.['publicLetters'] ?? 0,
       publicAdvances: row?.['publicAdvances'] ?? 0,
+      ownAgreements: row?.['ownAgreements'] ?? 0,
       preventionDue: row?.['preventionDue'] ?? 0,
       inboxUnread: row?.['inboxUnread'] ?? 0,
       paperwork: readPaperwork(open, holds),

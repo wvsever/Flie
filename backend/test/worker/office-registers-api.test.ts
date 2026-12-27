@@ -626,6 +626,40 @@ describe('company papers and the office year', () => {
     expect(await json(overview)).toMatchObject({ preventionDue: 2 });
   });
 
+  it('counts collective agreements the company added that end (BC30)', async () => {
+    const add = (title: string, from: number, to: number | null) =>
+      env.DB.prepare(
+        `INSERT INTO company_agreements (id, title, concluded_on, starts_on, ends_on, created_at)
+         VALUES (?, ?, ?, ?, ?, '2026-01-01T00:00:00Z')`,
+      ).bind(
+        crypto.randomUUID(),
+        title,
+        addDays(today, from),
+        addDays(today, from),
+        to === null ? null : addDays(today, to),
+      );
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today)).counts.ownAgreements;
+    await env.DB.prepare('DELETE FROM company_agreements').run();
+    await env.DB.batch([
+      // Not counted: no last day, still far away, long past, and not started yet.
+      add('Open-ended', -400, null),
+      add('Far', -400, 91),
+      add('Past', -400, -31),
+      add('Later', 1, 60),
+    ]);
+    expect(await count()).toBe(0);
+    await env.DB.batch([add('Shift work', -400, 90), add('Bonus', -400, -30)]);
+    expect(await count()).toBe(2);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ ownAgreements: 2 });
+    // The next one with the same subject follows it; one that ends no later does not.
+    await env.DB.batch([add('SHIFT WORK', 91, 455), add('Bonus', -40, -30)]);
+    expect(await count()).toBe(2);
+    await add('bonus', -29, null).run();
+    expect(await count()).toBe(0);
+  });
+
   it('e-mails nothing while nothing is due', async () => {
     await choose({ officeMail: true });
     await nightly({ MAIL_PROVIDER: 'mock', MAIL_FROM: 'Office <office@example.invalid>' });
