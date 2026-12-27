@@ -19,7 +19,9 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 A site's inspection dossier for the well-being inspection lists the plans and the external service of its period, or says that none is recorded ([ADR 0110](0110-inspection-dossier.md)).
 
-Not in this slice: reminders on the overview or by e-mail. Whether a second external service is needed in another federated entity (art. II.3-2) is not judged; the office can record two with different first days.
+**Reminder, added 27 December 2026:** the administrators' Overview and the weekly office e-mail count the kinds that end within 90 days without a next document, or that ended. A kind that was never recorded is not counted, as Flie does not know whether the company has one elsewhere. The count is one shared statement; a test compares it with the page's own rule. Counts only, no migration and no new choice. Evidence: [EV-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069](../evidence/ev-6d1f3b88-90c2-4e7a-b5d4-2c8e71fa3069.md).
+
+Whether a second external service is needed in another federated entity (art. II.3-2) is not judged; the office can record two with different first days.
 
 Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
 
