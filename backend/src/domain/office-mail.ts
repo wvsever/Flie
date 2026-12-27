@@ -76,6 +76,14 @@ export interface OfficeCounts {
   readonly starters: number;
   /** Sites where the plan soon asks for more toilets or urinals (BC80). */
   readonly toilets: number;
+  /** Contract guarantees and warranties that end within 60 days (BC65). */
+  readonly guarantees: number;
+  /** Open complaints and repairs whose next step was due (BC64). */
+  readonly repairs: number;
+  /** Amounts held back to ask for, to chase or whose guarantee ends (BC68). */
+  readonly held: number;
+  /** Maintenance contracts that renew soon, or whose next visit is not planned (BC76). */
+  readonly agreements: number;
 }
 
 const KINDS = [
@@ -115,6 +123,10 @@ const KINDS = [
   'maintenance',
   'starters',
   'toilets',
+  'guarantees',
+  'repairs',
+  'held',
+  'agreements',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -154,6 +166,10 @@ export const NOTHING_DUE: OfficeCounts = {
   maintenance: 0,
   starters: 0,
   toilets: 0,
+  guarantees: 0,
+  repairs: 0,
+  held: 0,
+  agreements: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -259,6 +275,10 @@ const WORDS: Readonly<
       maintenance: 'Maintenance, leak checks and reports for appliances at customers',
       starters: 'Wage category dates of workers who may be starting out',
       toilets: 'Sites where the plan soon asks for more toilets or urinals',
+      guarantees: 'Contract guarantees and warranties that end soon',
+      repairs: 'Complaints and repairs with a step overdue',
+      held: 'Amounts held back that need attention',
+      agreements: 'Maintenance contracts that renew soon or need a visit planned',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -305,6 +325,10 @@ const WORDS: Readonly<
       maintenance: 'Onderhoud, lekcontroles en meldingen voor toestellen bij klanten',
       starters: 'Data voor de looncategorie van werknemers die misschien starters zijn',
       toilets: 'Werven waar de planning binnenkort meer toiletten of urinoirs vraagt',
+      guarantees: 'Contractuele waarborgen en garanties die binnenkort aflopen',
+      repairs: 'Klachten en herstellingen met een stap die te laat is',
+      held: 'Ingehouden bedragen die aandacht vragen',
+      agreements: 'Onderhoudscontracten die binnenkort verlengen of een bezoek nodig hebben',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -350,6 +374,10 @@ const WORDS: Readonly<
         'Entretiens, contrôles d’étanchéité et rapports pour des appareils chez des clients',
       starters: 'Dates de catégorie salariale de travailleurs peut-être débutants',
       toilets: 'Chantiers où le planning demande bientôt plus de toilettes ou d’urinoirs',
+      guarantees: 'Garanties contractuelles et commerciales qui se terminent bientôt',
+      repairs: 'Plaintes et réparations avec une étape en retard',
+      held: 'Retenues à suivre',
+      agreements: 'Contrats d’entretien bientôt reconduits ou avec une visite à planifier',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

@@ -6,7 +6,10 @@ import type {
 } from '../../application/reminder-mail';
 import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
+import { GUARANTEE_DAYS_AHEAD } from '../../application/handover-reminders';
 import { PLANNED_SITES, STARTERS } from './crew-dates';
+import { DATED_HELD } from './d1-held-amount-store';
+import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
@@ -86,6 +89,20 @@ const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
        FROM wage_categories a WHERE a.worker_id = c.worker_id) AS dated
      FROM ${STARTERS})) AS starters`;
 
+/**
+ * Work that was handed over, by the days the Overview uses: contract guarantees and warranties that
+ * end within 60 days, and open repairs whose next step was due. Money held back and maintenance
+ * contracts come as dates and amounts, because their rules are worked out in code.
+ */
+const HANDED_OVER = `SELECT
+  (SELECT count(*) FROM project_acceptances
+   WHERE guarantee_ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days'))
+  + (SELECT count(*) FROM project_certificates
+   WHERE ends_on BETWEEN ?1 AND date(?1, '+${String(GUARANTEE_DAYS_AHEAD)} days')) AS guarantees,
+  (SELECT count(*) FROM after_sales_files WHERE closed_on IS NULL
+     AND state NOT IN ('done', 'refused') AND next_by < ?1) AS repairs,
+  ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
+
 /** As many tenders as the Overview reads, latest last day first. */
 const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';
 /** Only what decides whether a letter waits: no vehicle, reference or worker. */
@@ -129,6 +146,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       appliances,
       serviced,
       crew,
+      handed,
     ] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
@@ -141,7 +159,10 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(DATED_APPLIANCES),
       this.db.prepare(DATED_VISITS),
       this.db.prepare(CREW).bind(today),
+      this.db.prepare(HANDED_OVER).bind(today),
     ]);
+    const after = handed?.results[0] as
+      { guarantees: number; repairs: number; held: string; agreements: string } | undefined;
     const planned = crew?.results[0] as { plannedSites: string; starters: string } | undefined;
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
@@ -149,6 +170,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
         ...NOTHING_DUE,
         ...(due?.results[0] as Partial<OfficeCounts> | undefined),
         ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
+        guarantees: after?.guarantees ?? 0,
+        repairs: after?.repairs ?? 0,
       },
       paperwork: readPaperwork(open, holds),
       tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),
@@ -166,6 +189,8 @@ export class D1OfficeMailLog implements OfficeMailLog {
         (serviced?.results ?? []) as Parameters<typeof toDated>[1],
       ),
       starters: JSON.parse(planned?.starters ?? '[]') as OfficeMailOpen['starters'],
+      held: JSON.parse(after?.held ?? '[]') as OfficeMailOpen['held'],
+      agreements: JSON.parse(after?.agreements ?? '[]') as OfficeMailOpen['agreements'],
       plannedSites: JSON.parse(planned?.plannedSites ?? '[]') as OfficeMailOpen['plannedSites'],
     };
   }

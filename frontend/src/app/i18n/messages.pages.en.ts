@@ -4065,6 +4065,8 @@ export const pagesEn = {
     'Only a category N3 vehicle that is not equipped to carry goods and has a crane with a lifting moment of at least 400 kNm. A lorry with a loading crane is not one.',
   'emissions.lettersHint':
     'On the certificate of conformity, field 47, a lorry’s Euro VI has a letter. Choose Euro VI-D or VI-E when it shows D or E, and Euro 6 for A, B or C.',
+  'emissions.parkingDisc':
+    'In Wallonia, from 1 June 2027, a vehicle above 7.5 tonnes maximum authorised mass parked on the public road in a built-up area shows a parking disc, for at most 8 hours in a row unless local rules say otherwise. An AI reading of the decree of 17 July 2025, art. 20; no lawyer checked it.',
   'emissions.hybridCo2': 'CO₂ in g/km (hybrids only)',
   'emissions.hybridShort': 'hybrid, {co2} g CO₂/km',
   'zones.hybridUpTo': 'hybrids up to {co2} g CO₂/km',
@@ -10941,7 +10943,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers and sites that soon need more toilets. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, overdue repairs, amounts held back and maintenance contracts. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',

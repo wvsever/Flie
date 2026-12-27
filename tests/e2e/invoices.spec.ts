@@ -131,12 +131,18 @@ test('an administrator bills two progress claims and corrects one with a credit 
   const first = await issue();
   expect(first).toMatch(/^Invoice \d{4}-0001$/);
 
-  // The seller's address is added now; the first invoice keeps what it was issued with.
+  // The seller's address is added now; the first invoice keeps what it was issued with. The saved
+  // details arrive late: the form waits for them, so nobody types into fields they then replace.
+  await page.route('**/api/v1/invoices', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
   await page.goto('/invoices');
   await page.locator('[name="sellerAddress"]').fill('1 Example Street\n9999 Exampletown');
   const saved = page.waitForResponse((response) => response.url().endsWith('/invoice-settings'));
   await page.getByRole('button', { name: 'Save your details' }).click();
   expect((await saved).ok()).toBe(true);
+  await page.unroute('**/api/v1/invoices');
 
   // Claim 2: 25%; only three hours are left to bill.
   await startDraft('BE 0888.888.895');

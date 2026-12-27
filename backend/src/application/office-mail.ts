@@ -20,6 +20,12 @@ import {
   tenderDatesDue,
   type DatedCategory,
 } from '../domain/office-dates';
+import {
+  contractDaysDue,
+  heldNeedsLook,
+  type DatedContract,
+  type DatedHeld,
+} from '../domain/handover-dates';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
 import { addDays } from '../domain/timesheets';
@@ -55,6 +61,10 @@ export interface OfficeMailOpen {
   readonly starters: readonly (readonly DatedCategory[])[];
   /** People planned per day on sites with a facilities card. */
   readonly plannedSites: readonly Pick<PlannedSite, 'others' | 'planned'>[];
+  /** Money held back that did not all come free yet. */
+  readonly held: readonly DatedHeld[];
+  /** Maintenance contracts that run and renew by themselves or promise visits. */
+  readonly agreements: readonly DatedContract[];
 }
 
 /** The log, by the Monday of the week. */
@@ -123,6 +133,11 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
         )
       : 0,
     starters: found.starters.reduce((sum, values) => sum + starterDatesDue(values, today), 0),
+    repairs: choices.afterSales ? found.counts.repairs : 0,
+    held: found.held.filter((amount) => heldNeedsLook(amount, today)).length,
+    agreements: choices.maintenanceRegister
+      ? found.agreements.reduce((sum, contract) => sum + contractDaysDue(contract, today), 0)
+      : 0,
     toilets: found.plannedSites.filter(({ planned, others }) => moreToiletsNeeded(planned, others))
       .length,
   };

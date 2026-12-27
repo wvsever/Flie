@@ -415,6 +415,81 @@ describe('the weekly office e-mail', () => {
     expect(await mail(undefined)).toBe('nothing-due');
   });
 
+  it('counts what waits after handover, without a customer or project (BC64, BC65, BC68, BC76)', async () => {
+    await choose({ officeMail: true, afterSales: true, maintenanceRegister: true });
+    await made('PUT', `/projects/${PROJECT}/acceptance`, {
+      version: 0,
+      contractOn: null,
+      singleAcceptance: false,
+      provisionalOn: addDays(today, -300),
+      finalOn: null,
+      reserved: null,
+      reservations: null,
+      guaranteeEndsOn: addDays(today, 60),
+    });
+    const repair = (nextBy: string | null, over: Record<string, unknown> = {}) =>
+      made('POST', '/after-sales', {
+        id: crypto.randomUUID(),
+        worksiteId: HARBOUR,
+        reportedOn: addDays(today, -5),
+        description: 'Synthetic leak',
+        basis: 'undecided',
+        state: 'new',
+        nextBy,
+        ...over,
+      });
+    await repair(addDays(today, -1));
+    await repair(today);
+    await repair(null);
+    // A Breyne deposit whose first half can be asked back, and money without anything to do.
+    const held = crypto.randomUUID();
+    const amount = (id: string, rule: string) =>
+      made('POST', '/held-amounts', {
+        id,
+        projectId: PROJECT,
+        side: 'ours',
+        party: 'Synthetic buyer',
+        form: 'deposit',
+        amountCents: 777_700,
+        rule,
+      });
+    await amount(held, 'breyne');
+    await amount(crypto.randomUUID(), 'contract');
+    // Renews within 45 days, and its yearly visit was never planned.
+    const contract = (endsOn: string) =>
+      made('POST', '/maintenance-contracts', {
+        id: crypto.randomUUID(),
+        worksiteId: HARBOUR,
+        label: 'Synthetic boiler care',
+        customerKind: 'business',
+        startsOn: addDays(today, -340),
+        endsOn,
+        renewalMonths: 12,
+        visitMonths: 12,
+      });
+    await contract(addDays(today, 30));
+    const text = await mail(undefined);
+    for (const line of [
+      'Contract guarantees and warranties that end soon: 1',
+      'Complaints and repairs with a step overdue: 1',
+      'Amounts held back that need attention: 1',
+      'Maintenance contracts that renew soon or need a visit planned: 2',
+      '5 office dates to look at',
+    ])
+      expect(text).toContain(line);
+    expect(text).not.toMatch(/Synthetic|Harbour|777/);
+    // Asked back: nothing to do until the buyer is late.
+    await made('POST', `/held-amounts/${held}/releases`, {
+      id: crypto.randomUUID(),
+      part: 'provisional',
+      amountCents: 388_850,
+      askedOn: today,
+      releasedOn: null,
+    });
+    await choose({ afterSales: false, maintenanceRegister: false });
+    expect(await mail(undefined)).toContain('1 office dates to look at');
+  });
+
   it('counts visits only with the right key and while the choice is on', async () => {
     await choose({ officeMail: true, inspectionVisits: true });
     await visit(addDays(today, 31));
