@@ -73,6 +73,7 @@ interface Row {
   contract_id: string | null;
   notice_id: string | null;
   recipient: string;
+  copy_to: string | null;
   subject: string;
   body: string;
   written_on: string;
@@ -89,6 +90,7 @@ const toMail = (row: Row): LetterMail => ({
   kind: row.kind,
   subjectId: row[COLUMN[row.kind]] ?? '',
   recipient: row.recipient,
+  copyTo: row.copy_to,
   subject: row.subject,
   text: row.body,
   writtenOn: row.written_on,
@@ -205,15 +207,16 @@ export class D1LetterMailStore implements LetterMailStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO letter_mails (id, kind, ${COLUMN[value.kind]}, recipient, subject, body,
+            `INSERT INTO letter_mails (id, kind, ${COLUMN[value.kind]}, recipient, copy_to, subject, body,
                written_on, provider, state, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             value.id,
             value.kind,
             value.subjectId,
             value.recipient,
+            value.copyTo,
             value.subject,
             value.text,
             value.writtenOn,

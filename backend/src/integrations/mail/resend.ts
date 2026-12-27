@@ -37,6 +37,7 @@ export class ResendSender implements MailSender {
         body: JSON.stringify({
           from: message.from,
           to: [message.to],
+          ...(message.cc ? { cc: [message.cc] } : {}),
           subject: message.subject,
           text: message.text,
           attachments: message.attachments.map((attachment) => ({

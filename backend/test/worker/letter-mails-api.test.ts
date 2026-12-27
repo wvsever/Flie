@@ -192,6 +192,29 @@ describe('letters by e-mail', () => {
     ]);
   });
 
+  it('sends one copy to a second address, and only to one that is valid', async () => {
+    const id = await invoice();
+    const body = letter('payment-reminder', id, { copyTo: 'Partner@example.invalid' });
+    for (const copyTo of [
+      'no address',
+      'a@example.invalid,b@example.invalid',
+      'ANN@example.invalid',
+    ])
+      expect(await reason(send({ ...body, copyTo }))).toEqual([422, 'copyTo']);
+    expect(await count('letter_mails')).toBe(0);
+    expect(await json(await send(body))).toMatchObject({
+      mail: { state: 'sent', recipient: 'ann@example.invalid', copyTo: 'partner@example.invalid' },
+    });
+    // Another copy address is another letter; the same one is a repeat.
+    expect((await send(body)).status).toBe(200);
+    expect(await reason(send({ ...body, copyTo: null }))).toEqual([409, 'mutation-reused']);
+    // Only the first address is proposed next time.
+    expect(await read('payment-reminder', id)).toMatchObject({
+      suggested: 'ann@example.invalid',
+      mails: [{ copyTo: 'partner@example.invalid' }],
+    });
+  });
+
   it('refuses a reminder that is disputed or paid', async () => {
     const id = await invoice();
     await run(
@@ -531,11 +554,18 @@ describe('letters by e-mail', () => {
     expect(suggested?.toLowerCase()).toBe('ann.customer@example.invalid');
     await send(letter('quotation-question', id, { recipient: suggested }));
     await send(letter('quotation-question', id, { recipient: 'other@example.invalid' }));
+    await send(
+      letter('quotation-question', id, {
+        recipient: 'architect@example.invalid',
+        copyTo: suggested,
+      }),
+    );
     const exported = await json<{ sections: { letterMails: Fields[] } }>(
       await call(`/api/v1/customers/${customer}/export`, { cookie: admin }),
     );
     expect(exported.sections.letterMails).toMatchObject([
-      { recipient: 'ann.customer@example.invalid', state: 'sent' },
+      { recipient: 'ann.customer@example.invalid', copyTo: null, state: 'sent' },
+      { recipient: 'architect@example.invalid', copyTo: 'ann.customer@example.invalid' },
     ]);
     await run('DELETE FROM customer_project_access');
     await run(
@@ -545,7 +575,9 @@ describe('letters by e-mail', () => {
     );
     const erased = await post(`/customers/${customer}/erase`, { confirmName: 'Ann (synthetic)' });
     expect(erased.status).toBe(200);
-    expect(await count('letter_mails')).toBe(1);
-    expect(await count("letter_mails WHERE recipient = 'other@example.invalid'")).toBe(1);
+    // The letters to others stay, without the erased address.
+    expect(await count('letter_mails')).toBe(2);
+    expect(await count('letter_mails WHERE copy_to IS NULL')).toBe(2);
+    expect(await count("letter_mails WHERE recipient = 'architect@example.invalid'")).toBe(1);
   });
 });

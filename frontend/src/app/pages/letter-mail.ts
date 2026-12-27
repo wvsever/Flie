@@ -27,6 +27,7 @@ export type LetterKind =
 interface SentLetter {
   readonly id: string;
   readonly recipient: string;
+  readonly copyTo: string | null;
   readonly subject: string;
   readonly text: string;
   readonly state: 'unconfirmed' | 'sent' | 'failed';
@@ -43,6 +44,7 @@ interface LetterMails {
 /** Refusals worded here, by reason or by field; anything else gets the general message. */
 const REFUSALS = [
   'recipient',
+  'copyTo',
   'switched-off',
   'mail-not-configured',
   'site-archived',
@@ -96,6 +98,23 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
                 />
               </div>
               <div class="field">
+                <label class="field-label" [attr.for]="kind() + '-copy'">{{
+                  i18n.t('letterMail.copy')
+                }}</label>
+                <input
+                  [id]="kind() + '-copy'"
+                  type="email"
+                  maxlength="254"
+                  autocomplete="off"
+                  [attr.aria-describedby]="kind() + '-copy-hint'"
+                  [value]="copyTo()"
+                  (input)="change(copyTo, $any($event.target).value)"
+                />
+                <span [id]="kind() + '-copy-hint'" class="muted small">{{
+                  i18n.t('letterMail.copyHint')
+                }}</span>
+              </div>
+              <div class="field">
                 <label class="field-label" [attr.for]="kind() + '-subject'">{{
                   i18n.t('letterMail.subject')
                 }}</label>
@@ -128,7 +147,7 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
                 }
               </div>
               @if (confirming()) {
-                <p>{{ i18n.t('letterMail.confirm', { address: recipient().trim() }) }}</p>
+                <p>{{ question() }}</p>
                 <div class="row-actions">
                   <button
                     type="button"
@@ -239,9 +258,18 @@ export class LetterMail {
   protected readonly busy = signal(false);
   protected readonly message = signal<{ key: MessageKey; error: boolean } | null>(null);
   protected readonly recipient = signal('');
+  protected readonly copyTo = signal('');
   protected readonly subject = linkedSignal(() => this.title());
   protected readonly text = linkedSignal(() => this.paragraphs().join('\n\n'));
   protected readonly openPlaces = computed(() => OPEN_PLACE.test(this.text()));
+  /** Names every address the letter goes to. */
+  protected readonly question = computed(() => {
+    const address = this.recipient().trim();
+    const copy = this.copyTo().trim();
+    return copy === ''
+      ? this.i18n.t('letterMail.confirm', { address })
+      : this.i18n.t('letterMail.confirmCopy', { address, copy });
+  });
   /** Kept until an answer came, so that a repeat after a lost connection is the same request. */
   private pending: { readonly id: string; readonly content: string } | null = null;
 
@@ -282,6 +310,7 @@ export class LetterMail {
     this.message.set(null);
     this.confirming.set(false);
     this.recipient.set(this.state()?.suggested ?? '');
+    this.copyTo.set('');
     this.subject.set(this.title());
     this.text.set(this.paragraphs().join('\n\n'));
     this.writing.set(true);
@@ -304,7 +333,11 @@ export class LetterMail {
       : `letterMail.state.${mail.state}`;
   }
   protected meta(mail: SentLetter): string {
-    return `${mail.recipient} · ${this.i18n.formatDate(mail.createdAt, this.company.timeZone(), 'short')}`;
+    const to =
+      mail.copyTo === null
+        ? mail.recipient
+        : this.i18n.t('letterMail.toCopy', { address: mail.recipient, copy: mail.copyTo });
+    return `${to} · ${this.i18n.formatDate(mail.createdAt, this.company.timeZone(), 'short')}`;
   }
 
   protected async send(): Promise<void> {
@@ -312,6 +345,7 @@ export class LetterMail {
       kind: this.kind(),
       subjectId: this.subjectId(),
       recipient: this.recipient().trim(),
+      copyTo: this.copyTo().trim() || null,
       subject: this.subject(),
       text: this.text(),
       writtenOn: this.writtenOn(),

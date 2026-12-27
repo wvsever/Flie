@@ -23,6 +23,8 @@ export const LETTERS_PER_DAY = 50;
 
 export interface LetterFields {
   readonly recipient: string;
+  /** One second address that gets the same e-mail; both see each other's address. */
+  readonly copyTo: string | null;
   readonly subject: string;
   readonly text: string;
   /** The day in the letter, so that one left open overnight is not sent with an old date. */
@@ -46,6 +48,10 @@ export function readLetter(
   if (email.email === null) return bad('recipient', 'required');
   // One address: a list would send the letter to people the office did not confirm.
   if (/[,;<>"]/.test(email.email)) return bad('recipient', 'email');
+  const copy = readEmail(body['copyTo'] ?? '');
+  if (!copy.valid || (copy.email !== null && /[,;<>"]/.test(copy.email)))
+    return bad('copyTo', 'email');
+  if (copy.email === email.email) return bad('copyTo', 'same');
   const subject = typeof body['subject'] === 'string' ? body['subject'].trim() : '';
   if (subject === '') return bad('subject', 'required');
   if (subject.length > SUBJECT_MAX) return bad('subject', 'length');
@@ -56,5 +62,8 @@ export function readLetter(
   if (OPEN_PLACE.test(text)) return bad('text', 'open-places');
   const writtenOn = body['writtenOn'];
   if (!isLocalDate(writtenOn)) return bad('writtenOn', 'date');
-  return { ok: true, fields: { recipient: email.email, subject, text, writtenOn } };
+  return {
+    ok: true,
+    fields: { recipient: email.email, copyTo: copy.email, subject, text, writtenOn },
+  };
 }

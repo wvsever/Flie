@@ -42,15 +42,20 @@ test('an administrator e-mails the invitation to look at the street', async ({ p
   await page.getByRole('button', { name: 'Invitation for a visit' }).click();
   await page.getByRole('button', { name: 'Send by e-mail' }).click();
   await page.getByLabel('E-mail address').fill('neighbour@example.invalid');
+  await page.getByLabel('Copy to').fill('architect@example.invalid');
   await expect(page.getByRole('button', { name: 'Send…' })).toBeDisabled();
   await page.getByLabel('Text', { exact: true }).fill('We come by on Monday at 10:00.');
   await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Send…' }).click();
-  await expect(page.getByText('Send this letter to neighbour@example.invalid?')).toBeVisible();
+  await expect(
+    page.getByText(
+      'Send this letter to neighbour@example.invalid, with a copy to architect@example.invalid?',
+    ),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Yes, send it' }).click();
   await expect(page.locator('[data-letter]')).toContainText('neighbour@example.invalid');
   await expectNoAxeViolations(page);
-  expect(mails).toMatchObject([{ kind: 'street-invitation' }]);
+  expect(mails).toMatchObject([{ kind: 'street-invitation', copyTo: 'architect@example.invalid' }]);
 
   // The notice of access goes to the client, whose right it is, and never to the neighbour.
   mails.length = 0;

@@ -15599,7 +15599,7 @@ paths:
         '422': { $ref: '#/components/responses/Problem' }
     post:
       operationId: sendLetterMail
-      summary: E-mail one letter to one address (administrators).
+      summary: E-mail one letter to one address, with one more in copy at most (administrators).
       description: >-
         The browser chooses the id; a repeat returns the recorded outcome and sends nothing. A payment-reminder that was
         sent is recorded on its invoice; a sent contract-renewal is the contract's day of reminder when it had none. 409
@@ -15620,6 +15620,11 @@ paths:
                 kind: { $ref: '#/components/schemas/LetterKind' }
                 subjectId: { type: string, format: uuid }
                 recipient: { type: string, format: email, maxLength: 254 }
+                copyTo:
+                  type: [string, 'null']
+                  format: email
+                  maxLength: 254
+                  description: One second address, not the recipient, that gets a visible copy. Absent means none.
                 subject: { type: string, minLength: 1, maxLength: 200 }
                 text: { type: string, minLength: 1, maxLength: 10000 }
                 writtenOn: { type: string, format: date }
@@ -23582,6 +23587,7 @@ components:
           kind,
           subjectId,
           recipient,
+          copyTo,
           subject,
           text,
           writtenOn,
@@ -23596,6 +23602,7 @@ components:
         kind: { $ref: '#/components/schemas/LetterKind' }
         subjectId: { type: string, format: uuid }
         recipient: { type: string }
+        copyTo: { type: [string, 'null'] }
         subject: { type: string }
         text: { type: string }
         writtenOn: { type: string, format: date }

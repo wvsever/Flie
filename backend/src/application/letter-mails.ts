@@ -3,7 +3,7 @@
  * the invitation to look at the street and the notice of access for the client to sign (BC54), the papers about a complaint (BC64), the reminder
  * of an invoice and the letter with interest and costs (BC66), the question about a quotation (BC69)
  * and the reminder that a maintenance contract renews (BC76). Anyone else gets 404. Nothing goes out by itself: a person presses send
- * for one letter to one address. It works only while the
+ * for one letter to one address, with one more address in copy at most. It works only while the
  * company choice `letterMails` is on and a provider is configured. A letter is written down before
  * the provider is called; without an answer nobody claims that it was sent.
  */
@@ -109,6 +109,7 @@ const shown = (value: LetterMail): LetterMail => ({
   kind: value.kind,
   subjectId: value.subjectId,
   recipient: value.recipient,
+  copyTo: value.copyTo,
   subject: value.subject,
   text: value.text,
   writtenOn: value.writtenOn,
@@ -187,6 +188,7 @@ async function deliver(
   const result = await mail.send({
     from: mail.from,
     to: letter.recipient,
+    cc: letter.copyTo,
     subject: letter.subject,
     text: letter.text,
     attachments: [],
@@ -232,6 +234,7 @@ export async function sendLetterMail(
     stored.kind === kind &&
     stored.subjectId === subjectId &&
     stored.recipient === fields.recipient &&
+    stored.copyTo === fields.copyTo &&
     stored.subject === fields.subject &&
     stored.text === fields.text
       ? ok({ mail: shown(stored), replayed: true })

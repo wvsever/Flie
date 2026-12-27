@@ -13522,6 +13522,13 @@ export const pagesFr: PageMessages = {
     'Cette installation n’a pas de service d’e-mail : Flie ne peut pas envoyer cette lettre.',
   'letterMail.from': 'Part de {address}.',
   'letterMail.to': 'Adresse e-mail',
+  'letterMail.copy': 'Copie à (facultatif)',
+  'letterMail.copyHint': 'Chaque destinataire voit l’adresse de l’autre.',
+  'letterMail.confirmCopy':
+    'Envoyer cette lettre à {address}, avec une copie à {copy} ? Un e-mail ne peut pas être repris.',
+  'letterMail.toCopy': '{address}, copie à {copy}',
+  'letterMail.error.copyTo':
+    'Indiquez une seule adresse valable pour la copie, différente de la première.',
   'letterMail.subject': 'Objet',
   'letterMail.text': 'Texte',
   'letterMail.openPlaces': 'Complétez ou retirez d’abord les endroits en pointillés.',
