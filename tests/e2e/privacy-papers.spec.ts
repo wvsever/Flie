@@ -29,6 +29,36 @@ test('an administrator reads the draft, completes it and downloads it in Dutch',
   await expect(paper).toContainText('Privacyverklaring voor klanten');
 });
 
+// BC63 (ADR 0119 amendment): who else gets the data is on the papers once the company lists them.
+test('an administrator lists who else receives the data', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/settings/privacy-papers');
+  const name = `Payroll ${String(Date.now())} (demo)`;
+  await page.getByRole('button', { name: 'Add a recipient' }).click();
+  const recipient = page.getByRole('group', { name: /^Recipient/ }).last();
+  await expect(recipient.getByLabel('Name')).toBeFocused();
+  await recipient.getByLabel('Name').fill(name);
+  await recipient.getByLabel('What for').fill('wages');
+  await recipient.getByLabel('How it uses the data').selectOption('processor');
+  const paper = page.getByTestId('privacy-paper');
+  await expect(paper).toContainText(`agreement with ${name}: day to complete`);
+  await recipient.getByLabel('Day of the agreement about the data').fill('2026-01-12');
+  await expect(paper).toContainText('agreement of 12 January 2026');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Save answers' }).click();
+  await expect(page.locator('#papers-notice')).toHaveAttribute('role', 'status');
+  await page.reload();
+  await expect(paper).toContainText(name);
+  await page.getByLabel('Paper', { exact: true }).selectOption('customers');
+  await expect(paper).not.toContainText(name);
+  await page
+    .getByRole('button', { name: /^Remove recipient/ })
+    .last()
+    .click();
+  await page.getByRole('button', { name: 'Save answers' }).click();
+  await expect(page.locator('#papers-notice')).toHaveAttribute('role', 'status');
+});
+
 test('the log shows the last day to answer, and is off again without losing a line', async ({
   page,
 }) => {

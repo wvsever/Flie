@@ -27892,6 +27892,30 @@ components:
         duty: { type: string, maxLength: 1000 }
         customerDuty: { type: string, maxLength: 1000 }
         measures: { type: string, maxLength: 1000 }
+        recipients:
+          type: array
+          maxItems: 30
+          description: >-
+            Who else gets personal data outside Flie, as the company lists them. A request without this list keeps the
+            stored one.
+          items:
+            type: object
+            required: [name, purpose, about]
+            properties:
+              name: { type: string, minLength: 1, maxLength: 200 }
+              purpose: { type: string, minLength: 1, maxLength: 200 }
+              about:
+                { type: string, enum: [workers, customers, both], description: Whose data it gets. }
+              role:
+                type: [string, 'null']
+                enum: [processor, own, null]
+                description: >-
+                  Whether it handles the data on the company's behalf or for reasons of its own, as the company says;
+                  null while unknown.
+              agreementOn:
+                type: [string, 'null']
+                format: date
+                description: The day of the agreement with a processor (GDPR, art. 28(3)); only with role processor.
         bases:
           type: object
           description: The legal basis per kind of record, as the company states it.

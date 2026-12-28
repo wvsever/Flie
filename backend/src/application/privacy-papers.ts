@@ -131,7 +131,7 @@ export async function savePrivacyPapers(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  const read = readPrivacyAnswers(body['answers']);
+  const read = readPrivacyAnswers(body['answers'], (await deps.papers.get())?.answers.recipients);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: 'length' });
   const draftOf = body['draftOf'] ?? null;
   const settings = draftOf === null ? null : await currentSettings(deps);

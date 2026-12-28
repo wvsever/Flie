@@ -7289,6 +7289,28 @@ export const pagesEn = {
   'privacyPapers.customerDuty':
     'Whether customers must give their data, and what happens if they do not',
   'privacyPapers.measures': 'Your own security measures',
+  'privacyPapers.recipients': 'Who else receives the data',
+  'privacyPapers.recipientsHint':
+    'For example your payroll office, your accountant or whoever looks after your computers. They appear in the papers about the people whose data they get.',
+  'privacyPapers.recipient': 'Recipient {number}',
+  'privacyPapers.recipientName': 'Name',
+  'privacyPapers.recipientPurpose': 'What for',
+  'privacyPapers.recipientAbout': 'Whose data',
+  'privacyPapers.about.workers': 'Workers',
+  'privacyPapers.about.customers': 'Customers',
+  'privacyPapers.about.both': 'Workers and customers',
+  'privacyPapers.recipientRole': 'How it uses the data',
+  'privacyPapers.role.unknown': 'Not known yet',
+  'privacyPapers.role.processor': 'Only on your company’s behalf (a processor)',
+  'privacyPapers.role.own': 'For its own purposes',
+  'privacyPapers.agreementOn': 'Day of the agreement about the data',
+  'privacyPapers.agreementHint':
+    'A processor needs a written agreement about the data (GDPR, art. 28(3) and (9)). Leave empty if you have none yet.',
+  'privacyPapers.remove': 'Remove',
+  'privacyPapers.removeRecipient': 'Remove recipient {number}',
+  'privacyPapers.addRecipient': 'Add a recipient',
+  'privacyPapers.recipientIncomplete':
+    'Give each recipient a name and what it receives the data for, or remove it. Nothing was saved.',
   'privacyPapers.bases': 'Legal basis per kind of record',
   'privacyPapers.basesHint': 'Ask your adviser. Flie suggests none.',
   'privacyPapers.save': 'Save answers',
@@ -7315,7 +7337,7 @@ export const pagesEn = {
     'A setting changed while this page was open. Save your answers, reload the page and check the draft.',
   'privacyPapers.periods': 'Record retention',
   'privacyPapers.source':
-    'Follows arts. 13, 14 and 30 of the GDPR. The papers cover only what Flie keeps, not your other files or tools. Flie does not say whether your company complies. Not validated by a specialist.',
+    'Follows arts. 13, 14, 28 and 30 of the GDPR. The papers cover only what Flie keeps, not your other files or tools. Flie does not say whether your company complies. Not validated by a specialist.',
   'privacyLog.title': 'Privacy requests and incidents',
   'privacyLog.intro':
     'Note who asked about their data and what went wrong with data. Flie shows the last day to answer and the 72-hour moment. It informs nobody.',

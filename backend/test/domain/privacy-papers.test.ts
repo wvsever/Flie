@@ -23,6 +23,7 @@ describe('privacy papers (ADR 0119)', () => {
         duty: '',
         customerDuty: '',
         measures: '',
+        recipients: [],
         bases: { time: 'Legal duty' },
       },
     });
@@ -31,6 +32,36 @@ describe('privacy papers (ADR 0119)', () => {
       ok: false,
       field: 'officer',
     });
+  });
+
+  it('reads who else gets the data, and keeps the stored list when none is sent', () => {
+    const one = { name: 'Payroll (demo)', purpose: 'Wages', about: 'workers' };
+    const full = { ...one, role: 'processor', agreementOn: '2026-01-12' };
+    const recipients = (input: unknown, stored?: Parameters<typeof readPrivacyAnswers>[1]) => {
+      const read = readPrivacyAnswers(input, stored);
+      return read.ok ? read.answers.recipients : read.field;
+    };
+    expect(recipients({ recipients: [{ ...one, name: ' Payroll (demo) ' }, full] })).toEqual([
+      { ...one, role: null, agreementOn: null },
+      full,
+    ]);
+    const stored = [{ ...one, about: 'both', role: null, agreementOn: null }] as const;
+    expect(recipients({}, stored)).toEqual(stored);
+    expect(recipients({ recipients: [] }, stored)).toEqual([]);
+    for (const wrong of [
+      { ...one, name: ' ' },
+      { ...one, purpose: undefined },
+      { ...one, name: 'x'.repeat(201) },
+      { ...one, about: 'everyone' },
+      { ...one, role: 'boss' },
+      // Only a processor has an agreement, on a day that exists.
+      { ...one, role: 'own', agreementOn: '2026-01-12' },
+      { ...full, agreementOn: '2026-02-30' },
+      'Payroll',
+    ])
+      expect(recipients({ recipients: [wrong] })).toBe('recipients');
+    expect(recipients({ recipients: 'Payroll' })).toBe('recipients');
+    expect(recipients({ recipients: Array.from({ length: 31 }, () => one) })).toBe('recipients');
   });
 
   it('compares settings by value, whatever their order', () => {

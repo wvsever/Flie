@@ -97,6 +97,24 @@ describe('privacy papers', () => {
     ]);
   });
 
+  it('keeps who else gets the data, also for a page that does not know the list', async () => {
+    const recipients = [
+      {
+        name: 'Payroll (demo)',
+        purpose: 'Wages',
+        about: 'workers',
+        role: 'processor',
+        agreementOn: '2026-01-12',
+      },
+    ];
+    expect((await save({ answers: { recipients }, version: 0 })).status).toBe(200);
+    expect((await save({ answers: { contact: 'Desk 1' }, version: 1 })).status).toBe(200);
+    expect(await papers()).toMatchObject({ answers: { contact: 'Desk 1', recipients } });
+    expect((await save({ answers: { recipients: [{ name: 'x' }] }, version: 2 })).status).toBe(422);
+    expect((await save({ answers: { recipients: [] }, version: 2 })).status).toBe(200);
+    expect(await papers()).toMatchObject({ answers: { recipients: [] } });
+  });
+
   it('sees records that exist while their choice is off', async () => {
     await env.DB.prepare(
       "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'joinery', '2026-01-01', '2026-01-01T00:00:00Z')",

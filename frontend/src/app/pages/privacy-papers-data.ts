@@ -1688,6 +1688,12 @@ export interface PaperText {
   readonly kept: string;
   readonly recipients: string;
   readonly recipientsNote: string;
+  /** Handles the data on the company's behalf (art. 28). */
+  readonly processor: string;
+  readonly ownPurposes: string;
+  readonly agreement: (day: string) => string;
+  readonly agreementTodo: (name: string) => string;
+  readonly roleTodo: (name: string) => string;
   readonly customerRecipientsNote: string;
   readonly transfers: string;
   readonly duty: string;
@@ -1745,6 +1751,11 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     kept: 'Bewaard',
     recipients: 'Wie de gegevens ontvangt',
     recipientsNote: 'Het loonkantoor en andere ontvangers buiten Flie:',
+    processor: 'verwerker in onze opdracht',
+    ownPurposes: 'voor eigen doeleinden',
+    agreement: (day) => `overeenkomst van ${day}`,
+    agreementTodo: (name) => `overeenkomst met ${name}: datum in te vullen`,
+    roleTodo: (name) => `${name}, in onze opdracht of voor eigen doeleinden: in te vullen`,
     customerRecipientsNote: 'De boekhouder en andere ontvangers buiten Flie:',
     transfers: 'Doorgifte buiten de Europese Economische Ruimte',
     duty: 'Moet u deze gegevens geven, en wat als u dat niet doet',
@@ -1807,6 +1818,11 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     kept: 'Conservation',
     recipients: 'Destinataires des données',
     recipientsNote: 'Le secrétariat social et les autres destinataires hors de Flie :',
+    processor: 'sous-traitant pour notre compte',
+    ownPurposes: 'pour ses propres finalités',
+    agreement: (day) => `contrat du ${day}`,
+    agreementTodo: (name) => `contrat avec ${name} : date à compléter`,
+    roleTodo: (name) => `${name}, pour notre compte ou pour ses propres finalités : à compléter`,
     customerRecipientsNote: 'Le comptable et les autres destinataires hors de Flie :',
     transfers: 'Transferts hors de l’Espace économique européen',
     duty: 'Devez-vous donner ces données, et que se passe-t-il sinon',
@@ -1868,6 +1884,11 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     kept: 'Kept',
     recipients: 'Who receives the data',
     recipientsNote: 'The payroll office and other recipients outside Flie:',
+    processor: 'processor on our behalf',
+    ownPurposes: 'for its own purposes',
+    agreement: (day) => `agreement of ${day}`,
+    agreementTodo: (name) => `agreement with ${name}: day to complete`,
+    roleTodo: (name) => `${name}, on our behalf or for its own purposes: to complete`,
     customerRecipientsNote: 'The accountant and other recipients outside Flie:',
     transfers: 'Transfers outside the European Economic Area',
     duty: 'Whether you must give this data, and what happens if you do not',

@@ -7430,6 +7430,28 @@ export const pagesNl: PageMessages = {
   'privacyPapers.customerDuty':
     'Of klanten hun gegevens moeten geven, en wat er gebeurt als ze dat niet doen',
   'privacyPapers.measures': 'Uw eigen beveiligingsmaatregelen',
+  'privacyPapers.recipients': 'Wie de gegevens nog ontvangt',
+  'privacyPapers.recipientsHint':
+    'Bijvoorbeeld uw loonkantoor, uw boekhouder of wie uw computers beheert. Zij staan in de papieren over de mensen van wie ze gegevens krijgen.',
+  'privacyPapers.recipient': 'Ontvanger {number}',
+  'privacyPapers.recipientName': 'Naam',
+  'privacyPapers.recipientPurpose': 'Waarvoor',
+  'privacyPapers.recipientAbout': 'Gegevens van wie',
+  'privacyPapers.about.workers': 'Werknemers',
+  'privacyPapers.about.customers': 'Klanten',
+  'privacyPapers.about.both': 'Werknemers en klanten',
+  'privacyPapers.recipientRole': 'Hoe die de gegevens gebruikt',
+  'privacyPapers.role.unknown': 'Nog niet bekend',
+  'privacyPapers.role.processor': 'Alleen in opdracht van uw bedrijf (een verwerker)',
+  'privacyPapers.role.own': 'Voor eigen doeleinden',
+  'privacyPapers.agreementOn': 'Datum van de overeenkomst over de gegevens',
+  'privacyPapers.agreementHint':
+    'Met een verwerker is een schriftelijke overeenkomst over de gegevens nodig (AVG, art. 28, lid 3 en 9). Laat leeg als u er nog geen hebt.',
+  'privacyPapers.remove': 'Verwijderen',
+  'privacyPapers.removeRecipient': 'Ontvanger {number} verwijderen',
+  'privacyPapers.addRecipient': 'Ontvanger toevoegen',
+  'privacyPapers.recipientIncomplete':
+    'Geef elke ontvanger een naam en waarvoor die de gegevens krijgt, of verwijder hem. Er is niets bewaard.',
   'privacyPapers.bases': 'Rechtsgrond per soort gegevens',
   'privacyPapers.basesHint': 'Vraag het aan uw adviseur. Flie stelt er geen voor.',
   'privacyPapers.save': 'Antwoorden bewaren',
@@ -7456,7 +7478,7 @@ export const pagesNl: PageMessages = {
     'Een instelling is gewijzigd terwijl deze pagina open stond. Bewaar uw antwoorden, laad de pagina opnieuw en kijk het ontwerp na.',
   'privacyPapers.periods': 'Bewaartermijnen',
   'privacyPapers.source':
-    'Volgt art. 13, 14 en 30 van de AVG. De papieren gaan alleen over wat Flie bewaart, niet over uw andere bestanden of programma’s. Flie zegt niet of uw bedrijf in orde is. Niet nagekeken door een specialist.',
+    'Volgt art. 13, 14, 28 en 30 van de AVG. De papieren gaan alleen over wat Flie bewaart, niet over uw andere bestanden of programma’s. Flie zegt niet of uw bedrijf in orde is. Niet nagekeken door een specialist.',
   'privacyLog.title': 'Privacyvragen en incidenten',
   'privacyLog.intro':
     'Leg vast wie iets vroeg over de eigen gegevens en wat er misging met gegevens. Flie toont de laatste dag om te antwoorden en het moment van 72 uur. Het licht niemand in.',
