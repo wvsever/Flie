@@ -6,7 +6,7 @@ import type { ChainParty, Project } from '../api/models';
 import { settle } from '../testing/settle';
 import { ProjectRecognition } from './project-recognition';
 import type { PublicContract } from './public-contract-rules';
-import type { CompanyRecognition } from './recognition-rules';
+import type { CompanyRecognition, PartnershipShare } from './recognition-rules';
 
 // BC31, ADR 0083: recognition and the chain on a public works contract; synthetic data.
 const PROJECT: Project = {
@@ -34,6 +34,7 @@ const CONTRACT: PublicContract = {
   concludedOn: null,
   guaranteePostedOn: null,
   verificationDays: null,
+  ownShareBasisPoints: null,
   buyer: 'authority',
   category: 'D13',
   version: 1,
@@ -86,6 +87,7 @@ describe('ProjectRecognition (BC31)', () => {
     recognitions: CompanyRecognition[],
     parties: ChainParty[],
     projects: Project[] = [PROJECT],
+    shares: PartnershipShare[] = [],
   ): Promise<void> {
     fixture.componentRef.setInput('project', PROJECT);
     fixture.componentRef.setInput('contract', contract);
@@ -93,6 +95,7 @@ describe('ProjectRecognition (BC31)', () => {
     http.expectOne('/api/v1/company-recognitions').flush({ recognitions });
     http.expectOne('/api/v1/projects/p1/chain').flush({ parties, catena: null });
     http.expectOne('/api/v1/projects/p1/recognitions').flush({
+      shares,
       recognitions: [
         {
           partyId: 'First',
@@ -156,10 +159,22 @@ describe('ProjectRecognition (BC31)', () => {
     expect(line()).toContain('add up to €2,700,000.00 (2 counted)');
     expect(line()).toContain('without a recorded value: 1.');
     expect(line()).toContain('That is above the limit.');
+    expect(line()).not.toContain('temporary partnership:');
     // No class held, so there is no limit to compare with.
     fixture.componentRef.setInput('contract', { ...CONTRACT, category: 'S1' });
     await settle(fixture);
     expect(root().querySelector('[data-together]')).toBeNull();
+  });
+
+  it('counts only the company’s own share of works in a temporary partnership', async () => {
+    const works = [PROJECT, { ...PROJECT, id: 'p2', contractValueExclVatCents: 230_000_000 }];
+    await show({ ...CONTRACT, category: 'D' }, [own('D', 2)], [], works, [
+      { projectId: 'p2', basisPoints: 5_000 },
+    ]);
+    const line = tidy(root().querySelector('[data-together]'));
+    expect(line).toContain('add up to €1,550,000.00 (2 counted)');
+    expect(line).toContain('your own share in a temporary partnership: 1.');
+    expect(line).not.toContain('above the limit');
   });
 
   it('says when a temporary partnership reaches the class needed', async () => {

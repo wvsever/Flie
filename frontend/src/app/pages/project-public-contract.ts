@@ -280,6 +280,7 @@ export class ProjectPublicContract {
               ...CATEGORY_CODES.map((value) => ({ value, label: null })),
             ],
           }),
+          field('ownShare', { numeric: true, max: 6 }),
           field('estimatedValue', { numeric: true }),
           day('orderedOn'),
           day('concludedOn'),
@@ -301,6 +302,12 @@ export class ProjectPublicContract {
     else if (contract.buyer === 'undertaking') lines.push(t('publicContract.undertaking'));
     else if (contract.buyer === 'unknown') lines.push(t('publicContract.buyerMissing'));
     if (decree === 'unknown') lines.push(t('publicContract.estimateMissing'));
+    if (contract.ownShareBasisPoints !== null)
+      lines.push(
+        t('publicContract.ownShare', {
+          percentage: `${String(contract.ownShareBasisPoints / 100)}%`,
+        }),
+      );
     const guarantee = guaranteeOf(contract, this.project().contractValueExclVatCents);
     const percentage = `${String(contract.guaranteeBasisPoints / 100)}%`;
     if (contract.guaranteeBasisPoints === 0) lines.push(t('publicContract.noGuarantee'));
@@ -426,6 +433,10 @@ export class ProjectPublicContract {
             provisionalOn: contract?.provisionalOn ?? '',
             finalOn: contract?.finalOn ?? '',
             category: contract?.category ?? '',
+            ownShare:
+              contract?.ownShareBasisPoints == null
+                ? ''
+                : String(contract.ownShareBasisPoints / 100),
           },
     );
     this.notice.set(
@@ -493,12 +504,15 @@ export class ProjectPublicContract {
     const warrantyMonths = this.wholeNumber('warrantyMonths');
     // An empty field reads as 0, which here means no separate period.
     const verificationDays = this.wholeNumber('verificationDays');
+    const share = this.text('ownShare');
+    const ownShareBasisPoints = share === null ? null : parseRateBasisPoints(share);
     const typed = this.text('estimatedValue');
     const estimatedValueCents = typed === null ? null : parseAmountCents(typed);
     if (
       guaranteeBasisPoints === null ||
       warrantyMonths === null ||
       verificationDays === null ||
+      (share !== null && !ownShareBasisPoints) ||
       (typed !== null && estimatedValueCents === null)
     )
       return null;
@@ -518,6 +532,7 @@ export class ProjectPublicContract {
       finalOn: this.text('finalOn'),
       category: this.text('category'),
       buyer: this.text('buyer'),
+      ownShareBasisPoints,
     };
   }
 
@@ -620,7 +635,8 @@ type FieldName =
   | 'completedOn'
   | 'provisionalOn'
   | 'finalOn'
-  | 'category';
+  | 'category'
+  | 'ownShare';
 interface FieldOptions {
   readonly type?: 'text' | 'date';
   readonly required?: boolean;

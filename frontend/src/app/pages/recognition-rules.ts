@@ -122,38 +122,53 @@ export function classAdvice(
   return { kind, needed, held, amountCents: valueCents };
 }
 
+/** The company's own share of a contract it carries out in a temporary partnership. */
+export interface PartnershipShare {
+  readonly projectId: string;
+  readonly basisPoints: number;
+}
+
 export interface SimultaneousWorks {
   readonly maxCents: number;
   readonly totalCents: number;
   /** Active projects that count in the total, and those without a recorded value. */
   readonly counted: number;
   readonly withoutValue: number;
+  /** Of those counted, the ones that count only for the company's share in a partnership. */
+  readonly shared: number;
   readonly over: boolean;
 }
 
 /**
- * The recorded contract values of the active projects against the limit of the class held. A rough
+ * The recorded contract values of the active projects, in a temporary partnership only the company's
+ * own share, against the limit of the class held. A rough
  * sum: Flie does not know how much of each project is still to be carried out, nor other works.
  */
 export function simultaneousWorks(
   held: number,
   projects: readonly {
+    readonly id: string;
     readonly state: string;
     readonly contractValueExclVatCents: number | null;
   }[],
+  shares: readonly PartnershipShare[],
 ): SimultaneousWorks | null {
   const maxCents = SIMULTANEOUS_MAX_CENTS[held - 1];
   if (maxCents === undefined) return null;
-  const values = projects
-    .filter((project) => project.state === 'active')
-    .map((project) => project.contractValueExclVatCents);
-  const known = values.filter((value) => value !== null);
-  const totalCents = known.reduce((sum, value) => sum + value, 0);
+  const shareOf = new Map(shares.map((share) => [share.projectId, share.basisPoints]));
+  const active = projects.filter((project) => project.state === 'active');
+  const known = active.filter((project) => project.contractValueExclVatCents !== null);
+  const totalCents = known.reduce(
+    (sum, { id, contractValueExclVatCents }) =>
+      sum + Math.round(((contractValueExclVatCents ?? 0) * (shareOf.get(id) ?? 10_000)) / 10_000),
+    0,
+  );
   return {
     maxCents,
     totalCents,
     counted: known.length,
-    withoutValue: values.length - known.length,
+    withoutValue: active.length - known.length,
+    shared: known.filter((project) => shareOf.has(project.id)).length,
     over: totalCents > maxCents,
   };
 }

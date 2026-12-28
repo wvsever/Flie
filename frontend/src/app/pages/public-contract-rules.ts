@@ -38,6 +38,8 @@ export interface PublicContract {
   /** A separate checking period before 60 days of payment, for health care (art. 9, § 3/1). */
   readonly verificationDays: number | null;
   readonly buyer: Buyer;
+  /** The company's share of the contract value in a temporary partnership; null without one (BC31). */
+  readonly ownShareBasisPoints: number | null;
   readonly version: number;
 }
 export interface PublicClaim {

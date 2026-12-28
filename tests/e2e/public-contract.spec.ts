@@ -19,9 +19,11 @@ test('the office marks a public contract, records a claim and sees its periods',
   await row.getByLabel('Contracting authority').fill('Town (synthetic)');
   await expect(row.getByLabel('Kind of buyer')).toHaveValue('unknown');
   await row.getByLabel('Kind of buyer').selectOption('undertaking');
+  await row.getByLabel(/^Your share in a temporary partnership/).fill('60');
   await row.getByLabel('Contract concluded on (optional)').fill('2026-02-02');
   await row.getByRole('button', { name: 'Save' }).click();
   await expect(row).toContainText('Guarantee of 5%.');
+  await expect(row).toContainText('your share is 60% of the recorded contract value');
   await expect(row).toContainText('on claims, payment and interest do not apply');
   await expect(row).toContainText('The thirty days to post the guarantee ended on 4 Mar 2026.');
 

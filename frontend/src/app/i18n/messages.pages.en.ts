@@ -3,6 +3,13 @@
  * not with the app shell, so the first download stays small.
  */
 export const pagesEn = {
+  'siteRole.crew': 'Crew',
+  'siteRole.supervisor': 'Supervisor',
+  'state.active': 'Active',
+  'state.archived': 'Archived',
+  'common.archive': 'Archive',
+  'common.restore': 'Restore',
+  'common.end': 'End',
   'today.greeting': 'Hello, {name}',
   'today.date': 'Today is {date}.',
   'today.adminTitle': 'Your company',
@@ -2403,6 +2410,8 @@ export const pagesEn = {
   'publicChain.together':
     'Works at the same time: class {held} allows {max} without VAT. The recorded contract values of your active projects add up to {total} ({count} counted).',
   'publicChain.together.withoutValue': 'Active projects without a recorded value: {count}.',
+  'publicChain.together.shared':
+    'Counted only for your own share in a temporary partnership: {count}.',
   'publicChain.together.over': 'That is above the limit.',
   'publicChain.partner': 'Working together with another contractor',
   'publicChain.partner.same':
@@ -2419,7 +2428,7 @@ export const pagesEn = {
   'publicChain.exemption.how':
     'Add the request to your tender; you can’t ask for it later. The authority passes it on to the recognition commission, which gives advice. A minister or government then decides, or the provincial governor for works of a province, municipality, polder or similar body that get less than 25% in subsidies. An AI reading of the Act of 20 March 1991, art. 21, and the royal decree of 26 September 1991, art. 17; no lawyer checked it.',
   'publicChain.together.note':
-    'The limit covers all your works in progress when the contract is awarded, public and private, also abroad. Flie doesn’t know how far each project is, so this is a rough sum. Of works in a temporary partnership, only your own share counts (royal decree of 26 September 1991, art. 3, § 3).',
+    'The limit covers all your works in progress when the contract is awarded, public and private, also abroad. Flie doesn’t know how far each project is, so this is a rough sum. Of works in a temporary partnership, only your own share counts: record it with the contract terms (royal decree of 26 September 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Deeper than {max} levels. One more level is possible with the authority’s prior written consent, or after unforeseeable circumstances reported to it in writing within thirty days.',
   'publicChain.siteTitle': 'Subcontractors on this contract',
@@ -2458,6 +2467,10 @@ export const pagesEn = {
   'publicChain.class.none':
     'Class {needed} or higher needed in {category} for {amount}; no valid recognition recorded for it.',
   'publicContract.field.category': 'Recognition category in the contract documents (optional)',
+  'publicContract.field.ownShare':
+    'Your share in a temporary partnership (% of the recorded contract value, optional)',
+  'publicContract.ownShare':
+    'Temporary partnership: your share is {percentage} of the recorded contract value. Only that share counts towards your works at the same time.',
   'publicContract.categoryNone': 'Not recorded',
   'prevention.title': 'Prevention documents',
   'prevention.linkHint':

@@ -63,10 +63,13 @@ export class I18n {
     return this.pending;
   }
 
-  /** Loads the signed-in pages' messages (English as fallback and the active language). */
-  async loadPages(): Promise<void> {
+  /** Loads the signed-in pages' messages (English as fallback and the active language); false when the
+   * active language's did not arrive. */
+  async loadPages(): Promise<boolean> {
     this.pagesWanted.set(true);
-    await Promise.all([this.loadPageMessages('en'), this.loadPageMessages(this.language())]);
+    const language = this.language();
+    await Promise.all([this.loadPageMessages('en'), this.loadPageMessages(language)]);
+    return language in this.pages();
   }
 
   private loadCore(language: Language): Promise<void> {

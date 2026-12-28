@@ -2,6 +2,13 @@ import type { PageMessages } from './messages';
 
 /** French messages of the signed-in pages, loaded with the first page. Needs review by a native speaker. */
 export const pagesFr: PageMessages = {
+  'siteRole.crew': 'Équipe',
+  'siteRole.supervisor': "Chef d'équipe",
+  'state.active': 'Actif',
+  'state.archived': 'Archivé',
+  'common.archive': 'Archiver',
+  'common.restore': 'Restaurer',
+  'common.end': 'Terminer',
   'today.greeting': 'Bonjour, {name}',
   'today.date': 'Nous sommes le {date}.',
   'today.adminTitle': 'Votre entreprise',
@@ -2474,6 +2481,8 @@ export const pagesFr: PageMessages = {
   'publicChain.together':
     'Travaux simultanés : la classe {held} permet {max} hors TVA. Les valeurs de contrat enregistrées de vos projets actifs totalisent {total} ({count} comptés).',
   'publicChain.together.withoutValue': 'Projets actifs sans valeur enregistrée : {count}.',
+  'publicChain.together.shared':
+    'Comptés seulement pour votre part dans une société momentanée : {count}.',
   'publicChain.together.over': 'C’est au-dessus de la limite.',
   'publicChain.partner': 'Travailler avec un autre entrepreneur',
   'publicChain.partner.same':
@@ -2490,7 +2499,7 @@ export const pagesFr: PageMessages = {
   'publicChain.exemption.how':
     'Joignez la demande à votre offre ; plus tard, ce n’est plus possible. L’autorité la transmet à la commission d’agréation, qui donne un avis. Un ministre ou un gouvernement décide ensuite, ou le gouverneur de province pour les travaux d’une province, d’une commune, d’un polder ou d’un organisme semblable subventionnés à moins de 25 %. Lecture par une IA de la loi du 20 mars 1991, art. 21, et de l’arrêté royal du 26 septembre 1991, art. 17 ; aucun juriste ne l’a vérifiée.',
   'publicChain.together.note':
-    'La limite couvre tous vos travaux en cours lors de l’attribution du marché, publics et privés, aussi à l’étranger. Flie ne sait pas où en est chaque projet : c’est donc une somme approximative. Pour les travaux en société momentanée, seule votre part compte (arrêté royal du 26 septembre 1991, art. 3, § 3).',
+    'La limite couvre tous vos travaux en cours lors de l’attribution du marché, publics et privés, aussi à l’étranger. Flie ne sait pas où en est chaque projet : c’est donc une somme approximative. Pour les travaux en société momentanée, seule votre part compte : enregistrez-la avec les conditions du contrat (arrêté royal du 26 septembre 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Plus de {max} niveaux. Un niveau de plus est possible avec l’accord écrit préalable de l’autorité, ou après des circonstances imprévisibles signalées par écrit dans les trente jours.',
   'publicChain.siteTitle': 'Sous-traitants de ce marché',
@@ -2530,6 +2539,10 @@ export const pagesFr: PageMessages = {
     'Classe {needed} ou plus nécessaire en {category} pour {amount} ; aucune agréation valable enregistrée pour celle-ci.',
   'publicContract.field.category':
     'Catégorie d’agréation dans les documents du marché (facultatif)',
+  'publicContract.field.ownShare':
+    'Votre part dans une société momentanée (% de la valeur de contrat enregistrée, facultatif)',
+  'publicContract.ownShare':
+    'Société momentanée : votre part est de {percentage} de la valeur de contrat enregistrée. Seule cette part compte pour vos travaux simultanés.',
   'publicContract.categoryNone': 'Non enregistrée',
   'prevention.title': 'Documents de prévention',
   'prevention.linkHint':

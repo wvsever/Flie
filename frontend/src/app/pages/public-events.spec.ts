@@ -31,6 +31,7 @@ const CONTRACT: PublicContract = {
   concludedOn: null,
   guaranteePostedOn: null,
   verificationDays: null,
+  ownShareBasisPoints: null,
   buyer: 'authority',
   version: 1,
 };

@@ -39,6 +39,7 @@ const CONTRACT: PublicContract = {
   concludedOn: null,
   guaranteePostedOn: null,
   verificationDays: null,
+  ownShareBasisPoints: null,
   buyer: 'authority',
   version: 3,
 };
@@ -178,6 +179,7 @@ describe('ProjectPublicContract (BC25)', () => {
       guaranteePostedOn: null,
       verificationDays: null,
       buyer: 'unknown',
+      ownShareBasisPoints: null,
     });
     put.flush({});
     await settle(fixture);
@@ -185,6 +187,28 @@ describe('ProjectPublicContract (BC25)', () => {
     expect(root().querySelector('form')).toBeNull();
     expect(text('[data-terms]')).toContain('Guarantee of 5% of the contract value: €12,500.00.');
     expect(text('[data-terms]')).toContain('An electronic invoice');
+  });
+
+  it('records the share in a temporary partnership and refuses one that is no share', async () => {
+    await open({ ...CONTRACT, ownShareBasisPoints: 4_050 }, []);
+    expect(text('[data-terms]')).toContain('your share is 40.5% of the recorded contract value');
+    button('Change the terms').click();
+    await settle(fixture);
+    expect(root().querySelector<HTMLInputElement>('[name="ownShare"]')?.value).toBe('40.5');
+    const save = async (value: string): Promise<void> => {
+      set('ownShare', value);
+      await submit();
+    };
+    for (const wrong of ['0', '101', 'half']) await save(wrong);
+    http.expectNone({ method: 'PUT' });
+    expect(text('.notice-error')).not.toBe('');
+    await save('33,33');
+    const put = http.expectOne({ method: 'PUT' });
+    expect(put.request.body).toMatchObject({ ownShareBasisPoints: 3_333 });
+    put.flush({});
+    await settle(fixture);
+    await answer({ ...CONTRACT, ownShareBasisPoints: 3_333 }, []);
+    expect(text('[data-terms]')).toContain('33.33%');
   });
 
   it('shows a late payment with its rule, and the days a late invoice added', async () => {

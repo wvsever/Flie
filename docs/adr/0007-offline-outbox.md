@@ -26,4 +26,5 @@ Accepted by the agent. In repeated local runs Chromium dropped one of the app's 
 
 - When the very first navigation fails, the app reloads itself once, and not again within 30 seconds, so a lasting fault cannot loop.
 - Once a page showed, nothing reloads by itself: what someone is typing stays.
-- With the change, 140 of 140 openings in the same kind of run succeeded. A dropped messages file is not covered: the page then opens with its text keys, as before. Asking for it once more in the same page was tried and left out: it worked in about 170 local tries but failed on hosted CI on both the phone and the desktop size, for a reason not found.
+- With the change, 140 of 140 openings in the same kind of run succeeded. A dropped messages file was not covered: the page then opened with its text keys. Asking for it once more in the same page was tried and left out: it worked in about 170 local tries but failed on hosted CI on both the phone and the desktop size, for a reason not found.
+- **28 December 2026:** a dropped messages file on the first page now also makes the app reload once, under the same 30-second limit. If it fails again, the page opens with its text keys. This followed a hosted browser test that waited in vain for a button after a reload; a dropped messages file fits what it showed but was not proven, and 60 local repeats all passed.

@@ -157,6 +157,7 @@ describe('company recognitions', () => {
       { name: 'Painting (synthetic)', level: 2, recognition: 'not-recorded' },
     ]);
     expect(await json(await read(PROJECT))).toEqual({
+      shares: [],
       recognitions: [
         {
           partyId: roofer,

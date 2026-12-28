@@ -142,19 +142,33 @@ it('counts levels under the main contractor, three for a category and two for a 
 });
 
 it('adds up the active projects against the limit of the class (art. 3, § 3)', () => {
-  const project = (contractValueExclVatCents: number | null, state = 'active') => ({
+  const project = (contractValueExclVatCents: number | null, state = 'active', id = 'p1') => ({
+    id,
     state,
     contractValueExclVatCents,
   });
   const projects = [project(81_900_000), project(null), project(900_000_000, 'archived')];
-  expect(simultaneousWorks(1, projects)).toEqual({
+  expect(simultaneousWorks(1, projects, [])).toEqual({
     maxCents: 81_900_000,
     totalCents: 81_900_000,
     counted: 1,
     withoutValue: 1,
+    shared: 0,
     over: false,
   });
-  expect(simultaneousWorks(1, [...projects, project(1)])?.over).toBe(true);
-  expect(simultaneousWorks(8, projects)?.maxCents).toBe(31_200_000_000);
-  expect(simultaneousWorks(9, projects)).toBeNull();
+  expect(simultaneousWorks(1, [...projects, project(1)], [])?.over).toBe(true);
+  // In a temporary partnership only the company's own share counts; an archived one still does not.
+  const partnership = project(100_000_000, 'active', 'p2');
+  const share = { projectId: 'p2', basisPoints: 3_333 };
+  expect(simultaneousWorks(2, [project(81_900_000), partnership], [share])).toMatchObject({
+    totalCents: 81_900_000 + 33_330_000,
+    counted: 2,
+    shared: 1,
+  });
+  expect(simultaneousWorks(2, [{ ...partnership, state: 'archived' }], [share])).toMatchObject({
+    totalCents: 0,
+    shared: 0,
+  });
+  expect(simultaneousWorks(8, projects, [])?.maxCents).toBe(31_200_000_000);
+  expect(simultaneousWorks(9, projects, [])).toBeNull();
 });
