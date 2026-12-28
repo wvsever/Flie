@@ -2420,6 +2420,26 @@ export const pagesEn = {
     'A temporary partnership may do these works when one of its partners is recognised in {category}, class {needed} or higher.',
   'publicChain.partner.how':
     'Every partner must also meet the general conditions: based in the European Union, registered, not bankrupt, in liquidation or in judicial reorganisation, no serious convictions, and social and tax debts in order. No partner’s recognition may be suspended or withdrawn. Tender together, and check the rules in the contract documents. An AI reading of the Act of 20 March 1991, arts. 4 and 11; no lawyer checked it.',
+  'recognitionNeeds.title': 'What class {class} asks in {category}',
+  'recognitionNeeds.equity':
+    'Own equity of at least {amount}: for a company, the equity on its balance sheet less what its partners, shareholders or directors owe it.',
+  'recognitionNeeds.turnover':
+    'A turnover from works of {amount} in total, over three of the last eight years.',
+  'recognitionNeeds.references':
+    'Works in {category} from the last eight years, without VAT: 2 of {two}, 3 of {three}, 4 of {four} or 5 of {five}.',
+  'recognitionNeeds.staff':
+    'Workers: {workers} on average, and managerial staff: {managers}, over three half-years you choose from the last five years. Recognised apprentices, self-employed helpers and working partners count as workers.',
+  'recognitionNeeds.lower':
+    'For {category}, turnover, works and staff may be 30% lower. The amounts above don’t take that into account.',
+  'recognitionNeeds.lowerEquity': 'For D23, own equity may also be 50% lower.',
+  'recognitionNeeds.general':
+    'You must also meet the general conditions, such as being registered, not being bankrupt, having no serious convictions, and having social and tax debts in order.',
+  'recognitionNeeds.lowest':
+    'The lowest class asks only the general conditions, such as being registered, not being bankrupt, having no serious convictions, and having social and tax debts in order.',
+  'recognitionNeeds.prove':
+    'Without this recognition, you can also give the authority proof that you meet these conditions. The contract can then be concluded only after the regional government has decided that you do, at the authority’s request and on the advice of the recognition commission. Being on the official list of another EU country can count too, if it is equivalent.',
+  'recognitionNeeds.source':
+    'An AI reading of the Act of 20 March 1991, arts. 3 to 6 and 8, and the royal decree of 26 September 1991, arts. 10 to 12; no lawyer checked it. Flie doesn’t know your figures and doesn’t compare them.',
   'publicChain.exemption': 'Asking for an exemption',
   'publicChain.exemption.class':
     'Without the class needed, an exemption is possible only in three cases: there is too little competition (always so when fewer than six companies have the recognition needed), protected heritage has to be kept or restored by a craft business, or no contractor with the right recognition made a regular tender because of unacceptable prices or breaches of the rules on normal competition.',

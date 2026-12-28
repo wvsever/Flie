@@ -2491,6 +2491,27 @@ export const pagesFr: PageMessages = {
     'Une société momentanée peut exécuter ces travaux si l’un de ses associés est agréé en {category}, classe {needed} ou supérieure.',
   'publicChain.partner.how':
     'Chaque associé doit aussi remplir les conditions générales : être établi dans l’Union européenne, être inscrit, ne pas être en faillite, en liquidation ou en réorganisation judiciaire, ne pas avoir de condamnation grave, et être en ordre d’obligations sociales et fiscales. L’agréation d’aucun associé ne peut être suspendue ou retirée. Remettez une offre ensemble et vérifiez les règles des documents du marché. Lecture par une IA de la loi du 20 mars 1991, art. 4 et 11 ; aucun juriste ne l’a vérifiée.',
+  'recognitionNeeds.title': 'Ce que demande la classe {class} en {category}',
+  'recognitionNeeds.equity':
+    'Des fonds propres d’au moins {amount} : pour une société, les fonds propres du bilan, moins ce que ses associés, actionnaires ou administrateurs lui doivent.',
+  'recognitionNeeds.turnover':
+    'Un chiffre d’affaires en travaux de {amount} au total, sur trois des huit dernières années.',
+  'recognitionNeeds.references':
+    'Des travaux en {category} des huit dernières années, hors TVA : 2 de {two}, 3 de {three}, 4 de {four} ou 5 de {five}.',
+  'recognitionNeeds.staff':
+    'Ouvriers : {workers} en moyenne, et cadres : {managers}, sur trois semestres que vous choisissez dans les cinq dernières années. Les apprentis reconnus, les aidants indépendants et les associés actifs comptent comme ouvriers.',
+  'recognitionNeeds.lower':
+    'Pour {category}, le chiffre d’affaires, les travaux et le personnel peuvent être inférieurs de 30 %. Les montants ci-dessus n’en tiennent pas compte.',
+  'recognitionNeeds.lowerEquity':
+    'Pour D23, les fonds propres peuvent aussi être inférieurs de 50 %.',
+  'recognitionNeeds.general':
+    'Vous devez aussi remplir les conditions générales, comme être inscrit, ne pas être en faillite, ne pas avoir de condamnation grave et être en ordre de dettes sociales et fiscales.',
+  'recognitionNeeds.lowest':
+    'La classe la plus basse ne demande que les conditions générales, comme être inscrit, ne pas être en faillite, ne pas avoir de condamnation grave et être en ordre de dettes sociales et fiscales.',
+  'recognitionNeeds.prove':
+    'Sans cette agréation, vous pouvez aussi prouver à l’autorité que vous remplissez ces conditions. Le marché ne peut alors être conclu qu’après que le gouvernement régional a décidé que c’est le cas, à la demande de l’autorité et sur avis de la commission d’agréation. Une inscription sur la liste officielle d’un autre pays de l’UE peut aussi compter, si elle est équivalente.',
+  'recognitionNeeds.source':
+    'Lecture par une IA de la loi du 20 mars 1991, art. 3 à 6 et 8, et de l’arrêté royal du 26 septembre 1991, art. 10 à 12 ; aucun juriste ne l’a vérifiée. Flie ne connaît pas vos chiffres et ne les compare pas.',
   'publicChain.exemption': 'Demander une dérogation',
   'publicChain.exemption.class':
     'Sans la classe nécessaire, une dérogation n’est possible que dans trois cas : la concurrence est insuffisante (toujours le cas si moins de six entreprises ont l’agréation nécessaire), une entreprise artisanale doit conserver ou restaurer du patrimoine, ou aucun entrepreneur ayant la bonne agréation n’a remis d’offre régulière, à cause de prix inacceptables ou d’infractions aux règles de concurrence normale.',

@@ -18,6 +18,7 @@ import { formatEuro } from '../shared/expense-receipts';
 import { localToday } from '../shared/today';
 import { formatCompanyNumber } from './chain';
 import type { PublicContract } from './public-contract-rules';
+import { RecognitionNeeds } from './recognition-needs';
 import {
   classAdvice,
   maxLevels,
@@ -37,7 +38,7 @@ import {
  */
 @Component({
   selector: 'flie-project-recognition',
-  imports: [RouterLink],
+  imports: [RecognitionNeeds, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
@@ -108,6 +109,11 @@ import {
           </p>
         }
         @if (partner(); as partner) {
+          <flie-recognition-needs
+            [category]="partner.values.category"
+            [recognitionClass]="partner.values.needed"
+            [prove]="true"
+          />
           <details data-partner>
             <summary>{{ i18n.t('publicChain.partner') }}</summary>
             @if (partner.same) {

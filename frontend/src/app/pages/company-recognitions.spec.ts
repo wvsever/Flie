@@ -64,8 +64,14 @@ describe('CompanyRecognitions (BC31)', () => {
       select.value = value;
       select.dispatchEvent(new Event('change'));
     };
-    choose('category', 'D13');
+    expect(text('[data-needs]')).toContain('The lowest class asks only the general conditions');
+    choose('category', 'D23');
     choose('class', '3');
+    await settle(fixture);
+    expect(text('[data-needs]')).toContain('What class 3 asks in D23');
+    expect(text('[data-needs]')).toContain('For D23, own equity may also be 50% lower.');
+    expect(text('[data-needs]')).not.toContain('give the authority proof');
+    choose('category', 'D13');
     root().querySelector('form')?.dispatchEvent(new Event('submit'));
     const post = http.expectOne({ method: 'POST', url: PATH });
     expect(post.request.body).toMatchObject({

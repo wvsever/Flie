@@ -2469,6 +2469,26 @@ export const pagesNl: PageMessages = {
     'Een tijdelijke maatschap mag deze werken uitvoeren als een van de vennoten erkend is in {category}, klasse {needed} of hoger.',
   'publicChain.partner.how':
     'Elke vennoot moet ook aan de algemene voorwaarden voldoen: gevestigd in de Europese Unie, ingeschreven, niet failliet, in vereffening of in gerechtelijke reorganisatie, geen zware veroordelingen, en sociale en fiscale verplichtingen in orde. Van geen enkele vennoot mag de erkenning geschorst of ingetrokken zijn. Dien samen een offerte in en kijk de regels in de opdrachtdocumenten na. Een lezing door AI van de wet van 20 maart 1991, art. 4 en 11; geen jurist keek ze na.',
+  'recognitionNeeds.title': 'Wat klasse {class} vraagt in {category}',
+  'recognitionNeeds.equity':
+    'Een eigen vermogen van minstens {amount}: voor een vennootschap het eigen vermogen op de balans, min wat vennoten, aandeelhouders of bestuurders haar schuldig zijn.',
+  'recognitionNeeds.turnover':
+    'Een omzet aan werken van {amount} in totaal, over drie van de laatste acht jaar.',
+  'recognitionNeeds.references':
+    'Werken in {category} van de laatste acht jaar, zonder btw: 2 van {two}, 3 van {three}, 4 van {four} of 5 van {five}.',
+  'recognitionNeeds.staff':
+    'Werklieden: gemiddeld {workers}, en kaderleden: {managers}, over drie semesters die je kiest uit de laatste vijf jaar. Erkende leerlingen, zelfstandige helpers en meewerkende vennoten tellen als werklieden.',
+  'recognitionNeeds.lower':
+    'Voor {category} mogen omzet, werken en personeel 30% lager zijn. De bedragen hierboven houden daar geen rekening mee.',
+  'recognitionNeeds.lowerEquity': 'Voor D23 mag ook het eigen vermogen 50% lager zijn.',
+  'recognitionNeeds.general':
+    'Je moet ook aan de algemene voorwaarden voldoen, zoals ingeschreven zijn, niet failliet zijn, geen zware veroordelingen hebben en in orde zijn met sociale en fiscale schulden.',
+  'recognitionNeeds.lowest':
+    'De laagste klasse vraagt alleen de algemene voorwaarden, zoals ingeschreven zijn, niet failliet zijn, geen zware veroordelingen hebben en in orde zijn met sociale en fiscale schulden.',
+  'recognitionNeeds.prove':
+    'Zonder deze erkenning kun je de overheid ook bewijzen dat je aan deze voorwaarden voldoet. De opdracht kan dan pas gesloten worden nadat de gewestregering beslist heeft dat dat zo is, op vraag van de overheid en na advies van de erkenningscommissie. Een inschrijving op de officiële lijst van een ander EU-land kan ook tellen, als ze gelijkwaardig is.',
+  'recognitionNeeds.source':
+    'Een lezing door AI van de wet van 20 maart 1991, art. 3 tot 6 en 8, en het koninklijk besluit van 26 september 1991, art. 10 tot 12; geen jurist keek ze na. Flie kent je cijfers niet en vergelijkt ze niet.',
   'publicChain.exemption': 'Een afwijking vragen',
   'publicChain.exemption.class':
     'Zonder de nodige klasse kan een afwijking maar in drie gevallen: er is te weinig concurrentie (altijd zo als minder dan zes ondernemingen de nodige erkenning hebben), een ambachtelijk bedrijf moet erfgoed in stand houden of herstellen, of geen enkele aannemer met de juiste erkenning diende een regelmatige offerte in, door onaanvaardbare prijzen of inbreuken op de regels voor normale mededinging.',

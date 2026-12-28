@@ -55,6 +55,50 @@ export function classFor(amountCents: number): number {
   return index === -1 ? 8 : index + 1;
 }
 
+/** Art. 11, § 2, 2°: the categories that need fewer workers ("type B"); art. 12 adds U, V and D23. */
+const FEWER_WORKERS = 'D17 K3 L L1 L2 M M1 P2 P3 P4 S S1 S2 S3 S4 T3 T4 T6 U V D23'.split(' ');
+/** Art. 12: 30% less turnover, references and staff; for D23 also half the own equity. */
+export const LOWER_NEEDS: readonly string[] = ['U', 'V', 'D23'];
+
+export interface ClassNeeds {
+  readonly equityCents: number;
+  readonly turnoverCents: number;
+  /** The amount per work when the company shows 2, 3, 4 or 5 of them. */
+  readonly referenceCents: readonly number[];
+  readonly workers: number;
+  readonly managers: number;
+}
+/** Per class, 2 to 8, in euros: equity, turnover, references, workers type A and B, managers. */
+const CLASS_NEEDS = [
+  [45_000, 400_000, [89_000, 55_000, 37_500, 27_500], 3, 3, 1],
+  [85_000, 750_000, [178_000, 110_000, 75_000, 55_000], 5, 4, 1],
+  [150_000, 1_350_000, [325_000, 200_000, 137_000, 100_000], 8, 5, 1],
+  [308_000, 2_750_000, [580_000, 360_000, 246_000, 179_000], 13, 8, 2],
+  [550_000, 5_000_000, [1_177_000, 725_000, 500_000, 365_000], 23, 12, 5],
+  [895_000, 10_700_000, [2_100_000, 1_300_000, 887_000, 645_000], 44, 23, 9],
+  [1_800_000, 18_600_000, [3_465_000, 2_150_000, 1_470_000, 1_070_000], 83, 44, 15],
+] as const;
+
+/**
+ * What a recognition of this class asks (royal decree of 26 September 1991, arts. 10 and 11);
+ * null for class 1, which asks only the general conditions (Act, art. 8, § 2). The lower figures of
+ * art. 12 are not worked out: how they combine with those for a subcategory is not said.
+ */
+export function classNeeds(category: string, recognitionClass: number): ClassNeeds | null {
+  const row = CLASS_NEEDS[recognitionClass - 2];
+  if (row === undefined) return null;
+  const [equity, turnover, references, typeA, typeB, managers] = row;
+  // Art. 11, § 2, 1°: 30% less for a subcategory.
+  const part = isSubcategory(category) ? 70 : 100;
+  return {
+    equityCents: equity * 100,
+    turnoverCents: turnover * 100,
+    referenceCents: references.map((amount) => amount * part),
+    workers: FEWER_WORKERS.includes(category) ? typeB : typeA,
+    managers,
+  };
+}
+
 /** Art. 5, §§ 2 to 4: what one recognition also brings, with how many classes less. */
 const BRINGS: Readonly<Record<string, Readonly<Record<string, number>>>> = {
   B: { B1: 0, A: 3, E: 3, G: 3 },
