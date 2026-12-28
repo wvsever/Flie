@@ -34,6 +34,9 @@ export const test = base.extend<{ freshData: undefined; freshDataPerTest: boolea
       if (frame === page.mainFrame()) note(`opened ${frame.url()}`);
     });
     page.on('requestfailed', (request) => {
+      // Leaving a page always breaks off its open API requests.
+      if (request.failure()?.errorText === 'net::ERR_ABORTED' && request.url().includes('/api/'))
+        return;
       note(`failed ${request.method()} ${request.url()}: ${request.failure()?.errorText ?? ''}`);
     });
     page.on('response', (response) => {
