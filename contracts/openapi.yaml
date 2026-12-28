@@ -11656,6 +11656,9 @@ paths:
                           estimatedCents,
                           withoutCost,
                           recordedCents,
+                          hiredMachines,
+                          hiredWithoutCost,
+                          hiredCents,
                         ]
                       properties:
                         projectId: { type: string, format: uuid }
@@ -11678,6 +11681,18 @@ paths:
                         recordedCents:
                           description: Suppliers' invoices less credit notes, and approved receipts with VAT.
                           type: integer
+                        hiredMachines:
+                          description: Hired machines that stood at the project's sites for a day or more.
+                          type: integer
+                          minimum: 0
+                        hiredWithoutCost:
+                          description: Of those, the ones without a cost per day, left out of hiredCents.
+                          type: integer
+                          minimum: 0
+                        hiredCents:
+                          description: Calendar days there times the cost per day so far; not in recordedCents.
+                          type: integer
+                          minimum: 0
                   unlinkedInvoices:
                     description: Suppliers' invoices and credit notes linked to no project.
                     type: integer

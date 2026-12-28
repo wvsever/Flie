@@ -12061,6 +12061,8 @@ export const pagesNl: PageMessages = {
     'Alleen actieve projecten. De bedragen zijn zonder btw, maar goedgekeurde bonnen zijn met btw. Flie bewaart geen loonkost, dus dit is geen winstcijfer.',
   'costList.quoted': 'Aanvaarde offertes',
   'costList.invoiced': 'Gefactureerd aan de klant, min creditnota’s',
+  'costList.hired': 'Gehuurde machines tot nu, hierboven niet meegeteld',
+  'costList.hiredWithoutCost': 'Gehuurde machines zonder kostprijs per dag: {count}.',
   'costList.unlinked': 'Leveranciersfacturen zonder project, die hier dus ontbreken: {count}.',
   'costList.openInvoices': 'Open de leveranciersfacturen',
   'costList.download': 'Downloaden als rekenbladbestand (CSV)',

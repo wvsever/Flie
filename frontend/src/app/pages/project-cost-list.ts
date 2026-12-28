@@ -17,6 +17,9 @@ interface ProjectRow {
   readonly estimatedCents: number | null;
   readonly withoutCost: number;
   readonly recordedCents: number;
+  readonly hiredMachines: number;
+  readonly hiredWithoutCost: number;
+  readonly hiredCents: number;
 }
 
 /** `GET /project-costs`. */
@@ -29,6 +32,10 @@ export interface ProjectCostList {
 export const overBy = ({ estimatedCents, recordedCents }: ProjectRow): number =>
   estimatedCents === null ? 0 : Math.max(0, recordedCents - estimatedCents);
 
+/** The hire so far, or null when no machine there has a cost per day. */
+export const hireOf = (row: ProjectRow): number | null =>
+  row.hiredMachines > row.hiredWithoutCost ? row.hiredCents : null;
+
 const COLUMNS = [
   'project',
   'acceptedExclVat',
@@ -39,6 +46,9 @@ const COLUMNS = [
   'aboveEstimate',
   'currency',
   'projectId',
+  'hiredMachines',
+  'hiredWithoutDayCost',
+  'hireSoFarNotInRecordedCost',
 ];
 /**
  * The list as a CSV file. An unknown estimate stays empty, never 0. Amounts are written as numbers,
@@ -55,6 +65,9 @@ export function projectCostCsv(rows: readonly ProjectRow[]): string {
     row.estimatedCents === null ? '' : overBy(row) / 100,
     'EUR',
     row.projectId,
+    row.hiredMachines,
+    row.hiredWithoutCost,
+    row.hiredMachines === 0 ? 0 : hireOf(row) === null ? '' : row.hiredCents / 100,
   ]);
   return [COLUMNS, ...lines].map((line) => `${line.map(csvField).join(',')}\r\n`).join('');
 }
@@ -121,10 +134,19 @@ export function projectCostCsv(rows: readonly ProjectRow[]): string {
               </dd>
               <dt>{{ i18n.t('costs.recordedTotal') }}</dt>
               <dd>{{ euro(row.recordedCents) }}</dd>
+              @if (hire(row); as cents) {
+                <dt>{{ i18n.t('costList.hired') }}</dt>
+                <dd data-hired>{{ euro(cents) }}</dd>
+              }
             </dl>
             @if (over(row) > 0) {
               <p class="notice" data-over>
                 {{ i18n.t('costs.over', { amount: euro(over(row)) }) }}
+              </p>
+            }
+            @if (row.hiredWithoutCost > 0) {
+              <p class="small muted">
+                {{ i18n.t('costList.hiredWithoutCost', { count: row.hiredWithoutCost }) }}
               </p>
             }
             @if (row.withoutCost > 0) {
@@ -147,6 +169,7 @@ export default class ProjectCostListPage {
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly page = signal<ProjectCostList | null>(null);
   protected readonly over = overBy;
+  protected readonly hire = hireOf;
   /** The server sorts by name; a stable sort keeps that order among equals. */
   protected readonly rows = computed(() =>
     [...(this.page()?.projects ?? [])].sort((a, b) => overBy(b) - overBy(a)),

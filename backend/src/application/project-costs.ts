@@ -46,8 +46,8 @@ export interface HiredTool {
   readonly hiredOn: LocalDate;
   readonly goneOn: LocalDate | null;
   readonly dayCostCents: number | null;
-  /** Oldest first. */
-  readonly places: readonly HirePlace[];
+  /** Oldest first, each with the project of its site, if it stood at one. */
+  readonly places: readonly (Omit<HirePlace, 'here'> & { readonly projectId: string | null })[];
 }
 
 export interface HiredHere extends Pick<
@@ -76,16 +76,25 @@ export interface ProjectCostSummary {
   readonly recordedCents: number;
 }
 
-export interface ProjectCostList {
-  readonly projects: readonly ProjectCostSummary[];
+/** What hired machines cost a project so far. Apart from `recordedCents`, as on its own page. */
+export interface ProjectHire {
+  /** Machines that stood at the project for a day or more. */
+  readonly hiredMachines: number;
+  /** Of those, the ones without a cost per day, which `hiredCents` leaves out. */
+  readonly hiredWithoutCost: number;
+  readonly hiredCents: number;
+}
+
+export interface ProjectCostList<Row = ProjectCostSummary> {
+  readonly projects: readonly Row[];
   /** Suppliers' invoices and credit notes linked to no project, which no project counts. */
   readonly unlinkedInvoices: number;
 }
 
 export interface ProjectCostStore {
   read(projectId: string): Promise<ProjectCosts>;
-  /** Hired machines the register places, or placed, at a site of the project. */
-  hired(projectId: string): Promise<HiredTool[]>;
+  /** Hired machines the register places, or placed, at a site of this or of any active project. */
+  hired(projectId: string | null): Promise<HiredTool[]>;
   list(): Promise<ProjectCostList>;
 }
 
@@ -95,11 +104,47 @@ export interface ProjectCostDeps extends SiteDeps {
 
 /** Every active project beside each other. */
 export async function listProjectCosts(
-  deps: Pick<ProjectCostDeps, 'costs'>,
+  deps: ProjectCostDeps,
   actor: Actor | null,
-): Promise<Result<ProjectCostList>> {
+): Promise<Result<ProjectCostList<ProjectCostSummary & ProjectHire>>> {
   const allowed = administrator(actor);
-  return allowed.ok ? ok(await deps.costs.list()) : allowed;
+  if (!allowed.ok) return allowed;
+  const [list, tools, day, timeZone] = await Promise.all([
+    deps.costs.list(),
+    deps.costs.hired(null),
+    today(deps),
+    deps.companyTimeZone(),
+  ]);
+  const projects = list.projects.map((project) => {
+    const hired = hiredAt(project.projectId, tools, day, timeZone);
+    return {
+      ...project,
+      hiredMachines: hired.length,
+      hiredWithoutCost: hired.filter(({ dayCostCents }) => dayCostCents === null).length,
+      hiredCents: hired.reduce((sum, tool) => sum + tool.days * (tool.dayCostCents ?? 0), 0),
+    };
+  });
+  return ok({ ...list, projects });
+}
+
+/** The machines that stood at the project for a day or more, with their days there so far. */
+function hiredAt(
+  projectId: string,
+  tools: readonly HiredTool[],
+  day: LocalDate,
+  timeZone: string,
+): HiredHere[] {
+  return tools
+    .map(({ places, hiredOn, goneOn, ...tool }) => {
+      const here = places.map((place) => ({ ...place, here: place.projectId === projectId }));
+      return {
+        ...tool,
+        days: hireDaysHere({ hiredOn, goneOn }, here, day, timeZone),
+        stillHere:
+          hiredOn <= day && (goneOn === null || goneOn > day) && here.at(-1)?.here === true,
+      };
+    })
+    .filter(({ days }) => days > 0);
 }
 
 export async function getProjectCosts(
@@ -119,13 +164,6 @@ export async function getProjectCosts(
     today(deps),
     deps.companyTimeZone(),
   ]);
-  const hired = tools
-    .map(({ places, hiredOn, goneOn, ...tool }) => ({
-      ...tool,
-      days: hireDaysHere({ hiredOn, goneOn }, places, day, timeZone),
-      stillHere:
-        hiredOn <= day && (goneOn === null || goneOn > day) && places.at(-1)?.here === true,
-    }))
-    .filter(({ days }) => days > 0);
+  const hired = hiredAt(projectId, tools, day, timeZone);
   return ok({ projectLabel: project.label, ...costs, hired });
 }

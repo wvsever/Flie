@@ -162,6 +162,22 @@ describe('GET /projects/{id}/costs', () => {
       owner: digger.owner,
       dayCostCents: 14_500,
     };
+    const inList = async () => {
+      const response = await call('/api/v1/project-costs', { cookie: admin });
+      const { projects } = (await json(response)) as unknown as {
+        projects: { projectId: string }[];
+      };
+      return projects.map(({ projectId, ...row }) => ({ ...row, own: projectId === PROJECT }));
+    };
+    const none = { hiredMachines: 0, hiredWithoutCost: 0, hiredCents: 0 };
+    const listed = await inList();
+    expect(listed.find(({ own }) => own)).toMatchObject({
+      recordedCents: 0,
+      hiredMachines: 1,
+      hiredWithoutCost: 0,
+      hiredCents: 145_000,
+    });
+    for (const other of listed.filter(({ own }) => !own)) expect(other).toMatchObject(none);
     expect(await read()).toMatchObject({
       invoices: { count: 0, netCents: 0 },
       hired: [{ ...line, days: 10, stillHere: true }],
@@ -170,6 +186,15 @@ describe('GET /projects/{id}/costs', () => {
     // It left the site three days ago: that day counts for where it went.
     await send('PUT', `/tools/${id}`, { ...digger, version: 1, placedOn: day(3) }, 200);
     expect((await read())['hired']).toEqual([{ ...line, days: 6, stillHere: false }]);
+    expect((await inList()).find(({ own }) => own)).toMatchObject({ hiredCents: 87_000 });
+
+    // Without a cost per day the machine is counted, and its cost stays unknown.
+    await send('PUT', `/tools/${id}`, { ...digger, dayCostCents: null, version: 2 }, 200);
+    expect((await inList()).find(({ own }) => own)).toMatchObject({
+      hiredMachines: 1,
+      hiredWithoutCost: 1,
+      hiredCents: 0,
+    });
   });
 
   it('is for administrators only', async () => {

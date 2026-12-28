@@ -3435,7 +3435,7 @@ const HANDED_OVER_HANDLERS = {
     (value) => value,
   ),
   'project.costs.list': siteRead(
-    (c) => listProjectCosts({ costs: new D1ProjectCostStore(c.env.DB) }, c.actor),
+    (c) => listProjectCosts({ ...c.sites, costs: new D1ProjectCostStore(c.env.DB) }, c.actor),
     (value) => value,
   ),
   'project.stop.save': siteMutation((c, b) =>

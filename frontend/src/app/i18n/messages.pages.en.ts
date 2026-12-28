@@ -11858,6 +11858,8 @@ export const pagesEn = {
     'Active projects only. Amounts are without VAT, but approved receipts are with VAT. Flie holds no wage cost, so this is not a profit figure.',
   'costList.quoted': 'Accepted quotations',
   'costList.invoiced': 'Invoiced to the customer, less credit notes',
+  'costList.hired': 'Hired machines so far, not added above',
+  'costList.hiredWithoutCost': 'Hired machines without a cost per day: {count}.',
   'costList.unlinked': 'Supplier invoices linked to no project, so missing here: {count}.',
   'costList.openInvoices': 'Open supplier invoices',
   'costList.download': 'Download as a spreadsheet file (CSV)',

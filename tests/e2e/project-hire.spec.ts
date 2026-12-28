@@ -36,5 +36,11 @@ test('the cost page of a project counts the days of a hired machine', async ({ p
   await expect(page.locator('[data-recorded]')).toContainText('0.00');
   await expectNoAxeViolations(page);
   await card.screenshot({ path: 'test-results/project-hire.png' });
+
+  await page.goto('/project-costs');
+  const row = page.getByRole('region', { name: 'Harbour Lane renovation (demo)' });
+  await expect(row.locator('[data-hired]')).toHaveText('€1,450.00');
+  await expectNoAxeViolations(page);
+  await row.screenshot({ path: 'test-results/project-hire-list.png' });
   expect(problems).toEqual([]);
 });
