@@ -20,6 +20,8 @@ Daily worksite summary of hours, crew, work, weather, quantities/deliveries and 
 
 Built locally on 28 December 2026 ([amendment](../adr/0051-site-diary.md#amendment-material-of-the-day-and-a-day-on-paper-28-december-2026), accepted by the agent; no migration, [EV-08fbedfb-780f-4f95-9f5b-e408c79ff5e1](../evidence/ev-08fbedfb-780f-4f95-9f5b-e408c79ff5e1.md)): the diary lists the material booked that day, and a day can be printed with people and hours per company, without names. Deliveries were added on 23 December 2026.
 
+Built locally on 28 December 2026 as well ([amendment](../adr/0051-site-diary.md#amendment-who-was-planned-and-the-crews-messages-28-december-2026), accepted by the agent; no migration, [EV-419b7718-baa7-4a31-877d-52ae93ff52d9](../evidence/ev-419b7718-baa7-4a31-877d-52ae93ff52d9.md)): the diary says who was planned in the published plan without time recorded, and lists the day's crew messages. Neither is printed.
+
 ## Acceptance evidence
 
 Two sites and multiple employers; inspector export excludes unrelated sensitive records and clearly labels missing or unconfirmed evidence.

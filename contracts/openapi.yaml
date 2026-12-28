@@ -29277,7 +29277,19 @@ components:
         updatedAt: { type: string, format: date-time, description: When Flie received the change. }
     SiteDiaryDay:
       type: object
-      required: [worksiteId, siteLabel, date, entry, sessions, materials, canWrite, temperatureList]
+      required:
+        [
+          worksiteId,
+          siteLabel,
+          date,
+          entry,
+          sessions,
+          materials,
+          planned,
+          messages,
+          canWrite,
+          temperatureList,
+        ]
       properties:
         temperatureList:
           type: boolean
@@ -29315,6 +29327,30 @@ components:
               item: { type: string }
               quantityThousandths: { type: integer, minimum: 1 }
               unit: { $ref: '#/components/schemas/MaterialUnit' }
+        planned:
+          type: [array, 'null']
+          description: Shifts at the site in the last plan published for that day; a draft does not count. Null when no plan for that day is kept.
+          items:
+            type: object
+            required: [workerId, workerName, startsAt, endsAt]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              startsAt: { type: string, example: '07:00' }
+              endsAt: { type: string, example: '15:30' }
+        messages:
+          type: array
+          description: Messages for the site's crew of that day, as written, with how many confirmed and never who.
+          items:
+            type: object
+            required: [kind, text, sentAt, requiresConfirmation, recipients, confirmed]
+            properties:
+              kind: { type: string, enum: [instruction, safety] }
+              text: { type: string }
+              sentAt: { type: string, format: date-time }
+              requiresConfirmation: { type: boolean }
+              recipients: { type: integer, minimum: 0 }
+              confirmed: { type: integer, minimum: 0 }
         canWrite:
           type: boolean
           description: Whether the caller may still write this day's entry (active site, today or the six days before).

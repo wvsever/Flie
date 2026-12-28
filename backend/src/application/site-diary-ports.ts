@@ -1,4 +1,5 @@
 import type { LocalDate } from '../domain/dates';
+import type { MessageKind } from '../domain/crew-messages';
 import type { MaterialUnit } from '../domain/materials';
 import type { DiaryContent } from '../domain/site-diary';
 
@@ -35,6 +36,24 @@ export interface DiaryMaterial {
   readonly unit: MaterialUnit;
 }
 
+/** A shift at the site as it was last published for that day. */
+export interface DiaryPlanned {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly startsAt: string;
+  readonly endsAt: string;
+}
+
+/** A message sent to the site's crew for the day, with how many confirmed it and never who. */
+export interface DiaryMessage {
+  readonly kind: MessageKind;
+  readonly text: string;
+  readonly sentAt: string;
+  readonly requiresConfirmation: boolean;
+  readonly recipients: number;
+  readonly confirmed: number;
+}
+
 /** Persistence for the site diary. Every write is audited in the same batch, never with its text. */
 export interface SiteDiaryStore {
   get(worksiteId: string, date: LocalDate): Promise<DiaryEntry | null>;
@@ -44,6 +63,13 @@ export interface SiteDiaryStore {
   update(entry: DiaryWrite, version: number): Promise<'updated' | 'stale'>;
   /** Material booked at the site from one instant to before another, without what was undone. */
   materials(worksiteId: string, from: string, before: string): Promise<DiaryMaterial[]>;
+  /**
+   * Who the last plan published for that day had at the site; the draft does not count. Null
+   * when no plan for that day is kept.
+   */
+  planned(worksiteId: string, date: LocalDate): Promise<DiaryPlanned[] | null>;
+  /** The messages for the site's crew of that day, in the language they were written in. */
+  messages(worksiteId: string, date: LocalDate): Promise<DiaryMessage[]>;
   /** The listed workers' names and their employers on a day. */
   people(workerIds: readonly string[], date: LocalDate): Promise<DiaryPerson[]>;
 }

@@ -156,6 +156,47 @@ describe('SiteDiary (BC7)', () => {
     expect(root.textContent).toContain('Material could not be read.');
   });
 
+  it('names who was planned without time once, and lists the crew messages', async () => {
+    const shift = { startsAt: '07:00', endsAt: '15:30' };
+    await render({
+      ...DAY,
+      planned: [
+        { ...shift, workerId: 'w1', workerName: 'Robin Worker' },
+        { ...shift, workerId: 'w2', workerName: 'Kim Roofer' },
+        { startsAt: '16:00', endsAt: '17:00', workerId: 'w2', workerName: 'Kim Roofer' },
+      ],
+      messages: [
+        {
+          kind: 'safety',
+          text: 'Scaffold closed',
+          sentAt: '2026-06-01T06:00:00.000Z',
+          requiresConfirmation: true,
+          recipients: 2,
+          confirmed: 1,
+        },
+      ],
+    });
+    const text = root.textContent;
+    expect(text).toContain('Planned here in the published plan: 2.');
+    expect(text).toContain('Planned here, no time recorded here: Kim Roofer.');
+    expect(text).not.toContain('Assigned to the site, no time recorded');
+    expect(text).toContain('Scaffold closed');
+    expect(text).toContain('1 of 2 confirmed');
+    const paper = must(root.querySelector('.print-area')).textContent;
+    expect(paper).not.toContain('Kim Roofer');
+    expect(paper).not.toContain('Scaffold closed');
+  });
+
+  it('says nothing about a plan it does not know, and says when nobody was planned', async () => {
+    await render({ ...DAY, planned: null, messages: [] });
+    expect(root.textContent).not.toContain('published plan');
+    expect(root.textContent).toContain('No message for the crew of this day.');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render({ ...DAY, planned: [] });
+    expect(root.textContent).toContain('Nobody was planned here in the published plan.');
+  });
+
   it('prints the saved day per company, without names', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
     await render({
