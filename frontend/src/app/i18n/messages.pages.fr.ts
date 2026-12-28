@@ -7664,6 +7664,11 @@ export const pagesFr: PageMessages = {
     'Ce document est déjà enregistré : mêmes fournisseur, numéro et date.',
   'listSearch.label': 'Rechercher dans cette liste',
   'listSearch.found': '{shown} sur {total} correspondent.',
+  'customerPayments.searchHint': 'Par numéro, client, numéro de TVA, référence, projet ou montant.',
+  'purchases.searchHint': 'Par fournisseur, chantier, référence, article ou numéro de facture.',
+  'tools.searchHint': 'Par nom, numéro, type, loueur ou lieu.',
+  'workers.searchHint': 'Par nom ou employeur.',
+  'sites.searchHint': 'Par nom, adresse ou projet.',
   'invoices.searchHint': 'Par numéro, client, projet ou montant.',
   'invoices.truncated':
     'Au maximum 1.000 documents figurent ici : les brouillons, puis les plus récents. Les registres contiennent chaque document émis.',

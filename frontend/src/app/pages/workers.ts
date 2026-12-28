@@ -13,6 +13,8 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { EndDate } from '../shared/end-date';
 import { holdFocus } from '../shared/focus';
+import { ListSearch } from '../shared/list-search';
+import { matchesSearch } from '../shared/site-search';
 import { formatCompanyNumber } from './chain';
 import { EraseWorker } from './erase-worker';
 import { WorkerWelcome, welcomeEngagement } from './worker-welcome';
@@ -21,7 +23,7 @@ import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-workers',
-  imports: [EndDate, EraseWorker, RouterLink, WorkerWelcome],
+  imports: [EndDate, EraseWorker, ListSearch, RouterLink, WorkerWelcome],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     /* On a phone a worker's actions no longer fit beside each other: one column of equal
@@ -123,8 +125,16 @@ import { localToday } from '../shared/today';
         <section class="card" aria-labelledby="workers-heading">
           <h2 id="workers-heading">{{ i18n.t('workers.list') }}</h2>
           <p class="small muted">{{ i18n.t('workers.categoryHint') }}</p>
+          <flie-list-search
+            fieldId="workers-search"
+            [hint]="i18n.t('workers.searchHint')"
+            [shown]="shownWorkers().length"
+            [total]="workers().length"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
           <ul class="rows">
-            @for (worker of workers(); track worker.id) {
+            @for (worker of shownWorkers(); track worker.id) {
               <li class="row" [class.row-inactive]="!worker.active">
                 <div class="row-main">
                   <span class="row-title">{{ worker.displayName }}</span>
@@ -322,6 +332,12 @@ export class Workers implements OnInit {
       .filter((worker) => worker.active && !worker.erased)
       .map((worker) => ({ id: worker.id, name: worker.displayName })),
   );
+  protected readonly query = signal('');
+  protected readonly shownWorkers = computed(() =>
+    this.workers().filter((worker) =>
+      matchesSearch(this.query(), [worker.displayName, this.engagementText(worker)]),
+    ),
+  );
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -449,6 +465,7 @@ export class Workers implements OnInit {
         userId: this.userId() === '' ? null : this.userId(),
       });
       this.name.set('');
+      this.query.set('');
       this.userId.set('');
       await this.load();
     });

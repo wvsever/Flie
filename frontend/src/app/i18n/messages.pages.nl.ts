@@ -7594,6 +7594,11 @@ export const pagesNl: PageMessages = {
     'Dit document is al vastgelegd: zelfde leverancier, nummer en datum.',
   'listSearch.label': 'Zoek in deze lijst',
   'listSearch.found': '{shown} van {total} gevonden.',
+  'customerPayments.searchHint': 'Op nummer, klant, btw-nummer, referentie, project of bedrag.',
+  'purchases.searchHint': 'Op leverancier, werf, referentie, artikel of factuurnummer.',
+  'tools.searchHint': 'Op naam, nummer, soort, verhuurder of plaats.',
+  'workers.searchHint': 'Op naam of werkgever.',
+  'sites.searchHint': 'Op naam, adres of project.',
   'invoices.searchHint': 'Op nummer, klant, project of bedrag.',
   'invoices.truncated':
     'Hier staan hoogstens 1.000 documenten: eerst de ontwerpen, dan de nieuwste. De registers bevatten elk uitgereikt stuk.',

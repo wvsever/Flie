@@ -115,6 +115,27 @@ describe('Purchases (BC13)', () => {
     expect(root.textContent).toContain('Approved');
   });
 
+  it('finds an order by its supplier, item or invoice number', async () => {
+    const first = purchaseOrder();
+    const second = purchaseOrder({
+      id: 'o2',
+      supplierName: 'Timber Example (synthetic)',
+      lines: [{ ...must(first.lines[0]), item: 'Oak beam' }],
+    });
+    await render('admin', { orders: [first, second], invoices: [orderInvoice()] });
+    const suppliers = (): string[] =>
+      [...root.querySelectorAll('[aria-labelledby="purchase-orders-heading"] .row-title')].map(
+        (each) => each.textContent.trim(),
+      );
+    expect(suppliers()).toHaveLength(2);
+    type('#purchases-search', 'oak');
+    expect(suppliers()).toEqual(['Timber Example (synthetic)']);
+    type('#purchases-search', 'timber');
+    expect(suppliers()).toEqual(['Timber Example (synthetic)']);
+    type('#purchases-search', 'F-1');
+    expect(suppliers()).toEqual([first.supplierName]);
+  });
+
   it('lets a supervisor ask, but not order, decline or close', async () => {
     await render('supervisor', {
       requests: [purchaseRequest({ mine: true })],

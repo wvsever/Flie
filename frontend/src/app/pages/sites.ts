@@ -13,6 +13,8 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { keepSites, knownSites } from '../offline/known-sites';
 import { Session } from '../session/session.service';
+import { ListSearch } from '../shared/list-search';
+import { matchesSearch } from '../shared/site-search';
 import { ProjectCertificates } from './project-certificates';
 import { ProjectPublicContract } from './project-public-contract';
 import { ProjectChain } from './project-chain';
@@ -23,6 +25,7 @@ import { SitePermitReminder } from './site-permit-reminder';
 @Component({
   selector: 'flie-sites',
   imports: [
+    ListSearch,
     RouterLink,
     ProjectCertificates,
     ProjectChain,
@@ -128,8 +131,16 @@ import { SitePermitReminder } from './site-permit-reminder';
           @if (loaded() && worksites().length === 0 && !admin()) {
             <p class="muted">{{ i18n.t('sites.noneSupervised') }}</p>
           }
+          <flie-list-search
+            fieldId="sites-search"
+            [hint]="i18n.t('sites.searchHint')"
+            [shown]="shownSites().length"
+            [total]="worksites().length"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
           <ul class="rows">
-            @for (site of worksites(); track site.id) {
+            @for (site of shownSites(); track site.id) {
               <li class="row" [class.row-inactive]="site.state === 'archived'">
                 <div class="row-main">
                   <a class="row-title" [routerLink]="['/sites', site.id]">{{ site.label }}</a>
@@ -270,6 +281,12 @@ export class Sites implements OnInit {
   protected readonly admin = computed(() => this.session.isAdmin());
   protected readonly worksites = signal<Worksite[]>([]);
   protected readonly projects = signal<Project[]>([]);
+  protected readonly query = signal('');
+  protected readonly shownSites = computed(() =>
+    this.worksites().filter((site) =>
+      matchesSearch(this.query(), [site.label, site.address, this.projectLabel(site)]),
+    ),
+  );
   protected readonly activeProjects = computed(() =>
     this.projects().filter((project) => project.state === 'active'),
   );
@@ -349,6 +366,7 @@ export class Sites implements OnInit {
         projectId: this.siteProject() === '' ? null : this.siteProject(),
       });
       this.siteLabel.set('');
+      this.query.set('');
       this.siteAddress.set('');
       await this.load();
     });

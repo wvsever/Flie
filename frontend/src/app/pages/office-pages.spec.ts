@@ -358,6 +358,21 @@ describe('office pages', () => {
     });
   });
 
+  it('finds a tool by its number or its place', async () => {
+    const page = await render(Tools, {
+      ...LOOKUPS,
+      '/tools': list(DIGGER, { ...DIGGER, id: 't2', name: 'Laser', identifier: 'SYNTH-4' }),
+    });
+    const found = (query: string): number => {
+      page.type('tools-search', query);
+      page.fixture.detectChanges();
+      return page.root.querySelectorAll('[aria-labelledby="tool-list"] li.row').length;
+    };
+    expect(found('synth-4')).toBe(1);
+    expect(found('harbour')).toBe(2);
+    expect(found('nowhere')).toBe(0);
+  });
+
   it('shows where a tool was, only once it is opened', async () => {
     const page = await render(Tools, {
       ...LOOKUPS,
