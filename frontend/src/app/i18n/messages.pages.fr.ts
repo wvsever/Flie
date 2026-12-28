@@ -6149,6 +6149,13 @@ export const pagesFr: PageMessages = {
   'purchases.copy': 'Copier en texte',
   'purchases.copied': 'La commande est copiée, sans les prix. Collez-la dans votre message.',
   'purchases.copyFailed': 'Votre navigateur n’a pas autorisé la copie.',
+  'purchases.mail': 'E-mail au fournisseur',
+  'purchases.mailSubject': 'Commande du {date}',
+  'purchases.mailOpening': 'Bonjour,\n\nMerci de livrer la commande suivante.',
+  'purchases.mailConfirm': 'Merci de confirmer la commande et le jour de livraison.',
+  'purchases.mailClosing': 'Cordialement,',
+  'purchases.mailOff':
+    'Pour envoyer une commande d’ici, un administrateur active d’abord « Lettres par e-mail » dans les choix de l’entreprise.',
   'purchases.textReference': 'Commande {reference}',
   'purchases.textSite': 'À livrer à : {site}',
   'purchases.textExpected': 'Attendu le {date}',
@@ -13629,6 +13636,8 @@ export const pagesFr: PageMessages = {
   'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
   'letterMail.error.not-renewing':
     'Ce contrat n’est plus reconduit tacitement, ou le dernier jour pour s’y opposer est passé.',
+  'letterMail.none': 'Aucun e-mail n’a été envoyé.',
+  'letterMail.error.order-closed': 'Cette commande est clôturée ou annulée : aucun e-mail ne part.',
   'letterMail.error.no-claim':
     'Vous ne pouvez pas encore demander d’intérêts ni de frais pour cette facture. Vérifiez le type de client et le premier rappel.',
   'letterMail.error.disputed': 'Le client conteste cette facture : aucune lettre ne part.',
@@ -13670,7 +13679,7 @@ export const pagesFr: PageMessages = {
   'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
   'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
   'choices.letterMails.what':
-    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, la question sur un devis, le rappel qu’un contrat d’entretien sera reconduit et une commande à un fournisseur. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
   'choices.letterMails.law':
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',

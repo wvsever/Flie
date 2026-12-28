@@ -232,3 +232,4 @@
 | [EV-25b5be69-cb15-430a-9ddc-bacf838d03ee](evidence/ev-25b5be69-cb15-430a-9ddc-bacf838d03ee.md#ev-25b5be69-cb15-430a-9ddc-bacf838d03ee) | Half a day of catch-up rest (BC22) |
 | [EV-386d30af-464c-4d05-8cfa-b6baa6b74ca3](evidence/ev-386d30af-464c-4d05-8cfa-b6baa6b74ca3.md#ev-386d30af-464c-4d05-8cfa-b6baa6b74ca3) | Own share in a temporary partnership (BC31) |
 | [EV-45c15f5c-bbf9-4da5-884c-5fc661abdd62](evidence/ev-45c15f5c-bbf9-4da5-884c-5fc661abdd62.md#ev-45c15f5c-bbf9-4da5-884c-5fc661abdd62) | What a recognition class asks (BC31) |
+| [EV-370331f4-8de0-4d9d-a51c-4a99e5eee754](evidence/ev-370331f4-8de0-4d9d-a51c-4a99e5eee754.md#ev-370331f4-8de0-4d9d-a51c-4a99e5eee754) | An order e-mailed to the supplier (BC13) |

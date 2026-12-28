@@ -30,7 +30,7 @@ Two questions decide whether the agent may accept this ADR:
 
 ## Deferred
 
-- Sending an order to a supplier, prices with VAT, partial prices per delivery, and booking a delivery as material used on a work order.
+- Sending an order to a supplier (by e-mail since 28 December 2026: [ADR 0190](0190-letters-by-email.md)), prices with VAT, partial prices per delivery, and booking a delivery as material used on a work order.
 
 ## Amendment: the supplier's invoice (23 December 2026)
 

@@ -19,6 +19,7 @@ const COLUMN = {
   'contract-renewal': 'contract_id',
   'late-claim': 'invoice_id',
   'access-notice': 'notice_id',
+  'purchase-order': 'order_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -27,6 +28,8 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM worksites s WHERE s.id = ?`,
   'access-notice': `SELECT s.state <> 'active' AS closed, ${NO_INVOICE}
     FROM site_access_notices n JOIN worksites s ON s.id = n.worksite_id WHERE n.id = ?`,
+  'purchase-order': `SELECT o.state <> 'ordered' AS closed, ${NO_INVOICE}
+    FROM purchase_orders o WHERE o.id = ?`,
   'after-sales': `SELECT 0 AS closed, ${NO_INVOICE} FROM after_sales_files f WHERE f.id = ?`,
   'payment-reminder': `SELECT 0 AS closed,
       EXISTS (SELECT 1 FROM invoice_collections c
@@ -72,6 +75,7 @@ interface Row {
   revision_id: string | null;
   contract_id: string | null;
   notice_id: string | null;
+  order_id: string | null;
   recipient: string;
   copy_to: string | null;
   subject: string;
@@ -133,6 +137,21 @@ export class D1LetterMailStore implements LetterMailStore {
         .prepare(
           `SELECT recipient FROM letter_mails WHERE contract_id = ? AND state = 'sent'
            ORDER BY created_at DESC LIMIT 1`,
+        )
+        .bind(subjectId)
+        .first<{ recipient: string }>();
+      return last?.recipient ?? null;
+    }
+    // The last address an order to the same supplier went to: by company number, or else by name.
+    if (kind === 'purchase-order') {
+      const last = await this.db
+        .prepare(
+          `SELECT m.recipient FROM purchase_orders o
+             JOIN purchase_orders p ON CASE WHEN o.supplier_number IS NULL
+               THEN p.supplier_number IS NULL AND lower(trim(p.supplier_name)) = lower(trim(o.supplier_name))
+               ELSE p.supplier_number = o.supplier_number END
+             JOIN letter_mails m ON m.order_id = p.id AND m.state = 'sent'
+           WHERE o.id = ? ORDER BY m.created_at DESC LIMIT 1`,
         )
         .bind(subjectId)
         .first<{ recipient: string }>();
