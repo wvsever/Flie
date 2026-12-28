@@ -1459,6 +1459,8 @@ async function schoolOrder(): Promise<void> {
     version: 0,
     authority: text.town,
     buyer: 'authority',
+    // Carried out with a second contractor, so only this share counts as works in progress (BC31).
+    ownShareBasisPoints: 6_000,
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,

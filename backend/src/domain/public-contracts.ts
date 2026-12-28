@@ -57,6 +57,8 @@ export interface PublicContractFields {
   /** The recognition category or subcategory the contract documents name (BC31). */
   readonly category: string | null;
   readonly buyer: Buyer;
+  /** The company's share of the contract value in a temporary partnership; null without one (BC31). */
+  readonly ownShareBasisPoints: number | null;
 }
 export interface PublicContract extends PublicContractFields {
   readonly projectId: string;
@@ -132,6 +134,9 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
   if (category !== null && !isRecognitionCategory(category)) return bad('category', 'unknown');
   const buyer = body['buyer'] ?? 'unknown';
   if (!isBuyer(buyer)) return bad('buyer', 'unknown');
+  const ownShareBasisPoints = body['ownShareBasisPoints'] ?? null;
+  if (ownShareBasisPoints !== null && !whole(ownShareBasisPoints, 1, 10_000))
+    return bad('ownShareBasisPoints', 'range');
   const verificationDays = body['verificationDays'] ?? null;
   if (verificationDays !== null && !whole(verificationDays, 1, 30))
     return bad('verificationDays', 'range');
@@ -160,6 +165,7 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
       estimatedValueCents,
       category,
       buyer,
+      ownShareBasisPoints,
       verificationDays,
       ...read.days,
     },

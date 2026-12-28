@@ -1,4 +1,8 @@
-import type { PartyRecognition, RecognitionStore } from '../../application/recognitions';
+import type {
+  PartnershipShare,
+  PartyRecognition,
+  RecognitionStore,
+} from '../../application/recognitions';
 import type { CompanyRecognition } from '../../domain/recognitions';
 
 interface Row {
@@ -121,5 +125,15 @@ export class D1RecognitionStore implements RecognitionStore {
       validFrom: r.valid_from,
       validUntil: r.valid_until,
     }));
+  }
+
+  async shares(): Promise<PartnershipShare[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT project_id AS projectId, own_share_basis_points AS basisPoints
+         FROM public_contracts WHERE own_share_basis_points IS NOT NULL ORDER BY project_id`,
+      )
+      .all<PartnershipShare>();
+    return rows.results;
   }
 }

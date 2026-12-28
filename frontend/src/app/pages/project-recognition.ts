@@ -24,6 +24,7 @@ import {
   simultaneousWorks,
   subcontractors,
   type CompanyRecognition,
+  type PartnershipShare,
   type PartyRecognition,
   type SubcontractorLine,
 } from './recognition-rules';
@@ -96,6 +97,9 @@ import {
             {{ i18n.t('publicChain.together', together.values) }}
             @if (together.withoutValue > 0) {
               {{ i18n.t('publicChain.together.withoutValue', { count: together.withoutValue }) }}
+            }
+            @if (together.shared > 0) {
+              {{ i18n.t('publicChain.together.shared', { count: together.shared }) }}
             }
             @if (together.over) {
               <strong>{{ i18n.t('publicChain.together.over') }}</strong>
@@ -203,6 +207,7 @@ export class ProjectRecognition {
   private readonly parties = signal<readonly ChainParty[]>([]);
   private readonly recorded = signal<readonly PartyRecognition[]>([]);
   private readonly projects = signal<readonly Project[]>([]);
+  private readonly shares = signal<readonly PartnershipShare[]>([]);
   protected readonly lines = computed(() => subcontractors(this.parties()));
 
   constructor() {
@@ -226,12 +231,13 @@ export class ProjectRecognition {
     const advice = this.advice();
     if (advice.kind !== 'covered' && advice.kind !== 'not-covered') return null;
     const { held } = advice;
-    const works = held === null ? null : simultaneousWorks(held, this.projects());
+    const works = held === null ? null : simultaneousWorks(held, this.projects(), this.shares());
     if (held === null || works === null) return null;
     const locale = this.i18n.locale();
     return {
       over: works.over,
       withoutValue: works.withoutValue,
+      shared: works.shared,
       values: {
         held,
         max: formatEuro(works.maxCents, locale),
@@ -333,13 +339,16 @@ export class ProjectRecognition {
       const [own, chain, recorded, all] = await Promise.all([
         this.api.get<{ recognitions: CompanyRecognition[] }>('/company-recognitions'),
         this.api.get<{ parties: ChainParty[] }>(`/projects/${projectId}/chain`),
-        this.api.get<{ recognitions: PartyRecognition[] }>(`/projects/${projectId}/recognitions`),
+        this.api.get<{ recognitions: PartyRecognition[]; shares: PartnershipShare[] }>(
+          `/projects/${projectId}/recognitions`,
+        ),
         this.api.get<{ projects: Project[] }>('/projects'),
       ]);
       this.today.set(localToday(this.company.timeZone()));
       this.own.set(own.recognitions);
       this.parties.set(chain.parties);
       this.recorded.set(recorded.recognitions);
+      this.shares.set(recorded.shares);
       this.projects.set(all.projects);
       this.loaded.set(true);
     } catch (error: unknown) {

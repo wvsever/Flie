@@ -1700,8 +1700,19 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [recognitions]
+                required: [recognitions, shares]
                 properties:
+                  shares:
+                    type: array
+                    description: >-
+                      The company's own share of every contract it carries out in a temporary
+                      partnership, for the limit on works at the same time.
+                    items:
+                      type: object
+                      required: [projectId, basisPoints]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        basisPoints: { type: integer, minimum: 1, maximum: 10000 }
                   recognitions:
                     type: array
                     items:
@@ -27059,6 +27070,12 @@ components:
           description: >-
             A separate checking period before the 60 days of payment, only with processingDays 60 (health care).
         buyer: { $ref: '#/components/schemas/PublicBuyer' }
+        ownShareBasisPoints:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 10000
+          description: >-
+            The company's share of the contract value in a temporary partnership (BC31); null without one.
     PublicBuyer:
       type: string
       enum: [unknown, authority, undertaking, exempt]
@@ -27081,6 +27098,7 @@ components:
               provisionalOn,
               finalOn,
               buyer,
+              ownShareBasisPoints,
             ]
           properties:
             projectId: { type: string, format: uuid }

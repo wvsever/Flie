@@ -24,6 +24,7 @@ const terms = (over: Record<string, unknown> = {}) => ({
   guaranteePostedOn: null,
   verificationDays: null,
   buyer: 'authority',
+  ownShareBasisPoints: null,
   ...over,
 });
 const facts = (over: Record<string, unknown> = {}) => ({
@@ -227,6 +228,8 @@ describe('public contracts', () => {
       [{ concludedOn: '2026-02-30' }, 'concludedOn', 'date'],
       [{ guaranteePostedOn: 'soon' }, 'guaranteePostedOn', 'date'],
       [{ buyer: 'someone' }, 'buyer', 'unknown'],
+      [{ ownShareBasisPoints: 0 }, 'ownShareBasisPoints', 'range'],
+      [{ ownShareBasisPoints: 10_001 }, 'ownShareBasisPoints', 'range'],
       [{ verificationDays: 30 }, 'verificationDays', 'needs-60'],
       [{ processingDays: 60, verificationDays: 31 }, 'verificationDays', 'range'],
       [{ provisionalOn: '2026-09-02', finalOn: '2026-09-01' }, 'finalOn', 'order'],
@@ -246,6 +249,24 @@ describe('public contracts', () => {
         field,
         reason,
       ]);
+  });
+
+  it('keeps the own share in a temporary partnership for the limit on works at the same time', async () => {
+    const shares = async (): Promise<unknown> =>
+      (
+        await json<{ shares: unknown }>(
+          await call(`/api/v1/projects/${PROJECT}/recognitions`, { cookie: admin }),
+        )
+      ).shares;
+    await put(PATH, terms());
+    expect(await shares()).toEqual([]);
+    await put(PATH, terms({ version: 1, ownShareBasisPoints: 4_000 }));
+    expect((await read()).contract).toMatchObject({ ownShareBasisPoints: 4_000 });
+    expect(await shares()).toEqual([{ projectId: PROJECT, basisPoints: 4_000 }]);
+    const cookie = await signIn(DEMO.supervisor);
+    expect((await call(`/api/v1/projects/${PROJECT}/recognitions`, { cookie })).status).toBe(403);
+    await put(PATH, terms({ version: 2 }));
+    expect(await shares()).toEqual([]);
   });
 
   it('is for administrators only, on a project that exists', async () => {

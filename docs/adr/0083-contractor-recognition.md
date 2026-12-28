@@ -76,3 +76,17 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 Still not built: equivalence without a recognition, and the share in a partnership.
 
 Evidence: [EV-391eb0a4-b869-494c-a176-6a4222491fc6](../evidence/ev-391eb0a4-b869-494c-a176-6a4222491fc6.md).
+
+## Amendment, 28 December 2026: the company's own share
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Migration 0300.
+
+- **One more fact on the public contract:** the company's share in a temporary partnership, as a percentage of the project's recorded contract value. It is optional; without it the whole value counts, as before.
+- **Works at the same time** count only that share (royal decree of 26 September 1991, art. 3, § 3), and the page says for how many projects it did so. The class needed and the guarantee still follow the whole contract.
+- **Only on a project marked public.** The decree also counts private works; a private partnership's share cannot be recorded, so its whole value counts and the sum can be too high.
+- **The partners are not recorded**, only the share. Administrators alone read it; a supervisor's site page does not receive it.
+- The office must record the partnership's whole contract value on the project. If it recorded only its own part, it leaves the share empty.
+
+Still not built: equivalence without a recognition.
+
+Evidence: [EV-386d30af-464c-4d05-8cfa-b6baa6b74ca3](../evidence/ev-386d30af-464c-4d05-8cfa-b6baa6b74ca3.md).

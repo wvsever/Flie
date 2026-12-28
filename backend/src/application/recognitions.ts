@@ -19,6 +19,11 @@ export interface PartyRecognition {
   readonly validUntil: string | null;
 }
 
+export interface PartnershipShare {
+  readonly projectId: string;
+  readonly basisPoints: number;
+}
+
 export interface RecognitionStore {
   /** By category. */
   list(): Promise<CompanyRecognition[]>;
@@ -33,6 +38,8 @@ export interface RecognitionStore {
   remove(id: string, actorId: string, at: string): Promise<boolean>;
   /** The documents not withdrawn, matched on the company number both records keep. */
   ofChain(projectId: string): Promise<PartyRecognition[]>;
+  /** The company's own share of each contract it carries out in a temporary partnership. */
+  shares(): Promise<PartnershipShare[]>;
 }
 
 export interface RecognitionDeps {
@@ -104,10 +111,14 @@ export async function listChainRecognitions(
   deps: RecognitionDeps,
   actor: Actor | null,
   projectId: string,
-): Promise<Result<{ recognitions: PartyRecognition[] }>> {
+): Promise<Result<{ recognitions: PartyRecognition[]; shares: PartnershipShare[] }>> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   if (!UUID.test(projectId) || (await deps.store.getProject(projectId)) === null)
     return fail({ kind: 'not-found' });
-  return ok({ recognitions: await deps.recognitions.ofChain(projectId) });
+  const [found, shares] = await Promise.all([
+    deps.recognitions.ofChain(projectId),
+    deps.recognitions.shares(),
+  ]);
+  return ok({ recognitions: found, shares });
 }
