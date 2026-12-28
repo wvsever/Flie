@@ -32,7 +32,7 @@ import type { PhotoStore } from './photo-ports';
 import type { ObjectStore, StoredObject } from './ports';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
-import type { Snag, SnagChange, SnagParty, SnagPhoto, SnagStore } from './snag-ports';
+import type { OpenSnag, Snag, SnagChange, SnagParty, SnagPhoto, SnagStore } from './snag-ports';
 
 export interface SnagDeps extends SiteDeps {
   readonly snags: SnagStore;
@@ -136,6 +136,25 @@ export async function listProjectSnags(
   const project = UUID.test(projectId) ? await deps.store.getProject(projectId) : null;
   if (project === null) return fail({ kind: 'not-found' });
   return ok(await deps.snags.listForProject(projectId));
+}
+
+/** Rows the list of all sites holds; beyond them it says that there are more. */
+export const OPEN_SNAGS_MAX = 1000;
+
+/** What is still to be fixed or accepted: everywhere for an administrator, else on the sites led today. */
+export async function listOpenSnags(
+  deps: SnagDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly snags: readonly OpenSnag[]; readonly more: boolean }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const all = hasPermission(actor.role, 'sites:manage');
+  if (!all && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'not-found' });
+  const sites = all
+    ? null
+    : await deps.store.worksiteIdsForUser(actor.userId, await today(deps), 'supervisor');
+  const found = await deps.snags.listUnaccepted(sites, OPEN_SNAGS_MAX + 1);
+  return ok({ snags: found.slice(0, OPEN_SNAGS_MAX), more: found.length > OPEN_SNAGS_MAX });
 }
 
 async function readParty(deps: SnagDeps, value: unknown): Promise<Result<string | null>> {

@@ -4749,6 +4749,18 @@ export const pagesFr: PageMessages = {
   'snags.error.invalid-transition': 'Cette réserve n’est plus dans cet état.',
   'snags.printFor': 'Imprimer pour',
   'snags.printAll': 'Toutes les entreprises',
+  'openSnags.title': 'Réserves ouvertes sur tous les chantiers',
+  'openSnags.hint':
+    'Ce qui reste à lever ou à accepter sur les chantiers actifs que vous pouvez voir. Ouvrez une réserve pour la modifier sur son chantier.',
+  'openSnags.more':
+    'Cette liste s’arrête à {count} réserves. Il y en a d’autres sur les chantiers mêmes.',
+  'openSnags.searchHint': 'Cherchez par chantier, endroit, description ou entreprise.',
+  'openSnags.none': 'Aucune réserve n’est ouverte sur un chantier actif.',
+  'openSnags.noMatch': 'Aucune réserve ne correspond à ce choix.',
+  'openSnags.part.all': 'Ouvertes et levées',
+  'openSnags.part.open': 'À lever',
+  'openSnags.part.late': 'En retard',
+  'openSnags.part.fixed': 'Levées, à accepter',
   'snags.printOrMailFor': 'Imprimer ou envoyer pour',
   'snags.mail': 'E-mail à {company}',
   'snags.mailSubject': 'Points à corriger : {site}',

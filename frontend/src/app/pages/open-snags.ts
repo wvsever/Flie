@@ -1,0 +1,191 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import { ListSearch } from '../shared/list-search';
+import { PageRun, RunMessage } from '../shared/page-run';
+import { matchesSearch } from '../shared/site-search';
+import { bySite, forCompany, isLate, responsibleCompanies, type Snag } from '../shared/snags';
+import { localToday } from '../shared/today';
+
+type OpenSnag = Pick<
+  Snag,
+  | 'id'
+  | 'worksiteId'
+  | 'siteLabel'
+  | 'location'
+  | 'description'
+  | 'responsibleEmployerId'
+  | 'responsibleName'
+  | 'fixBy'
+  | 'state'
+>;
+
+/** `GET /open-snags`. */
+export interface OpenSnags {
+  readonly snags: readonly OpenSnag[];
+  /** There are more than the list holds. */
+  readonly more: boolean;
+}
+
+/** What the page shows: everything, what still has to be fixed, what is late or what to accept. */
+const PARTS = ['all', 'open', 'late', 'fixed'] as const;
+type Part = (typeof PARTS)[number];
+/** The company filter's value for a snag that names nobody. */
+const NOBODY = 'nobody';
+
+/**
+ * What is still to be fixed or accepted on every active site (BC19, ADR 0040), for administrators
+ * and for supervisors on the sites they lead today. One company's snags on all sites stand
+ * together, for a call or a visit. Changes are made on the site's own list.
+ */
+@Component({
+  selector: 'flie-open-snags',
+  imports: [RouterLink, RunMessage, ListSearch],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <p>
+        <a routerLink="/sites">{{ i18n.t('costs.back') }}</a>
+      </p>
+      <h1>{{ i18n.t('openSnags.title') }}</h1>
+      <p class="small muted">{{ i18n.t('openSnags.hint') }}</p>
+      <flie-run-message [run]="run" />
+      @if (page(); as page) {
+        @if (page.more) {
+          <p class="notice small" role="note">
+            {{ i18n.t('openSnags.more', { count: page.snags.length }) }}
+          </p>
+        }
+        @if (page.snags.length > 0) {
+          <div class="form-row">
+            <div class="field">
+              <label class="field-label" for="open-snags-company">{{
+                i18n.t('snags.responsible')
+              }}</label>
+              <select id="open-snags-company" (change)="company.set($any($event.target).value)">
+                <option value="" [selected]="company() === ''">
+                  {{ i18n.t('snags.printAll') }}
+                </option>
+                @for (party of companies(); track party.id) {
+                  <option [value]="party.id" [selected]="company() === party.id">
+                    {{ party.name }}
+                  </option>
+                }
+                <option [value]="nobody" [selected]="company() === nobody">
+                  {{ i18n.t('snags.nobody') }}
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="open-snags-part">{{ i18n.t('snags.state') }}</label>
+              <select id="open-snags-part" (change)="part.set($any($event.target).value)">
+                @for (option of parts; track option) {
+                  <option [value]="option" [selected]="part() === option">
+                    {{ i18n.t(partKey(option)) }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <flie-list-search
+            fieldId="open-snags-search"
+            [hint]="i18n.t('openSnags.searchHint')"
+            [shown]="rows().length"
+            [total]="chosen().length"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
+        }
+        @for (group of groups(); track group.snags[0]?.worksiteId) {
+          <section class="card" [attr.aria-label]="group.siteLabel" data-site>
+            <h2>
+              <a [routerLink]="['/sites', group.snags[0]?.worksiteId]">{{ group.siteLabel }}</a>
+            </h2>
+            <ul class="rows">
+              @for (snag of group.snags; track snag.id) {
+                <li class="row" data-snag>
+                  <div class="row-main">
+                    <a [routerLink]="['/sites', snag.worksiteId]" [fragment]="'snag-' + snag.id">{{
+                      snag.location
+                    }}</a>
+                    <span>{{ snag.description }}</span>
+                    <span class="row-meta">
+                      {{ snag.responsibleName ?? i18n.t('snags.nobody') }} ·
+                      {{ i18n.t(partKey(snag.state === 'open' ? 'open' : 'fixed')) }}
+                      @if (snag.state === 'open' && snag.fixBy && !late(snag)) {
+                        ·
+                        {{ i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) }) }}
+                      }
+                    </span>
+                    @if (late(snag)) {
+                      <span class="small notice-error" data-late>{{
+                        i18n.t('snags.late', { date: i18n.formatLocalDate(snag.fixBy ?? '') })
+                      }}</span>
+                    }
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        } @empty {
+          <p>{{ i18n.t(page.snags.length === 0 ? 'openSnags.none' : 'openSnags.noMatch') }}</p>
+        }
+      }
+    </div>
+  `,
+})
+export default class OpenSnagsPage {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly profile = inject(CompanyProfile);
+  protected readonly run = new PageRun(this.i18n, () => this.load());
+  protected readonly page = signal<OpenSnags | null>(null);
+  protected readonly parts = PARTS;
+  protected readonly nobody = NOBODY;
+  protected readonly company = signal('');
+  protected readonly part = signal<Part>('all');
+  protected readonly query = signal('');
+  protected readonly companies = computed(() => responsibleCompanies(this.page()?.snags ?? []));
+  /** What the two choices leave, before the search. */
+  protected readonly chosen = computed(() => {
+    const all = this.page()?.snags ?? [];
+    const company = this.company();
+    const part = this.part();
+    const whose =
+      company === NOBODY
+        ? all.filter((snag) => snag.responsibleEmployerId === null)
+        : forCompany(all, company);
+    return whose.filter(
+      (snag) => part === 'all' || (part === 'late' ? this.late(snag) : snag.state === part),
+    );
+  });
+  protected readonly rows = computed(() =>
+    this.chosen().filter((snag) =>
+      matchesSearch(this.query(), [
+        snag.siteLabel,
+        snag.location,
+        snag.description,
+        snag.responsibleName,
+      ]),
+    ),
+  );
+  protected readonly groups = computed(() => bySite(this.rows()));
+
+  constructor() {
+    void this.run.do(() => Promise.resolve());
+  }
+
+  protected late(snag: OpenSnag): boolean {
+    return isLate(snag, localToday(this.profile.timeZone()));
+  }
+
+  protected partKey(part: Part): `openSnags.part.${Part}` {
+    return `openSnags.part.${part}`;
+  }
+
+  private async load(): Promise<void> {
+    this.page.set(await this.api.get<OpenSnags>('/open-snags'));
+  }
+}

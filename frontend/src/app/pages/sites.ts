@@ -35,6 +35,12 @@ import { SitePermitReminder } from './site-permit-reminder';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    /* Links that wrap on a phone stay large enough to touch apart. */
+    .page-header a {
+      display: inline-block;
+      min-height: 1.75rem;
+      margin-inline-end: 0.75rem;
+    }
     /* A project's links sit under each other, so each is a full touch target. */
     .row-main > a.small {
       padding: 0.375rem 0;
@@ -47,6 +53,7 @@ import { SitePermitReminder } from './site-permit-reminder';
         @if (!admin()) {
           <p class="muted">{{ i18n.t('sites.supervisedOnly') }}</p>
         }
+        <a routerLink="/open-snags">{{ i18n.t('openSnags.title') }}</a>
         @if (choices().maintenanceRegister) {
           <a routerLink="/maintenance">{{ i18n.t('maintenance.title') }}</a>
         }
