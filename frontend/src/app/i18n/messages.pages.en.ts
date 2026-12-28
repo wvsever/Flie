@@ -4613,6 +4613,16 @@ export const pagesEn = {
   'snags.error.invalid-transition': 'This snag is no longer in that state.',
   'snags.printFor': 'Print for',
   'snags.printAll': 'All companies',
+  'snags.printOrMailFor': 'Print or e-mail for',
+  'snags.mail': 'E-mail to {company}',
+  'snags.mailSubject': 'Snags to fix: {site}',
+  'snags.mailOpening':
+    'Hello,\n\nThese points on the site {site} are still to be fixed by {company}.',
+  'snags.mailMore': 'And {count} more that did not fit in this e-mail.',
+  'snags.mailConfirm': 'Please let us know when a point is fixed.',
+  'snags.mailClosing': 'Kind regards,',
+  'snags.mailOff':
+    'To e-mail this list from here, an administrator first switches on “Letters by e-mail” under Company choices.',
   // Read-only snag links per subcontractor (BC19 second slice, ADR 0040 amendment).
   'snagLinks.title': 'Links for subcontractors',
   'snagLinks.intro':
@@ -13345,6 +13355,8 @@ export const pagesEn = {
     'This contract no longer renews by itself, or the last day to object has passed.',
   'letterMail.none': 'No e-mail was sent.',
   'letterMail.error.order-closed': 'This order is closed or cancelled, so no e-mail goes out.',
+  'letterMail.error.no-snags':
+    'The site is archived or this company has nothing left to fix here, so no e-mail goes out.',
   'letterMail.error.no-claim':
     'Interest and costs cannot be asked for this invoice yet. Check the kind of customer and the first reminder.',
   'letterMail.error.disputed': 'The customer disputes this invoice, so no letter goes out.',
@@ -13384,7 +13396,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation, the reminder that a maintenance contract renews and an order to a supplier. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation, the reminder that a maintenance contract renews, an order to a supplier and a subcontractor’s snags on a site. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',

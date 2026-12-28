@@ -2,7 +2,8 @@
  * Letters an administrator e-mails from Flie through the installation's mail provider (ADR 0190):
  * the invitation to look at the street and the notice of access for the client to sign (BC54), the papers about a complaint (BC64), the reminder
  * of an invoice and the letter with interest and costs (BC66), the question about a quotation (BC69)
- * the reminder that a maintenance contract renews (BC76) and an order to a supplier (BC13). Anyone else gets 404. Nothing goes out by itself: a person presses send
+ * the reminder that a maintenance contract renews (BC76), an order to a supplier (BC13) and a
+ * subcontractor's snags on a site (BC19). Anyone else gets 404. Nothing goes out by itself: a person presses send
  * for one letter to one address, with one more address in copy at most. It works only while the
  * company choice `letterMails` is on and a provider is configured. A letter is written down before
  * the provider is called; without an answer nobody claims that it was sent.
@@ -30,6 +31,8 @@ export interface LetterMail extends LetterFields {
   readonly kind: LetterKind;
   /** The site, complaint, invoice, quotation version, maintenance contract, notice or order it is about. */
   readonly subjectId: string;
+  /** The company a snag list goes to; null for every other kind. */
+  readonly companyId: string | null;
   readonly provider: string;
   readonly state: LetterState;
   readonly failure: MailFailure | null;
@@ -42,7 +45,7 @@ export interface StoredLetterMail extends LetterMail {
 
 /** What decides whether a letter about a record may go now. */
 export interface LetterFacts {
-  /** The site is archived, the order is closed or cancelled, the quotation no longer waits, the contract will not renew, or the law
+  /** The site is archived, the order is closed or cancelled, the quotation no longer waits, the company has nothing left to fix, the contract will not renew, or the law
    * lets the company ask no interest or costs yet. */
   readonly closed: boolean;
   /** For an invoice only. */
@@ -51,13 +54,20 @@ export interface LetterFacts {
   readonly entries: number;
 }
 
+/** The record a letter is about; a snag list also needs the company that has to fix the snags. */
+export interface LetterSubject {
+  readonly kind: LetterKind;
+  readonly subjectId: string;
+  readonly companyId: string | null;
+}
+
 export interface LetterMailStore {
   /** Null when there is no such record. `on` is the company's day. */
-  facts(kind: LetterKind, subjectId: string, on: LocalDate): Promise<LetterFacts | null>;
+  facts(about: LetterSubject, on: LocalDate): Promise<LetterFacts | null>;
   /** The address to propose; null when none is certain. `on` is the company's day. */
-  suggested(kind: LetterKind, subjectId: string, on: LocalDate): Promise<string | null>;
+  suggested(about: LetterSubject, on: LocalDate): Promise<string | null>;
   /** Newest first. */
-  list(kind: LetterKind, subjectId: string): Promise<LetterMail[]>;
+  list(about: LetterSubject): Promise<LetterMail[]>;
   get(id: string): Promise<StoredLetterMail | null>;
   countSince(at: string): Promise<number>;
   /** Writes an unconfirmed letter and its audit event; false when the id is taken. */
@@ -80,6 +90,7 @@ const CLOSED: Readonly<Record<LetterKind, string>> = {
   'late-claim': 'no-claim',
   'access-notice': 'site-archived',
   'purchase-order': 'order-closed',
+  'snag-list': 'no-snags',
 };
 
 export interface LetterMailDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -100,6 +111,22 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const DAY_MS = 86_400_000;
 const nowOf = (deps: SiteDeps): string => new Date(deps.clock.now()).toISOString();
 
+/** The record a request names, or why it names none. */
+function readSubject(
+  kind: LetterKind,
+  subjectId: unknown,
+  companyId: unknown,
+): Result<LetterSubject> {
+  if (typeof subjectId !== 'string' || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
+  if (kind === 'snag-list')
+    return typeof companyId === 'string' && UUID.test(companyId)
+      ? ok({ kind, subjectId, companyId })
+      : fail({ kind: 'not-found' });
+  return companyId === undefined || companyId === null
+    ? ok({ kind, subjectId, companyId: null })
+    : fail({ kind: 'invalid', field: 'companyId', reason: 'unknown' });
+}
+
 function administrator(actor: Actor | null): Result<Actor> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   return hasPermission(actor.role, 'invoices:manage') ? ok(actor) : fail({ kind: 'not-found' });
@@ -109,6 +136,7 @@ const shown = (value: LetterMail): LetterMail => ({
   id: value.id,
   kind: value.kind,
   subjectId: value.subjectId,
+  companyId: value.companyId,
   recipient: value.recipient,
   copyTo: value.copyTo,
   subject: value.subject,
@@ -126,30 +154,29 @@ export async function listLetterMails(
   actor: Actor | null,
   rawKind: string | null,
   subjectId: string | null,
+  companyId: string | null,
 ): Promise<Result<LetterMails>> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const kind = readLetterKind(rawKind);
   if (kind === null) return fail({ kind: 'invalid', field: 'kind', reason: 'unknown' });
-  if (subjectId === null || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
+  const about = readSubject(kind, subjectId, companyId);
+  if (!about.ok) return about;
   if (!(await currentChoices(deps.choices)).letterMails)
     return ok({ enabled: false, from: null, suggested: null, mails: [] });
   const on = await today(deps);
-  if ((await deps.letters.facts(kind, subjectId, on)) === null) return fail({ kind: 'not-found' });
+  if ((await deps.letters.facts(about.value, on)) === null) return fail({ kind: 'not-found' });
   const [suggested, mails] = await Promise.all([
-    deps.letters.suggested(kind, subjectId, on),
-    deps.letters.list(kind, subjectId),
+    deps.letters.suggested(about.value, on),
+    deps.letters.list(about.value),
   ]);
   return ok({ enabled: true, from: deps.mail?.from ?? null, suggested, mails });
 }
 
 /** The provider, when a letter of this kind about this record may go now. */
-async function mayGo(
-  deps: LetterMailDeps,
-  kind: LetterKind,
-  subjectId: string,
-): Promise<Result<MailSender>> {
-  const facts = await deps.letters.facts(kind, subjectId, await today(deps));
+async function mayGo(deps: LetterMailDeps, about: LetterSubject): Promise<Result<MailSender>> {
+  const { kind } = about;
+  const facts = await deps.letters.facts(about, await today(deps));
   if (facts === null) return fail({ kind: 'not-found' });
   const choices = await currentChoices(deps.choices);
   /** The register each letter belongs to. */
@@ -162,6 +189,7 @@ async function mayGo(
     'late-claim': choices.customerPayments,
     'access-notice': choices.neighbourPhotos,
     'purchase-order': true,
+    'snag-list': true,
   };
   if (!choices.letterMails || !registers[kind])
     return fail({ kind: 'conflict', reason: 'switched-off' });
@@ -220,12 +248,13 @@ export async function sendLetterMail(
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const body = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
-  const { id, subjectId } = body;
+  const { id } = body;
   if (typeof id !== 'string' || !UUID.test(id))
     return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
   const kind = readLetterKind(body['kind']);
   if (kind === null) return fail({ kind: 'invalid', field: 'kind', reason: 'unknown' });
-  if (typeof subjectId !== 'string' || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
+  const about = readSubject(kind, body['subjectId'], body['companyId']);
+  if (!about.ok) return about;
   const read = readLetter(body);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
   const { fields } = read;
@@ -234,7 +263,8 @@ export async function sendLetterMail(
   const replay = (stored: StoredLetterMail | null): Result<{ mail: LetterMail; replayed: true }> =>
     stored !== null &&
     stored.kind === kind &&
-    stored.subjectId === subjectId &&
+    stored.subjectId === about.value.subjectId &&
+    stored.companyId === about.value.companyId &&
     stored.recipient === fields.recipient &&
     stored.copyTo === fields.copyTo &&
     stored.subject === fields.subject &&
@@ -244,7 +274,7 @@ export async function sendLetterMail(
   const existing = await deps.letters.get(id);
   if (existing !== null) return replay(existing);
 
-  const mail = await mayGo(deps, kind, subjectId);
+  const mail = await mayGo(deps, about.value);
   if (!mail.ok) return mail;
   if (fields.writtenOn !== (await today(deps)))
     return fail({ kind: 'conflict', reason: 'other-day' });
@@ -254,8 +284,7 @@ export async function sendLetterMail(
   const at = nowOf(deps);
   const letter: StoredLetterMail = {
     id,
-    kind,
-    subjectId,
+    ...about.value,
     ...fields,
     provider: mail.value.provider,
     state: 'unconfirmed',
@@ -284,7 +313,7 @@ export async function retryLetterMail(
   const letter = UUID.test(id) ? await deps.letters.get(id) : null;
   if (letter === null) return fail({ kind: 'not-found' });
   if (letter.state !== 'unconfirmed') return ok(shown(letter));
-  const mail = await mayGo(deps, letter.kind, letter.subjectId);
+  const mail = await mayGo(deps, letter);
   if (!mail.ok) return mail;
   if (mail.value.provider !== letter.provider)
     return fail({ kind: 'conflict', reason: 'other-provider' });

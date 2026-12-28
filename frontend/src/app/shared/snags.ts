@@ -2,6 +2,7 @@
  * Snag list at handover (BC19, ADR 0040): the contract types and what the browser works out
  * from them. The server checks every change again; these only shape what the person sees.
  */
+import type { I18n } from '../i18n/i18n.service';
 import type { OutboxAction } from '../offline/outbox';
 
 export type SnagState = 'open' | 'fixed' | 'accepted';
@@ -220,4 +221,42 @@ export function forCompany<T extends Pick<Snag, 'responsibleEmployerId'>>(
   return employerId === ''
     ? [...snags]
     : snags.filter((snag) => snag.responsibleEmployerId === employerId);
+}
+
+/** Characters of the list itself; the server takes a letter of at most 10,000. */
+const LETTER_LIST_MAX = 8500;
+
+/**
+ * The e-mail to a subcontractor the office starts from (ADR 0190): where, what and by when, for
+ * what is still open. Not who recorded a snag, nor another company's snags. What no longer fits is
+ * counted, never left out silently.
+ */
+export function snagLetter(
+  i18n: I18n,
+  snags: readonly Pick<Snag, 'location' | 'description' | 'fixBy'>[],
+  site: string,
+  to: string,
+  company: string,
+): { readonly title: string; readonly paragraphs: readonly string[] } {
+  const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim();
+  const lines = snags.map((snag, index) => {
+    const day =
+      typeof snag.fixBy === 'string'
+        ? ` (${i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) })})`
+        : '';
+    return `${String(index + 1)}. ${oneLine(snag.location)}: ${oneLine(snag.description)}${day}`;
+  });
+  let length = 0;
+  const fits = lines.filter((line) => (length += line.length + 1) <= LETTER_LIST_MAX);
+  const left = lines.length - fits.length;
+  return {
+    title: i18n.t('snags.mailSubject', { site }).slice(0, 200),
+    paragraphs: [
+      i18n.t('snags.mailOpening', { site, company: to }),
+      fits.join('\n'),
+      ...(left === 0 ? [] : [i18n.t('snags.mailMore', { count: left })]),
+      i18n.t('snags.mailConfirm'),
+      `${i18n.t('snags.mailClosing')}\n${company}`,
+    ],
+  };
 }

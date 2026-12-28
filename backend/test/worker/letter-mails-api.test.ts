@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// ADR 0190: letters an administrator e-mails from Flie (BC13, BC54, BC64, BC66, BC69, BC76). Synthetic records
+// ADR 0190: letters an administrator e-mails from Flie (BC13, BC19, BC54, BC64, BC66, BC69, BC76). Synthetic records
 // and addresses; the mock provider sends nothing.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -24,7 +24,8 @@ type Kind =
   | 'contract-renewal'
   | 'late-claim'
   | 'access-notice'
-  | 'purchase-order';
+  | 'purchase-order'
+  | 'snag-list';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -149,6 +150,73 @@ const retry = (id: unknown, settings: Record<string, string> = MAIL) =>
   call(`${PATH}/${String(id)}/retry`, { method: 'POST', cookie: admin, body: {}, env: settings });
 
 describe('letters by e-mail', () => {
+  it("sends one company its open snags on one site, and keeps every company's letters apart", async () => {
+    const OWN = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
+    const ROOFER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02';
+    const at = `${today}T09:00:00.000Z`;
+    const snag = (site: string, employer: string, state = 'open') =>
+      run(
+        `INSERT INTO snags (id, worksite_id, location, description, responsible_employer_id, state,
+           recorded_by, recorded_at, updated_at)
+         SELECT ?1, ?2, 'Hall (synthetic)', 'Paint chipped (synthetic)', ?3, ?4, id, ?5, ?5
+         FROM users ORDER BY id LIMIT 1`,
+        crypto.randomUUID(),
+        site,
+        employer,
+        state,
+        at,
+      );
+    const other = crypto.randomUUID();
+    await run(
+      `INSERT INTO employers (id, display_name, created_at, updated_at)
+       VALUES (?1, 'Tiler (synthetic)', ?2, ?2)`,
+      other,
+      at,
+    );
+    await run('DELETE FROM snags');
+    const list = (companyId: string, over: Fields = {}) =>
+      letter('snag-list', SITE, { companyId, ...over });
+    const listed = async (companyId: string) =>
+      json<{ suggested: string | null; mails: Fields[] }>(
+        await call(`${PATH}?kind=snag-list&subjectId=${SITE}&companyId=${companyId}`, {
+          cookie: admin,
+          env: MAIL,
+        }),
+      );
+    // No company, a company without snags here, or the own company: there is no such list.
+    expect((await send(letter('snag-list', SITE))).status).toBe(404);
+    expect((await send(list(ROOFER))).status).toBe(404);
+    await snag(SITE, OWN);
+    expect((await send(list(OWN))).status).toBe(404);
+    // No other letter takes a company.
+    expect(await reason(send(letter('after-sales', SITE, { companyId: ROOFER })))).toEqual([
+      422,
+      'companyId',
+    ]);
+
+    await snag(SITE, ROOFER);
+    await snag(SITE, other);
+    const first = list(ROOFER);
+    expect((await send(first)).status).toBe(201);
+    expect((await send(first)).status).toBe(200);
+    expect(await reason(send({ ...first, companyId: other }))).toEqual([409, 'mutation-reused']);
+    expect(await listed(ROOFER)).toMatchObject({
+      suggested: 'ann@example.invalid',
+      mails: [{ state: 'sent', subjectId: SITE, companyId: ROOFER }],
+    });
+    expect(await listed(other)).toMatchObject({ suggested: null, mails: [] });
+    const supervisor = await signIn(DEMO.supervisor);
+    expect((await send(list(ROOFER), { cookie: supervisor })).status).toBe(404);
+
+    // Reported fixed, nothing is left to ask; what went out can still be read.
+    await run("UPDATE snags SET state = 'fixed' WHERE responsible_employer_id = ?", ROOFER);
+    expect(await reason(send(list(ROOFER)))).toEqual([409, 'no-snags']);
+    await run('DELETE FROM snags WHERE responsible_employer_id = ?', ROOFER);
+    expect((await listed(ROOFER)).mails).toHaveLength(1);
+    await run("UPDATE worksites SET state = 'archived' WHERE id = ?", SITE);
+    expect(await reason(send(list(other)))).toEqual([409, 'no-snags']);
+  });
+
   it('sends a reminder once and records it on the invoice', async () => {
     const id = await invoice();
     const body = letter('payment-reminder', id);
@@ -570,10 +638,20 @@ describe('letters by e-mail', () => {
       );
     await nightly();
     expect(await count('letter_mails')).toBe(2);
+    // A list of snags is also about a site, but goes with that site only.
+    await run(
+      `INSERT INTO letter_mails (id, kind, worksite_id, employer_id, recipient, subject, body, written_on,
+         provider, state, created_at, updated_at)
+       SELECT ?1, 'snag-list', worksite_id, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02', recipient, subject,
+         body, written_on, provider, 'unconfirmed', created_at, updated_at
+       FROM letter_mails WHERE kind = 'street-invitation'`,
+      crypto.randomUUID(),
+    );
     await run("UPDATE letter_mails SET written_on = '2001-01-01'");
     await choose({ letterMails: false });
     await nightly();
-    expect(await count('letter_mails')).toBe(0);
+    expect(await count('letter_mails')).toBe(1);
+    expect(await count("letter_mails WHERE kind = 'snag-list'")).toBe(1);
   });
 
   it('proposes the customer of the project, and is in their export and erasure', async () => {
