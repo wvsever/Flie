@@ -8,6 +8,7 @@ import { replacedHolidayDates } from '../shared/replacement-days';
 import { mondayOf, shiftDays } from '../shared/today';
 import {
   catchUpLedger,
+  restDaysOf,
   type RestDay,
   type RestOwed,
   type WeekTotals,
@@ -16,6 +17,8 @@ import {
 export interface PlanAbsence {
   readonly workerId: string;
   readonly date: string;
+  readonly startsAt: string;
+  readonly endsAt: string;
   readonly category: AbsenceCategory | null;
   readonly catchUpRest?: boolean;
   /** Approved as construction catch-up rest (ADR 0024): not counted for Sunday or holiday work. */
@@ -101,13 +104,9 @@ export async function readCatchUp(api: Api, i18n: I18n, today: string): Promise<
     ),
   ]);
   const construction = absences.filter((a) => a.constructionCatchUp === true);
-  const restDays: RestDay[] = absences
-    .filter(isCatchUpRest)
-    .map((a) => ({ workerId: a.workerId, date: a.date }));
-  // A rest day split in parts is one day.
-  const unique = [...new Map(restDays.map((r) => [`${r.workerId} ${r.date}`, r])).values()];
+  const restDays = restDaysOf(absences.filter(isCatchUpRest));
   return {
-    lines: ledgerOf(weeks, unique, calendar.entries, today, i18n),
+    lines: ledgerOf(weeks, restDays, calendar.entries, today, i18n),
     construction: [
       ...new Map(construction.map((a) => [`${a.workerId} ${a.date}`, a])).values(),
     ].sort((a, b) => a.date.localeCompare(b.date) || a.workerName.localeCompare(b.workerName)),

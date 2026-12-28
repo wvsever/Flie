@@ -301,7 +301,7 @@ export const pagesNl: PageMessages = {
   'catchUp.back': 'Planning',
   'catchUp.title': 'Inhaalrust',
   'catchUp.intro':
-    'Rust verschuldigd voor zondags- en feestdagwerk in de geregistreerde tijd van de laatste zes weken, met de dag waartegen ze gegeven moet zijn. Een geplande afwezigheid gemarkeerd als inhaalrustdag, of een goedgekeurde aanvraag voor inhaalrust, telt als gegeven. Alleen advies: niets wordt geweigerd, betaald of aangegeven.',
+    'Rust verschuldigd voor zondags- en feestdagwerk in de geregistreerde tijd van de laatste zes weken, met de dag waartegen ze gegeven moet zijn. Een geplande afwezigheid gemarkeerd als inhaalrustdag, of een goedgekeurde aanvraag voor inhaalrust, telt als gegeven. Rust alleen vóór of alleen na 13 uur telt als een halve dag. Alleen advies: niets wordt geweigerd, betaald of aangegeven.',
   'catchUp.summary': 'Te laat: {overdue} · Open: {open} · Gegeven: {granted}',
   'catchUp.none': 'Geen zondags- of feestdagwerk geregistreerd in de laatste zes weken.',
   'catchUp.loading': 'De geregistreerde tijd wordt gelezen…',
@@ -315,6 +315,12 @@ export const pagesNl: PageMessages = {
     'Als het werk op de feestdag toegestaan was, een volle dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
   'catchUp.owedHolidayHalf':
     'Als het werk op de feestdag toegestaan was, minstens een halve dag inhaalrust tegen {date}, vóór of na 13 uur, met die dag hoogstens vijf uur werk (Feestdagenwet, art. 11).',
+  'catchUp.halfOnly':
+    'Er is maar een halve dag rust gepland, op {date}. Een volle dag is nodig, voormiddag en namiddag.',
+  'catchUp.workedOnFull':
+    'Op {date}, de rustdag, staat {hours} werk geregistreerd. Op een volle dag rust mag er niet gewerkt worden.',
+  'catchUp.workedOnHalf':
+    'Op {date}, de rustdag, staat {hours} werk geregistreerd. Bij een halve dag rust mag dat hoogstens vijf uur zijn.',
   'catchUp.next':
     'Plan een afwezigheid op de planning en vink Inhaalrustdag aan, of keur de aanvraag voor inhaalrust van de werknemer goed.',
   'catchUp.open': 'Open',

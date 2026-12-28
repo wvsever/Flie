@@ -37,7 +37,7 @@ The Labour Act gives catch-up rest for Sunday work within the six days after (ar
 - **Unknowns, said once.** The page says that Flie does not know whether the Sunday work was allowed, whether a derogation or sector agreement sets another rule, and that construction catch-up rest under royal decree no. 213 is not counted (checklist item 98).
 - **Advice only.** Nothing is refused: a shift can still be planned on any day, a week still approved with rest overdue, and no pay is computed. The time read is the recorded time, approved or not, the same as the weekly review shows.
 
-Not in this slice: each worker's own catch-up rest on Today, which would be off by default as a company choice under **Settings → Company choices** (the owner's rule that a worker's screens stay simple); the yearly counts; the company's derogations; a half rest day matched to a half day of rest; catch-up rest in the payroll file.
+Not in this slice: each worker's own catch-up rest on Today, which would be off by default as a company choice under **Settings → Company choices** (the owner's rule that a worker's screens stay simple); the yearly counts; the company's derogations; a half rest day matched to a half day of rest (built on 28 December 2026, last amendment); catch-up rest in the payroll file.
 
 ## Amendment: the company's working-time arrangements (6 December 2026)
 
@@ -124,3 +124,16 @@ Accepted by the agent on 24 December 2026, for what the project owner accepted w
 - **Advice only.** The worker cannot plan rest here; the card says to ask the office when something is wrong. Nothing is stored.
 
 Not in this slice: a reminder to the worker, and hours still to recover in the recovery year.
+
+## Amendment, 28 December 2026: half a day of catch-up rest
+
+Accepted by the agent for [BC22](../belgian-construction/bc22.md). No migration. An AI reading; no lawyer checked it.
+
+The Labour Act, art. 16, and the Public Holidays Act, art. 11, ask for a full day of rest after more than four hours of work. After four hours or less, half a day is enough; it lies before or after 13:00, with at most five hours of work that day. Until now any marked absence counted as a rest day, also one of an hour.
+
+- **Half or full.** Marked rest on both sides of 13:00 counts as a full day, also in two parts. Rest on one side only counts as half a day.
+- **Matching.** Half a day never settles a full day that is owed; the line stays open or overdue and says on which day only half is planned. Where half a day is enough, a half day is used before a full one, and full days owed are matched first.
+- **Work on the rest day.** When a line is given but the recorded time shows work on that rest day (any for a full day, more than five hours for half a day), the line says so. It stays "given", because the office decides what to do.
+- **Where it shows.** On **Catch-up rest**, on the worker's own card, and in what other pages read from this list (a worker who leaves, the bad-weather notice). `GET /me/catch-up-rest` also gives `halfRestDays`, a part of `restDays`, and still no times.
+- **Limit.** Flie looks at the clock, not at the worker's usual hours: somebody who only works mornings and has the whole morning off is shown with half a day. The office can mark the afternoon too.
+- Advice only. Nothing is refused, and no pay changes.

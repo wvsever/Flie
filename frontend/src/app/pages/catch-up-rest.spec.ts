@@ -40,7 +40,11 @@ describe('CatchUpRestPage (BC22)', () => {
       request.flush({
         timesheets:
           week === twoWeeksAgo
-            ? [row('w-ann', 'Ann (demo)', 5 * H), row('w-bo', 'Bo (demo)', 3 * H)]
+            ? [
+                row('w-ann', 'Ann (demo)', 5 * H),
+                row('w-bo', 'Bo (demo)', 3 * H),
+                row('w-cis', 'Cis (demo)', 5 * H),
+              ]
             : [],
       });
     }
@@ -49,7 +53,23 @@ describe('CatchUpRestPage (BC22)', () => {
     plans[0]?.flush({
       absences: [
         // Ann's day off two days after the Sunday, marked as catch-up rest on the plan.
-        { workerId: 'w-ann', date: shiftDays(sunday, 2), category: null, catchUpRest: true },
+        {
+          workerId: 'w-ann',
+          date: shiftDays(sunday, 2),
+          startsAt: '07:30',
+          endsAt: '16:00',
+          category: null,
+          catchUpRest: true,
+        },
+        // Cis worked more than four hours, and only an afternoon is planned.
+        {
+          workerId: 'w-cis',
+          date: shiftDays(sunday, 2),
+          startsAt: '13:00',
+          endsAt: '16:00',
+          category: null,
+          catchUpRest: true,
+        },
         // Bo's ordinary absence does not count.
         { workerId: 'w-bo', date: shiftDays(sunday, 1), category: null, catchUpRest: false },
         // Nor does his construction catch-up rest, which is listed apart.
@@ -75,10 +95,14 @@ describe('CatchUpRestPage (BC22)', () => {
     ]);
     expect(states).toEqual([
       ['Bo (demo)', 'overdue'],
+      ['Cis (demo)', 'overdue'],
       ['Ann (demo)', 'granted'],
     ]);
     expect(root.textContent).toContain('at least half a day of catch-up rest');
-    expect(root.textContent).toContain('Overdue: 1 · Open: 0 · Given: 1');
+    const short = [...root.querySelectorAll('[data-short]')].map((one) => one.textContent);
+    expect(short).toHaveLength(1);
+    expect(short[0]).toContain('Only half a day of rest is planned');
+    expect(root.textContent).toContain('Overdue: 2 · Open: 0 · Given: 1');
     const apart = root.querySelector('[data-construction-rest]');
     expect(apart?.querySelectorAll('li').length).toBe(1);
     expect(apart?.textContent).toContain('Bo (demo)');

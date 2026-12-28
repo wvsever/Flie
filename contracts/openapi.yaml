@@ -7118,7 +7118,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [enabled, today, weeks, restDays, holidays]
+                required: [enabled, today, weeks, restDays, halfRestDays, holidays]
                 properties:
                   enabled: { type: boolean }
                   today: { type: string, format: date }
@@ -7131,6 +7131,10 @@ paths:
                         monday: { type: string, format: date }
                         dailyMs: { type: array, items: { type: number }, minItems: 7, maxItems: 7 }
                   restDays: { type: array, items: { type: string, format: date } }
+                  halfRestDays:
+                    type: array
+                    items: { type: string, format: date }
+                    description: Those of restDays that lie wholly before or after 13:00.
                   holidays:
                     type: array
                     items:
