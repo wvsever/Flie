@@ -64,10 +64,11 @@ beforeEach(async () => {
   placed = (await json<{ id: string }>(hired)).id;
 });
 
-/** An approved week whose snapshot holds `hours` of work. */
-async function approve(workerId: string, week: string, hours: number): Promise<void> {
+/** An approved week whose snapshot holds `hours` of work: on Monday, or per day from Monday. */
+async function approve(workerId: string, week: string, hours: number | number[]): Promise<void> {
   const at = `${week}T17:00:00.000Z`;
-  const snapshot = JSON.stringify({ dailyMs: [hours * HOUR], totalMs: hours * HOUR });
+  const dailyMs = [hours].flat().map((day) => day * HOUR);
+  const snapshot = JSON.stringify({ dailyMs, totalMs: dailyMs.reduce((sum, ms) => sum + ms, 0) });
   await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO timesheets (worker_id, week_start, state, revision, approved_by, approved_at, snapshot, version, updated_at)
@@ -200,6 +201,39 @@ describe('agency invoices', () => {
     });
     expect(stale.status).toBe(409);
     expect(await reason(stale)).toBe('stale-approval');
+  });
+
+  it('compares only the days the agency engaged the worker in a mixed week', async () => {
+    // Eight hours a day from Monday to Thursday; the agency's engagement ends on Tuesday.
+    await approve(placed, WEEK, [8, 8, 8, 8]);
+    const added = await line(await addLine({ invoicedMinutes: 16 * 60 }));
+    const { workers } = await json<{
+      workers: { id: string; engagements: { id: string; version: number }[] }[];
+    }>(await call('/api/v1/workers', { cookie: admin }));
+    const engagement = workers.find((w) => w.id === placed)?.engagements[0];
+    const ended = await call(`/api/v1/engagements/${engagement?.id ?? ''}/end`, {
+      method: 'POST',
+      cookie: admin,
+      body: { endsOn: '2026-06-09', version: engagement?.version ?? 0 },
+    });
+    expect(ended.status).toBe(200);
+    const whole = await decide(added.id, {
+      version: 1,
+      decision: 'accepted',
+      approvedMinutes: 32 * 60,
+    });
+    expect(whole.status).toBe(409);
+    expect(await reason(whole)).toBe('stale-approval');
+    const own = await decide(added.id, {
+      version: 1,
+      decision: 'accepted',
+      approvedMinutes: 16 * 60,
+    });
+    expect(own.status, await own.clone().text()).toBe(200);
+    expect(await json<Line>(own)).toMatchObject({
+      decision: 'accepted',
+      decidedApprovedMinutes: 16 * 60,
+    });
   });
 
   it('is safe to replay, and refuses a stale version and a reused id', async () => {

@@ -163,7 +163,14 @@ const REFUSALS = [
                             </span>
                           }
                         </th>
-                        <td>{{ approvedText(row) }}</td>
+                        <td>
+                          {{ approvedText(row) }}
+                          @if (row.weekMinutes; as total) {
+                            <span class="small muted">{{
+                              i18n.t('agency.ofWeek', { hours: hours(total) })
+                            }}</span>
+                          }
+                        </td>
                         <td>
                           @if (row.line; as line) {
                             {{ hours(line.invoicedMinutes) }}

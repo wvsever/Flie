@@ -4,7 +4,7 @@
  * approved figure, versions and replays. The browser compares and shows the differences.
  */
 import {
-  approvedMinutes,
+  agencyMinutes,
   engagedDuring,
   readDecision,
   readMinutes,
@@ -230,8 +230,8 @@ export async function changeInvoiceLine(
 
 /**
  * Accepts or disputes a line, with a note. The office names the approved minutes it compared
- * with; if the week was approved again, reopened or approved since, the decision is refused as
- * `stale-approval`, so nobody decides on a figure they did not see.
+ * with, on the days the agency engaged the worker; if the week was approved again, reopened or
+ * approved since, or the engagement's days changed, the decision is refused as `stale-approval`, so nobody decides on a figure they did not see.
  */
 export async function decideInvoiceLine(
   deps: AgencyInvoiceDeps,
@@ -255,8 +255,12 @@ export async function decideInvoiceLine(
   const timesheet = await deps.timesheets.get(current.workerId, current.weekStart);
   const approved =
     timesheet?.state === 'approved'
-      ? approvedMinutes(
-          (JSON.parse(timesheet.snapshot ?? '{}') as { totalMs?: number }).totalMs ?? 0,
+      ? agencyMinutes(
+          (await deps.store.listEngagements(current.workerId)).filter(
+            (engagement) => engagement.employerId === current.employerId,
+          ),
+          current.weekStart,
+          JSON.parse(timesheet.snapshot ?? '{}') as { dailyMs?: number[]; totalMs?: number },
         )
       : null;
   if (approved !== read.approvedMinutes)

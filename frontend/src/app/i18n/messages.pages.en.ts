@@ -3515,7 +3515,7 @@ export const pagesEn = {
   'payroll.weatherLink': 'Hours lost to weather stops, per month',
   'agency.title': 'Agency invoices',
   'agency.hint':
-    'Type the hours each worker’s line on a temporary work agency’s invoice lists, then compare them with the hours approved in Flie and accept or dispute each difference with a note.',
+    'Type the hours each worker’s line on a temporary work agency’s invoice lists, then compare them with the hours approved in Flie and accept or dispute each difference with a note. When an agency engaged somebody for part of the week, Flie compares only the hours on those days.',
   'agency.backToPayroll': 'Back to the payroll export',
   'agency.openDifferences': 'Lines with a difference not decided yet: {count}.',
   'agency.noWorkers': 'This agency placed nobody with the company this week.',
@@ -3523,6 +3523,7 @@ export const pagesEn = {
   'agency.tableOf': 'Hours of {agency}',
   'agency.worker': 'Worker',
   'agency.approved': 'Approved in Flie',
+  'agency.ofWeek': 'of {hours} in the week; the other days are not this agency’s',
   'agency.invoiced': 'On the invoice',
   'agency.difference': 'Difference',
   'agency.decision': 'Decision',

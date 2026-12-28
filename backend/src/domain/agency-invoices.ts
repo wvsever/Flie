@@ -6,6 +6,7 @@
  * Pure functions, no I/O.
  */
 import type { LocalDate } from './dates';
+import { addDays } from './timesheets';
 
 /** A week holds at most 7 × 24 hours. */
 export const WEEK_MINUTES = 7 * 24 * 60;
@@ -26,8 +27,8 @@ export interface AgencyInvoiceLine {
   readonly decision: Decision;
   readonly decisionNote: string | null;
   /**
-   * The approved minutes the office compared with when it decided, copied by the server from the
-   * approval snapshot; null when the week had no approved time.
+   * The approved minutes on the agency's days that the office compared with when it decided,
+   * worked out by the server from the approval snapshot; null when the week had no approved time.
    */
   readonly decidedApprovedMinutes: number | null;
   readonly decidedBy: string | null;
@@ -107,6 +108,27 @@ export function engagedDuring(
 ): boolean {
   return (
     engagement.startsOn <= sunday && (engagement.endsOn === null || engagement.endsOn >= monday)
+  );
+}
+
+/**
+ * The approved minutes on the days of the week that these engagements, all with one agency, cover:
+ * in a mixed week the agency invoices its own days only. A fully covered week is its total.
+ * Rounded once, after adding up, as above.
+ */
+export function agencyMinutes(
+  engagements: readonly { readonly startsOn: LocalDate; readonly endsOn: LocalDate | null }[],
+  monday: LocalDate,
+  approved: { readonly dailyMs?: readonly number[]; readonly totalMs?: number },
+): number {
+  const covered = [0, 1, 2, 3, 4, 5, 6].filter((day) => {
+    const date = addDays(monday, day);
+    return engagements.some((engagement) => engagedDuring(engagement, date, date));
+  });
+  return approvedMinutes(
+    covered.length === 7
+      ? (approved.totalMs ?? 0)
+      : covered.reduce((sum, day) => sum + (approved.dailyMs?.[day] ?? 0), 0),
   );
 }
 

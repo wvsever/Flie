@@ -3621,7 +3621,7 @@ export const pagesFr: PageMessages = {
   'payroll.weatherLink': 'Heures perdues pour intempéries, par mois',
   'agency.title': 'Factures des agences d’intérim',
   'agency.hint':
-    'Saisissez les heures que la facture d’une agence d’intérim indique pour chaque travailleur, comparez-les aux heures approuvées dans Flie et acceptez ou contestez chaque écart avec une note.',
+    'Saisissez les heures que la facture d’une agence d’intérim indique pour chaque travailleur, comparez-les aux heures approuvées dans Flie et acceptez ou contestez chaque écart avec une note. Si une agence n’a engagé quelqu’un qu’une partie de la semaine, Flie ne compare que les heures de ces jours.',
   'agency.backToPayroll': 'Retour à l’export de paie',
   'agency.openDifferences': 'Lignes avec un écart pas encore tranché : {count}.',
   'agency.noWorkers': 'Cette agence n’a placé personne dans l’entreprise cette semaine.',
@@ -3629,6 +3629,8 @@ export const pagesFr: PageMessages = {
   'agency.tableOf': 'Heures de {agency}',
   'agency.worker': 'Travailleur',
   'agency.approved': 'Approuvé dans Flie',
+  'agency.ofWeek':
+    'sur {hours} dans la semaine ; les autres jours ne sont pas ceux de cette agence',
   'agency.invoiced': 'Sur la facture',
   'agency.difference': 'Écart',
   'agency.decision': 'Décision',

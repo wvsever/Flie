@@ -89,6 +89,7 @@ describe('agency invoice rules (BC15)', () => {
     expect(section?.rows[0]).toMatchObject({
       approval: 'approved',
       approvedMinutes: 2280,
+      weekMinutes: null,
       difference: 120,
       decidedOnOther: false,
     });
@@ -99,6 +100,41 @@ describe('agency invoice rules (BC15)', () => {
     const ended = worker('w1', 'a', '2026-01-01', '2026-06-09');
     expect(agencySections(WEEK, [AGENCY], [ended], [], null)[0]?.rows).toHaveLength(1);
     expect(agencySections('2026-06-15', [AGENCY], [ended], [], null)[0]?.rows).toHaveLength(0);
+  });
+
+  it('compares only the agency’s own days in a mixed week', () => {
+    const engaged = (employerId: string, startsOn: string, endsOn: string | null) =>
+      worker('w1', employerId, startsOn, endsOn).engagements;
+    const [section] = agencySections(
+      WEEK,
+      [AGENCY],
+      [
+        {
+          ...worker('w1', 'a', '2026-06-01', '2026-06-09'),
+          engagements: [
+            ...engaged('a', '2026-06-01', '2026-06-09'),
+            // From Wednesday with the company itself, and on Friday with the agency again.
+            ...engaged('own', '2026-06-10', '2026-06-11'),
+            ...engaged('a', '2026-06-12', null),
+          ],
+        },
+      ],
+      [line({ invoicedMinutes: 24 * 60 })],
+      payroll([
+        {
+          ...approved('w1', 0),
+          dailyMs: [8, 8, 8, 8, 7, 0, 0].map((hours) => hours * HOUR),
+          totalMs: 39 * HOUR,
+        },
+      ]),
+    );
+    expect(section?.rows).toHaveLength(1);
+    expect(section?.rows[0]).toMatchObject({
+      approvedMinutes: 23 * 60,
+      weekMinutes: 39 * 60,
+      difference: 60,
+    });
+    expect(section?.rows[0]?.engagement.endsOn).toBeNull();
   });
 
   it('counts a whole invoice against a week with nothing approved, and flags a stale decision', () => {

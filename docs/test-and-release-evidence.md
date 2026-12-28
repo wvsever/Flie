@@ -241,3 +241,4 @@
 | [EV-5d5768f9-a344-4263-9fbc-f890022a235e](evidence/ev-5d5768f9-a344-4263-9fbc-f890022a235e.md#ev-5d5768f9-a344-4263-9fbc-f890022a235e) | A new quotation from an earlier one (B1, BC69) |
 | [EV-d225d52a-53f8-4157-b7af-229a65b42ba9](evidence/ev-d225d52a-53f8-4157-b7af-229a65b42ba9.md#ev-d225d52a-53f8-4157-b7af-229a65b42ba9) | The same material ordered or asked for again (BC13) |
 | [EV-11ed6f99-81cf-4115-b16b-918bdb24bd2b](evidence/ev-11ed6f99-81cf-4115-b16b-918bdb24bd2b.md#ev-11ed6f99-81cf-4115-b16b-918bdb24bd2b) | Hired machines in the list of all projects (BC10, BC72) |
+| [EV-efece7be-fc5a-4278-ac25-7b241dd9aa7b](evidence/ev-efece7be-fc5a-4278-ac25-7b241dd9aa7b.md#ev-efece7be-fc5a-4278-ac25-7b241dd9aa7b) | Agency invoices in a mixed week (BC15) |
