@@ -967,6 +967,12 @@ export const pagesEn = {
   'materials.refused.already-reversed': 'That booking was already undone.',
   'materials.refused.not-reversible':
     'An undo cannot itself be undone; book the material again instead.',
+  'materials.delivered':
+    'Arrived for this work. Take over what was used, and lower the quantity if some is left:',
+  'materials.deliveredBooked': '{amount} already booked',
+  'materials.takeOver': 'Take over',
+  'materials.takeOverLabel': 'Take over {item} from the delivery',
+  'materials.refused.mutation-reused': 'This delivery was already booked on this work order.',
   'materials.refused.other': 'The booking was refused.',
   'materials.unit.piece': 'pieces',
   'materials.unit.metre': 'm',

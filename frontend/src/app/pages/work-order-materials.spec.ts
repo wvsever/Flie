@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import type { Material, WorkOrder } from '../api/models';
+import type { DeliveredMaterial, Material, WorkOrder } from '../api/models';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Outbox } from '../offline/outbox';
@@ -26,6 +26,8 @@ const ORDER: WorkOrder = {
   updatedAt: '2026-12-01T08:00:00.000Z',
 };
 const PATH = '/api/v1/work-orders/o1/materials';
+
+const DELIVERIES = '/api/v1/work-orders/o1/deliveries';
 
 const row = (over: Partial<Material>): Material => ({
   id: 'r1',
@@ -77,9 +79,14 @@ async function render(
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
   const button = (name: string) =>
     [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name);
-  const fill = async (item: string, quantity: string, unit: string): Promise<void> => {
+  const openForm = async (lines: DeliveredMaterial[] = []): Promise<void> => {
     button('Book material')?.click();
     await settle(fixture);
+    http.expectOne(DELIVERIES).flush({ lines });
+    await settle(fixture);
+  };
+  const fill = async (item: string, quantity: string, unit: string): Promise<void> => {
+    await openForm();
     const set = (selector: string, value: string, event: string): void => {
       const field = root.querySelector<HTMLInputElement | HTMLSelectElement>(selector);
       if (field === null) throw new Error(selector);
@@ -91,7 +98,7 @@ async function render(
     set('select[name=unit]', unit, 'change');
     await settle(fixture);
   };
-  return { fixture, http, outbox, root, text, button, fill };
+  return { fixture, http, outbox, root, text, button, fill, openForm };
 }
 
 describe('WorkOrderMaterials', () => {
@@ -131,6 +138,78 @@ describe('WorkOrderMaterials', () => {
     await settle(fixture);
     expect(outbox.pending()).toHaveLength(1);
     expect(text()).toContain('2.5 bags · Tile adhesive');
+  });
+
+  const CEMENT: DeliveredMaterial = {
+    bookingId: 'd1',
+    item: 'Cement',
+    quantityThousandths: 8500,
+    unit: 'bag',
+    deliveredOn: '2026-12-02',
+    supplierName: 'Example Supplies (demo)',
+  };
+
+  it('fills in the form from a delivered line and offers it once', async () => {
+    const { openForm, button, http, fixture, root, text } = await render({
+      rows: [
+        row({ id: 'd2', item: 'Grout' }),
+        row({ id: 'r9', item: 'cement', quantityThousandths: 2000 }),
+      ],
+    });
+    // The grout of this delivery is in the ledger already.
+    await openForm([CEMENT, { ...CEMENT, bookingId: 'd2', item: 'Grout' }]);
+    expect(root.querySelectorAll('.delivered li')).toHaveLength(1);
+    expect(text()).toContain('8.5 bags · Cement');
+    expect(text()).toContain('2 bags already booked');
+    button('Take over')?.click();
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('input[name=quantity]')?.value).toBe('8,5');
+    button('Book')?.click();
+    await settle(fixture);
+    const sent = http.expectOne(PATH);
+    expect(sent.request.body).toEqual({
+      id: 'd1',
+      item: 'Cement',
+      quantityThousandths: 8500,
+      unit: 'bag',
+    });
+    sent.error(new ProgressEvent('error'), { status: 0 });
+    await settle(fixture);
+    // Waiting on this phone, it is not offered again.
+    await openForm([CEMENT]);
+    expect(root.querySelector('.delivered')).toBeNull();
+  });
+
+  it('books another item under its own id after a delivered line was picked', async () => {
+    const { openForm, button, http, fixture, root } = await render({ reviewer: true });
+    await openForm([CEMENT]);
+    button('Take over')?.click();
+    await settle(fixture);
+    const item = root.querySelector<HTMLInputElement>('input[name=item]');
+    if (item === null) throw new Error('item');
+    item.value = 'Sand';
+    item.dispatchEvent(new Event('input'));
+    button('Book')?.click();
+    await settle(fixture);
+    const body = http.expectOne(PATH).request.body as { id: string; item: string };
+    expect(body.item).toBe('Sand');
+    expect(body.id).not.toBe('d1');
+  });
+
+  it('says that a colleague took the line over first, and offers no second try', async () => {
+    const { openForm, button, http, fixture, text } = await render();
+    await openForm([CEMENT]);
+    button('Take over')?.click();
+    await settle(fixture);
+    button('Book')?.click();
+    await settle(fixture);
+    http
+      .expectOne(PATH)
+      .flush({ reason: 'mutation-reused' }, { status: 409, statusText: 'Conflict' });
+    await settle(fixture);
+    expect(text()).toContain('This delivery was already booked on this work order.');
+    expect(button('Try again')).toBeUndefined();
+    expect(button('Discard')).toBeDefined();
   });
 
   it('shows a refused booking with Try again and Discard', async () => {

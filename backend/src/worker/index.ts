@@ -1533,6 +1533,10 @@ const SITE_HANDLERS = {
     (c) => listMaterials(c.sites, c.actor, id(c)),
     (list) => ({ materials: list }),
   ),
+  'workOrder.deliveries': siteRead(
+    (c) => purchases.deliveredForWorkOrder(c.sites, c.actor, id(c)),
+    (lines) => ({ lines }),
+  ),
   'workOrder.materials.book': (c) =>
     withJson(c, async (body) => {
       const result = await bookMaterial(c.sites, c.actor, id(c), body);

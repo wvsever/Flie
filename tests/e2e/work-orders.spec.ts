@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
+import { belgianDay, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 // Goes offline: the app must come from the service worker, as on a phone.
 test.use({ serviceWorkers: 'allow' });
@@ -172,6 +172,86 @@ test('the worker books material on their order, also offline, and the supervisor
   await expect(review).toContainText('All bookings (3)');
   await expectNoAxeViolations(supervisor);
   await supervisorContext.close();
+});
+
+test('the worker takes over what a supplier delivered for the order, once', async ({ browser }) => {
+  const title = `Plaster the hall ${String(Date.now())} (demo)`;
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR}`);
+  const adminOrders = admin.getByRole('region', { name: 'Work orders' });
+  await adminOrders.getByLabel('Title').fill(title);
+  await adminOrders.getByRole('button', { name: 'Create' }).click();
+  const row = adminOrders.getByRole('listitem').filter({ hasText: title });
+  await row.getByLabel('Assign to').selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign' }).click();
+  await expect(row).toContainText('For Robin Worker (demo)');
+  // Ten bags ordered for this work order, eight of them arrived.
+  await admin.evaluate(
+    async ({ site, title, day }) => {
+      const send = async (path: string, body?: unknown): Promise<unknown> => {
+        const response = await fetch(`/api/v1${path}`, {
+          ...(body === undefined
+            ? {}
+            : {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(body),
+              }),
+        });
+        if (!response.ok) throw new Error(`${path} failed: ${String(response.status)}`);
+        return response.json();
+      };
+      const { workOrders } = (await send(`/worksites/${site}/work-orders`)) as {
+        workOrders: { id: string; title: string }[];
+      };
+      const order = crypto.randomUUID();
+      await send('/purchase-orders', {
+        id: order,
+        worksiteId: site,
+        workOrderId: workOrders.find((each) => each.title === title)?.id,
+        supplierName: 'Example Building Supplies (demo)',
+        orderedOn: day,
+        lines: [{ item: 'Plaster (demo)', quantityThousandths: 10_000, unit: 'bag' }],
+      });
+      await send(`/purchase-orders/${order}/deliveries`, {
+        id: crypto.randomUUID(),
+        deliveredOn: day,
+        lines: [{ orderLine: 1, quantityThousandths: 8_000 }],
+      });
+    },
+    { site: HARBOUR, title, day: belgianDay(0) },
+  );
+  await adminContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  const mine = worker
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title })
+    .first();
+  await mine.getByRole('button', { name: 'Start' }).click();
+  await expect(mine).toContainText('In progress');
+  const material = mine.getByRole('region', { name: 'Material used' });
+  await material.getByRole('button', { name: 'Book material' }).click();
+  await expect(material).toContainText('8 bags · Plaster (demo)');
+  await expectNoAxeViolations(worker);
+  await material
+    .getByRole('button', { name: 'Take over Plaster (demo) from the delivery' })
+    .click();
+  await expect(material.getByRole('textbox', { name: 'Quantity' })).toBeFocused();
+  await expect(material.getByRole('textbox', { name: 'Quantity' })).toHaveValue('8');
+  await worker.screenshot({ path: 'test-results/delivered-material.png' });
+  await material.getByRole('textbox', { name: 'Quantity' }).fill('6,5');
+  await material.getByRole('button', { name: 'Book', exact: true }).click();
+  await expect(material.locator('.totals')).toContainText('6.5 bags · Plaster (demo)');
+  await material.getByRole('button', { name: 'Book material' }).click();
+  await expect(material.getByLabel('Item')).toBeVisible();
+  await expect(material.getByRole('button', { name: /Take over/ })).toHaveCount(0);
+  await workerContext.close();
 });
 
 test('the customer signs completed work on the worker’s phone, also offline, and the supervisor sees it', async ({

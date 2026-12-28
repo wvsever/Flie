@@ -8,6 +8,7 @@ import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/a
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+const ROBIN_WORKER = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
 /** A supervisor of the yard only, and an employee on the yard only. */
 const ALEX = 'c1d2e3f4-0000-4000-8000-0000000000a1';
@@ -275,6 +276,94 @@ describe('a delivery', () => {
     expect(seen.orders[0]?.deliveries).toMatchObject([
       { recordedByName: null, note: null, hasImage: false, mine: false },
     ]);
+  });
+});
+
+describe('what arrived for a work order', () => {
+  interface Line {
+    bookingId: string;
+    item: string;
+    quantityThousandths: number;
+  }
+  const arrived = async (cookie: string, workOrderId: string): Promise<Line[]> => {
+    const response = await call(`/api/v1/work-orders/${workOrderId}/deliveries`, { cookie });
+    expect(response.status).toBe(200);
+    return (await json<{ lines: Line[] }>(response)).lines;
+  };
+  /** Robin's work order on the harbour site, started. */
+  async function startedWork(): Promise<string> {
+    const made = await post(admin, `/worksites/${HARBOUR}/work-orders`, {
+      id: crypto.randomUUID(),
+      title: 'Plaster the hall (demo)',
+      plannedOn: today(),
+    });
+    expect(made.status, await made.clone().text()).toBe(201);
+    const id = (await json<{ workOrder: { id: string } }>(made)).workOrder.id;
+    await env.DB.prepare(
+      "UPDATE work_orders SET state = 'in-progress', assignee_worker_id = ? WHERE id = ?",
+    )
+      .bind(ROBIN_WORKER, id)
+      .run();
+    return id;
+  }
+
+  it('is offered to who sees the order, without prices, and not once withdrawn', async () => {
+    const work = await startedWork();
+    const other = await order();
+    await delivered(await deliver(robin, other.id, eight({ noteNumber: 'BL-other' }), null));
+    const mine = await order(null, { workOrderId: work });
+    const first = await delivered(await deliver(robin, mine.id, eight(), null));
+
+    const response = await call(`/api/v1/work-orders/${work}/deliveries`, { cookie: robin });
+    const text = await response.text();
+    expect(text).not.toMatch(/cents|price|note/i);
+    expect((JSON.parse(text) as { lines: unknown[] }).lines).toEqual([
+      {
+        bookingId: expect.stringMatching(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/) as unknown,
+        item: 'Cement (demo)',
+        quantityThousandths: 8000,
+        unit: 'bag',
+        deliveredOn: today(),
+        supplierName: 'Example Building Supplies (demo)',
+      },
+    ]);
+    // The same ids for everyone, so the ledger counts a line once.
+    expect(await arrived(sam, work)).toEqual(await arrived(robin, work));
+    for (const cookie of [alex, lee])
+      expect((await call(`/api/v1/work-orders/${work}/deliveries`, { cookie })).status).toBe(404);
+
+    await delivered(
+      await deliver(
+        robin,
+        mine.id,
+        eight({ noteNumber: 'BL-2', lines: [{ orderLine: 1, quantityThousandths: 1000 }] }),
+        null,
+      ),
+    );
+    expect(await arrived(robin, work)).toHaveLength(2);
+    const gone = first.deliveries[0]?.id ?? '';
+    expect(
+      (await post(robin, `/purchase-deliveries/${gone}/withdrawal`, { reason: 'Wrong site' }))
+        .status,
+    ).toBe(200);
+    expect((await arrived(robin, work)).map((line) => line.quantityThousandths)).toEqual([1000]);
+  });
+
+  it('is booked once, whoever takes it over second', async () => {
+    const work = await startedWork();
+    const mine = await order(null, { workOrderId: work });
+    await delivered(await deliver(robin, mine.id, eight(), null));
+    const line = (await arrived(robin, work))[0];
+    const booking = {
+      id: line?.bookingId,
+      item: line?.item,
+      quantityThousandths: 7000,
+      unit: 'bag',
+    };
+    const path = `/work-orders/${work}/materials`;
+    expect((await post(robin, path, booking)).status).toBe(201);
+    expect((await post(robin, path, booking)).status).toBe(200);
+    expect(await reasonOf(await post(sam, path, booking))).toEqual([409, 'mutation-reused']);
   });
 });
 

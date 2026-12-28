@@ -318,6 +318,16 @@ export class D1PurchaseStore implements PurchaseStore {
     return this.withDeliveries(rows.results);
   }
 
+  async listForWorkOrder(workOrderId: string, limit: number): Promise<PurchaseOrderRow[]> {
+    const rows = await this.bind(
+      `${ORDERS} WHERE x.work_order_id = ? AND x.state <> 'cancelled'
+       ORDER BY x.ordered_on, x.id LIMIT ?`,
+      workOrderId,
+      limit,
+    ).all<OrderColumns>();
+    return this.withDeliveries(rows.results);
+  }
+
   async countOpenRequests(userId: string): Promise<number> {
     const row = await this.bind(
       "SELECT count(*) AS n FROM purchase_requests WHERE requested_by = ? AND state = 'open'",

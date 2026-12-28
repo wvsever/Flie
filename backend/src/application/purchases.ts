@@ -44,6 +44,7 @@ import type { OrderInvoice, PurchaseInvoiceStore } from './purchase-invoices';
 import type { RetentionStore } from './retention-ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
+import { visibleOrder } from './work-orders';
 
 export interface PurchaseRequestRow {
   readonly id: string;
@@ -204,6 +205,8 @@ export interface PurchaseStore {
   ): Promise<PurchaseOrderRow[]>;
   /** Orders still expected on these sites, the one expected first on top. */
   listExpected(sites: SiteScope, limit: number): Promise<PurchaseOrderRow[]>;
+  /** Orders made for this work order that were not cancelled, oldest first. */
+  listForWorkOrder(workOrderId: string, limit: number): Promise<PurchaseOrderRow[]>;
   countOpenRequests(userId: string): Promise<number>;
   createRequest(request: NewPurchaseRequest): Promise<'created' | 'duplicate-id'>;
   /**
@@ -470,6 +473,64 @@ export async function expectedOrders(
   if (sites !== 'all' && sites.length === 0) return ok([]);
   const rows = await deps.purchases.listExpected(sites, PURCHASES_PER_LIST);
   return ok(rows.map((row) => purchaseOrderView(row, actor, inScope(office, row.worksiteId))));
+}
+
+/** One delivered line of an order made for a work order, to book as material used there. */
+export interface DeliveredMaterial {
+  /**
+   * The id its booking takes. It follows from the delivery, the line and the work order, so a line
+   * taken over on two phones is one row in the ledger (ADR 0026).
+   */
+  readonly bookingId: string;
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: OrderLine['unit'];
+  readonly deliveredOn: LocalDate;
+  readonly supplierName: string;
+}
+
+async function bookingId(deps: PurchaseDeps, ...parts: readonly string[]): Promise<string> {
+  const hex = await hashOf(deps, ['delivered-material', ...parts]);
+  // Shaped as a UUID of version 8, which is meant for ids an application derives itself.
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    `8${hex.slice(13, 16)}`,
+    `8${hex.slice(17, 20)}`,
+    hex.slice(20, 32),
+  ].join('-');
+}
+
+/**
+ * What arrived for a work order (BC13, ADR 0086), for whoever may see that order. Never a price,
+ * a note or who recorded it. A withdrawn delivery and a line of which nothing came are left out.
+ */
+export async function deliveredForWorkOrder(
+  deps: PurchaseDeps,
+  actor: Actor | null,
+  workOrderId: string,
+): Promise<Result<DeliveredMaterial[]>> {
+  const found = await visibleOrder(deps, actor, workOrderId);
+  if (!found.ok) return found;
+  const orders = await deps.purchases.listForWorkOrder(found.value.order.id, PURCHASES_PER_LIST);
+  const delivered: DeliveredMaterial[] = [];
+  for (const order of orders)
+    for (const delivery of order.deliveries) {
+      if (delivery.state !== 'recorded') continue;
+      for (const { orderLine, quantityThousandths } of delivery.lines) {
+        const line = order.lines[orderLine - 1];
+        if (line === undefined || quantityThousandths === 0) continue;
+        delivered.push({
+          bookingId: await bookingId(deps, found.value.order.id, delivery.id, String(orderLine)),
+          item: line.item,
+          quantityThousandths,
+          unit: line.unit,
+          deliveredOn: delivery.deliveredOn,
+          supplierName: order.supplierName,
+        });
+      }
+    }
+  return ok(delivered);
 }
 
 /** The site if it is active; the work order must be on it. */
