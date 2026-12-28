@@ -28,7 +28,7 @@ const INVOICE = {
 
 // BC66, Economic Law Code, art. XIX.2, § 3, and the Act of 2 August 2002, art. 4.
 describe('CustomerPaymentsPage', () => {
-  async function render() {
+  async function render(invoices: readonly object[] = [INVOICE]) {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -38,7 +38,7 @@ describe('CustomerPaymentsPage', () => {
             get: (path: string) =>
               Promise.resolve(
                 path === '/customer-payments'
-                  ? { enabled: true, years: 7, truncated: false, invoices: [INVOICE] }
+                  ? { enabled: true, years: 7, truncated: false, invoices }
                   : { enabled: false, from: null, suggested: null, mails: [] },
               ),
           },
@@ -66,6 +66,37 @@ describe('CustomerPaymentsPage', () => {
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     expect(root.querySelector('article')?.textContent).toContain('under our terms: €90.');
+  });
+
+  it('finds the invoice a payment is for, and hides the total of a group it cuts', async () => {
+    const { fixture, root } = await render([
+      INVOICE,
+      {
+        ...INVOICE,
+        id: 'i2',
+        number: '2026-0002',
+        billToName: 'Société Exemple',
+        grossCents: 98_765,
+      },
+    ]);
+    const search = (query: string): (string | null)[] => {
+      const field = root.querySelector<HTMLInputElement>('#customer-payments-search');
+      if (field === null) throw new Error('no search field');
+      field.value = query;
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      return [...root.querySelectorAll('[data-invoice]')].map((row) =>
+        row.getAttribute('data-invoice'),
+      );
+    };
+    expect(root.querySelector('[data-group] > .amount')?.textContent).toContain('1,987.65');
+    expect(search('987.65')).toEqual(['2026-0002']);
+    expect(root.querySelector('[data-group] > .amount')).toBeNull();
+    expect(root.textContent).toContain('1 of 2 match.');
+    expect(search('societe')).toEqual(['2026-0002']);
+    expect(search('house 0001')).toEqual(['2026-0001']);
+    expect(search('nobody')).toEqual([]);
+    expect(search('')).toHaveLength(2);
   });
 
   it('gives the term between businesses where an invoice has no due day', async () => {

@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { VehicleView, Worksite } from '../api/models';
 import { formatEuro } from '../shared/expense-receipts';
+import { ListSearch } from '../shared/list-search';
+import { matchesSearch } from '../shared/site-search';
 import { shiftDays } from '../shared/today';
 import {
   CONFORMITIES,
@@ -29,7 +31,7 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
  */
 @Component({
   selector: 'flie-tools',
-  imports: [RouterLink, RegisterForm, PrintButton, ToolPlaceList, ToolPlaces],
+  imports: [RouterLink, RegisterForm, PrintButton, ToolPlaceList, ToolPlaces, ListSearch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -137,6 +139,14 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
         }
         <section class="card" aria-labelledby="tool-list">
           <h2 id="tool-list">{{ i18n.t('tools.list') }}</h2>
+          <flie-list-search
+            fieldId="tools-search"
+            [hint]="i18n.t('tools.searchHint')"
+            [shown]="shownTools().length"
+            [total]="listedTools().length"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
           <ul class="rows">
             @for (tool of shownTools(); track tool.id) {
               <li class="row">
@@ -204,8 +214,14 @@ export class Tools extends RegisterPage<Tool> {
   protected readonly gone = computed(
     () => this.records().filter((tool) => tool.goneOn !== null).length,
   );
-  protected readonly shownTools = computed(() =>
+  protected readonly listedTools = computed(() =>
     this.records().filter((tool) => this.all() || tool.goneOn === null),
+  );
+  protected readonly query = signal('');
+  protected readonly shownTools = computed(() =>
+    this.listedTools().filter((tool) =>
+      matchesSearch(this.query(), [this.label(tool), this.details(tool)]),
+    ),
   );
   protected readonly fields = computed((): FormField[] => [
     {
@@ -283,6 +299,8 @@ export class Tools extends RegisterPage<Tool> {
   }
   /** An own tool keeps no hire facts, also after it was entered as hired by mistake. */
   protected saveTool(fields: FieldValues): Promise<void> {
+    // A tool that was just added must be in sight.
+    if (this.editing() === null) this.query.set('');
     return this.save(
       fields['ownership'] === 'own'
         ? { ...fields, ...Object.fromEntries(HIRE_FIELDS.map((name) => [name, null])) }

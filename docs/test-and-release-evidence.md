@@ -244,3 +244,4 @@
 | [EV-efece7be-fc5a-4278-ac25-7b241dd9aa7b](evidence/ev-efece7be-fc5a-4278-ac25-7b241dd9aa7b.md#ev-efece7be-fc5a-4278-ac25-7b241dd9aa7b) | Agency invoices in a mixed week (BC15) |
 | [EV-9412ca1a-965c-4c24-bbd8-42c637f06749](evidence/ev-9412ca1a-965c-4c24-bbd8-42c637f06749.md#ev-9412ca1a-965c-4c24-bbd8-42c637f06749) | Registers of issued credit notes and invoices (BC10) |
 | [EV-8db11623-5703-4f36-8f1e-7ef6dc9d724c](evidence/ev-8db11623-5703-4f36-8f1e-7ef6dc9d724c.md#ev-8db11623-5703-4f36-8f1e-7ef6dc9d724c) | Searching invoices, supplier invoices and quotations (BC10, BC38, BC69) |
+| [EV-91d9d67e-b674-4a35-8e82-42798fc02afd](evidence/ev-91d9d67e-b674-4a35-8e82-42798fc02afd.md#ev-91d9d67e-b674-4a35-8e82-42798fc02afd) | Searching customer payments, orders, tools, workers and sites (BC66, BC13, BC72) |

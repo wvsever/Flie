@@ -49,3 +49,27 @@ test('the office finds a supplier invoice by its number or its amount', async ({
   await expect(roof).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+// ADR 0080 amendment: the same field on the lists of workers and sites.
+test('the office finds a worker and a site', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  for (const [path, heading] of [
+    ['/workers', 'Workers'],
+    ['/sites', 'Sites'],
+  ] as const) {
+    await page.goto(path);
+    const card = page.getByRole('region', { name: heading, exact: true });
+    const titles = card.locator('.row-title');
+    await expect(titles.nth(1)).toBeVisible();
+    const last = (await titles.last().innerText()).trim();
+    const search = card.getByRole('searchbox', { name: 'Search this list' });
+    await search.fill(last.toUpperCase());
+    await expect(titles.filter({ hasText: last })).toBeVisible();
+    await expect(card).toContainText(/\d+ of \d+ match\./);
+    await search.fill('no such name');
+    await expect(titles).toHaveCount(0);
+    await expectNoAxeViolations(page);
+    await search.fill('');
+    await expect(titles.nth(1)).toBeVisible();
+  }
+});

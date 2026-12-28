@@ -49,3 +49,16 @@ Status: accepted by the agent on 28 December 2026, within [BC38](../belgian-cons
 **Rejected:** searching on the server, which would need another query and would put names and amounts in a request address, for lists a page already holds.
 
 Evidence: [EV-8db11623-5703-4f36-8f1e-7ef6dc9d724c](../evidence/ev-8db11623-5703-4f36-8f1e-7ef6dc9d724c.md).
+
+## Amendment: the search on five more lists (28 December 2026)
+
+Status: accepted by the agent on 28 December 2026. The same field, in the page only, now also stands above:
+
+- **Paid and late invoices** ([BC66](../belgian-construction/bc66.md)): number, customer, VAT number, customer's reference, project, and the amount of the invoice or what is still open. While a search is typed the total of each group is hidden, because the group then shows only some of its invoices.
+- **Orders** on Purchases ([BC13](../belgian-construction/bc13.md)): supplier, site, reference, item and the number of a matched invoice, within the period shown.
+- **Tools** ([BC72](../belgian-construction/bc72.md)): name, number, kind, hire company and place.
+- **Workers**: name and employer. **Sites**: name, address and project. Each person still finds only what the server already gave them: a supervisor their own sites.
+
+Adding a worker, site, order or tool clears the search, so that the new line is in sight. The list of projects under **Sites** has no search: its rows hold forms, and hiding a row would lose what somebody typed in it.
+
+Evidence: [EV-91d9d67e-b674-4a35-8e82-42798fc02afd](../evidence/ev-91d9d67e-b674-4a35-8e82-42798fc02afd.md).

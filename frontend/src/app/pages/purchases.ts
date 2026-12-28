@@ -18,6 +18,9 @@ import type {
   Worksite,
 } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
+import { ListSearch } from '../shared/list-search';
+import { matchesSearch } from '../shared/site-search';
+
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
@@ -52,7 +55,7 @@ interface Asking {
  */
 @Component({
   selector: 'flie-purchases',
-  imports: [LetterMail, PurchaseForm, PurchaseOutbox, RouterLink],
+  imports: [LetterMail, ListSearch, PurchaseForm, PurchaseOutbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -267,8 +270,16 @@ interface Asking {
           @if (list() !== null && orders().length === 0) {
             <p class="muted">{{ i18n.t('purchases.noOrders') }}</p>
           }
+          <flie-list-search
+            fieldId="purchases-search"
+            [hint]="i18n.t('purchases.searchHint')"
+            [shown]="shownOrders().length"
+            [total]="orders().length"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
           <ul class="rows">
-            @for (order of orders(); track order.id) {
+            @for (order of shownOrders(); track order.id) {
               <li class="row">
                 <div class="row-main">
                   <span class="row-title">{{ order.supplierName }}</span>
@@ -468,6 +479,17 @@ export default class Purchases implements OnInit {
   protected readonly to = signal(localToday(this.company.timeZone()));
   protected readonly from = signal(shiftDays(localToday(this.company.timeZone()), -30));
   protected readonly orders = computed(() => this.list()?.orders ?? []);
+  protected readonly query = signal('');
+  protected readonly shownOrders = computed(() =>
+    this.orders().filter((order) =>
+      matchesSearch(this.query(), [
+        order.supplierName,
+        this.aboutOrder(order),
+        ...order.lines.map((line) => line.item),
+        ...this.invoicesOf(order).map((invoice) => invoice.number),
+      ]),
+    ),
+  );
   protected readonly open = computed(() =>
     (this.list()?.requests ?? []).filter((request) => request.state === 'open'),
   );
@@ -741,6 +763,7 @@ export default class Purchases implements OnInit {
 
   protected ordered(): void {
     this.ordering.set(null);
+    this.query.set('');
     this.say('purchases.orderSaved', false);
     void this.load();
   }

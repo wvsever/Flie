@@ -7452,6 +7452,11 @@ export const pagesEn = {
     'This document is already recorded: same supplier, number and date.',
   'listSearch.label': 'Search this list',
   'listSearch.found': '{shown} of {total} match.',
+  'customerPayments.searchHint': 'By number, customer, VAT number, reference, project or amount.',
+  'purchases.searchHint': 'By supplier, site, reference, item or invoice number.',
+  'tools.searchHint': 'By name, number, kind, hire company or place.',
+  'workers.searchHint': 'By name or employer.',
+  'sites.searchHint': 'By name, address or project.',
   'invoices.searchHint': 'By number, customer, project or amount.',
   'invoices.truncated':
     'At most 1,000 documents are shown here: the drafts, then the newest. The registers hold every issued one.',

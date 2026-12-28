@@ -12,7 +12,9 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
+import { ListSearch } from '../shared/list-search';
 import { amountText, parseAmountCents } from '../shared/quotations';
+import { matchesSearch } from '../shared/site-search';
 import { localToday } from '../shared/today';
 import {
   askableCents,
@@ -59,7 +61,7 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
  */
 @Component({
   selector: 'flie-customer-payments',
-  imports: [LateClaimPanel, LetterMail, RouterLink, OfficePaper],
+  imports: [LateClaimPanel, LetterMail, ListSearch, RouterLink, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -107,14 +109,22 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
           @if (listed.truncated) {
             <p class="notice small" role="note">{{ i18n.t('customerPayments.truncated') }}</p>
           }
-          @for (group of groups(); track group.name) {
+          <flie-list-search
+            fieldId="customer-payments-search"
+            [hint]="i18n.t('customerPayments.searchHint')"
+            [shown]="countInvoices(shownGroups())"
+            [total]="countInvoices(groups())"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
+          @for (group of shownGroups(); track group.name) {
             <section
               class="card"
               [attr.aria-labelledby]="'group-' + group.name"
               [attr.data-group]="group.name"
             >
               <h2 [id]="'group-' + group.name">{{ i18n.t(groupKey(group.name)) }}</h2>
-              @if (group.name !== 'settled') {
+              @if (group.name !== 'settled' && query().trim() === '') {
                 <p class="amount">
                   {{ i18n.t('customerPayments.total', { amount: euro(group.cents) }) }}
                 </p>
@@ -368,7 +378,9 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
               </ul>
             </section>
           } @empty {
-            <p class="muted">{{ i18n.t('customerPayments.none') }}</p>
+            @if (groups().length === 0) {
+              <p class="muted">{{ i18n.t('customerPayments.none') }}</p>
+            }
           }
           <p class="muted small">{{ i18n.t('customerPayments.kept', { years: listed.years }) }}</p>
           <p class="muted small">{{ i18n.t('customerPayments.source') }}</p>
@@ -414,6 +426,26 @@ export class CustomerPaymentsPage implements OnInit {
       };
     }).filter((group) => group.invoices.length > 0);
   });
+  protected readonly query = signal('');
+  /** The invoices that match the search; a group's total is hidden while it shows only some. */
+  protected readonly shownGroups = computed(() =>
+    this.groups().flatMap((group) => {
+      const invoices = group.invoices.filter((invoice) =>
+        matchesSearch(this.query(), [
+          invoice.number,
+          invoice.billToName,
+          invoice.billToVatNumber,
+          invoice.customerReference,
+          invoice.projectLabel,
+          ...[invoice.grossCents, openCents(invoice)].flatMap((cents) => [
+            amountText(cents),
+            this.euro(cents),
+          ]),
+        ]),
+      );
+      return invoices.length === 0 ? [] : [{ ...group, invoices }];
+    }),
+  );
   protected readonly complete = computed(
     () =>
       this.day() !== '' &&
@@ -433,6 +465,9 @@ export class CustomerPaymentsPage implements OnInit {
     void this.run(() => Promise.resolve());
   }
 
+  protected countInvoices(groups: readonly { readonly invoices: readonly unknown[] }[]): number {
+    return groups.reduce((sum, { invoices }) => sum + invoices.length, 0);
+  }
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
   }
