@@ -471,6 +471,7 @@ export type RouteId =
   | 'workOrder.photos.list'
   | 'workOrder.materials.list'
   | 'workOrder.materials.book'
+  | 'workOrder.deliveries'
   | 'workOrder.signatures.list'
   | 'workOrder.signatures.sign'
   | 'workOrder.signature.email'
@@ -1921,6 +1922,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'compliancePolicy.get', PUT: 'compliancePolicy.update' },
   },
   { path: '/work-orders/:id/photos', methods: { GET: 'workOrder.photos.list' } },
+  {
+    path: '/work-orders/:id/deliveries',
+    methods: { GET: 'workOrder.deliveries' },
+  },
   {
     path: '/work-orders/:id/materials',
     methods: { GET: 'workOrder.materials.list', POST: 'workOrder.materials.book' },

@@ -7930,6 +7930,39 @@ paths:
                     type: array
                     items: { $ref: '#/components/schemas/ListedPhoto' }
         '404': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/deliveries:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listDeliveredForWorkOrder
+      summary: What arrived of the orders made for a work order, to book as material used (BC13, ADR 0086).
+      description: >-
+        Same access as the work order; anyone else gets 404. Never a price, a note or who recorded the delivery.
+        Withdrawn deliveries and lines of which nothing came are left out. Booking a line under its bookingId on
+        /work-orders/{id}/materials counts it once, whoever sends it.
+      responses:
+        '200':
+          description: The delivered lines, those of the oldest order first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lines]
+                properties:
+                  lines:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [bookingId, item, quantityThousandths, unit, deliveredOn, supplierName]
+                      properties:
+                        bookingId: { type: string, format: uuid }
+                        item: { type: string }
+                        quantityThousandths: { type: integer, minimum: 1 }
+                        unit: { $ref: '#/components/schemas/MaterialUnit' }
+                        deliveredOn: { type: string, format: date }
+                        supplierName: { type: string }
+        '404': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/materials:
     parameters:
       - $ref: '#/components/parameters/Id'

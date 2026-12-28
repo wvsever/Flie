@@ -978,6 +978,12 @@ export const pagesNl: PageMessages = {
   'materials.refused.already-reversed': 'Die boeking is al ongedaan gemaakt.',
   'materials.refused.not-reversible':
     'Een ongedaanmaking maak je niet ongedaan; boek het materiaal opnieuw.',
+  'materials.delivered':
+    'Geleverd voor dit werk. Neem over wat gebruikt is, en verlaag de hoeveelheid als er over is:',
+  'materials.deliveredBooked': 'al {amount} geboekt',
+  'materials.takeOver': 'Overnemen',
+  'materials.takeOverLabel': '{item} overnemen van de levering',
+  'materials.refused.mutation-reused': 'Deze levering is al op deze werkopdracht geboekt.',
   'materials.refused.other': 'De boeking is geweigerd.',
   'materials.unit.piece': 'stuks',
   'materials.unit.metre': 'm',

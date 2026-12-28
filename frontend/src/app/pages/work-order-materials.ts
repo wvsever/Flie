@@ -11,7 +11,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { Material, MaterialUnit, WorkOrder } from '../api/models';
+import type { DeliveredMaterial, Material, MaterialUnit, WorkOrder } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { CompanyProfile } from '../company/company.service';
@@ -100,9 +100,11 @@ import {
               <span>{{ describe(action) }}</span>
               @if (action.state === 'rejected') {
                 <span class="notice notice-error" role="alert">{{ refusal(action) }}</span>
-                <button type="button" class="btn btn-secondary" (click)="retry(action)">
-                  {{ i18n.t('materials.retry') }}
-                </button>
+                @if (action.reason !== 'mutation-reused') {
+                  <button type="button" class="btn btn-secondary" (click)="retry(action)">
+                    {{ i18n.t('materials.retry') }}
+                  </button>
+                }
                 <button type="button" class="btn btn-secondary" (click)="discard(action)">
                   {{ i18n.t('materials.discard') }}
                 </button>
@@ -153,6 +155,33 @@ import {
       }
       @if (canBook()) {
         @if (open()) {
+          @if (offered().length > 0) {
+            <div class="delivered small">
+              <p [id]="listId() + '-delivered'">{{ i18n.t('materials.delivered') }}</p>
+              <ul class="rows" [attr.aria-labelledby]="listId() + '-delivered'">
+                @for (line of offered(); track line.bookingId) {
+                  <li>
+                    <span>{{ amount(line) }} · {{ line.item }}</span>
+                    <span class="muted">
+                      {{ line.supplierName }}, {{ i18n.formatLocalDate(line.deliveredOn) }}
+                      @if (bookedAlready(line); as booked) {
+                        · {{ i18n.t('materials.deliveredBooked', { amount: booked }) }}
+                      }
+                    </span>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [attr.aria-label]="i18n.t('materials.takeOverLabel', { item: line.item })"
+                      [attr.aria-pressed]="taken()?.bookingId === line.bookingId"
+                      (click)="takeOver(line)"
+                    >
+                      {{ i18n.t('materials.takeOver') }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
           <form (submit)="book($event)">
             <label>
               <span class="small">{{ i18n.t('materials.item') }}</span>
@@ -163,7 +192,7 @@ import {
                 autocomplete="off"
                 [attr.list]="listId()"
                 [value]="item()"
-                (input)="item.set(value($event))"
+                (input)="typeItem(value($event))"
               />
               <datalist [id]="listId()">
                 @for (known of known(); track known) {
@@ -177,6 +206,7 @@ import {
                 <input
                   type="text"
                   name="quantity"
+                  [id]="listId() + '-quantity'"
                   inputmode="decimal"
                   autocomplete="off"
                   [value]="quantity()"
@@ -198,13 +228,13 @@ import {
               <button type="submit" class="btn btn-primary" [disabled]="busy()">
                 {{ i18n.t('materials.book') }}
               </button>
-              <button type="button" class="btn btn-secondary" (click)="open.set(false)">
+              <button type="button" class="btn btn-secondary" (click)="cancel()">
                 {{ i18n.t('materials.cancel') }}
               </button>
             </div>
           </form>
         } @else {
-          <button type="button" class="btn btn-secondary" (click)="open.set(true)">
+          <button type="button" class="btn btn-secondary" (click)="start()">
             {{ i18n.t('materials.add') }}
           </button>
         }
@@ -230,6 +260,10 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
   protected readonly item = signal('');
   protected readonly quantity = signal('');
   protected readonly unit = signal<MaterialUnit>('piece');
+  /** What arrived for this order, read when the form opens; empty offline and without orders. */
+  private readonly delivered = signal<readonly DeliveredMaterial[]>([]);
+  /** The delivered line the form was filled in from. */
+  protected readonly taken = signal<DeliveredMaterial | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly sums = computed(() => totals(this.rows()));
   protected readonly known = computed(() => knownItems(this.rows()));
@@ -239,6 +273,14 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
   protected readonly waiting = computed(() =>
     this.outbox.actions().filter((action) => action.path === this.path()),
   );
+  /** Delivered lines not taken over yet, neither in the ledger nor waiting on this phone. */
+  protected readonly offered = computed(() => {
+    const used = new Set([
+      ...this.rows().map((row) => row.id),
+      ...this.waiting().map((action) => action.id),
+    ]);
+    return this.delivered().filter((line) => !used.has(line.bookingId));
+  });
 
   constructor() {
     // Read the ledger again once a booking that was waiting has been confirmed.
@@ -287,6 +329,51 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
     }
   }
 
+  protected start(): void {
+    this.open.set(true);
+    void this.loadDelivered();
+  }
+
+  protected cancel(): void {
+    this.open.set(false);
+    this.taken.set(null);
+  }
+
+  private async loadDelivered(): Promise<void> {
+    try {
+      const answer = await this.api.get<{ lines: DeliveredMaterial[] }>(
+        `/work-orders/${this.order().id}/deliveries`,
+      );
+      this.delivered.set(answer.lines);
+    } catch {
+      // Offline: material is typed as before.
+    }
+  }
+
+  /** Fills in the form from a delivered line; the person lowers the quantity when less was used. */
+  protected takeOver(line: DeliveredMaterial): void {
+    this.taken.set(line);
+    this.item.set(line.item);
+    this.quantity.set(String(line.quantityThousandths / 1000).replace('.', ','));
+    this.unit.set(line.unit);
+    document.getElementById(`${this.listId()}-quantity`)?.focus();
+  }
+
+  /** Another item is another booking: the delivered line stays on offer. */
+  protected typeItem(text: string): void {
+    this.item.set(text);
+    this.taken.set(null);
+  }
+
+  /** What stands on the order of the same item and unit, perhaps typed by hand before. */
+  protected bookedAlready(line: DeliveredMaterial): string | null {
+    const item = line.item.toLocaleLowerCase();
+    const total = this.sums().find(
+      (sum) => sum.unit === line.unit && sum.item.toLocaleLowerCase() === item,
+    );
+    return total === undefined ? null : this.amount(total);
+  }
+
   protected value(event: Event): string {
     return (event.target as HTMLInputElement).value;
   }
@@ -314,7 +401,7 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
     }).format(new Date(iso));
   }
 
-  protected amount(total: MaterialTotal): string {
+  protected amount(total: Omit<MaterialTotal, 'item'>): string {
     return this.format(total.quantityThousandths, total.unit);
   }
 
@@ -334,7 +421,9 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
 
   protected refusal(action: OutboxAction): string {
     const reason = action.reason ?? '';
-    return ['not-bookable', 'too-many-materials', 'worker-inactive'].includes(reason)
+    return ['not-bookable', 'too-many-materials', 'worker-inactive', 'mutation-reused'].includes(
+      reason,
+    )
       ? this.i18n.t(`materials.refused.${reason}` as MessageKey)
       : this.i18n.t('materials.refused.other');
   }
@@ -354,7 +443,8 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
       });
       return;
     }
-    const body = { id: crypto.randomUUID(), item, quantityThousandths, unit: this.unit() };
+    const id = this.taken()?.bookingId ?? crypto.randomUUID();
+    const body = { id, item, quantityThousandths, unit: this.unit() };
     this.busy.set(true);
     try {
       if (this.reviewer()) {
@@ -367,6 +457,7 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
       }
       this.item.set('');
       this.quantity.set('');
+      this.taken.set(null);
       this.open.set(false);
       this.message.set({ text: this.i18n.t('materials.booked'), error: false });
     } catch (error: unknown) {
@@ -390,10 +481,13 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
     }
   }
 
-  /** Sends a refused booking again as a new one, after the reason was dealt with. */
+  /**
+   * Sends a refused booking again, after the reason was dealt with. It keeps its id: nothing was
+   * stored under it, and a delivered line must still count once.
+   */
   protected async retry(action: OutboxAction): Promise<void> {
     await this.outbox.discard(action.id);
-    await this.outbox.add(this.path(), { ...action.body, id: crypto.randomUUID() });
+    await this.outbox.add(this.path(), { ...action.body, id: action.id });
     void this.outbox.sync();
   }
 
@@ -404,7 +498,15 @@ export class WorkOrderMaterials implements OnInit, OnDestroy {
   private failure(error: unknown): string {
     if (error instanceof ApiError && error.status === 0) return this.i18n.t('materials.offline');
     if (error instanceof ApiError && error.reason !== null) {
-      const known = ['not-bookable', 'too-many-materials', 'already-reversed', 'not-reversible'];
+      // Someone else took the delivered line over meanwhile: show their booking.
+      if (error.reason === 'mutation-reused') void this.load();
+      const known = [
+        'not-bookable',
+        'too-many-materials',
+        'already-reversed',
+        'not-reversible',
+        'mutation-reused',
+      ];
       if (known.includes(error.reason))
         return this.i18n.t(`materials.refused.${error.reason}` as MessageKey);
     }

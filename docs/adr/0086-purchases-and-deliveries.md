@@ -30,7 +30,7 @@ Two questions decide whether the agent may accept this ADR:
 
 ## Deferred
 
-- Sending an order to a supplier (by e-mail since 28 December 2026: [ADR 0190](0190-letters-by-email.md)), prices with VAT, partial prices per delivery, and booking a delivery as material used on a work order.
+- Sending an order to a supplier (by e-mail since 28 December 2026: [ADR 0190](0190-letters-by-email.md)), prices with VAT, partial prices per delivery, and booking a delivery as material used on a work order (built since: see the last amendment).
 
 ## Amendment: the supplier's invoice (23 December 2026)
 
@@ -62,3 +62,13 @@ Accepted by the agent on 26 December 2026, on the same grounds: no new kind of p
 - **Only the document on the page.** A file with another number, kind or supplier number is refused, and the message names what it is.
 - **Equal lines are proposed, the rest is chosen.** A line counts for an order line when name and unit are the same and only one order line fits. For every other line a person picks the order line or leaves it as not ordered. A line in another unit that Flie knows is not offered, because Flie converts nothing.
 - **Filled in, not saved.** Lines for the same order line are added up, corrections below zero included. The quantities appear in the form, and the office checks and saves them as before.
+
+## Amendment: a delivery booked as material (28 December 2026)
+
+Accepted by the agent on 28 December 2026, on the same grounds: no new kind of personal data, and no legal rule. No migration. A worker typed the item, unit and quantity on the work order again, although the delivery already held them.
+
+- **Offered, never booked by itself.** What arrives is not what is used. When a person opens **Book material** on a work order, the form lists what arrived of the orders made for that work order. **Take over** fills in the item, quantity and unit, and the person lowers the quantity when some is left.
+- **Counts once.** `GET /work-orders/{id}/deliveries` gives each delivered line the id its booking takes, derived from the work order, the delivery and the line. The ledger refuses a second row under the same id ([ADR 0026](0026-materials-ledger.md)), so two phones cannot book the same line twice, also offline. A line in the ledger, or waiting on this phone, is no longer offered.
+- **Typed by hand before.** The list says how much of the same item and unit is already booked, because Flie cannot know whether that was this delivery.
+- **Who.** Whoever may see the work order. The answer holds no price, no note and no name of who recorded the delivery.
+- **Limits.** An order made for the site, without a work order, is not offered. A line that was undone is booked again by hand. Withdrawing a delivery leaves the material booked from it, so a person undoes that too. Offline the list is empty and material is typed as before.

@@ -995,6 +995,13 @@ export const pagesFr: PageMessages = {
   'materials.refused.already-reversed': 'Cette écriture a déjà été annulée.',
   'materials.refused.not-reversible':
     'Une annulation ne s’annule pas ; comptabilisez à nouveau le matériel.',
+  'materials.delivered':
+    'Livré pour ce travail. Reprenez ce qui a été utilisé, et diminuez la quantité s’il en reste :',
+  'materials.deliveredBooked': 'déjà comptabilisé : {amount}',
+  'materials.takeOver': 'Reprendre',
+  'materials.takeOverLabel': 'Reprendre {item} de la livraison',
+  'materials.refused.mutation-reused':
+    'Cette livraison est déjà comptabilisée sur ce bon de travail.',
   'materials.refused.other': 'L’écriture a été refusée.',
   'materials.unit.piece': 'pièces',
   'materials.unit.metre': 'm',

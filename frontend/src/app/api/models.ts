@@ -859,6 +859,16 @@ export interface Material {
   readonly mine: boolean;
 }
 
+/** One delivered line of an order made for a work order; its booking takes `bookingId`. */
+export interface DeliveredMaterial {
+  readonly bookingId: string;
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: MaterialUnit;
+  readonly deliveredOn: string;
+  readonly supplierName: string;
+}
+
 /** A customer's signature on a completed work order (E1, ADR 0027). */
 export interface Signature {
   readonly id: string;
