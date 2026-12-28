@@ -14,7 +14,16 @@ import { ListSearch } from '../shared/list-search';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { PRINT_AREA_STYLES, printArea } from '../shared/print-area';
 import { matchesSearch } from '../shared/site-search';
-import { bySite, forCompany, isLate, responsibleCompanies, type Snag } from '../shared/snags';
+import { Session } from '../session/session.service';
+import {
+  bySite,
+  forCompany,
+  isLate,
+  responsibleCompanies,
+  sitesSnagLetter,
+  type Snag,
+} from '../shared/snags';
+import { LetterMail } from './letter-mail';
 import { localToday } from '../shared/today';
 
 type OpenSnag = Pick<
@@ -35,6 +44,7 @@ export interface OpenSnags {
   readonly snags: readonly OpenSnag[];
   /** There are more than the list holds. */
   readonly more: boolean;
+  readonly ownCompanyId: string | null;
 }
 
 /** What the page shows: everything, what still has to be fixed, what is late or what to accept. */
@@ -50,7 +60,7 @@ const NOBODY = 'nobody';
  */
 @Component({
   selector: 'flie-open-snags',
-  imports: [RouterLink, RunMessage, ListSearch],
+  imports: [RouterLink, RunMessage, ListSearch, LetterMail],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The print rules hide the rest of the page, so they cannot be scoped to this component.
   encapsulation: ViewEncapsulation.None,
@@ -75,7 +85,7 @@ const NOBODY = 'nobody';
               <label class="field-label" for="open-snags-company">{{
                 i18n.t('snags.responsible')
               }}</label>
-              <select id="open-snags-company" (change)="company.set($any($event.target).value)">
+              <select id="open-snags-company" (change)="chooseCompany($any($event.target).value)">
                 <option value="" [selected]="company() === ''">
                   {{ i18n.t('snags.printAll') }}
                 </option>
@@ -109,11 +119,31 @@ const NOBODY = 'nobody';
             (queryChange)="query.set($event)"
           />
           @if (rows().length > 0) {
-            <p>
+            <p class="row-actions">
               <button type="button" class="btn btn-secondary" (click)="print(paper)">
                 {{ i18n.t('openSnags.print') }}
               </button>
+              @if (mailable(); as to) {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [attr.aria-expanded]="mailing() !== null"
+                  (click)="mail(to)"
+                >
+                  {{ i18n.t('snags.mail', { company: to.name }) }}
+                </button>
+              }
             </p>
+          }
+          @if (mailing(); as mailing) {
+            <flie-letter-mail
+              kind="company-snags"
+              whenOff="snags.mailOff"
+              [subjectId]="mailing.companyId"
+              [title]="mailing.title"
+              [paragraphs]="mailing.paragraphs"
+              [writtenOn]="mailing.writtenOn"
+            />
           }
         }
         @for (group of groups(); track group.snags[0]?.worksiteId) {
@@ -205,6 +235,7 @@ const NOBODY = 'nobody';
 export default class OpenSnagsPage {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
+  private readonly session = inject(Session);
   protected readonly profile = inject(CompanyProfile);
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly page = signal<OpenSnags | null>(null);
@@ -246,6 +277,24 @@ export default class OpenSnagsPage {
     return this.companies().find((party) => party.id === id)?.name ?? this.i18n.t('snags.nobody');
   });
 
+  /**
+   * The company an administrator can e-mail all its open snags to, whatever the other choices show;
+   * never the own company, nor from a list that was cut off.
+   */
+  protected readonly mailable = computed(() => {
+    const page = this.page();
+    const id = this.company();
+    if (!this.session.isAdmin() || page === null || page.more || id === page.ownCompanyId)
+      return null;
+    const party = this.companies().find((each) => each.id === id);
+    const open = forCompany(page.snags, id).filter((snag) => snag.state === 'open');
+    return party === undefined || open.length === 0 ? null : { ...party, open };
+  });
+  /** The letter being written, as the list was when it was opened. */
+  protected readonly mailing = signal<
+    (ReturnType<typeof sitesSnagLetter> & { companyId: string; writtenOn: string }) | null
+  >(null);
+
   constructor() {
     void this.run.do(() => Promise.resolve());
   }
@@ -256,6 +305,23 @@ export default class OpenSnagsPage {
 
   protected today(): string {
     return localToday(this.profile.timeZone());
+  }
+
+  protected chooseCompany(id: string): void {
+    this.mailing.set(null);
+    this.company.set(id);
+  }
+
+  protected mail(to: NonNullable<ReturnType<typeof this.mailable>>): void {
+    this.mailing.update((shown) =>
+      shown === null
+        ? {
+            ...sitesSnagLetter(this.i18n, to.open, to.name, this.profile.name()),
+            companyId: to.id,
+            writtenOn: this.today(),
+          }
+        : null,
+    );
   }
 
   protected print(paper: HTMLElement): void {

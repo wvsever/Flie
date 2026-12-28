@@ -25,7 +25,8 @@ type Kind =
   | 'late-claim'
   | 'access-notice'
   | 'purchase-order'
-  | 'snag-list';
+  | 'snag-list'
+  | 'company-snags';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -208,13 +209,39 @@ describe('letters by e-mail', () => {
     const supervisor = await signIn(DEMO.supervisor);
     expect((await send(list(ROOFER), { cookie: supervisor })).status).toBe(404);
 
+    // One letter for all its sites is about the company alone, and proposes the same address.
+    const all = (companyId: string, over: Fields = {}) => letter('company-snags', companyId, over);
+    const listedAll = async (companyId: string) =>
+      json<{ suggested: string | null; mails: Fields[] }>(
+        await call(`${PATH}?kind=company-snags&subjectId=${companyId}`, {
+          cookie: admin,
+          env: MAIL,
+        }),
+      );
+    expect(await listedAll(ROOFER)).toMatchObject({ suggested: 'ann@example.invalid', mails: [] });
+    expect((await send(all(OWN))).status).toBe(404);
+    expect((await send(all(crypto.randomUUID()))).status).toBe(404);
+    expect((await send(all(ROOFER), { cookie: supervisor })).status).toBe(404);
+    expect(await reason(send(all(ROOFER, { companyId: ROOFER })))).toEqual([422, 'companyId']);
+    const whole = all(ROOFER);
+    expect((await send(whole)).status).toBe(201);
+    expect((await send(whole)).status).toBe(200);
+    expect(await listedAll(ROOFER)).toMatchObject({
+      mails: [{ state: 'sent', subjectId: ROOFER, companyId: null }],
+    });
+    // Each kind lists its own letters only.
+    expect((await listed(ROOFER)).mails).toHaveLength(1);
+
     // Reported fixed, nothing is left to ask; what went out can still be read.
     await run("UPDATE snags SET state = 'fixed' WHERE responsible_employer_id = ?", ROOFER);
     expect(await reason(send(list(ROOFER)))).toEqual([409, 'no-snags']);
+    expect(await reason(send(all(ROOFER)))).toEqual([409, 'no-snags']);
     await run('DELETE FROM snags WHERE responsible_employer_id = ?', ROOFER);
     expect((await listed(ROOFER)).mails).toHaveLength(1);
+    expect((await listedAll(ROOFER)).mails).toHaveLength(1);
     await run("UPDATE worksites SET state = 'archived' WHERE id = ?", SITE);
     expect(await reason(send(list(other)))).toEqual([409, 'no-snags']);
+    expect(await reason(send(all(other)))).toEqual([409, 'no-snags']);
   });
 
   it('sends a reminder once and records it on the invoice', async () => {
@@ -647,6 +674,20 @@ describe('letters by e-mail', () => {
        FROM letter_mails WHERE kind = 'street-invitation'`,
       crypto.randomUUID(),
     );
+    // One about all sites goes with its company, or after a year.
+    for (const writtenOn of [addDays(today, -300), addDays(today, -400)])
+      await run(
+        `INSERT INTO letter_mails (id, kind, employer_id, recipient, subject, body, written_on,
+           provider, state, created_at, updated_at)
+         SELECT ?1, 'company-snags', '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02', recipient, subject,
+           body, ?2, provider, 'unconfirmed', created_at, updated_at
+         FROM letter_mails WHERE kind = 'street-invitation'`,
+        crypto.randomUUID(),
+        writtenOn,
+      );
+    await nightly();
+    expect(await count("letter_mails WHERE kind = 'company-snags'")).toBe(1);
+    await run("DELETE FROM letter_mails WHERE kind = 'company-snags'");
     await run("UPDATE letter_mails SET written_on = '2001-01-01'");
     await choose({ letterMails: false });
     await nightly();

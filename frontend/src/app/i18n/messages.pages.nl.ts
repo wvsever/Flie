@@ -4710,6 +4710,9 @@ export const pagesNl: PageMessages = {
   'openSnags.noMatch': 'Geen punt past bij deze keuze.',
   'openSnags.print': 'Deze lijst afdrukken',
   'openSnags.printedSearch': 'Alleen wat past bij de zoekopdracht “{query}”.',
+  'openSnags.mailSubject': 'Op te lossen punten op alle werven',
+  'openSnags.mailOpening':
+    'Dag,\n\nDeze punten op onze werven zijn nog op te lossen door {company}.',
   'openSnags.part.all': 'Open en hersteld',
   'openSnags.part.open': 'Te herstellen',
   'openSnags.part.late': 'Te laat',

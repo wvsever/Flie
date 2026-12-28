@@ -4759,6 +4759,9 @@ export const pagesFr: PageMessages = {
   'openSnags.noMatch': 'Aucune réserve ne correspond à ce choix.',
   'openSnags.print': 'Imprimer cette liste',
   'openSnags.printedSearch': 'Seulement ce qui correspond à la recherche « {query} ».',
+  'openSnags.mailSubject': 'Points à corriger sur tous les chantiers',
+  'openSnags.mailOpening':
+    'Bonjour,\n\nCes points sur nos chantiers doivent encore être corrigés par {company}.',
   'openSnags.part.all': 'Ouvertes et levées',
   'openSnags.part.open': 'À lever',
   'openSnags.part.late': 'En retard',

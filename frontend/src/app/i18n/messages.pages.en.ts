@@ -4622,6 +4622,9 @@ export const pagesEn = {
   'openSnags.noMatch': 'No snag matches this choice.',
   'openSnags.print': 'Print this list',
   'openSnags.printedSearch': 'Only what matches the search “{query}”.',
+  'openSnags.mailSubject': 'Snags to fix on all sites',
+  'openSnags.mailOpening':
+    'Hello,\n\nThese points on our sites are still to be fixed by {company}.',
   'openSnags.part.all': 'Open and fixed',
   'openSnags.part.open': 'To fix',
   'openSnags.part.late': 'Late',

@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { asAdmin, collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 // ADR 0190. The test server has no mail provider, so the letter's own requests are answered here;
 // backend/test/worker/letter-mails-api.test.ts holds the server's side. Everything is invented.
@@ -189,5 +189,59 @@ test('an administrator e-mails a subcontractor its snags', async ({ page }) => {
   expect(mails).toMatchObject([
     { kind: 'snag-list', companyId: '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02' },
   ]);
+  expect(problems).toEqual([]);
+});
+
+// BC19, ADR 0190: one e-mail with a subcontractor's open snags on every site; the provider is mocked.
+test('the office e-mails a subcontractor its open snags on all sites at once', async ({
+  page,
+  baseURL,
+}) => {
+  const problems = collectProblems(page);
+  const ROOFING = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02';
+  const stamp = crypto.randomUUID().slice(0, 8);
+  await asAdmin(baseURL, async (api, headers) => {
+    for (const [site, place] of [
+      ['8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01', 'Chimney'],
+      ['8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02', 'Gutter'],
+    ] as const) {
+      const response = await api.post(`/api/v1/worksites/${site}/snags`, {
+        headers,
+        data: {
+          id: crypto.randomUUID(),
+          location: `${place} ${stamp}`,
+          description: 'To put right (demo)',
+          responsibleEmployerId: ROOFING,
+        },
+      });
+      expect(response.status()).toBe(201);
+    }
+  });
+  const mails: Record<string, unknown>[] = [];
+  await page.route('**/api/v1/letter-mails**', async (route) => {
+    if (route.request().method() === 'POST') {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      const mail = { ...body, state: 'sent', failure: null, createdAt: new Date().toISOString() };
+      mails.push(mail);
+      return route.fulfill({ status: 201, json: { mail, replayed: false } });
+    }
+    return route.fulfill({
+      json: { enabled: true, from: 'office@example.invalid', suggested: null, mails },
+    });
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/open-snags');
+  await page.getByLabel('To be fixed by').selectOption(ROOFING);
+  await page.getByRole('button', { name: /^E-mail to Example Roofing/ }).click();
+  await page.getByRole('button', { name: 'Send by e-mail' }).click();
+  const text = page.getByLabel('Text', { exact: true });
+  await expect(text).toHaveValue(new RegExp(`Chimney ${stamp}[^]*Gutter ${stamp}`));
+  await page.getByLabel('E-mail address').fill('roofer@example.invalid');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Send…' }).click();
+  await page.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(page.locator('[data-letter]')).toContainText('roofer@example.invalid');
+  expect(mails).toMatchObject([{ kind: 'company-snags', subjectId: ROOFING }]);
+  expect(mails[0]).not.toHaveProperty('companyId');
   expect(problems).toEqual([]);
 });

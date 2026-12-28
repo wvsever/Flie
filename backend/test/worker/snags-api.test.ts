@@ -375,9 +375,11 @@ describe('snag photos', () => {
 
   it('lists what is not accepted on all active sites, for a supervisor on the sites they lead', async () => {
     const open = async (cookie: string) =>
-      json<{ snags: { location: string; state: string }[]; more: boolean }>(
-        await call('/api/v1/open-snags', { cookie }),
-      );
+      json<{
+        snags: { location: string; state: string }[];
+        more: boolean;
+        ownCompanyId: string;
+      }>(await call('/api/v1/open-snags', { cookie }));
     const places = async (cookie: string) => (await open(cookie)).snags.map((s) => s.location);
     await record({ location: 'No day' }, admin);
     await record({ location: 'Later', fixBy: '2027-02-01', responsibleEmployerId: ROOFING }, admin);
@@ -390,6 +392,7 @@ describe('snag photos', () => {
 
     const all = await open(admin);
     expect(all.more).toBe(false);
+    expect(all.ownCompanyId).toBe('4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01');
     expect(all.snags.map((s) => s.location)).toEqual(['Sooner', 'Later', 'No day', 'Yard, fixed']);
     expect(all.snags[1]).toEqual({
       id: expect.any(String) as string,

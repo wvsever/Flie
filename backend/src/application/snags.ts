@@ -138,6 +138,13 @@ export async function listProjectSnags(
   return ok(await deps.snags.listForProject(projectId));
 }
 
+export interface OpenSnags {
+  readonly snags: readonly OpenSnag[];
+  readonly more: boolean;
+  /** Its own snags are nothing to write to a subcontractor about. */
+  readonly ownCompanyId: string | null;
+}
+
 /** Rows the list of all sites holds; beyond them it says that there are more. */
 export const OPEN_SNAGS_MAX = 1000;
 
@@ -145,7 +152,7 @@ export const OPEN_SNAGS_MAX = 1000;
 export async function listOpenSnags(
   deps: SnagDeps,
   actor: Actor | null,
-): Promise<Result<{ readonly snags: readonly OpenSnag[]; readonly more: boolean }>> {
+): Promise<Result<OpenSnags>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const all = hasPermission(actor.role, 'sites:manage');
   if (!all && !hasPermission(actor.role, 'sites:read-supervised'))
@@ -153,8 +160,15 @@ export async function listOpenSnags(
   const sites = all
     ? null
     : await deps.store.worksiteIdsForUser(actor.userId, await today(deps), 'supervisor');
-  const found = await deps.snags.listUnaccepted(sites, OPEN_SNAGS_MAX + 1);
-  return ok({ snags: found.slice(0, OPEN_SNAGS_MAX), more: found.length > OPEN_SNAGS_MAX });
+  const [found, parties] = await Promise.all([
+    deps.snags.listUnaccepted(sites, OPEN_SNAGS_MAX + 1),
+    deps.snags.parties(),
+  ]);
+  return ok({
+    snags: found.slice(0, OPEN_SNAGS_MAX),
+    more: found.length > OPEN_SNAGS_MAX,
+    ownCompanyId: parties.find((party) => party.ownCompany)?.id ?? null,
+  });
 }
 
 async function readParty(deps: SnagDeps, value: unknown): Promise<Result<string | null>> {

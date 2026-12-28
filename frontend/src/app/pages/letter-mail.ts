@@ -24,7 +24,8 @@ export type LetterKind =
   | 'late-claim'
   | 'access-notice'
   | 'purchase-order'
-  | 'snag-list';
+  | 'snag-list'
+  | 'company-snags';
 
 interface SentLetter {
   readonly id: string;
@@ -250,9 +251,9 @@ export class LetterMail {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   readonly kind = input.required<LetterKind>();
-  /** The site, complaint, invoice, quotation version, contract, notice or order the letter is about. */
+  /** The site, complaint, invoice, quotation version, contract, notice, order or company the letter is about. */
   readonly subjectId = input.required<string>();
-  /** The company a snag list goes to; no other letter has one. */
+  /** The company the snag list of a site goes to; no other letter has one. */
   readonly companyId = input<string | null>(null);
   /** Names the button and the part; two letters about one record can stand on one page. */
   readonly label = input<MessageKey>('letterMail.title');
