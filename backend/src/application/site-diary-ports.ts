@@ -1,4 +1,4 @@
-import type { LocalDate } from '../domain/dates';
+import type { DateRange, LocalDate } from '../domain/dates';
 import type { MessageKind } from '../domain/crew-messages';
 import type { MaterialUnit } from '../domain/materials';
 import type { DiaryContent } from '../domain/site-diary';
@@ -21,6 +21,12 @@ export interface DiaryWrite extends DiaryContent {
 }
 
 /** A worker's name and, if engaged that day, their employer's, for the diary's crew lines. */
+/** An engagement, by its worker and its employer's name. */
+export interface DiaryEngagement extends DateRange {
+  readonly workerId: string;
+  readonly employerName: string;
+}
+
 export interface DiaryPerson {
   readonly workerId: string;
   readonly workerName: string;
@@ -70,6 +76,21 @@ export interface SiteDiaryStore {
   planned(worksiteId: string, date: LocalDate): Promise<DiaryPlanned[] | null>;
   /** The messages for the site's crew of that day, in the language they were written in. */
   messages(worksiteId: string, date: LocalDate): Promise<DiaryMessage[]>;
+  /** The entries of a site's days from `from` to `to`, both included, oldest first. */
+  entriesBetween(worksiteId: string, from: LocalDate, to: LocalDate): Promise<DiaryEntry[]>;
+  /** When, within those days, this user supervises the site as an engaged, active worker. */
+  supervisedBetween(
+    userId: string,
+    worksiteId: string,
+    from: LocalDate,
+    to: LocalDate,
+  ): Promise<DateRange[]>;
+  /** The listed workers' employers within those days, the newest engagement first. */
+  employersBetween(
+    workerIds: readonly string[],
+    from: LocalDate,
+    to: LocalDate,
+  ): Promise<DiaryEngagement[]>;
   /** The listed workers' names and their employers on a day. */
   people(workerIds: readonly string[], date: LocalDate): Promise<DiaryPerson[]>;
 }

@@ -74,3 +74,13 @@ Accepted by the agent on 28 December 2026: nothing new is stored, no legal rule 
 - **No reason is given.** Someone planned without time may be absent, at another site or simply not have recorded it. The diary does not look up an absence and does not guess.
 - **Messages for the crew.** The day's messages ([ADR 0034](0034-crew-messages.md)) in the language they were written in, with how many confirmed. Who confirmed stays on the site's messages card. A supervisor therefore also reads the messages of an older day on which they supervised the site, as long as the messages are kept.
 - **Not on paper.** The printed day is for a customer or architect: it holds neither the plan nor the messages.
+
+## Amendment: several days on one paper (28 December 2026)
+
+Accepted by the agent on 28 December 2026: nothing new is stored, no legal rule and no migration. Customers and architects ask for a week or a month; until now that took one print per day.
+
+- **One reading.** `GET /worksites/{id}/diary-period?from&to` gives at most 31 days, none after today: per day the weather, the note, the measures ticked, and the people and hours per company. It returns no worker's name or id, so the page cannot show one. Who wrote a note is left out as well. The note itself may name someone; the page asks to read it before printing.
+- **Same readers, day by day.** An administrator reads every day, a supervisor only the days on which they supervised the site, as with a single day. When days are left out for that reason, the page and the paper say how many are shown.
+- **What is missing is said.** Days without anything recorded are named in one line, someone who had not stopped their work is counted, and work orders that could not be read, or a list of 500 that does not reach the first day, are not shown as none.
+- **Work orders** come from the site's own list, by the day they were planned for. Photos, snags, deliveries and material stay on the page of each day: reading them for a month would take a call per work order.
+- **Needs a connection**, and is still not an official site journal; the paper says so.

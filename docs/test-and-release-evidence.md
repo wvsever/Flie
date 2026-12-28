@@ -249,3 +249,4 @@
 | [EV-59551520-6219-49f1-872a-2055355fc75b](evidence/ev-59551520-6219-49f1-872a-2055355fc75b.md#ev-59551520-6219-49f1-872a-2055355fc75b) | Open snags on all sites (BC19) |
 | [EV-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2](evidence/ev-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2.md#ev-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2) | Open snags of all sites on paper (BC19) |
 | [EV-ed45abe9-7c71-4993-bbf1-b1d384de88f1](evidence/ev-ed45abe9-7c71-4993-bbf1-b1d384de88f1.md#ev-ed45abe9-7c71-4993-bbf1-b1d384de88f1) | A subcontractor's snags on all sites in one e-mail (BC19) |
+| [EV-b9b5f19e-4cf3-4b40-bf8c-9c49501ef793](evidence/ev-b9b5f19e-4cf3-4b40-bf8c-9c49501ef793.md#ev-b9b5f19e-4cf3-4b40-bf8c-9c49501ef793) | Several days of the site diary on one paper (BC7) |

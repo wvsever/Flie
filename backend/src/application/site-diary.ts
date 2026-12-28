@@ -10,7 +10,13 @@
  * the site with each worker's name and employer. The browser adds work orders, photos and snags
  * from their own routes and words what was not recorded. Nothing here blocks other work.
  */
-import { startOfLocalDay, type LocalDate } from '../domain/dates';
+import {
+  isActiveOn,
+  isLocalDate,
+  localDateIn,
+  startOfLocalDay,
+  type LocalDate,
+} from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import {
   isDiaryDay,
@@ -272,6 +278,127 @@ export async function readDiaryDay(
     messages,
     canWrite: scope.value.siteActive && isWritableDay(day, scope.value.today),
     temperatureList: choices.diaryTemperature,
+  });
+}
+
+/** The most days one reading of the diary covers. */
+export const DIARY_PERIOD_DAYS = 31;
+
+/** People and hours of one company on one day; how many, never who. */
+export interface DiaryCompany {
+  readonly employerName: string | null;
+  readonly people: number;
+  readonly workedMs: number;
+  /** Of those people, who had not stopped their work. */
+  readonly notStopped: number;
+}
+
+export interface DiaryPeriodDay extends DayMeasures {
+  readonly date: LocalDate;
+  readonly weather: DiaryWeather | null;
+  readonly note: string;
+  readonly companies: readonly DiaryCompany[];
+}
+
+export interface DiaryPeriod {
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+  /** Each day the caller may read, oldest first, also one without anything recorded. */
+  readonly days: readonly DiaryPeriodDay[];
+}
+
+/**
+ * A site's diary over several days, for a weekly report to a customer: what was written and the
+ * people and hours per company. An administrator reads every day, a supervisor the days on which
+ * they supervised the site, and not-found when there is none. No worker's name is returned.
+ */
+export async function readDiaryPeriod(
+  deps: SiteDiaryDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  from: unknown,
+  to: unknown,
+): Promise<Result<DiaryPeriod>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  if (!isDiaryDay(to, await today(deps)))
+    return fail({ kind: 'invalid', field: 'to', reason: 'not-after-today' });
+  if (!isLocalDate(from) || from > to)
+    return fail({ kind: 'invalid', field: 'from', reason: 'order' });
+  if (addDays(from, DIARY_PERIOD_DAYS - 1) < to)
+    return fail({ kind: 'invalid', field: 'from', reason: 'too-long' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+
+  const dates: LocalDate[] = [];
+  for (let date = from; date <= to; date = addDays(date, 1)) dates.push(date);
+  const supervised = admin
+    ? null
+    : await deps.siteDiary.supervisedBetween(actor.userId, worksiteId, from, to);
+  const readable = dates.filter(
+    (date) => supervised === null || supervised.some((range) => isActiveOn(range, date)),
+  );
+  if (readable.length === 0) return fail({ kind: 'not-found' });
+
+  const [entries, sessions, timeZone] = await Promise.all([
+    deps.siteDiary.entriesBetween(worksiteId, from, to),
+    siteSessionsBetween(deps, worksiteId, from, to),
+    deps.companyTimeZone(),
+  ]);
+  const engagements = await deps.siteDiary.employersBetween(
+    [...new Set(sessions.map((session) => session.workerId))],
+    from,
+    to,
+  );
+  const written = new Map(entries.map((entry) => [entry.date, entry]));
+  const byDay = new Map<LocalDate, WorkerSession[]>();
+  for (const session of sessions) {
+    const date = localDateIn(new Date(session.startedAt), timeZone);
+    byDay.set(date, [...(byDay.get(date) ?? []), session]);
+  }
+  const companiesOn = (date: LocalDate): DiaryCompany[] => {
+    const companies = new Map<string | null, DiaryCompany>();
+    for (const [workerId, own] of group(byDay.get(date) ?? [])) {
+      const employerName =
+        engagements.find((one) => one.workerId === workerId && isActiveOn(one, date))
+          ?.employerName ?? null;
+      const known = companies.get(employerName);
+      companies.set(employerName, {
+        employerName,
+        people: (known?.people ?? 0) + 1,
+        workedMs: own.reduce((sum, one) => sum + one.workedMs, known?.workedMs ?? 0),
+        notStopped: (known?.notStopped ?? 0) + (own.some((one) => one.endedAt === null) ? 1 : 0),
+      });
+    }
+    // Who has no employer recorded comes last.
+    return [...companies.values()].sort((a, b) =>
+      a.employerName === null
+        ? 1
+        : b.employerName === null
+          ? -1
+          : a.employerName.localeCompare(b.employerName),
+    );
+  };
+  return ok({
+    worksiteId,
+    siteLabel: site.label,
+    from,
+    to,
+    days: readable.map((date) => {
+      const entry = written.get(date);
+      return {
+        date,
+        weather: entry?.weather ?? null,
+        note: entry?.note ?? '',
+        dayMark: entry?.dayMark ?? null,
+        measures: entry?.measures ?? [],
+        companies: companiesOn(date),
+      };
+    }),
   });
 }
 

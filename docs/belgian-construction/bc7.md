@@ -22,6 +22,8 @@ Built locally on 28 December 2026 ([amendment](../adr/0051-site-diary.md#amendme
 
 Built locally on 28 December 2026 as well ([amendment](../adr/0051-site-diary.md#amendment-who-was-planned-and-the-crews-messages-28-december-2026), accepted by the agent; no migration, [EV-419b7718-baa7-4a31-877d-52ae93ff52d9](../evidence/ev-419b7718-baa7-4a31-877d-52ae93ff52d9.md)): the diary says who was planned in the published plan without time recorded, and lists the day's crew messages. Neither is printed.
 
+Built locally on 28 December 2026 as well ([amendment](../adr/0051-site-diary.md#amendment-several-days-on-one-paper-28-december-2026), accepted by the agent; no migration, [EV-b9b5f19e-4cf3-4b40-bf8c-9c49501ef793](../evidence/ev-b9b5f19e-4cf3-4b40-bf8c-9c49501ef793.md)): up to 31 days of the diary on one page and one paper, with people and hours per company and without names.
+
 ## Acceptance evidence
 
 Two sites and multiple employers; inspector export excludes unrelated sensitive records and clearly labels missing or unconfirmed evidence.

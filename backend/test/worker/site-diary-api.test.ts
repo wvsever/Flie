@@ -421,3 +421,102 @@ describe('writing a site diary entry', () => {
     ]);
   });
 });
+
+describe('GET /worksites/:id/diary-period', () => {
+  interface Period {
+    siteLabel: string;
+    days: {
+      date: string;
+      weather: string | null;
+      note: string;
+      companies: {
+        employerName: string | null;
+        people: number;
+        workedMs: number;
+        notStopped: number;
+      }[];
+    }[];
+  }
+  const period = (cookie: string, from: string, to: string, site = SITE.harbour) =>
+    call(`/api/v1/worksites/${site}/diary-period?from=${from}&to=${to}`, { cookie });
+
+  it('gives what was written and the people and hours per company, without a name', async () => {
+    await env.DB.prepare('DELETE FROM time_events').run();
+    const day = localDay(-2);
+    await event(WORKER.robin, 'start', `${day}T07:00:00.000Z`, SITE.harbour);
+    await event(WORKER.robin, 'stop', `${day}T10:00:00.000Z`, SITE.harbour);
+    // The same person twice on a day counts once; another site does not count.
+    await event(WORKER.robin, 'start', `${day}T11:00:00.000Z`, SITE.harbour);
+    await event(WORKER.robin, 'stop', `${day}T13:00:00.000Z`, SITE.harbour);
+    await event(WORKER.robin, 'start', `${day}T14:00:00.000Z`, SITE.yard);
+    await event(WORKER.robin, 'stop', `${day}T15:00:00.000Z`, SITE.yard);
+    await event(WORKER.kim, 'start', `${day}T08:00:00.000Z`, SITE.harbour);
+    await event(WORKER.kim, 'stop', `${day}T09:30:00.000Z`, SITE.harbour);
+    expect(
+      (await write(admin, { date: day, version: 0, weather: 'rain', note: 'Roof closed' })).status,
+    ).toBe(200);
+    const names = (await json<Day>(await read(admin, day))).sessions.map((one) => ({
+      worker: one.workerName,
+      employer: one.employerName,
+    }));
+
+    const response = await period(admin, localDay(-3), localDay(-1));
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    const body = JSON.parse(text) as Period;
+    expect(body.days.map((one) => one.date)).toEqual([localDay(-3), day, localDay(-1)]);
+    expect(body.days[0]).toMatchObject({ weather: null, note: '', companies: [] });
+    expect(body.days[1]).toMatchObject({ weather: 'rain', note: 'Roof closed' });
+    // The same employers as the day itself shows.
+    expect(new Set(body.days[1]?.companies.map((one) => one.employerName))).toEqual(
+      new Set(names.map((one) => one.employer)),
+    );
+    const total = (pick: (one: Period['days'][number]['companies'][number]) => number): number =>
+      (body.days[1]?.companies ?? []).reduce((sum, one) => sum + pick(one), 0);
+    expect(total((one) => one.people)).toBe(2);
+    expect(total((one) => one.workedMs)).toBe(6.5 * 3_600_000);
+    expect(total((one) => one.notStopped)).toBe(0);
+    for (const { worker } of names) expect(text).not.toContain(worker);
+  });
+
+  it('says how many had not stopped their work', async () => {
+    await env.DB.prepare('DELETE FROM time_events').run();
+    await event(WORKER.robin, 'start', new Date(Date.now() - 60_000).toISOString(), SITE.harbour);
+    // Just after midnight the minute before belongs to yesterday.
+    const body = await json<Period>(await period(admin, localDay(-1), localDay()));
+    expect(body.days.flatMap((one) => one.companies)).toMatchObject([{ people: 1, notStopped: 1 }]);
+  });
+
+  it('gives a supervisor only the days on which they supervised the site', async () => {
+    const whole = await json<Period>(await period(sam, localDay(-6), localDay()));
+    expect(whole.days).toHaveLength(7);
+    await env.DB.prepare(
+      `UPDATE assignments SET starts_on = ?1, ends_on = ?2 WHERE worksite_id = ?3 AND site_role = 'supervisor'`,
+    )
+      .bind(localDay(-4), localDay(-2), SITE.harbour)
+      .run();
+    const part = await json<Period>(await period(sam, localDay(-6), localDay()));
+    expect(part.days.map((one) => one.date)).toEqual([localDay(-4), localDay(-3), localDay(-2)]);
+    expect((await period(sam, localDay(-1), localDay())).status).toBe(404);
+    expect((await period(sam, localDay(-6), localDay(-5))).status).toBe(404);
+    // The office reads every day.
+    expect((await json<Period>(await period(admin, localDay(-6), localDay()))).days).toHaveLength(
+      7,
+    );
+  });
+
+  it('refuses workers, other sites and a period that is not one', async () => {
+    expect((await call(`/api/v1/worksites/${SITE.harbour}/diary-period`)).status).toBe(401);
+    expect((await period(robin, localDay(-1), localDay())).status).toBe(403);
+    expect((await period(sam, localDay(-1), localDay(), SITE.yard)).status).toBe(404);
+    expect((await period(admin, localDay(-1), localDay(), crypto.randomUUID())).status).toBe(404);
+    for (const [from, to] of [
+      [localDay(), localDay(1)],
+      [localDay(), localDay(-1)],
+      ['yesterday', localDay()],
+      [localDay(-31), localDay()],
+    ] as const)
+      expect((await period(admin, from, to)).status).toBe(422);
+    expect((await period(admin, localDay(-30), localDay())).status).toBe(200);
+  });
+});
