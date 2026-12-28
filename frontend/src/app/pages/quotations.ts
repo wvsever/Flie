@@ -12,7 +12,9 @@ import type { Project, TaxCode } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
+import { ListSearch } from '../shared/list-search';
 import { budgetOf, latestOf, type QuotationSummary } from '../shared/quotations';
+import { matchesSearch } from '../shared/site-search';
 import { LiabilityInsuranceCard } from './liability-insurance';
 import { TaxCodes } from './tax-codes';
 
@@ -35,7 +37,7 @@ interface ProjectGroup {
  */
 @Component({
   selector: 'flie-quotations',
-  imports: [RouterLink, TaxCodes, LiabilityInsuranceCard],
+  imports: [RouterLink, TaxCodes, LiabilityInsuranceCard, ListSearch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -57,7 +59,15 @@ interface ProjectGroup {
           {{ notice.text }}
         </p>
       }
-      @for (group of groups(); track group.project.id) {
+      <flie-list-search
+        fieldId="quotes-search"
+        [hint]="i18n.t('quotes.searchHint')"
+        [shown]="countRows(shownGroups())"
+        [total]="countRows(groups())"
+        [query]="query()"
+        (queryChange)="query.set($event)"
+      />
+      @for (group of shownGroups(); track group.project.id) {
         <section class="card" [attr.aria-label]="group.project.label">
           <h2>{{ group.project.label }}</h2>
           <p class="small" data-budget>
@@ -82,7 +92,7 @@ interface ProjectGroup {
           </ul>
         </section>
       } @empty {
-        @if (loaded()) {
+        @if (loaded() && groups().length === 0) {
           <p class="muted">{{ i18n.t('quotes.none') }}</p>
         }
       }
@@ -201,6 +211,21 @@ export class Quotations implements OnInit {
       return [{ project, rows, budgetCents }];
     }),
   );
+
+  protected readonly query = signal('');
+  /** The quotations that match the search; a project's budget stays that of all of them. */
+  protected readonly shownGroups = computed<ProjectGroup[]>(() =>
+    this.groups().flatMap((group) => {
+      const rows = group.rows.filter((row) =>
+        matchesSearch(this.query(), [group.project.label, row.title, row.status, row.budget]),
+      );
+      return rows.length === 0 ? [] : [{ ...group, rows }];
+    }),
+  );
+
+  protected countRows(groups: readonly ProjectGroup[]): number {
+    return groups.reduce((sum, { rows }) => sum + rows.length, 0);
+  }
 
   ngOnInit(): void {
     void this.load();

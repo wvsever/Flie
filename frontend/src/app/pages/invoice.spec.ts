@@ -470,6 +470,48 @@ describe('invoice page', () => {
 });
 
 describe('invoices page', () => {
+  it('finds a document by customer, number or amount, and says when the list is cut', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(Invoices);
+    fixture.detectChanges();
+    const invoices = Array.from({ length: 1000 }, (_, index) => ({
+      ...detail({
+        id: `i${String(index)}`,
+        state: 'issued',
+        number: `2026-${String(index + 1).padStart(4, '0')}`,
+        billToName: index === 6 ? 'Café Exemple (synthetic)' : 'Example Client (synthetic)',
+        grossCents: index === 8 ? 123_456 : 100_000,
+      }).invoice,
+      projectLabel: 'Harbour Lane (synthetic)',
+      creditsInvoiceNumber: null,
+      lineCount: 1,
+    }));
+    http.expectOne('/api/v1/invoices').flush({ ...OVERVIEW, invoices });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+    const element = fixture.nativeElement as HTMLElement;
+    const found = async (query: string): Promise<string[]> => {
+      const field = element.querySelector<HTMLInputElement>('#invoices-search');
+      if (field === null) throw new Error('no search field');
+      field.value = query;
+      field.dispatchEvent(new Event('input'));
+      await settle(fixture);
+      return [...element.querySelectorAll('.invoice-row a')].map((a) => a.textContent.trim());
+    };
+    expect(element.textContent).toContain('At most 1,000 documents are shown here');
+    expect(await found('cafe')).toEqual(['Invoice 2026-0007']);
+    expect(await found('1234.56')).toEqual(['Invoice 2026-0009']);
+    expect(await found('1,234.56')).toEqual(['Invoice 2026-0009']);
+    expect(await found('2026-0100')).toEqual(['Invoice 2026-0100']);
+    expect(element.textContent).toContain('1 of 1000 match.');
+    expect(await found('nowhere')).toEqual([]);
+    expect(element.textContent).not.toContain('No invoices yet');
+    fixture.destroy();
+  });
+
   it('lists invoices beside the shared tax codes', async () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],

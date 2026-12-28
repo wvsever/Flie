@@ -70,6 +70,23 @@ describe('Quotations, starting one (B1, ADR 0067)', () => {
     });
   });
 
+  it('finds quotations by project or title and keeps every one to copy from', async () => {
+    const { root, type } = await open([
+      ...QUOTATIONS,
+      { ...QUOTATIONS[0], id: 'q3', projectId: 'p1' },
+    ]);
+    const titles = () => [...root.querySelectorAll('.row-title')].map((a) => a.textContent.trim());
+    expect(titles()).toEqual(['Bathroom', 'Bathroom', 'Terrace']);
+    await type('#quotes-search', 'depot BATH');
+    expect(titles()).toEqual(['Bathroom']);
+    expect(root.textContent).toContain('1 of 3 match.');
+    expect(root.querySelectorAll('#quote-copy optgroup option')).toHaveLength(3);
+    await type('#quotes-search', 'kitchen');
+    expect(titles()).toEqual([]);
+    expect(root.textContent).toContain('0 of 3 match.');
+    expect(root.textContent).not.toContain('No quotations yet.');
+  });
+
   it('starts empty by default, and offers nothing to copy without a quotation', async () => {
     const { root, type, start } = await open([]);
     expect(root.querySelector('#quote-copy')).toBeNull();

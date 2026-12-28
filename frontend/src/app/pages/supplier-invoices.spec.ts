@@ -87,6 +87,26 @@ describe('SupplierInvoicesPage (BC38, ADR 0080)', () => {
     await settle(fixture);
   };
 
+  it('finds documents by number, company number or missing project', async () => {
+    const found = async (query: string): Promise<(string | null)[]> => {
+      const field = root.querySelector<HTMLInputElement>('#supplier-invoices-search');
+      if (field === null) throw new Error('no search field');
+      field.value = query;
+      field.dispatchEvent(new Event('input'));
+      await settle(fixture);
+      return [...root.querySelectorAll('[data-invoice]')].map((row) =>
+        row.getAttribute('data-invoice'),
+      );
+    };
+    expect(await found('synth-2')).toEqual(['SYNTH-2']);
+    expect(text()).toContain('1 of 2 match.');
+    expect(await found('0876.543.270')).toEqual(['SYNTH-1']);
+    expect(await found('1000.00 roofing')).toEqual(['SYNTH-1', 'SYNTH-2']);
+    expect(await found('no project')).toEqual(['SYNTH-1', 'SYNTH-2']);
+    expect(await found('nothing like it')).toEqual([]);
+    expect(text()).not.toContain('Nothing recorded yet.');
+  });
+
   it('fills the form from a file, says what is missing, and sends the facts only on save', async () => {
     expect(button('Save')?.disabled).toBe(true);
     await open(syntheticUbl({ replace: [['<cbc:Name>Synthetic roof work</cbc:Name>', '']] }));

@@ -11,11 +11,17 @@ import { Api, ApiError } from '../api/api';
 import type { InvoiceOverview, InvoiceSummary, Project } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { ListSearch } from '../shared/list-search';
+import { amountText } from '../shared/quotations';
+import { matchesSearch } from '../shared/site-search';
 import { formatMoney } from './invoice-rules';
 import { TaxCodes } from './tax-codes';
 
 /** Refusals the page explains in its own words; anything else gets the general message. */
 const REFUSALS = ['stale-version', 'mutation-reused'] as const;
+
+/** How many documents the server lists at most, drafts and the newest first. */
+const LISTED = 1000;
 
 const text = (form: FormData, name: string): string => {
   const value = form.get(name);
@@ -29,7 +35,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoices',
-  imports: [RouterLink, TaxCodes],
+  imports: [RouterLink, TaxCodes, ListSearch],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-row {
@@ -68,8 +74,19 @@ const text = (form: FormData, name: string): string => {
 
       <section class="card" aria-labelledby="invoices-list-heading">
         <h2 id="invoices-list-heading">{{ i18n.t('invoices.list') }}</h2>
+        @if (invoices().length >= listed) {
+          <p class="notice small" role="note">{{ i18n.t('invoices.truncated') }}</p>
+        }
+        <flie-list-search
+          fieldId="invoices-search"
+          [hint]="i18n.t('invoices.searchHint')"
+          [shown]="shown().length"
+          [total]="invoices().length"
+          [query]="query()"
+          (queryChange)="query.set($event)"
+        />
         <ul class="rows">
-          @for (invoice of invoices(); track invoice.id) {
+          @for (invoice of shown(); track invoice.id) {
             <li class="row invoice-row">
               <a [routerLink]="['/invoices', invoice.id]">{{ title(invoice) }}</a>
               <span>{{ invoice.billToName }} · {{ invoice.projectLabel }}</span>
@@ -82,7 +99,9 @@ const text = (form: FormData, name: string): string => {
               </span>
             </li>
           } @empty {
-            <li class="row muted">{{ i18n.t('invoices.none') }}</li>
+            @if (invoices().length === 0) {
+              <li class="row muted">{{ i18n.t('invoices.none') }}</li>
+            }
           }
         </ul>
       </section>
@@ -216,6 +235,20 @@ export class Invoices implements OnInit {
   protected readonly error = signal<string | null>(null);
 
   protected readonly invoices = computed(() => this.overview()?.invoices ?? []);
+  protected readonly listed = LISTED;
+  protected readonly query = signal('');
+  protected readonly shown = computed(() =>
+    this.invoices().filter((invoice) =>
+      matchesSearch(this.query(), [
+        this.title(invoice),
+        invoice.billToName,
+        invoice.projectLabel,
+        ...(invoice.grossCents === null
+          ? []
+          : [amountText(invoice.grossCents), this.money(invoice.grossCents)]),
+      ]),
+    ),
+  );
   protected readonly taxCodes = computed(() => this.overview()?.taxCodes ?? []);
   protected readonly projects = computed(() =>
     this.allProjects().filter((project) => project.state === 'active'),

@@ -7450,6 +7450,13 @@ export const pagesEn = {
   'supplierInvoices.saved': '{number} saved.',
   'supplierInvoices.alreadyRecorded':
     'This document is already recorded: same supplier, number and date.',
+  'listSearch.label': 'Search this list',
+  'listSearch.found': '{shown} of {total} match.',
+  'invoices.searchHint': 'By number, customer, project or amount.',
+  'invoices.truncated':
+    'At most 1,000 documents are shown here: the drafts, then the newest. The registers hold every issued one.',
+  'supplierInvoices.searchHint': 'By supplier, company number, document number, project or amount.',
+  'quotes.searchHint': 'By project, title, version state or amount.',
   'supplierInvoices.listTitle': 'Recorded',
   'supplierInvoices.none': 'Nothing recorded yet.',
   'supplierInvoices.truncated': 'Only the 1,000 latest are shown.',
