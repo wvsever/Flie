@@ -359,6 +359,47 @@ describe('invoices', () => {
       ['invoice', 3],
     ]);
 
+    // The registers of the year hold every issued document once, in the order of its number.
+    const year = cn.invoice.number?.slice(1, 5) ?? '';
+    const register = async (query: string, cookie = admin): Promise<Response> =>
+      call(`/api/v1/invoices/register?${query}`, { cookie });
+    const credits = await register(`kind=credit-note&year=${year}`);
+    expect(credits.status, await credits.clone().text()).toBe(200);
+    expect(await json(credits)).toEqual({
+      next: null,
+      entries: [
+        {
+          id: credit.id,
+          sequence: 1,
+          number: cn.invoice.number,
+          issuedOn: cn.invoice.issuedOn,
+          customer: 'Example Client NV (demo)',
+          customerVatNumber: null,
+          projectLabel: 'Harbour Lane renovation (demo)',
+          creditsNumber: ia.invoice.number,
+          creditsIssuedOn: ia.invoice.issuedOn,
+          netCents: -126_000,
+          taxCents: -26_460,
+          grossCents: -152_460,
+        },
+      ],
+    });
+    const later = await json<{ entries: { sequence: number }[] }>(
+      await register(`kind=invoice&year=${year}&after=1`),
+    );
+    expect(later.entries.map((entry) => entry.sequence)).toEqual([2, 3]);
+    expect(await new D1InvoiceStore(env.DB).register('invoice', Number(year), 0, 2)).toHaveLength(
+      2,
+    );
+    expect(await json(await register('kind=invoice&year=2001'))).toEqual({
+      entries: [],
+      next: null,
+    });
+    for (const wrong of ['kind=draft&year=2026', 'kind=invoice', 'kind=invoice&year=2026&after=x'])
+      expect((await register(wrong)).status, wrong).toBe(422);
+    for (const cookie of [supervisor, worker])
+      expect((await register(`kind=invoice&year=${year}`, cookie)).status).toBe(404);
+
     // The audit trail names actions, kinds, numbers and versions: no customer and no amounts.
     const audit = await env.DB.prepare(
       "SELECT action, metadata FROM audit_events WHERE resource_type IN ('invoice', 'invoice-line')",

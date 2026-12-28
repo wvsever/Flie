@@ -8090,6 +8090,31 @@ export const pagesFr: PageMessages = {
   'invoices.hint':
     'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail et lignes de devis acceptés, et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',
   'invoices.list': 'Factures et notes de crédit',
+  'invoiceRegister.title': 'Registres des documents émis',
+  'invoiceRegister.back': 'Retour aux factures',
+  'invoiceRegister.intro':
+    'Chaque note de crédit ou facture émise au cours d’une année, dans l’ordre de son numéro. Les brouillons n’y figurent pas.',
+  'invoiceRegister.law':
+    'Pour récupérer la TVA au moyen d’une note de crédit, une entreprise tient un registre des documents rectificatifs et le produit lorsque l’office de la TVA le demande. Sans ce registre, vous reversez la TVA récupérée (arrêté royal n° 4, art. 4). Cette liste ne contient que les notes de crédit établies dans Flie. Selon l’arrêté, le ministre peut régler la tenue du registre ; demandez donc à votre comptable si cette liste suffit. Une lecture par une IA ; aucun juriste ne l’a vérifiée.',
+  'invoiceRegister.which': 'Documents',
+  'invoiceRegister.credits': 'Notes de crédit',
+  'invoiceRegister.invoices': 'Factures',
+  'invoiceRegister.year': 'Année',
+  'invoiceRegister.show': 'Afficher',
+  'invoiceRegister.none': 'Rien n’a été émis en {year}.',
+  'invoiceRegister.count': '{count} en {year}. Total de la TVA : {tax}.',
+  'invoiceRegister.gaps':
+    'Numéros manquants dans la série : {numbers}. Demandez à votre comptable comment l’expliquer.',
+  'invoiceRegister.download': 'Télécharger en fichier CSV',
+  'invoiceRegister.number': 'Numéro',
+  'invoiceRegister.issued': 'Émise le',
+  'invoiceRegister.corrects': 'Rectifie',
+  'invoiceRegister.customer': 'Client',
+  'invoiceRegister.net': 'Hors TVA',
+  'invoiceRegister.tax': 'TVA',
+  'invoiceRegister.gross': 'TVA comprise',
+  'invoiceRegister.of': '{number} du {date}',
+  'invoiceRegister.yearWrong': 'Saisissez une année, par exemple 2026.',
   'priceRevision.title': 'Calculer une révision de prix',
   'priceRevision.hint':
     'Calculez un prix révisé avec la formule de votre contrat. Vous encodez les poids et les valeurs des indices ; Flie n’en contient aucune et n’enregistre rien sur cette page.',
@@ -8525,7 +8550,7 @@ export const pagesFr: PageMessages = {
   'invoices.advice.issue-by':
     'Émettez la facture au plus tard le 15 du mois qui suit celui où les travaux ont été terminés ou un acompte payé. Si vous facturez par états d’avancement, c’est le mois qui suit chaque période (arrêté royal n° 1, art. 4).',
   'invoices.advice.register':
-    'Inscrivez cette note de crédit dans le registre des documents rectificatifs. Si vous ne pouvez pas produire ce registre, vous reversez la TVA récupérée (arrêté royal n° 4, art. 4). Flie ne le tient pas ; demandez à votre comptable.',
+    'Inscrivez cette note de crédit dans le registre des documents rectificatifs. Si vous ne pouvez pas produire ce registre, vous reversez la TVA récupérée (arrêté royal n° 4, art. 4). Flie reprend ses notes de crédit sous « Registres des documents émis » ; demandez à votre comptable si cela suffit.',
   'invoices.statement.reverse-charge':
     'Travaux immobiliers en autoliquidation : ajoutez aussi ce texte à la facture si le client ne vous a pas signalé qu’il ne dépose pas de déclaration périodique à la TVA (arrêté royal n° 1, art. 20, § 3). S’il ne le conteste pas par écrit dans le mois, vous n’êtes pas responsable s’il ne devait finalement pas déposer de déclaration périodique, sauf collusion.',
   'invoices.statement.renovation':

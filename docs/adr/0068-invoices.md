@@ -174,7 +174,7 @@ A credit note that gives VAT back did not carry the statement the law asks for. 
 - **When.** On every credit note with a line above 0% VAT, whoever the customer is: Flie does not know whether the customer deducted the VAT, and the statement says "in so far as". Not on an invoice, nor on a credit note at 0% only.
 - **Language.** Dutch or French, as the office uses Flie; both when it uses English, for which the decree has no words. The Dutch words are the decree's too; a review read them on FisconetPlus on 24 December 2026 (document `78a784be-1c34-497c-90e0-330c2ae62768`). That text is not saved here yet.
 - **Credit notes issued before this change** show the statement too when they are printed or exported again. A copy sent earlier does not have it, so the company may want to send those again; its accountant can say.
-- **Not built:** the register of correcting documents (art. 4, § 1, 2° and § 2) as such. The page of a credit note says that it is needed: who cannot produce it pays the refunded VAT back.
+- **Not built** then (built on 28 December 2026, see [below](#amendment-registers-of-issued-documents-28-december-2026)): the register of correcting documents (art. 4, § 1, 2° and § 2) as such. The page of a credit note says that it is needed: who cannot produce it pays the refunded VAT back.
 
 An AI reading, not validated by a specialist; no migration.
 
@@ -195,3 +195,15 @@ Accepted by the agent for [BC10](../belgian-construction/bc10.md), after the cal
 - The tax code of the draft's first line is chosen beforehand. The VAT treatment is confirmed on the invoice, as for any line.
 - The index values and weights are kept only in the text of the line. Pressing again after a lost answer adds no second line.
 - Flie still does not say whether a contract allows a revision.
+
+## Amendment: registers of issued documents (28 December 2026)
+
+Status: accepted by the agent on 28 December 2026, within [BC10](../belgian-construction/bc10.md). No migration and no new personal data; the same administrators as the invoices.
+
+- **Why.** To get VAT back, a company enters each correcting document "dans un registre tenu à cet effet" and shows it when the VAT office asks; without it, it pays the refunded VAT back (royal decree no. 4, art. 4, § 1, 2° and § 2; `vat-royal-decrees-fisconet-collection-2026-02`, record `lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f`).
+- **What.** **Invoices → Registers of issued documents** lists a year's credit notes, or its invoices, in the order of their numbers: number, day, the invoice corrected and its day, customer, and the amounts without VAT, of VAT and with VAT. A CSV file holds the same with the customer's VAT number and the project. Drafts are not in it.
+- **Whole or not at all.** The server gives at most 500 documents per answer and the page shows and downloads a year only once it has them all. The list on the Invoices page stops at 1,000 documents, so it cannot serve as a register.
+- **Gaps.** The page names numbers missing from a series that starts at 1. Flie gives numbers without gaps and deletes no issued document, so none is expected.
+- **What it does not claim.** The minister may lay down how the register is kept (art. 4, § 1, last paragraph); no such text was read. The page says that it holds only credit notes made in Flie and that the accountant decides whether it is enough. It is not presented as the sales register of royal decree no. 1, art. 14.
+
+An AI reading; no lawyer checked it. Evidence: [EV-9412ca1a-965c-4c24-bbd8-42c637f06749](../evidence/ev-9412ca1a-965c-4c24-bbd8-42c637f06749.md).

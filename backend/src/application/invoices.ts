@@ -44,6 +44,7 @@ import type {
   InvoiceSettings,
   InvoiceStore,
   InvoiceSummary,
+  RegisterEntry,
   VatConfirmation,
 } from './invoice-ports';
 import { fail, ok, type Result } from './result';
@@ -93,6 +94,35 @@ export async function listInvoices(
     deps.invoices.settings(),
   ]);
   return ok({ invoices, taxCodes, settings });
+}
+
+/** Documents per answer of the register; the browser asks on until `next` is null. */
+export const REGISTER_PAGE = 500;
+
+/**
+ * The register of one kind of issued document for a year, in the order of its numbers (BC10): for
+ * credit notes, what royal decree no. 4, art. 4 asks a company to be able to show.
+ */
+export async function readRegister(
+  deps: InvoiceDeps,
+  actor: Actor | null,
+  query: URLSearchParams,
+): Promise<Result<{ readonly entries: RegisterEntry[]; readonly next: number | null }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const kind = query.get('kind');
+  if (kind !== 'invoice' && kind !== 'credit-note')
+    return invalid({ field: 'kind', reason: 'unknown' });
+  const year = query.get('year') ?? '';
+  if (!/^2\d{3}$/.test(year)) return invalid({ field: 'year', reason: 'format' });
+  const after = query.get('after') ?? '0';
+  if (!/^\d{1,9}$/.test(after)) return invalid({ field: 'after', reason: 'format' });
+  const found = await deps.invoices.register(kind, Number(year), Number(after), REGISTER_PAGE + 1);
+  const entries = found.slice(0, REGISTER_PAGE);
+  return ok({
+    entries,
+    next: found.length > REGISTER_PAGE ? (entries.at(-1)?.sequence ?? null) : null,
+  });
 }
 
 export interface InvoiceDetail {

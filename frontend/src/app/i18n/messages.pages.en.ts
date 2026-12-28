@@ -7866,6 +7866,31 @@ export const pagesEn = {
   'invoices.hint':
     'Draft invoices and credit notes for your customers from approved hours, booked material, accepted work orders and quotation lines, and progress on the contract value. Flie prints them and exports a CSV for your accounting; it sends nothing.',
   'invoices.list': 'Invoices and credit notes',
+  'invoiceRegister.title': 'Registers of issued documents',
+  'invoiceRegister.back': 'Back to the invoices',
+  'invoiceRegister.intro':
+    'Every credit note or invoice issued in a year, in the order of its number. Drafts are not in it.',
+  'invoiceRegister.law':
+    'To get VAT back with a credit note, a company keeps a register of correcting documents and shows it when the VAT office asks. Without it you pay the refunded VAT back (royal decree no. 4, art. 4). This list holds only the credit notes made in Flie. The decree lets the minister lay down how the register is kept, so ask your accountant whether this list is enough. An AI reading; no lawyer checked it.',
+  'invoiceRegister.which': 'Documents',
+  'invoiceRegister.credits': 'Credit notes',
+  'invoiceRegister.invoices': 'Invoices',
+  'invoiceRegister.year': 'Year',
+  'invoiceRegister.show': 'Show',
+  'invoiceRegister.none': 'Nothing was issued in {year}.',
+  'invoiceRegister.count': '{count} in {year}. Total VAT: {tax}.',
+  'invoiceRegister.gaps':
+    'Numbers missing from the series: {numbers}. Ask your accountant how to explain this.',
+  'invoiceRegister.download': 'Download as a CSV file',
+  'invoiceRegister.number': 'Number',
+  'invoiceRegister.issued': 'Issued on',
+  'invoiceRegister.corrects': 'Corrects',
+  'invoiceRegister.customer': 'Customer',
+  'invoiceRegister.net': 'Excl. VAT',
+  'invoiceRegister.tax': 'VAT',
+  'invoiceRegister.gross': 'Incl. VAT',
+  'invoiceRegister.of': '{number} of {date}',
+  'invoiceRegister.yearWrong': 'Type a year, such as 2026.',
   'priceRevision.title': 'Price revision calculator',
   'priceRevision.hint':
     'Work out a revised price from the formula in your contract. You type the weights and the index values; Flie holds none and saves nothing on this page.',
@@ -8298,7 +8323,7 @@ export const pagesEn = {
   'invoices.advice.issue-by':
     'Issue the invoice by the 15th of the month after the one in which the work was finished or an advance was paid. If you invoice in stages, it is the month after each period (royal decree no. 1, art. 4).',
   'invoices.advice.register':
-    'Enter this credit note in the register of correcting documents. If you cannot produce that register, you pay the refunded VAT back (royal decree no. 4, art. 4). Flie does not keep it; ask your accountant.',
+    'Enter this credit note in the register of correcting documents. If you cannot produce that register, you pay the refunded VAT back (royal decree no. 4, art. 4). Flie lists its credit notes under “Registers of issued documents”; ask your accountant whether that is enough.',
   'invoices.statement.reverse-charge':
     'Construction work under reverse charge: also put these words on the invoice if the customer did not tell you that they file no periodic VAT return (royal decree no. 1, art. 20, § 3). If they do not contest them in writing within a month, you are not liable if it turns out they need not file one, except in case of collusion.',
   'invoices.statement.renovation':
