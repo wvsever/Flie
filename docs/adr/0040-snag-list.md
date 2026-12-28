@@ -92,3 +92,9 @@ Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a
 - Not built: printing or e-mailing one company's list for several sites at once, and the page without a signal.
 
 Evidence: [EV-59551520-6219-49f1-872a-2055355fc75b](../evidence/ev-59551520-6219-49f1-872a-2055355fc75b.md).
+
+## Amendment, 28 December 2026: that list on paper
+
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). No migration and no new request to the server. **Print this list** on the page of all sites prints exactly what the choices and the search leave, with one table per site. With a company chosen, the paper holds only that company's snags and can go to it. The paper names the choice, the search and a list that was cut off, so nobody takes a part for the whole. It shows the day each open snag must be ready, not who recorded it. Still not built: one e-mail for several sites, and the page without a signal.
+
+Evidence: [EV-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2](../evidence/ev-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2.md).

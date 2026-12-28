@@ -4708,6 +4708,8 @@ export const pagesNl: PageMessages = {
   'openSnags.searchHint': 'Zoek op werf, plaats, omschrijving of bedrijf.',
   'openSnags.none': 'Er staat geen punt open op een actieve werf.',
   'openSnags.noMatch': 'Geen punt past bij deze keuze.',
+  'openSnags.print': 'Deze lijst afdrukken',
+  'openSnags.printedSearch': 'Alleen wat past bij de zoekopdracht “{query}”.',
   'openSnags.part.all': 'Open en hersteld',
   'openSnags.part.open': 'Te herstellen',
   'openSnags.part.late': 'Te laat',

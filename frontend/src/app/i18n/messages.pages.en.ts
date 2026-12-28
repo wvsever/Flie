@@ -4620,6 +4620,8 @@ export const pagesEn = {
   'openSnags.searchHint': 'Search by site, place, description or company.',
   'openSnags.none': 'No snag is open on an active site.',
   'openSnags.noMatch': 'No snag matches this choice.',
+  'openSnags.print': 'Print this list',
+  'openSnags.printedSearch': 'Only what matches the search “{query}”.',
   'openSnags.part.all': 'Open and fixed',
   'openSnags.part.open': 'To fix',
   'openSnags.part.late': 'Late',
