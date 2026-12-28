@@ -12188,6 +12188,15 @@ export const pagesFr: PageMessages = {
     'Commandes sur les chantiers du projet sans facture associée, absentes de ces chiffres : {count}',
   'costs.boughtHint':
     'L’estimation est le coût unitaire des devis acceptés. Seules les factures liées à ce projet comptent, y compris celles d’un sous-traitant, même si le devis reprend ce travail comme main-d’œuvre.',
+  'costs.hired': 'Machines louées',
+  'costs.hiredStill': 'Encore en location ici',
+  'costs.hiredTotal': 'Location jusqu’ici : {amount}',
+  'costs.hiredDays': 'Jours : {count}',
+  'costs.hiredNoCost': 'aucun coût par jour noté',
+  'costs.hiredApart':
+    'Non ajouté aux coûts ci-dessus : la facture du loueur figure peut-être déjà parmi les factures de fournisseurs.',
+  'costs.hiredHint':
+    'Jours calendrier sur les chantiers du projet selon la liste des outils, fois le coût par jour qui y est noté. Le jour d’un déplacement compte pour le nouvel endroit. Le loueur peut compter autrement les week-ends, l’inactivité et le transport.',
   'costs.hours': 'Heures',
   'costs.plannedHours': 'Main-d’œuvre estimée en heures',
   'costs.approvedHours': 'Heures approuvées sur les chantiers du projet',

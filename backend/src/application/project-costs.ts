@@ -3,13 +3,16 @@
  * administrators. Sums only, from records Flie already holds: the cost per unit on the accepted
  * quotations, the suppliers' invoices linked to the project and the approved receipts at its
  * sites. The approved hours come from {@link projectStopHours}. Flie knows no wage cost, so hours
- * stay hours; the browser works out the difference and says what is missing.
+ * stay hours; the browser works out the difference and says what is missing. Hired machines are
+ * counted from the register of tools and stand apart, because their invoice may be linked too.
  */
-import type { ProjectStopDeps } from './project-stops';
+import type { LocalDate } from '../domain/dates';
+import { hireDaysHere, type HirePlace } from '../domain/hire-days';
 import { UUID } from '../domain/record-fields';
 import type { Actor } from './identity-ports';
 import { administrator } from './records';
 import { fail, ok, type Result } from './result';
+import { today, type SiteDeps } from './sites';
 
 export const COST_KINDS = ['labour', 'material', 'machine', 'other'] as const;
 
@@ -32,6 +35,29 @@ export interface ProjectCosts {
   readonly receipts: { readonly count: number; readonly amountCents: number };
   /** Orders to suppliers with no invoice matched yet, which the invoices leave out. */
   readonly ordersWithoutInvoice: number;
+}
+
+/** A hired or leased machine that stood at a site of the project, with every place it was. */
+export interface HiredTool {
+  readonly id: string;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly owner: string | null;
+  readonly hiredOn: LocalDate;
+  readonly goneOn: LocalDate | null;
+  readonly dayCostCents: number | null;
+  /** Oldest first. */
+  readonly places: readonly HirePlace[];
+}
+
+export interface HiredHere extends Pick<
+  HiredTool,
+  'id' | 'name' | 'identifier' | 'owner' | 'dayCostCents'
+> {
+  /** Calendar days at the project's sites so far. */
+  readonly days: number;
+  /** Whether it is on hire and at one of the project's sites now. */
+  readonly stillHere: boolean;
 }
 
 /** One active project in the list of all projects. Euro cents without VAT, receipts excepted. */
@@ -58,10 +84,12 @@ export interface ProjectCostList {
 
 export interface ProjectCostStore {
   read(projectId: string): Promise<ProjectCosts>;
+  /** Hired machines the register places, or placed, at a site of the project. */
+  hired(projectId: string): Promise<HiredTool[]>;
   list(): Promise<ProjectCostList>;
 }
 
-export interface ProjectCostDeps extends Pick<ProjectStopDeps, 'store'> {
+export interface ProjectCostDeps extends SiteDeps {
   readonly costs: ProjectCostStore;
 }
 
@@ -78,10 +106,26 @@ export async function getProjectCosts(
   deps: ProjectCostDeps,
   actor: Actor | null,
   projectId: string,
-): Promise<Result<ProjectCosts & { readonly projectLabel: string }>> {
+): Promise<
+  Result<ProjectCosts & { readonly projectLabel: string; readonly hired: readonly HiredHere[] }>
+> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const project = UUID.test(projectId) ? await deps.store.getProject(projectId) : null;
   if (project === null) return fail({ kind: 'not-found' });
-  return ok({ projectLabel: project.label, ...(await deps.costs.read(projectId)) });
+  const [costs, tools, day, timeZone] = await Promise.all([
+    deps.costs.read(projectId),
+    deps.costs.hired(projectId),
+    today(deps),
+    deps.companyTimeZone(),
+  ]);
+  const hired = tools
+    .map(({ places, hiredOn, goneOn, ...tool }) => ({
+      ...tool,
+      days: hireDaysHere({ hiredOn, goneOn }, places, day, timeZone),
+      stillHere:
+        hiredOn <= day && (goneOn === null || goneOn > day) && places.at(-1)?.here === true,
+    }))
+    .filter(({ days }) => days > 0);
+  return ok({ projectLabel: project.label, ...costs, hired });
 }

@@ -30,12 +30,23 @@ export interface ProjectCosts {
   readonly invoices: { readonly count: number; readonly netCents: number };
   readonly receipts: { readonly count: number; readonly amountCents: number };
   readonly ordersWithoutInvoice: number;
+  /** Hired machines at the project's sites; an older server leaves it out. */
+  readonly hired?: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly identifier: string | null;
+    readonly owner: string | null;
+    readonly dayCostCents: number | null;
+    readonly days: number;
+    readonly stillHere: boolean;
+  }[];
 }
 
 /**
  * The estimate of a job against what was recorded for it (BC10, ADR 0191), for administrators:
  * bought work and goods against the planned cost without labour, and approved hours against the
- * planned hours. Flie knows no wage cost, so the two are never added up. Nothing is stored.
+ * planned hours. Flie knows no wage cost, so the two are never added up. What hired machines cost
+ * so far stands apart, because the hire company's invoice may be among the invoices. Nothing is stored.
  */
 @Component({
   selector: 'flie-project-costs',
@@ -106,6 +117,40 @@ export interface ProjectCosts {
           }
           <p class="small muted">{{ i18n.t('costs.boughtHint') }}</p>
         </section>
+        @if (hired().length > 0) {
+          <section class="card" aria-labelledby="costs-hired">
+            <h2 id="costs-hired">{{ i18n.t('costs.hired') }}</h2>
+            <ul class="rows">
+              @for (tool of hired(); track tool.id) {
+                <li class="row" data-hired>
+                  <div class="row-main">
+                    <span class="row-title">
+                      {{ tool.name
+                      }}{{ tool.identifier === null ? '' : ' (' + tool.identifier + ')' }}
+                      @if (tool.stillHere) {
+                        <span class="badge" data-status="pending">{{
+                          i18n.t('costs.hiredStill')
+                        }}</span>
+                      }
+                    </span>
+                    @if (tool.owner !== null) {
+                      <span class="row-meta">{{ tool.owner }}</span>
+                    }
+                    <span class="row-meta">{{ hireCost(tool) }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+            <p class="total" data-hired-total>
+              {{ i18n.t('costs.hiredTotal', { amount: euro(hiredCents()) }) }}
+            </p>
+            <p class="notice small" role="note">{{ i18n.t('costs.hiredApart') }}</p>
+            <p class="small muted">
+              {{ i18n.t('costs.hiredHint') }}
+              <a routerLink="/tools">{{ i18n.t('tools.title') }}</a>
+            </p>
+          </section>
+        }
         <section class="card" aria-labelledby="costs-hours">
           <h2 id="costs-hours">{{ i18n.t('costs.hours') }}</h2>
           <dl>
@@ -157,6 +202,10 @@ export default class ProjectCostsPage implements OnInit {
     return page === null ? 0 : page.invoices.netCents + page.receipts.amountCents;
   });
   protected readonly difference = computed(() => Math.abs(this.planned() - this.recorded()));
+  protected readonly hired = computed(() => this.page()?.hired ?? []);
+  protected readonly hiredCents = computed(() =>
+    this.hired().reduce((sum, { days, dayCostCents }) => sum + days * (dayCostCents ?? 0), 0),
+  );
   protected readonly plannedMinutes = computed(() =>
     Math.round(
       ((this.page()?.estimated.find(({ kind }) => kind === 'labour')?.hoursThousandths ?? 0) * 60) /
@@ -178,6 +227,16 @@ export default class ProjectCostsPage implements OnInit {
 
   protected kindKey(kind: Kind): MessageKey {
     return `costs.planned.${kind}` as MessageKey;
+  }
+
+  protected hireCost(tool: {
+    readonly days: number;
+    readonly dayCostCents: number | null;
+  }): string {
+    const days = this.i18n.t('costs.hiredDays', { count: tool.days });
+    return tool.dayCostCents === null
+      ? `${days}, ${this.i18n.t('costs.hiredNoCost')}`
+      : `${days} × ${this.euro(tool.dayCostCents)} = ${this.euro(tool.days * tool.dayCostCents)}`;
   }
 
   protected euro(cents: number): string {
