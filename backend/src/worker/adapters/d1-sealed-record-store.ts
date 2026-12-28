@@ -8,6 +8,7 @@ import { MissingRecordKey, openRecord, type RecordSealer } from '../../applicati
 import type { CompanyContact, WorkingPartner } from '../../domain/employer-people';
 import type { DimonaReference, PermitRenewal } from '../../domain/engagement-papers';
 import type { FlexiJob } from '../../domain/flexi-jobs';
+import type { NinePointsAnswers } from '../../domain/nine-points';
 import type { StudentContract } from '../../domain/student-contracts';
 import {
   noticeNumberKeptFrom,
@@ -22,6 +23,7 @@ export const SEALED_REGISTERS = [
   'weather-notice-number',
   'dimona-reference',
   'permit-renewal',
+  'nine-points',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
@@ -247,6 +249,8 @@ export const dimonaStore = (db: D1Database, key: Key): OfficeRecordStore<DimonaR
   new D1SealedRecordStore<DimonaReference>(db, key, 'dimona-reference');
 export const permitRenewalStore = (db: D1Database, key: Key): OfficeRecordStore<PermitRenewal> =>
   new D1SealedRecordStore<PermitRenewal>(db, key, 'permit-renewal');
+export const ninePointsStore = (db: D1Database, key: Key): OfficeRecordStore<NinePointsAnswers> =>
+  new D1SealedRecordStore<NinePointsAnswers>(db, key, 'nine-points');
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(
     db,
@@ -320,6 +324,7 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'weather-notice-number': 'weatherNoticeNumbers',
   'dimona-reference': 'dimonaReferences',
   'permit-renewal': 'permitRenewals',
+  'nine-points': 'ninePointsAnswers',
 };
 
 /**

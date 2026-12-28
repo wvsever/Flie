@@ -34,6 +34,7 @@ export interface PeopleChoices {
   readonly workerRequests: boolean;
   readonly dimonaReferences: boolean;
   readonly permitRenewals: boolean;
+  readonly ninePointsAnswers: boolean;
   readonly workingPartners: boolean;
   readonly companyContacts: boolean;
 }
@@ -55,6 +56,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'workerRequests', link: '/plan/worker-requests' },
   { card: 'dimonaReferences', link: '/dossier' },
   { card: 'permitRenewals', link: '/dossier' },
+  { card: 'ninePointsAnswers', link: '/workers' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
 ];
@@ -184,6 +186,7 @@ export class CompanyChoicesPeople {
       workerRequests: stored.workerRequests ?? false,
       dimonaReferences: stored.dimonaReferences ?? false,
       permitRenewals: stored.permitRenewals ?? false,
+      ninePointsAnswers: stored.ninePointsAnswers ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,
     };

@@ -339,6 +339,8 @@ export interface CompanyChoiceValues {
   readonly dimonaReferences: boolean;
   /** Whether the days about a work permit's renewal are recorded, encrypted (BC36, ADR 0202). */
   readonly permitRenewals: boolean;
+  /** Whether the answers of the nine-points sheet are kept, encrypted (BC85, ADR 0212). */
+  readonly ninePointsAnswers: boolean;
   /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
   readonly workingPartners: boolean;
   /** Whether contact persons at another company are recorded, encrypted (BC36, ADR 0203). */
@@ -530,6 +532,7 @@ export type ChoiceCard =
   | 'workerRequests'
   | 'dimonaReferences'
   | 'permitRenewals'
+  | 'ninePointsAnswers'
   | 'workingPartners'
   | 'companyContacts'
   | 'companySize'
@@ -598,6 +601,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerRequests',
   'dimonaReferences',
   'permitRenewals',
+  'ninePointsAnswers',
   'workingPartners',
   'companyContacts',
   'companySize',
@@ -735,6 +739,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerRequests: false,
   dimonaReferences: false,
   permitRenewals: false,
+  ninePointsAnswers: false,
   workingPartners: false,
   companyContacts: false,
   companySize: null,
@@ -810,6 +815,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerRequests: null,
     dimonaReferences: null,
     permitRenewals: null,
+    ninePointsAnswers: null,
     workingPartners: null,
     companyContacts: null,
     companySize: null,
@@ -885,6 +891,7 @@ type Added = Pick<
   | 'workerRequests'
   | 'dimonaReferences'
   | 'permitRenewals'
+  | 'ninePointsAnswers'
   | 'workingPartners'
   | 'companyContacts'
   | 'companySize'
@@ -968,6 +975,8 @@ function readAddedChoices(
   if (typeof dimonaReferences !== 'boolean') return { field: 'dimonaReferences' };
   const permitRenewals = sent('permitRenewals');
   if (typeof permitRenewals !== 'boolean') return { field: 'permitRenewals' };
+  const ninePointsAnswers = sent('ninePointsAnswers');
+  if (typeof ninePointsAnswers !== 'boolean') return { field: 'ninePointsAnswers' };
   const workingPartners = sent('workingPartners');
   if (typeof workingPartners !== 'boolean') return { field: 'workingPartners' };
   const companyContacts = sent('companyContacts');
@@ -1050,6 +1059,7 @@ function readAddedChoices(
       workerRequests,
       dimonaReferences,
       permitRenewals,
+      ninePointsAnswers,
       workingPartners,
       companyContacts,
       companySize: companySize as CompanySize | null,
@@ -1463,6 +1473,7 @@ export function changedCards(
   if (differs('workerRequests')) changed.push('workerRequests');
   if (differs('dimonaReferences')) changed.push('dimonaReferences');
   if (differs('permitRenewals')) changed.push('permitRenewals');
+  if (differs('ninePointsAnswers')) changed.push('ninePointsAnswers');
   if (differs('workingPartners')) changed.push('workingPartners');
   if (differs('companyContacts')) changed.push('companyContacts');
   if (differs('companySize')) changed.push('companySize');

@@ -146,7 +146,30 @@ const renewal = (over: Fields = {}): Fields => ({
   temporaryUntil: '2027-02-15',
   ...over,
 });
+const POINTS = 'aCompany aPerson bCompany bPerson cCompany cPerson d e f gFact gFreedom h i';
+const ninePoints = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: KIM,
+  engagementId: OTHER_ENGAGEMENT,
+  answeredOn: '2026-12-01',
+  startsOn: '2026-03-01',
+  first: { through: 'self', ownEmployee: 'no', family: 'no', sector: 'yes' },
+  answers: Object.fromEntries(POINTS.split(' ').map((point) => [point, 'unknown'])),
+  rented: ['6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f99'],
+  ...over,
+});
+/** Read lists that leave an event, because of what they say about somebody. */
+const AUDITED: readonly string[] = ['worker-request', 'nine-points'];
 const REGISTERS = [
+  {
+    path: 'nine-points',
+    choice: 'ninePointsAnswers',
+    type: 'nine-points',
+    section: 'ninePointsAnswers',
+    make: ninePoints,
+    change: { startsOn: '2026-04-01' },
+    secret: 'ownEmployee',
+  },
   {
     path: 'dimona-references',
     choice: 'dimonaReferences',
@@ -254,9 +277,7 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
     expect(await events(type)).toEqual([`${type}.add{}`]);
     await send('GET', path);
     expect(await events(type)).toEqual(
-      type === 'worker-request'
-        ? [`${type}.add{}`, `${type}.view{"records":1}`]
-        : [`${type}.add{}`],
+      AUDITED.includes(type) ? [`${type}.add{}`, `${type}.view{"records":1}`] : [`${type}.add{}`],
     );
   });
 
@@ -297,9 +318,10 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
   it('is opened in the person’s export and goes when they are erased, with its events', async () => {
     await choose({ [choice]: true });
     const one = make();
+    const person = String(one['workerId']);
     await send('POST', path, one);
     const exported = await get<{ sections: Record<string, Fields[]> }>(
-      `privacy/export?workerId=${ROBIN}`,
+      `privacy/export?workerId=${person}`,
     );
     const { id } = one;
     const facts = Object.fromEntries(
@@ -308,16 +330,16 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
     expect(exported.sections[section]).toEqual([expect.objectContaining({ id, ...facts })]);
     // Without the key the export says that there is a record it could not read.
     const sealed = await json<{ sections: Record<string, Fields[]> }>(
-      await noKey('GET', `privacy/export?workerId=${ROBIN}`),
+      await noKey('GET', `privacy/export?workerId=${person}`),
     );
     expect(sealed.sections[section]).toEqual([expect.objectContaining({ id, unreadable: true })]);
     const other = await get<{ sections: Record<string, Fields[]> }>(
-      `privacy/export?workerId=${KIM}`,
+      `privacy/export?workerId=${person === KIM ? ROBIN : KIM}`,
     );
     expect(other.sections[section]).toEqual([]);
 
     await new D1PrivacyStore(env.DB).erase(
-      { userId: null, workerId: ROBIN, userName: null, workerName: 'Robin', erased: false },
+      { userId: null, workerId: person, userName: null, workerName: 'Erased', erased: false },
       DEMO.admin,
       new Date().toISOString(),
     );
@@ -327,17 +349,19 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
 
   it('goes with the nightly run once its period has passed', async () => {
     await choose({ [choice]: true });
-    await send('POST', path, make());
+    const one = make();
+    const engagement = one['workerId'] === KIM ? OTHER_ENGAGEMENT : ENGAGEMENT;
+    await send('POST', path, one);
     const sweep = (cutoff: string) =>
       new D1RetentionStore(env.DB).deleteEndedRecords(cutoff, `${cutoff}T00:00:00Z`, 100);
     await env.DB.prepare('UPDATE engagements SET ends_on = ? WHERE id = ?')
-      .bind('2026-12-31', ENGAGEMENT)
+      .bind('2026-12-31', engagement)
       .run();
     await sweep('2026-12-31');
     expect(await count('sealed_worker_records')).toBe(1);
     await sweep('2027-01-01');
     expect(await count('sealed_worker_records')).toBe(0);
-    expect(await count(`engagements WHERE id = '${ENGAGEMENT}'`)).toBe(0);
+    expect(await count(`engagements WHERE id = '${engagement}'`)).toBe(0);
   });
 });
 
@@ -357,6 +381,21 @@ describe('what a record may be about', () => {
       'already-there',
     ]);
     expect((await send('POST', path, noticeNumber({ workerId: KIM }))).status).toBe(201);
+  });
+
+  it('takes the nine points only for somebody at another company, no agency (BC85)', async () => {
+    await choose({ ninePointsAnswers: true });
+    const refused = async (over: Fields) =>
+      reasonOf(await send('POST', 'nine-points', ninePoints(over)));
+    const other = [422, 'engagementId', 'not-another-company'];
+    expect(await refused({ workerId: ROBIN, engagementId: ENGAGEMENT })).toEqual(other);
+    await env.DB.prepare(
+      'UPDATE employers SET temporary_agency = 1 WHERE id = (SELECT employer_id FROM engagements WHERE id = ?)',
+    )
+      .bind(OTHER_ENGAGEMENT)
+      .run();
+    expect(await refused({})).toEqual(other);
+    expect(await count('sealed_worker_records')).toBe(0);
   });
 
   it('takes the worker’s own engagement with the company, once', async () => {

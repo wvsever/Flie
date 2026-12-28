@@ -155,6 +155,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerRequests: view.workerRequests,
   dimonaReferences: view.dimonaReferences,
   permitRenewals: view.permitRenewals,
+  ninePointsAnswers: view.ninePointsAnswers,
   workingPartners: view.workingPartners,
   companyContacts: view.companyContacts,
   companySize: view.companySize,

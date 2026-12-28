@@ -184,3 +184,4 @@
 | [D-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45](decisions/d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45.md#d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45) | BC38: every Peppol provider |
 | [D-f641961e-d3eb-4984-9149-522c8507e2aa](decisions/d-f641961e-d3eb-4984-9149-522c8507e2aa.md#d-f641961e-d3eb-4984-9149-522c8507e2aa) | A supervisor enters an accident, damage or theft from the site (BC37, BC73) |
 | [D-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93](decisions/d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93.md#d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93) | The owner agrees to encrypting the older accident log and work permits |
+| [D-81ae49ad-f1af-4c91-84be-f6629c4a31ac](decisions/d-81ae49ad-f1af-4c91-84be-f6629c4a31ac.md#d-81ae49ad-f1af-4c91-84be-f6629c4a31ac) | The answers of the nine points may be saved, as a company setting (BC85) |

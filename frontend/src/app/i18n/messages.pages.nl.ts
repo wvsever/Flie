@@ -3122,6 +3122,21 @@ export const pagesNl: PageMessages = {
     'In de bouw vermoedt de wet een arbeidsovereenkomst zodra minstens vijf van negen punten vervuld zijn. Beantwoord ze samen met de persoon, en pas daarna de samenwerking aan of vraag raad aan je adviseur.',
   'ninePoints.notStored':
     'Flie bewaart de antwoorden niet. Ze verdwijnen als je deze pagina verlaat, dus druk het blad eerst af.',
+  'ninePoints.canKeep':
+    'Je bedrijf bewaart deze antwoorden in Flie. Ze worden pas bewaard als je op Antwoorden bewaren drukt.',
+  'ninePoints.notRead':
+    'Flie kon de bewaarde antwoorden niet lezen. Je kunt het blad wel invullen en afdrukken, maar niet bewaren.',
+  'ninePoints.keep': 'Bewaarde antwoorden',
+  'ninePoints.save': 'Antwoorden bewaren',
+  'ninePoints.remove': 'Bewaarde antwoorden verwijderen',
+  'ninePoints.removeSure': 'Ja, definitief verwijderen',
+  'ninePoints.noneSaved':
+    'Voor deze persoon zijn geen antwoorden bewaard. Bewaarde antwoorden zijn versleuteld en alleen beheerders zien ze. Een inspecteur mag ze opvragen.',
+  'ninePoints.savedOn': 'Dit zijn de antwoorden van {date}.',
+  'ninePoints.unsaved': 'Je hebt iets gewijzigd. De bewaarde antwoorden zijn nog die van {date}.',
+  'ninePoints.changedByOther':
+    'Iemand anders heeft intussen antwoorden voor deze persoon bewaard. Noteer je wijzigingen, laad de pagina opnieuw en vul ze opnieuw in.',
+  'ninePoints.startMissing': 'Vul de dag in waarop de samenwerking begon.',
   'ninePoints.first': 'Eerst vier vragen',
   'ninePoints.through': 'Hoe werkt deze persoon voor {company}?',
   'ninePoints.through.self': 'Als zelfstandige, in eigen naam',
@@ -11984,6 +11999,15 @@ export const pagesNl: PageMessages = {
   'choices.permitRenewals.law':
     'In Vlaanderen en Wallonië vraag je de verlenging ten laatste twee maanden voor het einde. Voor Brussel vond Flie geen termijn. Flie waarschuwt alleen en houdt niets tegen.',
   'choices.permitRenewals.link': 'Open het dossier',
+  'choices.ninePointsAnswers.title': 'Antwoorden over een zelfstandige in je ploeg',
+  'choices.ninePointsAnswers.question':
+    'Wil je de antwoorden van het blad met de negen punten bewaren?',
+  'choices.ninePointsAnswers.on': 'Ja, per persoon',
+  'choices.ninePointsAnswers.what':
+    'De antwoorden op de vier vragen en de negen punten, de dag waarop ze gegeven zijn, de start en wat de persoon van je huurt. Versleuteld bewaard en altijd te verwijderen; alleen beheerders zien ze, en elke raadpleging wordt genoteerd. Zonder deze keuze drukt Flie het blad af en bewaart het niets. Uitzetten verbergt de antwoorden en verwijdert niets.',
+  'choices.ninePointsAnswers.law':
+    'Geen tekst die Flie las, verplicht je om dit blad te bewaren of zegt hoelang. Een inspecteur mag opvragen wat je bewaart, en het kan tegen je gebruikt worden. Vraag je adviseur voor je dit aanzet.',
+  'choices.ninePointsAnswers.link': 'Open de werknemers',
   'choices.workingPartners.title': 'Werkende vennoten en helpers',
   'choices.workingPartners.question':
     'Wil je per bedrijf noteren welke vennoten en helpers meewerken, en of ze in de KBO zijn ingeschreven?',

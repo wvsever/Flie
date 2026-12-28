@@ -30,7 +30,26 @@ const days = (month: string, count: number): string[] =>
   Array.from({ length: count }, (_, day) => `${month}-${String(day + 1).padStart(2, '0')}`);
 const PLANNED = [...days('2026-03', 19), ...days('2026-04', 21), ...days('2026-05', 20)];
 
-async function render(id = 'e-tiler', failItems = false) {
+const saved = (over: Record<string, unknown> = {}) => ({
+  id: 'r1',
+  version: 3,
+  workerId: 'tiler',
+  engagementId: 'e-tiler',
+  answeredOn: '2026-04-10',
+  startsOn: '2026-02-01',
+  first: { through: 'self', ownEmployee: 'no', family: 'no', sector: 'yes' },
+  answers: { d: 'yes', e: 'yes', f: 'no' },
+  rented: ['i1'],
+  ...over,
+});
+/** What the register answers; null when it cannot be read. */
+type Kept = { enabled: boolean; records: unknown[] } | null;
+
+async function render(
+  id = 'e-tiler',
+  failItems = false,
+  kept: Kept = { enabled: false, records: [] },
+) {
   localStorage.clear();
   TestBed.configureTestingModule({
     imports: [NinePoints],
@@ -42,7 +61,7 @@ async function render(id = 'e-tiler', failItems = false) {
   fixture.componentRef.setInput('id', id);
   fixture.detectChanges();
   const asked: string[] = [];
-  for (let round = 0; round < 4; round++) {
+  for (let round = 0; round < 5; round++) {
     for (const request of http.match(() => true)) {
       const url = request.request.url;
       asked.push(`${request.request.method} ${url}`);
@@ -72,6 +91,13 @@ async function render(id = 'e-tiler', failItems = false) {
             { workerId: 'own', worksiteId: 's1', date },
           ]),
         });
+      } else if (url === '/api/v1/nine-points') {
+        if (kept === null)
+          request.flush(
+            { status: 503, reason: 'personal-data-key-missing' },
+            { status: 503, statusText: 'Service Unavailable' },
+          );
+        else request.flush(kept);
       } else if (url === '/api/v1/vehicles')
         request.flush({
           vehicles: [
@@ -115,8 +141,20 @@ async function render(id = 'e-tiler', failItems = false) {
     await settle(fixture);
   }
   const root = fixture.nativeElement as HTMLElement;
+  const button = (name: string): HTMLButtonElement | undefined =>
+    [...root.querySelectorAll('button')].find((one) => one.textContent.trim() === name);
   return {
     asked,
+    http,
+    button,
+    press: async (name: string): Promise<void> => {
+      const found = button(name);
+      if (found === undefined) throw new Error(`no button ${name}`);
+      found.click();
+      await settle(fixture);
+    },
+    settled: () => settle(fixture),
+    value: (name: string) => root.querySelector<HTMLSelectElement>(`#nine-${name}`)?.value,
     root,
     text: () => root.textContent.replace(/\s+/g, ' '),
     sheet: () => root.querySelector('.print-sheet')?.textContent.replace(/\s+/g, ' ') ?? '',
@@ -203,6 +241,82 @@ describe('NinePoints', () => {
     const page = await render('e-tiler', true);
     expect(page.sheet()).toContain('Could not be read:');
     expect(page.sheet()).toContain('Lent by you: Van 3.');
+  });
+
+  it('saves nothing while the company does not keep the answers', async () => {
+    const page = await render();
+    expect(page.text()).toContain('Flie does not store the answers.');
+    expect(page.button('Save the answers')).toBeUndefined();
+  });
+
+  it('saves the answers once and changes them against the version read (ADR 0212)', async () => {
+    const page = await render('e-tiler', false, { enabled: true, records: [] });
+    expect(page.text()).toContain('No answers are saved for this person.');
+    expect(page.button('Remove the saved answers')).toBeUndefined();
+    await page.choose('d', 'yes');
+    await page.press('Save the answers');
+    const post = page.http.expectOne('/api/v1/nine-points');
+    expect(post.request.method).toBe('POST');
+    expect(post.request.body).toMatchObject({
+      workerId: 'tiler',
+      engagementId: 'e-tiler',
+      answeredOn: '2026-05-31',
+      startsOn: '2026-03-01',
+      answers: { d: 'yes' },
+      rented: [],
+    });
+    post.flush(saved({ version: 1, answeredOn: '2026-05-31', answers: { d: 'yes' } }));
+    await page.settled();
+    expect(page.text()).toContain('These are the answers of 31 May 2026.');
+    await page.choose('e', 'no');
+    expect(page.text()).toContain('The saved answers are still those of 31 May 2026.');
+    await page.press('Save the answers');
+    const put = page.http.expectOne('/api/v1/nine-points/r1');
+    expect(put.request.method).toBe('PUT');
+    expect(put.request.body).toMatchObject({ version: 1, answers: { d: 'yes', e: 'no' } });
+    put.flush({ status: 409, reason: 'stale-version' }, { status: 409, statusText: 'Conflict' });
+    await page.settled();
+    expect(page.text()).toContain('Somebody else saved answers');
+    // What the office typed is still there.
+    expect(page.value('e')).toBe('no');
+  });
+
+  it('shows the saved answers with their day, and removes them after asking', async () => {
+    const page = await render('e-tiler', false, {
+      enabled: true,
+      records: [saved({ id: 'other', engagementId: 'e-else' }), saved()],
+    });
+    expect(page.value('through')).toBe('self');
+    expect(page.value('d')).toBe('yes');
+    expect(page.value('f')).toBe('no');
+    expect(page.value('i')).toBe('unknown');
+    expect(page.sheet()).toContain('Filled in on 10 Apr 2026');
+    expect(page.sheet()).toContain('yes 2, no 1, not known 6.');
+    expect(page.sheet()).toContain('Rented from you: Tile saw.');
+    expect(page.sheet()).toContain('Commission: until 31 Jan 2027.');
+    await page.press('Remove the saved answers');
+    page.http.expectNone('/api/v1/nine-points/r1');
+    await page.press('Yes, remove them for good');
+    const removed = page.http.expectOne('/api/v1/nine-points/r1');
+    expect(removed.request.method).toBe('DELETE');
+    removed.flush({ removed: true });
+    await page.settled();
+    expect(page.text()).toContain('No answers are saved for this person.');
+    expect(page.sheet()).toContain('Filled in on 31 May 2026');
+  });
+
+  it('still prints when the saved answers cannot be read, and saves nothing over them', async () => {
+    const page = await render('e-tiler', false, null);
+    expect(page.text()).toContain('Flie could not read the saved answers.');
+    expect(page.button('Save the answers')).toBeUndefined();
+    expect(page.sheet()).toContain('yes 0, no 0, not known 9.');
+  });
+
+  it('lets old answers be removed, not saved, for an employee of the other company', async () => {
+    const page = await render('e-tiler', false, { enabled: true, records: [saved()] });
+    await page.choose('through', 'employee');
+    expect(page.button('Save the answers')).toBeUndefined();
+    expect(page.button('Remove the saved answers')).toBeDefined();
   });
 
   it.each(['e-own', 'e-temp', 'none'])('refuses %s', async (id) => {
