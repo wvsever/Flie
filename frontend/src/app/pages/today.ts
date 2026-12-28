@@ -28,6 +28,7 @@ import { MyTravel } from './my-travel';
 import { MyWorkerItems } from './my-worker-items';
 import { MyWeatherReturn } from './my-weather-return';
 import { MyProductSheets } from './my-product-sheets';
+import { SiteDocuments } from './site-documents';
 import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
@@ -57,6 +58,7 @@ import { MyWorkOrders } from './work-orders';
     HealthStatus,
     MyAbsences,
     MyProductSheets,
+    SiteDocuments,
     MySafety,
     MyDuties,
     MySchedule,
@@ -304,6 +306,7 @@ import { MyWorkOrders } from './work-orders';
               <flie-my-safety />
               <flie-my-sign-rounds />
               <flie-my-product-sheets />
+              <flie-site-documents />
               <flie-my-worker-items />
               <flie-my-travel />
               <flie-my-supplement-hours />

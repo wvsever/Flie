@@ -74,6 +74,10 @@ export type RouteId =
   | 'project.documents.list'
   | 'project.documents.announce'
   | 'projectDocument.remove'
+  | 'projectDocument.access'
+  | 'worksite.documents.list'
+  | 'worksite.document.get'
+  | 'me.siteDocuments.list'
   | 'projectDocument.file.get'
   | 'projectDocument.file.put'
   | 'publicClaim.save'
@@ -359,6 +363,14 @@ export type RouteId =
   | 'permitRenewals.add'
   | 'permitRenewal.update'
   | 'permitRenewal.remove'
+  | 'ninePoints.list'
+  | 'ninePoints.add'
+  | 'ninePoint.update'
+  | 'ninePoint.remove'
+  | 'fitnessDecisions.list'
+  | 'fitnessDecisions.add'
+  | 'fitnessDecision.update'
+  | 'fitnessDecision.remove'
   | 'workingPartners.list'
   | 'workingPartners.add'
   | 'workingPartner.update'
@@ -1477,6 +1489,19 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/permit-renewals/:id',
     methods: { PUT: 'permitRenewal.update', DELETE: 'permitRenewal.remove' },
   },
+  { path: '/nine-points', methods: { GET: 'ninePoints.list', POST: 'ninePoints.add' } },
+  {
+    path: '/nine-points/:id',
+    methods: { PUT: 'ninePoint.update', DELETE: 'ninePoint.remove' },
+  },
+  {
+    path: '/fitness-decisions',
+    methods: { GET: 'fitnessDecisions.list', POST: 'fitnessDecisions.add' },
+  },
+  {
+    path: '/fitness-decisions/:id',
+    methods: { PUT: 'fitnessDecision.update', DELETE: 'fitnessDecision.remove' },
+  },
   {
     path: '/working-partners',
     methods: { GET: 'workingPartners.list', POST: 'workingPartners.add' },
@@ -1609,6 +1634,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.documents.list', POST: 'project.documents.announce' },
   },
   { path: '/project-documents/:id', methods: { DELETE: 'projectDocument.remove' } },
+  { path: '/project-documents/:id/site-access', methods: { PUT: 'projectDocument.access' } },
+  { path: '/worksites/:id/documents', methods: { GET: 'worksite.documents.list' } },
+  { path: '/worksites/:id/documents/:documentId', methods: { GET: 'worksite.document.get' } },
+  { path: '/me/site-documents', methods: { GET: 'me.siteDocuments.list' } },
   {
     path: '/project-documents/:id/file',
     methods: { GET: 'projectDocument.file.get', PUT: 'projectDocument.file.put' },

@@ -2,7 +2,7 @@
  * The office's registers about workers: sick-pay certificates (ADR 0141), yearly leave (BC71,
  * ADR 0142), trainings (BC74, ADR 0143), apprentices (BC75, ADR 0144) and, encrypted (ADR 0153),
  * flexi-jobs, student contracts, written requests (BC89 to BC91, ADRs 0154 to 0156) and the RVA's
- * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202),
+ * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202), the answers of the nine-points sheet (ADR 0212),
  * and people at a company (ADR 0203). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
  * changed; a record can still be removed. The browser chooses a record's id, so a repeated request
  * returns the same one, and a change names the version read.
@@ -22,9 +22,11 @@ import {
   type DimonaReference,
   type PermitRenewal,
 } from '../domain/engagement-papers';
+import { readFitnessDecision, type FitnessDecision } from '../domain/fitness-decisions';
 import { readFlexiJob, type FlexiJob } from '../domain/flexi-jobs';
 import { isLeaveYear, readLeaveAllowance, type LeaveAllowance } from '../domain/leave-allowances';
 import { isUuid, sameFields, type Body, type ReadFields } from '../domain/office-records';
+import { readNinePoints, type NinePointsAnswers } from '../domain/nine-points';
 import { hasPermission } from '../domain/roles';
 import { readSickPayClaim, type SickPayClaim } from '../domain/sick-pay-claims';
 import { readStudentContract, type StudentContract } from '../domain/student-contracts';
@@ -79,6 +81,8 @@ export interface Register<F> {
     | 'weatherAbsences'
     | 'dimonaReferences'
     | 'permitRenewals'
+    | 'ninePointsAnswers'
+    | 'fitnessDecisions'
     | 'workingPartners'
     | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
@@ -88,6 +92,8 @@ export interface Register<F> {
   engagement?(fields: F): { readonly workerId: string; readonly engagementId: string };
   /** Whether that engagement may be with another company too. */
   readonly anyEmployer?: true;
+  /** Only an engagement with another company that is no temporary work agency. */
+  readonly otherCompany?: true;
   /** The company a record is about; an archived one takes no new record and no change. */
   employer?(fields: F): string;
   /** Whether two records are about the same thing, where the table itself can't tell. */
@@ -168,6 +174,23 @@ export const PERMIT_RENEWAL_REGISTER: Register<PermitRenewal> = {
   engagement: (fields) => fields,
   anyEmployer: true,
 };
+export const NINE_POINTS_REGISTER: Register<NinePointsAnswers> = {
+  choice: 'ninePointsAnswers',
+  read: readNinePoints,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+  otherCompany: true,
+  // It says how somebody works, and an inspector may ask for it.
+  audited: true,
+};
+/** Health data (ADR 0210): each reading is audited, and only the company's own engagements count. */
+export const FITNESS_REGISTER: Register<FitnessDecision> = {
+  choice: 'fitnessDecisions',
+  read: readFitnessDecision,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+  audited: true,
+};
 export const WORKING_PARTNER_REGISTER: Register<WorkingPartner> = {
   choice: 'workingPartners',
   read: readWorkingPartner,
@@ -244,8 +267,12 @@ async function checked<F>(
     const engagement = await deps.store.getEngagement(about.engagementId);
     if (engagement?.workerId !== about.workerId)
       return fail({ kind: 'invalid', field: 'engagementId', reason: 'unknown' });
-    // An agency or another contractor makes its own contracts.
-    if (
+    if (register.otherCompany === true) {
+      const employer = await deps.store.getEmployer(engagement.employerId);
+      if (employer === null || employer.ownCompany || employer.temporaryAgency)
+        return fail({ kind: 'invalid', field: 'engagementId', reason: 'not-another-company' });
+    } else if (
+      // An agency or another contractor makes its own contracts.
       register.anyEmployer !== true &&
       (await deps.store.getEmployer(engagement.employerId))?.ownCompany !== true
     )

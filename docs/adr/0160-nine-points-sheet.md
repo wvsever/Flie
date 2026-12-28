@@ -28,3 +28,7 @@ In construction the law presumes an employment contract when at least five of ni
 
 - **Filling in points g, h and i from the facts.** Rejected: no text gives a number of days, and one borrowed tool was read in two ways.
 - **Asking a, b and c once.** Rejected: the commission has read them in both ways, and the result can turn on it.
+
+## Amendment: a company may choose to save the answers (28 December 2026)
+
+Agreed by the owner on 28 December 2026 ([D-81ae49ad-f1af-4c91-84be-f6629c4a31ac](../decisions/d-81ae49ad-f1af-4c91-84be-f6629c4a31ac.md#d-81ae49ad-f1af-4c91-84be-f6629c4a31ac)). *Nothing is stored or sent* holds unless the company switches on `ninePointsAnswers`, which is off by default. [ADR 0212](0212-saved-nine-points-answers.md) says what is kept then.

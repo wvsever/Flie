@@ -1,0 +1,43 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// BC40, ADR 0188 amendment: a drawing the office opens to the site's crew.
+const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+test.use({ freshDataPerTest: true });
+
+test('a drawing opened to the crew is on their day and on the site’s page', async ({ page }) => {
+  const title = 'Drawing floor 1 (demo)';
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/projects/${PROJECT}/handover`);
+  const documents = page.getByRole('region', {
+    name: 'Product, as-built and maintenance documents',
+  });
+  await documents.getByLabel('What it is').selectOption({ label: 'Other document' });
+  await documents.getByLabel('Name of the document').fill(title);
+  await documents.getByLabel('File', { exact: true }).setInputFiles({
+    name: 'floor.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7\nInvented drawing\n%%EOF'),
+  });
+  await documents.getByRole('button', { name: 'Add document' }).click();
+  await expect(documents).toContainText('Document added.');
+  await documents
+    .getByLabel(`Who on the site can open ${title}`)
+    .selectOption({ label: 'The site’s supervisors and crew' });
+  await expect(documents.getByRole('status')).toContainText('Saved.');
+  await expectNoAxeViolations(page);
+
+  await page.goto(`/sites/${HARBOUR}`);
+  await expect(page.getByRole('region', { name: 'Documents for this site' })).toContainText(title);
+
+  await page.context().clearCookies();
+  await signInAs(page, /Robin/);
+  const mine = page.getByRole('region', { name: 'Documents for this site' });
+  await expect(mine).toContainText(title);
+  await mine.scrollIntoViewIfNeeded();
+  await expectNoAxeViolations(page);
+  const download = page.waitForEvent('download');
+  await mine.getByRole('link', { name: title }).click();
+  expect((await download).suggestedFilename()).toBe('Drawing-floor-1-demo.pdf');
+});

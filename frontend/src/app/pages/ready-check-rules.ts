@@ -136,6 +136,7 @@ export type ReadyCode =
   | 'operator-region-unknown'
   // BC11, ADR 0202: an own worker with no Dimona reference recorded; administrators only.
   | 'dimona-missing'
+  | 'fitness-look'
   // BC36, ADR 0202: the work permit on file ended before the day and no later paper is recorded;
   // administrators only.
   | 'work-permit-ended';
@@ -421,6 +422,8 @@ export interface ReadyCheckAnswer {
   readonly flexiJobs?: true;
   readonly dimonaMissing?: readonly string[];
   readonly permitRenewals?: readonly ReadyRenewal[];
+  /** Workers whose health decision on file is worth a look; never the outcome (ADR 0210). */
+  readonly fitnessLook?: readonly string[];
   /** Administrators only, while the company keeps apprentices (BC75, ADR 0180). */
   readonly apprentices?: true;
   /** Supervisors only, while the company chose it (ADR 0144 amendment). */
@@ -533,6 +536,8 @@ export interface ReadyInputs {
   readonly dimonaMissing?: readonly string[];
   /** Recorded renewals (BC36, ADR 0202); absent while the choice is off, and then nothing asks. */
   readonly permitRenewals?: readonly ReadyRenewal[];
+  /** Workers whose health decision on file is worth a look; never the outcome (ADR 0210). */
+  readonly fitnessLook?: readonly string[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
   readonly abroad?: AbroadAnswer;
 }
@@ -580,6 +585,9 @@ function workerItems(
   // An own worker stays declared in Belgium on a site abroad too, so this comes first.
   if (inputs.dimonaMissing?.includes(workerId) === true)
     items.push({ ...base, kind: 'gap', code: 'dimona-missing' });
+  // The physician's decision holds on a site abroad too. It says nothing more, and never blocks.
+  if (inputs.fitnessLook?.includes(workerId) === true)
+    items.push({ ...base, kind: 'unknown', code: 'fitness-look' });
   // ADR 0048 amendment of 7 December 2026: the posting, Limosa and A1-to-Belgium questions are
   // about work done in Belgium. A worker planned that day only on sites abroad raises none.
   const inBelgium = shifts.some(

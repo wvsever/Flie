@@ -1304,13 +1304,13 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         )
         .bind(w, at),
       // Flexi-jobs, student contracts, written requests (ADRs 0154 to 0156) and the papers beside an
-      // engagement (ADR 0202), with their events:
+      // engagement (ADRs 0202 and 0212), with their events:
       // that somebody made a request says something about them too.
       this.db
         .prepare(
           `DELETE FROM audit_events
            WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number',
-             'dimona-reference', 'permit-renewal')
+             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points')
              AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
         )
         .bind(w),

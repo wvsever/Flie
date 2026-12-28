@@ -3,8 +3,9 @@ import type {
   AttachedFileStore,
   FileContent,
   FileOwner,
+  SiteFile,
 } from '../../application/attached-files';
-import type { DocumentKind, FileType } from '../../domain/attached-files';
+import type { DocumentKind, FileType, SiteAccess } from '../../domain/attached-files';
 import type { EnergyPart } from '../../domain/energy-evidence';
 import { isDuplicate } from './d1-records';
 
@@ -21,6 +22,7 @@ interface Row {
   size_bytes: number | null;
   sha256: string | null;
   state: AttachedFile['state'];
+  site_access: SiteAccess | null;
   created_at: string;
 }
 
@@ -55,6 +57,7 @@ function toFile(row: Row): AttachedFile {
         ? null
         : { contentType: content_type, sizeBytes: size_bytes, sha256 },
     state: row.state,
+    siteAccess: row.site_access,
     createdAt: row.created_at,
   };
 }
@@ -97,6 +100,50 @@ export class D1AttachedFileStore implements AttachedFileStore {
       .bind(projectId)
       .all<{ id: string; eventId: string }>();
     return rows.results;
+  }
+
+  async forSites(worksiteIds: readonly string[]): Promise<SiteFile[]> {
+    if (worksiteIds.length === 0) return [];
+    const rows = await this.db
+      .prepare(
+        `SELECT f.*, s.id AS worksite_id, s.label AS worksite_label FROM worksites s
+         JOIN attached_files f ON f.project_id = s.project_id
+         WHERE s.id IN (${worksiteIds.map(() => '?').join(', ')})
+           AND f.site_access IS NOT NULL AND f.state = 'stored'
+         ORDER BY s.label, s.id, f.title, f.id`,
+      )
+      .bind(...worksiteIds)
+      .all<Row & { worksite_id: string; worksite_label: string }>();
+    return rows.results.map((row) => ({
+      worksiteId: row.worksite_id,
+      worksiteLabel: row.worksite_label,
+      file: toFile(row),
+    }));
+  }
+
+  async setSiteAccess(
+    id: string,
+    projectId: string,
+    access: SiteAccess | null,
+    actorId: string,
+    at: string,
+  ): Promise<boolean> {
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE attached_files SET site_access = ?3
+           WHERE id = ?1 AND project_id = ?2 AND site_access IS NOT ?3`,
+        )
+        .bind(id, projectId, access),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'project.document-access', 'project', ?, ?, json_object('fileId', ?, 'siteAccess', ?)
+           WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorId, projectId, at, id, access),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
   }
 
   async reserve(file: Omit<AttachedFile, 'owner' | 'state'>, owner: FileOwner): Promise<boolean> {

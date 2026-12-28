@@ -4,7 +4,7 @@
  * sealed with the installation's key, because a photo of a paper, a plan or a data sheet can name
  * somebody. Without the key nothing is stored or read, and removing still works.
  */
-import type { DocumentFields, FileType } from '../domain/attached-files';
+import type { DocumentFields, FileType, SiteAccess } from '../domain/attached-files';
 import { DEFAULT_PHOTO_POLICY, exceedsBudget } from '../domain/photos';
 import { UUID } from '../domain/record-fields';
 import type { Clock, Random } from './identity-ports';
@@ -36,6 +36,8 @@ export interface AttachedFile<O extends OwnerRef = FileOwner> {
   readonly owner: { readonly kind: O['kind']; readonly id: string } | null;
   /** Only for a project's document. */
   readonly document: DocumentFields | null;
+  /** Who on the project's sites may open a document; absent or null: nobody there. */
+  readonly siteAccess?: SiteAccess | null;
   readonly objectKey: string;
   /** Null while a document is only announced. */
   readonly content: FileContent | null;
@@ -56,9 +58,24 @@ export interface FileStore<O extends OwnerRef = FileOwner> {
   markStored(id: string, owner: O, actorId: string, at: string): Promise<boolean>;
   remove(id: string, owner: O, actorId: string, at: string): Promise<boolean>;
 }
+export interface SiteFile {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly file: AttachedFile;
+}
 export interface AttachedFileStore extends FileStore {
   /** The stored photos of every event on a contract, oldest first. */
   eventPhotos(projectId: string): Promise<{ readonly id: string; readonly eventId: string }[]>;
+  /** Stored documents opened to the sites of their project, for these sites, by title. */
+  forSites(worksiteIds: readonly string[]): Promise<SiteFile[]>;
+  /** With its audit event; false when the file is gone or already has this access. */
+  setSiteAccess(
+    id: string,
+    projectId: string,
+    access: SiteAccess | null,
+    actorId: string,
+    at: string,
+  ): Promise<boolean>;
 }
 
 export interface FileDeps<O extends OwnerRef = FileOwner> {

@@ -64,8 +64,10 @@ import {
   D1EngagementPapers,
   dimonaStore,
   flexiJobStore,
+  ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
+  fitnessStore,
   studentContractStore,
   workerRequestStore,
   workingPartnerStore,
@@ -2201,7 +2203,11 @@ function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
 
 /** Renovation premium sheet of an invoice (BC17, ADR 0088); administrators only. */
 function premiumSheetDeps(c: Context): premiumSheets.PremiumSheetDeps {
-  return { premiums: new D1PremiumSheetStore(c.env.DB), clock: c.sites.clock };
+  return {
+    premiums: new D1PremiumSheetStore(c.env.DB),
+    choices: c.sites.choices,
+    clock: c.sites.clock,
+  };
 }
 
 const QUOTATION_HANDLERS = {
@@ -2790,7 +2796,7 @@ const sealedRegister = <F extends object, P extends string, S extends string>(
   } as Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler>;
 };
 
-/** Papers beside an engagement (ADR 0202) and people at a company (ADR 0203), all encrypted. */
+/** Papers beside an engagement (ADRs 0202 and 0212) and people at a company (ADR 0203), all encrypted. */
 const PEOPLE_PAPER_HANDLERS = {
   ...sealedRegister(
     'dimonaReferences',
@@ -2803,6 +2809,13 @@ const PEOPLE_PAPER_HANDLERS = {
     'permitRenewal',
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
+  ),
+  ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
+  ...sealedRegister(
+    'fitnessDecisions',
+    'fitnessDecision',
+    officeRecords.FITNESS_REGISTER,
+    fitnessStore,
   ),
   ...sealedRegister(
     'workingPartners',
@@ -4677,6 +4690,31 @@ const ATTACHED_FILE_HANDLERS = {
     async (c) => projectDocuments.removeDocument(await attachedDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'projectDocument.access': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await projectDocuments.setDocumentAccess(await attachedDeps(c), c.actor, id(c), body),
+        (value) => value,
+      ),
+    ),
+  'worksite.documents.list': siteRead(
+    async (c) => projectDocuments.listSiteDocuments(await attachedDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'me.siteDocuments.list': siteRead(
+    async (c) => projectDocuments.listMySiteDocuments(await attachedDeps(c), c.actor),
+    (value) => value,
+  ),
+  'worksite.document.get': async (c) => {
+    const result = await projectDocuments.openSiteDocument(
+      await attachedDeps(c),
+      c.actor,
+      id(c),
+      c.params['documentId'] ?? '',
+    );
+    return result.ok ? documentResponse(c, result.value) : respond(c, result, () => null);
+  },
   'projectDocument.file.put': async (c) => {
     if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined) return noPhotoStorage(c);

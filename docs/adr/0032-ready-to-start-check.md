@@ -201,3 +201,7 @@ Built from the extension of [BC11](../belgian-construction-plan.md#ticket-bc11) 
 ## Amendment, 26 December 2026: no Dimona reference, and an ended work permit
 
 Two more lines for administrators, each only while its company choice is on ([ADR 0202](0202-papers-beside-an-engagement.md)): an own worker without a recorded Dimona reference, and a work permit on file that ended with no later paper recorded. `GET /ready-check` then also returns `dimonaMissing`, `permitRenewals` and the work permits.
+
+## Amendment, 28 December 2026: a health decision that asks for a look
+
+One more line for administrators, only while the company records health decisions ([ADR 0210](0210-fitness-decisions.md)). `GET /ready-check` then also returns `fitnessLook`, worker ids without an outcome.

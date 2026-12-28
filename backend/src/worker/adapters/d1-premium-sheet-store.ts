@@ -1,4 +1,5 @@
 import type {
+  PremiumCertificate,
   PremiumInvoice,
   PremiumSheetStore,
   PremiumSources,
@@ -146,7 +147,7 @@ export class D1PremiumSheetStore implements PremiumSheetStore {
     return (written?.meta.changes ?? 0) === 1;
   }
 
-  async sources(projectId: string): Promise<Omit<PremiumSources, 'quoted'>> {
+  async sources(projectId: string): Promise<Omit<PremiumSources, 'quoted' | 'certificates'>> {
     const ofProject = 'FROM worksites s WHERE s.project_id = ?1';
     const [sites, declarations, orders, photos] = await Promise.all([
       this.db
@@ -199,6 +200,25 @@ export class D1PremiumSheetStore implements PremiumSheetStore {
     return Object.fromEntries(
       rows.results.map((row) => [row.id, JSON.parse(row.premium) as PremiumLine]),
     );
+  }
+
+  /**
+   * Certificates the company named itself: the fixed kinds (first aid, forklift and so on) are not
+   * what a premium form asks, so they are not sent. One that ended stays: it may have been valid
+   * when the works were done.
+   */
+  async certificates(): Promise<readonly PremiumCertificate[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT q.reference AS number, q.label, w.display_name AS workerName,
+           q.valid_until AS validUntil
+         FROM safety_qualifications q JOIN workers w ON w.id = q.worker_id
+         WHERE q.kind = 'other' AND q.reference IS NOT NULL AND q.withdrawn_on IS NULL
+           AND w.active = 1
+         ORDER BY w.display_name, q.label, q.id LIMIT 500`,
+      )
+      .all<PremiumCertificate>();
+    return rows.results;
   }
 
   async statements(invoiceId: string): Promise<readonly PremiumStatement[]> {

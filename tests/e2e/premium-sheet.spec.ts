@@ -1,10 +1,12 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC17, ADR 0088: a synthetic renovation in Flanders. The premium sheet of the invoice names what
 // is missing; typing it clears the warning, and the sheet kept as issued never changes.
 
-test('an administrator makes a premium sheet for an invoice', async ({ page }) => {
+test.use({ freshDataPerTest: true });
+
+test('an administrator makes a premium sheet for an invoice', async ({ page, baseURL }) => {
   await signInAs(page, /Alex Admin/);
   const tag = `${test.info().project.name} ${String(Date.now())}`;
   const invoice = await page.evaluate(async (tag) => {
@@ -102,6 +104,40 @@ test('an administrator makes a premium sheet for an invoice', async ({ page }) =
   await expect(kept).not.toContainText('is below 3');
   await expect(page.locator('[data-premium-draft]')).toContainText('is below 3');
   await expectNoAxeViolations(page);
+
+  // ADR 0211: a recorded certificate number is offered once the company chose it, without the name
+  // on the sheet.
+  const certificate = `CERT ${String(Date.now())}`;
+  await page.evaluate(async (reference) => {
+    const { workers } = (await (await fetch('/api/v1/workers')).json()) as {
+      workers: { id: string; displayName: string }[];
+    };
+    const saved = await fetch('/api/v1/safety-qualifications', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id: crypto.randomUUID(),
+        workerId: workers.find(({ displayName }) => displayName.startsWith('Robin'))?.id,
+        kind: 'other',
+        label: 'Inner walls (demo)',
+        reference,
+        obtainedOn: '2025-01-06',
+      }),
+    });
+    if (!saved.ok) throw new Error(await saved.text());
+  }, certificate);
+  await setCompanyChoices(baseURL, { premiumCertificates: true });
+  await page.reload();
+  await wall.getByLabel('Premium category').selectOption('wall-inside');
+  await expect(wall.getByText('Pick a recorded certificate or type a number.')).toBeVisible();
+  await expect(
+    page.locator('#premium-certificates option').filter({ hasText: 'Inner walls (demo)' }).first(),
+  ).toBeAttached();
+  await wall.getByLabel('Certificate of competence number').fill(certificate);
+  await expect(page.locator('[data-premium-draft]')).toContainText(certificate);
+  await expect(page.locator('[data-premium-draft]')).not.toContainText('Robin');
+  await expectNoAxeViolations(page);
+  await setCompanyChoices(baseURL, { premiumCertificates: false });
 
   await signInAs(page, /Robin Worker/);
   const status = await page.evaluate(

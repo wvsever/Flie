@@ -75,6 +75,7 @@ export const KIND_IDS = [
   'safety',
   'accidents',
   'sick-pay',
+  'fitness',
   'signs',
   'dossier',
   'attendance',
@@ -193,6 +194,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'kenmerk en dag van de Dimona-aangifte (versleuteld)',
           fr: 'référence et jour de la déclaration Dimona (chiffré)',
           en: 'reference and day of the Dimona declaration (encrypted)',
+        },
+      },
+      {
+        when: 'choice.ninePointsAnswers',
+        data: {
+          nl: 'antwoorden op de negen punten over een zelfstandige in de ploeg, waaronder of die familie is, en welk materiaal die huurt (versleuteld)',
+          fr: 'réponses aux neuf critères sur un indépendant dans l’équipe, dont un éventuel lien de famille, et le matériel qu’il loue (chiffré)',
+          en: 'answers to the nine points about a self-employed person in the crew, including whether they are family, and what equipment they rent (encrypted)',
         },
       },
       {
@@ -706,6 +715,26 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  fitness: {
+    name: {
+      nl: 'Besluit na een gezondheidsbeoordeling (gezondheidsgegevens)',
+      fr: 'Décision après une évaluation de santé (données de santé)',
+      en: 'Decision after a health assessment (health data)',
+    },
+    data: {
+      nl: 'Of een werknemer volgens de preventieadviseur-arbeidsarts geschikt is, met maatregelen of niet, de dag van het besluit en de volgende datum op het formulier; versleuteld bewaard, geen reden, diagnose of kopie gevraagd',
+      fr: 'Si un travailleur est apte selon le conseiller en prévention-médecin du travail, avec des mesures ou non, le jour de la décision et la date suivante sur le formulaire ; conservé chiffré, ni motif, ni diagnostic, ni copie demandés',
+      en: 'Whether a worker is fit according to the occupational physician, with measures or not, the day of the decision and the next date on the form; stored encrypted, no reason, diagnosis or copy is asked',
+    },
+    purpose: {
+      nl: 'Niemand werk geven dat volgens de arts niet kan, en de volgende beoordeling op tijd vragen',
+      fr: 'Ne confier à personne un travail que le médecin exclut, et demander à temps la prochaine évaluation',
+      en: 'Giving nobody work the physician rules out, and asking for the next assessment in time',
+    },
+    groups: ['own'],
+    when: ['choice.fitnessDecisions', 'holds.fitness'],
+    periods: [ENDED],
+  },
   signs: {
     name: {
       nl: 'Controlerondes van de signalisatie',
@@ -755,6 +784,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     groups: WORKERS,
     when: ['holds.dossier'],
     periods: [ENDED],
+    extra: [
+      {
+        when: 'choice.premiumCertificates',
+        data: {
+          nl: 'het nummer van een attest op de premiefiche van een klant, zonder de naam van de werknemer',
+          fr: 'le numéro d’un certificat sur la fiche de prime d’un client, sans le nom du travailleur',
+          en: 'the number of a certificate on a customer’s premium sheet, without the worker’s name',
+        },
+      },
+    ],
   },
   attendance: {
     name: {
@@ -1426,10 +1465,25 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Référence de la déclaration Dimona',
     en: 'Reference of the Dimona declaration',
   },
+  'choice.ninePointsAnswers': {
+    nl: 'Antwoorden op de negen punten',
+    fr: 'Réponses aux neuf critères',
+    en: 'Answers to the nine points',
+  },
   'choice.permitRenewals': {
     nl: 'Verlenging van arbeidsvergunningen',
     fr: 'Renouvellement des permis de travail',
     en: 'Renewal of work permits',
+  },
+  'choice.fitnessDecisions': {
+    nl: 'Besluit na een gezondheidsbeoordeling',
+    fr: 'Décision après une évaluation de santé',
+    en: 'Decision after a health assessment',
+  },
+  'choice.premiumCertificates': {
+    nl: 'Attestnummer van een werknemer op de premiefiche',
+    fr: 'Numéro de certificat d’un travailleur sur la fiche de prime',
+    en: 'Worker’s certificate number on the premium sheet',
   },
   'choice.workingPartners': {
     nl: 'Werkende vennoten en helpers',

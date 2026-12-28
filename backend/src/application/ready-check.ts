@@ -127,9 +127,11 @@ export interface EngagementPapers {
   /** The engagements with a Dimona reference recorded. */
   readonly withDimona: ReadonlySet<string>;
   readonly renewals: readonly ReadyRenewal[];
+  /** The workers whose health decision on file asks the office for a look; never the outcome (ADR 0210). */
+  readonly fitnessLook: readonly string[];
 }
 export interface EngagementPapersReader {
-  onEngagements(engagementIds: readonly string[]): Promise<EngagementPapers>;
+  onEngagements(engagementIds: readonly string[], day: LocalDate): Promise<EngagementPapers>;
 }
 
 export interface ReadyShift {
@@ -307,6 +309,11 @@ export interface ReadyCheckAnswer {
    * recorded for the planned workers. The browser then also asks about a permit that ended.
    */
   readonly permitRenewals?: readonly ReadyRenewal[];
+  /**
+   * Administrators only, while the company records health decisions (BC8, ADR 0210): the planned
+   * workers whose decision on file is worth a look. It names no outcome and blocks nothing.
+   */
+  readonly fitnessLook?: readonly string[];
   /** Administrators only, while the company keeps apprentices: read `/apprentices` too (BC75). */
   readonly apprentices?: true;
   /**
@@ -613,8 +620,9 @@ export async function readyCheckInputs(
     : null;
 
   // ADR 0202: the office's encrypted notes beside an engagement, for administrators only.
-  const asked = admin && (choices.dimonaReferences || choices.permitRenewals);
-  const papers = asked ? await deps.papers.onEngagements(coveringIds) : null;
+  const asked =
+    admin && (choices.dimonaReferences || choices.permitRenewals || choices.fitnessDecisions);
+  const papers = asked ? await deps.papers.onEngagements(coveringIds, date) : null;
   const kinds = new Set([...KINDS, ...(admin && choices.permitRenewals ? ['work-permit'] : [])]);
 
   return ok({
@@ -738,6 +746,9 @@ export async function readyCheckInputs(
         }
       : {}),
     ...(papers !== null && choices.permitRenewals ? { permitRenewals: papers.renewals } : {}),
+    ...(papers !== null && choices.fitnessDecisions && papers.canRecord
+      ? { fitnessLook: papers.fitnessLook }
+      : {}),
     ...(admin && choices.apprentices ? { apprentices: true as const } : {}),
     ...(!admin && choices.apprentices && choices.apprenticeSiteNotes
       ? { apprenticeNotes: apprenticeDayNotes(await deps.apprentices.list(), shifts, date) }

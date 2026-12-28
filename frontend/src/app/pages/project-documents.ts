@@ -18,6 +18,7 @@ import { ENERGY_PARTS, type EnergyPart } from './energy-rules';
 import {
   DOCUMENT_KINDS,
   DOCUMENT_TITLE_MAX,
+  SITE_ACCESS,
   type DocumentKind,
   type ProjectDocument,
   type ProjectDocuments,
@@ -44,6 +45,25 @@ import {
               >{{ one.title }}</a
             >
             <span class="row-meta">{{ details(one) }}</span>
+            @if (parts() === null) {
+              <label class="row-meta">
+                {{ i18n.t('documents.onSite') }}
+                <select
+                  [attr.aria-label]="i18n.t('documents.onSiteOf', { name: one.title })"
+                  [disabled]="run.busy()"
+                  (change)="open(one, $any($event.target).value)"
+                >
+                  @for (option of accessOptions(); track option.value) {
+                    <option
+                      [value]="option.value"
+                      [selected]="option.value === (one.siteAccess ?? '')"
+                    >
+                      {{ option.label }}
+                    </option>
+                  }
+                </select>
+              </label>
+            }
           </div>
           <button
             type="button"
@@ -150,6 +170,22 @@ export class ProjectDocumentList {
       label: this.i18n.t(`energy.part.${part}`),
     })),
   ]);
+
+  protected readonly accessOptions = computed((): FieldOption[] => [
+    { value: '', label: this.i18n.t('documents.access.office') },
+    ...SITE_ACCESS.map((value) => ({ value, label: this.i18n.t(`documents.access.${value}`) })),
+  ]);
+
+  /** Opens a document to the project's sites, or closes it there (BC40). */
+  protected async open(one: ProjectDocument, value: string): Promise<void> {
+    await this.run.do(
+      () =>
+        this.api.send('PUT', `/project-documents/${one.id}/site-access`, {
+          siteAccess: value === '' ? null : value,
+        }),
+      'documents.accessSaved',
+    );
+  }
 
   protected details(one: ProjectDocument): string {
     const day = localToday(this.company.timeZone(), new Date(one.addedAt));

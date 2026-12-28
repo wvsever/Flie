@@ -12,6 +12,22 @@ export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 export const DOCUMENT_TITLE_MAX = 120;
 /** 5 MiB; the server decides. */
 
+/** Who on the project's sites may open a document, beside the administrators. */
+export const SITE_ACCESS = ['supervisors', 'crew'] as const;
+export type SiteAccess = (typeof SITE_ACCESS)[number];
+
+/** A document as someone on the site reads it. */
+export interface SiteDocument {
+  readonly id: string;
+  readonly kind: DocumentKind;
+  readonly title: string;
+  readonly contentType: string;
+  readonly sizeBytes: number;
+  readonly addedAt: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+}
+
 export interface ProjectDocument {
   readonly id: string;
   readonly kind: DocumentKind;
@@ -21,6 +37,7 @@ export interface ProjectDocument {
   readonly contentType: string;
   readonly sizeBytes: number;
   readonly addedAt: string;
+  readonly siteAccess?: SiteAccess | null;
 }
 export interface ProjectDocuments {
   readonly documents: readonly ProjectDocument[];

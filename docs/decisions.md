@@ -184,3 +184,5 @@
 | [D-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45](decisions/d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45.md#d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45) | BC38: every Peppol provider |
 | [D-f641961e-d3eb-4984-9149-522c8507e2aa](decisions/d-f641961e-d3eb-4984-9149-522c8507e2aa.md#d-f641961e-d3eb-4984-9149-522c8507e2aa) | A supervisor enters an accident, damage or theft from the site (BC37, BC73) |
 | [D-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93](decisions/d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93.md#d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93) | The owner agrees to encrypting the older accident log and work permits |
+| [D-81ae49ad-f1af-4c91-84be-f6629c4a31ac](decisions/d-81ae49ad-f1af-4c91-84be-f6629c4a31ac.md#d-81ae49ad-f1af-4c91-84be-f6629c4a31ac) | The answers of the nine points may be saved, as a company setting (BC85) |
+| [D-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65](decisions/d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65.md#d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65) | The company chooses whether to record fitness for work and to use certificate numbers on a premium sheet |
