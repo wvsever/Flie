@@ -235,3 +235,4 @@
 | [EV-370331f4-8de0-4d9d-a51c-4a99e5eee754](evidence/ev-370331f4-8de0-4d9d-a51c-4a99e5eee754.md#ev-370331f4-8de0-4d9d-a51c-4a99e5eee754) | An order e-mailed to the supplier (BC13) |
 | [EV-f9aa77cb-19f4-4cae-847d-7f84e0e6f25b](evidence/ev-f9aa77cb-19f4-4cae-847d-7f84e0e6f25b.md#ev-f9aa77cb-19f4-4cae-847d-7f84e0e6f25b) | A delivery booked as material (BC13) |
 | [EV-08fbedfb-780f-4f95-9f5b-e408c79ff5e1](evidence/ev-08fbedfb-780f-4f95-9f5b-e408c79ff5e1.md#ev-08fbedfb-780f-4f95-9f5b-e408c79ff5e1) | Material of the day and a printed site diary (BC7) |
+| [EV-419b7718-baa7-4a31-877d-52ae93ff52d9](evidence/ev-419b7718-baa7-4a31-877d-52ae93ff52d9.md#ev-419b7718-baa7-4a31-877d-52ae93ff52d9) | Planned crew and crew messages in the site diary (BC7) |

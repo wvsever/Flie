@@ -56,6 +56,24 @@ export interface DiaryMaterial {
   readonly unit: MaterialUnit;
 }
 
+/** A shift at the site in the last plan published for the day. */
+export interface DiaryPlanned {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly startsAt: string;
+  readonly endsAt: string;
+}
+
+/** A message for the crew of the day, with how many confirmed it. */
+export interface DiaryMessage {
+  readonly kind: 'instruction' | 'safety';
+  readonly text: string;
+  readonly sentAt: string;
+  readonly requiresConfirmation: boolean;
+  readonly recipients: number;
+  readonly confirmed: number;
+}
+
 export interface SiteDiaryDay {
   readonly worksiteId: string;
   readonly siteLabel: string;
@@ -64,6 +82,10 @@ export interface SiteDiaryDay {
   readonly sessions: readonly DiarySession[];
   /** Absent without a signal and from an older server. */
   readonly materials?: readonly DiaryMaterial[];
+  /** Absent as `materials` is; null when no published plan for the day is kept. */
+  readonly planned?: readonly DiaryPlanned[] | null;
+  /** Absent as `materials` is. */
+  readonly messages?: readonly DiaryMessage[];
   readonly canWrite: boolean;
   /** Whether the company offers the cold and heat tick list; absent from an older server. */
   readonly temperatureList?: boolean;
@@ -93,6 +115,10 @@ export interface DiarySummary {
   readonly totalMs: number;
   /** Assigned to the site that day, without any time recorded there. */
   readonly assignedWithoutTime: readonly string[];
+  /** People the published plan had here; null when no plan is known. */
+  readonly planned: number | null;
+  /** Planned here without any time recorded at the site. */
+  readonly plannedWithoutTime: readonly string[];
   /** The work orders planned for the day; null when the list could not be read. */
   readonly workOrders: readonly { readonly title: string; readonly state: WorkOrderState }[] | null;
   /** Photos taken on the day on the day's work orders; null when they could not be read. */
@@ -200,10 +226,23 @@ export function summarize(sources: DiarySources): DiarySummary {
   const { day, timeZone } = sources;
   const crew = crewLines(day.sessions);
   const worked = new Set(crew.map((line) => line.workerId));
+  const planned = new Map(
+    (day.planned ?? []).map((shift) => [shift.workerId, shift.workerName] as const),
+  );
+  const plannedWithoutTime = [...planned]
+    .filter(([workerId]) => !worked.has(workerId))
+    .map(([, name]) => name)
+    .sort((a, b) => a.localeCompare(b));
+  // Who was planned is named there, not a second time here.
   const assignedWithoutTime = [
     ...new Set(
       sources.assignments
-        .filter((assignment) => activeOn(assignment, day.date) && !worked.has(assignment.workerId))
+        .filter(
+          (assignment) =>
+            activeOn(assignment, day.date) &&
+            !worked.has(assignment.workerId) &&
+            !planned.has(assignment.workerId),
+        )
         .map((assignment) => assignment.workerName),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -228,6 +267,8 @@ export function summarize(sources: DiarySources): DiarySummary {
     byEmployer: byEmployer(crew),
     totalMs: crew.reduce((sum, line) => sum + line.workedMs, 0),
     assignedWithoutTime,
+    planned: (day.planned ?? null) === null ? null : planned.size,
+    plannedWithoutTime,
     workOrders:
       sources.workOrders === null
         ? null

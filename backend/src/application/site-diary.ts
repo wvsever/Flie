@@ -34,7 +34,13 @@ import { addDays } from '../domain/timesheets';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import type { DiaryEntry, DiaryMaterial, SiteDiaryStore } from './site-diary-ports';
+import type {
+  DiaryEntry,
+  DiaryMaterial,
+  DiaryMessage,
+  DiaryPlanned,
+  SiteDiaryStore,
+} from './site-diary-ports';
 import { today } from './sites';
 import type { TimeDeps } from './time';
 
@@ -70,6 +76,10 @@ export interface DiaryDay {
   readonly sessions: readonly DiarySession[];
   /** Material booked that day on the site's work orders, whatever day they were planned for. */
   readonly materials: readonly DiaryMaterial[];
+  /** Who was planned here in the last plan published for the day; null when none is kept. */
+  readonly planned: readonly DiaryPlanned[] | null;
+  /** Messages for the crew of the day; how many confirmed, never who. */
+  readonly messages: readonly DiaryMessage[];
   /** Whether the caller may still write this day's entry: the site is active and the day recent. */
   readonly canWrite: boolean;
   /** Whether the company offers the cold and heat tick list (BC37); shapes the page only. */
@@ -225,7 +235,7 @@ export async function readDiaryDay(
   if (!scope.ok) return scope;
   const day = scope.value.date;
   const timeZone = await deps.companyTimeZone();
-  const [entry, sessions, choices, materials] = await Promise.all([
+  const [entry, sessions, choices, materials, planned, messages] = await Promise.all([
     deps.siteDiary.get(worksiteId, day),
     siteSessionsBetween(deps, worksiteId, day, day),
     currentChoices(deps.choices),
@@ -234,6 +244,8 @@ export async function readDiaryDay(
       startOfLocalDay(day, timeZone),
       startOfLocalDay(addDays(day, 1), timeZone),
     ),
+    deps.siteDiary.planned(worksiteId, day),
+    deps.siteDiary.messages(worksiteId, day),
   ]);
   const people = new Map(
     (await deps.siteDiary.people([...new Set(sessions.map((s) => s.workerId))], day)).map((p) => [
@@ -256,6 +268,8 @@ export async function readDiaryDay(
       breakMs: session.breakMs,
     })),
     materials,
+    planned,
+    messages,
     canWrite: scope.value.siteActive && isWritableDay(day, scope.value.today),
     temperatureList: choices.diaryTemperature,
   });

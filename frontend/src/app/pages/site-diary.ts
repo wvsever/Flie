@@ -99,6 +99,10 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
   imports: [RouterLink, SiteDiaryPrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .diary-message {
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
     textarea {
       width: 100%;
       padding: 0.5rem 0.75rem;
@@ -369,6 +373,24 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
                 }
               </ul>
             }
+            @if (summary.planned !== null) {
+              <p class="small muted">
+                {{
+                  summary.planned === 0
+                    ? i18n.t('diary.plannedNone')
+                    : i18n.t('diary.planned', { people: summary.planned })
+                }}
+              </p>
+            }
+            @if (summary.plannedWithoutTime.length > 0) {
+              <p class="small muted">
+                {{
+                  i18n.t('diary.plannedWithoutTime', {
+                    names: summary.plannedWithoutTime.join(', '),
+                  })
+                }}
+              </p>
+            }
             @if (summary.assignedWithoutTime.length > 0) {
               <p class="small muted">
                 {{
@@ -421,6 +443,42 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
               }
             </ul>
           </section>
+
+          @if (diary.messages; as messages) {
+            <section class="card" aria-labelledby="diary-messages-heading">
+              <h2 id="diary-messages-heading">{{ i18n.t('crewMessages.siteTitle') }}</h2>
+              <ul class="rows">
+                @for (message of messages; track $index) {
+                  <li class="row">
+                    <div class="row-main">
+                      <span class="diary-message">{{ message.text }}</span>
+                      <span class="row-meta">
+                        {{
+                          i18n.t(
+                            message.kind === 'safety'
+                              ? 'crewMessages.kind.safety'
+                              : 'crewMessages.kind.instruction'
+                          )
+                        }}
+                        · {{ moment(message.sentAt) }}
+                        @if (message.requiresConfirmation) {
+                          ·
+                          {{
+                            i18n.t('crewMessages.confirmedCount', {
+                              confirmed: message.confirmed,
+                              total: message.recipients,
+                            })
+                          }}
+                        }
+                      </span>
+                    </div>
+                  </li>
+                } @empty {
+                  <li class="muted">{{ i18n.t('diary.noMessages') }}</li>
+                }
+              </ul>
+            </section>
+          }
 
           <flie-site-diary-print
             [siteLabel]="diary.siteLabel"

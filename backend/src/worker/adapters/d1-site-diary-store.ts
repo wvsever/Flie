@@ -1,7 +1,9 @@
 import type {
   DiaryEntry,
   DiaryMaterial,
+  DiaryMessage,
   DiaryPerson,
+  DiaryPlanned,
   DiaryWrite,
   SiteDiaryStore,
 } from '../../application/site-diary-ports';
@@ -75,6 +77,48 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
       .bind(worksiteId, from, before)
       .all<DiaryMaterial>();
     return results;
+  }
+
+  async planned(worksiteId: string, date: LocalDate): Promise<DiaryPlanned[] | null> {
+    // A revision holds the shifts from its first day on, so the last one that reaches back to
+    // this day is what the crew saw for it. A large one has further parts.
+    const last =
+      '(SELECT number FROM schedule_revisions WHERE from_date <= ?1 ORDER BY number DESC LIMIT 1)';
+    const [head, shifts] = await this.db.batch<{ number: number | null } | DiaryPlanned>([
+      this.db.prepare(`SELECT ${last} AS number`).bind(date),
+      this.db
+        .prepare(
+          `SELECT w.id AS workerId, w.display_name AS workerName,
+             s.value ->> 'startsAt' AS startsAt, s.value ->> 'endsAt' AS endsAt
+           FROM (SELECT shifts FROM schedule_revisions WHERE number = ${last}
+                 UNION ALL
+                 SELECT shifts FROM schedule_revision_parts WHERE revision_number = ${last}
+           ) p, json_each(p.shifts) s
+           JOIN workers w ON w.id = s.value ->> 'workerId'
+           WHERE s.value ->> 'date' = ?1 AND s.value ->> 'worksiteId' = ?2
+           ORDER BY startsAt, w.display_name`,
+        )
+        .bind(date, worksiteId),
+    ]);
+    const [revision] = (head?.results ?? []) as { number: number | null }[];
+    return (revision?.number ?? null) === null ? null : ((shifts?.results ?? []) as DiaryPlanned[]);
+  }
+
+  async messages(worksiteId: string, date: LocalDate): Promise<DiaryMessage[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT m.kind, v.body AS text, m.sent_at AS sentAt, m.requires_confirmation AS required,
+           (SELECT count(*) FROM crew_message_recipients c WHERE c.message_id = m.id) AS recipients,
+           (SELECT count(c.confirmed_at) FROM crew_message_recipients c WHERE c.message_id = m.id) AS confirmed
+         FROM crew_messages m JOIN crew_message_versions v ON v.message_id = m.id AND v.position = 0
+         WHERE m.worksite_id = ? AND m.message_date = ? ORDER BY m.sent_at, m.id`,
+      )
+      .bind(worksiteId, date)
+      .all<Omit<DiaryMessage, 'requiresConfirmation'> & { required: number }>();
+    return results.map(({ required, ...message }) => ({
+      ...message,
+      requiresConfirmation: required === 1,
+    }));
   }
 
   // The weather, the measures ticked and the note's length go into the audit event, never the note's text.

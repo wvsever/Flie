@@ -37,7 +37,7 @@ The diary stores no new kind of personal data, and the existing rules apply unch
 
 One table (migration 0084), one route with GET and PUT, the **Site diary** page in English, Dutch and French, a button on the site page, demo data with notes on the two last working days at the Mechelen flats, unit tests for the rules and the browser's summary, API tests for another site, an unknown and a malformed id, a day before the supervisor's assignment, a worker, a future and an out-of-window day, a replay and a stale version, the audit event, retention and the export, and browser tests on a phone and a laptop with Axe.
 
-Not in this slice: the inspection dossier and its export, the cold and heat tick list (BC47 in BC37), quantities and deliveries (BC13), offline writing, printing (these three built since, see below), the planned crew from published shifts, crew messages of the day, and showing the diary to workers.
+Not in this slice: the inspection dossier and its export, the cold and heat tick list (BC47 in BC37), quantities and deliveries (BC13), offline writing, printing (these three built since, see below), the planned crew from published shifts, crew messages of the day (both built since, see the last amendment), and showing the diary to workers.
 
 ## Amendment: the cold and heat tick list (23 December 2026)
 
@@ -65,3 +65,12 @@ Accepted by the agent on 28 December 2026: no new kind of personal data, no lega
 - **A day on paper.** **Print this day** makes a sheet in the browser with the weather, the note, the measures ticked, people and hours per company, work orders, photos, snags, deliveries and material. A customer or architect often asks for it, so it holds no worker's name and not who wrote the note. The note itself is printed as written and may name someone; the page asks to read it first.
 - **Only what is saved.** The button waits while something is typed and not yet on the server.
 - **Still not an official site journal**, and the paper says so. Nothing is stored about the printing.
+
+## Amendment: who was planned, and the crew's messages (28 December 2026)
+
+Accepted by the agent on 28 December 2026: nothing new is stored, no legal rule and no migration. The answer of `GET /worksites/{id}/diary` gains two lists, for the same readers as the rest of the diary.
+
+- **Who was planned.** The shifts at the site in the last plan published for that day: the newest revision whose first day is not after it, with all its parts ([ADR 0011](0011-shift-planning.md)). The draft does not count. The page says how many were planned and names those without time recorded there. Someone named there is not named again as assigned. When the plan of that day is no longer kept, the page says nothing about it rather than that nobody was planned.
+- **No reason is given.** Someone planned without time may be absent, at another site or simply not have recorded it. The diary does not look up an absence and does not guess.
+- **Messages for the crew.** The day's messages ([ADR 0034](0034-crew-messages.md)) in the language they were written in, with how many confirmed. Who confirmed stays on the site's messages card. A supervisor therefore also reads the messages of an older day on which they supervised the site, as long as the messages are kept.
+- **Not on paper.** The printed day is for a customer or architect: it holds neither the plan nor the messages.

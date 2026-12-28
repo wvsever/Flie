@@ -224,6 +224,88 @@ it('adds up the material booked that day at the site, without what was undone', 
   ]);
 });
 
+it('names who the last plan published for the day had at the site', async () => {
+  const [day, before] = [localDay(-1), localDay(-2)];
+  const shift = (workerId: string, date: string, worksiteId = SITE.harbour): object => ({
+    id: crypto.randomUUID(),
+    workerId,
+    worksiteId,
+    date,
+    startsAt: '07:00',
+    endsAt: '15:30',
+    note: 'Bring the ladder',
+    dayOffReason: null,
+  });
+  const publish = (number: number, from: string, shifts: object[]): Promise<unknown> =>
+    env.DB.prepare(
+      'INSERT INTO schedule_revisions (number, mutation_id, published_by, published_at, from_date, shifts) VALUES (?, ?, ?, ?, ?, ?)',
+    )
+      .bind(
+        number,
+        crypto.randomUUID(),
+        DEMO.admin,
+        `${from}T05:00:00.000Z`,
+        from,
+        JSON.stringify(shifts),
+      )
+      .run();
+  const planned = async (date: string): Promise<unknown> =>
+    (await json<{ planned: unknown }>(await read(admin, date))).planned;
+  // The seeded plans, if any, are not this test's.
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM schedule_revision_parts'),
+    env.DB.prepare('DELETE FROM schedule_revisions'),
+  ]);
+  expect(await planned(day)).toBeNull();
+
+  await publish(1, before, [shift(WORKER.kim, before), shift(WORKER.kim, day)]);
+  await publish(2, day, [shift(WORKER.robin, day), shift(WORKER.kim, day, SITE.yard)]);
+  await publish(3, localDay(), [shift(WORKER.kim, localDay())]);
+  await env.DB.prepare(
+    'INSERT INTO schedule_revision_parts (revision_number, position, shifts) VALUES (2, 2, ?)',
+  )
+    .bind(JSON.stringify([{ ...shift(WORKER.kim, day), startsAt: '08:00' }]))
+    .run();
+  const times = { startsAt: '07:00', endsAt: '15:30' };
+  const robinShift = { workerId: WORKER.robin, workerName: 'Robin Worker (demo)', ...times };
+  const kimShift = { workerId: WORKER.kim, workerName: 'Kim Roofer (demo, no login)', ...times };
+  expect(await planned(day)).toEqual([robinShift, { ...kimShift, startsAt: '08:00' }]);
+  expect(await planned(before)).toEqual([kimShift]);
+  expect(await planned(localDay(-3))).toBeNull();
+});
+
+it("shows the day's crew messages with how many confirmed, never who", async () => {
+  const day = localDay(-1);
+  const message = async (site: string, date: string, body: string): Promise<void> => {
+    const id = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO crew_messages (id, worksite_id, message_date, kind, original_language, requires_confirmation, sent_by, sent_at) VALUES (?, ?, ?, 'safety', 'en', 1, ?, ?)",
+      ).bind(id, site, date, DEMO.admin, `${date}T06:00:00.000Z`),
+      env.DB.prepare(
+        "INSERT INTO crew_message_versions (message_id, language, body, position) VALUES (?1, 'en', ?2, 0), (?1, 'nl', 'Vertaling', 1)",
+      ).bind(id, body),
+      env.DB.prepare(
+        "INSERT INTO crew_message_recipients (message_id, worker_id, confirmed_at, confirmed_language) VALUES (?1, ?2, ?3, 'en'), (?1, ?4, NULL, NULL)",
+      ).bind(id, WORKER.robin, `${date}T06:10:00.000Z`, WORKER.kim),
+    ]);
+  };
+  await message(SITE.harbour, day, 'Scaffold closed (demo)');
+  await message(SITE.harbour, localDay(-2), 'Older (demo)');
+  await message(SITE.yard, day, 'Elsewhere (demo)');
+  const { messages } = await json<{ messages: unknown[] }>(await read(sam, day));
+  expect(messages).toEqual([
+    {
+      kind: 'safety',
+      text: 'Scaffold closed (demo)',
+      sentAt: `${day}T06:00:00.000Z`,
+      requiresConfirmation: true,
+      recipients: 2,
+      confirmed: 1,
+    },
+  ]);
+});
+
 describe('writing a site diary entry', () => {
   it('stores the weather and note under a version, and answers a repeat as a replay', async () => {
     const date = localDay();
