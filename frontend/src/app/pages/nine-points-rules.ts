@@ -2,8 +2,7 @@ import { shiftDays } from '../shared/today';
 
 /**
  * The nine points of the royal decree of 7 June 2013, art. 2, for a self-employed person on a
- * building site (BC85, ADR 0160). *Yes* always points to an employment contract. Nothing here is
- * stored, and a count is a presumption that either side can rebut, never a finding.
+ * building site (BC85, ADR 0160). *Yes* always points to an employment contract. A count is a presumption that either side can rebut, never a finding.
  */
 export type Answer = 'yes' | 'no' | 'unknown';
 export const ANSWERS: readonly Answer[] = ['unknown', 'yes', 'no'];
@@ -43,6 +42,17 @@ export interface FirstAnswers {
   readonly ownEmployee: Answer;
   readonly family: Answer;
   readonly sector: Answer;
+}
+
+/** One engagement's saved answers, while the company keeps them (ADR 0212). */
+export interface StoredAnswers {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly answeredOn: string;
+  readonly startsOn: string;
+  readonly first: FirstAnswers;
+  readonly answers: Answers;
+  readonly rented: readonly string[];
 }
 
 /**

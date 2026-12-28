@@ -359,6 +359,10 @@ export type RouteId =
   | 'permitRenewals.add'
   | 'permitRenewal.update'
   | 'permitRenewal.remove'
+  | 'ninePoints.list'
+  | 'ninePoints.add'
+  | 'ninePoint.update'
+  | 'ninePoint.remove'
   | 'workingPartners.list'
   | 'workingPartners.add'
   | 'workingPartner.update'
@@ -1476,6 +1480,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/permit-renewals/:id',
     methods: { PUT: 'permitRenewal.update', DELETE: 'permitRenewal.remove' },
+  },
+  { path: '/nine-points', methods: { GET: 'ninePoints.list', POST: 'ninePoints.add' } },
+  {
+    path: '/nine-points/:id',
+    methods: { PUT: 'ninePoint.update', DELETE: 'ninePoint.remove' },
   },
   {
     path: '/working-partners',

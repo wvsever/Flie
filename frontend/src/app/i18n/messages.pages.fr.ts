@@ -3152,6 +3152,22 @@ export const pagesFr: PageMessages = {
     'Dans la construction, la loi présume un contrat de travail lorsqu’au moins cinq critères sur neuf sont remplis. Répondez-y avec la personne, puis adaptez la collaboration ou demandez conseil.',
   'ninePoints.notStored':
     'Flie n’enregistre pas les réponses. Elles disparaissent quand vous quittez cette page : imprimez d’abord la fiche.',
+  'ninePoints.canKeep':
+    'Votre entreprise conserve ces réponses dans Flie. Elles ne sont enregistrées que lorsque vous appuyez sur Enregistrer les réponses.',
+  'ninePoints.notRead':
+    'Flie n’a pas pu lire les réponses enregistrées. Vous pouvez compléter et imprimer la fiche, mais pas l’enregistrer.',
+  'ninePoints.keep': 'Réponses enregistrées',
+  'ninePoints.save': 'Enregistrer les réponses',
+  'ninePoints.remove': 'Supprimer les réponses enregistrées',
+  'ninePoints.removeSure': 'Oui, supprimer définitivement',
+  'ninePoints.noneSaved':
+    'Aucune réponse n’est enregistrée pour cette personne. Les réponses enregistrées sont chiffrées et seuls les administrateurs les voient. Un inspecteur peut les demander.',
+  'ninePoints.savedOn': 'Voici les réponses du {date}.',
+  'ninePoints.unsaved':
+    'Vous avez modifié quelque chose. Les réponses enregistrées sont encore celles du {date}.',
+  'ninePoints.changedByOther':
+    'Quelqu’un d’autre a enregistré entre-temps des réponses pour cette personne. Notez vos modifications, rechargez la page et saisissez-les à nouveau.',
+  'ninePoints.startMissing': 'Indiquez le jour où la collaboration a commencé.',
   'ninePoints.first': 'D’abord quatre questions',
   'ninePoints.through': 'Comment cette personne travaille-t-elle pour {company} ?',
   'ninePoints.through.self': 'Comme indépendant, en son nom propre',
@@ -12099,6 +12115,15 @@ export const pagesFr: PageMessages = {
   'choices.permitRenewals.law':
     'En Flandre et en Wallonie, le renouvellement se demande au plus tard deux mois avant la fin. Pour Bruxelles, Flie n’a pas trouvé de délai. Flie avertit seulement et ne bloque rien.',
   'choices.permitRenewals.link': 'Ouvrir le dossier',
+  'choices.ninePointsAnswers.title': 'Réponses sur un indépendant dans votre équipe',
+  'choices.ninePointsAnswers.question':
+    'Voulez-vous conserver les réponses de la fiche des neuf critères ?',
+  'choices.ninePointsAnswers.on': 'Oui, par personne',
+  'choices.ninePointsAnswers.what':
+    'Les réponses aux quatre questions et aux neuf critères, le jour où elles ont été données, le début et ce que la personne vous loue. Conservées chiffrées et toujours supprimables ; seuls les administrateurs les voient, et chaque consultation est notée. Sans ce choix, Flie imprime la fiche et ne conserve rien. Désactiver masque les réponses et ne supprime rien.',
+  'choices.ninePointsAnswers.law':
+    'Aucun texte lu par Flie n’oblige à conserver cette fiche ni n’indique pour combien de temps. Un inspecteur peut demander ce que vous conservez, et cela peut être retenu contre vous. Demandez conseil avant de l’activer.',
+  'choices.ninePointsAnswers.link': 'Ouvrir les travailleurs',
   'choices.workingPartners.title': 'Associés actifs et aidants',
   'choices.workingPartners.question':
     'Voulez-vous noter par entreprise quels associés et aidants collaborent, et s’ils sont inscrits à la BCE ?',

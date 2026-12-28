@@ -14954,6 +14954,99 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /nine-points:
+    get:
+      operationId: listNinePoints
+      summary: Answers of the nine-points sheet about self-employed people (administrators, BC85, ADR 0212).
+      description: >-
+        While the company choice ninePointsAnswers is off, enabled is false and the list is empty. The records are
+        stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+        Each reading of at least one record is audited.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, in no given order.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/NinePoints' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addNinePoints
+      summary: Record one (administrators).
+      description: >-
+        One per engagement, otherwise 409 already-there. Only an engagement with another company that is no
+        temporary work agency, otherwise 422 not-another-company. No count and no conclusion has a field. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice ninePointsAnswers is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/NinePointsFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NinePoints' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NinePoints' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /nine-points/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateNinePoints
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/NinePointsFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NinePoints' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeNinePoints
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /working-partners:
     get:
       operationId: listWorkingPartners
@@ -18169,6 +18262,7 @@ paths:
                 workerRequests: { type: boolean }
                 dimonaReferences: { type: boolean }
                 permitRenewals: { type: boolean }
+                ninePointsAnswers: { type: boolean }
                 workingPartners: { type: boolean }
                 companyContacts: { type: boolean }
                 companySize: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
@@ -23606,6 +23700,56 @@ components:
           properties:
             id: { type: string, format: uuid }
             version: { type: integer, minimum: 1 }
+    NinePointsAnswer: { type: string, enum: [unknown, 'yes', 'no'] }
+    NinePointsFields:
+      type: object
+      required: [workerId, engagementId, answeredOn, startsOn, first, answers, rented]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        answeredOn: { type: string, format: date, description: Not after today. }
+        startsOn:
+          { type: string, format: date, description: The start the commission's year counts from. }
+        first:
+          type: object
+          additionalProperties: false
+          required: [through]
+          properties:
+            through: { type: string, enum: [unknown, self, company] }
+            ownEmployee: { $ref: '#/components/schemas/NinePointsAnswer' }
+            family: { $ref: '#/components/schemas/NinePointsAnswer' }
+            sector: { $ref: '#/components/schemas/NinePointsAnswer' }
+        answers:
+          type: object
+          description: One answer per question; one left out is stored as unknown.
+          additionalProperties: false
+          properties:
+            aCompany: { $ref: '#/components/schemas/NinePointsAnswer' }
+            aPerson: { $ref: '#/components/schemas/NinePointsAnswer' }
+            bCompany: { $ref: '#/components/schemas/NinePointsAnswer' }
+            bPerson: { $ref: '#/components/schemas/NinePointsAnswer' }
+            cCompany: { $ref: '#/components/schemas/NinePointsAnswer' }
+            cPerson: { $ref: '#/components/schemas/NinePointsAnswer' }
+            d: { $ref: '#/components/schemas/NinePointsAnswer' }
+            e: { $ref: '#/components/schemas/NinePointsAnswer' }
+            f: { $ref: '#/components/schemas/NinePointsAnswer' }
+            gFact: { $ref: '#/components/schemas/NinePointsAnswer' }
+            gFreedom: { $ref: '#/components/schemas/NinePointsAnswer' }
+            h: { $ref: '#/components/schemas/NinePointsAnswer' }
+            i: { $ref: '#/components/schemas/NinePointsAnswer' }
+        rented:
+          type: array
+          maxItems: 100
+          description: Vehicles and items of the company that the person rents.
+          items: { type: string, format: uuid }
+    NinePoints:
+      allOf:
+        - $ref: '#/components/schemas/NinePointsFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     WorkingPartnerFields:
       type: object
       required: [employerId, name, role]
@@ -26110,6 +26254,7 @@ components:
           workerRequests,
           dimonaReferences,
           permitRenewals,
+          ninePointsAnswers,
           workingPartners,
           companyContacts,
           companySize,
@@ -26379,6 +26524,9 @@ components:
         permitRenewals:
           type: boolean
           description: Whether the days about a work permit's renewal are recorded, encrypted (BC36, ADR 0202); off by default.
+        ninePointsAnswers:
+          type: boolean
+          description: Whether the answers of the nine-points sheet are kept, encrypted (BC85, ADR 0212); off by default.
         workingPartners:
           type: boolean
           description: Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203); off by default.
@@ -26705,6 +26853,7 @@ components:
               workerRequests,
               dimonaReferences,
               permitRenewals,
+              ninePointsAnswers,
               workingPartners,
               companyContacts,
               companySize,
@@ -26812,6 +26961,7 @@ components:
             workerRequests: { $ref: '#/components/schemas/CompanyChoiceChange' }
             dimonaReferences: { $ref: '#/components/schemas/CompanyChoiceChange' }
             permitRenewals: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            ninePointsAnswers: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workingPartners: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companyContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companySize: { $ref: '#/components/schemas/CompanyChoiceChange' }

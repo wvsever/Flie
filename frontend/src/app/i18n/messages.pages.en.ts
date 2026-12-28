@@ -3062,6 +3062,21 @@ export const pagesEn = {
     'In construction the law presumes an employment contract when at least five of nine points are met. Answer them together with the person, then change how you work together or ask your adviser.',
   'ninePoints.notStored':
     'Flie does not store the answers. They are gone when you leave this page, so print the sheet first.',
+  'ninePoints.canKeep':
+    'Your company keeps these answers in Flie. They are saved only when you press Save the answers.',
+  'ninePoints.notRead':
+    'Flie could not read the saved answers. You can still fill in and print the sheet, but not save it.',
+  'ninePoints.keep': 'Saved answers',
+  'ninePoints.save': 'Save the answers',
+  'ninePoints.remove': 'Remove the saved answers',
+  'ninePoints.removeSure': 'Yes, remove them for good',
+  'ninePoints.noneSaved':
+    'No answers are saved for this person. Saved answers are encrypted and only administrators see them. An inspector may ask for them.',
+  'ninePoints.savedOn': 'These are the answers of {date}.',
+  'ninePoints.unsaved': 'You changed something. The saved answers are still those of {date}.',
+  'ninePoints.changedByOther':
+    'Somebody else saved answers for this person in the meantime. Note your changes, reload the page and enter them again.',
+  'ninePoints.startMissing': 'Fill in the day you started working together.',
   'ninePoints.first': 'First four questions',
   'ninePoints.through': 'How does this person work for {company}?',
   'ninePoints.through.self': 'As self-employed, in their own name',
@@ -11786,6 +11801,15 @@ export const pagesEn = {
   'choices.permitRenewals.law':
     'In Flanders and Wallonia the renewal is asked for at the latest two months before the end. Flie found no term for Brussels. Flie only warns and blocks nothing.',
   'choices.permitRenewals.link': 'Open the dossier',
+  'choices.ninePointsAnswers.title': 'Answers about a self-employed person in your crew',
+  'choices.ninePointsAnswers.question':
+    'Do you want to keep the answers of the sheet with the nine points?',
+  'choices.ninePointsAnswers.on': 'Yes, per person',
+  'choices.ninePointsAnswers.what':
+    'The answers to the four questions and the nine points, the day they were given, the start and what the person rents from you. Stored encrypted and always removable; only administrators see them, and each reading is recorded. Without this, Flie prints the sheet and keeps nothing. Switching it off hides the answers and deletes nothing.',
+  'choices.ninePointsAnswers.law':
+    'No text Flie read obliges you to keep this sheet, or says for how long. An inspector may ask for what you keep, and it can count against you. Ask your adviser before you switch it on.',
+  'choices.ninePointsAnswers.link': 'Open the workers',
   'choices.workingPartners.title': 'Working partners and helpers',
   'choices.workingPartners.question':
     'Do you want to record per company which partners and helpers work along, and whether they are registered in the KBO?',

@@ -199,6 +199,7 @@ describe('CompanyChoicesPage', () => {
       'Written requests of workers',
       'Reference of the Dimona declaration',
       'Renewal of work permits',
+      'Answers about a self-employed person in your crew',
       'Working partners and helpers',
       'Contact persons at other companies',
       'Size of your company',
@@ -348,6 +349,7 @@ describe('CompanyChoicesPage', () => {
       'workerRequests',
       'dimonaReferences',
       'permitRenewals',
+      'ninePointsAnswers',
       'workingPartners',
       'companyContacts',
     ])
@@ -522,6 +524,7 @@ describe('CompanyChoicesPage', () => {
       workerRequests: false,
       dimonaReferences: false,
       permitRenewals: false,
+      ninePointsAnswers: false,
       workingPartners: false,
       companyContacts: false,
       companySize: null,

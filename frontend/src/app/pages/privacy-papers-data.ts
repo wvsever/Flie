@@ -196,6 +196,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
       {
+        when: 'choice.ninePointsAnswers',
+        data: {
+          nl: 'antwoorden op de negen punten over een zelfstandige in de ploeg, waaronder of die familie is, en welk materiaal die huurt (versleuteld)',
+          fr: 'réponses aux neuf critères sur un indépendant dans l’équipe, dont un éventuel lien de famille, et le matériel qu’il loue (chiffré)',
+          en: 'answers to the nine points about a self-employed person in the crew, including whether they are family, and what equipment they rent (encrypted)',
+        },
+      },
+      {
         when: 'choice.permitRenewals',
         data: {
           nl: 'dag waarop de verlenging van een arbeidsvergunning is gevraagd en laatste dag van een tijdelijk document (versleuteld)',
@@ -1425,6 +1433,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Kenmerk van de Dimona-aangifte',
     fr: 'Référence de la déclaration Dimona',
     en: 'Reference of the Dimona declaration',
+  },
+  'choice.ninePointsAnswers': {
+    nl: 'Antwoorden op de negen punten',
+    fr: 'Réponses aux neuf critères',
+    en: 'Answers to the nine points',
   },
   'choice.permitRenewals': {
     nl: 'Verlenging van arbeidsvergunningen',

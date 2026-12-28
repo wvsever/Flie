@@ -167,3 +167,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-0d93e712-048e-46d4-90e7-ddcb7e76814e"></a>[The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10)](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md)
 - <a id="ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e"></a>[Notes about apprentices for supervisors (BC75)](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md)
 - <a id="ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916"></a>[Every Peppol provider (BC38)](evidence/ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916.md)
+- <a id="ev-86659ff9-78f1-425f-913e-81d39fc95f87"></a>[Saved answers of the nine points (BC85)](evidence/ev-86659ff9-78f1-425f-913e-81d39fc95f87.md)

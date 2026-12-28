@@ -152,6 +152,7 @@ export const PRIVACY_CHOICES = {
   workerRequests: true,
   dimonaReferences: true,
   permitRenewals: true,
+  ninePointsAnswers: true,
   workingPartners: true,
   companyContacts: true,
   companySize: false,

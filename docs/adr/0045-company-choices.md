@@ -271,3 +271,7 @@ Accepted by the agent on 27 December 2026 with the [amendment of ADR 0134](0134-
 ## Amendment: accepted work shown on site (28 December 2026)
 
 Accepted by the agent on 28 December 2026 with the [amendment of ADR 0067](0067-itemised-quotations.md#amendment-the-accepted-work-on-the-site-without-prices-28-december-2026). One question, off by default, a row of `company_choice_values`: whether supervisors see at their own sites what the customer accepted, without prices (`siteQuotedWork`). A body without the field keeps its stored value.
+
+## Amendment: the answers of the nine points (28 December 2026)
+
+Agreed by the owner on 28 December 2026. One question, off by default, a row of `company_choice_values`: whether the answers of the sheet with the nine points are saved, encrypted (`ninePointsAnswers`, [ADR 0212](0212-saved-nine-points-answers.md)). A body without the field keeps its stored value.

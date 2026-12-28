@@ -13,6 +13,7 @@ import type { Employer, VehicleView, Worker } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 import {
   ANSWERS,
@@ -31,9 +32,11 @@ import {
   type PlannedShift,
   type Question,
   type Reading,
+  type StoredAnswers,
   type Through,
 } from './nine-points-rules';
 import type { WorkerItem } from './office-rules';
+import { registerErrorKey, type RegisterNotice, type Stored } from './people-register-page';
 import { PrintButton } from './print-button';
 
 /** Something of the company's that the person has or had in the period. */
@@ -46,8 +49,9 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
 
 /**
  * The nine points for a self-employed person in the crew, on one sheet to print (BC85, ADR 0160).
- * Administrators only. The answers stay in this page's memory: nothing is stored or sent. Flie
- * counts, shows what it knows beside three points, and gives no finding.
+ * Administrators only. The answers stay in this page's memory, unless the company chose to keep
+ * them (ADR 0212): then the office saves them, encrypted, one set per engagement. Flie counts, shows
+ * what it knows beside three points, and gives no finding.
  */
 @Component({
   selector: 'flie-nine-points',
@@ -69,7 +73,10 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
       }
       @if (person(); as one) {
         <p>{{ i18n.t('ninePoints.intro') }}</p>
-        <p class="notice small">{{ i18n.t('ninePoints.notStored') }}</p>
+        <p class="notice small" data-keeping>{{ i18n.t(keepingKey()) }}</p>
+        @if (listError(); as problem) {
+          <p class="notice notice-error" role="alert">{{ problem }}</p>
+        }
         <section class="card" aria-labelledby="nine-first">
           <h2 id="nine-first">{{ i18n.t('ninePoints.first') }}</h2>
           <div class="field">
@@ -78,7 +85,9 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
             }}</label>
             <select id="nine-through" (change)="set('through', $any($event.target).value)">
               @for (option of throughOptions; track option) {
-                <option [value]="option">{{ throughLabel(option) }}</option>
+                <option [value]="option" [selected]="first().through === option">
+                  {{ throughLabel(option) }}
+                </option>
               }
             </select>
           </div>
@@ -93,7 +102,9 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
                   (change)="set(question, $any($event.target).value)"
                 >
                   @for (option of answerOptions; track option) {
-                    <option [value]="option">{{ answerLabel(option) }}</option>
+                    <option [value]="option" [selected]="first()[question] === option">
+                      {{ answerLabel(option) }}
+                    </option>
                   }
                 </select>
               </div>
@@ -105,7 +116,7 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
                 type="date"
                 aria-describedby="nine-start-hint"
                 [value]="startsOn()"
-                (change)="startsOn.set($any($event.target).value)"
+                (change)="start($any($event.target).value)"
               />
               <p id="nine-start-hint" class="small muted">{{ i18n.t('ninePoints.startHint') }}</p>
             </div>
@@ -113,7 +124,8 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
         </section>
         @if (reason() === 'employee') {
           <p class="notice" role="status">{{ i18n.t('ninePoints.reason.employee') }}</p>
-        } @else {
+        }
+        @if (reason() !== 'employee') {
           @if (reason() === null) {
             <section class="card" aria-labelledby="nine-points">
               <h2 id="nine-points">{{ i18n.t('ninePoints.points') }}</h2>
@@ -128,7 +140,12 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
                     (change)="answer(question, $any($event.target).value)"
                   >
                     @for (option of answerOptions; track option) {
-                      <option [value]="option">{{ answerLabel(option) }}</option>
+                      <option
+                        [value]="option"
+                        [selected]="(answers()[question] ?? 'unknown') === option"
+                      >
+                        {{ answerLabel(option) }}
+                      </option>
                     }
                   </select>
                 </div>
@@ -139,19 +156,57 @@ const FIRST = ['ownEmployee', 'family', 'sector'] as const;
                 <legend>{{ i18n.t('ninePoints.rentedLegend') }}</legend>
                 @for (thing of lent(); track thing.id) {
                   <label class="choice">
-                    <input type="checkbox" (change)="toggleRented(thing.id)" />
+                    <input
+                      type="checkbox"
+                      [checked]="rented().has(thing.id)"
+                      (change)="toggleRented(thing.id)"
+                    />
                     {{ thing.name }}
                   </label>
                 }
               </fieldset>
             }
           }
+        }
+        @if (keeping()) {
+          <section class="card" aria-labelledby="nine-keep" data-keep>
+            <h2 id="nine-keep">{{ i18n.t('ninePoints.keep') }}</h2>
+            <p id="nine-state" tabindex="-1" role="status">{{ savedState() }}</p>
+            @if (notice(); as said) {
+              <p
+                class="notice"
+                [class.notice-error]="said.error"
+                [attr.role]="said.error ? 'alert' : 'status'"
+              >
+                {{ said.text }}
+              </p>
+            }
+            <div class="row-actions">
+              @if (reason() !== 'employee') {
+                <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="save()">
+                  {{ i18n.t('ninePoints.save') }}
+                </button>
+              }
+              @if (record() !== null) {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy()"
+                  (click)="asked() ? remove() : asked.set(true)"
+                >
+                  {{ i18n.t(asked() ? 'ninePoints.removeSure' : 'ninePoints.remove') }}
+                </button>
+              }
+            </div>
+          </section>
+        }
+        @if (reason() !== 'employee') {
           <flie-print-button [sheet]="sheet" />
           <article class="print-sheet" #sheet tabindex="0" aria-labelledby="nine-sheet">
             <h2 id="nine-sheet">{{ i18n.t('ninePoints.sheet') }}</h2>
             <p>
               {{ company.name() }}<br />{{ one.worker.displayName }} ({{ one.employer }})<br />{{
-                i18n.t('ninePoints.filledIn', { date: date(today()) })
+                i18n.t('ninePoints.filledIn', { date: date(answeredOn()) })
               }}
             </p>
             <ul>
@@ -297,6 +352,18 @@ export class NinePoints implements OnInit {
   protected readonly startsOn = signal('');
   protected readonly rented = signal<ReadonlySet<string>>(new Set());
 
+  /** Whether the company keeps the answers; false too when the saved ones could not be read. */
+  protected readonly keeping = signal(false);
+  protected readonly listError = signal<string | null>(null);
+  protected readonly record = signal<Stored<StoredAnswers> | null>(null);
+  /** Whether the answers on the page differ from the saved ones, or none are saved. */
+  protected readonly changed = signal(false);
+  protected readonly notice = signal<RegisterNotice | null>(null);
+  protected readonly busy = signal(false);
+  protected readonly asked = signal(false);
+  /** Chosen once per record, so a repeated save makes no second one. */
+  private newId = crypto.randomUUID();
+
   protected readonly reading = signal(true);
   protected readonly period = signal({ from: '', to: '' });
   protected readonly planned = signal<PlannedDays | null>(null);
@@ -305,6 +372,25 @@ export class NinePoints implements OnInit {
   protected readonly unread = signal<readonly string[]>([]);
 
   protected readonly today = computed(() => localToday(this.company.timeZone()));
+  /** The day the answers on the page were given: that of the saved ones until something changes. */
+  protected readonly answeredOn = computed(() => {
+    const saved = this.record();
+    return saved === null || this.changed() ? this.today() : saved.answeredOn;
+  });
+  protected readonly keepingKey = computed((): MessageKey =>
+    this.listError() !== null
+      ? 'ninePoints.notRead'
+      : this.keeping()
+        ? 'ninePoints.canKeep'
+        : 'ninePoints.notStored',
+  );
+  protected readonly savedState = computed(() => {
+    const saved = this.record();
+    if (saved === null) return this.i18n.t('ninePoints.noneSaved');
+    return this.i18n.t(this.changed() ? 'ninePoints.unsaved' : 'ninePoints.savedOn', {
+      date: this.date(saved.answeredOn),
+    });
+  });
   protected readonly reason = computed(() => notTheQuestion(this.first()));
   protected readonly firstOpen = computed(() => Object.values(this.first()).includes('unknown'));
   protected readonly counted = computed(() => readings(this.answers()));
@@ -325,10 +411,22 @@ export class NinePoints implements OnInit {
 
   protected set(question: keyof FirstAnswers, value: string): void {
     this.first.update((all) => ({ ...all, [question]: value }));
+    this.touched();
   }
 
   protected answer(question: Question, value: Answer): void {
     this.answers.update((all) => ({ ...all, [question]: value }));
+    this.touched();
+  }
+
+  protected start(day: string): void {
+    this.startsOn.set(day);
+    this.touched();
+  }
+
+  private touched(): void {
+    this.changed.set(true);
+    this.notice.set(null);
   }
 
   protected toggleRented(id: string): void {
@@ -337,6 +435,91 @@ export class NinePoints implements OnInit {
       if (!next.delete(id)) next.add(id);
       return next;
     });
+    this.touched();
+  }
+
+  /** Puts the saved answers on the page. */
+  private show(record: Stored<StoredAnswers> | null): void {
+    this.record.set(record);
+    this.asked.set(false);
+    if (record === null) return;
+    this.first.set(record.first);
+    this.answers.set(record.answers);
+    this.startsOn.set(record.startsOn);
+    this.rented.set(new Set(record.rented));
+    this.changed.set(false);
+  }
+
+  private async readSaved(): Promise<void> {
+    const { enabled, records } = await this.api.get<{
+      enabled: boolean;
+      records: Stored<StoredAnswers>[];
+    }>('/nine-points');
+    this.keeping.set(enabled);
+    this.show(records.find((one) => one.engagementId === this.id()) ?? null);
+  }
+
+  /** Saves what is on the page as given today. */
+  protected async save(): Promise<void> {
+    const person = this.person();
+    if (person === null) return;
+    const saved = this.record();
+    const body = {
+      workerId: person.worker.id,
+      engagementId: this.id(),
+      answeredOn: this.today(),
+      startsOn: this.startsOn(),
+      first: this.first(),
+      answers: this.answers(),
+      rented: [...this.rented()],
+    };
+    await this.run(async () => {
+      this.show(
+        saved === null
+          ? await this.api.send('POST', '/nine-points', { ...body, id: this.newId })
+          : await this.api.send('PUT', `/nine-points/${saved.id}`, {
+              ...body,
+              version: saved.version,
+            }),
+      );
+      return 'officeRecords.saved';
+    });
+  }
+
+  /** Removes the saved answers; what is on the page stays until it is left. */
+  protected async remove(): Promise<void> {
+    const saved = this.record();
+    if (saved === null) return;
+    await this.run(async () => {
+      await this.api.send('DELETE', `/nine-points/${saved.id}`);
+      this.show(null);
+      this.newId = crypto.randomUUID();
+      return 'officeRecords.removed';
+    });
+  }
+
+  private async run(action: () => Promise<MessageKey>): Promise<void> {
+    const restore = holdFocus(() => document.getElementById('nine-state'));
+    this.busy.set(true);
+    this.notice.set(null);
+    try {
+      this.notice.set({ text: this.i18n.t(await action()), error: false });
+    } catch (error: unknown) {
+      this.notice.set({ text: this.i18n.t(this.problemKey(error)), error: true });
+    } finally {
+      this.busy.set(false);
+      this.asked.set(false);
+    }
+    restore();
+  }
+
+  /** The registers' words speak of a list; here there is one set of answers. */
+  private problemKey(error: unknown): MessageKey {
+    const reason = error instanceof ApiError ? error.reason : undefined;
+    if (reason === 'stale-version' || reason === 'already-there')
+      return 'ninePoints.changedByOther';
+    if (reason === 'required' || reason === 'date') return 'ninePoints.startMissing';
+    return registerErrorKey(error);
   }
 
   protected firstKey(question: (typeof FIRST)[number]): MessageKey {
@@ -405,6 +588,10 @@ export class NinePoints implements OnInit {
         return;
       }
       this.startsOn.set(engagement.startsOn);
+      // Without the saved answers the page still works, as a sheet to print.
+      await this.readSaved().catch((error: unknown) => {
+        this.listError.set(this.i18n.t(registerErrorKey(error)));
+      });
       this.person.set({ worker, employer: employer.displayName });
       const own = new Set(employers.filter((one) => one.ownCompany).map((one) => one.id));
       const today = this.today();

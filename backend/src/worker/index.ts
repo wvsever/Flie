@@ -64,6 +64,7 @@ import {
   D1EngagementPapers,
   dimonaStore,
   flexiJobStore,
+  ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
   studentContractStore,
@@ -2790,7 +2791,7 @@ const sealedRegister = <F extends object, P extends string, S extends string>(
   } as Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler>;
 };
 
-/** Papers beside an engagement (ADR 0202) and people at a company (ADR 0203), all encrypted. */
+/** Papers beside an engagement (ADRs 0202 and 0212) and people at a company (ADR 0203), all encrypted. */
 const PEOPLE_PAPER_HANDLERS = {
   ...sealedRegister(
     'dimonaReferences',
@@ -2804,6 +2805,7 @@ const PEOPLE_PAPER_HANDLERS = {
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
   ),
+  ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
   ...sealedRegister(
     'workingPartners',
     'workingPartner',
