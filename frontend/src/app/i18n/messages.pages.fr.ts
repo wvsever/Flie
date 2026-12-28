@@ -13555,8 +13555,16 @@ export const pagesFr: PageMessages = {
   'documents.accessSaved': 'Enregistré. Le chantier le voit dès que la page s’ouvre à nouveau.',
   'siteDocuments.title': 'Documents pour ce chantier',
   'siteDocuments.hint':
-    'Du bureau. Une version plus récente est un autre document : regardez la date. Il faut du réseau pour en ouvrir un.',
+    'Du bureau. Si vous en avez déjà téléchargé un, ouvrez-le à nouveau ici : seule la version la plus récente est dans la liste. Il faut du réseau pour en ouvrir un.',
   'siteDocuments.added': 'ajouté le {date}',
+  'siteDocuments.newVersion': 'nouvelle version',
+  'documents.replaces': 'Remplace une version plus ancienne',
+  'documents.replacesHint':
+    'Le chantier et un nouveau dossier de réception ne montrent alors que le nouveau. Qui pouvait ouvrir l’ancien sur le chantier peut ouvrir le nouveau : vérifiez donc d’abord les prix et les noms.',
+  'documents.replacesNone': 'Non, c’est un nouveau document',
+  'documents.replaced': 'Remplacé par une version plus récente',
+  'documents.confirmRemoveNewest':
+    'Supprimer {name} ? La version précédente redevient la plus récente, aussi pour le chantier si elle y était ouverte.',
   'documents.none': 'Pas encore de documents.',
   'documents.hint':
     'Fiches techniques des produits, plans as-built, notices d’entretien et dossier d’intervention ultérieure du coordinateur de sécurité. Seuls les administrateurs les voient, sauf si vous en ouvrez un au chantier ou le partagez avec un client. Vérifiez d’abord les prix et les noms dans un document que vous ouvrez.',

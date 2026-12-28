@@ -1,6 +1,7 @@
 import type { WorkOrder } from '../api/models';
 import type { Snag } from '../shared/snags';
 import {
+  documentLines,
   dossierChanges,
   dossierCsv,
   dossierLines,
@@ -146,4 +147,25 @@ it('shows what changed since an earlier file', () => {
   expect(
     dossierChanges(before, now).map((one) => `${one.kind} ${one.line.section}/${one.line.key}`),
   ).toEqual(['changed signatures/o2', 'added photos/o3', 'gone photos/o1', 'gone snags/n1']);
+});
+
+it('leaves out a document that a newer version replaces (BC40)', () => {
+  const plan = {
+    kind: 'as-built' as const,
+    part: null,
+    contentType: 'application/pdf',
+    sizeBytes: 1,
+    addedAt: '2026-12-20T10:00:00.000Z',
+  };
+  const named = (replaced: boolean): string[] =>
+    documentLines([
+      { ...plan, id: 'd1', title: 'Plan A (demo)', replaced: true },
+      { ...plan, id: 'd2', title: 'Plan B (demo)', replaced },
+    ]).map(({ name, state }) => `${name} ${state}`);
+  expect(named(false)).toEqual([
+    'Plan B (demo) present',
+    'product not-recorded',
+    'post-intervention not-received',
+  ]);
+  expect(named(true)).toContain('as-built not-recorded');
 });

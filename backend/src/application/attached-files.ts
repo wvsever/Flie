@@ -66,7 +66,10 @@ export interface SiteFile {
 export interface AttachedFileStore extends FileStore {
   /** The stored photos of every event on a contract, oldest first. */
   eventPhotos(projectId: string): Promise<{ readonly id: string; readonly eventId: string }[]>;
-  /** Stored documents opened to the sites of their project, for these sites, by title. */
+  /**
+   * Stored documents opened to the sites of their project, for these sites, by title; without
+   * those that a newer stored document replaces.
+   */
   forSites(worksiteIds: readonly string[]): Promise<SiteFile[]>;
   /** With its audit event; false when the file is gone or already has this access. */
   setSiteAccess(

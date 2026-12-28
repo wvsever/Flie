@@ -53,6 +53,49 @@ describe('documents opened to a site', () => {
     expect(textOf(site)).not.toContain('Harbour');
   });
 
+  it('says when a document is a newer version', async () => {
+    const mine = TestBed.createComponent(SiteDocuments);
+    await settle(mine);
+    http
+      .expectOne('/api/v1/me/site-documents')
+      .flush({ documents: [{ ...onSite, newVersion: true }] });
+    await settle(mine);
+    expect(textOf(mine)).toContain('200 kB · new version · added 20 Dec 2026');
+  });
+
+  it('is replaced by a newer one, which starts with its name and kind', async () => {
+    const older = { ...drawing, id: 'd0', title: 'Drawing (old)', part: null, replaced: true };
+    const newest = { ...drawing, part: null, siteAccess: 'crew', replacesId: 'd0' };
+    const fixture = TestBed.createComponent(ProjectDocumentList);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.componentRef.setInput('stored', { documents: [older, newest], ready: true });
+    await settle(fixture);
+    const page = fixture.nativeElement as HTMLElement;
+    expect(textOf(fixture)).toContain('Replaced by a newer version · Other document');
+    // Only the newest can be opened to the site or replaced.
+    expect(page.querySelectorAll('[data-document] select')).toHaveLength(1);
+    const select = must(page.querySelector<HTMLSelectElement>('#field-document-replaces'));
+    expect(
+      [...select.querySelectorAll('option')].map((option) => option.textContent.trim()),
+    ).toEqual(['No, it is a new document', 'Drawing floor 1 (20 Dec 2026)']);
+    select.value = 'd1';
+    select.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const title = must(page.querySelector<HTMLInputElement>('#field-document-title'));
+    const kind = must(page.querySelector<HTMLSelectElement>('#field-document-kind'));
+    expect([title.value, kind.value]).toEqual(['Drawing floor 1', 'other']);
+
+    // Removing the newest brings the one before it back, so the question says so.
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    for (const button of page.querySelectorAll<HTMLButtonElement>('[data-document] button'))
+      button.click();
+    expect(ask.mock.calls.map(([question]) => question)).toEqual([
+      expect.not.stringContaining('becomes the newest again') as string,
+      expect.stringContaining('becomes the newest again') as string,
+    ]);
+    ask.mockRestore();
+  });
+
   it('stays hidden with nothing to show or when refused', async () => {
     for (const answer of ['none', 'refused']) {
       const fixture = TestBed.createComponent(SiteDocuments);

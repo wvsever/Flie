@@ -13189,8 +13189,16 @@ export const pagesEn = {
   'documents.accessSaved': 'Saved. Someone on the site sees it from their next visit to the page.',
   'siteDocuments.title': 'Documents for this site',
   'siteDocuments.hint':
-    'From the office. A newer version is a separate document, so check the date. You need a signal to open one.',
+    'From the office. If you downloaded one earlier, open it here again: only the newest version is listed. You need a signal to open one.',
   'siteDocuments.added': 'added {date}',
+  'siteDocuments.newVersion': 'new version',
+  'documents.replaces': 'Replaces an older version',
+  'documents.replacesHint':
+    'The site and a new handover file then show only the new one. Who on the site could open the older one can open the new one, so check it for prices and names first.',
+  'documents.replacesNone': 'No, it is a new document',
+  'documents.replaced': 'Replaced by a newer version',
+  'documents.confirmRemoveNewest':
+    'Remove {name}? The version before it becomes the newest again, also for the site if it was open there.',
   'documents.none': 'No documents yet.',
   'documents.hint':
     'Data sheets of products, plans as built, maintenance manuals and the safety coordinator’s post-intervention file. Only administrators see them, unless you open one to the site or share it with a customer. Check an opened document for prices and names first.',

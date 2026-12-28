@@ -26,6 +26,8 @@ export interface SiteDocument {
   readonly addedAt: string;
   readonly worksiteId: string;
   readonly worksiteLabel: string;
+  /** Whether it replaced an older version. */
+  readonly newVersion?: boolean;
 }
 
 export interface ProjectDocument {
@@ -38,6 +40,9 @@ export interface ProjectDocument {
   readonly sizeBytes: number;
   readonly addedAt: string;
   readonly siteAccess?: SiteAccess | null;
+  readonly replacesId?: string | null;
+  /** Whether a newer document replaces it: the site and the handover file leave it out. */
+  readonly replaced?: boolean;
 }
 export interface ProjectDocuments {
   readonly documents: readonly ProjectDocument[];

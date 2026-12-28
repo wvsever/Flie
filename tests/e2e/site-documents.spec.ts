@@ -40,4 +40,24 @@ test('a drawing opened to the crew is on their day and on the site’s page', as
   const download = page.waitForEvent('download');
   await mine.getByRole('link', { name: title }).click();
   expect((await download).suggestedFilename()).toBe('Drawing-floor-1-demo.pdf');
+
+  // A newer version takes its place on the site.
+  await page.context().clearCookies();
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/projects/${PROJECT}/handover`);
+  await documents.getByLabel('Replaces an older version').selectOption({ index: 1 });
+  await expect(documents.getByLabel('Name of the document')).toHaveValue(title);
+  await documents.getByLabel('Name of the document').fill(`${title} B`);
+  await documents.getByLabel('File', { exact: true }).setInputFiles({
+    name: 'floor-b.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7\nInvented drawing B\n%%EOF'),
+  });
+  await documents.getByRole('button', { name: 'Add document' }).click();
+  await expect(documents).toContainText('Replaced by a newer version');
+  await expectNoAxeViolations(page);
+  await page.goto(`/sites/${HARBOUR}`);
+  await expect(mine.getByRole('listitem')).toHaveCount(1);
+  await expect(mine).toContainText(`${title} B`);
+  await expect(mine).toContainText('new version');
 });
