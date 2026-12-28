@@ -45,7 +45,7 @@ import {
               >{{ one.title }}</a
             >
             <span class="row-meta">{{ details(one) }}</span>
-            @if (parts() === null) {
+            @if (parts() === null && one.replaced !== true) {
               <label class="row-meta">
                 {{ i18n.t('documents.onSite') }}
                 <select
@@ -93,6 +93,17 @@ import {
             [value]="kind()"
             (valueChange)="kind.set($any($event))"
           />
+          @if (replaceOptions().length > 1) {
+            <flie-form-field
+              name="document-replaces"
+              kind="select"
+              [label]="i18n.t('documents.replaces')"
+              [hint]="i18n.t('documents.replacesHint')"
+              [options]="replaceOptions()"
+              [value]="replaces()"
+              (valueChange)="replace($event)"
+            />
+          }
         } @else {
           <flie-form-field
             name="document-part"
@@ -148,6 +159,8 @@ export class ProjectDocumentList {
   protected readonly kind = signal<DocumentKind>('product');
   protected readonly part = signal('');
   protected readonly title = signal('');
+  /** The id of the document that the new one replaces; empty for none. */
+  protected readonly replaces = signal('');
   protected readonly file = signal<File | null>(null);
   protected readonly run = new PageRun(this.i18n, () => {
     this.changed.emit();
@@ -171,10 +184,27 @@ export class ProjectDocumentList {
     })),
   ]);
 
+  /** Only documents that are still the newest can be replaced. */
+  protected readonly replaceOptions = computed((): FieldOption[] => [
+    { value: '', label: this.i18n.t('documents.replacesNone') },
+    ...this.stored()
+      .documents.filter(({ replaced }) => replaced !== true)
+      .map((one) => ({ value: one.id, label: `${one.title} (${this.added(one)})` })),
+  ]);
+
   protected readonly accessOptions = computed((): FieldOption[] => [
     { value: '', label: this.i18n.t('documents.access.office') },
     ...SITE_ACCESS.map((value) => ({ value, label: this.i18n.t(`documents.access.${value}`) })),
   ]);
+
+  /** A new version starts with the kind of the older one, and with its name unless one was typed. */
+  protected replace(id: string): void {
+    this.replaces.set(id);
+    const older = this.stored().documents.find((one) => one.id === id);
+    if (older === undefined) return;
+    this.kind.set(older.kind);
+    if (this.title().trim() === '') this.title.set(older.title);
+  }
 
   /** Opens a document to the project's sites, or closes it there (BC40). */
   protected async open(one: ProjectDocument, value: string): Promise<void> {
@@ -188,15 +218,19 @@ export class ProjectDocumentList {
   }
 
   protected details(one: ProjectDocument): string {
-    const day = localToday(this.company.timeZone(), new Date(one.addedAt));
     return [
+      one.replaced === true ? this.i18n.t('documents.replaced') : null,
       this.i18n.t(`documents.kind.${one.kind}`),
       one.part === null ? null : this.i18n.t(`energy.part.${one.part}`),
       `${one.contentType === 'application/pdf' ? 'PDF' : this.i18n.t('documents.photo')}, ${this.size(one.sizeBytes)}`,
-      this.i18n.formatLocalDate(day),
+      this.added(one),
     ]
       .filter((text) => text !== null)
       .join(' · ');
+  }
+
+  private added(one: ProjectDocument): string {
+    return this.i18n.formatLocalDate(localToday(this.company.timeZone(), new Date(one.addedAt)));
   }
 
   private size(bytes: number): string {
@@ -219,10 +253,12 @@ export class ProjectDocumentList {
       this.run.message.set({ text: this.i18n.t(bytes), error: true });
       return;
     }
+    const older = this.stored().documents.find((one) => one.id === this.replaces());
     const facts = {
       kind: this.parts() === null ? this.kind() : 'product',
       title: this.title().trim(),
       part: ENERGY_PARTS.find((part) => this.parts() !== null && part === this.part()) ?? null,
+      ...(this.parts() === null && older !== undefined ? { replacesId: older.id } : {}),
     };
     const same = JSON.stringify(facts);
     if (this.request?.file !== file || this.request.facts !== same)
@@ -234,6 +270,7 @@ export class ProjectDocumentList {
     }, 'documents.added');
     if (!added) return;
     this.request = null;
+    this.replaces.set('');
     this.title.set('');
     this.file.set(null);
     const chooser = document.querySelector<HTMLInputElement>('#document-file');
@@ -241,7 +278,10 @@ export class ProjectDocumentList {
   }
 
   protected async remove(one: ProjectDocument): Promise<void> {
-    if (!window.confirm(this.i18n.t('documents.confirmRemove', { name: one.title }))) return;
+    // Without the newest version, the one before it is the newest again.
+    const back = one.replaced !== true && (one.replacesId ?? null) !== null;
+    const question = back ? 'documents.confirmRemoveNewest' : 'documents.confirmRemove';
+    if (!window.confirm(this.i18n.t(question, { name: one.title }))) return;
     await this.run.do(
       () => this.api.send('DELETE', `/project-documents/${one.id}`),
       'records.removed',

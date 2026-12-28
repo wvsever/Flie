@@ -72,6 +72,7 @@ export class SiteDocuments {
       ...(this.siteId() === null ? [one.worksiteLabel] : []),
       this.i18n.t(`documents.kind.${one.kind}`),
       `${one.contentType === 'application/pdf' ? 'PDF' : this.i18n.t('documents.photo')}, ${kilobytes.toLocaleString(this.i18n.locale())} kB`,
+      ...(one.newVersion === true ? [this.i18n.t('siteDocuments.newVersion')] : []),
       this.i18n.t('siteDocuments.added', { date: this.i18n.formatLocalDate(added) }),
     ].join(' · ');
   }

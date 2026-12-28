@@ -50,4 +50,18 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `03
 - **A copy leaves Flie.** What someone downloaded stays on their phone after the document is closed.
 - **Rollback.** An older Worker ignores the column and closes every document to the sites.
 
-Not built: opening one without a signal, a document of one site or delivery, and a note when a newer drawing is added. The card says to look at the date.
+Not built: opening one without a signal, and a document of one site or delivery. A newer version has an amendment of its own, below.
+
+## Amendment: a newer version of a document (28 December 2026)
+
+Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `0309` adds `replaces_id` to `attached_files`.
+
+- **Why.** Building from an old drawing is a costly mistake, and until now a site saw both drawings and had to compare dates.
+- **The office says which document the new one replaces**, one of the same project that nothing replaces yet. The form then starts with its kind and name.
+- **The site sees only the newest.** The older one disappears from the lists and its address stops answering, but only once the newer file is stored, so a broken upload leaves the site with what it had. The newer one says "new version", because someone can still have the older file on their phone.
+- **The same people can open it.** A newer version takes over who on the site may open the older one, and the audit event says so. The form warns to check it for prices and names first. Closing the newer one does not bring the older one back.
+- **The office keeps the older one**, marked as replaced, until it removes it. A new handover file leaves it out; a file already shared with the customer does not change.
+- **Removing.** Without the newest version, the one before it is the newest again, also on the site, and the question before removing says so. Removing one in the middle joins its neighbours.
+- **Rollback.** An older Worker ignores the column and shows a site every version that is open to it again.
+
+Not built: a version number, comparing two drawings, and a message to the crew when a newer one arrives.

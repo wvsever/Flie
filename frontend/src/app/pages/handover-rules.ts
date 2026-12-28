@@ -82,27 +82,30 @@ function energyLine(part: PartEvidence): DossierLine {
 }
 
 /**
- * Each document, then the kinds a dossier expects of which there is none, and the coordinator's
+ * Each document that no newer version replaces, then the kinds a dossier expects of which there is none, and the coordinator's
  * post-intervention file while nobody added it (ADR 0198).
  */
-export const documentLines = (documents: readonly ProjectDocument[]): DossierLine[] => [
-  ...documents.map(({ id, kind, title, part }) => ({
-    section: 'documents' as const,
-    key: id,
-    name: title,
-    state: 'present',
-    detail: part === null ? kind : `${kind} · ${part}`,
-  })),
-  ...[...EXPECTED_KINDS, RECEIVED_KIND]
-    .filter((kind) => !documents.some((one) => one.kind === kind))
-    .map((kind) => ({
+export const documentLines = (all: readonly ProjectDocument[]): DossierLine[] => {
+  const documents = all.filter(({ replaced }) => replaced !== true);
+  return [
+    ...documents.map(({ id, kind, title, part }) => ({
       section: 'documents' as const,
-      key: kind,
-      name: kind,
-      state: kind === RECEIVED_KIND ? 'not-received' : 'not-recorded',
-      detail: '',
+      key: id,
+      name: title,
+      state: 'present',
+      detail: part === null ? kind : `${kind} · ${part}`,
     })),
-];
+    ...[...EXPECTED_KINDS, RECEIVED_KIND]
+      .filter((kind) => !documents.some((one) => one.kind === kind))
+      .map((kind) => ({
+        section: 'documents' as const,
+        key: kind,
+        name: kind,
+        state: kind === RECEIVED_KIND ? 'not-received' : 'not-recorded',
+        detail: '',
+      })),
+  ];
+};
 
 /** Every line of the dossier, by section; what is not recorded is a line too, never left out. */
 export function dossierLines(sources: DossierSources): DossierLine[] {

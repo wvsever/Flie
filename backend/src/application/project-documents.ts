@@ -40,12 +40,21 @@ export interface ProjectDocument extends DocumentFields {
   readonly addedAt: string;
   /** Who on the project's sites may open it; null: nobody there. */
   readonly siteAccess: SiteAccess | null;
+  /** Whether a newer stored document replaces it: then only the office still sees it. */
+  readonly replaced: boolean;
 }
 export type ProjectDocumentDeps = AttachedFileDeps & Pick<SiteDeps, 'store' | 'companyTimeZone'>;
 
 const notFound = fail({ kind: 'not-found' });
 
-const view = (file: AttachedFile): ProjectDocument[] =>
+const replacedIn = (files: readonly AttachedFile[]): ReadonlySet<string> =>
+  new Set(
+    files.flatMap(({ state, document }) =>
+      state === 'stored' && document?.replacesId != null ? [document.replacesId] : [],
+    ),
+  );
+
+const view = (file: AttachedFile, replaced: ReadonlySet<string> = new Set()): ProjectDocument[] =>
   file.document === null || file.content === null || file.state !== 'stored'
     ? []
     : [
@@ -56,6 +65,7 @@ const view = (file: AttachedFile): ProjectDocument[] =>
           sizeBytes: file.content.sizeBytes,
           addedAt: file.createdAt,
           siteAccess: file.siteAccess ?? null,
+          replaced: replaced.has(file.id),
         },
       ];
 
@@ -74,12 +84,17 @@ export async function listProjectDocuments(
   if (!allowed.ok) return allowed;
   if (!UUID.test(projectId) || (await deps.store.getProject(projectId)) === null) return notFound;
   const files = await deps.attached.of({ kind: 'project', id: projectId });
-  return ok({ documents: files.flatMap(view), ready: deps.sealer !== null });
+  const replaced = replacedIn(files);
+  return ok({
+    documents: files.flatMap((file) => view(file, replaced)),
+    ready: deps.sealer !== null,
+  });
 }
 
 /**
  * Announces a document: what it is and its title, before its bytes come in a request of their own.
- * It is listed once those arrived; one that never got them goes after a day.
+ * It is listed once those arrived; one that never got them goes after a day. One that replaces an
+ * older document is open to the same people on the site as that one was.
  */
 export async function announceDocument(
   deps: ProjectDocumentDeps,
@@ -93,25 +108,33 @@ export async function announceDocument(
   if (project === null) return notFound;
   const read = readDocument(asBody(raw));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
-  const { id, kind, title, part } = read.fields;
+  const { id, kind, title, part, replacesId } = read.fields;
   const owner = { kind: 'project', id: projectId } as const;
   const replay = (file: AttachedFile | null): Result<{ id: string; replayed: boolean }> =>
     file?.owner?.kind === 'project' &&
     file.owner.id === projectId &&
     file.document?.kind === kind &&
     file.document.title === title &&
-    file.document.part === part
+    file.document.part === part &&
+    file.document.replacesId === replacesId
       ? ok({ id, replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   const existing = await deps.attached.get(id);
   if (existing !== null) return replay(existing);
   if (project.state === 'archived') return fail({ kind: 'conflict', reason: 'project-archived' });
-  if ((await deps.attached.of(owner)).length >= DOCUMENTS_PER_PROJECT)
+  const files = await deps.attached.of(owner);
+  if (files.length >= DOCUMENTS_PER_PROJECT)
     return fail({ kind: 'conflict', reason: 'too-many-records' });
+  const older = files.find((file) => file.id === replacesId && file.state === 'stored');
+  if (replacesId !== null && older === undefined)
+    return fail({ kind: 'invalid', field: 'replacesId', reason: 'unknown' });
+  if (replacesId !== null && replacedIn(files).has(replacesId))
+    return fail({ kind: 'conflict', reason: 'already-replaced' });
   const added = await deps.attached.reserve(
     {
       id,
-      document: { kind, title, part },
+      document: { kind, title, part, replacesId },
+      siteAccess: older?.siteAccess ?? null,
       objectKey: newAttachedKey(deps.random),
       content: null,
       createdAt: new Date(deps.clock.now()).toISOString(),
@@ -198,6 +221,8 @@ export interface SiteDocument extends Pick<
 > {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
+  /** Whether it replaced an older version, which someone may still have on their phone. */
+  readonly newVersion: boolean;
 }
 
 /**
@@ -227,6 +252,7 @@ async function siteDocuments(
           ...{ id, kind, title, contentType, sizeBytes, addedAt },
           worksiteId,
           worksiteLabel,
+          newVersion: file.document?.replacesId != null,
         }))
       : [],
   );

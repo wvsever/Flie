@@ -52,6 +52,8 @@ export interface DocumentFields {
   readonly title: string;
   /** The part of the energy evidence it shows; only for a product. */
   readonly part: EnergyPart | null;
+  /** The document of the same project that this one replaces, such as an older drawing. */
+  readonly replacesId: string | null;
 }
 
 export function readDocument(body: Body): Read<DocumentFields & { readonly id: string }> {
@@ -60,9 +62,11 @@ export function readDocument(body: Body): Read<DocumentFields & { readonly id: s
     const kind = required('kind', oneOf(body, 'kind', DOCUMENT_KINDS));
     const title = required('title', text(body, 'title', DOCUMENT_TITLE_MAX));
     const part = oneOf(body, 'part', ENERGY_PARTS);
-    return part !== null && kind !== 'product'
-      ? refuse('part', 'not-allowed')
-      : { id, kind, title, part };
+    const replacesId = uuid(body, 'replacesId');
+    if (part !== null && kind !== 'product') return refuse('part', 'not-allowed');
+    return replacesId === id
+      ? refuse('replacesId', 'not-allowed')
+      : { id, kind, title, part, replacesId };
   });
 }
 

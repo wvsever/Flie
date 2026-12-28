@@ -254,3 +254,4 @@
 | [EV-9a46a090-95e4-45f8-b92c-65aefb5477c6](evidence/ev-9a46a090-95e4-45f8-b92c-65aefb5477c6.md#ev-9a46a090-95e4-45f8-b92c-65aefb5477c6) | Drawings and other project documents on the site (BC40) |
 | [EV-86659ff9-78f1-425f-913e-81d39fc95f87](evidence/ev-86659ff9-78f1-425f-913e-81d39fc95f87.md#ev-86659ff9-78f1-425f-913e-81d39fc95f87) | Saved answers of the nine points (BC85) |
 | [EV-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34](evidence/ev-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34.md#ev-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34) | Fitness decisions and certificate numbers as company choices (BC8, BC17, BC37) |
+| [EV-98e636bf-0885-4acf-bcd5-1e11ff831b5f](evidence/ev-98e636bf-0885-4acf-bcd5-1e11ff831b5f.md#ev-98e636bf-0885-4acf-bcd5-1e11ff831b5f) | A newer version of a project document (BC40) |

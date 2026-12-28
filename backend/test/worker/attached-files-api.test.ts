@@ -330,6 +330,8 @@ describe('documents of a project', () => {
         sizeBytes: PDF.length,
         addedAt: expect.any(String) as string,
         siteAccess: null,
+        replacesId: null,
+        replaced: false,
       },
     ]);
     const [key = ''] = await keys();
@@ -390,6 +392,66 @@ describe('documents of a project', () => {
     const policy = await send('GET', '/photo-policy');
     expect(JSON.stringify(policy)).toContain(String(PDF.length));
     await send('DELETE', `/project-documents/${id}`);
+  });
+
+  it('give way on the site to a newer version once its file is stored', async () => {
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    const drawing = { kind: 'other', part: null, title: 'Drawing floor 1' };
+    const first = await add(drawing);
+    await send('PUT', `/project-documents/${first}/site-access`, { siteAccess: 'crew' });
+    const onSite = async (): Promise<unknown[]> => {
+      const response = await raw('GET', `/worksites/${SITE}/documents`, { cookie: employee });
+      const { documents } = await json<{ documents: { id: string; newVersion: boolean }[] }>(
+        response,
+      );
+      return documents.map(({ id, newVersion }) => [id, newVersion]);
+    };
+    const opened = async (id: string): Promise<number> =>
+      (await raw('GET', `/worksites/${SITE}/documents/${id}`, { cookie: employee })).status;
+    const replaced = async (): Promise<unknown[]> =>
+      (await documents()).filter((one) => one['replaced'] === true).map(({ id }) => id);
+
+    // Announced only: the site keeps the version it has.
+    const second = announce({ ...drawing, replacesId: first });
+    await send('POST', list, second, 201);
+    await send('POST', list, second);
+    await send('POST', list, { ...second, replacesId: null }, 409);
+    expect(await onSite()).toEqual([[first, false]]);
+    expect((await raw('PUT', file(second.id), pdf)).status).toBe(201);
+    // Open to the same people, and the audit says so.
+    expect(await onSite()).toEqual([[second.id, true]]);
+    expect([await opened(first), await opened(second.id)]).toEqual([404, 200]);
+    expect(await replaced()).toEqual([first]);
+    expect(
+      await rows(
+        "SELECT metadata FROM audit_events WHERE action = 'project.document-added' ORDER BY occurred_at, rowid",
+      ),
+    ).toEqual([
+      { metadata: JSON.stringify({ fileId: first }) },
+      { metadata: JSON.stringify({ fileId: second.id, replacesId: first, siteAccess: 'crew' }) },
+    ]);
+
+    // Only a stored document of this project that is still the newest can be replaced.
+    await send('POST', list, announce({ ...drawing, replacesId: first }), 409);
+    await send('POST', list, announce({ ...drawing, replacesId: crypto.randomUUID() }), 422);
+    const own = announce(drawing);
+    await send('POST', list, { ...own, replacesId: own.id }, 422);
+
+    // Closing the newest does not bring the older one back.
+    await send('PUT', `/project-documents/${second.id}/site-access`, { siteAccess: null });
+    expect(await onSite()).toEqual([]);
+    await send('PUT', `/project-documents/${second.id}/site-access`, { siteAccess: 'crew' });
+
+    // Nor does removing one in the middle; removing the newest does.
+    const third = await add({ ...drawing, replacesId: second.id });
+    await send('DELETE', `/project-documents/${second.id}`);
+    expect(await onSite()).toEqual([[third, true]]);
+    expect(await replaced()).toEqual([first]);
+    await send('DELETE', `/project-documents/${third}`);
+    expect(await onSite()).toEqual([[first, false]]);
+    expect(await replaced()).toEqual([]);
   });
 
   it('open to a site’s supervisors, or its crew, only while the office says so', async () => {

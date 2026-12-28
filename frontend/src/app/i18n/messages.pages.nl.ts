@@ -13420,8 +13420,16 @@ export const pagesNl: PageMessages = {
   'documents.accessSaved': 'Bewaard. Wie op de werf is, ziet het zodra de pagina opnieuw opent.',
   'siteDocuments.title': 'Documenten voor deze werf',
   'siteDocuments.hint':
-    'Van het kantoor. Een nieuwere versie is een apart document, dus kijk naar de datum. Je hebt signaal nodig om er een te openen.',
+    'Van het kantoor. Heb je er eerder een gedownload, open het dan hier opnieuw: alleen de nieuwste versie staat in de lijst. Je hebt signaal nodig om er een te openen.',
   'siteDocuments.added': 'toegevoegd op {date}',
+  'siteDocuments.newVersion': 'nieuwe versie',
+  'documents.replaces': 'Vervangt een oudere versie',
+  'documents.replacesHint':
+    'De werf en een nieuw opleverdossier tonen dan alleen het nieuwe. Wie op de werf het oude mocht openen, mag het nieuwe openen. Kijk het dus eerst na op prijzen en namen.',
+  'documents.replacesNone': 'Nee, het is een nieuw document',
+  'documents.replaced': 'Vervangen door een nieuwere versie',
+  'documents.confirmRemoveNewest':
+    '{name} verwijderen? De versie ervoor wordt opnieuw de nieuwste, ook voor de werf als ze daar openstond.',
   'documents.none': 'Nog geen documenten.',
   'documents.hint':
     'Technische fiches van producten, as-builtplannen, onderhoudshandleidingen en het postinterventiedossier van de veiligheidscoördinator. Alleen beheerders zien ze, tenzij je er een openstelt voor de werf of deelt met een klant. Kijk een document dat je openstelt eerst na op prijzen en namen.',

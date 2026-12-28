@@ -20138,8 +20138,10 @@ paths:
       summary: Say what a document is, before its file follows (administrators).
       description: >-
         The client chooses the id. The document is listed once its file is stored; one without a file goes after a day.
-        A repeat answers 200; 409 mutation-reused, project-archived or too-many-records (100 per project). part belongs
-        to kind product only (422 not-allowed).
+        A repeat answers 200; 409 mutation-reused, project-archived, already-replaced or too-many-records (100 per
+        project). part belongs to kind product only (422 not-allowed). With replacesId, a stored document of the same
+        project (422 unknown), the sites get the new one instead of the older one once its file is stored; it is open
+        to the same people there.
       requestBody:
         required: true
         content:
@@ -20154,6 +20156,10 @@ paths:
                 part:
                   type: [string, 'null']
                   description: A part of the energy evidence (BC62).
+                replacesId:
+                  type: [string, 'null']
+                  format: uuid
+                  description: The document that this one is a newer version of (BC40).
       responses:
         '200': { description: Announced before. }
         '201': { description: Announced. }
@@ -27420,7 +27426,18 @@ components:
           type: array
           items:
             type: object
-            required: [id, kind, title, contentType, sizeBytes, addedAt, worksiteId, worksiteLabel]
+            required:
+              [
+                id,
+                kind,
+                title,
+                contentType,
+                sizeBytes,
+                addedAt,
+                worksiteId,
+                worksiteLabel,
+                newVersion,
+              ]
             properties:
               id: { type: string, format: uuid }
               kind: { $ref: '#/components/schemas/DocumentKind' }
@@ -27430,10 +27447,12 @@ components:
               addedAt: { type: string, format: date-time }
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
+              newVersion: { type: boolean, description: Whether it replaced an older version. }
     ProjectDocument:
       type: object
       description: A document of a project (BC40, BC62, ADR 0188).
-      required: [id, kind, title, part, contentType, sizeBytes, addedAt, siteAccess]
+      required:
+        [id, kind, title, part, contentType, sizeBytes, addedAt, siteAccess, replacesId, replaced]
       properties:
         id: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/DocumentKind' }
@@ -27443,6 +27462,8 @@ components:
         sizeBytes: { type: integer, minimum: 1, maximum: 5242880 }
         addedAt: { type: string, format: date-time }
         siteAccess: { $ref: '#/components/schemas/SiteAccess' }
+        replacesId: { type: [string, 'null'], format: uuid }
+        replaced: { type: boolean, description: Whether a newer stored document replaces it. }
     HandoverLine:
       type: object
       required: [section, key, name, state, detail]

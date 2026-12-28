@@ -23,6 +23,7 @@ interface Row {
   sha256: string | null;
   state: AttachedFile['state'];
   site_access: SiteAccess | null;
+  replaces_id: string | null;
   created_at: string;
 }
 
@@ -50,7 +51,7 @@ function toFile(row: Row): AttachedFile {
     document:
       document_kind === null || title === null
         ? null
-        : { kind: document_kind, title, part: row.energy_part },
+        : { kind: document_kind, title, part: row.energy_part, replacesId: row.replaces_id },
     objectKey: row.object_key,
     content:
       content_type === null || size_bytes === null || sha256 === null
@@ -110,6 +111,8 @@ export class D1AttachedFileStore implements AttachedFileStore {
          JOIN attached_files f ON f.project_id = s.project_id
          WHERE s.id IN (${worksiteIds.map(() => '?').join(', ')})
            AND f.site_access IS NOT NULL AND f.state = 'stored'
+           AND NOT EXISTS (
+             SELECT 1 FROM attached_files n WHERE n.replaces_id = f.id AND n.state = 'stored')
          ORDER BY s.label, s.id, f.title, f.id`,
       )
       .bind(...worksiteIds)
@@ -152,8 +155,8 @@ export class D1AttachedFileStore implements AttachedFileStore {
       await this.db
         .prepare(
           `INSERT INTO attached_files (id, ${COLUMN[owner.kind]}, document_kind, title, energy_part,
-             object_key, content_type, size_bytes, sha256, state, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'reserved', ?)`,
+             object_key, content_type, size_bytes, sha256, state, created_at, site_access, replaces_id)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'reserved', ?, ?, ?)`,
         )
         .bind(
           file.id,
@@ -166,6 +169,8 @@ export class D1AttachedFileStore implements AttachedFileStore {
           content?.sizeBytes ?? null,
           content?.sha256 ?? null,
           file.createdAt,
+          file.siteAccess ?? null,
+          document?.replacesId ?? null,
         )
         .run();
       return true;
@@ -186,7 +191,10 @@ export class D1AttachedFileStore implements AttachedFileStore {
     return result.meta.changes === 1;
   }
 
-  /** Written only when the statement before it changed a row. */
+  /**
+   * Written only when the statement before it changed a row. A new version is open to the site at
+   * once when the older one was, so its event says so.
+   */
   private audit(
     id: string,
     owner: FileOwner,
@@ -198,7 +206,10 @@ export class D1AttachedFileStore implements AttachedFileStore {
     return this.db
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-         SELECT ?, ?, ?, ?, ?, ?, json_patch(json_object('fileId', ?), json_object('eventId', ?))
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, json_patch(
+           json_patch(json_object('fileId', ?7), json_object('eventId', ?8)),
+           COALESCE((SELECT json_object('replacesId', replaces_id, 'siteAccess', site_access)
+                     FROM attached_files WHERE id = ?7), '{}'))
          WHERE changes() = 1`,
       )
       .bind(
@@ -224,7 +235,15 @@ export class D1AttachedFileStore implements AttachedFileStore {
   }
 
   async remove(id: string, owner: FileOwner, actorId: string, at: string): Promise<boolean> {
-    const [result] = await this.db.batch([
+    const [, result] = await this.db.batch([
+      // What replaced this one now replaces what this one replaced, so that one stays away.
+      this.db
+        .prepare(
+          `UPDATE attached_files SET replaces_id =
+             (SELECT o.replaces_id FROM attached_files o WHERE o.id = ?1)
+           WHERE replaces_id = ?1`,
+        )
+        .bind(id),
       this.db.prepare('DELETE FROM attached_files WHERE id = ?').bind(id),
       this.audit(id, owner, 'removed', actorId, at),
     ]);
