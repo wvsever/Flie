@@ -21,6 +21,39 @@ export const test = base.extend<{ freshData: undefined; freshDataPerTest: boolea
   baseURL: async ({}, use, testInfo) => {
     await use(baseUrlFor(testInfo.parallelIndex));
   },
+  /**
+   * When a test fails, the log says what its page showed and which requests failed, because the
+   * report with the page's snapshot is not at hand for everyone who reads the log. Synthetic data.
+   */
+  page: async ({ page }, use, testInfo) => {
+    const start = Date.now();
+    const seen: string[] = [];
+    const note = (text: string): number =>
+      seen.push(`${((Date.now() - start) / 1000).toFixed(1)}s ${text.slice(0, 300)}`);
+    page.on('framenavigated', (frame) => {
+      if (frame === page.mainFrame()) note(`opened ${frame.url()}`);
+    });
+    page.on('requestfailed', (request) => {
+      note(`failed ${request.method()} ${request.url()}: ${request.failure()?.errorText ?? ''}`);
+    });
+    page.on('response', (response) => {
+      if (response.status() >= 400) note(`${String(response.status())} ${response.url()}`);
+    });
+    page.on('console', (message) => {
+      if (message.type() === 'error') note(`console ${message.text()}`);
+    });
+    page.on('pageerror', (error) => note(`error ${error.message}`));
+    await use(page);
+    if (testInfo.status === testInfo.expectedStatus) return;
+    note('test ended');
+    const shown = await page
+      .locator('body')
+      .ariaSnapshot({ timeout: 5_000 })
+      .catch((error: unknown) => `no snapshot: ${String(error)}`);
+    console.log(
+      `Page of the failed test "${testInfo.title}":\n${seen.slice(-40).join('\n')}\n${shown.slice(0, 12_000)}`,
+    );
+  },
   freshData: [
     async ({ freshDataPerTest }, use, testInfo) => {
       const group = JSON.stringify([

@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { minuteOf } from '../../src/application/rate-limit-alerts';
 import worker from '../../src/worker/index';
 import { MemoryRateLimiter, type LimitKind, type LimitRule } from '../../src/worker/rate-limit';
@@ -50,9 +50,15 @@ beforeEach(async () => {
   await resetDatabase();
   admin = await signIn(DEMO.admin);
 });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('rate-limit alerts', () => {
   it('notes each limit hit once a minute, per member for changes and without the address for sign-in', async () => {
+    // The limits and the notes count per minute of the clock, so the clock stands still: a real
+    // minute that ends halfway would allow two more requests.
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() });
     const bindings = limited();
     const robin = await signIn(DEMO.employee);
     for (let i = 0; i < 6; i += 1)
