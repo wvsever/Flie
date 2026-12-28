@@ -3098,9 +3098,9 @@ paths:
       summary: Accepts or disputes an agency invoice line, with a note (BC15, ADR 0038).
       description: >-
         Administrators only, against the version read (409 stale-version); the same request again answers 200. A
-        dispute needs a note of at least 3 characters (422). approvedMinutes is the approved total the office
-        compared with, or null when the week has no approved time; if it no longer matches the approval, 409
-        stale-approval.
+        dispute needs a note of at least 3 characters (422). approvedMinutes is the time approved on the days
+        the agency engaged the worker, which the office compared with, or null when the week has no approved
+        time; if it no longer matches, 409 stale-approval.
       requestBody:
         required: true
         content:

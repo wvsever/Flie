@@ -75,7 +75,7 @@ The project chain (BC2) and the agency invoices page tell the administrator, in 
 
 ### Not in this amendment
 
-The agency invoice comparison still compares an invoice with the whole approved week, also in a mixed week, where the agency invoices only its own days. Comparing only the agency's days needs the server's `stale-approval` check to use the same figure, and is left for a later slice. The choice per agency, a column naming the employer for every line, and keeping the choice with each downloaded file are not built.
+The agency invoice comparison still compares an invoice with the whole approved week, also in a mixed week, where the agency invoices only its own days. Comparing only the agency's days needs the server's `stale-approval` check to use the same figure, and is left for a later slice (built on 28 December 2026, see [below](#amendment-only-the-agencys-days-in-a-mixed-week-28-december-2026)). The choice per agency, a column naming the employer for every line, and keeping the choice with each downloaded file are not built.
 
 ### Before release
 
@@ -123,3 +123,15 @@ Accepted by the agent on 24 December 2026, within the guidance accepted under [D
 - **Economic unemployment** repeats the first line, because that is where the office plans such days.
 - **Reminders, not checks.** Flie records neither the reason for an assignment nor a collective dismissal, and does not link an agency worker to an earlier engagement.
 - **Unknown:** whether the agreement was changed or ended after 2015. The page says so. Not validated by a specialist.
+
+## Amendment: only the agency's days in a mixed week (28 December 2026)
+
+Status: accepted by the agent on 28 December 2026, within [BC15](../belgian-construction/bc15.md). No migration, no new personal data and no new reader.
+
+- **What.** When an agency engaged somebody for part of a week, **Agency invoices** compares its invoice with the hours approved on those days, and says how many hours the whole week holds. Before, the invoice was compared with the whole week, so a correct invoice showed a difference.
+- **How.** The days come from the engagements with that agency, ended ones included, and the hours from the approved week's figures per day, rounded once after adding up. The server works out the same figure and refuses a decision on another one as `stale-approval`. A fully covered week counts as before.
+- **Decisions made earlier.** They stay as recorded. In a mixed week the page then says that the line was decided against another approved figure, and the office can decide again. The same happens when an engagement's days change.
+- **A day without an engagement** belongs to no agency. The page shows it only through the week's total.
+- **Limit.** The payroll file spreads its rounding over the days, so its list of agency hours can differ from this page by a minute in a mixed week.
+
+Evidence: [EV-efece7be-fc5a-4278-ac25-7b241dd9aa7b](../evidence/ev-efece7be-fc5a-4278-ac25-7b241dd9aa7b.md).

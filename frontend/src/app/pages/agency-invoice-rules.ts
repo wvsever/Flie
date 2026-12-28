@@ -5,7 +5,7 @@
  * payroll file round them (ADR 0023), so the figure shown is the figure a decision names.
  */
 import type { AgencyInvoiceLine, Employer, Engagement, Worker } from '../api/models';
-import type { PayrollWeek } from '../shared/payroll';
+import type { PayrollWeek, PayrollWorker } from '../shared/payroll';
 import { shiftDays } from '../shared/today';
 
 /** A week holds at most 7 × 24 hours, as the server checks. */
@@ -18,8 +18,10 @@ export interface AgencyRow {
   readonly engagement: Engagement;
   readonly line: AgencyInvoiceLine | null;
   readonly approval: Approval;
-  /** Whole minutes approved, or null while the week is not approved. */
+  /** Whole minutes approved on the agency's days, or null while the week is not approved. */
   readonly approvedMinutes: number | null;
+  /** The whole week's approved minutes, when some were worked on days that are not the agency's. */
+  readonly weekMinutes: number | null;
   /**
    * Invoiced minus approved, in minutes: positive when the agency invoices more than was approved.
    * Null without a line; with no approved week, the whole invoiced figure.
@@ -43,6 +45,28 @@ export function engagedDuring(engagement: Engagement, monday: string): boolean {
 }
 
 /**
+ * The approved minutes on the days these engagements, all with one agency, cover, as the server
+ * works them out: in a mixed week the agency invoices its own days only.
+ */
+export function agencyMinutes(
+  engagements: readonly Pick<Engagement, 'startsOn' | 'endsOn'>[],
+  monday: string,
+  approved: Pick<PayrollWorker, 'dailyMs' | 'totalMs'>,
+): number {
+  const covered = [0, 1, 2, 3, 4, 5, 6].filter((day) => {
+    const date = shiftDays(monday, day);
+    return engagements.some(
+      ({ startsOn, endsOn }) => startsOn <= date && (endsOn === null || endsOn >= date),
+    );
+  });
+  return Math.round(
+    (covered.length === 7
+      ? (approved.totalMs ?? 0)
+      : covered.reduce((sum, day) => sum + (approved.dailyMs?.[day] ?? 0), 0)) / 60_000,
+  );
+}
+
+/**
  * Per agency, every worker it engaged during the week, ended engagements included, with the
  * invoice line, the approved minutes and the difference. Agencies without workers that week
  * still show, so the office sees there is nothing to check.
@@ -61,9 +85,13 @@ export function agencySections(
       agency,
       rows: workers
         .flatMap((worker) => {
-          const engagement = worker.engagements.find(
-            (candidate) => candidate.employerId === agency.id && engagedDuring(candidate, monday),
-          );
+          const engagements = worker.engagements
+            .filter(
+              (candidate) => candidate.employerId === agency.id && engagedDuring(candidate, monday),
+            )
+            .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
+          // The latest one says whether the worker is still engaged.
+          const engagement = engagements.at(-1);
           if (engagement === undefined) return [];
           const line =
             lines.find((item) => item.employerId === agency.id && item.workerId === worker.id) ??
@@ -71,7 +99,10 @@ export function agencySections(
           const week = approvals.get(worker.id);
           const approval: Approval = week?.timesheet ?? 'no-time';
           const approvedMinutes =
-            approval === 'approved' ? Math.round((week?.totalMs ?? 0) / 60_000) : null;
+            approval === 'approved' && week !== undefined
+              ? agencyMinutes(engagements, monday, week)
+              : null;
+          const total = Math.round((week?.totalMs ?? 0) / 60_000);
           return [
             {
               worker,
@@ -79,6 +110,7 @@ export function agencySections(
               line,
               approval,
               approvedMinutes,
+              weekMinutes: approvedMinutes === null || approvedMinutes === total ? null : total,
               difference: line === null ? null : line.invoicedMinutes - (approvedMinutes ?? 0),
               decidedOnOther:
                 line !== null &&

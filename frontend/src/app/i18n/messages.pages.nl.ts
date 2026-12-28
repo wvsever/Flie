@@ -3586,7 +3586,7 @@ export const pagesNl: PageMessages = {
   'payroll.weatherLink': 'Uren verloren door weerstilstand, per maand',
   'agency.title': 'Facturen van uitzendkantoren',
   'agency.hint':
-    'Typ de uren die de factuur van een uitzendkantoor per werknemer vermeldt, vergelijk ze met de uren die in Flie goedgekeurd zijn en aanvaard of betwist elk verschil met een opmerking.',
+    'Typ de uren die de factuur van een uitzendkantoor per werknemer vermeldt, vergelijk ze met de uren die in Flie goedgekeurd zijn en aanvaard of betwist elk verschil met een opmerking. Was iemand maar een deel van de week via een uitzendkantoor in dienst, dan vergelijkt Flie alleen de uren op die dagen.',
   'agency.backToPayroll': 'Terug naar de loonexport',
   'agency.openDifferences': 'Lijnen met een verschil waarover nog niet beslist is: {count}.',
   'agency.noWorkers': 'Dit uitzendkantoor had deze week niemand bij het bedrijf.',
@@ -3594,6 +3594,7 @@ export const pagesNl: PageMessages = {
   'agency.tableOf': 'Uren van {agency}',
   'agency.worker': 'Werknemer',
   'agency.approved': 'Goedgekeurd in Flie',
+  'agency.ofWeek': 'van {hours} in de week; de andere dagen zijn niet van dit kantoor',
   'agency.invoiced': 'Op de factuur',
   'agency.difference': 'Verschil',
   'agency.decision': 'Beslissing',
