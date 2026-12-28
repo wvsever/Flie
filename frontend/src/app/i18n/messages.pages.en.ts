@@ -997,6 +997,10 @@ export const pagesEn = {
   'quotes.project': 'Project',
   'quotes.chooseProject': 'Choose a project',
   'quotes.titleField': 'Title',
+  'quotes.copy': 'Copy the lines of',
+  'quotes.copyNone': 'No quotation, start empty',
+  'quotes.copyHint':
+    'The new draft gets the lines of the accepted version, or else the latest one. Check every price, cost, quantity and tax code: they belong to the other job. The safety plan and the premium facts are not copied.',
   'quotes.start': 'Start quotation',
   'quotes.startMissing': 'Choose a project and type a title.',
   'taxCodes.title': 'Tax codes',

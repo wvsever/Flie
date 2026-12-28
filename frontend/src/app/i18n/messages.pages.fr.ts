@@ -1026,6 +1026,10 @@ export const pagesFr: PageMessages = {
   'quotes.project': 'Projet',
   'quotes.chooseProject': 'Choisissez un projet',
   'quotes.titleField': 'Titre',
+  'quotes.copy': 'Reprendre les lignes de',
+  'quotes.copyNone': 'Aucun devis, commencer à vide',
+  'quotes.copyHint':
+    'Le nouveau projet de devis reçoit les lignes de la version acceptée, ou sinon de la dernière. Vérifiez chaque prix, coût, quantité et code TVA : ils viennent de l’autre travail. Le plan de sécurité et les données pour la prime ne sont pas repris.',
   'quotes.start': 'Commencer le devis',
   'quotes.startMissing': 'Choisissez un projet et saisissez un titre.',
   'taxCodes.title': 'Codes TVA',

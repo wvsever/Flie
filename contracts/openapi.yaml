@@ -18638,11 +18638,13 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
     post:
       operationId: addQuotation
-      summary: Start a quotation for a project with an empty first draft (administrators).
+      summary: Start a quotation for a project, empty or with the lines of another quotation (administrators).
       description: >-
         The browser chooses both ids; the same request again answers 200 with the stored quotation, and an id reused
         for another quotation is 409 mutation-reused. An unknown project is 404, an archived one 409 project-archived,
-        and more than 50 quotations for one project 409 too-many-quotations.
+        and more than 50 quotations for one project 409 too-many-quotations. With `copyFromId` the draft starts with the
+        lines of that quotation's accepted version, or of its latest one: kinds, texts, quantities, prices, costs and tax
+        codes, without its safety plan, prevention marks or premium facts. An unknown one is 422 unknown.
       requestBody:
         required: true
         content:
@@ -18655,6 +18657,7 @@ paths:
                 revisionId: { type: string, format: uuid }
                 projectId: { type: string, format: uuid }
                 title: { type: string, minLength: 1, maxLength: 120 }
+                copyFromId: { type: [string, 'null'], format: uuid }
       responses:
         '200':
           description: A replay.

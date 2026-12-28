@@ -274,6 +274,7 @@ export class D1QuotationStore implements QuotationStore {
     actorId: string,
     quotation: Quotation,
     revision: QuotationRevision,
+    lines: readonly QuotationLine[],
     now: string,
   ): Promise<'created' | 'duplicate'> {
     try {
@@ -284,6 +285,7 @@ export class D1QuotationStore implements QuotationStore {
           )
           .bind(quotation.id, quotation.projectId, actorId, now),
         this.insertRevision(revision),
+        ...lines.map((line) => this.insertLine(line)),
         this.audit(actorId, 'quotation.added', 'quotation', quotation.id, 1, now, false),
       ]);
       return 'created';
