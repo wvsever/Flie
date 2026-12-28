@@ -72,3 +72,13 @@ Accepted by the agent on 28 December 2026, on the same grounds: no new kind of p
 - **Typed by hand before.** The list says how much of the same item and unit is already booked, because Flie cannot know whether that was this delivery.
 - **Who.** Whoever may see the work order. The answer holds no price, no note and no name of who recorded the delivery.
 - **Limits.** An order made for the site, without a work order, is not offered. A line that was undone is booked again by hand. Withdrawing a delivery leaves the material booked from it, so a person undoes that too. Offline the list is empty and material is typed as before.
+
+## Amendment: the same again (28 December 2026)
+
+Accepted by the agent on 28 December 2026, on the same grounds: no new kind of personal data, and no legal rule. No migration and no new endpoint. Sites use the same material week after week, and every line was typed again.
+
+- **Order again.** An administrator starts a new order from any order on the page. Supplier, company number, site, items, quantities, units and prices are filled in. The reference, the days, the work order and the request stay behind, because they belong to the earlier order. The form says to check the prices.
+- **Ask again.** Whoever asks for material can put the lines of a finished request in the form. They come below what is typed already, so nothing typed is lost; the site is taken over only when the form was empty. When the lines do not fit in one request, nothing is added.
+- **Filled in, not sent.** A person still checks and saves. The new order or request keeps no link with the earlier one.
+- **Corrected with it.** The form offered the work orders of a site only after somebody chose the site, so the first site showed none. They are now there at once.
+- **Limits.** Only what the chosen period shows can be repeated. A site that is no longer active is not filled in; the form then stands on the first site.

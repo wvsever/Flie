@@ -239,3 +239,4 @@
 | [EV-93166b48-46d5-4035-87c6-c604fa664f66](evidence/ev-93166b48-46d5-4035-87c6-c604fa664f66.md#ev-93166b48-46d5-4035-87c6-c604fa664f66) | The accepted work on the site, without prices (BC69) |
 | [EV-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1](evidence/ev-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1.md#ev-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1) | Hired machines on a project's cost page (BC10, BC72) |
 | [EV-5d5768f9-a344-4263-9fbc-f890022a235e](evidence/ev-5d5768f9-a344-4263-9fbc-f890022a235e.md#ev-5d5768f9-a344-4263-9fbc-f890022a235e) | A new quotation from an earlier one (B1, BC69) |
+| [EV-d225d52a-53f8-4157-b7af-229a65b42ba9](evidence/ev-d225d52a-53f8-4157-b7af-229a65b42ba9.md#ev-d225d52a-53f8-4157-b7af-229a65b42ba9) | The same material ordered or asked for again (BC13) |
