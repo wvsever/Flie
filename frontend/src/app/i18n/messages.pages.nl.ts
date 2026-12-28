@@ -13624,6 +13624,21 @@ export const pagesNl: PageMessages = {
   'choices.siteDamageEntry.law':
     'Geen wet vraagt dit. Uw polis bepaalt binnen welke termijn u de verzekeraar verwittigt, dus het helpt om het snel te weten. Een AI-lezing; geen jurist keek ze na.',
   'choices.siteDamageEntry.link': 'Open de schadedossiers',
+  // The accepted work on the site page (ADR 0067 amendment).
+  'choices.siteQuotedWork.title': 'Aanvaard werk getoond op de werf',
+  'choices.siteQuotedWork.question':
+    'Mogen werfleiders op hun eigen werven zien wat de klant aanvaard heeft?',
+  'choices.siteQuotedWork.on': 'Ja, zonder prijzen',
+  'choices.siteQuotedWork.what':
+    'Niets nieuws. De werfpagina toont de lijnen van de nieuwste aanvaarde offerte van het project: wat, hoeveel en welke preventiemaatregelen zijn. Prijzen, kosten en marges blijven weg. Een prijs die u in een omschrijving of titel typte, is wel zichtbaar.',
+  'choices.siteQuotedWork.law':
+    'Geen wet vraagt dit. Zo hoeft de werfleider niet naar kantoor te bellen om te weten wat verkocht is.',
+  'choices.siteQuotedWork.link': 'Open de offertes',
+  'quotedWork.title': 'Wat de klant aanvaard heeft',
+  'quotedWork.hint':
+    'Voor het hele project, zonder prijzen. Vraag het kantoor voor je iets meer of iets anders doet.',
+  'quotedWork.accepted': 'versie {version}, aanvaard op {date}',
+  'quotedWork.prevention': 'preventiemaatregel',
   // The company's Peppol provider (BC38, ADR 0205).
   'peppol.title': 'Peppol-aanbieder',
   'peppol.linkHint': 'wie je gestructureerde facturen verstuurt en ontvangt',

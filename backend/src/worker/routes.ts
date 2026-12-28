@@ -143,6 +143,7 @@ export type RouteId =
   | 'inspectionVisitPhoto.put'
   | 'inspectionVisitPhoto.remove'
   | 'worksite.inspectionRepairs'
+  | 'worksite.quotedWork'
   | 'officeReminders.read'
   | 'siteReminders.read'
   | 'invoice.vat.confirm'
@@ -1069,6 +1070,8 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   { path: '/worksites/:id/inspection-repairs', methods: { GET: 'worksite.inspectionRepairs' } },
+  // What the customer accepted, without prices (ADR 0067 amendment): the office and the site's supervisors.
+  { path: '/worksites/:id/quoted-work', methods: { GET: 'worksite.quotedWork' } },
   // Files for a claim in a bankruptcy, a company choice (BC77, ADR 0136).
   {
     path: '/bankruptcy-files',

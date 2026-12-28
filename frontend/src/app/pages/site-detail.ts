@@ -39,6 +39,7 @@ import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
 import { SiteInspectionRepairs } from './site-inspection-repairs';
 import { SiteProducts } from './site-products';
+import { SiteQuotedWork } from './site-quoted-work';
 import { SiteSafetyRecords } from './site-safety-records';
 import { SiteWasteRemovals } from './site-waste-removals';
 import { SiteWorksDeclarationCard } from './site-works-declaration';
@@ -70,6 +71,7 @@ import { localToday } from '../shared/today';
     SiteSafetyCard,
     SiteInspectionRepairs,
     SiteProducts,
+    SiteQuotedWork,
     SiteSafetyRecords,
     SiteWasteRemovals,
     SiteCoordinationCard,
@@ -233,6 +235,8 @@ import { localToday } from '../shared/today';
             [siteActive]="site.state === 'active'"
             [photosShareable]="admin() && site.projectId !== null"
           />
+
+          <flie-site-quoted-work [siteId]="site.id" />
 
           <flie-site-condition-link [siteId]="site.id" />
 

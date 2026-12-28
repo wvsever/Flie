@@ -27,6 +27,8 @@ export interface PeopleChoices {
   /** Supervisors enter accidents, or damage and theft, at their own sites (ADR 0200). */
   readonly siteAccidentEntry: boolean;
   readonly siteDamageEntry: boolean;
+  /** Supervisors see the accepted work at their own sites, without prices (ADR 0067). */
+  readonly siteQuotedWork: boolean;
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
@@ -47,6 +49,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'apprenticeSiteNotes', link: '/plan/apprentices' },
   { card: 'siteAccidentEntry', link: '/accidents' },
   { card: 'siteDamageEntry', link: '/damage-files' },
+  { card: 'siteQuotedWork', link: '/quotations' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
@@ -59,7 +62,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
 /**
  * Cards of Company choices (ADR 0045), each off until an administrator turns it on: the sick-pay
  * list, yearly leave, catch-up rest and the control card on Today, trainings, apprentices, flexi-jobs, student contracts and
- * written requests, and what supervisors may enter on site. The page reads `values()` when it saves.
+ * written requests, and what supervisors may enter or see on site. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-people',
@@ -175,6 +178,7 @@ export class CompanyChoicesPeople {
       apprenticeSiteNotes: stored.apprenticeSiteNotes ?? false,
       siteAccidentEntry: stored.siteAccidentEntry ?? false,
       siteDamageEntry: stored.siteDamageEntry ?? false,
+      siteQuotedWork: stored.siteQuotedWork ?? false,
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,

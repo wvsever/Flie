@@ -13386,6 +13386,21 @@ export const pagesEn = {
   'choices.siteDamageEntry.law':
     'No law asks for this. Your policy names the term to tell the insurer, so it helps to know soon. An AI reading; no lawyer checked it.',
   'choices.siteDamageEntry.link': 'Open the damage files',
+  // The accepted work on the site page (ADR 0067 amendment).
+  'choices.siteQuotedWork.title': 'Accepted work shown on site',
+  'choices.siteQuotedWork.question':
+    'May supervisors see at their own sites what the customer accepted?',
+  'choices.siteQuotedWork.on': 'Yes, without prices',
+  'choices.siteQuotedWork.what':
+    'Nothing new. The site page shows the lines of the newest accepted quotation of the project: what, how much and which are prevention measures. It leaves out prices, costs and margins. A price you typed in a description or a title does show.',
+  'choices.siteQuotedWork.law':
+    'No law asks for this. It saves the supervisor a call to the office about what was sold.',
+  'choices.siteQuotedWork.link': 'Open the quotations',
+  'quotedWork.title': 'What the customer accepted',
+  'quotedWork.hint':
+    'For the whole project, without prices. Ask the office before you do anything more or different.',
+  'quotedWork.accepted': 'version {version}, accepted {date}',
+  'quotedWork.prevention': 'prevention measure',
   // The company's Peppol provider (BC38, ADR 0205).
   'peppol.title': 'Peppol provider',
   'peppol.linkHint': 'who sends and receives your structured invoices',

@@ -13762,6 +13762,21 @@ export const pagesFr: PageMessages = {
   'choices.siteDamageEntry.law':
     'Aucune loi ne le demande. Votre police fixe le délai pour prévenir l’assureur : mieux vaut le savoir vite. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.siteDamageEntry.link': 'Ouvrir les dossiers de dommage',
+  // The accepted work on the site page (ADR 0067 amendment).
+  'choices.siteQuotedWork.title': 'Travail accepté visible sur chantier',
+  'choices.siteQuotedWork.question':
+    'Les chefs de chantier peuvent-ils voir, sur leurs propres chantiers, ce que le client a accepté ?',
+  'choices.siteQuotedWork.on': 'Oui, sans les prix',
+  'choices.siteQuotedWork.what':
+    'Rien de nouveau. La page du chantier montre les lignes du dernier devis accepté du projet : quoi, combien et lesquelles sont des mesures de prévention. Les prix, les coûts et les marges n’y figurent pas. Un prix que vous avez écrit dans une description ou un titre reste visible.',
+  'choices.siteQuotedWork.law':
+    'Aucune loi ne le demande. Le chef de chantier n’a plus à appeler le bureau pour savoir ce qui a été vendu.',
+  'choices.siteQuotedWork.link': 'Ouvrir les devis',
+  'quotedWork.title': 'Ce que le client a accepté',
+  'quotedWork.hint':
+    'Pour tout le projet, sans les prix. Demandez au bureau avant de faire plus ou autre chose.',
+  'quotedWork.accepted': 'version {version}, acceptée le {date}',
+  'quotedWork.prevention': 'mesure de prévention',
   // The company's Peppol provider (BC38, ADR 0205).
   'peppol.title': 'Fournisseur Peppol',
   'peppol.linkHint': 'qui envoie et reçoit vos factures structurées',

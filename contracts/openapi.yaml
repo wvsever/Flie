@@ -11290,6 +11290,48 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/quoted-work:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listQuotedWork
+      summary: The work the customer accepted for this site's project, without prices (administrators, and who supervises the site today).
+      description: >-
+        The newest accepted version of each quotation of the project (ADR 0067 amendment). No price, cost, tax or
+        margin, and nothing of another version. Empty while the company choice siteQuotedWork is off and for a site
+        without a project. 404 for a supervisor of another site.
+      responses:
+        '200':
+          description: The accepted work.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quotations]
+                properties:
+                  quotations:
+                    type: array
+                    items:
+                      type: object
+                      required: [title, version, acceptedAt, lines]
+                      properties:
+                        title: { type: string }
+                        version: { type: integer, minimum: 1 }
+                        acceptedAt: { type: string, format: date-time }
+                        lines:
+                          type: array
+                          items:
+                            type: object
+                            required: [kind, description, quantityThousandths, unit, prevention]
+                            properties:
+                              kind: { type: string, enum: [labour, material, machine, other] }
+                              description: { type: string }
+                              quantityThousandths: { type: integer, minimum: 1 }
+                              unit: { type: string }
+                              prevention: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/inspection-repairs:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -17967,6 +18009,7 @@ paths:
                 apprenticeSiteNotes: { type: boolean }
                 siteAccidentEntry: { type: boolean }
                 siteDamageEntry: { type: boolean }
+                siteQuotedWork: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
@@ -25897,6 +25940,7 @@ components:
           apprenticeSiteNotes,
           siteAccidentEntry,
           siteDamageEntry,
+          siteQuotedWork,
           recoveryYearJuly,
           quotationValidDays,
           weatherListActivity,
@@ -26192,6 +26236,9 @@ components:
         siteDamageEntry:
           type: boolean
           description: Whether supervisors enter damage or theft at their own sites (BC73, ADR 0200); off by default.
+        siteQuotedWork:
+          type: boolean
+          description: Whether supervisors see at their own sites the work the customer accepted, without prices (ADR 0067); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -26485,6 +26532,7 @@ components:
               apprenticeSiteNotes,
               siteAccidentEntry,
               siteDamageEntry,
+              siteQuotedWork,
               quotationValidDays,
               recoveryYear,
               weatherList,
@@ -26591,6 +26639,7 @@ components:
             apprenticeSiteNotes: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteAccidentEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteDamageEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            siteQuotedWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }

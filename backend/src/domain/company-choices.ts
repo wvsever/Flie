@@ -396,6 +396,8 @@ export interface CompanyChoiceValues {
   readonly siteAccidentEntry: boolean;
   /** Whether supervisors enter damage or theft at their own site (BC73, ADR 0200). */
   readonly siteDamageEntry: boolean;
+  /** Whether supervisors see at their own sites what the customer accepted, without prices (ADR 0067). */
+  readonly siteQuotedWork: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -545,6 +547,7 @@ export type ChoiceCard =
   | 'apprenticeSiteNotes'
   | 'siteAccidentEntry'
   | 'siteDamageEntry'
+  | 'siteQuotedWork'
   | 'recoveryYear'
   | 'quotationValidDays';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
@@ -612,6 +615,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'apprenticeSiteNotes',
   'siteAccidentEntry',
   'siteDamageEntry',
+  'siteQuotedWork',
   'recoveryYear',
   'quotationValidDays',
 ];
@@ -751,6 +755,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   apprenticeSiteNotes: false,
   siteAccidentEntry: false,
   siteDamageEntry: false,
+  siteQuotedWork: false,
   recoveryYearJuly: false,
   quotationValidDays: 0,
 };
@@ -822,6 +827,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     apprenticeSiteNotes: null,
     siteAccidentEntry: null,
     siteDamageEntry: null,
+    siteQuotedWork: null,
     recoveryYear: null,
     quotationValidDays: null,
   },
@@ -896,6 +902,7 @@ type Added = Pick<
   | 'apprenticeSiteNotes'
   | 'siteAccidentEntry'
   | 'siteDamageEntry'
+  | 'siteQuotedWork'
   | 'recoveryYearJuly'
   | 'quotationValidDays'
 >;
@@ -1008,6 +1015,8 @@ function readAddedChoices(
   if (typeof siteAccidentEntry !== 'boolean') return { field: 'siteAccidentEntry' };
   const siteDamageEntry = sent('siteDamageEntry');
   if (typeof siteDamageEntry !== 'boolean') return { field: 'siteDamageEntry' };
+  const siteQuotedWork = sent('siteQuotedWork');
+  if (typeof siteQuotedWork !== 'boolean') return { field: 'siteQuotedWork' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   const quotationValidDays = sent('quotationValidDays');
@@ -1061,6 +1070,7 @@ function readAddedChoices(
       apprenticeSiteNotes,
       siteAccidentEntry,
       siteDamageEntry,
+      siteQuotedWork,
       recoveryYearJuly,
       quotationValidDays,
     },
@@ -1470,6 +1480,7 @@ export function changedCards(
   if (differs('apprenticeSiteNotes')) changed.push('apprenticeSiteNotes');
   if (differs('siteAccidentEntry')) changed.push('siteAccidentEntry');
   if (differs('siteDamageEntry')) changed.push('siteDamageEntry');
+  if (differs('siteQuotedWork')) changed.push('siteQuotedWork');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   if (differs('quotationValidDays')) changed.push('quotationValidDays');
   return changed;

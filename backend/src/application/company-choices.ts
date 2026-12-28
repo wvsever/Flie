@@ -175,6 +175,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   apprenticeSiteNotes: view.apprenticeSiteNotes,
   siteAccidentEntry: view.siteAccidentEntry,
   siteDamageEntry: view.siteDamageEntry,
+  siteQuotedWork: view.siteQuotedWork,
   recoveryYearJuly: view.recoveryYearJuly,
   quotationValidDays: view.quotationValidDays,
 });
