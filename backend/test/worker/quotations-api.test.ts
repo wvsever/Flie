@@ -496,6 +496,53 @@ describe('quotations', () => {
     expect(await followUp(own)).toMatchObject({ validUntil: '2027-12-31', version: 1 });
   });
 
+  it('starts with the lines of another quotation, without what belongs to that customer', async () => {
+    const copy = async (copyFromId: unknown) => {
+      const [id, revisionId] = [crypto.randomUUID(), crypto.randomUUID()];
+      const body = { id, revisionId, projectId: PROJECT, title: 'Next kitchen', copyFromId };
+      const send = () => call('/api/v1/quotations', { method: 'POST', cookie: admin, body });
+      return { id, response: await send(), again: send };
+    };
+    const { id: source, revisionId } = await accepted([
+      lineBody({ prevention: true }),
+      lineBody({ kind: 'material', description: 'Tiles', unitCostCents: null }),
+    ]);
+    const before = await detail(source);
+    // A later draft is not what was agreed, so the accepted version is copied.
+    const amended = await call(`/api/v1/quotations/${source}/revisions`, {
+      method: 'POST',
+      cookie: admin,
+      body: { id: crypto.randomUUID(), basedOnId: revisionId },
+    });
+    expect(amended.status).toBe(201);
+
+    const { id, response, again } = await copy(source);
+    expect(response.status, await response.clone().text()).toBe(201);
+    const [draft] = (await detail(id)).revisions;
+    const [from] = before.revisions;
+    expect(draft).toMatchObject({ number: 1, state: 'draft', title: 'Next kitchen' });
+    expect(draft?.computed.netCents).toBe(from?.computed.netCents);
+    expect(draft?.lines).toEqual(
+      from?.lines.map((line) => ({
+        ...line,
+        id: expect.any(String) as string,
+        revisionId: draft?.id,
+        sourceLineId: null,
+        prevention: false,
+        premium: null,
+      })),
+    );
+    const ids = new Set([...(draft?.lines ?? []), ...(from?.lines ?? [])].map((line) => line.id));
+    expect(ids.size).toBe(4);
+    expect((await detail(source)).revisions[0]).toEqual(from);
+
+    // Sending it again adds nothing.
+    expect((await again()).status).toBe(200);
+    expect((await detail(id)).revisions[0]?.lines).toHaveLength(2);
+    expect((await copy(UNKNOWN)).response.status).toBe(422);
+    expect((await copy('x')).response.status).toBe(422);
+  });
+
   it('replays a creation by its ids and refuses an id reused for something else', async () => {
     const { id, revisionId, response } = await start();
     expect(response.status).toBe(201);

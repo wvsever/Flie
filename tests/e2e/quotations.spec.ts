@@ -82,6 +82,19 @@ test('an administrator prepares, accepts and amends a quotation', async ({ page 
   await expect(page.getByRole('region', { name: `Quoted ${tag} (demo)` })).toContainText(
     'Project budget from accepted quotations: €104.99 before tax.',
   );
+
+  // The next one starts with the accepted lines, not with those of the open draft.
+  await start.getByLabel('Project').selectOption({ label: `Quoted ${tag} (demo)` });
+  await start.getByLabel('Copy the lines of').selectOption({ label: 'Kitchen tiling (synthetic)' });
+  await expect(start.getByLabel('Title')).toHaveValue('Kitchen tiling (synthetic)');
+  await start.getByLabel('Title').fill('Kitchen of the neighbours (synthetic)');
+  await expectNoAxeViolations(page);
+  await start.getByRole('button', { name: 'Start quotation' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Kitchen of the neighbours (synthetic)' }),
+  ).toBeVisible();
+  await expect(line.getByLabel('Description')).toHaveValue('Tiler');
+  await expect(line.getByLabel('Price per unit (€)')).toHaveValue('45.00');
 });
 
 // BC59, ADR 0120: the request holds a safety and health plan; two papers come with the quotation.

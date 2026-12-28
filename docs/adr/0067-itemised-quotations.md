@@ -101,3 +101,16 @@ Accepted by the agent on 28 December 2026. A supervisor could not see what the c
 - **Nothing is stored** and no migration is needed. The list is not kept on the phone.
 
 Evidence: [EV-93166b48-46d5-4035-87c6-c604fa664f66](../evidence/ev-93166b48-46d5-4035-87c6-c604fa664f66.md).
+
+## Amendment: a new quotation from an earlier one (28 December 2026)
+
+Accepted by the agent. Every quotation started empty, so the office typed the same lines again for a similar job.
+
+- **When starting a quotation** the office can choose another one, of any project. The first draft then has the lines of that quotation's accepted version, or of its latest one when none was accepted (`copyFromId` on `POST /quotations`). It can be changed like any draft.
+- **What is copied:** the kind, description, quantity, price, own cost and tax code of each line, in the same order. The title is proposed too.
+- **What is not:** the safety plan and its marked lines ([ADR 0120](0120-quotation-safety-plan.md)), the facts for a renovation premium ([ADR 0166](0166-premium-facts-on-a-quotation-line.md)), the follow-up and the contract checks. They belong to the other customer or home.
+- **No link between the two.** `sourceLineId` stays empty, because it follows the versions of one quotation and what was billed on them. A later change to one never reaches the other.
+- **Checking stays with a person.** The page says to check every price, cost, quantity and tax code: a rate that fitted one home can be wrong for another. A tax code archived since stays on a copied line, as on an amendment.
+- No migration. Administrators only, like every quotation route.
+
+Evidence: [EV-5d5768f9-a344-4263-9fbc-f890022a235e](../evidence/ev-5d5768f9-a344-4263-9fbc-f890022a235e.md).

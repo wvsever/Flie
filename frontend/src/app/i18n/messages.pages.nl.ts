@@ -1008,6 +1008,10 @@ export const pagesNl: PageMessages = {
   'quotes.project': 'Project',
   'quotes.chooseProject': 'Kies een project',
   'quotes.titleField': 'Titel',
+  'quotes.copy': 'Lijnen overnemen van',
+  'quotes.copyNone': 'Geen offerte, leeg beginnen',
+  'quotes.copyHint':
+    'Het nieuwe ontwerp krijgt de lijnen van de aanvaarde versie, of anders van de laatste. Controleer elke prijs, kostprijs, hoeveelheid en btw-code: ze horen bij de andere opdracht. Het veiligheidsplan en de gegevens voor de premie worden niet overgenomen.',
   'quotes.start': 'Offerte starten',
   'quotes.startMissing': 'Kies een project en typ een titel.',
   'taxCodes.title': 'Btw-codes',

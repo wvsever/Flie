@@ -56,11 +56,12 @@ export interface QuotationStore {
   listLines(revisionId: string): Promise<QuotationLine[]>;
   /** The versions the given line ids belong to, for ids that exist. */
   lineOwners(ids: readonly string[]): Promise<ReadonlyMap<string, string>>;
-  /** The quotation and its first draft together; 'duplicate' when either id exists. */
+  /** The quotation and its first draft with its lines; 'duplicate' when either id exists. */
   createQuotation(
     actorId: string,
     quotation: Quotation,
     revision: QuotationRevision,
+    lines: readonly QuotationLine[],
     now: string,
   ): Promise<'created' | 'duplicate'>;
   /** A new draft with its copied lines; 'duplicate' when the id or number exists or one is open. */
@@ -98,7 +99,7 @@ export interface QuotationDeps {
   readonly choices: Pick<CompanyChoicesStore, 'get'>;
   readonly companyTimeZone: () => Promise<string>;
   readonly clock: Clock;
-  /** Ids for lines copied into an amendment. */
+  /** Ids for lines copied into an amendment or a new quotation. */
   readonly newId: () => string;
 }
 
@@ -199,7 +200,34 @@ export async function getQuotation(
   });
 }
 
-/** Starts a quotation for a project with an empty first draft; the browser chooses both ids. */
+/**
+ * The lines a new quotation starts with when it copies another one: those of its accepted version,
+ * or of its latest one without an acceptance. What belongs to the other customer stays behind: the
+ * safety plan with its marks and the facts for a renovation premium. No line names where it came
+ * from, because that link follows one quotation's versions, also when they are billed.
+ */
+async function copiedLines(
+  deps: QuotationDeps,
+  quotationId: string,
+  revisionId: string,
+): Promise<QuotationLine[] | null> {
+  const revisions = await deps.quotations.listRevisions(quotationId);
+  const base = budgetRevision(revisions) ?? revisions.at(-1);
+  if (base === undefined) return null;
+  return (await deps.quotations.listLines(base.id)).map((line) => ({
+    ...line,
+    id: deps.newId(),
+    revisionId,
+    sourceLineId: null,
+    prevention: false,
+    premium: null,
+  }));
+}
+
+/**
+ * Starts a quotation for a project with a first draft, empty or with the lines of another
+ * quotation; the browser chooses both ids.
+ */
 export async function addQuotation(
   deps: QuotationDeps,
   actor: Actor | null,
@@ -219,6 +247,9 @@ export async function addQuotation(
     return fail({ kind: 'invalid', field: 'projectId', reason: 'required' });
   const title = readTitle(body['title']);
   if (isProblem(title)) return fail({ kind: 'invalid', ...title });
+  const copyFromId = body['copyFromId'] ?? null;
+  if (copyFromId !== null && (typeof copyFromId !== 'string' || !UUID.test(copyFromId)))
+    return fail({ kind: 'invalid', field: 'copyFromId', reason: 'uuid' });
 
   const existing = await deps.quotations.getQuotation(id);
   if (existing !== null) {
@@ -232,6 +263,8 @@ export async function addQuotation(
   if (project.state === 'archived') return fail({ kind: 'conflict', reason: 'project-archived' });
   if ((await deps.quotations.countForProject(projectId)) >= QUOTATIONS_PER_PROJECT)
     return fail({ kind: 'conflict', reason: 'too-many-quotations' });
+  const lines = copyFromId === null ? [] : await copiedLines(deps, copyFromId, revisionId);
+  if (lines === null) return fail({ kind: 'invalid', field: 'copyFromId', reason: 'unknown' });
 
   const now = deps.clock.now();
   const quotation: Quotation = { id, projectId, createdAt: now };
@@ -251,8 +284,13 @@ export async function addQuotation(
     safetyPlan: NO_SAFETY_PLAN,
   };
   if (
-    (await deps.quotations.createQuotation(allowed.value.userId, quotation, revision, now)) ===
-    'duplicate'
+    (await deps.quotations.createQuotation(
+      allowed.value.userId,
+      quotation,
+      revision,
+      lines,
+      now,
+    )) === 'duplicate'
   )
     return fail({ kind: 'conflict', reason: 'mutation-reused' });
   return ok({

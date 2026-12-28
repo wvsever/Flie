@@ -116,6 +116,30 @@ interface ProjectGroup {
               (input)="title.set($any($event.target).value)"
             />
           </div>
+          @if (groups().length > 0) {
+            <div class="field">
+              <label class="field-label" for="quote-copy">{{ i18n.t('quotes.copy') }}</label>
+              <select
+                id="quote-copy"
+                aria-describedby="quote-copy-hint"
+                (change)="copyFrom($any($event.target).value)"
+              >
+                <option value="" [selected]="copyFromId() === ''">
+                  {{ i18n.t('quotes.copyNone') }}
+                </option>
+                @for (group of groups(); track group.project.id) {
+                  <optgroup [label]="group.project.label">
+                    @for (row of group.rows; track row.id) {
+                      <option [value]="row.id" [selected]="row.id === copyFromId()">
+                        {{ row.title }}
+                      </option>
+                    }
+                  </optgroup>
+                }
+              </select>
+              <span id="quote-copy-hint" class="muted small">{{ i18n.t('quotes.copyHint') }}</span>
+            </div>
+          }
           <button type="submit" class="btn btn-primary" [disabled]="busy()">
             {{ i18n.t('quotes.start') }}
           </button>
@@ -138,6 +162,8 @@ export class Quotations implements OnInit {
   protected readonly loaded = signal(false);
   protected readonly projectId = signal('');
   protected readonly title = signal('');
+  /** The quotation whose lines the new one starts with, or empty. */
+  protected readonly copyFromId = signal('');
 
   protected readonly activeProjects = computed(() =>
     this.projects().filter((project) => project.state === 'active'),
@@ -184,6 +210,17 @@ export class Quotations implements OnInit {
     return formatEuro(cents, this.i18n.locale());
   }
 
+  /** Fills in the title too, unless one is typed already. */
+  protected copyFrom(id: string): void {
+    const titleOf = (quotationId: string): string | undefined =>
+      this.groups()
+        .flatMap(({ rows }) => rows)
+        .find((row) => row.id === quotationId)?.title;
+    const typed = this.title().trim();
+    if (typed === '' || typed === titleOf(this.copyFromId())) this.title.set(titleOf(id) ?? '');
+    this.copyFromId.set(id);
+  }
+
   protected async start(): Promise<void> {
     if (this.projectId() === '' || this.title().trim() === '') {
       this.notice.set({ text: this.i18n.t('quotes.startMissing'), error: true });
@@ -195,6 +232,7 @@ export class Quotations implements OnInit {
       revisionId: crypto.randomUUID(),
       projectId: this.projectId(),
       title: this.title().trim(),
+      ...(this.copyFromId() === '' ? {} : { copyFromId: this.copyFromId() }),
     };
     this.busy.set(true);
     try {
