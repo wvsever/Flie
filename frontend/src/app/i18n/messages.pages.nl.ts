@@ -8014,6 +8014,31 @@ export const pagesNl: PageMessages = {
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en offertelijnen, en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',
   'invoices.list': 'Facturen en creditnota’s',
+  'invoiceRegister.title': 'Registers van uitgereikte stukken',
+  'invoiceRegister.back': 'Terug naar de facturen',
+  'invoiceRegister.intro':
+    'Elke creditnota of factuur die in een jaar is uitgereikt, op volgorde van nummer. Concepten staan er niet in.',
+  'invoiceRegister.law':
+    'Om met een creditnota btw terug te krijgen, houdt een onderneming een register van verbeterende stukken bij en toont ze het wanneer het btw-kantoor erom vraagt. Zonder register betaal je de teruggekregen btw terug (koninklijk besluit nr. 4, art. 4). Deze lijst bevat alleen de creditnota’s die in Flie zijn gemaakt. Volgens het besluit kan de minister bepalen hoe het register wordt gehouden, dus vraag je boekhouder of deze lijst volstaat. Een AI-lezing; geen jurist keek dit na.',
+  'invoiceRegister.which': 'Stukken',
+  'invoiceRegister.credits': 'Creditnota’s',
+  'invoiceRegister.invoices': 'Facturen',
+  'invoiceRegister.year': 'Jaar',
+  'invoiceRegister.show': 'Tonen',
+  'invoiceRegister.none': 'In {year} is niets uitgereikt.',
+  'invoiceRegister.count': '{count} in {year}. Totaal btw: {tax}.',
+  'invoiceRegister.gaps':
+    'Nummers die in de reeks ontbreken: {numbers}. Vraag je boekhouder hoe je dit verklaart.',
+  'invoiceRegister.download': 'Downloaden als CSV-bestand',
+  'invoiceRegister.number': 'Nummer',
+  'invoiceRegister.issued': 'Uitgereikt op',
+  'invoiceRegister.corrects': 'Verbetert',
+  'invoiceRegister.customer': 'Klant',
+  'invoiceRegister.net': 'Excl. btw',
+  'invoiceRegister.tax': 'Btw',
+  'invoiceRegister.gross': 'Incl. btw',
+  'invoiceRegister.of': '{number} van {date}',
+  'invoiceRegister.yearWrong': 'Typ een jaar, zoals 2026.',
   'priceRevision.title': 'Prijsherziening berekenen',
   'priceRevision.hint':
     'Bereken een herziene prijs met de formule uit uw contract. U vult de gewichten en de indexwaarden in; Flie heeft er zelf geen en bewaart niets op deze pagina.',
@@ -8450,7 +8475,7 @@ export const pagesNl: PageMessages = {
   'invoices.advice.issue-by':
     'Reik de factuur uit ten laatste op de 15de dag van de maand na die waarin het werk klaar was of een voorschot betaald werd. Vorder je in schijven, dan telt de maand na elke periode (koninklijk besluit nr. 1, art. 4).',
   'invoices.advice.register':
-    'Schrijf deze creditnota in het register van verbeterende stukken. Kun je dat register niet tonen, dan betaal je de teruggekregen btw terug (koninklijk besluit nr. 4, art. 4). Flie houdt het niet bij; vraag je boekhouder.',
+    'Schrijf deze creditnota in het register van verbeterende stukken. Kun je dat register niet tonen, dan betaal je de teruggekregen btw terug (koninklijk besluit nr. 4, art. 4). Flie zet zijn creditnota’s onder ‘Registers van uitgereikte stukken’; vraag je boekhouder of dat volstaat.',
   'invoices.statement.reverse-charge':
     'Werk in onroerende staat met btw verlegd: zet ook deze woorden op de factuur als de klant je niet meldde dat hij geen periodieke btw-aangifte doet (koninklijk besluit nr. 1, art. 20, § 3). Betwist hij ze niet schriftelijk binnen een maand, dan ben jij niet aansprakelijk als hij toch geen periodieke aangifte moet doen, behalve bij samenspanning.',
   'invoices.statement.renovation':

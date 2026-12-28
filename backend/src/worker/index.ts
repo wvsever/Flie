@@ -1087,6 +1087,10 @@ const SITE_HANDLERS = {
     (c) => invoices.listInvoices(c.sites, c.actor),
     (value) => value,
   ),
+  'invoices.register': siteRead(
+    (c) => invoices.readRegister(c.sites, c.actor, c.url.searchParams),
+    (value) => value,
+  ),
   'invoices.create': (c) =>
     withJson(c, async (body) => {
       const result = await invoices.createInvoice(c.sites, c.actor, body);

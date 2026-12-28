@@ -3217,6 +3217,65 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices/register:
+    get:
+      operationId: readInvoiceRegister
+      summary: The issued invoices or credit notes of a year in the order of their numbers (BC10, ADR 0068).
+      description: >-
+        Administrators only; anyone else gets 404. At most 500 per answer: ask again with after set to next
+        until next is null. Drafts are not in it.
+      parameters:
+        - {
+            name: kind,
+            in: query,
+            required: true,
+            schema: { type: string, enum: [invoice, credit-note] },
+          }
+        - { name: year, in: query, required: true, schema: { type: string, pattern: '^2\d{3}$' } }
+        - { name: after, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entries, next]
+                properties:
+                  next: { type: [integer, 'null'] }
+                  entries:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - sequence
+                        - number
+                        - issuedOn
+                        - customer
+                        - customerVatNumber
+                        - projectLabel
+                        - creditsNumber
+                        - creditsIssuedOn
+                        - netCents
+                        - taxCents
+                        - grossCents
+                      properties:
+                        id: { type: string, format: uuid }
+                        sequence: { type: integer }
+                        number: { type: string }
+                        issuedOn: { type: string, format: date }
+                        customer: { type: string }
+                        customerVatNumber: { type: [string, 'null'] }
+                        projectLabel: { type: string }
+                        creditsNumber: { type: [string, 'null'] }
+                        creditsIssuedOn: { type: [string, 'null'], format: date }
+                        netCents: { type: integer }
+                        taxCents: { type: integer }
+                        grossCents: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /invoices/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'

@@ -17,6 +17,7 @@ import type {
   InvoiceSummary,
   Issue,
   QuotationLineFacts,
+  RegisterEntry,
   VatConfirmation,
   WorkOrderFacts,
 } from '../../application/invoice-ports';
@@ -187,6 +188,53 @@ export class D1InvoiceStore implements InvoiceStore {
       projectLabel: r.project_label,
       creditsInvoiceNumber: r.credits_invoice_number,
       lineCount: r.line_count,
+    }));
+  }
+
+  async register(
+    kind: InvoiceKind,
+    year: number,
+    after: number,
+    limit: number,
+  ): Promise<RegisterEntry[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT i.id, i.number_sequence, i.number, i.issued_on, i.bill_to_name, i.bill_to_vat_number,
+           i.net_cents, i.tax_cents, i.gross_cents, p.label AS project_label,
+           c.number AS credits_number, c.issued_on AS credits_issued_on
+         FROM invoices i JOIN projects p ON p.id = i.project_id
+           LEFT JOIN invoices c ON c.id = i.credits_invoice_id
+         WHERE i.kind = ? AND i.number_year = ? AND i.number_sequence > ?
+         ORDER BY i.number_sequence LIMIT ?`,
+      )
+      .bind(kind, year, after, limit)
+      .all<{
+        id: string;
+        number_sequence: number;
+        number: string;
+        issued_on: string;
+        bill_to_name: string;
+        bill_to_vat_number: string | null;
+        net_cents: number;
+        tax_cents: number;
+        gross_cents: number;
+        project_label: string;
+        credits_number: string | null;
+        credits_issued_on: string | null;
+      }>();
+    return rows.results.map((r) => ({
+      id: r.id,
+      sequence: r.number_sequence,
+      number: r.number,
+      issuedOn: r.issued_on,
+      customer: r.bill_to_name,
+      customerVatNumber: r.bill_to_vat_number,
+      projectLabel: r.project_label,
+      creditsNumber: r.credits_number,
+      creditsIssuedOn: r.credits_issued_on,
+      netCents: r.net_cents,
+      taxCents: r.tax_cents,
+      grossCents: r.gross_cents,
     }));
   }
 

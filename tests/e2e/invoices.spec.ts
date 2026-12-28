@@ -233,6 +233,23 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(page.getByRole('link', { name: /^Invoice \d{4}-0001$/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Invoice \d{4}-0002$/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Credit note C\d{4}-0001$/ })).toBeVisible();
+
+  // The register of credit notes the VAT rules ask for, and the invoices of the year (BC10).
+  await page.getByRole('link', { name: 'Registers of issued documents' }).click();
+  const entry = page.getByRole('row', { name: /C\d{4}-0001/ });
+  await expect(entry).toContainText(/\d{4}-0002 of /);
+  await expect(entry).toContainText('-€28.35');
+  await expectNoAxeViolations(page);
+  const csv = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download as a CSV file' }).click();
+  expect(await readFile(await (await csv).path(), 'utf8')).toContain(
+    '"-135","-28.35","-163.35","EUR"',
+  );
+  await page.getByLabel('Documents').selectOption('Invoices');
+  await page.getByRole('button', { name: 'Show', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 2, name: /^Invoices \d{4}$/ })).toBeVisible();
+  await expect(page.getByRole('row', { name: /-000[12]/ })).toHaveCount(2);
+  await expect(page.locator('[data-gaps]')).toHaveCount(0);
   await startDraft();
   await page.getByLabel('What to bill').selectOption('labour');
   await expect(

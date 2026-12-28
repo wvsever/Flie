@@ -55,6 +55,24 @@ export interface InvoiceSummary extends Invoice {
   readonly lineCount: number;
 }
 
+/** One issued document in the register of its kind and year (BC10). */
+export interface RegisterEntry {
+  readonly id: string;
+  /** Its place in the year's series; a missing one is a gap. */
+  readonly sequence: number;
+  readonly number: string;
+  readonly issuedOn: string;
+  readonly customer: string;
+  readonly customerVatNumber: string | null;
+  readonly projectLabel: string;
+  /** For a credit note: the invoice it corrects. */
+  readonly creditsNumber: string | null;
+  readonly creditsIssuedOn: string | null;
+  readonly netCents: number;
+  readonly taxCents: number;
+  readonly grossCents: number;
+}
+
 export interface InvoiceLine {
   readonly id: string;
   readonly invoiceId: string;
@@ -271,6 +289,8 @@ export interface Issue {
 
 export interface InvoiceStore {
   list(): Promise<InvoiceSummary[]>;
+  /** The issued documents of a kind and year after a place in the series, in its order. */
+  register(kind: InvoiceKind, year: number, after: number, limit: number): Promise<RegisterEntry[]>;
   get(id: string): Promise<Invoice | null>;
   lines(invoiceId: string): Promise<InvoiceLineView[]>;
   getLine(id: string): Promise<InvoiceLine | null>;

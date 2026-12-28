@@ -11,6 +11,8 @@ export default [
     path: ':id/premium',
     loadComponent: () => import('./premium-sheet').then((m) => m.PremiumSheetPage),
   },
+  // Every issued document of a year, in the order of its numbers (BC10, ADR 0068).
+  { path: 'register', loadComponent: () => import('./invoice-register') },
   {
     path: 'price-revision',
     loadComponent: () => import('./price-revision').then((m) => m.PriceRevisionPage),

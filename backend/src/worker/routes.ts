@@ -101,6 +101,7 @@ export type RouteId =
   | 'agencyInvoiceLine.update'
   | 'agencyInvoiceLine.decide'
   | 'invoices.list'
+  | 'invoices.register'
   | 'invoices.create'
   | 'customerPayments.list'
   | 'interestRates.list'
@@ -989,6 +990,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
   // Invoices and credit notes to customers (B3, ADR 0068), for administrators only.
   { path: '/invoices', methods: { GET: 'invoices.list', POST: 'invoices.create' } },
+  { path: '/invoices/register', methods: { GET: 'invoices.register' } },
   { path: '/invoices/:id', methods: { GET: 'invoice.get', PATCH: 'invoice.update' } },
   { path: '/invoices/:id/discard', methods: { POST: 'invoice.discard' } },
   { path: '/invoices/:id/issue', methods: { POST: 'invoice.issue' } },
