@@ -18,7 +18,7 @@ import { AccountCache } from '../offline/account-cache';
 import { Outbox, type OutboxAction } from '../offline/outbox';
 import { refusalError } from '../offline/refusal';
 import { formatMoment } from '../shared/crew-messages';
-import { deliveriesOn } from '../shared/purchases';
+import { deliveriesOn, lineText } from '../shared/purchases';
 import {
   DAY_MEASURES,
   DIARY_NOTE_MAX,
@@ -27,6 +27,7 @@ import {
   formatWorked,
   isDayMark,
   isDiaryWeather,
+  materialsByOrder,
   summarize,
   type DayMark,
   type DayMeasure,
@@ -37,6 +38,7 @@ import {
 } from '../shared/site-diary';
 import type { SiteSnags } from '../shared/snags';
 import { localToday, shiftDays } from '../shared/today';
+import { SiteDiaryPrint } from './site-diary-print';
 
 /** Refusals this page words itself; anything else uses the shared messages. */
 const OWN_REASONS: Readonly<Record<string, PageKey>> = {
@@ -94,7 +96,7 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
  */
 @Component({
   selector: 'flie-site-diary',
-  imports: [RouterLink],
+  imports: [RouterLink, SiteDiaryPrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     textarea {
@@ -408,8 +410,30 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
               } @else {
                 <li class="muted">{{ i18n.t('diary.deliveriesUnread') }}</li>
               }
+              @if (materials(); as lines) {
+                @for (line of lines; track $index) {
+                  <li>{{ line }}</li>
+                } @empty {
+                  <li class="muted">{{ i18n.t('diary.noMaterials') }}</li>
+                }
+              } @else {
+                <li class="muted">{{ i18n.t('diary.materialsUnread') }}</li>
+              }
             </ul>
           </section>
+
+          <flie-site-diary-print
+            [siteLabel]="diary.siteLabel"
+            [date]="diary.date"
+            [unsaved]="changed() || waiting() !== null"
+            [about]="[
+              i18n.t('diary.weather') + ': ' + storedWeather(diary.entry),
+              storedMeasures(diary.entry),
+            ]"
+            [note]="diary.entry?.note ?? ''"
+            [summary]="summary"
+            [work]="work()"
+          />
         }
 
         <p class="small muted">{{ i18n.t('diary.advice') }}</p>
@@ -439,6 +463,18 @@ export class SiteDiary implements OnInit, OnDestroy {
   protected readonly summary = signal<DiarySummary | null>(null);
   /** What arrived that day, a line each (BC13); null when it could not be read. */
   protected readonly deliveries = signal<readonly string[] | null>(null);
+  /** What was booked that day, a line per work order; null when it could not be read. */
+  protected readonly materials = computed(() => {
+    const materials = this.diary()?.materials;
+    return materials === undefined
+      ? null
+      : materialsByOrder(materials).map(({ title, lines }) =>
+          this.i18n.t('diary.material', {
+            order: title,
+            items: lines.map((line) => lineText(this.i18n, line)).join(', '),
+          }),
+        );
+  });
   protected readonly siteLabel = computed(() => this.diary()?.siteLabel ?? '');
   protected readonly weather = signal<DiaryWeather | null>(null);
   protected readonly note = signal('');
@@ -814,6 +850,33 @@ export class SiteDiary implements OnInit, OnDestroy {
   protected moment(iso: string): string {
     return formatMoment(iso, this.i18n.locale(), this.company.timeZone());
   }
+
+  /** The work of the day on paper: the same lines as on the page. */
+  protected readonly work = computed((): readonly string[] => {
+    const summary = this.summary();
+    if (summary === null) return [];
+    const orders =
+      summary.workOrders === null
+        ? [this.i18n.t('diary.workOrdersUnread')]
+        : summary.workOrders.length === 0
+          ? [this.i18n.t('diary.noWorkOrders')]
+          : summary.workOrders.map(
+              (order) => `${order.title}: ${this.i18n.t(this.stateKey(order.state))}`,
+            );
+    const list = (lines: readonly string[] | null, none: PageKey, unread: PageKey): string[] =>
+      lines === null
+        ? [this.i18n.t(unread)]
+        : lines.length === 0
+          ? [this.i18n.t(none)]
+          : [...lines];
+    return [
+      ...orders,
+      this.photosLine(summary),
+      this.snagsLine(summary),
+      ...list(this.deliveries(), 'diary.noDeliveries', 'diary.deliveriesUnread'),
+      ...list(this.materials(), 'diary.noMaterials', 'diary.materialsUnread'),
+    ];
+  });
 
   protected photosLine(summary: DiarySummary): string {
     if (summary.photos === null) return this.i18n.t('diary.photosUnread');

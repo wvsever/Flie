@@ -177,6 +177,53 @@ describe('reading a site diary', () => {
   });
 });
 
+it('adds up the material booked that day at the site, without what was undone', async () => {
+  const day = localDay(-1);
+  const [tiles, yard] = [crypto.randomUUID(), crypto.randomUUID()];
+  for (const [id, site, title] of [
+    [tiles, SITE.harbour, 'Tiles (demo)'],
+    [yard, SITE.yard, 'Yard (demo)'],
+  ])
+    await env.DB.prepare(
+      `INSERT INTO work_orders (id, worksite_id, title, description, planned_on, state, version,
+         created_by, created_at, updated_at) VALUES (?, ?, ?, '', '2026-01-05', 'draft', 1, ?, ?, ?)`,
+    )
+      .bind(id, site, title, DEMO.admin, `${day}T05:00:00.000Z`, `${day}T05:00:00.000Z`)
+      .run();
+  const book = async (
+    order: string,
+    item: string,
+    quantity: number,
+    at: string,
+    reverses: string | null = null,
+  ): Promise<string> => {
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      'INSERT INTO work_order_materials (id, work_order_id, item, quantity_thousandths, unit, reverses_id, booked_by, booked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    )
+      .bind(id, order, item, quantity, 'bag', reverses, DEMO.employee, at)
+      .run();
+    return id;
+  };
+  await book(tiles, 'Glue (demo)', 2000, `${day}T08:00:00.000Z`);
+  await book(tiles, 'glue (demo)', 500, `${day}T09:00:00.000Z`);
+  const wrong = await book(tiles, 'Sand (demo)', 9000, `${day}T10:00:00.000Z`);
+  await book(tiles, 'Sand (demo)', -9000, `${localDay()}T00:30:00.000Z`, wrong);
+  await book(tiles, 'Grout (demo)', 1000, `${localDay(-3)}T08:00:00.000Z`);
+  await book(yard, 'Gravel (demo)', 1000, `${day}T08:00:00.000Z`);
+
+  const { materials } = await json<{ materials: unknown[] }>(await read(sam, day));
+  expect(materials).toEqual([
+    {
+      workOrderId: tiles,
+      workOrderTitle: 'Tiles (demo)',
+      item: 'Glue (demo)',
+      quantityThousandths: 2500,
+      unit: 'bag',
+    },
+  ]);
+});
+
 describe('writing a site diary entry', () => {
   it('stores the weather and note under a version, and answers a repeat as a replay', async () => {
     const date = localDay();

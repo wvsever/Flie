@@ -7864,6 +7864,13 @@ export const pagesNl: PageMessages = {
   'diary.delivery': 'Levering van {supplier}: {items}',
   'diary.noDeliveries': 'Geen leveringen genoteerd.',
   'diary.deliveriesUnread': 'De leveringen konden niet gelezen worden.',
+  'diary.material': 'Materiaal geboekt op {order}: {items}',
+  'diary.noMaterials': 'Geen materiaal geboekt op deze dag.',
+  'diary.materialsUnread': 'Het materiaal kon niet gelezen worden.',
+  'diary.print': 'Deze dag afdrukken',
+  'diary.printHint':
+    'Personen en uren staan per bedrijf op papier, zonder namen. De notitie wordt afgedrukt zoals ze geschreven is, lees ze dus eerst na.',
+  'diary.printUnsaved': 'Bewaar eerst de notitie; alleen wat bewaard is, wordt afgedrukt.',
   'diary.advice':
     'Samengesteld uit wat Flie registreerde. Het is een werkhulpmiddel, geen officieel werfdagboek; wat ontbreekt staat als niet ingevuld.',
   'diary.error.stale':

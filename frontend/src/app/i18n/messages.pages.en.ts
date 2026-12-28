@@ -7718,6 +7718,13 @@ export const pagesEn = {
   'diary.delivery': 'Delivery from {supplier}: {items}',
   'diary.noDeliveries': 'No deliveries recorded.',
   'diary.deliveriesUnread': 'Deliveries could not be read.',
+  'diary.material': 'Material booked on {order}: {items}',
+  'diary.noMaterials': 'No material booked on this day.',
+  'diary.materialsUnread': 'Material could not be read.',
+  'diary.print': 'Print this day',
+  'diary.printHint':
+    'People and hours are printed per company, without names. The note is printed as it was written, so read it first.',
+  'diary.printUnsaved': 'Save the note first; only what is saved is printed.',
   'diary.advice':
     'Assembled from what Flie recorded. It is a working aid, not an official site journal, and missing items are shown as not recorded.',
   'diary.error.stale':

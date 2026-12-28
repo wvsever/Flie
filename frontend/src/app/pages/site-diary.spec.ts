@@ -134,8 +134,63 @@ describe('SiteDiary (BC7)', () => {
       ],
     });
     await render(DAY, [order]);
-    expect(root.textContent.match(/Delivery from/g)).toHaveLength(1);
+    // Once on the page; the paper repeats it.
+    const work = must(root.querySelector('[aria-labelledby="diary-work-heading"]')).textContent;
+    expect(work.match(/Delivery from/g)).toHaveLength(1);
     expect(root.textContent).toContain('Delivery from Building Supplies (demo): 8');
+  });
+
+  it('shows the material booked per work order, and says so when it is not known', async () => {
+    const line = { workOrderId: 'o1', workOrderTitle: 'Tiles', unit: 'bag' as const };
+    await render({
+      ...DAY,
+      materials: [
+        { ...line, item: 'Glue', quantityThousandths: 2500 },
+        { ...line, item: 'Grout', quantityThousandths: 1000 },
+      ],
+    });
+    expect(root.textContent).toContain('Material booked on Tiles: 2.5 bags · Glue, 1 bags · Grout');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render(DAY);
+    expect(root.textContent).toContain('Material could not be read.');
+  });
+
+  it('prints the saved day per company, without names', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    await render({
+      ...DAY,
+      materials: [],
+      entry: {
+        weather: 'rain',
+        note: 'Formwork done',
+        version: 1,
+        updatedByName: 'Sam',
+        updatedAt: '2026-06-01T15:00:00.000Z',
+      },
+    });
+    const paper = must(root.querySelector('.print-area')).textContent;
+    expect(paper).toContain('Harbour Lane 12');
+    expect(paper).toContain('Weather: Rain');
+    expect(paper).toContain('Formwork done');
+    expect(paper).toContain('Flie Demo: people: 1, hours: 8:00');
+    expect(paper).toContain('No material booked on this day.');
+    for (const name of ['Robin', 'Kim', 'Sam']) expect(paper).not.toContain(name);
+
+    const button = must(root.querySelector<HTMLButtonElement>('flie-site-diary-print button'));
+    button.click();
+    await vi.waitFor(() => {
+      expect(print).toHaveBeenCalledOnce();
+    });
+    window.dispatchEvent(new Event('afterprint'));
+
+    // Typed and not saved: the paper would miss it.
+    const note = must(root.querySelector<HTMLTextAreaElement>('#diary-note'));
+    note.value = 'Formwork done, and cleaned';
+    note.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(button.disabled).toBe(true);
+    print.mockRestore();
   });
 
   it('does not call an unreadable delivery list empty', async () => {
