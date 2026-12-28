@@ -15,6 +15,7 @@ import {
 } from '../domain/premium-sheets';
 import { hasPermission } from '../domain/roles';
 import type { SiteRegion } from '../domain/sites';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
 
@@ -24,6 +25,13 @@ export interface PremiumInvoice {
   readonly kind: 'invoice' | 'credit-note';
   readonly state: 'draft' | 'issued';
   readonly lineIds: readonly string[];
+}
+
+export interface PremiumCertificate {
+  readonly number: string;
+  readonly label: string;
+  readonly workerName: string;
+  readonly validUntil: string | null;
 }
 
 /** What Flie already holds about the invoice's project, offered so nobody types it again. */
@@ -52,6 +60,11 @@ export interface PremiumSources {
     readonly orderTitle: string;
     readonly addedAt: string;
   }[];
+  /**
+   * Workers' recorded certificates with a number, only while the company chose it (ADR 0211). The
+   * office picks one; the name is for the office and is never printed.
+   */
+  readonly certificates?: readonly PremiumCertificate[];
   /** Per invoice line that bills a quotation line: the product facts typed there (ADR 0166). */
   readonly quoted: Readonly<Record<string, PremiumLine>>;
 }
@@ -74,8 +87,9 @@ export interface PremiumSheetStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
-  sources(projectId: string): Promise<Omit<PremiumSources, 'quoted'>>;
+  sources(projectId: string): Promise<Omit<PremiumSources, 'quoted' | 'certificates'>>;
   quoted(invoiceId: string): Promise<PremiumSources['quoted']>;
+  certificates(): Promise<readonly PremiumCertificate[]>;
   statements(invoiceId: string): Promise<readonly PremiumStatement[]>;
   statement(id: string): Promise<(PremiumStatement & { readonly invoiceId: string }) | null>;
   /** False when the sheet moved on from `sheetVersion`, or the id was used meanwhile. */
@@ -87,7 +101,7 @@ export interface PremiumSheetStore {
   ): Promise<boolean>;
 }
 
-export interface PremiumSheetDeps {
+export interface PremiumSheetDeps extends Pick<CompanyChoicesDeps, 'choices'> {
   readonly premiums: PremiumSheetStore;
   readonly clock: Clock;
 }
@@ -134,7 +148,16 @@ export async function getPremiumSheet(
     deps.premiums.quoted(invoiceId),
     deps.premiums.statements(invoiceId),
   ]);
-  return ok({ sheet: sheet ?? EMPTY_PREMIUM_SHEET, sources: { ...sources, quoted }, statements });
+  const { premiumCertificates } = await currentChoices(deps.choices);
+  return ok({
+    sheet: sheet ?? EMPTY_PREMIUM_SHEET,
+    sources: {
+      ...sources,
+      quoted,
+      ...(premiumCertificates ? { certificates: await deps.premiums.certificates() } : {}),
+    },
+    statements,
+  });
 }
 
 /** Saves the whole sheet against the version read; the same request again returns the record. */

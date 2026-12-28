@@ -35,3 +35,7 @@ Solar water heaters and heat pumps outside homes, which the 2026 decree no longe
 - **Filling in the official PDF.** Rejected by the ticket: it could pass for a signed certificate.
 - **Storing only the facts and the rules version.** An issued sheet would need every old rule and wording kept to print the same text.
 - **Facts on the project.** One project can have several invoices and only some lines concern a premium.
+
+## Amendment: a recorded certificate number (28 December 2026)
+
+A company can choose that the certificate-number field suggests the numbers recorded for its workers ([ADR 0211](0211-certificate-numbers-on-the-premium-sheet.md)). It is off by default, and typing still works.

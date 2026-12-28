@@ -12,7 +12,7 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { SelectField, TextField, type SelectOption } from '../shared/text-field';
 import { RegisterActions, registerErrorKey } from './people-register-page';
-import type { PaperField, PaperFieldName } from './people-papers-rules';
+import { FITNESS_OUTCOMES, type PaperField, type PaperFieldName } from './people-papers-rules';
 
 /** One recorded line as the dossier shows it. */
 export interface PaperLine {
@@ -31,8 +31,8 @@ export interface PaperLine {
 let forms = 0;
 
 /**
- * One register of encrypted papers for one engagement or one company in the dossier (ADRs 0202 and
- * 0203): the lines, a form to add or change one, and removing one for good. The server checks and
+ * One register of encrypted papers for one engagement or one company in the dossier (ADRs 0202,
+ * 0203 and 0210): the lines, a form to add or change one, and removing one for good. The server checks and
  * encrypts; this only sends what was typed.
  */
 @Component({
@@ -123,6 +123,17 @@ let forms = 0;
                 (valueChange)="set(field.name, $event)"
               />
             }
+            @case ('outcome') {
+              <flie-select-field
+                [fieldId]="prefix + field.name"
+                [label]="label(field.name)"
+                [hint]="i18n.t('peoplePapers.hint.outcome')"
+                [required]="true"
+                [options]="outcomes()"
+                [value]="typed(field.name)"
+                (valueChange)="set(field.name, $event)"
+              />
+            }
             @default {
               <flie-text-field
                 [fieldId]="prefix + field.name"
@@ -190,6 +201,15 @@ export class PeoplePapersCard {
       label: this.i18n.t(`peoplePapers.role.${role}`),
     })),
   );
+
+  /** Starts empty: nobody's health is answered by a default. */
+  protected readonly outcomes = computed((): SelectOption[] => [
+    { value: '', label: this.i18n.t('peoplePapers.outcome.choose') },
+    ...FITNESS_OUTCOMES.map((outcome) => ({
+      value: outcome,
+      label: this.i18n.t(`peoplePapers.outcome.${outcome}`),
+    })),
+  ]);
 
   protected label(name: PaperFieldName): string {
     return this.i18n.t(`peoplePapers.field.${name}`);

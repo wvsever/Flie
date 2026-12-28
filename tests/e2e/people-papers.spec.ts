@@ -3,9 +3,15 @@ import { expect, test } from './fixtures';
 import { asAdmin, expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // A Dimona reference, a permit's renewal, working partners and contact persons in the dossier (BC4,
-// BC11 and BC36; ADRs 0202 and 0203) against the real server, which has a test key. Everything is
+// BC11 and BC36; ADRs 0202 and 0203), and a health decision (BC8, ADR 0210), against the real server, which has a test key. Everything is
 // synthetic, recorded for a company made for this test, and removed again.
-const CHOICES = ['dimonaReferences', 'permitRenewals', 'workingPartners', 'companyContacts'];
+const CHOICES = [
+  'dimonaReferences',
+  'permitRenewals',
+  'fitnessDecisions',
+  'workingPartners',
+  'companyContacts',
+];
 const day = (offset: number): string =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
     Date.now() + offset * 86_400_000,
@@ -109,6 +115,20 @@ test('the office keeps encrypted papers and people in the dossier, once switched
   await dimona.getByRole('textbox', { name: 'Dimona reference' }).fill('SYNTH-DIMONA-1');
   await dimona.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(dimona).toContainText('no day of the declaration recorded');
+
+  const fitness = page
+    .locator('.worker')
+    .filter({ hasText: own })
+    .locator('[data-papers="fitness"]');
+  await fitness.getByRole('button', { name: /^Record the decision/ }).click();
+  await expect(fitness.getByLabel('Decision of the occupational physician')).toHaveValue('');
+  await fitness.getByLabel('Decision of the occupational physician').selectOption('adapted');
+  await fitness.getByLabel('Day of the decision').fill(day(-3));
+  await fitness.getByLabel('Next date on the form').fill(day(300));
+  await expectFits(page);
+  await fitness.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(fitness).toContainText('Measures or other work asked');
+  await expect(fitness).toContainText('Read on the form which measures');
   await expectFits(page);
   if (process.env['E2E_SCREENS'] === '1')
     await page.screenshot({ path: testInfo.outputPath('people-papers.png'), fullPage: true });
@@ -118,7 +138,7 @@ test('the office keeps encrypted papers and people in the dossier, once switched
   const permit = crew.locator('flie-dossier-documents .row').filter({ hasText: 'Work permit' });
   await expect(permit).toHaveCount(1);
 
-  for (const card of [contacts, partners, renewal, dimona]) {
+  for (const card of [contacts, partners, renewal, dimona, fitness]) {
     await card.getByRole('button', { name: /^Remove/ }).click();
     await card.getByRole('button', { name: /^Yes, remove/ }).click();
     await expect(card).toContainText('Nothing recorded yet.');

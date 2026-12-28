@@ -146,6 +146,15 @@ const renewal = (over: Fields = {}): Fields => ({
   temporaryUntil: '2027-02-15',
   ...over,
 });
+const fitness = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  outcome: 'adapted',
+  decidedOn: '2026-11-03',
+  nextOn: '2027-11-03',
+  ...over,
+});
 const POINTS = 'aCompany aPerson bCompany bPerson cCompany cPerson d e f gFact gFreedom h i';
 const ninePoints = (over: Fields = {}): Fields => ({
   id: crypto.randomUUID(),
@@ -159,7 +168,7 @@ const ninePoints = (over: Fields = {}): Fields => ({
   ...over,
 });
 /** Read lists that leave an event, because of what they say about somebody. */
-const AUDITED: readonly string[] = ['worker-request', 'nine-points'];
+const AUDITED: readonly string[] = ['worker-request', 'nine-points', 'fitness-decision'];
 const REGISTERS = [
   {
     path: 'nine-points',
@@ -169,6 +178,15 @@ const REGISTERS = [
     make: ninePoints,
     change: { startsOn: '2026-04-01' },
     secret: 'ownEmployee',
+  },
+  {
+    path: 'fitness-decisions',
+    choice: 'fitnessDecisions',
+    type: 'fitness-decision',
+    section: 'fitnessDecisions',
+    make: fitness,
+    change: { outcome: 'fit', nextOn: null },
+    secret: 'adapted',
   },
   {
     path: 'dimona-references',

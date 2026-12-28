@@ -224,6 +224,46 @@ describe('premium statement', () => {
   });
 });
 
+it('offers recorded certificate numbers only while the company chose it (ADR 0211)', async () => {
+  const certificate = (over: Record<string, unknown>) =>
+    post('/safety-qualifications', {
+      id: crypto.randomUUID(),
+      workerId: ROBIN,
+      kind: 'other',
+      label: 'Heat pumps (demo)',
+      reference: 'DEMO-CERT-1',
+      obtainedOn: '2025-01-06',
+      validUntil: '2030-01-06',
+      ...over,
+    });
+  for (const over of [
+    {},
+    { label: 'Without a number', reference: null },
+    { kind: 'first-aid', label: null, reference: 'DEMO-AID' },
+  ]) {
+    const saved = await certificate(over);
+    expect(saved.status, await saved.clone().text()).toBe(201);
+  }
+  const sources = async () => (await read()).sources as Record<string, unknown>;
+  expect(await sources()).not.toHaveProperty('certificates');
+  const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+  const chosen = await call('/api/v1/company-choices', {
+    method: 'PUT',
+    cookie: admin,
+    body: { ...current, premiumCertificates: true },
+  });
+  expect(chosen.status).toBe(200);
+  const offered = {
+    number: 'DEMO-CERT-1',
+    label: 'Heat pumps (demo)',
+    workerName: 'Robin Worker (demo)',
+    validUntil: '2030-01-06',
+  };
+  expect((await sources())['certificates']).toEqual([offered]);
+  await env.DB.prepare("UPDATE safety_qualifications SET withdrawn_on = '2026-11-01'").run();
+  expect((await sources())['certificates']).toEqual([]);
+});
+
 it('is hidden from supervisors, workers and anonymous requests', async () => {
   await put({ version: 0, applicantNamed: 'yes' });
   await issueInvoice();

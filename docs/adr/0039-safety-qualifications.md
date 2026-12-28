@@ -207,3 +207,7 @@ Where a worker has neither the eight-hour basic training nor an exemption, the o
 ## Amendment: asbestos trainings (24 December 2026)
 
 Three more kinds, accepted by the agent with [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md): `asbestos-training`, `asbestos-simple-training` and `asbestos-refresher`. Like the diisocyanate training they take no exemption and no site requires them; the work order says whether they matter.
+
+## Note, 28 December 2026: fitness status and certificate numbers
+
+The minimal fitness status is a register of its own ([ADR 0210](0210-fitness-decisions.md)); these records still hold no medical information. A company can choose that the number of a certificate of the kind *other* is suggested on a customer's premium sheet ([ADR 0211](0211-certificate-numbers-on-the-premium-sheet.md)).

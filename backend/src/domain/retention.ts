@@ -288,6 +288,7 @@ export const AUDIT_RECORD_TYPES = [
   'permit-renewal',
   // The answers of the nine-points sheet (BC85, ADR 0212).
   'nine-points',
+  'fitness-decision',
   'working-partner',
   'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

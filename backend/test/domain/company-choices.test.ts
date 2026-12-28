@@ -118,6 +118,8 @@ describe('company choices', () => {
       dimonaReferences: false,
       permitRenewals: false,
       ninePointsAnswers: false,
+      fitnessDecisions: false,
+      premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,
       companySize: null,

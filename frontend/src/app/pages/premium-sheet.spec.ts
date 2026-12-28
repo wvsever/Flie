@@ -103,6 +103,40 @@ describe('PremiumSheetPage (BC17, ADR 0088)', () => {
     expect(sheet.textContent).toContain('dat de beglazing niet is geplaatst in een veranda');
   });
 
+  it('offers recorded certificate numbers and prints the number without the name (ADR 0211)', async () => {
+    const record = premiumRecord('flanders');
+    const certificates = [
+      { number: 'DEMO-1', label: 'Walls', workerName: 'Sam (synthetic)', validUntil: null },
+      {
+        number: 'DEMO-2',
+        label: 'Pumps',
+        workerName: 'Ines (synthetic)',
+        validUntil: '2027-01-31',
+      },
+    ];
+    const page = await render({ ...record, sources: { ...record.sources, certificates } });
+    await page.enter('premium-kind-l1', 'wall-inside');
+    expect(page.control('premium-l1-certificateNumber').getAttribute('list')).toBe(
+      'premium-certificates',
+    );
+    const options = [...page.element.querySelectorAll('#premium-certificates option')];
+    expect(options.map((option) => option.textContent.trim())).toEqual([
+      'Sam (synthetic), Walls',
+      'Ines (synthetic), Pumps, valid until 31 Jan 2027',
+    ]);
+    await page.enter('premium-l1-certificateNumber', 'DEMO-2');
+    const sheet = must(page.element.querySelector('[data-premium-draft]')).textContent;
+    expect(sheet).toContain('DEMO-2');
+    expect(sheet).not.toContain('Ines');
+  });
+
+  it('suggests no certificate while the company does not use them', async () => {
+    const page = await render(premiumRecord('flanders'));
+    await page.enter('premium-kind-l1', 'wall-inside');
+    expect(page.control('premium-l1-certificateNumber').getAttribute('list')).toBeNull();
+    expect(page.element.textContent).not.toContain('recorded certificate');
+  });
+
   it('keeps an issued sheet word for word and only offers it once saved', async () => {
     const record = premiumRecord('flanders');
     const old: PremiumContent = {

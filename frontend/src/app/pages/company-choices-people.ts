@@ -35,6 +35,10 @@ export interface PeopleChoices {
   readonly dimonaReferences: boolean;
   readonly permitRenewals: boolean;
   readonly ninePointsAnswers: boolean;
+  /** The outcome of a worker's health assessment, encrypted (ADR 0210). */
+  readonly fitnessDecisions: boolean;
+  /** Workers' recorded certificate numbers on a customer's premium sheet (ADR 0211). */
+  readonly premiumCertificates: boolean;
   readonly workingPartners: boolean;
   readonly companyContacts: boolean;
 }
@@ -57,6 +61,8 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'dimonaReferences', link: '/dossier' },
   { card: 'permitRenewals', link: '/dossier' },
   { card: 'ninePointsAnswers', link: '/workers' },
+  { card: 'fitnessDecisions', link: '/dossier' },
+  { card: 'premiumCertificates', link: '/invoices' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
 ];
@@ -187,6 +193,8 @@ export class CompanyChoicesPeople {
       dimonaReferences: stored.dimonaReferences ?? false,
       permitRenewals: stored.permitRenewals ?? false,
       ninePointsAnswers: stored.ninePointsAnswers ?? false,
+      fitnessDecisions: stored.fitnessDecisions ?? false,
+      premiumCertificates: stored.premiumCertificates ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,
     };

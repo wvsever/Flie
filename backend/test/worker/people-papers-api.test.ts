@@ -187,6 +187,7 @@ describe('the ready-to-start check (ADR 0202)', () => {
   interface Answer {
     readonly dimonaMissing?: readonly string[];
     readonly permitRenewals?: readonly Fields[];
+    readonly fitnessLook?: readonly string[];
     readonly documents: readonly Fields[];
   }
   const check = (cookie = admin) => get<Answer>(`ready-check?date=${today}`, cookie);
@@ -222,6 +223,34 @@ describe('the ready-to-start check (ADR 0202)', () => {
     // Without the key nobody could record one, so nobody is asked for it.
     const bare = await send('GET', `ready-check?date=${today}`, undefined, admin, null);
     expect(await json(bare)).not.toHaveProperty('dimonaMissing');
+  });
+
+  it('asks administrators for a look at a health decision, and never says why (ADR 0210)', async () => {
+    expect(await check()).not.toHaveProperty('fitnessLook');
+    await choose({ fitnessDecisions: true });
+    expect((await check()).fitnessLook).toEqual([]);
+    const about = { workerId: ROBIN, engagementId: ENGAGEMENT, decidedOn: addDays(today, -10) };
+    const one = { ...about, id: crypto.randomUUID(), outcome: 'fit', nextOn: today };
+    expect((await send('POST', 'fitness-decisions', one)).status).toBe(201);
+    expect((await check()).fitnessLook).toEqual([]);
+    const adapted = { ...one, outcome: 'adapted', version: 1 };
+    expect((await send('PUT', `fitness-decisions/${one.id}`, adapted)).status).toBe(200);
+    const answer = await check();
+    expect(answer.fitnessLook).toEqual([ROBIN]);
+    expect(JSON.stringify(answer)).not.toContain('adapted');
+    // Another employer follows its own workers' health.
+    const other = {
+      ...one,
+      id: crypto.randomUUID(),
+      workerId: KIM,
+      engagementId: OTHER_ENGAGEMENT,
+    };
+    expect((await send('POST', 'fitness-decisions', other)).status).toBe(422);
+    expect(await check(await signIn(DEMO.supervisor))).not.toHaveProperty('fitnessLook');
+    const bare = await send('GET', `ready-check?date=${today}`, undefined, admin, null);
+    expect(await json(bare)).not.toHaveProperty('fitnessLook');
+    await choose({ fitnessDecisions: false });
+    expect(await check()).not.toHaveProperty('fitnessLook');
   });
 
   it('gives administrators the permits and their renewal, only while the choice is on', async () => {

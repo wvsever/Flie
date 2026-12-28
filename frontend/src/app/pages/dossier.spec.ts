@@ -521,6 +521,50 @@ describe('Dossier', () => {
       expect(root.querySelector('[data-papers="dimona"] form')).toBeNull();
     });
 
+    it('records a health decision for an own worker only, and never fills one in', async () => {
+      const { fixture, http, root } = await render(answers, {
+        choices: { fitnessDecisions: true },
+        workers: [
+          worker('w1', 'Piotr (synthetic)', SUB.id, 'unknown'),
+          worker('w2', 'Sam (synthetic)', OWN.id, 'unknown'),
+          worker('w3', 'Ines (synthetic)', OWN.id, 'unknown'),
+        ],
+      });
+      http.expectOne('/api/v1/fitness-decisions').flush({
+        enabled: true,
+        records: [
+          {
+            id: 'd1',
+            version: 1,
+            workerId: 'w3',
+            engagementId: 'g-w3',
+            outcome: 'adapted',
+            decidedOn: shiftDays(TODAY, -30),
+            nextOn: null,
+          },
+        ],
+      });
+      await settle(fixture);
+      const cards = card(root, 'fitness');
+      expect(cards).toHaveLength(2);
+      const [sam, ines] = cards;
+      expect(ines?.textContent).toContain('Measures or other work asked');
+      expect(ines?.querySelector('[data-paper-note]')?.textContent).toContain('which measures');
+      sam?.querySelector<HTMLButtonElement>('button')?.click();
+      await settle(fixture);
+      expect(sam?.querySelector('select')?.value).toBe('');
+      sam?.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+      await settle(fixture);
+      const sent = http.expectOne('/api/v1/fitness-decisions');
+      expect(sent.request.body).toMatchObject({ workerId: 'w2', outcome: null, nextOn: null });
+      sent.flush(
+        { reason: 'required', field: 'outcome' },
+        { status: 422, statusText: 'Unprocessable' },
+      );
+      await settle(fixture);
+      expect(sam?.querySelector('[role=alert]')).not.toBeNull();
+    });
+
     it('asks about a renewal only beside a work permit', async () => {
       const { fixture, http, root } = await render(
         {
