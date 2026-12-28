@@ -4,6 +4,7 @@ import {
   classAdvice,
   classFor,
   classHeld,
+  classNeeds,
   maxLevels,
   renewBy,
   renewSoon,
@@ -73,6 +74,29 @@ describe('the class a contract needs', () => {
     expect(classAdvice({ ...contract, orderedOn: '2024-05-31' }, 40_000_000, [], TODAY).kind).toBe(
       'older',
     );
+  });
+});
+
+describe('what a class asks', () => {
+  it('gives the figures of arts. 10 and 11, and none for the lowest class', () => {
+    expect(classNeeds('D', 1)).toBeNull();
+    expect(classNeeds('D', 3)).toEqual({
+      equityCents: 8_500_000,
+      turnoverCents: 75_000_000,
+      referenceCents: [17_800_000, 11_000_000, 7_500_000, 5_500_000],
+      workers: 5,
+      managers: 1,
+    });
+    expect(classNeeds('D', 8)).toMatchObject({ equityCents: 180_000_000, workers: 83 });
+  });
+
+  it('asks 30% smaller works for a subcategory, and fewer workers for some', () => {
+    expect(classNeeds('D13', 3)).toMatchObject({
+      turnoverCents: 75_000_000,
+      referenceCents: [12_460_000, 7_700_000, 5_250_000, 3_850_000],
+      workers: 5,
+    });
+    expect(classNeeds('S1', 3)).toMatchObject({ workers: 4, managers: 1 });
   });
 });
 

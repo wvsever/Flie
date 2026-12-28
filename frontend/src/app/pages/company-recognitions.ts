@@ -12,6 +12,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
+import { RecognitionNeeds } from './recognition-needs';
 import { CATEGORY_CODES, renewBy, renewSoon, type CompanyRecognition } from './recognition-rules';
 
 /**
@@ -21,7 +22,7 @@ import { CATEGORY_CODES, renewBy, renewSoon, type CompanyRecognition } from './r
  */
 @Component({
   selector: 'flie-company-recognitions',
-  imports: [RouterLink],
+  imports: [RecognitionNeeds, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -110,6 +111,7 @@ import { CATEGORY_CODES, renewBy, renewSoon, type CompanyRecognition } from './r
               }
             </select>
           </div>
+          <flie-recognition-needs [category]="category()" [recognitionClass]="+klass()" />
           <div class="field">
             <label class="field-label" for="recognition-number">{{
               i18n.t('recognitions.number')

@@ -90,3 +90,16 @@ Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decision
 Still not built: equivalence without a recognition.
 
 Evidence: [EV-386d30af-464c-4d05-8cfa-b6baa6b74ca3](../evidence/ev-386d30af-464c-4d05-8cfa-b6baa6b74ca3.md).
+
+## Amendment, 28 December 2026: what a class asks, and proving it without the recognition
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Text on the page only: no migration, nothing stored or sent.
+
+- **What a class asks** stands folded under the chosen category and class on the recognitions page, and on a public contract whose class is too low: own equity, turnover, references, and workers and managers (royal decree of 26 September 1991, arts. 10 and 11). Works in a subcategory count from 30% less, and some categories ask fewer workers. The lowest class asks only the general conditions (Act of 20 March 1991, art. 8, § 2).
+- **U, V and D23** may be lower still (art. 12). The page says so in words and does not work the amounts out, because the text does not say how the reductions combine.
+- **Without the recognition** a contractor can prove to the authority that it meets the conditions (Act, arts. 3 to 6). The contract can then be concluded only after the regional government has decided so. The page says this on a contract only.
+- Flie holds none of these figures about the company and judges nothing.
+
+An AI reading of the saved texts; no lawyer checked it. Of the points this ADR listed as not built, none is left.
+
+Evidence: [EV-45c15f5c-bbf9-4da5-884c-5fc661abdd62](../evidence/ev-45c15f5c-bbf9-4da5-884c-5fc661abdd62.md).

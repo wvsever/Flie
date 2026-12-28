@@ -45,6 +45,8 @@ test('a public contract shows the class it needs and clears when it is recorded'
   const recognition = row.getByRole('region', { name: 'Recognition and subcontractors' });
   await expect(recognition).toContainText('Class 3 or higher needed');
   await expect(recognition).toContainText('recorded: class 2. That is not enough.');
+  await recognition.getByText(`What class 3 asks in ${category}`).click();
+  await expect(recognition.getByText('Own equity of at least €85,000.00')).toBeVisible();
   await recognition.getByText('Working together with another contractor').click();
   await expect(recognition.getByText(/temporary partnership counts as class 3/)).toBeVisible();
   await recognition.getByText('Asking for an exemption').click();

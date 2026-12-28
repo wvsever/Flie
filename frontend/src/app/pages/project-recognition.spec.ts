@@ -199,6 +199,20 @@ describe('ProjectRecognition (BC31)', () => {
     expect(partner()).toBe('');
   });
 
+  it('says what the class asks and how to prove it, only when the class is too low', async () => {
+    const needs = (): string => tidy(root().querySelector('[data-needs]'));
+    await show({ ...CONTRACT, category: 'D' }, [own('D', 2)], []);
+    expect(needs()).toContain('What class 3 asks in D');
+    expect(needs()).toContain('Own equity of at least €85,000.00');
+    expect(needs()).toContain('2 of €178,000.00');
+    expect(needs()).toContain('give the authority proof');
+    expect(needs()).not.toContain('30% lower');
+    fixture.destroy();
+    fixture = TestBed.createComponent(ProjectRecognition);
+    await show({ ...CONTRACT, category: 'D' }, [own('D', 3)], []);
+    expect(root().querySelector('[data-needs]')).toBeNull();
+  });
+
   it('explains an exemption only when the class or the limit is a problem', async () => {
     const over = { ...PROJECT, id: 'p2', contractValueExclVatCents: 900_000_000 };
     await show({ ...CONTRACT, category: 'D' }, [own('D', 3)], [], [PROJECT, over]);
