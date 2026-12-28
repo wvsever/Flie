@@ -37,7 +37,7 @@ The diary stores no new kind of personal data, and the existing rules apply unch
 
 One table (migration 0084), one route with GET and PUT, the **Site diary** page in English, Dutch and French, a button on the site page, demo data with notes on the two last working days at the Mechelen flats, unit tests for the rules and the browser's summary, API tests for another site, an unknown and a malformed id, a day before the supervisor's assignment, a worker, a future and an out-of-window day, a replay and a stale version, the audit event, retention and the export, and browser tests on a phone and a laptop with Axe.
 
-Not in this slice: the inspection dossier and its export, the cold and heat tick list (BC47 in BC37), quantities and deliveries (BC13), offline writing, printing, the planned crew from published shifts, crew messages of the day, and showing the diary to workers.
+Not in this slice: the inspection dossier and its export, the cold and heat tick list (BC47 in BC37), quantities and deliveries (BC13), offline writing, printing (these three built since, see below), the planned crew from published shifts, crew messages of the day, and showing the diary to workers.
 
 ## Amendment: the cold and heat tick list (23 December 2026)
 
@@ -56,3 +56,12 @@ No specialist has checked the list, and the Dutch and French texts need a native
 *23 December 2026:* the diary lists the day's deliveries, read from purchases ([ADR 0086](0086-purchases-and-deliveries.md)), instead of the fixed line that they are not recorded. A list the caller cannot read is still shown as could not be read.
 
 *24 December 2026:* the day's weather, note and ticks can be written without a signal ([ADR 0175](0175-site-records-without-a-signal.md)). The page now sends them through the outbox; the server's rules are unchanged.
+
+## Amendment: material of the day, and a day on paper (28 December 2026)
+
+Accepted by the agent on 28 December 2026: no new kind of personal data, no legal rule and no migration. It closes the *quantities* that BC7 asks for.
+
+- **Material of the day.** `GET /worksites/{id}/diary` also returns what was booked that day on the site's work orders ([ADR 0026](0026-materials-ledger.md)), whatever day the order was planned for, added up per order, item and unit. A booking that was undone is left out, also when it was undone later. The answer names no one who booked. Without a signal the page says that the material could not be read.
+- **A day on paper.** **Print this day** makes a sheet in the browser with the weather, the note, the measures ticked, people and hours per company, work orders, photos, snags, deliveries and material. A customer or architect often asks for it, so it holds no worker's name and not who wrote the note. The note itself is printed as written and may name someone; the page asks to read it first.
+- **Only what is saved.** The button waits while something is typed and not yet on the server.
+- **Still not an official site journal**, and the paper says so. Nothing is stored about the printing.

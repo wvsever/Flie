@@ -29277,7 +29277,7 @@ components:
         updatedAt: { type: string, format: date-time, description: When Flie received the change. }
     SiteDiaryDay:
       type: object
-      required: [worksiteId, siteLabel, date, entry, sessions, canWrite, temperatureList]
+      required: [worksiteId, siteLabel, date, entry, sessions, materials, canWrite, temperatureList]
       properties:
         temperatureList:
           type: boolean
@@ -29302,6 +29302,19 @@ components:
               endedAt: { type: [string, 'null'], format: date-time }
               workedMs: { type: integer, minimum: 0 }
               breakMs: { type: integer, minimum: 0 }
+        materials:
+          type: array
+          description: >-
+            Material booked that day on the site's work orders, added up per order, item and unit, without what was undone.
+          items:
+            type: object
+            required: [workOrderId, workOrderTitle, item, quantityThousandths, unit]
+            properties:
+              workOrderId: { type: string, format: uuid }
+              workOrderTitle: { type: string }
+              item: { type: string }
+              quantityThousandths: { type: integer, minimum: 1 }
+              unit: { $ref: '#/components/schemas/MaterialUnit' }
         canWrite:
           type: boolean
           description: Whether the caller may still write this day's entry (active site, today or the six days before).

@@ -1,5 +1,6 @@
 import type {
   DiaryEntry,
+  DiaryMaterial,
   DiaryPerson,
   DiaryWrite,
   SiteDiaryStore,
@@ -57,6 +58,23 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
       .bind(worksiteId, date)
       .first<Row>();
     return row === null ? null : toEntry(row);
+  }
+
+  async materials(worksiteId: string, from: string, before: string): Promise<DiaryMaterial[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT o.id AS workOrderId, o.title AS workOrderTitle, min(m.item) AS item,
+           sum(m.quantity_thousandths) AS quantityThousandths, m.unit
+         FROM work_orders o JOIN work_order_materials m ON m.work_order_id = o.id
+         WHERE o.worksite_id = ? AND m.booked_at >= ? AND m.booked_at < ?
+           AND m.reverses_id IS NULL
+           AND NOT EXISTS (SELECT 1 FROM work_order_materials r WHERE r.reverses_id = m.id)
+         GROUP BY o.id, lower(m.item), m.unit
+         ORDER BY o.title, o.id, min(m.booked_at)`,
+      )
+      .bind(worksiteId, from, before)
+      .all<DiaryMaterial>();
+    return results;
   }
 
   // The weather, the measures ticked and the note's length go into the audit event, never the note's text.

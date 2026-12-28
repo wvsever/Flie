@@ -34,7 +34,7 @@ import { addDays } from '../domain/timesheets';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
-import type { DiaryEntry, SiteDiaryStore } from './site-diary-ports';
+import type { DiaryEntry, DiaryMaterial, SiteDiaryStore } from './site-diary-ports';
 import { today } from './sites';
 import type { TimeDeps } from './time';
 
@@ -68,6 +68,8 @@ export interface DiaryDay {
   readonly date: LocalDate;
   readonly entry: DiaryEntryJson | null;
   readonly sessions: readonly DiarySession[];
+  /** Material booked that day on the site's work orders, whatever day they were planned for. */
+  readonly materials: readonly DiaryMaterial[];
   /** Whether the caller may still write this day's entry: the site is active and the day recent. */
   readonly canWrite: boolean;
   /** Whether the company offers the cold and heat tick list (BC37); shapes the page only. */
@@ -222,10 +224,16 @@ export async function readDiaryDay(
   const scope = await diaryScope(deps, actor, worksiteId, date);
   if (!scope.ok) return scope;
   const day = scope.value.date;
-  const [entry, sessions, choices] = await Promise.all([
+  const timeZone = await deps.companyTimeZone();
+  const [entry, sessions, choices, materials] = await Promise.all([
     deps.siteDiary.get(worksiteId, day),
     siteSessionsBetween(deps, worksiteId, day, day),
     currentChoices(deps.choices),
+    deps.siteDiary.materials(
+      worksiteId,
+      startOfLocalDay(day, timeZone),
+      startOfLocalDay(addDays(day, 1), timeZone),
+    ),
   ]);
   const people = new Map(
     (await deps.siteDiary.people([...new Set(sessions.map((s) => s.workerId))], day)).map((p) => [
@@ -247,6 +255,7 @@ export async function readDiaryDay(
       workedMs: session.workedMs,
       breakMs: session.breakMs,
     })),
+    materials,
     canWrite: scope.value.siteActive && isWritableDay(day, scope.value.today),
     temperatureList: choices.diaryTemperature,
   });

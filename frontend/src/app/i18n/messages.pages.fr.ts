@@ -7939,6 +7939,13 @@ export const pagesFr: PageMessages = {
   'diary.delivery': 'Livraison de {supplier} : {items}',
   'diary.noDeliveries': 'Aucune livraison notée.',
   'diary.deliveriesUnread': 'Les livraisons n’ont pas pu être lues.',
+  'diary.material': 'Matériel comptabilisé sur {order} : {items}',
+  'diary.noMaterials': 'Aucun matériel comptabilisé ce jour.',
+  'diary.materialsUnread': 'Le matériel n’a pas pu être lu.',
+  'diary.print': 'Imprimer ce jour',
+  'diary.printHint':
+    'Les personnes et les heures sont imprimées par entreprise, sans noms. La note est imprimée telle quelle ; relisez-la d’abord.',
+  'diary.printUnsaved': 'Enregistrez d’abord la note ; seul ce qui est enregistré est imprimé.',
   'diary.advice':
     'Assemblé à partir de ce que Flie a enregistré. C’est une aide au travail, pas un journal de chantier officiel ; ce qui manque est indiqué comme non enregistré.',
   'diary.error.stale':

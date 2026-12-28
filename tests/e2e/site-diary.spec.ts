@@ -21,7 +21,7 @@ test('a supervisor opens the site diary from the site page and writes the day’
   await sam.goto(`/sites/${HARBOUR_SITE}`);
   await sam.getByRole('link', { name: 'Site diary' }).click();
   await expect(sam.getByRole('heading', { name: 'Site diary', level: 1 })).toBeVisible();
-  await expect(sam.getByText('Harbour Lane 12 (demo)')).toBeVisible();
+  await expect(sam.getByText('Harbour Lane 12 (demo)').filter({ visible: true })).toBeVisible();
 
   // What Flie did not record is said, never left blank.
   const work = sam.getByRole('region', { name: 'Work' });
@@ -36,6 +36,22 @@ test('a supervisor opens the site diary from the site page and writes the day’
   await expect(entry.getByRole('status')).toContainText('Saved.');
   await expect(entry).toContainText('Last changed by Sam Supervisor (demo)');
   await expectNoAxeViolations(sam);
+
+  // On paper: the saved note, people per company and no names.
+  await expect(work).toContainText('No material booked on this day.');
+  await sam.evaluate(() => {
+    window.print = () => undefined;
+  });
+  await sam.getByRole('button', { name: 'Print this day' }).click();
+  await expect(sam.locator('body.printing-area')).toHaveCount(1);
+  await sam.emulateMedia({ media: 'print' });
+  const paper = sam.locator('.print-area.printing');
+  await expect(paper).toBeVisible();
+  await expect(paper).toContainText(note);
+  await expect(paper).not.toContainText('Sam Supervisor');
+  await sam.screenshot({ path: 'test-results/site-diary-print.png' });
+  await sam.emulateMedia({ media: 'screen' });
+  await sam.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 
   // The day before has no entry of its own.
   await sam.getByRole('button', { name: /Day before/ }).click();

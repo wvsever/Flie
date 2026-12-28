@@ -18,6 +18,8 @@ Daily worksite summary of hours, crew, work, weather, quantities/deliveries and 
 
 **Checked against the code, 24 December 2026:** the inspection dossier now says, under a recorded declaration of works, that a copy belongs on the site ([ADR 0110](../adr/0110-inspection-dossier.md#note-24-december-2026-the-copy-of-the-declaration), [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md)). Flie asks for no confirmation and records none. Older "not built" notes on this page describe the day they were written.
 
+Built locally on 28 December 2026 ([amendment](../adr/0051-site-diary.md#amendment-material-of-the-day-and-a-day-on-paper-28-december-2026), accepted by the agent; no migration, [EV-08fbedfb-780f-4f95-9f5b-e408c79ff5e1](../evidence/ev-08fbedfb-780f-4f95-9f5b-e408c79ff5e1.md)): the diary lists the material booked that day, and a day can be printed with people and hours per company, without names. Deliveries were added on 23 December 2026.
+
 ## Acceptance evidence
 
 Two sites and multiple employers; inspector export excludes unrelated sensitive records and clearly labels missing or unconfirmed evidence.

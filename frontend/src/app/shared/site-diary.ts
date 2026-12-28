@@ -4,7 +4,7 @@
  * weather and the note; everything else here is assembled for display and says plainly what was
  * not recorded. Advice only: nothing here is a legal record or blocks other work.
  */
-import type { Assignment, WorkOrder, WorkOrderState } from '../api/models';
+import type { Assignment, MaterialUnit, WorkOrder, WorkOrderState } from '../api/models';
 import type { Snag } from './snags';
 
 export const DIARY_WEATHER = ['dry', 'rain', 'wind', 'frost', 'snow', 'heat'] as const;
@@ -47,12 +47,23 @@ export interface DiarySession {
   readonly breakMs: number;
 }
 
+/** Material booked that day on one of the site's work orders, added up per item and unit. */
+export interface DiaryMaterial {
+  readonly workOrderId: string;
+  readonly workOrderTitle: string;
+  readonly item: string;
+  readonly quantityThousandths: number;
+  readonly unit: MaterialUnit;
+}
+
 export interface SiteDiaryDay {
   readonly worksiteId: string;
   readonly siteLabel: string;
   readonly date: string;
   readonly entry: DiaryEntry | null;
   readonly sessions: readonly DiarySession[];
+  /** Absent without a signal and from an older server. */
+  readonly materials?: readonly DiaryMaterial[];
   readonly canWrite: boolean;
   /** Whether the company offers the cold and heat tick list; absent from an older server. */
   readonly temperatureList?: boolean;
@@ -134,6 +145,20 @@ export function crewLines(sessions: readonly DiarySession[]): CrewLine[] {
     });
   }
   return [...lines.values()].sort((a, b) => a.firstStart.localeCompare(b.firstStart));
+}
+
+/** The day's material, one group per work order in the server's order. */
+export function materialsByOrder(
+  materials: readonly DiaryMaterial[],
+): { readonly title: string; readonly lines: readonly DiaryMaterial[] }[] {
+  const groups = new Map<string, { title: string; lines: DiaryMaterial[] }>();
+  for (const line of materials) {
+    const group = groups.get(line.workOrderId);
+    if (group === undefined)
+      groups.set(line.workOrderId, { title: line.workOrderTitle, lines: [line] });
+    else group.lines.push(line);
+  }
+  return [...groups.values()];
 }
 
 /** People and hours per employer, the company's own people under a null employer last. */
