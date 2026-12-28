@@ -2,17 +2,21 @@
  * A project's product, as-built and maintenance documents (BC40, BC62; ADR 0188). Administrators
  * add, open and remove them. A customer opens a document only while it is a line of the newest
  * handover file shared for a project that customer may see (ADR 0164): withdrawing the file or
- * sharing a version without the document closes it at once.
+ * sharing a version without the document closes it at once. An administrator can also open one to
+ * the project's sites: to who supervises there that day, or to everyone assigned there that day.
  */
 import {
   DOCUMENT_MAX_BYTES,
   DOCUMENTS_PER_PROJECT,
   readDocument,
+  readSiteAccess,
   sniffFileType,
   type DocumentFields,
   type FileType,
+  type SiteAccess,
 } from '../domain/attached-files';
 import { UUID } from '../domain/record-fields';
+import { hasPermission } from '../domain/roles';
 import {
   newAttachedKey,
   readAttached,
@@ -34,8 +38,10 @@ export interface ProjectDocument extends DocumentFields {
   readonly contentType: FileType;
   readonly sizeBytes: number;
   readonly addedAt: string;
+  /** Who on the project's sites may open it; null: nobody there. */
+  readonly siteAccess: SiteAccess | null;
 }
-export type ProjectDocumentDeps = AttachedFileDeps & Pick<SiteDeps, 'store'>;
+export type ProjectDocumentDeps = AttachedFileDeps & Pick<SiteDeps, 'store' | 'companyTimeZone'>;
 
 const notFound = fail({ kind: 'not-found' });
 
@@ -49,6 +55,7 @@ const view = (file: AttachedFile): ProjectDocument[] =>
           contentType: file.content.contentType,
           sizeBytes: file.content.sizeBytes,
           addedAt: file.createdAt,
+          siteAccess: file.siteAccess ?? null,
         },
       ];
 
@@ -164,6 +171,100 @@ export async function removeDocument(
 ): Promise<Result<{ readonly removed: true }>> {
   const found = await documentFor(deps, actor, id);
   return found.ok ? removeAttached(deps, found.value.owner, id, found.value.actorId) : found;
+}
+
+/** Opens a document to the project's sites, or closes it there; the same again is fine. */
+export async function setDocumentAccess(
+  deps: ProjectDocumentDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ readonly siteAccess: SiteAccess | null }>> {
+  const found = await documentFor(deps, actor, id);
+  if (!found.ok) return found;
+  const read = readSiteAccess(asBody(raw));
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const { siteAccess } = read.fields;
+  const { owner, actorId } = found.value;
+  const at = new Date(deps.clock.now()).toISOString();
+  await deps.attached.setSiteAccess(id, owner.id, siteAccess, actorId, at);
+  return ok({ siteAccess });
+}
+
+/** What a site shows of a document: never the energy part, nor who else may open it. */
+export interface SiteDocument extends Pick<
+  ProjectDocument,
+  'id' | 'kind' | 'title' | 'contentType' | 'sizeBytes' | 'addedAt'
+> {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+}
+
+/**
+ * The documents of these sites that the reader may open today: an administrator and who supervises
+ * the site read all that are open there, anyone else assigned to it only those for the crew.
+ */
+async function siteDocuments(
+  deps: ProjectDocumentDeps,
+  actor: Actor,
+  only: string | null,
+): Promise<SiteDocument[] | null> {
+  const day = await today(deps);
+  const admin = only !== null && hasPermission(actor.role, 'sites:manage');
+  const [assigned, supervised] = admin
+    ? [[only], [only]]
+    : await Promise.all([
+        deps.store.worksiteIdsForUser(actor.userId, day),
+        hasPermission(actor.role, 'sites:read-supervised')
+          ? deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor')
+          : [],
+      ]);
+  const sites = only === null ? assigned : assigned.filter((id) => id === only);
+  if (only !== null && sites.length === 0) return null;
+  return (await deps.attached.forSites(sites)).flatMap(({ file, worksiteId, worksiteLabel }) =>
+    file.siteAccess === 'crew' || supervised.includes(worksiteId)
+      ? view(file).map(({ id, kind, title, contentType, sizeBytes, addedAt }) => ({
+          ...{ id, kind, title, contentType, sizeBytes, addedAt },
+          worksiteId,
+          worksiteLabel,
+        }))
+      : [],
+  );
+}
+
+export async function listSiteDocuments(
+  deps: ProjectDocumentDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<{ readonly documents: readonly SiteDocument[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!UUID.test(worksiteId) || (await deps.store.getWorksite(worksiteId)) === null)
+    return notFound;
+  const documents = await siteDocuments(deps, actor, worksiteId);
+  return documents === null ? notFound : ok({ documents });
+}
+
+/** Those of every site the reader is assigned to today. */
+export async function listMySiteDocuments(
+  deps: ProjectDocumentDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly documents: readonly SiteDocument[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  return ok({ documents: (await siteDocuments(deps, actor, null)) ?? [] });
+}
+
+/** Judged again for every request, so an ended assignment or a closed document counts at once. */
+export async function openSiteDocument(
+  deps: ProjectDocumentDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  id: string,
+): Promise<Result<OpenedFile>> {
+  const listed = await listSiteDocuments(deps, actor, worksiteId);
+  if (!listed.ok) return listed;
+  if (!listed.value.documents.some((document) => document.id === id)) return notFound;
+  const projectId = (await deps.store.getWorksite(worksiteId))?.projectId ?? null;
+  return projectId === null ? notFound : readAttached(deps, { kind: 'project', id: projectId }, id);
 }
 
 /** A document of the newest shared handover file, for a customer of the project. */

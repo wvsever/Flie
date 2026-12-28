@@ -19984,6 +19984,78 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /project-documents/{id}/site-access:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setProjectDocumentSiteAccess
+      summary: Say who on the project's sites may open a document (administrators, BC40, ADR 0188).
+      description: Null closes it to the sites again. The same answer again changes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [siteAccess]
+              properties:
+                siteAccess: { $ref: '#/components/schemas/SiteAccess' }
+      responses:
+        '200': { description: Saved. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/documents:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteDocuments
+      summary: Documents of the site's project that are open to the site (BC40, ADR 0188).
+      description: >-
+        Administrators and who supervises the site today read all of them; anyone else assigned to the site today those
+        for the crew. Every other reader gets 404.
+      responses:
+        '200':
+          description: By title.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteDocuments' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/documents/{documentId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: documentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getSiteDocument
+      summary: One of those documents, as a download, for the same readers.
+      description: Served as an attachment with no-store, nosniff and a sandbox policy.
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /me/site-documents:
+    get:
+      operationId: listMySiteDocuments
+      summary: The documents open to the reader on every site they are assigned to today (BC40, ADR 0188).
+      responses:
+        '200':
+          description: By site and title.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteDocuments' }
+        '401': { $ref: '#/components/responses/Problem' }
   /project-documents/{id}/file:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -27048,10 +27120,33 @@ components:
     DocumentKind:
       type: string
       enum: [product, as-built, manual, post-intervention, other]
+    SiteAccess:
+      type: [string, 'null']
+      enum: [supervisors, crew, null]
+      description: >-
+        Who on the project's sites may open a document that day; null, nobody there; crew includes the supervisors.
+    SiteDocuments:
+      type: object
+      required: [documents]
+      properties:
+        documents:
+          type: array
+          items:
+            type: object
+            required: [id, kind, title, contentType, sizeBytes, addedAt, worksiteId, worksiteLabel]
+            properties:
+              id: { type: string, format: uuid }
+              kind: { $ref: '#/components/schemas/DocumentKind' }
+              title: { type: string }
+              contentType: { type: string }
+              sizeBytes: { type: integer }
+              addedAt: { type: string, format: date-time }
+              worksiteId: { type: string, format: uuid }
+              worksiteLabel: { type: string }
     ProjectDocument:
       type: object
       description: A document of a project (BC40, BC62, ADR 0188).
-      required: [id, kind, title, part, contentType, sizeBytes, addedAt]
+      required: [id, kind, title, part, contentType, sizeBytes, addedAt, siteAccess]
       properties:
         id: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/DocumentKind' }
@@ -27060,6 +27155,7 @@ components:
         contentType: { type: string, enum: [application/pdf, image/webp, image/jpeg, image/png] }
         sizeBytes: { type: integer, minimum: 1, maximum: 5242880 }
         addedAt: { type: string, format: date-time }
+        siteAccess: { $ref: '#/components/schemas/SiteAccess' }
     HandoverLine:
       type: object
       required: [section, key, name, state, detail]

@@ -74,6 +74,10 @@ export type RouteId =
   | 'project.documents.list'
   | 'project.documents.announce'
   | 'projectDocument.remove'
+  | 'projectDocument.access'
+  | 'worksite.documents.list'
+  | 'worksite.document.get'
+  | 'me.siteDocuments.list'
   | 'projectDocument.file.get'
   | 'projectDocument.file.put'
   | 'publicClaim.save'
@@ -1609,6 +1613,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'project.documents.list', POST: 'project.documents.announce' },
   },
   { path: '/project-documents/:id', methods: { DELETE: 'projectDocument.remove' } },
+  { path: '/project-documents/:id/site-access', methods: { PUT: 'projectDocument.access' } },
+  { path: '/worksites/:id/documents', methods: { GET: 'worksite.documents.list' } },
+  { path: '/worksites/:id/documents/:documentId', methods: { GET: 'worksite.document.get' } },
+  { path: '/me/site-documents', methods: { GET: 'me.siteDocuments.list' } },
   {
     path: '/project-documents/:id/file',
     methods: { GET: 'projectDocument.file.get', PUT: 'projectDocument.file.put' },

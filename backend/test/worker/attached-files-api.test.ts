@@ -329,6 +329,7 @@ describe('documents of a project', () => {
         contentType: 'application/pdf',
         sizeBytes: PDF.length,
         addedAt: expect.any(String) as string,
+        siteAccess: null,
       },
     ]);
     const [key = ''] = await keys();
@@ -389,6 +390,65 @@ describe('documents of a project', () => {
     const policy = await send('GET', '/photo-policy');
     expect(JSON.stringify(policy)).toContain(String(PDF.length));
     await send('DELETE', `/project-documents/${id}`);
+  });
+
+  it('open to a site’s supervisors, or its crew, only while the office says so', async () => {
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    await env.DB.prepare('UPDATE worksites SET project_id = NULL WHERE id = ?').bind(YARD).run();
+    const drawing = await add({ kind: 'other', part: null, title: 'Drawing floor 1' });
+    const access = (siteAccess: unknown, status = 200, cookie = admin): Promise<unknown> =>
+      send('PUT', `/project-documents/${drawing}/site-access`, { siteAccess }, status, cookie);
+    const listed = async (path: string, cookie: string): Promise<unknown> => {
+      const response = await raw('GET', path, { cookie });
+      if (response.status !== 200) return response.status;
+      const { documents } = await json<{ documents: { id: string }[] }>(response);
+      return documents.map(({ id }) => id);
+    };
+    const site = `/worksites/${SITE}/documents`;
+    /** What the site's page, the reader's own day and the file itself answer. */
+    const seen = async (cookie: string): Promise<unknown[]> => [
+      await listed(site, cookie),
+      await listed('/me/site-documents', cookie),
+      (await raw('GET', `${site}/${drawing}`, { cookie })).status,
+    ];
+    const [open, shut] = [
+      [[drawing], [drawing], 200],
+      [[], [], 404],
+    ];
+    expect([await seen(supervisor), await seen(employee)]).toEqual([shut, shut]);
+
+    await access('supervisors');
+    expect([await seen(supervisor), await seen(employee)]).toEqual([open, shut]);
+    expect(await listed(site, admin)).toEqual([drawing]);
+    await access('crew');
+    await access('crew');
+    expect([await seen(supervisor), await seen(employee)]).toEqual([open, open]);
+    // The office's own addresses stay closed, and another site's address opens nothing.
+    expect((await raw('GET', file(drawing), { cookie: employee })).status).toBe(403);
+    expect((await raw('GET', `/worksites/${YARD}/documents/${drawing}`)).status).toBe(404);
+    const read = await raw('GET', `${site}/${drawing}`, { cookie: employee });
+    expect(read.headers.get('content-disposition')).toContain('attachment');
+    expect(await read.text()).toBe(TEXT);
+
+    await access('everyone', 422);
+    await access(undefined, 422);
+    await access(null, 403, supervisor);
+    expect(
+      await rows("SELECT metadata FROM audit_events WHERE action = 'project.document-access'"),
+    ).toHaveLength(2);
+
+    // Someone whose assignment ended reads nothing any more, and closing counts at once.
+    await env.DB.prepare(
+      `UPDATE assignments SET ends_on = '2026-01-02', starts_on = '2026-01-01' WHERE worksite_id = ?
+       AND worker_id = (SELECT id FROM workers WHERE user_id = ?)`,
+    )
+      .bind(SITE, DEMO.employee)
+      .run();
+    expect(await seen(employee)).toEqual([404, [], 404]);
+    await access(null);
+    expect(await seen(supervisor)).toEqual(shut);
   });
 
   it('are for administrators, and for a customer only while shared', async () => {

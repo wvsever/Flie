@@ -13110,9 +13110,19 @@ export const pagesEn = {
     'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
   'attached.noKey':
     'Your administrator must first set the key that encrypts files. Until then nothing can be added here.',
+  'documents.onSite': 'Who on the site can open it',
+  'documents.onSiteOf': 'Who on the site can open {name}',
+  'documents.access.office': 'Only the office',
+  'documents.access.supervisors': 'The site’s supervisors',
+  'documents.access.crew': 'The site’s supervisors and crew',
+  'documents.accessSaved': 'Saved. Someone on the site sees it from their next visit to the page.',
+  'siteDocuments.title': 'Documents for this site',
+  'siteDocuments.hint':
+    'From the office. A newer version is a separate document, so check the date. You need a signal to open one.',
+  'siteDocuments.added': 'added {date}',
   'documents.none': 'No documents yet.',
   'documents.hint':
-    'Data sheets of products, plans as built, maintenance manuals and the safety coordinator’s post-intervention file. Only administrators see them, and a customer only the ones you share.',
+    'Data sheets of products, plans as built, maintenance manuals and the safety coordinator’s post-intervention file. Only administrators see them, unless you open one to the site or share it with a customer. Check an opened document for prices and names first.',
   'documents.kind': 'What it is',
   'documents.kind.product': 'Product document',
   'documents.kind.as-built': 'As-built document',

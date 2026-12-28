@@ -43,6 +43,10 @@ export const PHOTOS_PER_PERMISSION = 4;
 /** How long the photo of a signed paper stays while the company set no period for ended records. */
 export const SIGNED_COPY_YEARS = 5;
 
+/** Who on the project's sites may open a document, beside the administrators (ADR 0188). */
+export const SITE_ACCESS = ['supervisors', 'crew'] as const;
+export type SiteAccess = (typeof SITE_ACCESS)[number];
+
 export interface DocumentFields {
   readonly kind: DocumentKind;
   readonly title: string;
@@ -60,6 +64,15 @@ export function readDocument(body: Body): Read<DocumentFields & { readonly id: s
       ? refuse('part', 'not-allowed')
       : { id, kind, title, part };
   });
+}
+
+/** The new access of a document; null closes it to the sites again. */
+export function readSiteAccess(body: Body): Read<{ readonly siteAccess: SiteAccess | null }> {
+  return reading(() =>
+    body['siteAccess'] === undefined
+      ? refuse('siteAccess', 'required')
+      : { siteAccess: oneOf(body, 'siteAccess', SITE_ACCESS) },
+  );
 }
 
 /** What the bytes are, whatever was declared; null for anything Flie does not keep. */

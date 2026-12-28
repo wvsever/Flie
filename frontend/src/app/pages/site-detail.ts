@@ -38,6 +38,7 @@ import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
 import { SiteInspectionRepairs } from './site-inspection-repairs';
+import { SiteDocuments } from './site-documents';
 import { SiteProducts } from './site-products';
 import { SiteQuotedWork } from './site-quoted-work';
 import { SiteSafetyRecords } from './site-safety-records';
@@ -70,6 +71,7 @@ import { localToday } from '../shared/today';
     SiteRegionCard,
     SiteSafetyCard,
     SiteInspectionRepairs,
+    SiteDocuments,
     SiteProducts,
     SiteQuotedWork,
     SiteSafetyRecords,
@@ -195,6 +197,8 @@ import { localToday } from '../shared/today';
           />
 
           <flie-site-inspection-repairs [siteId]="site.id" />
+
+          <flie-site-documents [siteId]="site.id" />
 
           <flie-site-products
             [siteId]="site.id"

@@ -13341,9 +13341,19 @@ export const pagesNl: PageMessages = {
     'De wegcode laat de werfopzichter het verkeer stilleggen met een schijf. Op 1 juni 2027 beginnen nieuwe regionale regels; de checklist volgt het gewest van de werf en de datum. Een AI-lezing; geen jurist keek ze na.',
   'attached.noKey':
     'Je beheerder moet eerst de sleutel instellen die bestanden versleutelt. Tot dan kan hier niets bij.',
+  'documents.onSite': 'Wie op de werf mag het openen',
+  'documents.onSiteOf': 'Wie op de werf mag {name} openen',
+  'documents.access.office': 'Alleen het kantoor',
+  'documents.access.supervisors': 'De werfleiders van de werf',
+  'documents.access.crew': 'De werfleiders en de ploeg van de werf',
+  'documents.accessSaved': 'Bewaard. Wie op de werf is, ziet het zodra de pagina opnieuw opent.',
+  'siteDocuments.title': 'Documenten voor deze werf',
+  'siteDocuments.hint':
+    'Van het kantoor. Een nieuwere versie is een apart document, dus kijk naar de datum. Je hebt signaal nodig om er een te openen.',
+  'siteDocuments.added': 'toegevoegd op {date}',
   'documents.none': 'Nog geen documenten.',
   'documents.hint':
-    'Technische fiches van producten, as-builtplannen, onderhoudshandleidingen en het postinterventiedossier van de veiligheidscoördinator. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
+    'Technische fiches van producten, as-builtplannen, onderhoudshandleidingen en het postinterventiedossier van de veiligheidscoördinator. Alleen beheerders zien ze, tenzij je er een openstelt voor de werf of deelt met een klant. Kijk een document dat je openstelt eerst na op prijzen en namen.',
   'documents.kind': 'Wat het is',
   'documents.kind.product': 'Productdocument',
   'documents.kind.as-built': 'As-builtdocument',

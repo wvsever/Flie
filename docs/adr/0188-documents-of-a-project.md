@@ -32,8 +32,22 @@ The handover dossier named what Flie did not hold: plans, as-built drawings and 
 
 - **Links to files kept elsewhere.** Rejected: a customer could not open them, and access would not follow the shared version.
 - **A copy of each file per shared version.** Rejected: more storage, and a withdrawn version would leave copies.
-- **Letting a supervisor read them.** Not now: a product document can hold prices.
+- **Letting a supervisor read them.** Not now: a product document can hold prices. Since 28 December 2026 the office can open one to a site (last amendment).
 
 ## Amendment: one download (24 December 2026)
 
 One download of all files, with photos and signatures, is built ([ADR 0195](0195-handover-files-in-one-download.md)).
+
+## Amendment: documents the site can open (28 December 2026)
+
+Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `0308` adds `site_access` to `attached_files`.
+
+- **Why.** A drawing or a product sheet is needed where the work is done, and the first version kept every document in the office because one can hold prices.
+- **The office decides per document**, and starts with nobody: only the office, the site's supervisors, or its supervisors and crew. Documents stored before stay closed. The page asks to check for prices and names first.
+- **Who reads it.** Someone who supervises a site of the project that day, or for the crew anyone assigned to such a site that day. The server judges this again for every list and every file, so an ended assignment or a closed document counts at once. The addresses for the office stay closed to them.
+- **Where.** On the site's page, and on Today for the sites of that day. A site shows the name, kind, size and day added, not the part of the energy evidence nor who else may open it.
+- **Every site of the project** gets it. A document for one site only is not built; its name can say which site it is about.
+- **A copy leaves Flie.** What someone downloaded stays on their phone after the document is closed.
+- **Rollback.** An older Worker ignores the column and closes every document to the sites.
+
+Not built: opening one without a signal, a document of one site or delivery, and a note when a newer drawing is added. The card says to look at the date.

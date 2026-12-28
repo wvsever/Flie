@@ -13473,9 +13473,19 @@ export const pagesFr: PageMessages = {
     'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'attached.noKey':
     'Votre administrateur doit d’abord configurer la clé qui chiffre les fichiers. D’ici là, rien ne peut être ajouté ici.',
+  'documents.onSite': 'Qui peut l’ouvrir sur le chantier',
+  'documents.onSiteOf': 'Qui peut ouvrir {name} sur le chantier',
+  'documents.access.office': 'Seulement le bureau',
+  'documents.access.supervisors': 'Les chefs de ce chantier',
+  'documents.access.crew': 'Les chefs et l’équipe de ce chantier',
+  'documents.accessSaved': 'Enregistré. Le chantier le voit dès que la page s’ouvre à nouveau.',
+  'siteDocuments.title': 'Documents pour ce chantier',
+  'siteDocuments.hint':
+    'Du bureau. Une version plus récente est un autre document : regardez la date. Il faut du réseau pour en ouvrir un.',
+  'siteDocuments.added': 'ajouté le {date}',
   'documents.none': 'Pas encore de documents.',
   'documents.hint':
-    'Fiches techniques des produits, plans as-built, notices d’entretien et dossier d’intervention ultérieure du coordinateur de sécurité. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
+    'Fiches techniques des produits, plans as-built, notices d’entretien et dossier d’intervention ultérieure du coordinateur de sécurité. Seuls les administrateurs les voient, sauf si vous en ouvrez un au chantier ou le partagez avec un client. Vérifiez d’abord les prix et les noms dans un document que vous ouvrez.',
   'documents.kind': 'De quoi il s’agit',
   'documents.kind.product': 'Document de produit',
   'documents.kind.as-built': 'Document as-built',

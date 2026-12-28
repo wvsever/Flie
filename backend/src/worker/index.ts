@@ -4677,6 +4677,31 @@ const ATTACHED_FILE_HANDLERS = {
     async (c) => projectDocuments.removeDocument(await attachedDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'projectDocument.access': (c) =>
+    withJson(c, async (body) =>
+      respond(
+        c,
+        await projectDocuments.setDocumentAccess(await attachedDeps(c), c.actor, id(c), body),
+        (value) => value,
+      ),
+    ),
+  'worksite.documents.list': siteRead(
+    async (c) => projectDocuments.listSiteDocuments(await attachedDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'me.siteDocuments.list': siteRead(
+    async (c) => projectDocuments.listMySiteDocuments(await attachedDeps(c), c.actor),
+    (value) => value,
+  ),
+  'worksite.document.get': async (c) => {
+    const result = await projectDocuments.openSiteDocument(
+      await attachedDeps(c),
+      c.actor,
+      id(c),
+      c.params['documentId'] ?? '',
+    );
+    return result.ok ? documentResponse(c, result.value) : respond(c, result, () => null);
+  },
   'projectDocument.file.put': async (c) => {
     if (demoRestricted(c.demo)) return demoDisabled(c);
     if (c.env.FILES === undefined) return noPhotoStorage(c);
