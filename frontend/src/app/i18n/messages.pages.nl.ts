@@ -7592,6 +7592,14 @@ export const pagesNl: PageMessages = {
   'supplierInvoices.saved': '{number} bewaard.',
   'supplierInvoices.alreadyRecorded':
     'Dit document is al vastgelegd: zelfde leverancier, nummer en datum.',
+  'listSearch.label': 'Zoek in deze lijst',
+  'listSearch.found': '{shown} van {total} gevonden.',
+  'invoices.searchHint': 'Op nummer, klant, project of bedrag.',
+  'invoices.truncated':
+    'Hier staan hoogstens 1.000 documenten: eerst de ontwerpen, dan de nieuwste. De registers bevatten elk uitgereikt stuk.',
+  'supplierInvoices.searchHint':
+    'Op leverancier, ondernemingsnummer, documentnummer, project of bedrag.',
+  'quotes.searchHint': 'Op project, titel, staat van de versie of bedrag.',
   'supplierInvoices.listTitle': 'Vastgelegd',
   'supplierInvoices.none': 'Nog niets vastgelegd.',
   'supplierInvoices.truncated': 'Alleen de 1.000 recentste worden getoond.',

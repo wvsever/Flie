@@ -7662,6 +7662,14 @@ export const pagesFr: PageMessages = {
   'supplierInvoices.saved': '{number} enregistrée.',
   'supplierInvoices.alreadyRecorded':
     'Ce document est déjà enregistré : mêmes fournisseur, numéro et date.',
+  'listSearch.label': 'Rechercher dans cette liste',
+  'listSearch.found': '{shown} sur {total} correspondent.',
+  'invoices.searchHint': 'Par numéro, client, projet ou montant.',
+  'invoices.truncated':
+    'Au maximum 1.000 documents figurent ici : les brouillons, puis les plus récents. Les registres contiennent chaque document émis.',
+  'supplierInvoices.searchHint':
+    'Par fournisseur, numéro d’entreprise, numéro de document, projet ou montant.',
+  'quotes.searchHint': 'Par projet, titre, état de la version ou montant.',
   'supplierInvoices.listTitle': 'Enregistrées',
   'supplierInvoices.none': 'Rien d’enregistré pour l’instant.',
   'supplierInvoices.truncated': 'Seules les 1 000 plus récentes sont affichées.',

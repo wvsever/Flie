@@ -12,8 +12,10 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { holdFocus } from '../shared/focus';
+import { ListSearch } from '../shared/list-search';
 import { InvoicePrefills } from '../shared/payment-prefill';
 import { amountText, parseAmountCents } from '../shared/quotations';
+import { matchesSearch } from '../shared/site-search';
 import { formatCompanyNumber } from './chain';
 import { ClaimWarning } from './claim-warning';
 import { EInvoiceInbox, type OpenedDocument } from './e-invoice-inbox';
@@ -59,7 +61,7 @@ interface SupplierInvoiceListing {
  */
 @Component({
   selector: 'flie-supplier-invoices',
-  imports: [ClaimWarning, EInvoiceInbox, RouterLink],
+  imports: [ClaimWarning, EInvoiceInbox, ListSearch, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -231,8 +233,16 @@ interface SupplierInvoiceListing {
           @if (listing.truncated) {
             <p class="notice" role="note">{{ i18n.t('supplierInvoices.truncated') }}</p>
           }
+          <flie-list-search
+            fieldId="supplier-invoices-search"
+            [hint]="i18n.t('supplierInvoices.searchHint')"
+            [shown]="shown().length"
+            [total]="listing.invoices.length"
+            [query]="query()"
+            (queryChange)="query.set($event)"
+          />
           <ul class="rows">
-            @for (invoice of listing.invoices; track invoice.id) {
+            @for (invoice of shown(); track invoice.id) {
               <li class="row" [attr.data-invoice]="invoice.number">
                 <div class="row-main">
                   <span class="row-title"
@@ -324,7 +334,9 @@ interface SupplierInvoiceListing {
                 </div>
               </li>
             } @empty {
-              <li class="muted">{{ i18n.t('supplierInvoices.none') }}</li>
+              @if (listing.invoices.length === 0) {
+                <li class="muted">{{ i18n.t('supplierInvoices.none') }}</li>
+              }
             }
           </ul>
         </section>
@@ -381,6 +393,28 @@ export class SupplierInvoicesPage implements OnInit {
         (company) => company.companyNumber,
       ),
     );
+  });
+
+  protected readonly query = signal('');
+  protected readonly shown = computed(() => {
+    const labels = new Map(
+      (this.counterparties()?.projects ?? []).map((project) => [project.id, project.label]),
+    );
+    return (this.listing()?.invoices ?? []).filter((invoice) => {
+      const amounts = [invoice.netCents, invoice.netCents + invoice.vatCents];
+      return matchesSearch(this.query(), [
+        invoice.supplierName,
+        this.i18n.t(this.kindKey(invoice.kind)),
+        invoice.number,
+        invoice.companyNumber,
+        formatCompanyNumber(invoice.companyNumber),
+        invoice.projectId === null
+          ? this.i18n.t('supplierInvoices.noProject')
+          : labels.get(invoice.projectId),
+        ...amounts.map(amountText),
+        ...amounts.map((cents) => this.euro(cents)),
+      ]);
+    });
   });
 
   protected readonly typedNumber = computed(() => readCompanyNumber(this.texts().companyNumber));
@@ -486,6 +520,8 @@ export class SupplierInvoicesPage implements OnInit {
       this.kind.set('invoice');
       this.texts.set(NO_TEXTS);
       this.projectId.set('');
+      // What was just saved must be in sight.
+      this.query.set('');
       return this.i18n.t('supplierInvoices.saved', { number: body.number });
     });
   }

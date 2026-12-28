@@ -35,3 +35,17 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 ## Amendment, 24 December 2026
 
 Where a provider is configured, a document can also be opened from its inbox ([ADR 0185](0185-invoices-waiting-at-the-peppol-provider.md)). It then passes through the server, which stores no copy. A file opened on the device is still never sent.
+
+## Amendment: searching the lists (28 December 2026)
+
+Status: accepted by the agent on 28 December 2026, within [BC38](../belgian-construction/bc38.md), [BC10](../belgian-construction/bc10.md) and [BC69](../belgian-construction/bc69.md). No migration, no new request and no new personal data.
+
+- **Why.** These lists hold up to 1,000 documents (quotations up to 2,000) and could only be scrolled. An office holding a bank statement or a supplier's reminder looks for one number or amount.
+- **What.** A search field above the lists of supplier invoices, invoices and quotations. Every typed word must appear in the row, whatever the capitals and accents. Supplier invoices match on supplier, company number, document number, project and the amounts without and with VAT; invoices on number, customer, project and the amount with VAT; quotations on project, title, version state and accepted amount.
+- **In the page only.** The page filters what it already holds. Nothing typed is sent, logged or remembered.
+- **What it does not find.** Documents beyond the list's limit. Supplier invoices said so already; the invoices page now says it too and points to the registers. A project's budget on the quotations page stays that of all its quotations.
+- **After recording.** Saving a supplier invoice clears the search, so that the new document is in sight.
+
+**Rejected:** searching on the server, which would need another query and would put names and amounts in a request address, for lists a page already holds.
+
+Evidence: [EV-8db11623-5703-4f36-8f1e-7ef6dc9d724c](../evidence/ev-8db11623-5703-4f36-8f1e-7ef6dc9d724c.md).
