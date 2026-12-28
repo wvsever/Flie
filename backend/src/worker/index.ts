@@ -256,7 +256,9 @@ import {
 import { D1FirstAidCardStore } from './adapters/d1-first-aid-card-store';
 import { D1PremiumSheetStore } from './adapters/d1-premium-sheet-store';
 import * as quotations from '../application/quotations';
+import * as quotedWork from '../application/quoted-work';
 import { D1QuotationStore } from './adapters/d1-quotation-store';
+import { D1QuotedWorkStore } from './adapters/d1-quoted-work-store';
 import * as taxCodes from '../application/tax-codes';
 import { D1TaxCodeStore } from './adapters/d1-tax-code-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
@@ -4065,6 +4067,15 @@ const INSPECTION_VISIT_HANDLERS = {
   ),
   'worksite.inspectionRepairs': siteRead(
     async (c) => inspectionVisits.listSiteRepairs(await inspectionVisitDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.quotedWork': siteRead(
+    (c) =>
+      quotedWork.siteQuotedWork(
+        { ...c.sites, quotedWork: new D1QuotedWorkStore(c.env.DB) },
+        c.actor,
+        id(c),
+      ),
     (value) => value,
   ),
   'inspectionVisitRepair.finish': siteRead(

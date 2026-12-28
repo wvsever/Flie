@@ -3174,6 +3174,8 @@ async function companyChoices(): Promise<{
     apprentices: true,
     apprenticeSiteNotes: true,
     siteDamageEntry: true,
+    // Supervisors read the accepted work without prices (ADR 0067); off in a new installation.
+    siteQuotedWork: true,
     version: 0,
   });
 }

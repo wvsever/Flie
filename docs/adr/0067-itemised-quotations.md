@@ -88,3 +88,16 @@ Accepted by the agent. After talking to a customer, or to bring an older quotati
 - No migration and no server change.
 
 Evidence: [EV-8fd54632-e872-4424-a1cd-5a55cd41f78c](../evidence/ev-8fd54632-e872-4424-a1cd-5a55cd41f78c.md).
+
+## Amendment: the accepted work on the site, without prices (28 December 2026)
+
+Accepted by the agent on 28 December 2026. A supervisor could not see what the customer had accepted and had to ask the office what was sold and how much of it. This is the separate route named under *Who* above.
+
+- **A company choice, off by default** (`siteQuotedWork`, [ADR 0045](0045-company-choices.md)). While it is off the route answers an empty list, administrators included.
+- **What is shown.** `GET /worksites/{id}/quoted-work` answers, for each quotation of the site's project, the newest accepted version: its title and number, the day it was accepted, and per line the kind, the description, the quantity and whether it is a prevention measure ([ADR 0120](0120-quotation-safety-plan.md)). A draft, a sent or a refused version is not mentioned.
+- **What is not.** No price, cost, tax code, margin or total: the database query does not read them. An amount the office typed in a description or a title does show; the choice says so.
+- **Who.** Administrators, and the site's supervisors of today. Workers get `403`, and a supervisor of another site `404`. `quotations:manage` stays with administrators, so every quotation route stays closed to supervisors.
+- **For the whole project.** A line belongs to no site, so a project with several sites shows the same list on each, and the card says so. It also says to ask the office before doing anything more or different: only a new version makes extra work billable.
+- **Nothing is stored** and no migration is needed. The list is not kept on the phone.
+
+Evidence: [EV-93166b48-46d5-4035-87c6-c604fa664f66](../evidence/ev-93166b48-46d5-4035-87c6-c604fa664f66.md).

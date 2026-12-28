@@ -170,6 +170,7 @@ const ROW_FLAGS = [
   'apprenticeSiteNotes',
   'siteAccidentEntry',
   'siteDamageEntry',
+  'siteQuotedWork',
   'recoveryYearJuly',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
@@ -245,6 +246,7 @@ const ROW_CARDS = [
   'apprenticeSiteNotes',
   'siteAccidentEntry',
   'siteDamageEntry',
+  'siteQuotedWork',
   'recoveryYear',
   'quotationValidDays',
 ] as const satisfies readonly ChoiceCard[];

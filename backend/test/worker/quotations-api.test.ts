@@ -142,6 +142,85 @@ async function accepted(lines: unknown[]) {
   return { id, revisionId };
 }
 
+describe('the accepted work on the site (ADR 0067 amendment)', () => {
+  const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+  const work = (cookie?: string, site = HARBOUR): Promise<Response> =>
+    call(`/api/v1/worksites/${site}/quoted-work`, cookie === undefined ? {} : { cookie });
+  const choose = async (siteQuotedWork: boolean): Promise<void> => {
+    const choices = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...choices, siteQuotedWork },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+  };
+
+  it('shows the site’s supervisor what was accepted, without any amount, once chosen', async () => {
+    const { id, revisionId } = await accepted([lineBody()]);
+    expect(await json(await work(supervisor))).toEqual({ quotations: [] });
+    await choose(true);
+    const answer = await work(supervisor);
+    expect(answer.status).toBe(200);
+    const [first] = (await json<{ quotations: Record<string, unknown>[] }>(answer)).quotations;
+    // Exactly these fields: a price, a cost, a tax or an id would be one more.
+    expect(first).toEqual({
+      title: 'Kitchen renovation (synthetic)',
+      version: 1,
+      acceptedAt: expect.any(String) as string,
+      lines: [
+        {
+          kind: 'labour',
+          description: 'Tiler, per hour',
+          quantityThousandths: 2333,
+          unit: 'hour',
+          prevention: false,
+        },
+      ],
+    });
+
+    // An amendment counts only once the customer accepts it, and then replaces the first version.
+    const second = crypto.randomUUID();
+    const made = await call(`/api/v1/quotations/${id}/revisions`, {
+      method: 'POST',
+      cookie: admin,
+      body: { id: second, basedOnId: revisionId },
+    });
+    expect(made.status, await made.clone().text()).toBe(201);
+    const changed = await save(second, 1, [lineBody({ quantityThousandths: 5000 })]);
+    expect(changed.status, await changed.clone().text()).toBe(200);
+    const versions = async (): Promise<unknown[]> =>
+      (
+        await json<{ quotations: { version: number; lines: Line[] }[] }>(await work(admin))
+      ).quotations.map(({ version, lines }) => [version, lines[0]?.quantityThousandths]);
+    expect(await versions()).toEqual([[1, 2333]]);
+    expect((await move(second, 2, 'in-review')).status).toBe(200);
+    expect(await versions()).toEqual([[1, 2333]]);
+    expect((await move(second, 3, 'accepted')).status).toBe(200);
+    expect(await versions()).toEqual([[2, 5000]]);
+
+    await choose(false);
+    expect(await json(await work(admin))).toEqual({ quotations: [] });
+  });
+
+  it('answers nobody else, and leaves the quotation routes closed to a supervisor', async () => {
+    const { id } = await accepted([lineBody()]);
+    await choose(true);
+    expect((await work()).status).toBe(401);
+    expect((await work(employee)).status).toBe(403);
+    expect((await work(supervisor, UNKNOWN)).status).toBe(404);
+    await env.DB.prepare(
+      "DELETE FROM assignments WHERE worksite_id = ? AND site_role = 'supervisor'",
+    )
+      .bind(YARD)
+      .run();
+    expect((await work(supervisor, YARD)).status).toBe(404);
+    expect((await work(admin, YARD)).status).toBe(200);
+    expect((await call(`/api/v1/quotations/${id}`, { cookie: supervisor })).status).toBe(403);
+  });
+});
+
 describe('quotations', () => {
   it('saves a draft and recomputes each line and the totals on the server', async () => {
     const { id, revisionId, response } = await start();
