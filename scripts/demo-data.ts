@@ -1738,7 +1738,19 @@ async function payRecords(): Promise<void> {
 async function privacyPapers(): Promise<void> {
   const { settings } = await api<{ settings: unknown }>('admin', 'GET', '/privacy-papers');
   await api('admin', 'PUT', '/privacy-papers', {
-    answers: { contact: 'privacy@example.invalid' },
+    answers: {
+      contact: 'privacy@example.invalid',
+      recipients: [
+        {
+          name: 'Loonkantoor Voorbeeld',
+          purpose: 'loonberekening',
+          about: 'workers',
+          role: 'processor',
+          agreementOn: null,
+        },
+        { name: 'Boekhouder Voorbeeld', purpose: 'boekhouding', about: 'customers' },
+      ],
+    },
     draftOf: settings,
     version: 0,
   });

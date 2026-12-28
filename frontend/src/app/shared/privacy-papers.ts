@@ -16,6 +16,16 @@ import {
   type PrivacySettings,
 } from '../pages/privacy-papers-data';
 
+/** Who else gets personal data, outside Flie, as the company lists them. */
+export interface PrivacyRecipient {
+  readonly name: string;
+  readonly purpose: string;
+  readonly about: 'workers' | 'customers' | 'both';
+  /** On the company's behalf, or for reasons of its own; null while the company does not know. */
+  readonly role: 'processor' | 'own' | null;
+  readonly agreementOn: string | null;
+}
+
 export interface PrivacyAnswers {
   readonly contact: string;
   readonly officer: string;
@@ -23,6 +33,8 @@ export interface PrivacyAnswers {
   readonly duty: string;
   readonly customerDuty: string;
   readonly measures: string;
+  /** Absent from an older server. */
+  readonly recipients?: readonly PrivacyRecipient[];
   readonly bases: Readonly<Partial<Record<KindId, string>>>;
 }
 
@@ -113,6 +125,39 @@ function kept(id: KindId, settings: PrivacySettings, language: PaperLanguage): s
   ].join('; ');
 }
 
+/** The company's own recipients on a paper; the processing record names all, with their role. */
+function ownRecipients(
+  id: PaperId,
+  recipients: readonly PrivacyRecipient[],
+  language: PaperLanguage,
+): Part[] {
+  const text = PAPER_TEXT[language];
+  const shown = recipients.filter(
+    ({ about }) =>
+      id === 'record' || about === 'both' || about === (id === 'customers' ? id : 'workers'),
+  );
+  if (shown.length === 0) return [{ text: text.todo.recipients, todo: true }];
+  return shown.flatMap(({ name, purpose, role, agreementOn }): Part[] => {
+    const line = `${name}: ${purpose}`;
+    if (id !== 'record') return [{ text: line }];
+    if (role !== 'processor')
+      return [
+        { text: role === null ? line : `${line} (${text.ownPurposes})` },
+        ...(role === null ? [{ text: text.roleTodo(name), todo: true }] : []),
+      ];
+    if (agreementOn === null)
+      return [
+        { text: `${line} (${text.processor})` },
+        { text: text.agreementTodo(name), todo: true },
+      ];
+    const day = new Intl.DateTimeFormat(`${language}-BE`, {
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    }).format(new Date(`${agreementOn}T00:00:00Z`));
+    return [{ text: `${line} (${text.processor}, ${text.agreement(day)})` }];
+  });
+}
+
 export function writePaper(
   id: PaperId,
   language: PaperLanguage,
@@ -195,7 +240,7 @@ export function writePaper(
           ),
         },
         { text: id === 'customers' ? text.customerRecipientsNote : text.recipientsNote },
-        { text: text.todo.recipients, todo: true },
+        ...ownRecipients(id, answers.recipients ?? [], language),
       ]),
       lines(text.transfers, [blank(answers.transfers, 'transfers')]),
       ...(id === 'record'

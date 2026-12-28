@@ -7497,6 +7497,29 @@ export const pagesFr: PageMessages = {
   'privacyPapers.customerDuty':
     'Si les clients doivent donner leurs données, et ce qui se passe sinon',
   'privacyPapers.measures': 'Vos propres mesures de sécurité',
+  'privacyPapers.recipients': 'Qui d’autre reçoit les données',
+  'privacyPapers.recipientsHint':
+    'Par exemple votre secrétariat social, votre comptable ou la personne qui gère vos ordinateurs. Ils figurent dans les documents sur les personnes dont ils reçoivent les données.',
+  'privacyPapers.recipient': 'Destinataire {number}',
+  'privacyPapers.recipientName': 'Nom',
+  'privacyPapers.recipientPurpose': 'À quelle fin',
+  'privacyPapers.recipientAbout': 'Données de qui',
+  'privacyPapers.about.workers': 'Travailleurs',
+  'privacyPapers.about.customers': 'Clients',
+  'privacyPapers.about.both': 'Travailleurs et clients',
+  'privacyPapers.recipientRole': 'Comment il utilise les données',
+  'privacyPapers.role.unknown': 'Pas encore connu',
+  'privacyPapers.role.processor':
+    'Seulement pour le compte de votre entreprise (un sous-traitant au sens du RGPD)',
+  'privacyPapers.role.own': 'Pour ses propres finalités',
+  'privacyPapers.agreementOn': 'Date du contrat sur les données',
+  'privacyPapers.agreementHint':
+    'Un sous-traitant au sens du RGPD demande un contrat écrit sur les données (RGPD, art. 28, § 3 et 9). Laissez vide si vous n’en avez pas encore.',
+  'privacyPapers.remove': 'Supprimer',
+  'privacyPapers.removeRecipient': 'Supprimer le destinataire {number}',
+  'privacyPapers.addRecipient': 'Ajouter un destinataire',
+  'privacyPapers.recipientIncomplete':
+    'Donnez à chaque destinataire un nom et la raison pour laquelle il reçoit les données, ou supprimez-le. Rien n’a été enregistré.',
   'privacyPapers.bases': 'Base juridique par type de données',
   'privacyPapers.basesHint': 'Demandez à votre conseiller. Flie n’en propose aucune.',
   'privacyPapers.save': 'Enregistrer les réponses',
@@ -7524,7 +7547,7 @@ export const pagesFr: PageMessages = {
     'Un paramètre a changé pendant que cette page était ouverte. Enregistrez vos réponses, rechargez la page et vérifiez le projet.',
   'privacyPapers.periods': 'Durées de conservation',
   'privacyPapers.source':
-    'Suit les art. 13, 14 et 30 du RGPD. Les documents ne couvrent que ce que Flie conserve, pas vos autres fichiers ou outils. Flie ne dit pas si votre entreprise est en règle. Non validé par un spécialiste.',
+    'Suit les art. 13, 14, 28 et 30 du RGPD. Les documents ne couvrent que ce que Flie conserve, pas vos autres fichiers ou outils. Flie ne dit pas si votre entreprise est en règle. Non validé par un spécialiste.',
   'privacyLog.title': 'Demandes et incidents liés aux données',
   'privacyLog.intro':
     'Notez qui a posé une question sur ses données et ce qui s’est mal passé avec des données. Flie montre le dernier jour pour répondre et le moment des 72 heures. Il n’informe personne.',

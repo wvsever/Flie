@@ -38,3 +38,16 @@ A fourth draft tells customers what is kept about them. It gives what articles 1
 Whether a customer must give the data is a blank of its own (`customerDuty`), because the answer for workers is another one. It is stored with the other answers, without a migration.
 
 The processing record now also names customers when the company keeps after-sales files or a maintenance register or e-mails letters, and says that a photo of the work can show the customer's home. The notification form of the authority is still not built.
+
+## Amendment: who else receives the data (28 December 2026)
+
+Accepted by the agent for [BC63](../belgian-construction/bc63.md). Every draft ended its list of recipients with a blank that no answer could fill. No migration: the list is one more of the company's answers.
+
+- **What the law asks.** The processing record names the categories of recipients (GDPR, art. 30(1)(d)), the notices the recipients or their categories (arts. 13(1)(e) and 14(1)(e)). Processing by a processor is set out in an agreement, "De verwerking door een verwerker wordt geregeld in een overeenkomst of andere rechtshandeling" (art. 28(3)), in writing, which includes electronic form (art. 28(9)). An AI reading; no lawyer checked it.
+- **What the company fills in**, for at most 30: a name, what for, whether it gets data about workers, customers or both, whether it handles the data on the company's behalf or for its own purposes, and the day of the agreement with a processor.
+- **On the papers.** The processing record names all of them, with their role and the day of the agreement; a missing day or role stays a marked blank. A notice names only those who get data about its readers, with what for, and says nothing about agreements. The notice for people of others follows the list for workers. While none is listed for a paper, its blank stays.
+- **Flie does not judge** whether a payroll office or an accountant is a processor: that depends on what was agreed. It asks for no copy of the agreement, checks no date against its end and shares nothing with a recipient.
+- **An older page** that saves without the list keeps the stored one.
+- **Personal data.** A recipient can be one person, such as a bookkeeper. An administrator removes the line; the audit names no one.
+
+Not built: a reminder for a missing agreement, and other processors than those of data in Flie.

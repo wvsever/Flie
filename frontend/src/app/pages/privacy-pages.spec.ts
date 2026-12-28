@@ -92,6 +92,48 @@ describe('PrivacyPapersPage (BC63)', () => {
     expect(paper?.textContent).toContain('Our basis');
   });
 
+  it('adds a recipient, and saves none that is half filled in', async () => {
+    open(PrivacyPapersPage);
+    http.expectOne(PAPERS).flush({ settings, answers, draft: null, version: 0 });
+    await settle(fixture);
+    press('Add a recipient');
+    fixture.detectChanges();
+    set('#recipient-name-0', 'Payroll (demo)', 'input');
+    press('Save answers');
+    await settle(fixture);
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain('Nothing was saved.');
+
+    set('#recipient-purpose-0', 'Wages', 'input');
+    set('#recipient-role-0', 'processor');
+    set('#recipient-agreement-0', '2026-01-12');
+    expect(root.querySelector('[data-testid="privacy-paper"]')?.textContent).toContain(
+      'Payroll (demo): Wages (processor on our behalf, agreement of 12 January 2026)',
+    );
+    // Another role has no agreement.
+    set('#recipient-role-0', 'own');
+    expect(root.querySelector('#recipient-agreement-0')).toBeNull();
+    press('Save answers');
+    const sent = http.expectOne((r) => r.method === 'PUT' && r.url === PAPERS);
+    const recipient = {
+      name: 'Payroll (demo)',
+      purpose: 'Wages',
+      about: 'workers',
+      role: 'own',
+      agreementOn: null,
+    };
+    expect(sent.request.body).toMatchObject({ answers: { recipients: [recipient] } });
+    sent.flush({
+      settings,
+      answers: { ...answers, recipients: [recipient] },
+      draft: null,
+      version: 1,
+    });
+    await settle(fixture);
+    press('Remove');
+    fixture.detectChanges();
+    expect(root.querySelector('#recipient-name-0')).toBeNull();
+  });
+
   it('keeps what was typed when someone else saved first', async () => {
     open(PrivacyPapersPage);
     http.expectOne(PAPERS).flush({ settings, answers, draft: null, version: 0 });

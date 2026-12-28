@@ -12,13 +12,15 @@ import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { holdFocus } from '../shared/focus';
+import { afterPaint, holdFocus } from '../shared/focus';
+import { localToday } from '../shared/today';
 import {
   changesSince,
   kindsKept,
   paperHtml,
   writePaper,
   type PrivacyAnswers,
+  type PrivacyRecipient,
   type SettingChange,
 } from '../shared/privacy-papers';
 import {
@@ -43,6 +45,17 @@ interface PapersView {
 }
 
 const FIELDS = ['contact', 'officer', 'transfers', 'duty', 'customerDuty', 'measures'] as const;
+const ABOUT = ['workers', 'customers', 'both'] as const;
+const ROLES = ['processor', 'own'] as const;
+const NEW_RECIPIENT: PrivacyRecipient = {
+  name: '',
+  purpose: '',
+  about: 'workers',
+  role: null,
+  agreementOn: null,
+};
+/** As many as the server keeps. */
+const RECIPIENTS_MAX = 30;
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'stale-version': 'privacyPapers.stale',
   'settings-changed': 'privacyPapers.settingsChanged',
@@ -66,6 +79,18 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow-wrap: anywhere;
+    }
+    .recipient {
+      display: grid;
+      gap: 0.75rem;
+      min-width: 0;
+      margin: 0;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .recipient .btn {
+      justify-self: start;
     }
     .privacy-paper mark {
       color: #000;
@@ -144,6 +169,101 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   (input)="answer(field, $any($event.target).value)"
                 ></textarea>
               </div>
+            }
+            <h3>{{ i18n.t('privacyPapers.recipients') }}</h3>
+            <p class="muted">{{ i18n.t('privacyPapers.recipientsHint') }}</p>
+            @for (one of recipients(); track $index; let n = $index) {
+              <fieldset class="recipient">
+                <legend>{{ i18n.t('privacyPapers.recipient', { number: n + 1 }) }}</legend>
+                <div class="field">
+                  <label class="field-label" [attr.for]="'recipient-name-' + n">{{
+                    i18n.t('privacyPapers.recipientName')
+                  }}</label>
+                  <input
+                    [id]="'recipient-name-' + n"
+                    type="text"
+                    maxlength="200"
+                    [value]="one.name"
+                    (input)="change(n, { name: $any($event.target).value })"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" [attr.for]="'recipient-purpose-' + n">{{
+                    i18n.t('privacyPapers.recipientPurpose')
+                  }}</label>
+                  <input
+                    [id]="'recipient-purpose-' + n"
+                    type="text"
+                    maxlength="200"
+                    [value]="one.purpose"
+                    (input)="change(n, { purpose: $any($event.target).value })"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" [attr.for]="'recipient-about-' + n">{{
+                    i18n.t('privacyPapers.recipientAbout')
+                  }}</label>
+                  <select
+                    [id]="'recipient-about-' + n"
+                    (change)="change(n, { about: $any($event.target).value })"
+                  >
+                    @for (option of abouts; track option) {
+                      <option [value]="option" [selected]="option === one.about">
+                        {{ i18n.t(aboutKey(option)) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" [attr.for]="'recipient-role-' + n">{{
+                    i18n.t('privacyPapers.recipientRole')
+                  }}</label>
+                  <select
+                    [id]="'recipient-role-' + n"
+                    (change)="setRole(n, $any($event.target).value)"
+                  >
+                    <option value="" [selected]="one.role === null">
+                      {{ i18n.t('privacyPapers.role.unknown') }}
+                    </option>
+                    @for (option of roles; track option) {
+                      <option [value]="option" [selected]="option === one.role">
+                        {{ i18n.t(roleKey(option)) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                @if (one.role === 'processor') {
+                  <div class="field">
+                    <label class="field-label" [attr.for]="'recipient-agreement-' + n">{{
+                      i18n.t('privacyPapers.agreementOn')
+                    }}</label>
+                    <input
+                      [id]="'recipient-agreement-' + n"
+                      type="date"
+                      [max]="today()"
+                      [attr.aria-describedby]="'recipient-agreement-hint-' + n"
+                      [value]="one.agreementOn ?? ''"
+                      (change)="change(n, { agreementOn: $any($event.target).value || null })"
+                    />
+                    <p [id]="'recipient-agreement-hint-' + n" class="small muted">
+                      {{ i18n.t('privacyPapers.agreementHint') }}
+                    </p>
+                  </div>
+                }
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [attr.aria-label]="i18n.t('privacyPapers.removeRecipient', { number: n + 1 })"
+                  (click)="remove(n)"
+                >
+                  {{ i18n.t('privacyPapers.remove') }}
+                </button>
+              </fieldset>
+            }
+            @if (recipients().length < most) {
+              <button id="recipient-add" type="button" class="btn btn-secondary" (click)="add()">
+                {{ i18n.t('privacyPapers.addRecipient') }}
+              </button>
             }
             <h3>{{ i18n.t('privacyPapers.bases') }}</h3>
             <p class="muted">{{ i18n.t('privacyPapers.basesHint') }}</p>
@@ -267,6 +387,10 @@ export class PrivacyPapersPage implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   protected readonly fields = FIELDS;
+  protected readonly abouts = ABOUT;
+  protected readonly roles = ROLES;
+  protected readonly most = RECIPIENTS_MAX;
+  protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly papers = PAPER_IDS;
   protected readonly languages = PAPER_LANGUAGES;
   protected readonly view = signal<PapersView | null>(null);
@@ -277,8 +401,10 @@ export class PrivacyPapersPage implements OnInit {
     duty: '',
     customerDuty: '',
     measures: '',
+    recipients: [],
     bases: {},
   });
+  protected readonly recipients = computed(() => this.answers().recipients ?? []);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly busy = signal(false);
   protected readonly paperId = signal<PaperId>('record');
@@ -357,10 +483,52 @@ export class PrivacyPapersPage implements OnInit {
     this.answers.update((answers) => ({ ...answers, bases: { ...answers.bases, [kind]: value } }));
   }
 
+  protected aboutKey(about: (typeof ABOUT)[number]): MessageKey {
+    return `privacyPapers.about.${about}`;
+  }
+
+  protected roleKey(role: (typeof ROLES)[number]): MessageKey {
+    return `privacyPapers.role.${role}`;
+  }
+
+  protected change(index: number, part: Partial<PrivacyRecipient>): void {
+    this.setRecipients(
+      this.recipients().map((one, at) => (at === index ? { ...one, ...part } : one)),
+    );
+  }
+
+  /** Only a processor has an agreement, so another role drops the day. */
+  protected setRole(index: number, value: string): void {
+    const role = ROLES.find((one) => one === value) ?? null;
+    this.change(index, role === 'processor' ? { role } : { role, agreementOn: null });
+  }
+
+  protected add(): void {
+    const index = this.recipients().length;
+    this.setRecipients([...this.recipients(), NEW_RECIPIENT]);
+    afterPaint(() => document.getElementById(`recipient-name-${String(index)}`)?.focus());
+  }
+
+  protected remove(index: number): void {
+    this.setRecipients(this.recipients().filter((_, at) => at !== index));
+    afterPaint(() => document.getElementById('recipient-add')?.focus());
+  }
+
+  private setRecipients(recipients: readonly PrivacyRecipient[]): void {
+    this.answers.update((answers) => ({ ...answers, recipients }));
+  }
+
   /** Saves the answers; `keep` also remembers today's settings as those of the company's draft. */
   protected async save(keep: boolean): Promise<void> {
     const view = this.view();
     if (view === null) return;
+    if (
+      this.recipients().some(({ name, purpose }) => name.trim() === '' || purpose.trim() === '')
+    ) {
+      this.notice.set({ text: this.i18n.t('privacyPapers.recipientIncomplete'), error: true });
+      afterPaint(() => document.getElementById('papers-notice')?.focus());
+      return;
+    }
     const restore = holdFocus(() => document.getElementById('papers-notice'));
     this.busy.set(true);
     try {

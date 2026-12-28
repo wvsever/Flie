@@ -3,6 +3,7 @@
  * which settings and kinds of records they are made from, and keeps what the company filled in.
  */
 import type { CompanyChoiceValues } from './company-choices';
+import { isLocalDate, type LocalDate } from './dates';
 
 /** The kinds of records the drafts list, each with a legal basis only the company can give. */
 export const PRIVACY_KINDS = [
@@ -183,6 +184,23 @@ export type SettingValue = boolean | number | string | null;
  */
 export type PrivacySettings = Readonly<Record<string, SettingValue>>;
 
+/**
+ * Who else gets personal data, outside Flie: a payroll office, an accountant (arts. 13(1)(e),
+ * 14(1)(e) and 30(1)(d)). The company says whether one handles the data on its behalf (a
+ * processor, which needs an agreement, art. 28(3)) or for reasons of its own; null while it does
+ * not know. Flie does not judge which it is.
+ */
+export interface PrivacyRecipient {
+  readonly name: string;
+  readonly purpose: string;
+  readonly about: 'workers' | 'customers' | 'both';
+  readonly role: 'processor' | 'own' | null;
+  /** The day of the agreement with a processor; null while none is recorded. */
+  readonly agreementOn: LocalDate | null;
+}
+export const RECIPIENT_MAX = 200;
+export const RECIPIENTS_MAX = 30;
+
 /** The blanks Flie cannot fill. */
 export interface PrivacyAnswers {
   readonly contact: string;
@@ -193,6 +211,7 @@ export interface PrivacyAnswers {
   /** The same for customers, whose reasons to give data are others. */
   readonly customerDuty: string;
   readonly measures: string;
+  readonly recipients: readonly PrivacyRecipient[];
   /** Per kind of record; a kind left out is still to complete. */
   readonly bases: Readonly<Partial<Record<PrivacyKind, string>>>;
 }
@@ -204,6 +223,7 @@ export const EMPTY_ANSWERS: PrivacyAnswers = {
   duty: '',
   customerDuty: '',
   measures: '',
+  recipients: [],
   bases: {},
 };
 const ANSWER_FIELDS = [
@@ -222,9 +242,24 @@ const record = (value: unknown): Readonly<Record<string, unknown>> =>
     ? (value as Readonly<Record<string, unknown>>)
     : {};
 
-/** The company's answers from an untrusted body, trimmed, or the first field that is wrong. */
+function readRecipient(input: unknown): PrivacyRecipient | null {
+  const { name, purpose, about, role = null, agreementOn = null } = record(input);
+  const text = (value: unknown): value is string =>
+    typeof value === 'string' && value.trim() !== '' && value.trim().length <= RECIPIENT_MAX;
+  if (!text(name) || !text(purpose)) return null;
+  if (about !== 'workers' && about !== 'customers' && about !== 'both') return null;
+  if (role !== null && role !== 'processor' && role !== 'own') return null;
+  if (agreementOn !== null && (role !== 'processor' || !isLocalDate(agreementOn))) return null;
+  return { name: name.trim(), purpose: purpose.trim(), about, role, agreementOn };
+}
+
+/**
+ * The company's answers from an untrusted body, trimmed, or the first field that is wrong. A body
+ * without `recipients`, from a page opened before they existed, keeps the stored ones.
+ */
 export function readPrivacyAnswers(
   input: unknown,
+  stored: readonly PrivacyRecipient[] = [],
 ):
   | { readonly ok: true; readonly answers: PrivacyAnswers }
   | { readonly ok: false; readonly field: string } {
@@ -242,6 +277,15 @@ export function readPrivacyAnswers(
     if (typeof value !== 'string' || value.trim().length > ANSWER_MAX) return { ok: false, field };
     read[field] = value.trim();
   }
+  const listed = body['recipients'] ?? stored;
+  if (!Array.isArray(listed) || listed.length > RECIPIENTS_MAX)
+    return { ok: false, field: 'recipients' };
+  const recipients: PrivacyRecipient[] = [];
+  for (const one of listed as readonly unknown[]) {
+    const recipient = readRecipient(one);
+    if (recipient === null) return { ok: false, field: 'recipients' };
+    recipients.push(recipient);
+  }
   const bases: Partial<Record<PrivacyKind, string>> = {};
   for (const [key, value] of Object.entries(record(body['bases']))) {
     const kind = PRIVACY_KINDS.find((one) => one === key);
@@ -249,7 +293,7 @@ export function readPrivacyAnswers(
       return { ok: false, field: 'bases' };
     if (value.trim() !== '') bases[kind] = value.trim();
   }
-  return { ok: true, answers: { ...read, bases } };
+  return { ok: true, answers: { ...read, recipients, bases } };
 }
 
 /**

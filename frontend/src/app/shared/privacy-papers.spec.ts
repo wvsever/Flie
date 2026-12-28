@@ -54,6 +54,46 @@ describe('privacy papers', () => {
     });
   });
 
+  it('names who else gets the data, on the papers of the people it is about', () => {
+    const base = { about: 'workers', role: 'processor', agreementOn: '2026-01-12' } as const;
+    const answers: PrivacyAnswers = {
+      ...EMPTY,
+      recipients: [
+        { ...base, name: 'Payroll', purpose: 'wages' },
+        { ...base, name: 'IT desk', purpose: 'computers', about: 'both', agreementOn: null },
+        { name: 'Adviser', purpose: 'claims', about: 'customers', role: 'own', agreementOn: null },
+        { name: 'Archive', purpose: 'storage', about: 'customers', role: null, agreementOn: null },
+      ],
+    };
+    const settings = { ...SETTINGS, 'holds.customers': true };
+    const lines = (id: (typeof PAPER_IDS)[number], given = answers) =>
+      writePaper(id, 'en', 'Demo Builders', settings, given)
+        .blocks.flatMap((block) =>
+          block.type === 'lines' && block.heading === 'Who receives the data' ? block.lines : [],
+        )
+        .slice(2);
+    expect(lines('record')).toEqual([
+      { text: 'Payroll: wages (processor on our behalf, agreement of 12 January 2026)' },
+      { text: 'IT desk: computers (processor on our behalf)' },
+      { text: 'agreement with IT desk: day to complete', todo: true },
+      { text: 'Adviser: claims (for its own purposes)' },
+      { text: 'Archive: storage' },
+      { text: 'Archive, on our behalf or for its own purposes: to complete', todo: true },
+    ]);
+    // People read who gets their data, not what the company still has to arrange.
+    expect(lines('workers')).toEqual([{ text: 'Payroll: wages' }, { text: 'IT desk: computers' }]);
+    expect(lines('customers').map(({ text }) => text)).toEqual([
+      'IT desk: computers',
+      'Adviser: claims',
+      'Archive: storage',
+    ]);
+    const blank = [{ text: 'other recipients: to complete', todo: true }];
+    expect(lines('record', EMPTY)).toEqual(blank);
+    expect(
+      lines('customers', { ...EMPTY, recipients: (answers.recipients ?? []).slice(0, 1) }),
+    ).toEqual(blank);
+  });
+
   it('uses the company’s own words once given', () => {
     const answers = { ...EMPTY, contact: 'Desk 1', bases: { time: 'Our basis' } };
     const paper = writePaper('workers', 'en', 'Demo Builders', SETTINGS, answers);
