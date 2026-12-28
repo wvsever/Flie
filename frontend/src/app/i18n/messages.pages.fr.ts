@@ -6148,6 +6148,14 @@ export const pagesFr: PageMessages = {
   'purchases.orderSaved': 'La commande est enregistrée. Passez-la vous-même auprès du fournisseur.',
   'purchases.orderWithoutRequest': 'Commander sans demande',
   'purchases.newOrder': 'Nouvelle commande',
+  'purchases.orderAgain': 'Commander à nouveau',
+  'purchases.askAgain': 'Redemander',
+  'purchases.againHint':
+    'Ceci part d’une commande précédente. Vérifiez le chantier, les quantités et les prix : le fournisseur a pu modifier un prix.',
+  'purchases.againAsked':
+    'Les lignes sont dans le formulaire. Vérifiez le chantier et les quantités, puis envoyez la demande.',
+  'purchases.againTooMany':
+    'Ensemble, cela fait plus de lignes qu’une demande ne peut en contenir. Envoyez d’abord ce que vous avez déjà rempli.',
   'purchases.orders': 'Commandes',
   'purchases.from': 'Du',
   'purchases.to': 'Au',

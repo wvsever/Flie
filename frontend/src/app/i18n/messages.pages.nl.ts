@@ -6100,6 +6100,14 @@ export const pagesNl: PageMessages = {
   'purchases.orderSaved': 'De bestelling is bewaard. Plaats ze zelf bij de leverancier.',
   'purchases.orderWithoutRequest': 'Bestellen zonder aanvraag',
   'purchases.newOrder': 'Nieuwe bestelling',
+  'purchases.orderAgain': 'Opnieuw bestellen',
+  'purchases.askAgain': 'Opnieuw aanvragen',
+  'purchases.againHint':
+    'Dit vertrekt van een eerdere bestelling. Kijk de werf, de hoeveelheden en de prijzen na: de leverancier kan een prijs gewijzigd hebben.',
+  'purchases.againAsked':
+    'De regels staan in het formulier. Kijk de werf en de hoeveelheden na en verstuur de aanvraag.',
+  'purchases.againTooMany':
+    'Samen zijn dat meer regels dan in één aanvraag passen. Verstuur eerst wat je al ingevuld hebt.',
   'purchases.orders': 'Bestellingen',
   'purchases.from': 'Van',
   'purchases.to': 'Tot en met',

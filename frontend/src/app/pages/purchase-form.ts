@@ -21,6 +21,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { Outbox } from '../offline/outbox';
 import { parseEuroCents } from '../shared/expense-receipts';
+import { afterPaint } from '../shared/focus';
 import { orderedOf, ORDERS_PATH, REQUESTS_PATH } from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
 import { MATERIAL_UNITS, parseQuantity } from './materials';
@@ -36,6 +37,9 @@ interface DraftLine {
   readonly price: string;
   readonly requestLine: number | null;
 }
+
+/** A quantity as the field takes it: a comma, and no spaces between the thousands. */
+const quantityField = (thousandths: number): string => String(thousandths / 1000).replace('.', ',');
 
 /**
  * Asking for material, or recording the order placed for it (BC13, ADR 0086). A request waits on
@@ -56,6 +60,9 @@ interface DraftLine {
   `,
   template: `
     <form class="form" (submit)="submit($event)">
+      @if (again() !== null) {
+        <p class="notice" role="note">{{ i18n.t('purchases.againHint') }}</p>
+      }
       @if (request() === null) {
         <div class="field">
           <label class="field-label" [for]="id('site')">{{ i18n.t('expenseReceipts.site') }}</label>
@@ -270,6 +277,8 @@ export class PurchaseForm implements OnInit {
   readonly ordering = input(false);
   /** The request the order answers, if any. */
   readonly request = input<PurchaseRequest | null>(null);
+  /** An earlier order that a new one starts from, if any. */
+  readonly again = input<PurchaseOrder | null>(null);
   readonly sites = input<readonly Worksite[]>([]);
   /** Earlier orders: the suppliers to suggest, and what was ordered of the request already. */
   readonly orders = input<readonly PurchaseOrder[]>([]);
@@ -308,10 +317,13 @@ export class PurchaseForm implements OnInit {
   ngOnInit(): void {
     const request = this.request();
     if (request === null) {
-      this.addLine();
+      const again = this.again();
+      if (again === null) this.addLine();
+      else this.startFrom(again);
+      const site = this.siteId();
+      if (site !== null) void this.loadWorkOrders(site);
       return;
     }
-    const number = new Intl.NumberFormat('en', { maximumFractionDigits: 3, useGrouping: false });
     // What was not ordered yet of each line; a line ordered in full is left out.
     this.lines.set(
       request.lines.flatMap((line, index) => {
@@ -322,7 +334,7 @@ export class PurchaseForm implements OnInit {
               {
                 key: this.nextKey++,
                 item: line.item,
-                quantity: number.format(left / 1000).replace('.', ','),
+                quantity: quantityField(left),
                 unit: line.unit,
                 price: '',
                 requestLine: index + 1,
@@ -334,6 +346,65 @@ export class PurchaseForm implements OnInit {
     this.day.set(
       request.neededOn !== null && request.neededOn >= this.today() ? request.neededOn : '',
     );
+  }
+
+  /**
+   * The supplier, site and lines of an earlier order. Its reference, days and work order belong to
+   * that order and stay empty.
+   */
+  private startFrom(order: PurchaseOrder): void {
+    if (this.sites().some((site) => site.id === order.worksiteId))
+      this.chosenSite.set(order.worksiteId);
+    this.supplierName.set(order.supplierName);
+    this.supplierNumber.set(order.supplierNumber ?? '');
+    this.lines.set(
+      order.lines.map((line) => ({
+        key: this.nextKey++,
+        item: line.item,
+        quantity: quantityField(line.quantityThousandths),
+        unit: line.unit,
+        price:
+          line.unitPriceCents === null
+            ? ''
+            : (line.unitPriceCents / 100).toFixed(2).replace('.', ','),
+        requestLine: null,
+      })),
+    );
+    this.focusLine(this.lines()[0]);
+  }
+
+  /**
+   * Puts the lines of an earlier request in the form, below what is typed already. The earlier
+   * site is only taken over by a form that was still empty.
+   */
+  askAgain(request: PurchaseRequest): void {
+    const typed = this.lines().filter((line) => line.item.trim() !== '' || line.quantity !== '');
+    if (
+      typed.length === 0 &&
+      request.worksiteId !== this.siteId() &&
+      this.sites().some((site) => site.id === request.worksiteId)
+    )
+      this.pickSite(request.worksiteId);
+    const added = request.lines.map((line) => ({
+      key: this.nextKey++,
+      item: line.item,
+      quantity: quantityField(line.quantityThousandths),
+      unit: line.unit,
+      price: '',
+      requestLine: null,
+    }));
+    if (typed.length + added.length > LINES_MAX) {
+      this.say('purchases.againTooMany', true);
+      return;
+    }
+    this.lines.set([...typed, ...added]);
+    this.say('purchases.againAsked', false);
+    this.focusLine(added[0]);
+  }
+
+  private focusLine(line: DraftLine | undefined): void {
+    if (line === undefined) return;
+    afterPaint(() => document.getElementById(this.id(`quantity-${String(line.key)}`))?.focus());
   }
 
   /** Two forms can be on the page: the request form and an order's. */

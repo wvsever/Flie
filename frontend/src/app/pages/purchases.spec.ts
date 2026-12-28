@@ -225,4 +225,94 @@ describe('Purchases (BC13)', () => {
     await render('supervisor', { orders: [purchaseOrder()] });
     expect(labels()).not.toContain('E-mail to the supplier');
   });
+
+  it('starts an order from an earlier one, without its request, reference, days or work order', async () => {
+    const order = purchaseOrder({
+      state: 'closed',
+      supplierNumber: '0123456749',
+      reference: 'PO-7',
+      expectedOn: '2026-12-09',
+      workOrderId: 'w1',
+    });
+    const line = must(order.lines[0]);
+    await render('admin', {
+      orders: [
+        { ...order, lines: [{ ...line, quantityThousandths: 1_500, unitPriceCents: 1_250 }] },
+      ],
+    });
+    press('Order again');
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/s1/work-orders').flush({ workOrders: [] });
+    await settle(fixture);
+    expect(labels()).not.toContain('Order again');
+    expect(root.textContent).toContain('This starts from an earlier order.');
+    expect(root.querySelector<HTMLInputElement>('[id^="order-quantity-"]')?.value).toBe('1,5');
+    expect(root.querySelector<HTMLInputElement>('[id^="order-price-"]')?.value).toBe('12,50');
+    await submit(root.querySelector('#order-supplier')?.closest('form'));
+    const sent = http.expectOne('/api/v1/purchase-orders');
+    expect(sent.request.body).toMatchObject({
+      worksiteId: 's1',
+      workOrderId: null,
+      supplierName: 'Building Supplies (demo)',
+      supplierNumber: '0123456749',
+      reference: null,
+      expectedOn: null,
+      lines: [
+        {
+          item: 'Plasterboard',
+          quantityThousandths: 1_500,
+          unit: 'piece',
+          unitPriceCents: 1_250,
+          requestLine: null,
+        },
+      ],
+    });
+    expect(sent.request.body).not.toHaveProperty('requestId');
+    sent.flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    await answerList({});
+  });
+
+  it('puts the lines of a finished request below what a supervisor typed already', async () => {
+    await render('supervisor', { requests: [purchaseRequest({ state: 'done' })] });
+    expect(labels()).not.toContain('Order again');
+    type('#request-item-1', 'Screws');
+    type('#request-quantity-1', '2');
+    press('Ask again');
+    await settle(fixture);
+    const values = (field: string) =>
+      [...root.querySelectorAll<HTMLInputElement>(`[id^="request-${field}-"]`)].map(
+        (each) => each.value,
+      );
+    expect(values('item')).toEqual(['Screws', 'Plasterboard']);
+    expect(values('quantity')).toEqual(['2', '10']);
+    http.expectNone('/api/v1/purchase-requests');
+  });
+
+  it('adds nothing when the lines do not fit in one request', async () => {
+    const line = must(purchaseRequest().lines[0]);
+    await render('supervisor', {
+      requests: [purchaseRequest({ state: 'done', lines: Array.from({ length: 30 }, () => line) })],
+    });
+    type('#request-item-1', 'Screws');
+    press('Ask again');
+    await settle(fixture);
+    expect(root.querySelectorAll('[id^="request-item-"]')).toHaveLength(1);
+    expect(root.textContent).toContain('more lines than one request can hold');
+  });
+
+  it('offers the work orders of the first site without choosing it again', async () => {
+    await render('supervisor', {});
+    expect(root.querySelector('#request-work-order')).toBeNull();
+    fixture.destroy();
+    fixture = TestBed.createComponent(Purchases);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/worksites').flush({ worksites: [SITE] });
+    await answerList({});
+    http
+      .expectOne('/api/v1/worksites/s1/work-orders')
+      .flush({ workOrders: [{ id: 'w1', title: 'Second floor', state: 'open' }] });
+    await settle(fixture);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Second floor');
+  });
 });

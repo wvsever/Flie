@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   signal,
+  viewChild,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -68,7 +69,7 @@ interface Asking {
         <section class="card" aria-labelledby="purchase-ask-heading">
           <h2 id="purchase-ask-heading">{{ i18n.t('purchases.askTitle') }}</h2>
           @if (sites().length > 0) {
-            <flie-purchase-form [sites]="sites()" />
+            <flie-purchase-form #askForm [sites]="sites()" />
           } @else {
             <p class="muted">{{ i18n.t('purchases.noSite') }}</p>
           }
@@ -214,13 +215,14 @@ interface Asking {
             @if (ordering() === 'new') {
               <flie-purchase-form
                 [ordering]="true"
+                [again]="again()"
                 [sites]="sites()"
                 [orders]="orders()"
                 (saved)="ordered()"
                 (cancelled)="ordering.set(null)"
               />
             } @else {
-              <button type="button" class="btn btn-secondary" (click)="ordering.set('new')">
+              <button type="button" class="btn btn-secondary" (click)="orderNew(null)">
                 {{ i18n.t('purchases.newOrder') }}
               </button>
             }
@@ -362,6 +364,11 @@ interface Asking {
                     >
                       {{ i18n.t('purchases.mail') }}
                     </button>
+                    @if (ordering() === null) {
+                      <button type="button" class="btn btn-secondary" (click)="orderNew(order)">
+                        {{ i18n.t('purchases.orderAgain') }}
+                      </button>
+                    }
                   }
                   @if (order.state === 'ordered') {
                     <a
@@ -428,6 +435,17 @@ interface Asking {
                       }}</span>
                     }
                   </div>
+                  @if (sites().length > 0) {
+                    <div class="row-actions">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        (click)="askForm()?.askAgain(request)"
+                      >
+                        {{ i18n.t('purchases.askAgain') }}
+                      </button>
+                    </div>
+                  }
                 </li>
               }
             </ul>
@@ -468,6 +486,9 @@ export default class Purchases implements OnInit {
   protected readonly differences = computed(() => differences(this.orders()));
   /** The request being ordered, 'new' for an order without one, or null. */
   protected readonly ordering = signal<string | null>(null);
+  /** The earlier order a new one starts from. */
+  protected readonly again = signal<PurchaseOrder | null>(null);
+  protected readonly askForm = viewChild<PurchaseForm>('askForm');
   protected readonly asking = signal<Asking | null>(null);
   protected readonly reason = signal('');
   /** The order whose e-mail to the supplier is open, with the text it starts from. */
@@ -502,6 +523,11 @@ export default class Purchases implements OnInit {
     } catch (error: unknown) {
       this.fail(error);
     }
+  }
+
+  protected orderNew(again: PurchaseOrder | null): void {
+    this.again.set(again);
+    this.ordering.set('new');
   }
 
   protected show(event: Event): void {

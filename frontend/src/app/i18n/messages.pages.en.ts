@@ -5989,6 +5989,14 @@ export const pagesEn = {
   'purchases.orderSaved': 'The order is saved. Place it with the supplier yourself.',
   'purchases.orderWithoutRequest': 'Order without a request',
   'purchases.newOrder': 'New order',
+  'purchases.orderAgain': 'Order again',
+  'purchases.askAgain': 'Ask again',
+  'purchases.againHint':
+    'This starts from an earlier order. Check the site, the quantities and the prices: the supplier may have changed a price.',
+  'purchases.againAsked':
+    'The lines are in the form. Check the site and the quantities, then send the request.',
+  'purchases.againTooMany':
+    'Together that is more lines than one request can hold. Send what you typed first.',
   'purchases.orders': 'Orders',
   'purchases.from': 'From',
   'purchases.to': 'Until',
