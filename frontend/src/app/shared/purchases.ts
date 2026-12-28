@@ -131,6 +131,26 @@ export function deliveriesOn(orders: readonly PurchaseOrder[], day: string, i18n
   );
 }
 
+/** The e-mail to the supplier the office starts from (ADR 0190); without prices, like the text. */
+export function orderLetter(
+  i18n: I18n,
+  order: PurchaseOrder,
+  company: string,
+): { readonly title: string; readonly paragraphs: readonly string[] } {
+  return {
+    title:
+      order.reference === null
+        ? i18n.t('purchases.mailSubject', { date: i18n.formatLocalDate(order.orderedOn) })
+        : i18n.t('purchases.textReference', { reference: order.reference }),
+    paragraphs: [
+      i18n.t('purchases.mailOpening'),
+      orderText(i18n, order),
+      i18n.t('purchases.mailConfirm'),
+      `${i18n.t('purchases.mailClosing')}\n${company}`,
+    ],
+  };
+}
+
 /** The order as plain text to paste into a message to the supplier; without prices. */
 export function orderText(i18n: I18n, order: PurchaseOrder): string {
   return [

@@ -6101,6 +6101,13 @@ export const pagesNl: PageMessages = {
   'purchases.copy': 'Kopiëren als tekst',
   'purchases.copied': 'De bestelling is gekopieerd, zonder prijzen. Plak ze in je bericht.',
   'purchases.copyFailed': 'Je browser liet het kopiëren niet toe.',
+  'purchases.mail': 'E-mail aan de leverancier',
+  'purchases.mailSubject': 'Bestelling van {date}',
+  'purchases.mailOpening': 'Dag,\n\nGraag de volgende bestelling leveren.',
+  'purchases.mailConfirm': 'Wil je de bestelling en de leverdag bevestigen?',
+  'purchases.mailClosing': 'Met vriendelijke groeten,',
+  'purchases.mailOff':
+    'Om een bestelling van hieruit te mailen, zet een beheerder eerst ‘Brieven per e-mail’ aan bij Keuzes van het bedrijf.',
   'purchases.textReference': 'Bestelling {reference}',
   'purchases.textSite': 'Leveren op: {site}',
   'purchases.textExpected': 'Verwacht op {date}',
@@ -13493,6 +13500,9 @@ export const pagesNl: PageMessages = {
   'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
   'letterMail.error.not-renewing':
     'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
+  'letterMail.none': 'Er is geen e-mail verstuurd.',
+  'letterMail.error.order-closed':
+    'Deze bestelling is afgesloten of geannuleerd, dus er vertrekt geen e-mail.',
   'letterMail.error.no-claim':
     'Voor deze factuur kun je nog geen rente en kosten vragen. Kijk het soort klant en de eerste herinnering na.',
   'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen brief.',
@@ -13532,7 +13542,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte, de verwittiging dat een onderhoudscontract verlengt en een bestelling bij een leverancier. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

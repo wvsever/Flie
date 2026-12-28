@@ -875,9 +875,9 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'E-mail address, the letter as it went, the day and whether it was sent',
     },
     purpose: {
-      nl: 'Klanten, buren en aannemers schrijven, en kunnen tonen wat verstuurd is',
-      fr: 'Écrire aux clients, voisins et entrepreneurs, et pouvoir montrer ce qui a été envoyé',
-      en: 'Writing to customers, neighbours and contractors, and showing what was sent',
+      nl: 'Klanten, buren, aannemers en leveranciers schrijven, en kunnen tonen wat verstuurd is',
+      fr: 'Écrire aux clients, voisins, entrepreneurs et fournisseurs, et pouvoir montrer ce qui a été envoyé',
+      en: 'Writing to customers, neighbours, contractors and suppliers, and showing what was sent',
     },
     groups: ['customers', 'traders'],
     when: ['choice.letterMails'],

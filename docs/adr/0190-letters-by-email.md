@@ -77,3 +77,16 @@ Accepted by the agent for [BC54](../belgian-construction/bc54.md), [BC64](../bel
 - Flie never proposes a copy address, and never proposes one later as the address of a letter.
 - One letter stays one letter: one entry, one reminder, one of the 50 a day.
 - A customer's export also holds letters they got as a copy. Their erasure takes their address off those letters; the letter itself stays, because it went to somebody else.
+
+## Amendment: an order to a supplier (28 December 2026)
+
+Accepted by the agent for [BC13](../belgian-construction/bc13.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Migration `0301_purchase_order_letters.sql`. An eighth letter: the order of [ADR 0086](0086-purchases-and-deliveries.md), which the office copied into its own mail until now.
+
+- **From Purchases, for administrators.** **E-mail to the supplier** opens the order as text that can be changed: reference, place, expected day, items and quantities. Like the copied text it holds no price.
+- Only an order that is still open goes out. A closed or cancelled one shows what was sent earlier, and its letters can still be removed.
+- **An address is proposed only for the same supplier:** the last one an order to the same company number went to, or, without a number, to the same name.
+- It needs no register of its own, because purchases have none. While `letterMails` is off, the page says who can switch it on.
+- Sending changes nothing on the order. Cancelling an order later tells the supplier nothing: the office does that itself.
+- It goes with its order. It counts towards the 50 letters in 24 hours.
+
+Evidence: [EV-370331f4-8de0-4d9d-a51c-4a99e5eee754](../evidence/ev-370331f4-8de0-4d9d-a51c-4a99e5eee754.md).

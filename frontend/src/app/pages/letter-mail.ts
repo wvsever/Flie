@@ -22,7 +22,8 @@ export type LetterKind =
   | 'quotation-question'
   | 'contract-renewal'
   | 'late-claim'
-  | 'access-notice';
+  | 'access-notice'
+  | 'purchase-order';
 
 interface SentLetter {
   readonly id: string;
@@ -48,6 +49,7 @@ const REFUSALS = [
   'switched-off',
   'mail-not-configured',
   'site-archived',
+  'order-closed',
   'not-waiting',
   'not-renewing',
   'no-claim',
@@ -75,6 +77,10 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
         <section [attr.aria-label]="i18n.t(label())" data-letter-mail>
           @if (known.from === null) {
             <p class="muted small">{{ i18n.t('letterMail.notConfigured') }}</p>
+          } @else if (!canSend()) {
+            @if (known.mails.length === 0) {
+              <p class="muted small">{{ i18n.t('letterMail.none') }}</p>
+            }
           } @else if (!writing()) {
             <button type="button" class="btn btn-secondary" (click)="write()">
               {{ i18n.t(label()) }}
@@ -216,6 +222,8 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
             </ul>
           }
         </section>
+      } @else if (whenOff(); as key) {
+        <p class="muted small">{{ i18n.t(key) }}</p>
       }
     }
     @if (message(); as message) {
@@ -240,7 +248,7 @@ export class LetterMail {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   readonly kind = input.required<LetterKind>();
-  /** The site, complaint, invoice, quotation version, contract or notice the letter is about. */
+  /** The site, complaint, invoice, quotation version, contract, notice or order the letter is about. */
   readonly subjectId = input.required<string>();
   /** Names the button and the part; two letters about one record can stand on one page. */
   readonly label = input<MessageKey>('letterMail.title');
@@ -249,6 +257,10 @@ export class LetterMail {
   readonly paragraphs = input.required<readonly string[]>();
   /** The day the text was made; the server refuses a letter of another day. */
   readonly writtenOn = input.required<string>();
+  /** False when the record is finished: earlier letters can still be read and removed. */
+  readonly canSend = input(true);
+  /** What to say while the company did not choose letters by e-mail; nothing when left out. */
+  readonly whenOff = input<MessageKey | null>(null);
   /** A letter went out, so what the page knows about the record may have changed. */
   readonly sent = output();
 

@@ -26,6 +26,7 @@ import {
   amountText,
   differences,
   orderedOf,
+  orderLetter,
   orderText,
   orderTotal,
   receivedOf,
@@ -33,6 +34,7 @@ import {
 } from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
 import { deliveryLine } from './deliveries';
+import { LetterMail } from './letter-mail';
 import { PurchaseForm } from './purchase-form';
 import { PurchaseOutbox } from './purchase-outbox';
 
@@ -49,7 +51,7 @@ interface Asking {
  */
 @Component({
   selector: 'flie-purchases',
-  imports: [PurchaseForm, PurchaseOutbox, RouterLink],
+  imports: [LetterMail, PurchaseForm, PurchaseOutbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -314,6 +316,19 @@ interface Asking {
                       }
                     </div>
                   }
+                  @if (mailing(); as mailing) {
+                    @if (mailing.order === order.id) {
+                      <flie-letter-mail
+                        kind="purchase-order"
+                        whenOff="purchases.mailOff"
+                        [subjectId]="order.id"
+                        [title]="mailing.title"
+                        [paragraphs]="mailing.paragraphs"
+                        [writtenOn]="mailing.writtenOn"
+                        [canSend]="order.state === 'ordered'"
+                      />
+                    }
+                  }
                   @if (askingFor(order); as target) {
                     <form class="form" (submit)="confirm($event, null, order, target.delivery)">
                       <div class="field">
@@ -338,6 +353,16 @@ interface Asking {
                   }
                 </div>
                 <div class="row-actions">
+                  @if (admin()) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [attr.aria-expanded]="mailing()?.order === order.id"
+                      (click)="mail(order)"
+                    >
+                      {{ i18n.t('purchases.mail') }}
+                    </button>
+                  }
                   @if (order.state === 'ordered') {
                     <a
                       class="btn btn-secondary"
@@ -445,6 +470,10 @@ export default class Purchases implements OnInit {
   protected readonly ordering = signal<string | null>(null);
   protected readonly asking = signal<Asking | null>(null);
   protected readonly reason = signal('');
+  /** The order whose e-mail to the supplier is open, with the text it starts from. */
+  protected readonly mailing = signal<
+    (ReturnType<typeof orderLetter> & { order: string; writtenOn: string }) | null
+  >(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
@@ -688,6 +717,19 @@ export default class Purchases implements OnInit {
     this.ordering.set(null);
     this.say('purchases.orderSaved', false);
     void this.load();
+  }
+
+  /** Opens or closes the e-mail to the supplier; the text is made once, so a reload keeps edits. */
+  protected mail(order: PurchaseOrder): void {
+    this.mailing.set(
+      this.mailing()?.order === order.id
+        ? null
+        : {
+            ...orderLetter(this.i18n, order, this.company.name()),
+            order: order.id,
+            writtenOn: localToday(this.company.timeZone()),
+          },
+    );
   }
 
   protected async copy(order: PurchaseOrder): Promise<void> {

@@ -15583,7 +15583,8 @@ paths:
         installation has no mail provider. suggested is the last address used for the same project, or that of its only
         customer; null when neither is certain, and always for a street-invitation or an after-sales letter. For a
         contract-renewal it is the last address used for that contract. An access-notice goes to the client, who signs
-        it and sends it to the neighbour, so it does not count as sent on the notice.
+        it and sends it to the neighbour, so it does not count as sent on the notice. For a purchase-order
+        it is the last address an order to the same supplier went to; a closed or cancelled order is refused.
       parameters:
         - name: kind
           in: query
@@ -15592,7 +15593,7 @@ paths:
         - name: subjectId
           in: query
           required: true
-          description: The site, after-sales file, invoice, quotation version or maintenance contract, by kind.
+          description: The site, after-sales file, invoice, quotation version, maintenance contract, access notice or purchase order, by kind.
           schema: { type: string, format: uuid }
       responses:
         '200':
@@ -23593,6 +23594,7 @@ components:
           contract-renewal,
           late-claim,
           access-notice,
+          purchase-order,
         ]
     LetterMail:
       type: object

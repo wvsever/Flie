@@ -195,4 +195,34 @@ describe('Purchases (BC13)', () => {
     await answerList({ orders: [purchaseOrder({ state: 'closed' })] });
     expect(labels()).toContain('Open again');
   });
+
+  it('starts an e-mail to the supplier from the order, without prices, for administrators', async () => {
+    const order = purchaseOrder({ reference: 'PO-7', expectedOn: '2026-12-09' });
+    const line = must(order.lines[0]);
+    await render('admin', {
+      orders: [{ ...order, lines: [{ ...line, unitPriceCents: 1_250 }] }],
+    });
+    press('E-mail to the supplier');
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/letter-mails?kind=purchase-order&subjectId=o1')
+      .flush({ enabled: true, from: 'office@example.invalid', suggested: null, mails: [] });
+    await settle(fixture);
+    press('Send by e-mail');
+    expect(root.querySelector<HTMLInputElement>('#purchase-order-subject')?.value).toBe(
+      'Order PO-7',
+    );
+    const text = root.querySelector<HTMLTextAreaElement>('#purchase-order-text')?.value ?? '';
+    expect(text).toContain('Deliver to: Harbour Lane 12 (demo)');
+    expect(text).toContain('- 10 pieces · Plasterboard');
+    expect(text).toContain('confirm the order and the day of delivery');
+    expect(text).not.toContain('€');
+    press('E-mail to the supplier');
+    expect(root.querySelector('flie-letter-mail')).toBeNull();
+  });
+
+  it('offers a supervisor no e-mail to the supplier', async () => {
+    await render('supervisor', { orders: [purchaseOrder()] });
+    expect(labels()).not.toContain('E-mail to the supplier');
+  });
 });

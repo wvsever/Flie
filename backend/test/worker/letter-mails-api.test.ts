@@ -6,7 +6,7 @@ import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
-// ADR 0190: letters an administrator e-mails from Flie (BC54, BC64, BC66, BC69, BC76). Synthetic records
+// ADR 0190: letters an administrator e-mails from Flie (BC13, BC54, BC64, BC66, BC69, BC76). Synthetic records
 // and addresses; the mock provider sends nothing.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
 const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -23,7 +23,8 @@ type Kind =
   | 'quotation-question'
   | 'contract-renewal'
   | 'late-claim'
-  | 'access-notice';
+  | 'access-notice'
+  | 'purchase-order';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -357,6 +358,51 @@ describe('letters by e-mail', () => {
     expect(await count('letter_mails')).toBe(0);
     await run("UPDATE worksites SET state = 'archived' WHERE id = ?", SITE);
     expect(await reason(send(letter('access-notice', next)))).toEqual([409, 'site-archived']);
+  });
+
+  it('sends an order while it is open, proposes the address for the same supplier, and goes with the order', async () => {
+    const order = async (name: string, number: string | null = null): Promise<string> => {
+      const id = crypto.randomUUID();
+      await run(
+        `INSERT INTO purchase_orders (id, worksite_id, supplier_name, supplier_number, ordered_on,
+           request_sha256, state, ordered_by, created_at)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, 'ordered', id, ?7 FROM users ORDER BY id LIMIT 1`,
+        id,
+        SITE,
+        name,
+        number,
+        today,
+        'a'.repeat(64),
+        `${today}T09:00:00.000Z`,
+      );
+      return id;
+    };
+    const suggested = async (id: string) => (await read('purchase-order', id)).suggested;
+    const first = await order('Supplies (synthetic)');
+    expect(await suggested(first)).toBeNull();
+    expect((await send(letter('purchase-order', SITE))).status).toBe(404);
+    expect((await send(letter('purchase-order', first))).status).toBe(201);
+    expect((await read('purchase-order', first)).mails).toMatchObject([{ state: 'sent' }]);
+    // The same name without a number is the same supplier; a number makes it another one.
+    expect(await suggested(await order('supplies (Synthetic) '))).toBe('ann@example.invalid');
+    const numbered = await order('Supplies (synthetic)', '0400000001');
+    expect(await suggested(numbered)).toBeNull();
+    const body = letter('purchase-order', numbered, { recipient: 'orders@example.invalid' });
+    expect((await send(body)).status).toBe(201);
+    expect(await suggested(await order('Another name', '0400000001'))).toBe(
+      'orders@example.invalid',
+    );
+    await run(
+      `UPDATE purchase_orders SET state = 'cancelled', reason = 'Synthetic', closed_by = ordered_by,
+         closed_at = ?2 WHERE id = ?1`,
+      first,
+      `${today}T10:00:00.000Z`,
+    );
+    expect(await reason(send(letter('purchase-order', first)))).toEqual([409, 'order-closed']);
+    // What went out can still be read, until the order itself is deleted.
+    expect((await read('purchase-order', first)).mails).toHaveLength(1);
+    await run('DELETE FROM purchase_orders WHERE id = ?', first);
+    expect(await count('letter_mails')).toBe(1);
   });
 
   it('reminds a customer that a contract renews, and records the first day on it', async () => {

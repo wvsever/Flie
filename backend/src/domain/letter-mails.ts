@@ -1,5 +1,5 @@
 /**
- * Letters the office e-mails to a customer, a neighbour or a contractor (ADR 0190): which there
+ * Letters the office e-mails to a customer, a neighbour, a contractor or a supplier (ADR 0190): which there
  * are and what a sent one must hold. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
@@ -13,6 +13,7 @@ export const LETTER_KINDS = [
   'contract-renewal',
   'late-claim',
   'access-notice',
+  'purchase-order',
 ] as const;
 export type LetterKind = (typeof LETTER_KINDS)[number];
 

@@ -80,3 +80,47 @@ test('an administrator e-mails the invitation to look at the street', async ({ p
   expect(mails).toMatchObject([{ kind: 'access-notice' }]);
   expect(problems).toEqual([]);
 });
+
+// BC13: the order goes to the supplier from the Purchases page, without its prices.
+test('an administrator e-mails an order to the supplier', async ({ page }) => {
+  const problems = collectProblems(page);
+  const supplier = `Supplies ${String(Date.now())} (demo)`;
+  await signInAs(page, /Alex Admin/);
+  const mails: Record<string, unknown>[] = [];
+  await page.route('**/api/v1/letter-mails**', async (route) => {
+    if (route.request().method() === 'POST') {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      const mail = { ...body, state: 'sent', failure: null, createdAt: new Date().toISOString() };
+      mails.push(mail);
+      return route.fulfill({ status: 201, json: { mail, replayed: false } });
+    }
+    return route.fulfill({
+      json: { enabled: true, from: 'office@example.invalid', suggested: null, mails },
+    });
+  });
+  await page.goto('/purchases');
+  await page.getByRole('button', { name: 'New order' }).click();
+  const form = page.getByRole('region', { name: 'Order without a request' });
+  await form.getByLabel('Site', { exact: true }).selectOption({ label: 'Harbour Lane 12 (demo)' });
+  await form.getByLabel('Supplier', { exact: true }).fill(supplier);
+  await form.getByLabel('Item').fill('Plasterboard (demo)');
+  await form.getByLabel('Quantity').fill('10');
+  await form.getByLabel(/Price per unit/).fill('12,50');
+  await form.getByRole('button', { name: 'Save order' }).click();
+  const order = page
+    .getByRole('region', { name: 'Orders', exact: true })
+    .getByRole('listitem')
+    .filter({ hasText: supplier });
+  await order.getByRole('button', { name: 'E-mail to the supplier' }).click();
+  await order.getByRole('button', { name: 'Send by e-mail' }).click();
+  const text = order.getByLabel('Text', { exact: true });
+  await expect(text).toHaveValue(/Harbour Lane 12 \(demo\)[^]*10 pieces · Plasterboard \(demo\)/);
+  await expect(text).not.toHaveValue(/12[.,]50/);
+  await order.getByLabel('E-mail address').fill('orders@example.invalid');
+  await expectNoAxeViolations(page);
+  await order.getByRole('button', { name: 'Send…' }).click();
+  await order.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(order.locator('[data-letter]')).toContainText('orders@example.invalid');
+  expect(mails).toMatchObject([{ kind: 'purchase-order' }]);
+  expect(problems).toEqual([]);
+});

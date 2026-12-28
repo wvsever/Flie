@@ -172,4 +172,20 @@ describe('LetterMail', () => {
     await list();
     expect(page().querySelector('[role="alert"]')?.textContent).toContain('disputes this invoice');
   });
+
+  it('only lists the letters of a finished record, and says why nothing shows while it is off', async () => {
+    await show({ mails: [mail()] });
+    fixture.componentRef.setInput('canSend', false);
+    await settle(fixture);
+    expect(find('Send by e-mail')).toBeNull();
+    expect(page().querySelectorAll('[data-letter]')).toHaveLength(1);
+    await show();
+    fixture.componentRef.setInput('canSend', false);
+    await settle(fixture);
+    expect(page().textContent).toContain('No e-mail was sent.');
+    await show({ enabled: false, from: null });
+    fixture.componentRef.setInput('whenOff', 'purchases.mailOff');
+    await settle(fixture);
+    expect(page().textContent).toContain('switches on “Letters by e-mail”');
+  });
 });
