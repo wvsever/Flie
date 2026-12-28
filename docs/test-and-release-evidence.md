@@ -246,3 +246,4 @@
 | [EV-8db11623-5703-4f36-8f1e-7ef6dc9d724c](evidence/ev-8db11623-5703-4f36-8f1e-7ef6dc9d724c.md#ev-8db11623-5703-4f36-8f1e-7ef6dc9d724c) | Searching invoices, supplier invoices and quotations (BC10, BC38, BC69) |
 | [EV-91d9d67e-b674-4a35-8e82-42798fc02afd](evidence/ev-91d9d67e-b674-4a35-8e82-42798fc02afd.md#ev-91d9d67e-b674-4a35-8e82-42798fc02afd) | Searching customer payments, orders, tools, workers and sites (BC66, BC13, BC72) |
 | [EV-1c2a4256-b189-490c-807a-d678e754b58f](evidence/ev-1c2a4256-b189-490c-807a-d678e754b58f.md#ev-1c2a4256-b189-490c-807a-d678e754b58f) | A subcontractor's snags by e-mail (BC19) |
+| [EV-59551520-6219-49f1-872a-2055355fc75b](evidence/ev-59551520-6219-49f1-872a-2055355fc75b.md#ev-59551520-6219-49f1-872a-2055355fc75b) | Open snags on all sites (BC19) |

@@ -9,6 +9,8 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'timesheets', loadComponent: () => import('./timesheets').then((m) => m.Timesheets) },
   { path: 'sites', loadComponent: () => import('./sites').then((m) => m.Sites) },
   { path: 'sites/:id', loadComponent: () => import('./site-detail').then((m) => m.SiteDetail) },
+  // What is still to be fixed on all sites (BC19, ADR 0040), linked from Sites.
+  { path: 'open-snags', loadComponent: () => import('./open-snags') },
   // The site diary (BC7, ADR 0051), opened from the site page.
   {
     path: 'sites/:id/diary',

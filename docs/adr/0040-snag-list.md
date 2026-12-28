@@ -80,3 +80,15 @@ No new personal data. Not in this amendment: a message to the subcontractor, and
 ## Amendment, 28 December 2026: a company's snags by e-mail
 
 Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6): the message to the subcontractor that the earlier amendments left out. An administrator sends it from the snag list, one letter at a time; nothing goes out by itself. What it holds and how it is kept stands in [ADR 0190](0190-letters-by-email.md#amendment-a-subcontractors-snags-on-a-site-28-december-2026). Reminders to a subcontractor by themselves, photos in the e-mail and one letter for several sites are not built.
+
+## Amendment, 28 December 2026: open snags on all sites
+
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). No migration. Until now the office opened each site to know what a subcontractor still had to do.
+
+- **One page, linked from Sites,** lists what is open or reported fixed on every active site, by site and then the earliest day to be ready. It can be narrowed to one company or to nobody named, to what is late or waits for acceptance, and searched.
+- **Who sees it:** administrators every active site, a supervisor the active sites they lead today, as on the sites themselves. Anyone else gets 404.
+- It holds no photo and not who recorded a snag. Each line opens the snag on its site, where it is changed; the page itself changes nothing.
+- It holds at most 1,000 snags and says when there are more.
+- Not built: printing or e-mailing one company's list for several sites at once, and the page without a signal.
+
+Evidence: [EV-59551520-6219-49f1-872a-2055355fc75b](../evidence/ev-59551520-6219-49f1-872a-2055355fc75b.md).

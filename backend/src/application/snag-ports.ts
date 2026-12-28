@@ -33,6 +33,20 @@ export interface Snag {
   readonly photos: readonly SnagPhotoRef[];
 }
 
+/** A snag as the list of all sites shows it: no photos and nobody who recorded it. */
+export type OpenSnag = Pick<
+  Snag,
+  | 'id'
+  | 'worksiteId'
+  | 'siteLabel'
+  | 'location'
+  | 'description'
+  | 'responsibleEmployerId'
+  | 'responsibleName'
+  | 'fixBy'
+  | 'state'
+>;
+
 export interface NewSnag {
   readonly id: string;
   readonly worksiteId: string;
@@ -83,6 +97,11 @@ export interface SnagStore {
   listForSite(worksiteId: string): Promise<Snag[]>;
   /** The snags on every site of a project, by site and then oldest first, at most 1000. */
   listForProject(projectId: string): Promise<Snag[]>;
+  /**
+   * What is not accepted yet on active sites, on these sites or on all when null: by site, then
+   * the earliest day to be ready first.
+   */
+  listUnaccepted(worksiteIds: readonly string[] | null, limit: number): Promise<OpenSnag[]>;
   countForSite(worksiteId: string): Promise<number>;
   /** Open snags per site, for these sites; a site without open snags is left out. */
   countOpenForSites(

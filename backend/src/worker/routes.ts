@@ -619,6 +619,7 @@ export type RouteId =
   | 'worksite.snags.list'
   | 'worksite.snags.create'
   | 'project.snags.list'
+  | 'snags.open'
   | 'snag.act'
   | 'snag.photo.get'
   | 'snag.photo.put'
@@ -1653,6 +1654,7 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },
   },
   { path: '/projects/:id/snags', methods: { GET: 'project.snags.list' } },
+  { path: '/open-snags', methods: { GET: 'snags.open' } },
   { path: '/snags/:id/actions', methods: { POST: 'snag.act' } },
   {
     path: '/snags/:id/photos/:photoId',

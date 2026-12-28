@@ -1,5 +1,6 @@
 import type {
   NewSnag,
+  OpenSnag,
   Snag,
   SnagChange,
   SnagParty,
@@ -125,6 +126,25 @@ export class D1SnagStore implements SnagStore {
       .bind(projectId)
       .all<Row>();
     return rows.results.map(toSnag);
+  }
+
+  async listUnaccepted(worksiteIds: readonly string[] | null, limit: number): Promise<OpenSnag[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT n.id, n.worksite_id AS worksiteId, s.label AS siteLabel, n.location, n.description,
+           n.responsible_employer_id AS responsibleEmployerId, e.display_name AS responsibleName,
+           n.fix_by AS fixBy, n.state
+         FROM snags n
+         JOIN worksites s ON s.id = n.worksite_id AND s.state = 'active'
+         LEFT JOIN employers e ON e.id = n.responsible_employer_id
+         WHERE n.state IN ('open', 'fixed')
+           AND (?1 IS NULL OR n.worksite_id IN (SELECT value FROM json_each(?1)))
+         ORDER BY s.label COLLATE NOCASE, s.id, n.fix_by IS NULL, n.fix_by, n.recorded_at, n.id
+         LIMIT ?2`,
+      )
+      .bind(worksiteIds === null ? null : JSON.stringify(worksiteIds), limit)
+      .all<OpenSnag>();
+    return rows.results;
   }
 
   async countForSite(worksiteId: string): Promise<number> {

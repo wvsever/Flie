@@ -5124,6 +5124,51 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /open-snags:
+    get:
+      operationId: listOpenSnags
+      summary: Snags not accepted yet on every active site (BC19, ADR 0040).
+      description: >-
+        For an administrator every active site, for a supervisor the active sites they lead today; 404 for anyone else.
+        By site, then the earliest day to be ready first. At most 1,000; more says that there are others.
+      responses:
+        '200':
+          description: The open snags and those reported fixed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snags, more]
+                properties:
+                  more: { type: boolean }
+                  snags:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          worksiteId,
+                          siteLabel,
+                          location,
+                          description,
+                          responsibleEmployerId,
+                          responsibleName,
+                          fixBy,
+                          state,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        location: { type: string }
+                        description: { type: string }
+                        responsibleEmployerId: { type: [string, 'null'], format: uuid }
+                        responsibleName: { type: [string, 'null'] }
+                        fixBy: { type: [string, 'null'], format: date }
+                        state: { type: string, enum: [open, fixed] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /snags/{id}/actions:
     post:
       operationId: actOnSnag

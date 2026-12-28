@@ -372,4 +372,43 @@ describe('snag photos', () => {
     expect(late.status).toBe(409);
     expect(await reason(late)).toBe('snag-accepted');
   });
+
+  it('lists what is not accepted on all active sites, for a supervisor on the sites they lead', async () => {
+    const open = async (cookie: string) =>
+      json<{ snags: { location: string; state: string }[]; more: boolean }>(
+        await call('/api/v1/open-snags', { cookie }),
+      );
+    const places = async (cookie: string) => (await open(cookie)).snags.map((s) => s.location);
+    await record({ location: 'No day' }, admin);
+    await record({ location: 'Later', fixBy: '2027-02-01', responsibleEmployerId: ROOFING }, admin);
+    await record({ location: 'Sooner', fixBy: '2027-01-01' }, admin);
+    const fixed = await json<Snag>(await record({ location: 'Yard, fixed' }, lee, YARD));
+    await act(fixed, 'fix', lee);
+    let accepted = await json<Snag>(await record({ location: 'Accepted' }, admin));
+    accepted = await json<Snag>(await act(accepted, 'fix', admin));
+    await act(accepted, 'accept', admin);
+
+    const all = await open(admin);
+    expect(all.more).toBe(false);
+    expect(all.snags.map((s) => s.location)).toEqual(['Sooner', 'Later', 'No day', 'Yard, fixed']);
+    expect(all.snags[1]).toEqual({
+      id: expect.any(String) as string,
+      worksiteId: HARBOUR,
+      siteLabel: expect.any(String) as string,
+      location: 'Later',
+      description: 'Tile cracked next to the sink.',
+      responsibleEmployerId: ROOFING,
+      responsibleName: expect.any(String) as string,
+      fixBy: '2027-02-01',
+      state: 'open',
+    });
+    expect(await places(sam)).toEqual(['Sooner', 'Later', 'No day']);
+    expect(await places(ali)).toEqual(['Yard, fixed']);
+    expect((await call('/api/v1/open-snags', { cookie: robin })).status).toBe(404);
+    expect((await call('/api/v1/open-snags')).status).toBe(401);
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect(await places(admin)).toEqual(['Yard, fixed']);
+  });
 });

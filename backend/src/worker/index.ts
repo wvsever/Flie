@@ -1390,6 +1390,10 @@ const SITE_HANDLERS = {
     (c) => snags.listProjectSnags(c.sites, c.actor, id(c)),
     (list) => ({ snags: list }),
   ),
+  'snags.open': siteRead(
+    (c) => snags.listOpenSnags(c.sites, c.actor),
+    (value) => value,
+  ),
   'snag.act': siteMutation(async (c, b) => {
     const result = await snags.actOnSnag(c.sites, c.actor, id(c), b);
     return result.ok ? { ok: true, value: result.value.snag } : result;
