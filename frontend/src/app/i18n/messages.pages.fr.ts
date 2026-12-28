@@ -12177,6 +12177,8 @@ export const pagesFr: PageMessages = {
     'Projets actifs uniquement. Les montants sont hors TVA, mais les reçus approuvés sont TVA comprise. Flie ne conserve aucun coût salarial ; ce n’est donc pas un bénéfice.',
   'costList.quoted': 'Devis acceptés',
   'costList.invoiced': 'Facturé au client, moins les notes de crédit',
+  'costList.hired': 'Machines louées jusqu’ici, non comptées ci-dessus',
+  'costList.hiredWithoutCost': 'Machines louées sans coût par jour : {count}.',
   'costList.unlinked': 'Factures de fournisseurs sans projet, donc absentes ici : {count}.',
   'costList.openInvoices': 'Ouvrir les factures de fournisseurs',
   'costList.download': 'Télécharger comme fichier de tableur (CSV)',

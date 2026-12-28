@@ -42,9 +42,19 @@ Accepted by the agent for [BC10](../belgian-construction/bc10.md) and [BC72](../
 - **It stands apart from the recorded cost.** The hire company's invoice may be linked to the project too, and Flie cannot tell, so it adds nothing up and says why.
 - **Calendar days**, as on the page of the tools: from the first hire day until the machine is marked as gone, or today. The day of a move counts for the new place; without a typed day it is the day the office entered the move. A first place without a day counts from the first hire day.
 - **Not counted:** days in a vehicle or at no recorded place, a machine without a first hire day, and moves older than the last fifty.
-- The list of all projects does not show hire.
+- The list of all projects did not show hire yet; see the next amendment.
 
 Evidence: [EV-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1](../evidence/ev-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1.md).
+
+## Amendment, 28 December 2026: hired machines in the list of all projects
+
+Accepted by the agent on the same grounds. No migration and no new route.
+
+- **Cost of all projects** shows per project what its hired machines cost so far, with the same days and the same cost per day as the project's own page. It stands apart from the recorded cost, and the order of the list and the note above the estimate do not count it.
+- A machine without a cost per day is counted and named, and an unknown cost is never shown as zero.
+- **The file** has three more columns at its end, so a sheet that reads the first nine keeps working: the machines, those without a cost per day, and the hire so far. That last cell is empty when no cost per day is known.
+
+Evidence: [EV-11ed6f99-81cf-4115-b16b-918bdb24bd2b](../evidence/ev-11ed6f99-81cf-4115-b16b-918bdb24bd2b.md).
 
 Evidence for the page per project: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
 

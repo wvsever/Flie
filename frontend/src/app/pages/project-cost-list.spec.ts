@@ -14,6 +14,9 @@ const row = (projectId: string, estimatedCents: number | null, recordedCents: nu
   estimatedCents,
   withoutCost: 0,
   recordedCents,
+  hiredMachines: 0,
+  hiredWithoutCost: 0,
+  hiredCents: 0,
 });
 
 describe('ProjectCostListPage (BC10)', () => {
@@ -65,15 +68,44 @@ describe('ProjectCostListPage (BC10)', () => {
     expect(text).toContain('linked to no project, so missing here: 3');
   });
 
+  it('shows hire apart from the recorded cost, and never as zero when no cost per day is known', async () => {
+    const { cards } = await open({
+      projects: [
+        { ...row('a', 200_000, 190_000), hiredMachines: 1, hiredCents: 145_000 },
+        { ...row('b', 200_000, 150_000), hiredMachines: 1, hiredWithoutCost: 1 },
+        row('c', 200_000, 150_000),
+      ],
+      unlinkedInvoices: 0,
+    });
+    expect(cards[0]?.querySelector('[data-hired]')?.textContent).toContain('1,450.00');
+    // 1,900 recorded and 1,450 hired are not added up, so nothing is above the estimate.
+    expect(cards[0]?.querySelector('[data-over]')).toBeNull();
+    expect(cards[1]?.querySelector('[data-hired]')).toBeNull();
+    expect(cards[1]?.textContent).toContain('without a cost per day: 1');
+    expect(cards[2]?.textContent).not.toContain('Hired machines');
+  });
+
   it('writes the rows to a file, with an unknown estimate left empty', () => {
     const csv = projectCostCsv([
-      { ...row('b', 100_000, 110_050), invoicedCents: -50 },
-      { ...row('a', null, 150_000), projectLabel: '=Roof "A"', withoutCost: 2 },
+      {
+        ...row('b', 100_000, 110_050),
+        invoicedCents: -50,
+        hiredMachines: 2,
+        hiredWithoutCost: 1,
+        hiredCents: 145_000,
+      },
+      {
+        ...row('a', null, 150_000),
+        projectLabel: '=Roof "A"',
+        withoutCost: 2,
+        hiredMachines: 1,
+        hiredWithoutCost: 1,
+      },
     ]);
     expect(csv.split('\r\n')).toEqual([
-      '"project","acceptedExclVat","invoicedExclVat","estimatedExclVatWithoutLabour","linesWithoutCostPrice","recordedCost","aboveEstimate","currency","projectId"',
-      '"Project b (synthetic)","5000","-0.5","1000","0","1100.5","100.5","EUR","b"',
-      `"'=Roof ""A""","5000","1200","","2","1500","","EUR","a"`,
+      '"project","acceptedExclVat","invoicedExclVat","estimatedExclVatWithoutLabour","linesWithoutCostPrice","recordedCost","aboveEstimate","currency","projectId","hiredMachines","hiredWithoutDayCost","hireSoFarNotInRecordedCost"',
+      '"Project b (synthetic)","5000","-0.5","1000","0","1100.5","100.5","EUR","b","2","1","1450"',
+      `"'=Roof ""A""","5000","1200","","2","1500","","EUR","a","1","1",""`,
       '',
     ]);
   });

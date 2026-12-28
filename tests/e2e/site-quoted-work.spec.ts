@@ -84,7 +84,8 @@ test('a supervisor sees the accepted work without prices once it is switched on'
   await expect(card).toContainText('Wall tiles (demo)');
   await expect(card).toContainText('18.5');
   await expect(card).not.toContainText('€');
-  await expect(card).not.toContainText('39');
+  // The whole price: the card also shows a time, which can hold the same digits.
+  await expect(card).not.toContainText(/39[.,]95/);
   await expectNoAxeViolations(page);
   await card.screenshot({ path: 'test-results/site-quoted-work.png' });
   expect(problems).toEqual([]);
