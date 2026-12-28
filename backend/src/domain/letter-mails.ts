@@ -14,6 +14,7 @@ export const LETTER_KINDS = [
   'late-claim',
   'access-notice',
   'purchase-order',
+  'snag-list',
 ] as const;
 export type LetterKind = (typeof LETTER_KINDS)[number];
 

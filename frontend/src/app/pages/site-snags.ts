@@ -31,6 +31,7 @@ import {
   LOCATION_MAX,
   responsibleCompanies,
   snagActionPath,
+  snagLetter,
   snagsPath,
   withQueuedSnags,
   type ShownSnag,
@@ -39,6 +40,7 @@ import {
   type SnagAction,
   type SnagState,
 } from '../shared/snags';
+import { LetterMail } from './letter-mail';
 
 const KNOWN_REASONS = new Set([
   'site-archived',
@@ -64,6 +66,7 @@ function reasonKey(status: number, reason: string | null): MessageKey {
  */
 @Component({
   selector: 'flie-site-snags',
+  imports: [LetterMail],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
@@ -408,11 +411,11 @@ function reasonKey(status: number, reason: string | null): MessageKey {
       @if (printCompanies().length > 0) {
         <div class="field">
           <label class="field-label" [for]="'snag-print-for-' + siteId()">{{
-            i18n.t('snags.printFor')
+            i18n.t(admin() ? 'snags.printOrMailFor' : 'snags.printFor')
           }}</label>
           <select
             [id]="'snag-print-for-' + siteId()"
-            (change)="printEmployer.set($any($event.target).value)"
+            (change)="chooseCompany($any($event.target).value)"
           >
             <option value="" [selected]="printEmployer() === ''">
               {{ i18n.t('snags.printAll') }}
@@ -439,7 +442,29 @@ function reasonKey(status: number, reason: string | null): MessageKey {
             {{ i18n.t('snags.printProject') }}
           </button>
         }
+        @if (mailable(); as to) {
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [attr.aria-expanded]="mailing() !== null"
+            (click)="mail(to)"
+          >
+            {{ i18n.t('snags.mail', { company: to.name }) }}
+          </button>
+        }
       </p>
+      @if (mailing(); as mailing) {
+        <flie-letter-mail
+          kind="snag-list"
+          whenOff="snags.mailOff"
+          [subjectId]="siteId()"
+          [companyId]="mailing.companyId"
+          [title]="mailing.title"
+          [paragraphs]="mailing.paragraphs"
+          [writtenOn]="mailing.writtenOn"
+          [canSend]="siteActive() && mailing.open > 0"
+        />
+      }
 
       @if (admin()) {
         <p class="small muted">{{ i18n.t('snags.knownDefects') }}</p>
@@ -566,6 +591,17 @@ export class SiteSnags implements OnInit, OnDestroy {
   /** One company to print the list for, chosen in the browser; '' prints every snag. */
   protected readonly printEmployer = signal('');
   protected readonly printCompanies = computed(() => responsibleCompanies(this.shown()));
+  /** The other company an administrator chose above; its list can go by e-mail (ADR 0190). */
+  protected readonly mailable = computed(() => {
+    const id = this.printEmployer();
+    if (!this.admin() || this.parties().some((party) => party.id === id && party.ownCompany))
+      return null;
+    return this.printCompanies().find((company) => company.id === id) ?? null;
+  });
+  /** The letter being written, as the list was when it was opened. */
+  protected readonly mailing = signal<
+    (ReturnType<typeof snagLetter> & { companyId: string; open: number; writtenOn: string }) | null
+  >(null);
   protected readonly printGroups = computed(() => {
     const only = this.printEmployer();
     if (this.printProject() && this.projectSnags() !== null)
@@ -673,6 +709,29 @@ export class SiteSnags implements OnInit, OnDestroy {
   protected async assign(snag: ShownSnag, partyId: string): Promise<void> {
     await this.queueAction(snag, 'assign', {
       responsibleEmployerId: partyId === '' ? null : partyId,
+    });
+  }
+
+  protected chooseCompany(id: string): void {
+    this.mailing.set(null);
+    this.printEmployer.set(id);
+  }
+
+  /** Only what the server has: a snag that still waits on this phone is not in the letter. */
+  protected mail(to: { readonly id: string; readonly name: string }): void {
+    if (this.mailing() !== null) {
+      this.mailing.set(null);
+      return;
+    }
+    const open = forCompany(this.shown(), to.id).filter(
+      (snag) => snag.state === 'open' && !snag.waiting,
+    );
+    const site = this.siteLabel() || (this.data()?.snags[0]?.siteLabel ?? '');
+    this.mailing.set({
+      ...snagLetter(this.i18n, open, site, to.name, this.company.name()),
+      companyId: to.id,
+      open: open.length,
+      writtenOn: localToday(this.company.timeZone()),
     });
   }
 

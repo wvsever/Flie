@@ -23,7 +23,8 @@ export type LetterKind =
   | 'contract-renewal'
   | 'late-claim'
   | 'access-notice'
-  | 'purchase-order';
+  | 'purchase-order'
+  | 'snag-list';
 
 interface SentLetter {
   readonly id: string;
@@ -50,6 +51,7 @@ const REFUSALS = [
   'mail-not-configured',
   'site-archived',
   'order-closed',
+  'no-snags',
   'not-waiting',
   'not-renewing',
   'no-claim',
@@ -250,6 +252,8 @@ export class LetterMail {
   readonly kind = input.required<LetterKind>();
   /** The site, complaint, invoice, quotation version, contract, notice or order the letter is about. */
   readonly subjectId = input.required<string>();
+  /** The company a snag list goes to; no other letter has one. */
+  readonly companyId = input<string | null>(null);
   /** Names the button and the part; two letters about one record can stand on one page. */
   readonly label = input<MessageKey>('letterMail.title');
   /** The subject and the text to start from; the office may change both. */
@@ -289,6 +293,7 @@ export class LetterMail {
     effect(() => {
       const kind = this.kind();
       const subjectId = this.subjectId();
+      this.companyId();
       untracked(() => {
         this.state.set(null);
         this.message.set(null);
@@ -307,14 +312,17 @@ export class LetterMail {
   }
 
   private async load(kind: LetterKind, subjectId: string): Promise<void> {
+    const companyId = this.companyId();
+    const current = (): boolean =>
+      this.kind() === kind && this.subjectId() === subjectId && this.companyId() === companyId;
+    const company = companyId === null ? '' : `&companyId=${companyId}`;
     try {
       const state = await this.api.get<LetterMails>(
-        `/letter-mails?kind=${kind}&subjectId=${subjectId}`,
+        `/letter-mails?kind=${kind}&subjectId=${subjectId}${company}`,
       );
-      if (this.kind() === kind && this.subjectId() === subjectId) this.state.set(state);
+      if (current()) this.state.set(state);
     } catch {
-      if (this.kind() === kind && this.subjectId() === subjectId)
-        this.message.set({ key: 'letterMail.error.unread', error: true });
+      if (current()) this.message.set({ key: 'letterMail.error.unread', error: true });
     }
   }
 
@@ -356,6 +364,7 @@ export class LetterMail {
     const fields = {
       kind: this.kind(),
       subjectId: this.subjectId(),
+      ...(this.companyId() === null ? {} : { companyId: this.companyId() }),
       recipient: this.recipient().trim(),
       copyTo: this.copyTo().trim() || null,
       subject: this.subject(),

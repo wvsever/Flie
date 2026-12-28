@@ -3,6 +3,7 @@ import type {
   LetterMail,
   LetterMailStore,
   LetterState,
+  LetterSubject,
   StoredLetterMail,
 } from '../../application/letter-mails';
 import type { MailFailure } from '../../application/mail-ports';
@@ -20,6 +21,7 @@ const COLUMN = {
   'late-claim': 'invoice_id',
   'access-notice': 'notice_id',
   'purchase-order': 'order_id',
+  'snag-list': 'worksite_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -30,6 +32,14 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM site_access_notices n JOIN worksites s ON s.id = n.worksite_id WHERE n.id = ?`,
   'purchase-order': `SELECT o.state <> 'ordered' AS closed, ${NO_INVOICE}
     FROM purchase_orders o WHERE o.id = ?`,
+  // Only a company with snags on this site, or one that got a list before; never the own company.
+  'snag-list': `SELECT s.state <> 'active' OR NOT EXISTS (SELECT 1 FROM snags n
+        WHERE n.worksite_id = s.id AND n.responsible_employer_id = e.id AND n.state = 'open') AS closed,
+      ${NO_INVOICE}
+    FROM worksites s JOIN employers e ON e.id = ?2 AND e.own_company = 0
+    WHERE s.id = ?1 AND (
+      EXISTS (SELECT 1 FROM snags n WHERE n.worksite_id = s.id AND n.responsible_employer_id = e.id)
+      OR EXISTS (SELECT 1 FROM letter_mails m WHERE m.employer_id = e.id AND m.worksite_id = s.id))`,
   'after-sales': `SELECT 0 AS closed, ${NO_INVOICE} FROM after_sales_files f WHERE f.id = ?`,
   'payment-reminder': `SELECT 0 AS closed,
       EXISTS (SELECT 1 FROM invoice_collections c
@@ -76,6 +86,7 @@ interface Row {
   contract_id: string | null;
   notice_id: string | null;
   order_id: string | null;
+  employer_id: string | null;
   recipient: string;
   copy_to: string | null;
   subject: string;
@@ -93,6 +104,7 @@ const toMail = (row: Row): LetterMail => ({
   id: row.id,
   kind: row.kind,
   subjectId: row[COLUMN[row.kind]] ?? '',
+  companyId: row.employer_id,
   recipient: row.recipient,
   copyTo: row.copy_to,
   subject: row.subject,
@@ -115,9 +127,14 @@ export class D1LetterMailStore implements LetterMailStore {
     private readonly newId: () => string = () => crypto.randomUUID(),
   ) {}
 
-  async facts(kind: LetterKind, subjectId: string, on: LocalDate): Promise<LetterFacts | null> {
+  async facts(about: LetterSubject, on: LocalDate): Promise<LetterFacts | null> {
+    const { kind, subjectId, companyId } = about;
     const dated = kind === 'contract-renewal' || kind === 'late-claim';
-    const values = dated ? [subjectId, on] : [subjectId];
+    const values = dated
+      ? [subjectId, on]
+      : companyId === null
+        ? [subjectId]
+        : [subjectId, companyId];
     const row = await this.db
       .prepare(FACTS[kind])
       .bind(...values)
@@ -130,7 +147,19 @@ export class D1LetterMailStore implements LetterMailStore {
     return row === null ? null : { ...row, closed: row.closed === 1, disputed: row.disputed === 1 };
   }
 
-  async suggested(kind: LetterKind, subjectId: string, on: LocalDate): Promise<string | null> {
+  async suggested(about: LetterSubject, on: LocalDate): Promise<string | null> {
+    const { kind, subjectId, companyId } = about;
+    // The last address a list for the same company went to, whatever the site.
+    if (kind === 'snag-list') {
+      const last = await this.db
+        .prepare(
+          `SELECT recipient FROM letter_mails WHERE employer_id = ? AND state = 'sent'
+           ORDER BY created_at DESC LIMIT 1`,
+        )
+        .bind(companyId)
+        .first<{ recipient: string }>();
+      return last?.recipient ?? null;
+    }
     // A contract's customer is typed text, so only an earlier letter about it says the address.
     if (kind === 'contract-renewal') {
       const last = await this.db
@@ -183,13 +212,13 @@ export class D1LetterMailStore implements LetterMailStore {
     return row?.address ?? null;
   }
 
-  async list(kind: LetterKind, subjectId: string): Promise<LetterMail[]> {
+  async list({ kind, subjectId, companyId }: LetterSubject): Promise<LetterMail[]> {
     const { results } = await this.db
       .prepare(
-        `SELECT * FROM letter_mails WHERE ${COLUMN[kind]} = ? AND kind = ?
+        `SELECT * FROM letter_mails WHERE ${COLUMN[kind]} = ? AND kind = ? AND employer_id IS ?
          ORDER BY created_at DESC, id LIMIT 100`,
       )
-      .bind(subjectId, kind)
+      .bind(subjectId, kind, companyId)
       .all<Row>();
     return results.map(toMail);
   }
@@ -226,14 +255,15 @@ export class D1LetterMailStore implements LetterMailStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO letter_mails (id, kind, ${COLUMN[value.kind]}, recipient, copy_to, subject, body,
+            `INSERT INTO letter_mails (id, kind, ${COLUMN[value.kind]}, employer_id, recipient, copy_to, subject, body,
                written_on, provider, state, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           )
           .bind(
             value.id,
             value.kind,
             value.subjectId,
+            value.companyId,
             value.recipient,
             value.copyTo,
             value.subject,

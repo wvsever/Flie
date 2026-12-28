@@ -76,3 +76,7 @@ Status: accepted by the agent on 27 December 2026 for [BC19](../belgian-construc
 - **The subcontractor's link** shows the day of an open snag, and so does the list printed for one company. The full handover list does not, because it goes to the customer.
 
 No new personal data. Not in this amendment: a message to the subcontractor, and a history of earlier days. Evidence: [EV-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35](../evidence/ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35.md).
+
+## Amendment, 28 December 2026: a company's snags by e-mail
+
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6): the message to the subcontractor that the earlier amendments left out. An administrator sends it from the snag list, one letter at a time; nothing goes out by itself. What it holds and how it is kept stands in [ADR 0190](0190-letters-by-email.md#amendment-a-subcontractors-snags-on-a-site-28-december-2026). Reminders to a subcontractor by themselves, photos in the e-mail and one letter for several sites are not built.

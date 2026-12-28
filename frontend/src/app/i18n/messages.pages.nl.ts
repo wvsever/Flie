@@ -4701,6 +4701,16 @@ export const pagesNl: PageMessages = {
   'snags.error.invalid-transition': 'Dit punt staat niet meer in die stand.',
   'snags.printFor': 'Afdrukken voor',
   'snags.printAll': 'Alle bedrijven',
+  'snags.printOrMailFor': 'Afdrukken of mailen voor',
+  'snags.mail': 'E-mail aan {company}',
+  'snags.mailSubject': 'Op te lossen punten: {site}',
+  'snags.mailOpening':
+    'Dag,\n\nDeze punten op de werf {site} zijn nog op te lossen door {company}.',
+  'snags.mailMore': 'En nog {count} die niet in deze mail pasten.',
+  'snags.mailConfirm': 'Wil je laten weten wanneer een punt opgelost is?',
+  'snags.mailClosing': 'Met vriendelijke groeten,',
+  'snags.mailOff':
+    'Om deze lijst van hieruit te mailen, zet een beheerder eerst ‘Brieven per e-mail’ aan bij Keuzes van het bedrijf.',
   'snagLinks.title': 'Links voor onderaannemers',
   'snagLinks.intro':
     'Stuur een onderaannemer een link naar de opleverpunten die hij op deze werf moet herstellen. Hij toont waar elk punt is, wat er mis is, de stand, datums en foto’s, niets over andere bedrijven of personen, en laat geen wijzigingen toe.',
@@ -13582,6 +13592,8 @@ export const pagesNl: PageMessages = {
   'letterMail.none': 'Er is geen e-mail verstuurd.',
   'letterMail.error.order-closed':
     'Deze bestelling is afgesloten of geannuleerd, dus er vertrekt geen e-mail.',
+  'letterMail.error.no-snags':
+    'De werf is gearchiveerd of dit bedrijf heeft hier niets meer op te lossen, dus er vertrekt geen e-mail.',
   'letterMail.error.no-claim':
     'Voor deze factuur kun je nog geen rente en kosten vragen. Kijk het soort klant en de eerste herinnering na.',
   'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen brief.',
@@ -13621,7 +13633,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte, de verwittiging dat een onderhoudscontract verlengt en een bestelling bij een leverancier. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte, de verwittiging dat een onderhoudscontract verlengt, een bestelling bij een leverancier en de opleverpunten van een onderaannemer op een werf. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

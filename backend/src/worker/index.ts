@@ -4207,6 +4207,7 @@ const OFFICE_MONEY_HANDLERS = {
         c.actor,
         c.url.searchParams.get('kind'),
         c.url.searchParams.get('subjectId'),
+        c.url.searchParams.get('companyId'),
       ),
     (value) => value,
   ),

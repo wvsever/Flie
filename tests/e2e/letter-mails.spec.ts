@@ -124,3 +124,70 @@ test('an administrator e-mails an order to the supplier', async ({ page }) => {
   expect(mails).toMatchObject([{ kind: 'purchase-order' }]);
   expect(problems).toEqual([]);
 });
+
+// BC19: a subcontractor gets its own open snags on one site, and no other company's.
+test('an administrator e-mails a subcontractor its snags', async ({ page }) => {
+  const problems = collectProblems(page);
+  const stamp = String(Date.now());
+  await signInAs(page, /Alex Admin/);
+  const recorded = await page.evaluate(
+    async ({ snags }) => {
+      const answers: number[] = [];
+      for (const [location, responsibleEmployerId] of snags) {
+        const response = await fetch(
+          '/api/v1/worksites/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01/snags',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              id: crypto.randomUUID(),
+              location,
+              description: 'To put right (demo)',
+              responsibleEmployerId,
+            }),
+          },
+        );
+        answers.push(response.status);
+      }
+      return answers;
+    },
+    {
+      snags: [
+        [`Chimney ${stamp}`, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02'],
+        [`Skirting ${stamp}`, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01'],
+      ],
+    },
+  );
+  expect(recorded).toEqual([201, 201]);
+  const mails: Record<string, unknown>[] = [];
+  await page.route('**/api/v1/letter-mails**', async (route) => {
+    if (route.request().method() === 'POST') {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      const mail = { ...body, state: 'sent', failure: null, createdAt: new Date().toISOString() };
+      mails.push(mail);
+      return route.fulfill({ status: 201, json: { mail, replayed: false } });
+    }
+    return route.fulfill({
+      json: { enabled: true, from: 'office@example.invalid', suggested: null, mails },
+    });
+  });
+  await page.goto('/sites/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01');
+  const list = page.locator('flie-site-snags');
+  await list
+    .getByLabel('Print or e-mail for')
+    .selectOption({ value: '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02' });
+  await list.getByRole('button', { name: /^E-mail to Example Roofing/ }).click();
+  await list.getByRole('button', { name: 'Send by e-mail' }).click();
+  const text = list.getByLabel('Text', { exact: true });
+  await expect(text).toHaveValue(new RegExp(`Chimney ${stamp}: To put right`));
+  await expect(text).not.toHaveValue(new RegExp(`Skirting ${stamp}`));
+  await list.getByLabel('E-mail address').fill('roofer@example.invalid');
+  await expectNoAxeViolations(page);
+  await list.getByRole('button', { name: 'Send…' }).click();
+  await list.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(list.locator('[data-letter]')).toContainText('roofer@example.invalid');
+  expect(mails).toMatchObject([
+    { kind: 'snag-list', companyId: '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02' },
+  ]);
+  expect(problems).toEqual([]);
+});

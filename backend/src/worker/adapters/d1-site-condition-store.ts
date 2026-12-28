@@ -542,7 +542,7 @@ export class D1SiteConditionStore implements SiteConditionStore {
       this.db
         .prepare(
           `DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
-             WHERE (m.worksite_id IS NOT NULL OR m.notice_id IS NOT NULL) AND m.written_on < ?1
+             WHERE m.kind IN ('street-invitation', 'access-notice') AND m.written_on < ?1
              ORDER BY m.written_on, m.id LIMIT 100)`,
         )
         .bind(beforeDay),

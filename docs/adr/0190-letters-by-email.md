@@ -90,3 +90,18 @@ Accepted by the agent for [BC13](../belgian-construction/bc13.md) under [D-5976a
 - It goes with its order. It counts towards the 50 letters in 24 hours.
 
 Evidence: [EV-370331f4-8de0-4d9d-a51c-4a99e5eee754](../evidence/ev-370331f4-8de0-4d9d-a51c-4a99e5eee754.md).
+
+## Amendment: a subcontractor's snags on a site (28 December 2026)
+
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Migration `0302_snag_list_letters.sql`. A ninth letter: the open snags of [ADR 0040](0040-snag-list.md) that one other company has to fix on one site.
+
+- **From the snag list on the site page, for administrators.** Choose the company that was already there to print for, then **E-mail to** that company. The own company gets no such letter.
+- **It holds what the read-only link shows as text:** where, what is wrong and the day it must be ready. Not who recorded a snag, no other company's snags, no photos and no link: a link's token stays out of stored letters.
+- Only open snags the server already has. One reported fixed is left out, because the company has nothing to do about it. What no longer fits in 10,000 characters is counted in the letter.
+- **It is the one letter about two records,** a site and a company, so `letter_mails` has `employer_id` too and the API a `companyId`. Every other kind refuses one.
+- It is refused with `no-snags` when the site is archived or nothing is open for that company. Earlier letters can still be read and removed.
+- **An address is proposed only for the same company:** the last one a list for it went to, on any site.
+- It needs no register of its own. It goes with its site or company, not after the years for photos of the street. It counts towards the 50 letters in 24 hours.
+- Sending changes nothing on a snag, and nobody is told later when one is accepted or reopened.
+
+Evidence: [EV-1c2a4256-b189-490c-807a-d678e754b58f](../evidence/ev-1c2a4256-b189-490c-807a-d678e754b58f.md).

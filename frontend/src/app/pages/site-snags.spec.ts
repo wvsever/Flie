@@ -6,7 +6,7 @@ import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Outbox } from '../offline/outbox';
 import { Session } from '../session/session.service';
-import type { SiteSnags as SiteSnagsData, Snag } from '../shared/snags';
+import { snagLetter, type SiteSnags as SiteSnagsData, type Snag } from '../shared/snags';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { SiteSnags } from './site-snags';
@@ -175,6 +175,60 @@ describe('SiteSnags', () => {
     expect(root.querySelectorAll('[data-late]')).toHaveLength(0);
     expect(must(root.querySelector<HTMLInputElement>('#snag-ready-a')).value).toBe('2999-02-03');
     expect(() => button('Save the day')).toThrow();
+  });
+
+  it('starts an e-mail to one other company with only its open snags, for administrators', async () => {
+    const roof = { responsibleEmployerId: 'roof', responsibleName: 'Roofing' };
+    const own = { responsibleEmployerId: 'own', responsibleName: 'Flie Demo' };
+    await render(
+      DATA(
+        [
+          snag('a', { ...roof, fixBy: '2026-06-05', description: 'Tile\n cracked' }),
+          snag('b', { ...roof, state: 'fixed' }),
+          snag('c', own),
+        ],
+        true,
+      ),
+    );
+    const choose = (id: string): void => {
+      const only = must(root.querySelector<HTMLSelectElement>('#snag-print-for-s1'));
+      only.value = id;
+      only.dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+    };
+    // A supervisor chooses a company to print for; only administrators e-mail.
+    choose('roof');
+    expect(() => button('E-mail to Roofing')).toThrow();
+    fixture.componentRef.setInput('admin', true);
+    choose('own');
+    expect(() => button('E-mail to Flie Demo')).toThrow();
+    choose('roof');
+    button('E-mail to Roofing').click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/letter-mails?kind=snag-list&subjectId=s1&companyId=roof')
+      .flush({ enabled: true, from: 'office@example.invalid', suggested: null, mails: [] });
+    await settle(fixture);
+    button('Send by e-mail').click();
+    fixture.detectChanges();
+    const text = must(root.querySelector<HTMLTextAreaElement>('#snag-list-text')).value;
+    expect(text).toContain('Harbour Lane 12 are still to be fixed by Roofing');
+    expect(text).toContain('1. Room a: Tile cracked (ready by');
+    expect(text).not.toMatch(/Room [bc]|Robin/);
+    // Another company is another letter.
+    choose('own');
+    expect(root.querySelector('#snag-list-text')).toBeNull();
+  });
+
+  it('counts the snags that do not fit in one e-mail', () => {
+    const many = Array.from({ length: 12 }, (_, n) =>
+      snag(String(n), { description: 'x'.repeat(1000) }),
+    );
+    const i18n = TestBed.inject(I18n);
+    const { paragraphs } = snagLetter(i18n, many, 'Site', 'Roofing', 'Company');
+    expect(paragraphs[1]?.split('\n')).toHaveLength(8);
+    expect(paragraphs).toHaveLength(5);
+    expect(paragraphs.join('\n\n').length).toBeLessThan(10_000);
   });
 
   it('builds the handover list with every snag and its state', async () => {
