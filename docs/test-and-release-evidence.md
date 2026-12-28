@@ -247,3 +247,4 @@
 | [EV-91d9d67e-b674-4a35-8e82-42798fc02afd](evidence/ev-91d9d67e-b674-4a35-8e82-42798fc02afd.md#ev-91d9d67e-b674-4a35-8e82-42798fc02afd) | Searching customer payments, orders, tools, workers and sites (BC66, BC13, BC72) |
 | [EV-1c2a4256-b189-490c-807a-d678e754b58f](evidence/ev-1c2a4256-b189-490c-807a-d678e754b58f.md#ev-1c2a4256-b189-490c-807a-d678e754b58f) | A subcontractor's snags by e-mail (BC19) |
 | [EV-59551520-6219-49f1-872a-2055355fc75b](evidence/ev-59551520-6219-49f1-872a-2055355fc75b.md#ev-59551520-6219-49f1-872a-2055355fc75b) | Open snags on all sites (BC19) |
+| [EV-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2](evidence/ev-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2.md#ev-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2) | Open snags of all sites on paper (BC19) |

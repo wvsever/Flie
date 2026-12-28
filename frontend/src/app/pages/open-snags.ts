@@ -1,10 +1,18 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { ListSearch } from '../shared/list-search';
 import { PageRun, RunMessage } from '../shared/page-run';
+import { PRINT_AREA_STYLES, printArea } from '../shared/print-area';
 import { matchesSearch } from '../shared/site-search';
 import { bySite, forCompany, isLate, responsibleCompanies, type Snag } from '../shared/snags';
 import { localToday } from '../shared/today';
@@ -38,12 +46,15 @@ const NOBODY = 'nobody';
 /**
  * What is still to be fixed or accepted on every active site (BC19, ADR 0040), for administrators
  * and for supervisors on the sites they lead today. One company's snags on all sites stand
- * together, for a call or a visit. Changes are made on the site's own list.
+ * together, for a call or a visit, also on paper. Changes are made on the site's own list.
  */
 @Component({
   selector: 'flie-open-snags',
   imports: [RouterLink, RunMessage, ListSearch],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // The print rules hide the rest of the page, so they cannot be scoped to this component.
+  encapsulation: ViewEncapsulation.None,
+  styles: PRINT_AREA_STYLES,
   template: `
     <div class="page">
       <p>
@@ -97,6 +108,13 @@ const NOBODY = 'nobody';
             [query]="query()"
             (queryChange)="query.set($event)"
           />
+          @if (rows().length > 0) {
+            <p>
+              <button type="button" class="btn btn-secondary" (click)="print(paper)">
+                {{ i18n.t('openSnags.print') }}
+              </button>
+            </p>
+          }
         }
         @for (group of groups(); track group.snags[0]?.worksiteId) {
           <section class="card" [attr.aria-label]="group.siteLabel" data-site>
@@ -132,6 +150,54 @@ const NOBODY = 'nobody';
         } @empty {
           <p>{{ i18n.t(page.snags.length === 0 ? 'openSnags.none' : 'openSnags.noMatch') }}</p>
         }
+        <!-- Only on paper: exactly what the choices and the search leave on the page. -->
+        <article class="print-area" #paper>
+          <h1>{{ profile.name() }} · {{ i18n.t('openSnags.title') }}</h1>
+          <p>
+            {{ i18n.t('snags.responsible') }}: {{ companyName() }} · {{ i18n.t(partKey(part())) }}
+          </p>
+          @if (query().trim(); as query) {
+            <p>{{ i18n.t('openSnags.printedSearch', { query }) }}</p>
+          }
+          @if (page.more) {
+            <p>{{ i18n.t('openSnags.more', { count: page.snags.length }) }}</p>
+          }
+          <p>{{ i18n.t('snags.printedOn', { date: i18n.formatLocalDate(today()) }) }}</p>
+          @for (group of groups(); track group.snags[0]?.worksiteId) {
+            <h2>{{ group.siteLabel }}</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>{{ i18n.t('snags.location') }}</th>
+                  <th>{{ i18n.t('snags.description') }}</th>
+                  @if (company() === '') {
+                    <th>{{ i18n.t('snags.responsible') }}</th>
+                  }
+                  <th>{{ i18n.t('snags.state') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (snag of group.snags; track snag.id; let n = $index) {
+                  <tr>
+                    <td>{{ n + 1 }}</td>
+                    <td>{{ snag.location }}</td>
+                    <td>{{ snag.description }}</td>
+                    @if (company() === '') {
+                      <td>{{ snag.responsibleName ?? i18n.t('snags.nobody') }}</td>
+                    }
+                    <td>
+                      {{ i18n.t(partKey(snag.state === 'open' ? 'open' : 'fixed')) }}
+                      @if (snag.state === 'open' && snag.fixBy) {
+                        ({{ i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) }) }})
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </article>
       }
     </div>
   `,
@@ -139,7 +205,7 @@ const NOBODY = 'nobody';
 export default class OpenSnagsPage {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
-  private readonly profile = inject(CompanyProfile);
+  protected readonly profile = inject(CompanyProfile);
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly page = signal<OpenSnags | null>(null);
   protected readonly parts = PARTS;
@@ -173,12 +239,27 @@ export default class OpenSnagsPage {
   );
   protected readonly groups = computed(() => bySite(this.rows()));
 
+  /** Whose snags the page shows, as the choice reads. */
+  protected readonly companyName = computed(() => {
+    const id = this.company();
+    if (id === '') return this.i18n.t('snags.printAll');
+    return this.companies().find((party) => party.id === id)?.name ?? this.i18n.t('snags.nobody');
+  });
+
   constructor() {
     void this.run.do(() => Promise.resolve());
   }
 
   protected late(snag: OpenSnag): boolean {
-    return isLate(snag, localToday(this.profile.timeZone()));
+    return isLate(snag, this.today());
+  }
+
+  protected today(): string {
+    return localToday(this.profile.timeZone());
+  }
+
+  protected print(paper: HTMLElement): void {
+    printArea(paper);
   }
 
   protected partKey(part: Part): `openSnags.part.${Part}` {

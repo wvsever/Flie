@@ -41,6 +41,20 @@ test("the office finds one company's snags on all sites; a supervisor sees their
   await expect(rows).toHaveCount(2);
   await expect(rows.filter({ hasText: 'Gutter (demo)' })).toBeVisible();
   await expectNoAxeViolations(page);
+  // On paper only that company's list, one table per site.
+  await page.evaluate(() => {
+    window.print = () => undefined;
+  });
+  await page.getByRole('button', { name: 'Print this list' }).click();
+  const paper = page.locator('.print-area.printing');
+  await expect(paper).toHaveCount(1);
+  await page.emulateMedia({ media: 'print' });
+  await expect(paper.getByRole('table')).toHaveCount(2);
+  await expect(paper).not.toContainText('Hall floor (demo)');
+  await expect(page.getByLabel('To be fixed by')).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(paper).toHaveCount(0);
   await rows.getByRole('link', { name: 'Chimney (demo)' }).click();
   await expect(page).toHaveURL(new RegExp(`/sites/${HARBOUR}#snag-`));
 

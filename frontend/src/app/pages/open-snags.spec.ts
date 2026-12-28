@@ -72,6 +72,44 @@ describe('OpenSnagsPage (BC19)', () => {
     expect(root.textContent).toContain('No snag matches this choice.');
   });
 
+  it("prints one company's list of every site, as the choices leave it", async () => {
+    const print = vi.spyOn(window, 'print').mockReturnValue();
+    const { root, choose } = await open({
+      more: false,
+      snags: [
+        snag('a', 's1', { ...roof, fixBy: '2030-01-31' }),
+        snag('b', 's1'),
+        snag('c', 's2', { ...roof, state: 'fixed' }),
+      ],
+    });
+    const paper = must(root.querySelector<HTMLElement>('.print-area'));
+    expect(paper.querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(paper.querySelectorAll('table:first-of-type th')).toHaveLength(5);
+    choose('#open-snags-company', 'roof');
+    expect(paper.textContent).toContain('To be fixed by: Roofing · Open and fixed');
+    expect(paper.textContent).not.toContain('Room b');
+    expect(paper.textContent).toContain('ready by 31 Jan 2030');
+    expect(paper.querySelectorAll('table')).toHaveLength(2);
+    // The company stands above the tables, not on every line.
+    expect(paper.querySelectorAll('table:first-of-type th')).toHaveLength(4);
+    const button = must(
+      [...root.querySelectorAll('button')].find((each) => each.textContent.includes('Print')),
+    );
+    button.click();
+    await vi.waitFor(() => {
+      expect(print).toHaveBeenCalledOnce();
+    });
+    expect(paper.classList).toContain('printing');
+    window.dispatchEvent(new Event('afterprint'));
+    expect(paper.classList).not.toContain('printing');
+    choose('#open-snags-search', 'site s2', 'input');
+    expect(paper.textContent).toContain('Only what matches the search “site s2”.');
+    expect(paper.querySelectorAll('tbody tr')).toHaveLength(1);
+    choose('#open-snags-search', 'nothing like it', 'input');
+    expect(root.querySelector('button')).toBeNull();
+    print.mockRestore();
+  });
+
   it('searches the rows, and says when there are more or none', async () => {
     const { root, choose, places } = await open({
       more: true,
