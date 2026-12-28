@@ -1,4 +1,5 @@
 import type {
+  DiaryEngagement,
   DiaryEntry,
   DiaryMaterial,
   DiaryMessage,
@@ -7,7 +8,7 @@ import type {
   DiaryWrite,
   SiteDiaryStore,
 } from '../../application/site-diary-ports';
-import type { LocalDate } from '../../domain/dates';
+import type { DateRange, LocalDate } from '../../domain/dates';
 import type { DayMark, DayMeasure, DiaryWeather } from '../../domain/site-diary';
 
 interface Row {
@@ -197,6 +198,60 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
       this.audit(current.id, entry, String(version + 1)),
     ]);
     return (result?.meta.changes ?? 0) === 1 ? 'updated' : 'stale';
+  }
+
+  async entriesBetween(worksiteId: string, from: LocalDate, to: LocalDate): Promise<DiaryEntry[]> {
+    const { results } = await this.db
+      .prepare(
+        `${SELECT} WHERE d.worksite_id = ? AND d.diary_date BETWEEN ? AND ? ORDER BY d.diary_date`,
+      )
+      .bind(worksiteId, from, to)
+      .all<Row>();
+    return results.map(toEntry);
+  }
+
+  async supervisedBetween(
+    userId: string,
+    worksiteId: string,
+    from: LocalDate,
+    to: LocalDate,
+  ): Promise<DateRange[]> {
+    // The same people worksiteIdsForUser counts, for every day of the period at once.
+    const { results } = await this.db
+      .prepare(
+        `SELECT max(a.starts_on, e.starts_on) AS startsOn,
+           min(coalesce(a.ends_on, ?4), coalesce(e.ends_on, ?4)) AS endsOn
+         FROM assignments a JOIN workers w ON w.id = a.worker_id
+         JOIN engagements e ON e.worker_id = w.id
+         WHERE w.user_id = ?1 AND w.active = 1 AND a.worksite_id = ?2
+           AND a.site_role = 'supervisor'
+           AND max(a.starts_on, e.starts_on) <= ?4
+           AND min(coalesce(a.ends_on, ?4), coalesce(e.ends_on, ?4))
+             >= max(a.starts_on, e.starts_on, ?3)`,
+      )
+      .bind(userId, worksiteId, from, to)
+      .all<DateRange>();
+    return results;
+  }
+
+  async employersBetween(
+    workerIds: readonly string[],
+    from: LocalDate,
+    to: LocalDate,
+  ): Promise<DiaryEngagement[]> {
+    if (workerIds.length === 0) return [];
+    const { results } = await this.db
+      .prepare(
+        `SELECT e.worker_id AS workerId, p.display_name AS employerName,
+           e.starts_on AS startsOn, e.ends_on AS endsOn
+         FROM engagements e JOIN employers p ON p.id = e.employer_id
+         WHERE e.worker_id IN (SELECT value FROM json_each(?1))
+           AND e.starts_on <= ?3 AND (e.ends_on IS NULL OR e.ends_on >= ?2)
+         ORDER BY e.starts_on DESC, e.id`,
+      )
+      .bind(JSON.stringify(workerIds), from, to)
+      .all<DiaryEngagement>();
+    return results;
   }
 
   async people(workerIds: readonly string[], date: LocalDate): Promise<DiaryPerson[]> {

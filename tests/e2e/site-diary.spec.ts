@@ -123,3 +123,46 @@ test('a worker has no site diary', async ({ page }) => {
   await page.goto(`/sites/${HARBOUR_SITE}/diary`);
   await expect(page.getByRole('heading', { name: 'Site diary' })).toHaveCount(0);
 });
+
+// BC7 (ADR 0051 amendment): a week of the diary on one paper, for a customer.
+test('a supervisor reads and prints several days of the diary without names', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto(`/sites/${HARBOUR_SITE}/diary`);
+  const note = `Scaffold taken down (${String(Date.now())}).`;
+  const entry = page.getByRole('region', { name: 'Weather and note' });
+  await entry.getByLabel('Note for the day').fill(note);
+  await entry.getByRole('button', { name: 'Save' }).click();
+  await expect(entry.getByRole('status')).toContainText('Saved.');
+
+  await page.getByRole('link', { name: 'Several days on one page' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Site diary of several days', level: 1 }),
+  ).toBeVisible();
+  const today = page.getByRole('region').filter({ hasText: note });
+  await expect(today).toHaveCount(1);
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/site-diary-period.png', fullPage: true });
+
+  await page.evaluate(() => {
+    window.print = () => undefined;
+  });
+  await page.getByRole('button', { name: 'Print this period' }).click();
+  await expect(page.locator('body.printing-area')).toHaveCount(1);
+  await page.emulateMedia({ media: 'print' });
+  const paper = page.locator('.print-area.printing');
+  await expect(paper).toContainText(note);
+  await expect(paper).not.toContainText('Sam Supervisor');
+  await page.screenshot({ path: 'test-results/site-diary-period-print.png' });
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+
+  // A longer period than allowed is refused in words.
+  await page.getByLabel('First day').fill('2026-01-01');
+  await page.getByRole('button', { name: 'Show', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('at most 31 days');
+
+  await page.goto(`/sites/${YARD_SITE}/diary-period`);
+  await expect(page.getByRole('alert')).toBeVisible();
+  expect(problems.filter((problem) => !problem.includes('404'))).toEqual([]);
+});

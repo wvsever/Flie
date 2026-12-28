@@ -16,6 +16,8 @@ export const SUPERVISOR_ROUTES: Routes = [
     path: 'sites/:id/diary',
     loadComponent: () => import('./site-diary').then((m) => m.SiteDiary),
   },
+  // The same over several days, on one paper.
+  { path: 'sites/:id/diary-period', loadComponent: () => import('./site-diary-period') },
   // Weather stops of a site's day (BC6, ADR 0091), opened from the site page.
   {
     path: 'sites/:id/weather-stop',

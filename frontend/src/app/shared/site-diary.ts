@@ -4,6 +4,8 @@
  * weather and the note; everything else here is assembled for display and says plainly what was
  * not recorded. Advice only: nothing here is a legal record or blocks other work.
  */
+import type { I18n } from '../i18n/i18n.service';
+import type { PageKey } from '../i18n/messages';
 import type { Assignment, MaterialUnit, WorkOrder, WorkOrderState } from '../api/models';
 import type { Snag } from './snags';
 
@@ -276,6 +278,25 @@ export function summarize(sources: DiarySources): DiarySummary {
     photos,
     snagsRecorded,
   };
+}
+
+/** The weather in words, also when nobody picked one. */
+export const weatherText = (i18n: I18n, weather: DiaryWeather | null): string =>
+  i18n.t(weather === null ? 'diary.notRecorded' : `diary.weather.${weather}`);
+
+/** The day's mark and ticks in words; null when nobody marked the day. */
+export function measuresText(
+  i18n: I18n,
+  entry: Pick<DiaryEntry, 'dayMark' | 'measures'> | null,
+): string | null {
+  const mark = entry?.dayMark ?? null;
+  if (mark === null) return null;
+  const measures = (entry?.measures ?? []).map((one) =>
+    i18n.t(`diary.measure.${mark}.${one}` as PageKey),
+  );
+  return `${i18n.t(`diary.mark.${mark}`)}: ${
+    measures.length === 0 ? i18n.t('diary.noMeasures') : measures.join(' · ')
+  }`;
 }
 
 /** Hours and minutes as the weekly review shows them, e.g. 7:30. */

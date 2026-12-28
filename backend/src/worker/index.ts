@@ -1336,6 +1336,17 @@ const SITE_HANDLERS = {
     (c) => siteDiary.readDiaryDay(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
     (value) => value,
   ),
+  'worksite.diary.period': siteRead(
+    (c) =>
+      siteDiary.readDiaryPeriod(
+        c.sites,
+        c.actor,
+        id(c),
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (value) => value,
+  ),
   'worksite.diary.write': (c) =>
     withJson(c, async (body) => {
       const result = await siteDiary.writeDiaryEntry(c.sites, c.actor, id(c), body);

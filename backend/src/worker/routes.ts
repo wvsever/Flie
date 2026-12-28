@@ -609,6 +609,7 @@ export type RouteId =
   | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
+  | 'worksite.diary.period'
   // Weather stops (BC6, ADR 0091).
   | 'worksite.weatherStops.list'
   | 'worksite.weatherStops.create'
@@ -1642,6 +1643,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/diary',
     methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
+  { path: '/worksites/:id/diary-period', methods: { GET: 'worksite.diary.period' } },
   // Weather stops (BC6, ADR 0091): recorded on site, listed per month for the office.
   {
     path: '/worksites/:id/weather-stops',

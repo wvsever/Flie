@@ -28,7 +28,9 @@ import {
   isDayMark,
   isDiaryWeather,
   materialsByOrder,
+  measuresText,
   summarize,
+  weatherText,
   type DayMark,
   type DayMeasure,
   type DiaryEntry,
@@ -180,6 +182,8 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
           {{ i18n.t('diary.next') }} →
         </button>
       </nav>
+
+      <a [routerLink]="['/sites', id(), 'diary-period']">{{ i18n.t('diaryPeriod.link') }}</a>
 
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
@@ -840,12 +844,7 @@ export class SiteDiary implements OnInit, OnDestroy {
 
   /** The day's mark and ticks in words; null when nobody marked the day. */
   protected storedMeasures(entry: Pick<DiaryEntry, 'dayMark' | 'measures'> | null): string | null {
-    const mark = entry?.dayMark ?? null;
-    if (mark === null) return null;
-    const measures = (entry?.measures ?? []).map((one) => this.i18n.t(this.measureKey(mark, one)));
-    return `${this.i18n.t(this.markKey(mark))}: ${
-      measures.length === 0 ? this.i18n.t('diary.noMeasures') : measures.join(' · ')
-    }`;
+    return measuresText(this.i18n, entry);
   }
 
   protected async save(event: Event): Promise<void> {
@@ -890,7 +889,7 @@ export class SiteDiary implements OnInit, OnDestroy {
   }
 
   protected storedWeather(entry: DiaryEntry | null): string {
-    return entry?.weather ? this.weatherLabel(entry.weather) : this.i18n.t('diary.notRecorded');
+    return weatherText(this.i18n, entry?.weather ?? null);
   }
 
   protected stateKey(state: WorkOrder['state']): `workOrderState.${WorkOrder['state']}` {
