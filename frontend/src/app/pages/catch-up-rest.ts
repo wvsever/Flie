@@ -13,7 +13,7 @@ import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import type { RestOwed } from '../shared/working-time';
 import { readCatchUp, type PlanAbsence } from './catch-up-ledger';
-import { dayName, owedText, workedText } from './catch-up-text';
+import { dayName, owedText, shortText, workedText } from './catch-up-text';
 
 /**
  * The catch-up rest ledger for administrators (BC22, ADR 0044 amendment of 6 December 2026):
@@ -47,6 +47,9 @@ import { dayName, owedText, workedText } from './catch-up-text';
               <div class="row-main">
                 <span class="row-title">{{ line.workerName }} · {{ worked(line) }}</span>
                 <span class="row-meta">{{ owed(line) }}</span>
+                @if (short(line); as short) {
+                  <span class="row-meta" data-short>{{ short }}</span>
+                }
                 @if (line.state !== 'granted' && line.state !== 'unsettled') {
                   <span class="row-meta">{{ i18n.t('catchUp.next') }}</span>
                 }
@@ -116,6 +119,10 @@ export class CatchUpRestPage implements OnInit {
 
   protected owed(line: RestOwed): string {
     return owedText(line, this.i18n);
+  }
+
+  protected short(line: RestOwed): string | null {
+    return shortText(line, this.i18n);
   }
 
   protected stateLabel(line: RestOwed): string {

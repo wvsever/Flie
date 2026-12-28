@@ -33,6 +33,8 @@ export const DAILY_REST_MS = 11 * HOUR;
 export const NO_BREAK_MS = 6 * HOUR;
 /** Art. 16: Sunday work of more than four hours gives a full day of catch-up rest. */
 const SUNDAY_HALF_DAY_MS = 4 * HOUR;
+/** On a day with half a day of catch-up rest, at most this much work (arts. 16 and 11). */
+const HALF_REST_WORK_MS = 5 * HOUR;
 /** Art. 20, § 1: a 9-hour day where the week has a rest day besides Sunday. */
 export const NINE_HOUR_DAY_MS = 9 * HOUR;
 
@@ -424,6 +426,38 @@ export interface WeekTotals {
 export interface RestDay {
   readonly workerId: string;
   readonly date: string;
+  /** Only the morning or only the afternoon; left out for a full day. */
+  readonly half?: boolean;
+}
+
+/** Catch-up rest of half a day lies before or after this hour (arts. 16 and 11, below). */
+const HALF_DAY_AT = '13:00';
+
+/** The rest days among planned absences: parts of one day count together, on both sides of 13:00. */
+export function restDaysOf(
+  parts: readonly {
+    readonly workerId: string;
+    readonly date: string;
+    readonly startsAt: string;
+    readonly endsAt: string;
+  }[],
+): RestDay[] {
+  const days = new Map<
+    string,
+    { workerId: string; date: string; before: boolean; after: boolean }
+  >();
+  for (const { workerId, date, startsAt, endsAt } of parts) {
+    const key = `${workerId} ${date}`;
+    const day = days.get(key) ?? { workerId, date, before: false, after: false };
+    day.before ||= startsAt < HALF_DAY_AT;
+    day.after ||= endsAt > HALF_DAY_AT;
+    days.set(key, day);
+  }
+  return [...days.values()].map(({ workerId, date, before, after }) => ({
+    workerId,
+    date,
+    half: !(before && after),
+  }));
 }
 
 /**
@@ -446,6 +480,10 @@ export interface RestOwed {
   readonly dueBy: string;
   /** The rest day counted for it, or null. */
   readonly grantedOn: string | null;
+  /** Half a day planned towards a full day that is still owed, or null. */
+  readonly halfOn: string | null;
+  /** Work recorded on the rest day beyond what the articles allow: any, or over five hours. */
+  readonly workedMs: number;
   readonly state: RestState;
 }
 
@@ -453,8 +491,10 @@ export interface RestOwed {
  * The catch-up rest ledger (BC22, ADR 0044 amendment of 6 December 2026): per day of Sunday
  * work, a rest day within the six days after (Labour Act, art. 16); per day of work on a public
  * holiday, a rest day within the six weeks after (Public Holidays Act, art. 11); in both, a full
- * day for more than four hours and at least half a day otherwise. Each rest day of the worker
- * after the day worked and by the due day counts once, the earliest due first. Whether the Sunday
+ * day for more than four hours and at least half a day otherwise, before or after 13:00, with at
+ * most five hours of work that day. Each rest day of the worker after the day worked and by the
+ * due day counts once, the earliest due first. Half a day never settles a full day, and is used
+ * before a full one where half is enough. Whether the Sunday
  * work was allowed at all, and any other rule a derogation sets, is not known to Flie.
  */
 export function catchUpLedger(input: {
@@ -466,12 +506,15 @@ export function catchUpLedger(input: {
   readonly today: string;
 }): RestOwed[] {
   const replaced = input.replacedHolidays ?? new Set<string>();
-  const owed: Omit<RestOwed, 'grantedOn' | 'state'>[] = [];
+  type Owed = Omit<RestOwed, 'grantedOn' | 'halfOn' | 'workedMs' | 'state'>;
+  const owed: Owed[] = [];
+  const recorded = new Map<string, number>();
   for (const week of input.weeks) {
     for (const row of week.rows) {
       row.dailyMs.forEach((ms, offset) => {
         if (ms <= 0) return;
         const date = shiftDays(week.monday, offset);
+        recorded.set(`${row.workerId} ${date}`, ms);
         const base = {
           workerId: row.workerId,
           workerName: row.workerName,
@@ -497,29 +540,53 @@ export function catchUpLedger(input: {
   const byDue = [...owed].sort(
     (a, b) => a.dueBy.localeCompare(b.dueBy) || a.date.localeCompare(b.date),
   );
-  const granted = new Map<(typeof owed)[number], string>();
-  for (const item of byDue) {
-    if (item.kind === 'public-holiday' && replaced.has(item.date)) continue;
-    const day = rest.find(
+  const settled = (item: Owed): boolean =>
+    !(item.kind === 'public-holiday' && replaced.has(item.date));
+  const free = (item: Owed, half: boolean): RestDay | undefined =>
+    rest.find(
       (r) =>
-        !used.has(r) && r.workerId === item.workerId && r.date > item.date && r.date <= item.dueBy,
+        !used.has(r) &&
+        (r.half ?? false) === half &&
+        r.workerId === item.workerId &&
+        r.date > item.date &&
+        r.date <= item.dueBy,
     );
+  const granted = new Map<Owed, string>();
+  const halves = new Map<Owed, string>();
+  // Full days first: only a full rest day can settle those.
+  for (const fullDay of [true, false])
+    for (const item of byDue) {
+      if (item.fullDay !== fullDay || !settled(item)) continue;
+      const day = (fullDay ? undefined : free(item, true)) ?? free(item, false);
+      if (day === undefined) continue;
+      used.add(day);
+      granted.set(item, day.date);
+    }
+  for (const item of byDue) {
+    if (!item.fullDay || granted.has(item) || !settled(item)) continue;
+    const day = free(item, true);
     if (day === undefined) continue;
     used.add(day);
-    granted.set(item, day.date);
+    halves.set(item, day.date);
   }
   return owed
     .map((item) => {
       const grantedOn = granted.get(item) ?? null;
-      const state: RestState =
-        item.kind === 'public-holiday' && replaced.has(item.date)
-          ? 'unsettled'
-          : grantedOn !== null
-            ? 'granted'
-            : item.dueBy < input.today
-              ? 'overdue'
-              : 'open';
-      return { ...item, grantedOn, state };
+      const state: RestState = !settled(item)
+        ? 'unsettled'
+        : grantedOn !== null
+          ? 'granted'
+          : item.dueBy < input.today
+            ? 'overdue'
+            : 'open';
+      const worked = recorded.get(`${item.workerId} ${grantedOn ?? ''}`) ?? 0;
+      return {
+        ...item,
+        grantedOn,
+        halfOn: halves.get(item) ?? null,
+        workedMs: worked > (item.fullDay ? 0 : HALF_REST_WORK_MS) ? worked : 0,
+        state,
+      };
     })
     .sort(
       (a, b) =>

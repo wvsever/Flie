@@ -14,6 +14,7 @@ interface Mine {
   today: string;
   weeks: { monday: string; dailyMs: number[] }[];
   restDays: string[];
+  halfRestDays: string[];
   holidays: { name: string; startsOn: string; endsOn: string; replaces: string[] }[];
 }
 
@@ -76,6 +77,7 @@ describe('GET /me/catch-up-rest', () => {
       today,
       weeks: [],
       restDays: [],
+      halfRestDays: [],
       holidays: [],
     });
   });
@@ -86,18 +88,27 @@ describe('GET /me/catch-up-rest', () => {
     await worked(ROBIN, DEMO.employee, oldest, 2);
     await worked(ROBIN, DEMO.employee, lastSunday, 5);
     await worked(KIM, DEMO.admin, addDays(lastSunday, -7), 3);
-    const rest = (workerId: string, date: string, catchUpRest?: boolean) =>
+    const rest = (
+      workerId: string,
+      date: string,
+      catchUpRest?: boolean,
+      [startsAt, endsAt] = ['08:00', '16:00'],
+    ) =>
       post('/plan/absences', {
         id: crypto.randomUUID(),
         workerId,
         date,
-        startsAt: '08:00',
-        endsAt: '16:00',
+        startsAt,
+        endsAt,
         reason: 'Private note (demo)',
         ...(catchUpRest === undefined ? {} : { catchUpRest }),
       });
     await rest(ROBIN, addDays(today, 2), true);
     await rest(ROBIN, addDays(today, 3));
+    // An afternoon is half a day; a morning and an afternoon together are a full one.
+    await rest(ROBIN, addDays(today, 5), true, ['13:00', '16:00']);
+    await rest(ROBIN, addDays(today, 6), true, ['08:00', '12:00']);
+    await rest(ROBIN, addDays(today, 6), true, ['12:30', '16:00']);
     await rest(KIM, addDays(today, 4), true);
 
     const answer = await mine(await signIn(DEMO.employee));
@@ -107,7 +118,8 @@ describe('GET /me/catch-up-rest', () => {
     expect(answer.weeks[5]?.dailyMs).toEqual([0, 0, 0, 0, 0, 0, 5 * HOUR]);
     expect(answer.weeks[4]?.dailyMs).toEqual([0, 0, 0, 0, 0, 0, 0]);
     // An ordinary absence is no catch-up rest, and no reason is sent along.
-    expect(answer.restDays).toEqual([addDays(today, 2)]);
+    expect(answer.restDays).toEqual([2, 5, 6].map((days) => addDays(today, days)));
+    expect(answer.halfRestDays).toEqual([addDays(today, 5)]);
     expect(JSON.stringify(answer)).not.toContain('Private note');
   });
 

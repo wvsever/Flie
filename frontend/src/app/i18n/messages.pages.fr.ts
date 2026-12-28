@@ -306,7 +306,7 @@ export const pagesFr: PageMessages = {
   'catchUp.back': 'Planning',
   'catchUp.title': 'Repos compensatoire',
   'catchUp.intro':
-    'Repos dû pour le travail du dimanche et des jours fériés dans le temps enregistré des six dernières semaines, avec le jour où il doit être accordé au plus tard. Une absence planifiée marquée comme jour de repos compensatoire, ou une demande de repos compensatoire approuvée, compte comme accordée. Conseil uniquement : rien n’est refusé, payé ni déclaré.',
+    'Repos dû pour le travail du dimanche et des jours fériés dans le temps enregistré des six dernières semaines, avec le jour où il doit être accordé au plus tard. Une absence planifiée marquée comme jour de repos compensatoire, ou une demande de repos compensatoire approuvée, compte comme accordée. Un repos uniquement avant ou uniquement après 13 heures compte comme une demi-journée. Conseil uniquement : rien n’est refusé, payé ni déclaré.',
   'catchUp.summary': 'En retard : {overdue} · Ouvert : {open} · Accordé : {granted}',
   'catchUp.none':
     'Aucun travail du dimanche ou d’un jour férié enregistré ces six dernières semaines.',
@@ -321,6 +321,12 @@ export const pagesFr: PageMessages = {
     'Si le travail du jour férié était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
   'catchUp.owedHolidayHalf':
     'Si le travail du jour férié était permis, au moins une demi-journée de repos compensatoire au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (loi sur les jours fériés, art. 11).',
+  'catchUp.halfOnly':
+    'Seule une demi-journée de repos est prévue, le {date}. Une journée complète est due, matin et après-midi.',
+  'catchUp.workedOnFull':
+    '{hours} de travail sont enregistrées le {date}, jour de repos. Une journée complète de repos ne permet aucun travail.',
+  'catchUp.workedOnHalf':
+    '{hours} de travail sont enregistrées le {date}, jour de repos. Avec une demi-journée de repos, cinq heures au plus sont permises.',
   'catchUp.next':
     'Planifiez une absence sur la page Planning et cochez Jour de repos compensatoire, ou approuvez la demande de repos compensatoire du travailleur.',
   'catchUp.open': 'Ouvert',

@@ -5,13 +5,15 @@ import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
 import type { RestOwed } from '../shared/working-time';
 import { ledgerOf } from './catch-up-ledger';
-import { dayName, owedText, workedText } from './catch-up-text';
+import { dayName, owedText, shortText, workedText } from './catch-up-text';
 
 interface MyCatchUp {
   readonly enabled: boolean;
   readonly today: string;
   readonly weeks: readonly { readonly monday: string; readonly dailyMs: readonly number[] }[];
   readonly restDays: readonly string[];
+  /** The rest days that cover only a morning or an afternoon. */
+  readonly halfRestDays?: readonly string[];
   readonly holidays: readonly {
     readonly name: string;
     readonly startsOn: string;
@@ -43,6 +45,9 @@ interface MyCatchUp {
               <div class="row-main">
                 <span class="row-title">{{ worked(line) }}</span>
                 <span class="row-meta">{{ rest(line) }}</span>
+                @if (short(line); as short) {
+                  <span class="row-meta">{{ short }}</span>
+                }
               </div>
             </li>
           }
@@ -72,15 +77,23 @@ export class MyCatchUpRest implements OnInit {
       : this.i18n.t('myCatchUp.planned', { date: dayName(line.grantedOn, this.i18n) });
   }
 
+  protected short(line: RestOwed): string | null {
+    return shortText(line, this.i18n);
+  }
+
   private async load(): Promise<void> {
     try {
-      const { enabled, today, weeks, restDays, holidays } =
+      const { enabled, today, weeks, restDays, halfRestDays, holidays } =
         await this.api.get<MyCatchUp>('/me/catch-up-rest');
       if (!enabled) return;
       const me = { workerId: 'me', workerName: '' };
       const lines = ledgerOf(
         weeks.map(({ monday, dailyMs }) => ({ monday, rows: [{ ...me, dailyMs }] })),
-        restDays.map((date) => ({ workerId: me.workerId, date })),
+        restDays.map((date) => ({
+          workerId: me.workerId,
+          date,
+          half: halfRestDays?.includes(date) ?? false,
+        })),
         holidays.map(({ replaces, ...holiday }) => ({
           ...holiday,
           id: holiday.startsOn,

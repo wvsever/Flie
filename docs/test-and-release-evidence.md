@@ -229,3 +229,4 @@
 | [EV-c6d0c410-f169-456a-8bab-96a15b9a3a4d](evidence/ev-c6d0c410-f169-456a-8bab-96a15b9a3a4d.md#ev-c6d0c410-f169-456a-8bab-96a15b9a3a4d) | Earlier withholdings beside a certificate (BC34) |
 | [EV-391eb0a4-b869-494c-a176-6a4222491fc6](evidence/ev-391eb0a4-b869-494c-a176-6a4222491fc6.md#ev-391eb0a4-b869-494c-a176-6a4222491fc6) | A temporary partnership for a public contract (BC31) |
 | [EV-45948150-8430-4731-b362-1d3bd30b2bc2](evidence/ev-45948150-8430-4731-b362-1d3bd30b2bc2.md#ev-45948150-8430-4731-b362-1d3bd30b2bc2) | Tool labels with a scan code (BC72) |
+| [EV-25b5be69-cb15-430a-9ddc-bacf838d03ee](evidence/ev-25b5be69-cb15-430a-9ddc-bacf838d03ee.md#ev-25b5be69-cb15-430a-9ddc-bacf838d03ee) | Half a day of catch-up rest (BC22) |

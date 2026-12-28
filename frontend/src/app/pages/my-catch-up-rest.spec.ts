@@ -69,6 +69,17 @@ describe('MyCatchUpRest (BC22)', () => {
     expect(rows[0]).toContain('Rest day planned on Thursday 18 June');
   });
 
+  it('says when only half of the full day owed is planned', async () => {
+    const rows = await answer({
+      weeks: [{ monday: '2026-06-08', dailyMs: sundayWork(6) }],
+      restDays: ['2026-06-18'],
+      halfRestDays: ['2026-06-18'],
+    });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toContain('a full day of catch-up rest by Saturday 20 June');
+    expect(rows[0]).toContain('Only half a day of rest is planned, on Thursday 18 June');
+  });
+
   it('stays hidden while the company does not show it, with nothing owed and offline', async () => {
     expect(await answer({ enabled: false })).toEqual([]);
     expect(root().querySelector('section')).toBeNull();

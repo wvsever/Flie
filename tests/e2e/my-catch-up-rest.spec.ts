@@ -27,7 +27,8 @@ test('a worker sees the rest still owed for Sunday work once the company shows i
           { monday: '2026-06-08', dailyMs: [0, 0, 0, 0, 0, 0, 5 * 3_600_000] },
           { monday: '2026-06-15', dailyMs: [0, 0, 0, 0, 0, 0, 0] },
         ],
-        restDays: [],
+        restDays: ['2026-06-18'],
+        halfRestDays: ['2026-06-18'],
         holidays: [],
       },
     });
@@ -35,6 +36,7 @@ test('a worker sees the rest still owed for Sunday work once the company shows i
   await page.reload();
   await expect(own).toContainText('5:00 of Sunday work');
   await expect(own).toContainText('a full day of catch-up rest by Saturday 20 June');
+  await expect(own).toContainText('Only half a day of rest is planned, on Thursday 18 June');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,

@@ -56,6 +56,8 @@ it('names only full rest days still owed on the day (art. 51bis)', () => {
     fullDay: true,
     dueBy: '2027-01-30',
     grantedOn: null,
+    halfOn: null,
+    workedMs: 0,
     state: 'open',
     ...more,
   });

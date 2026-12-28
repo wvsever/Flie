@@ -299,7 +299,7 @@ export const pagesEn = {
   'catchUp.back': 'Plan',
   'catchUp.title': 'Catch-up rest',
   'catchUp.intro':
-    'Rest owed for Sunday and public-holiday work in the recorded time of the last six weeks, with the day it is due by. A planned absence marked as a catch-up rest day, or an approved request for compensatory rest, counts as given. Advice only: nothing is refused, paid or filed.',
+    'Rest owed for Sunday and public-holiday work in the recorded time of the last six weeks, with the day it is due by. A planned absence marked as a catch-up rest day, or an approved request for compensatory rest, counts as given. Rest only before or only after 13:00 counts as half a day. Advice only: nothing is refused, paid or filed.',
   'catchUp.summary': 'Overdue: {overdue} · Open: {open} · Given: {granted}',
   'catchUp.none': 'No Sunday or public-holiday work recorded in the last six weeks.',
   'catchUp.loading': 'Reading the recorded time…',
@@ -313,6 +313,12 @@ export const pagesEn = {
     'If the holiday work was allowed, a full day of catch-up rest by {date} (Public Holidays Act, art. 11).',
   'catchUp.owedHolidayHalf':
     'If the holiday work was allowed, at least half a day of catch-up rest by {date}, before or after 13:00, with at most five hours of work that day (Public Holidays Act, art. 11).',
+  'catchUp.halfOnly':
+    'Only half a day of rest is planned, on {date}. A full day is owed, morning and afternoon.',
+  'catchUp.workedOnFull':
+    '{hours} of work is recorded on {date}, the rest day. A full day of rest leaves no room for work.',
+  'catchUp.workedOnHalf':
+    '{hours} of work is recorded on {date}, the rest day. With half a day of rest, at most five hours are allowed.',
   'catchUp.next':
     'Plan an absence on the Plan page and tick Catch-up rest day, or approve the worker’s request for compensatory rest.',
   'catchUp.open': 'Open',

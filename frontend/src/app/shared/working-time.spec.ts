@@ -1,5 +1,6 @@
 import {
   catchUpLedger,
+  restDaysOf,
   localMoment,
   shiftsOf,
   totalsNotes,
@@ -347,6 +348,71 @@ describe('catch-up rest ledger', () => {
       ['2027-01-06', '2027-02-17', 'open', null],
       ['2027-01-05', '2027-02-16', 'granted', '2027-02-01'],
     ]);
+  });
+
+  it('counts parts on both sides of 13:00 as a full day, and one side as half a day', () => {
+    const part = (date: string, startsAt: string, endsAt: string) => ({
+      workerId: 'w-a',
+      date,
+      startsAt,
+      endsAt,
+    });
+    expect(
+      restDaysOf([
+        part('2027-01-11', '08:00', '13:00'),
+        part('2027-01-12', '13:00', '16:00'),
+        part('2027-01-13', '08:00', '12:00'),
+        part('2027-01-13', '13:00', '16:00'),
+        part('2027-01-14', '07:30', '16:00'),
+      ]).map(({ date, half }) => [date, half]),
+    ).toEqual([
+      ['2027-01-11', true],
+      ['2027-01-12', true],
+      ['2027-01-13', false],
+      ['2027-01-14', false],
+    ]);
+  });
+
+  it('never settles a full day with half a day, and uses a half day where that is enough', () => {
+    const rest = (date: string, half: boolean) => ({ workerId: 'w-a', date, half });
+    const sunday = (hours: number, restDays: ReturnType<typeof rest>[]) =>
+      catchUpLedger({
+        weeks: [week(monday, 'w-a', [0, 0, 0, 0, 0, 0, hours * h])],
+        holidays: new Map(),
+        restDays,
+        today: '2027-01-12',
+      })[0];
+    expect(sunday(5, [rest('2027-01-13', true)])).toMatchObject({
+      state: 'open',
+      grantedOn: null,
+      halfOn: '2027-01-13',
+    });
+    expect(sunday(5, [rest('2027-01-13', true), rest('2027-01-14', false)])).toMatchObject({
+      grantedOn: '2027-01-14',
+      halfOn: null,
+    });
+    expect(sunday(3, [rest('2027-01-12', false), rest('2027-01-13', true)])).toMatchObject({
+      grantedOn: '2027-01-13',
+      halfOn: null,
+    });
+    expect(sunday(3, [rest('2027-01-12', false)])).toMatchObject({ grantedOn: '2027-01-12' });
+  });
+
+  it('names work recorded on the rest day beyond what the rest leaves room for', () => {
+    const ledger = (sundayHours: number, half: boolean, hours: number) =>
+      catchUpLedger({
+        weeks: [
+          week(monday, 'w-a', [0, 0, 0, 0, 0, 0, sundayHours * h]),
+          week('2027-01-11', 'w-a', [0, hours * h, 0, 0, 0, 0, 0]),
+        ],
+        holidays: new Map(),
+        restDays: [{ workerId: 'w-a', date: '2027-01-12', half }],
+        today: '2027-01-20',
+      })[0]?.workedMs;
+    expect(ledger(5, false, 1)).toBe(h);
+    expect(ledger(5, false, 0)).toBe(0);
+    expect(ledger(3, true, 5)).toBe(0);
+    expect(ledger(3, true, 6)).toBe(6 * h);
   });
 
   it('shows work on a replaced holiday as not settled and counts no rest day for it', () => {
