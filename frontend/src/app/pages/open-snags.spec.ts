@@ -2,8 +2,11 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { Session } from '../session/session.service';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
+import { I18n } from '../i18n/i18n.service';
+import { sitesSnagLetter } from '../shared/snags';
 import OpenSnagsPage, { type OpenSnags } from './open-snags';
 
 // BC19, ADR 0040: what is still open on all sites; synthetic snags.
@@ -23,10 +26,15 @@ const snag = (id: string, site: string, fields: Partial<OpenSnag> = {}): OpenSna
 const roof = { responsibleEmployerId: 'roof', responsibleName: 'Roofing' };
 
 describe('OpenSnagsPage (BC19)', () => {
-  async function open(page: OpenSnags) {
+  async function open(
+    shown: Pick<OpenSnags, 'snags' | 'more'>,
+    role: 'admin' | 'supervisor' = 'supervisor',
+  ) {
+    const page: OpenSnags = { ownCompanyId: 'own', ...shown };
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Alex', role });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(OpenSnagsPage);
     fixture.detectChanges();
@@ -42,7 +50,9 @@ describe('OpenSnagsPage (BC19)', () => {
     };
     const places = (): (string | undefined)[] =>
       [...root.querySelectorAll('[data-snag] a')].map((link) => link.textContent.trim());
-    return { root, choose, places };
+    const button = (name: string): HTMLButtonElement | undefined =>
+      [...root.querySelectorAll('button')].find((each) => each.textContent.includes(name));
+    return { root, choose, places, button, fixture, http };
   }
 
   it("shows one company's snags on every site, and opens each on its own site", async () => {
@@ -108,6 +118,63 @@ describe('OpenSnagsPage (BC19)', () => {
     choose('#open-snags-search', 'nothing like it', 'input');
     expect(root.querySelector('button')).toBeNull();
     print.mockRestore();
+  });
+
+  it('starts one letter for all sites of a company, for administrators only', async () => {
+    const own = { responsibleEmployerId: 'own', responsibleName: 'Flie Demo' };
+    const snags = [
+      snag('a', 's1', { ...roof, fixBy: '2030-01-31' }),
+      snag('b', 's1'),
+      snag('c', 's2', { ...roof, state: 'fixed' }),
+      snag('d', 's3', { ...roof, description: 'Gutter\n loose' }),
+      snag('e', 's3', own),
+    ];
+    const lead = await open({ more: false, snags });
+    lead.choose('#open-snags-company', 'roof');
+    expect(lead.button('E-mail to')).toBeUndefined();
+    TestBed.resetTestingModule();
+
+    const cut = await open({ more: true, snags }, 'admin');
+    cut.choose('#open-snags-company', 'roof');
+    expect(cut.button('E-mail to')).toBeUndefined();
+    TestBed.resetTestingModule();
+
+    const { root, choose, button, fixture, http } = await open({ more: false, snags }, 'admin');
+    expect(button('E-mail to')).toBeUndefined();
+    for (const nobodyToWriteTo of ['own', 'nobody']) {
+      choose('#open-snags-company', nobodyToWriteTo);
+      expect(button('E-mail to')).toBeUndefined();
+    }
+    choose('#open-snags-company', 'roof');
+    // What the page shows does not make the letter shorter.
+    choose('#open-snags-search', 'room a', 'input');
+    must(button('E-mail to Roofing')).click();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/letter-mails?kind=company-snags&subjectId=roof')
+      .flush({ enabled: true, from: 'office@example.invalid', suggested: null, mails: [] });
+    await settle(fixture);
+    must(button('Send by e-mail')).click();
+    fixture.detectChanges();
+    const text = must(root.querySelector<HTMLTextAreaElement>('#company-snags-text')).value;
+    expect(text).toContain('on our sites are still to be fixed by Roofing');
+    expect(text).toContain('Site s1 (synthetic)\n1. Room a: Tile cracked (ready by 31 Jan 2030)');
+    expect(text).toContain('Site s3 (synthetic)\n1. Room d: Gutter loose');
+    expect(text).not.toMatch(/Room [bce]|Site s2/);
+    // Another company is another letter.
+    choose('#open-snags-company', 'own');
+    expect(root.querySelector('#company-snags-text')).toBeNull();
+  });
+
+  it('counts what does not fit in one e-mail, and names no site without a snag', () => {
+    const many = Array.from({ length: 12 }, (_, n) =>
+      snag(String(n), n < 10 ? 's1' : 's2', { description: 'x'.repeat(1000) }),
+    );
+    const { paragraphs } = sitesSnagLetter(TestBed.inject(I18n), many, 'Roofing', 'Company');
+    const text = paragraphs.join('\n\n');
+    expect(text).toContain('And 4 more that did not fit');
+    expect(text).not.toContain('Site s2');
+    expect(text.length).toBeLessThan(10_000);
   });
 
   it('searches the rows, and says when there are more or none', async () => {

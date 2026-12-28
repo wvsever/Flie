@@ -105,3 +105,15 @@ Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a
 - Sending changes nothing on a snag, and nobody is told later when one is accepted or reopened.
 
 Evidence: [EV-1c2a4256-b189-490c-807a-d678e754b58f](../evidence/ev-1c2a4256-b189-490c-807a-d678e754b58f.md).
+
+## Amendment: a subcontractor's snags on all sites (28 December 2026)
+
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Migration `0303_company_snag_letters.sql`. A tenth letter, `company-snags`, so that a subcontractor on several sites gets one e-mail instead of one per site.
+
+- **From Open snags on all sites, for administrators.** Choose a company, then **E-mail to** that company. It holds all its open snags on active sites, under each site's name, whatever part or search the page shows. The rest is as in the letter for one site.
+- **It is about the company alone,** so its subject is the company and it takes no `companyId`. It is refused with `no-snags` when nothing is open for that company on an active site.
+- **Not offered from a list that was cut off** at 1,000 snags, because the letter would miss some without saying so.
+- **The address proposed** is the last one either kind of list for that company went to.
+- **Kept for one year,** or until its company is deleted. It names several sites, so it cannot go with one of them. The year is a choice, not a legal period. The nightly step that deletes old invitations deletes it too, so the night makes no extra call.
+
+Evidence: [EV-ed45abe9-7c71-4993-bbf1-b1d384de88f1](../evidence/ev-ed45abe9-7c71-4993-bbf1-b1d384de88f1.md).

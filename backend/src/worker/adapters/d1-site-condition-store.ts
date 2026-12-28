@@ -539,10 +539,12 @@ export class D1SiteConditionStore implements SiteConditionStore {
         .bind(beforeDay),
       this.db.prepare(`DELETE FROM site_access_notices WHERE id IN (${oldAccess})`).bind(beforeDay),
       // Invitations and notices of access e-mailed from Flie, counted from their own day (ADR 0190).
+      // A company's snags on several sites cannot go with one site, so they go after a year.
       this.db
         .prepare(
           `DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
              WHERE m.kind IN ('street-invitation', 'access-notice') AND m.written_on < ?1
+               OR m.kind = 'company-snags' AND m.written_on < date('now', '-1 year')
              ORDER BY m.written_on, m.id LIMIT 100)`,
         )
         .bind(beforeDay),

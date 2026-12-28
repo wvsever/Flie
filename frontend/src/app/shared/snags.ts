@@ -226,37 +226,96 @@ export function forCompany<T extends Pick<Snag, 'responsibleEmployerId'>>(
 /** Characters of the list itself; the server takes a letter of at most 10,000. */
 const LETTER_LIST_MAX = 8500;
 
+type LetterSnag = Pick<Snag, 'location' | 'description' | 'fixBy'>;
+interface Letter {
+  readonly title: string;
+  readonly paragraphs: readonly string[];
+}
+
+const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
 /**
- * The e-mail to a subcontractor the office starts from (ADR 0190): where, what and by when, for
- * what is still open. Not who recorded a snag, nor another company's snags. What no longer fits is
- * counted, never left out silently.
+ * One list per site, numbered, up to what an e-mail holds, and how many did not fit. A heading
+ * stands only above a list that holds something.
  */
-export function snagLetter(
+function letterLists(
   i18n: I18n,
-  snags: readonly Pick<Snag, 'location' | 'description' | 'fixBy'>[],
-  site: string,
-  to: string,
-  company: string,
-): { readonly title: string; readonly paragraphs: readonly string[] } {
-  const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim();
-  const lines = snags.map((snag, index) => {
-    const day =
-      typeof snag.fixBy === 'string'
-        ? ` (${i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) })})`
-        : '';
-    return `${String(index + 1)}. ${oneLine(snag.location)}: ${oneLine(snag.description)}${day}`;
-  });
+  groups: readonly { readonly heading: string; readonly snags: readonly LetterSnag[] }[],
+): { readonly lists: readonly string[]; readonly left: number } {
   let length = 0;
-  const fits = lines.filter((line) => (length += line.length + 1) <= LETTER_LIST_MAX);
-  const left = lines.length - fits.length;
+  let left = 0;
+  const lists: string[] = [];
+  for (const { heading, snags } of groups) {
+    const lines = heading === '' ? [] : [oneLine(heading)];
+    const start = lines.length;
+    length += heading.length + 2;
+    snags.forEach((snag, index) => {
+      const day =
+        typeof snag.fixBy === 'string'
+          ? ` (${i18n.t('snags.readyBy', { date: i18n.formatLocalDate(snag.fixBy) })})`
+          : '';
+      const line = `${String(index + 1)}. ${oneLine(snag.location)}: ${oneLine(snag.description)}${day}`;
+      length += line.length + 1;
+      // Once one does not fit, nothing after it goes in either.
+      if (length <= LETTER_LIST_MAX) lines.push(line);
+      else left += 1;
+    });
+    if (lines.length > start) lists.push(lines.join('\n'));
+  }
+  return { lists, left };
+}
+
+function letter(
+  i18n: I18n,
+  title: string,
+  opening: string,
+  groups: Parameters<typeof letterLists>[1],
+  company: string,
+): Letter {
+  const { lists, left } = letterLists(i18n, groups);
   return {
-    title: i18n.t('snags.mailSubject', { site }).slice(0, 200),
+    title: title.slice(0, 200),
     paragraphs: [
-      i18n.t('snags.mailOpening', { site, company: to }),
-      fits.join('\n'),
+      opening,
+      ...lists,
       ...(left === 0 ? [] : [i18n.t('snags.mailMore', { count: left })]),
       i18n.t('snags.mailConfirm'),
       `${i18n.t('snags.mailClosing')}\n${company}`,
     ],
   };
 }
+
+/**
+ * The e-mail to a subcontractor the office starts from (ADR 0190): where, what and by when, for
+ * what is still open. Not who recorded a snag, nor another company's snags. What no longer fits is
+ * counted, never left out silently.
+ */
+export const snagLetter = (
+  i18n: I18n,
+  snags: readonly LetterSnag[],
+  site: string,
+  to: string,
+  company: string,
+): Letter =>
+  letter(
+    i18n,
+    i18n.t('snags.mailSubject', { site }),
+    i18n.t('snags.mailOpening', { site, company: to }),
+    [{ heading: '', snags }],
+    company,
+  );
+
+/** The same for one company's open snags on several sites, a list under each site's name. */
+export const sitesSnagLetter = (
+  i18n: I18n,
+  snags: readonly (LetterSnag & Pick<Snag, 'worksiteId' | 'siteLabel'>)[],
+  to: string,
+  company: string,
+): Letter =>
+  letter(
+    i18n,
+    i18n.t('openSnags.mailSubject'),
+    i18n.t('openSnags.mailOpening', { company: to }),
+    bySite(snags).map((group) => ({ heading: group.siteLabel, snags: group.snags })),
+    company,
+  );
