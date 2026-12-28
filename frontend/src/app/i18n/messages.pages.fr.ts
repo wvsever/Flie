@@ -2,6 +2,13 @@ import type { PageMessages } from './messages';
 
 /** French messages of the signed-in pages, loaded with the first page. Needs review by a native speaker. */
 export const pagesFr: PageMessages = {
+  'siteRole.crew': 'Équipe',
+  'siteRole.supervisor': "Chef d'équipe",
+  'state.active': 'Actif',
+  'state.archived': 'Archivé',
+  'common.archive': 'Archiver',
+  'common.restore': 'Restaurer',
+  'common.end': 'Terminer',
   'today.greeting': 'Bonjour, {name}',
   'today.date': 'Nous sommes le {date}.',
   'today.adminTitle': 'Votre entreprise',

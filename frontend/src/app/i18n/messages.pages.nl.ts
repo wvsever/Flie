@@ -2,6 +2,13 @@ import type { PageMessages } from './messages';
 
 /** Dutch messages of the signed-in pages, loaded with the first page. Needs review by a native speaker. */
 export const pagesNl: PageMessages = {
+  'siteRole.crew': 'Ploeg',
+  'siteRole.supervisor': 'Ploegleider',
+  'state.active': 'Actief',
+  'state.archived': 'Gearchiveerd',
+  'common.archive': 'Archiveren',
+  'common.restore': 'Herstellen',
+  'common.end': 'Beëindigen',
   'today.greeting': 'Hallo, {name}',
   'today.date': 'Vandaag is het {date}.',
   'today.adminTitle': 'Je bedrijf',

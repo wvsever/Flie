@@ -3,6 +3,13 @@
  * not with the app shell, so the first download stays small.
  */
 export const pagesEn = {
+  'siteRole.crew': 'Crew',
+  'siteRole.supervisor': 'Supervisor',
+  'state.active': 'Active',
+  'state.archived': 'Archived',
+  'common.archive': 'Archive',
+  'common.restore': 'Restore',
+  'common.end': 'End',
   'today.greeting': 'Hello, {name}',
   'today.date': 'Today is {date}.',
   'today.adminTitle': 'Your company',
