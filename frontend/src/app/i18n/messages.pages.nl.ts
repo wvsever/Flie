@@ -12072,6 +12072,15 @@ export const pagesNl: PageMessages = {
     'Bestellingen op de werven van het project zonder gekoppelde factuur, niet in deze cijfers: {count}',
   'costs.boughtHint':
     'De raming is de kostprijs per eenheid op de aanvaarde offertes. Alleen facturen die aan dit project gekoppeld zijn tellen mee, ook die van een onderaannemer, ook als dat werk in de offerte als arbeid staat.',
+  'costs.hired': 'Gehuurde machines',
+  'costs.hiredStill': 'Nog in huur op dit project',
+  'costs.hiredTotal': 'Huur tot nu: {amount}',
+  'costs.hiredDays': 'Dagen: {count}',
+  'costs.hiredNoCost': 'geen kostprijs per dag genoteerd',
+  'costs.hiredApart':
+    'Niet bij de kosten hierboven geteld: de factuur van de verhuurder kan al tussen de leveranciersfacturen zitten.',
+  'costs.hiredHint':
+    'Kalenderdagen op de werven van het project volgens de lijst van gereedschap, maal de kostprijs per dag die daar staat. De dag van een verplaatsing telt voor de nieuwe plaats. De verhuurder kan weekends, stilstand en transport anders tellen.',
   'costs.hours': 'Uren',
   'costs.plannedHours': 'Geraamde arbeid in uren',
   'costs.approvedHours': 'Goedgekeurde uren op de werven van het project',

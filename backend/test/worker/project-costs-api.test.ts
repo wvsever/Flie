@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC10, ADR 0191: the estimate of a job against what was recorded for it. Synthetic amounts only.
@@ -133,6 +134,42 @@ describe('GET /projects/{id}/costs', () => {
       hoursThousandths: 8_500,
     });
     expect(estimated.find(({ kind }) => kind === 'material')).toMatchObject({ costCents: 4_500 });
+  });
+
+  it('counts the days a hired machine stood at the project, apart from the other sums', async () => {
+    const day = (back: number) =>
+      localDateIn(new Date(Date.now() - back * 86_400_000), 'Europe/Brussels');
+    const digger = {
+      kind: 'machine',
+      name: 'Mini digger (synthetic)',
+      ownership: 'hired',
+      owner: 'Example Hire (synthetic)',
+      conformity: 'unknown',
+      hiredOn: day(9),
+      dayCostCents: 14_500,
+    };
+    const id = crypto.randomUUID();
+    await send('POST', '/tools', { id, ...digger, worksiteId: HARBOUR }, 201);
+    // The company's own tool and one that is nowhere cost no hire here.
+    const own = { ...digger, ownership: 'own', owner: null, hiredOn: null, dayCostCents: null };
+    await send('POST', '/tools', { id: crypto.randomUUID(), ...own, worksiteId: HARBOUR }, 201);
+    await send('POST', '/tools', { id: crypto.randomUUID(), ...digger, name: 'Elsewhere' }, 201);
+
+    const line = {
+      id,
+      name: digger.name,
+      identifier: null,
+      owner: digger.owner,
+      dayCostCents: 14_500,
+    };
+    expect(await read()).toMatchObject({
+      invoices: { count: 0, netCents: 0 },
+      hired: [{ ...line, days: 10, stillHere: true }],
+    });
+
+    // It left the site three days ago: that day counts for where it went.
+    await send('PUT', `/tools/${id}`, { ...digger, version: 1, placedOn: day(3) }, 200);
+    expect((await read())['hired']).toEqual([{ ...line, days: 6, stillHere: false }]);
   });
 
   it('is for administrators only', async () => {

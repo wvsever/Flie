@@ -237,3 +237,4 @@
 | [EV-08fbedfb-780f-4f95-9f5b-e408c79ff5e1](evidence/ev-08fbedfb-780f-4f95-9f5b-e408c79ff5e1.md#ev-08fbedfb-780f-4f95-9f5b-e408c79ff5e1) | Material of the day and a printed site diary (BC7) |
 | [EV-419b7718-baa7-4a31-877d-52ae93ff52d9](evidence/ev-419b7718-baa7-4a31-877d-52ae93ff52d9.md#ev-419b7718-baa7-4a31-877d-52ae93ff52d9) | Planned crew and crew messages in the site diary (BC7) |
 | [EV-93166b48-46d5-4035-87c6-c604fa664f66](evidence/ev-93166b48-46d5-4035-87c6-c604fa664f66.md#ev-93166b48-46d5-4035-87c6-c604fa664f66) | The accepted work on the site, without prices (BC69) |
+| [EV-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1](evidence/ev-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1.md#ev-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1) | Hired machines on a project's cost page (BC10, BC72) |

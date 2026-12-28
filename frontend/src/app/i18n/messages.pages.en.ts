@@ -11869,6 +11869,15 @@ export const pagesEn = {
     'Orders at the project’s sites without a matched invoice, not in these figures: {count}',
   'costs.boughtHint':
     'The estimate is the cost per unit on the accepted quotations. Only invoices linked to this project count, a subcontractor’s too, also when the quotation has that work as labour.',
+  'costs.hired': 'Hired machines',
+  'costs.hiredStill': 'Still on hire here',
+  'costs.hiredTotal': 'Hire so far: {amount}',
+  'costs.hiredDays': 'Days: {count}',
+  'costs.hiredNoCost': 'no cost per day recorded',
+  'costs.hiredApart':
+    'Not added to the cost above: the hire company’s invoice may already be among the suppliers’ invoices.',
+  'costs.hiredHint':
+    'Calendar days at the project’s sites according to the register of tools, times the cost per day typed there. The day of a move counts for the new place. The hire company may count weekends, idle days and transport differently.',
   'costs.hours': 'Hours',
   'costs.plannedHours': 'Estimated labour in hours',
   'costs.approvedHours': 'Approved hours at the project’s sites',

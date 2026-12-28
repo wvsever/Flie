@@ -11698,7 +11698,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [projectLabel, estimated, invoices, receipts, ordersWithoutInvoice]
+                required: [projectLabel, estimated, invoices, receipts, ordersWithoutInvoice, hired]
                 properties:
                   projectLabel: { type: string }
                   estimated:
@@ -11733,6 +11733,25 @@ paths:
                       count: { type: integer, minimum: 0 }
                       amountCents: { type: integer, minimum: 0 }
                   ordersWithoutInvoice: { type: integer, minimum: 0 }
+                  hired:
+                    type: array
+                    description: >-
+                      Hired or leased machines that stood at the project's sites, from the register of tools. Never part
+                      of the other sums, because the hire company's invoice may be among the invoices.
+                    items:
+                      type: object
+                      required: [id, name, identifier, owner, dayCostCents, days, stillHere]
+                      properties:
+                        id: { type: string, format: uuid }
+                        name: { type: string }
+                        identifier: { type: [string, 'null'] }
+                        owner: { type: [string, 'null'] }
+                        dayCostCents: { type: [integer, 'null'], minimum: 0 }
+                        days:
+                          description: Calendar days so far; the day of a move counts for the new place.
+                          type: integer
+                          minimum: 1
+                        stillHere: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }

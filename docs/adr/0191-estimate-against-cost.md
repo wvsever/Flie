@@ -34,6 +34,18 @@ Evidence: [EV-7a941836-841e-4110-bb6c-f78824215fba](../evidence/ev-7a941836-841e
 
 Evidence: [EV-c81c234b-36e0-4e63-a65a-a1a697a1d120](../evidence/ev-c81c234b-36e0-4e63-a65a-a1a697a1d120.md).
 
+## Amendment, 28 December 2026: hired machines of a project
+
+Accepted by the agent for [BC10](../belgian-construction/bc10.md) and [BC72](../belgian-construction/bc72.md). No migration, no new route and no personal data.
+
+- **Estimate and cost** lists the hired and leased machines that stood at the project's sites, with the days there times the cost per day, and marks what is still on hire there. It reads the register of tools and the places it keeps ([ADR 0138](0138-tools-and-items.md)).
+- **It stands apart from the recorded cost.** The hire company's invoice may be linked to the project too, and Flie cannot tell, so it adds nothing up and says why.
+- **Calendar days**, as on the page of the tools: from the first hire day until the machine is marked as gone, or today. The day of a move counts for the new place; without a typed day it is the day the office entered the move. A first place without a day counts from the first hire day.
+- **Not counted:** days in a vehicle or at no recorded place, a machine without a first hire day, and moves older than the last fifty.
+- The list of all projects does not show hire.
+
+Evidence: [EV-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1](../evidence/ev-c311e84d-5dfb-4b4d-96f8-f3793ef3a9e1.md).
+
 Evidence for the page per project: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
 
 ## Alternatives considered

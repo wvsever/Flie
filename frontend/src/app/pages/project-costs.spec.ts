@@ -59,6 +59,27 @@ describe('ProjectCostsPage (BC10)', () => {
     expect(of('difference')).toContain('300.00 more than estimated');
     expect(text).toContain('only hours from');
     expect(text).not.toContain('matched invoice');
+    expect(text).not.toContain('Hired machines');
+  });
+
+  it('shows hired machines apart from the recorded cost', async () => {
+    const digger = {
+      id: 't1',
+      name: 'Digger',
+      identifier: 'SN-1',
+      owner: 'Example Hire',
+      dayCostCents: 14_500,
+      days: 10,
+      stillHere: true,
+    };
+    const pump = { ...digger, id: 't2', name: 'Pump', dayCostCents: null, stillHere: false };
+    const { text, of } = await open({ ...PAGE, hired: [digger, pump] }, null);
+    expect(text).toContain('Digger (SN-1)');
+    expect(text).toContain('Still on hire here');
+    expect(text).toMatch(/Days: 10 × €145\.00 = €1,450\.00/);
+    expect(text).toContain('Days: 10, no cost per day recorded');
+    expect(of('hired-total')).toContain('1,450.00');
+    expect(of('recorded')).toContain('2,000.00');
   });
 
   it('gives no difference without an estimate, and no hours when they cannot be read', async () => {

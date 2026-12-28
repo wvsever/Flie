@@ -1,5 +1,6 @@
 import type {
   EstimatedKind,
+  HiredTool,
   ProjectCostList,
   ProjectCosts,
   ProjectCostSummary,
@@ -53,6 +54,32 @@ export class D1ProjectCostStore implements ProjectCostStore {
       receipts: { count: row['receipts'] ?? 0, amountCents: row['receiptCents'] ?? 0 },
       ordersWithoutInvoice: row['orders'] ?? 0,
     };
+  }
+
+  async hired(projectId: string): Promise<HiredTool[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT t.id, t.name, t.identifier, t.owner, t.hired_on AS hiredOn, t.gone_on AS goneOn,
+           t.day_cost_cents AS dayCostCents, p.placed_on AS placedOn, p.recorded_at AS recordedAt,
+           COALESCE(s.project_id = ?1, 0) AS here
+         FROM tools t JOIN tool_places p ON p.tool_id = t.id
+         LEFT JOIN worksites s ON s.id = p.worksite_id
+         WHERE t.ownership <> 'own' AND t.hired_on IS NOT NULL AND t.id IN (
+           SELECT h.tool_id FROM tool_places h JOIN worksites w ON w.id = h.worksite_id
+           WHERE w.project_id = ?1)
+         ORDER BY t.name COLLATE NOCASE, t.id, p.recorded_at, p.rowid`,
+      )
+      .bind(projectId)
+      .all<
+        Omit<HiredTool, 'places'> & { placedOn: string | null; recordedAt: string; here: number }
+      >();
+    const tools = new Map<string, HiredTool & { places: HiredTool['places'][number][] }>();
+    for (const { placedOn, recordedAt, here, ...tool } of results) {
+      const known = tools.get(tool.id) ?? { ...tool, places: [] };
+      known.places.push({ here: here === 1, placedOn, recordedAt });
+      tools.set(tool.id, known);
+    }
+    return [...tools.values()];
   }
 
   async list(): Promise<ProjectCostList> {
