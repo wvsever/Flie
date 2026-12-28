@@ -48,3 +48,7 @@ A company can let a supervisor add an accident at their own site. Reading, chang
 ## Amendment, 26 December 2026: kept encrypted
 
 The facts of a line are sealed, in the table `accident_records` ([ADR 0201](0201-encrypted-accident-log.md)). Reading and adding need the installation's key; removing does not.
+
+## Note, 28 December 2026: the fitness status
+
+Built apart from the log, as its own company choice ([ADR 0210](0210-fitness-decisions.md)). The two are not linked.

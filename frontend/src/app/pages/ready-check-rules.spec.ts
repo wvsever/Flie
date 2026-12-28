@@ -1325,6 +1325,13 @@ describe('readyCheck, papers beside an engagement (BC11 and BC36, ADR 0202)', ()
     ).toBe(true);
   });
 
+  it('asks for a look at a health decision without saying what it is (ADR 0210)', () => {
+    expect(readyCheck(inputs({ fitnessLook: ['w1'] })).items).toEqual([
+      expect.objectContaining({ id: 'w1', kind: 'unknown', code: 'fitness-look' }),
+    ]);
+    expect(codes({ fitnessLook: ['w2'] })).toEqual([]);
+  });
+
   it('names a permit that ended, with the day its renewal was asked for', () => {
     const documents = [permit(shiftDays(DAY, -400)), permit(ended)];
     expect(codes({ documents, permitRenewals: [] })).toEqual([

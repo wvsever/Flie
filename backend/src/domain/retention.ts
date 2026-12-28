@@ -286,6 +286,7 @@ export const AUDIT_RECORD_TYPES = [
   // Papers beside an engagement (ADR 0202) and people at a company (ADR 0203), encrypted too.
   'dimona-reference',
   'permit-renewal',
+  'fitness-decision',
   'working-partner',
   'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

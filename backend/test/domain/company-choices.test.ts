@@ -117,6 +117,8 @@ describe('company choices', () => {
       workerRequests: false,
       dimonaReferences: false,
       permitRenewals: false,
+      fitnessDecisions: false,
+      premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,
       companySize: null,

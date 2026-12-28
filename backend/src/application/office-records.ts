@@ -22,6 +22,7 @@ import {
   type DimonaReference,
   type PermitRenewal,
 } from '../domain/engagement-papers';
+import { readFitnessDecision, type FitnessDecision } from '../domain/fitness-decisions';
 import { readFlexiJob, type FlexiJob } from '../domain/flexi-jobs';
 import { isLeaveYear, readLeaveAllowance, type LeaveAllowance } from '../domain/leave-allowances';
 import { isUuid, sameFields, type Body, type ReadFields } from '../domain/office-records';
@@ -79,6 +80,7 @@ export interface Register<F> {
     | 'weatherAbsences'
     | 'dimonaReferences'
     | 'permitRenewals'
+    | 'fitnessDecisions'
     | 'workingPartners'
     | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
@@ -167,6 +169,14 @@ export const PERMIT_RENEWAL_REGISTER: Register<PermitRenewal> = {
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   engagement: (fields) => fields,
   anyEmployer: true,
+};
+/** Health data (ADR 0210): each reading is audited, and only the company's own engagements count. */
+export const FITNESS_REGISTER: Register<FitnessDecision> = {
+  choice: 'fitnessDecisions',
+  read: readFitnessDecision,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+  audited: true,
 };
 export const WORKING_PARTNER_REGISTER: Register<WorkingPartner> = {
   choice: 'workingPartners',

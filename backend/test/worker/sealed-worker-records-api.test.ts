@@ -146,7 +146,25 @@ const renewal = (over: Fields = {}): Fields => ({
   temporaryUntil: '2027-02-15',
   ...over,
 });
+const fitness = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  outcome: 'adapted',
+  decidedOn: '2026-11-03',
+  nextOn: '2027-11-03',
+  ...over,
+});
 const REGISTERS = [
+  {
+    path: 'fitness-decisions',
+    choice: 'fitnessDecisions',
+    type: 'fitness-decision',
+    section: 'fitnessDecisions',
+    make: fitness,
+    change: { outcome: 'fit', nextOn: null },
+    secret: 'adapted',
+  },
   {
     path: 'dimona-references',
     choice: 'dimonaReferences',
@@ -254,7 +272,7 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
     expect(await events(type)).toEqual([`${type}.add{}`]);
     await send('GET', path);
     expect(await events(type)).toEqual(
-      type === 'worker-request'
+      type === 'worker-request' || type === 'fitness-decision'
         ? [`${type}.add{}`, `${type}.view{"records":1}`]
         : [`${type}.add{}`],
     );

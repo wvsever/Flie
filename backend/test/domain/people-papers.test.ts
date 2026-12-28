@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readCompanyContact, readWorkingPartner } from '../../src/domain/employer-people';
 import { readDimonaReference, readPermitRenewal } from '../../src/domain/engagement-papers';
+import { asksForALook, readFitnessDecision } from '../../src/domain/fitness-decisions';
 
 const TODAY = '2026-12-26';
 const ID = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
@@ -36,6 +37,33 @@ describe('papers beside an engagement (ADR 0202)', () => {
       'temporaryUntil',
       'before-start',
     ]);
+  });
+});
+
+describe('the outcome of a health assessment (ADR 0210)', () => {
+  const about = { workerId: ID, engagementId: ID };
+  const read = (over: object) =>
+    readFitnessDecision({ ...about, outcome: 'fit', decidedOn: '2026-12-01', ...over }, TODAY);
+
+  it('asks for an outcome and its day, and keeps nothing else', () => {
+    expect(read({ reason: 'x', diagnosis: 'x' })).toEqual({
+      ok: true,
+      fields: { ...about, outcome: 'fit', decidedOn: '2026-12-01', nextOn: null },
+    });
+    for (const outcome of [undefined, '', 'ill'])
+      expect(problem(read({ outcome }))).toEqual(['outcome', 'required']);
+    expect(problem(read({ decidedOn: null }))).toEqual(['decidedOn', 'required']);
+    expect(problem(read({ decidedOn: '2026-12-27' }))).toEqual(['decidedOn', 'not-after-today']);
+    expect(problem(read({ nextOn: '2026-11-30' }))).toEqual(['nextOn', 'before-start']);
+    expect(problem(read({ nextOn: 'soon' }))).toEqual(['nextOn', 'date']);
+  });
+
+  it('asks for a look unless somebody is fit and the next date is not past', () => {
+    expect(asksForALook({ outcome: 'fit', nextOn: null }, TODAY)).toBe(false);
+    expect(asksForALook({ outcome: 'fit', nextOn: TODAY }, TODAY)).toBe(false);
+    expect(asksForALook({ outcome: 'fit', nextOn: '2026-12-25' }, TODAY)).toBe(true);
+    expect(asksForALook({ outcome: 'adapted', nextOn: null }, TODAY)).toBe(true);
+    expect(asksForALook({ outcome: 'not-fit', nextOn: '2027-12-01' }, TODAY)).toBe(true);
   });
 });
 

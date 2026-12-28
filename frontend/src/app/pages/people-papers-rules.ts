@@ -26,6 +26,15 @@ export interface PermitRenewal {
   readonly askedOn: string;
   readonly temporaryUntil: string | null;
 }
+export const FITNESS_OUTCOMES = ['fit', 'adapted', 'not-fit'] as const;
+/** The outcome of a health assessment (ADR 0210): health data, so nothing but these fields. */
+export interface FitnessDecision {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly outcome: (typeof FITNESS_OUTCOMES)[number];
+  readonly decidedOn: string;
+  readonly nextOn: string | null;
+}
 export interface WorkingPartner {
   readonly employerId: string;
   readonly name: string;
@@ -47,12 +56,14 @@ export interface CompanyContact {
 export interface PeoplePapers {
   readonly dimona: readonly Stored<DimonaReference>[] | null;
   readonly renewals: readonly Stored<PermitRenewal>[] | null;
+  readonly fitness: readonly Stored<FitnessDecision>[] | null;
   readonly partners: readonly Stored<WorkingPartner>[] | null;
   readonly contacts: readonly Stored<CompanyContact>[] | null;
 }
 export const NO_PAPERS: PeoplePapers = {
   dimona: null,
   renewals: null,
+  fitness: null,
   partners: null,
   contacts: null,
 };
@@ -60,6 +71,7 @@ export const NO_PAPERS: PeoplePapers = {
 export const PAPER_REGISTERS = [
   { list: 'dimona', choice: 'dimonaReferences', path: '/dimona-references' },
   { list: 'renewals', choice: 'permitRenewals', path: '/permit-renewals' },
+  { list: 'fitness', choice: 'fitnessDecisions', path: '/fitness-decisions' },
   { list: 'partners', choice: 'workingPartners', path: '/working-partners' },
   { list: 'contacts', choice: 'companyContacts', path: '/company-contacts' },
 ] as const satisfies readonly {
@@ -71,12 +83,12 @@ export const PAPER_REGISTERS = [
 /** One input of a register's form. */
 export interface PaperField {
   readonly name: string;
-  readonly kind: 'text' | 'date' | 'check' | 'role';
+  readonly kind: 'text' | 'date' | 'check' | 'role' | 'outcome';
   readonly required?: true;
   readonly max?: number;
   /** For a day that cannot lie ahead. */
   readonly past?: true;
-  readonly hint?: 'temporaryUntil' | 'registeredOn';
+  readonly hint?: 'temporaryUntil' | 'registeredOn' | 'outcome' | 'nextOn';
 }
 export const DIMONA_FIELDS = [
   { name: 'reference', kind: 'text', required: true, max: 40 },
@@ -85,6 +97,11 @@ export const DIMONA_FIELDS = [
 export const RENEWAL_FIELDS = [
   { name: 'askedOn', kind: 'date', required: true, past: true },
   { name: 'temporaryUntil', kind: 'date', hint: 'temporaryUntil' },
+] as const satisfies readonly PaperField[];
+export const FITNESS_FIELDS = [
+  { name: 'outcome', kind: 'outcome', required: true, hint: 'outcome' },
+  { name: 'decidedOn', kind: 'date', required: true, past: true },
+  { name: 'nextOn', kind: 'date', hint: 'nextOn' },
 ] as const satisfies readonly PaperField[];
 export const PARTNER_FIELDS = [
   { name: 'name', kind: 'text', required: true, max: 80 },
@@ -103,12 +120,26 @@ export const CONTACT_FIELDS = [
 export type PaperFieldName =
   | (typeof DIMONA_FIELDS)[number]['name']
   | (typeof RENEWAL_FIELDS)[number]['name']
+  | (typeof FITNESS_FIELDS)[number]['name']
   | (typeof PARTNER_FIELDS)[number]['name']
   | (typeof CONTACT_FIELDS)[number]['name'];
 
 /** Whether the declaration was made after the first day of the engagement. */
 export const declaredLate = (record: DimonaReference, startsOn: string): boolean =>
   record.declaredOn !== null && record.declaredOn > startsOn;
+
+export type FitnessNote = 'left' | 'passed' | 'adapted' | 'not-fit';
+
+/** What to look at beside a decision; a record of somebody who left comes first, to remove it. */
+export function fitnessNote(
+  record: FitnessDecision,
+  endsOn: string | null,
+  today: string,
+): FitnessNote | null {
+  if (endsOn !== null && endsOn < today) return 'left';
+  if (record.nextOn !== null && record.nextOn < today) return 'passed';
+  return record.outcome === 'fit' ? null : record.outcome;
+}
 
 export type PartnerNote = 'not-registered' | 'registered-late' | 'report-end';
 

@@ -7,6 +7,7 @@ import type { EngagementPapers, EngagementPapersReader } from '../../application
 import { MissingRecordKey, openRecord, type RecordSealer } from '../../application/sealed-records';
 import type { CompanyContact, WorkingPartner } from '../../domain/employer-people';
 import type { DimonaReference, PermitRenewal } from '../../domain/engagement-papers';
+import { asksForALook, type FitnessDecision } from '../../domain/fitness-decisions';
 import type { FlexiJob } from '../../domain/flexi-jobs';
 import type { StudentContract } from '../../domain/student-contracts';
 import {
@@ -22,6 +23,7 @@ export const SEALED_REGISTERS = [
   'weather-notice-number',
   'dimona-reference',
   'permit-renewal',
+  'fitness-decision',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
@@ -247,6 +249,8 @@ export const dimonaStore = (db: D1Database, key: Key): OfficeRecordStore<DimonaR
   new D1SealedRecordStore<DimonaReference>(db, key, 'dimona-reference');
 export const permitRenewalStore = (db: D1Database, key: Key): OfficeRecordStore<PermitRenewal> =>
   new D1SealedRecordStore<PermitRenewal>(db, key, 'permit-renewal');
+export const fitnessStore = (db: D1Database, key: Key): OfficeRecordStore<FitnessDecision> =>
+  new D1SealedRecordStore<FitnessDecision>(db, key, 'fitness-decision');
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(
     db,
@@ -269,12 +273,12 @@ export class D1EngagementPapers implements EngagementPapersReader {
     private readonly key: Key,
   ) {}
 
-  async onEngagements(engagementIds: readonly string[]): Promise<EngagementPapers> {
+  async onEngagements(engagementIds: readonly string[], day: string): Promise<EngagementPapers> {
     const sealer = await this.key();
     const rows = await this.db
       .prepare(
         `SELECT id, register, worker_id, engagement_id, sealed FROM sealed_worker_records
-         WHERE register IN ('dimona-reference', 'permit-renewal')
+         WHERE register IN ('dimona-reference', 'permit-renewal', 'fitness-decision')
            AND engagement_id IN (SELECT value FROM json_each(?))`,
       )
       .bind(JSON.stringify(engagementIds))
@@ -285,21 +289,27 @@ export class D1EngagementPapers implements EngagementPapersReader {
         engagement_id: string;
         sealed: string;
       }>();
-    const renewals = await Promise.all(
-      rows.results
-        .filter((row) => row.register === 'permit-renewal')
-        .map(async (row) => {
-          const facts = await sealer?.open(SCOPE, row.id, row.sealed);
-          return typeof facts === 'object' && facts !== null
-            ? [
-                {
-                  ...(facts as Omit<PermitRenewal, 'workerId' | 'engagementId'>),
-                  workerId: row.worker_id,
-                },
-              ]
-            : [];
-        }),
-    );
+    const opened = async <F extends object>(
+      register: SealedRegister,
+    ): Promise<(Omit<F, 'workerId' | 'engagementId'> & { workerId: string })[]> =>
+      (
+        await Promise.all(
+          rows.results
+            .filter((row) => row.register === register)
+            .map(async (row) => {
+              const facts = await sealer?.open(SCOPE, row.id, row.sealed);
+              return typeof facts === 'object' && facts !== null
+                ? [
+                    {
+                      ...(facts as Omit<F, 'workerId' | 'engagementId'>),
+                      workerId: row.worker_id,
+                    },
+                  ]
+                : [];
+            }),
+        )
+      ).flat();
+    const fitness = await opened<FitnessDecision>('fitness-decision');
     return {
       canRecord: sealer !== null,
       withDimona: new Set(
@@ -307,7 +317,10 @@ export class D1EngagementPapers implements EngagementPapersReader {
           .filter((row) => row.register === 'dimona-reference')
           .map((row) => row.engagement_id),
       ),
-      renewals: renewals.flat(),
+      renewals: await opened<PermitRenewal>('permit-renewal'),
+      fitnessLook: fitness
+        .filter((decision) => asksForALook(decision, day))
+        .map(({ workerId }) => workerId),
     };
   }
 }
@@ -320,6 +333,7 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'weather-notice-number': 'weatherNoticeNumbers',
   'dimona-reference': 'dimonaReferences',
   'permit-renewal': 'permitRenewals',
+  'fitness-decision': 'fitnessDecisions',
 };
 
 /**

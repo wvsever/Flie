@@ -8068,6 +8068,11 @@ export const pagesEn = {
   'premium.done': 'Works done on',
   'premium.useOrder': 'Use {date}, from the work order “{title}”',
   'premium.takeOver': 'Take over from the quotation',
+  'premium.certificate.hint':
+    'Pick a recorded certificate or type a number. Only the number goes on the sheet.',
+  'premium.certificate.none':
+    'No certificate of the kind “Other” with a number is recorded in the dossier. You can type one.',
+  'premium.certificate.until': '{name}, {label}, valid until {date}',
   'premium.takenOver':
     'The product facts come from the quotation. Check them against what was placed, then save the sheet.',
   'premium.kind': 'Premium category',
@@ -11716,6 +11721,8 @@ export const pagesEn = {
   'ready.code.work-permit-ended':
     'the work permit in the dossier ended on {date} and no later paper is recorded. Ask whether there is a new one, and record it in the dossier.',
   'ready.permit.asked': 'The renewal was asked for on {date}.',
+  'ready.code.fitness-look':
+    'the health assessment recorded for this worker asks for a look. Read it in the dossier and check that this work fits it.',
   'officeRecords.error.phone':
     'This phone number is not right. Use digits and spaces, with a plus in front for another country.',
   'officeRecords.error.email': 'This e-mail address is not right.',
@@ -11738,6 +11745,21 @@ export const pagesEn = {
   'peoplePapers.dimona.on': 'declared on {date}',
   'peoplePapers.dimona.late':
     'The declaration is from after the start of this engagement ({date}). Ask your payroll office whether this is right.',
+  'peoplePapers.fitness': 'Health assessment',
+  'peoplePapers.fitness.add': 'Record the decision',
+  'peoplePapers.fitness.on': 'decided on {date}',
+  'peoplePapers.fitness.next': 'next date on the form {date}',
+  'peoplePapers.fitness.left': 'This worker has left. Remove this record if you no longer need it.',
+  'peoplePapers.fitness.passed':
+    'The date on the form has passed. Ask your external prevention service for the next assessment.',
+  'peoplePapers.fitness.adapted':
+    'Read on the form which measures or which other work the physician asks for.',
+  'peoplePapers.fitness.not-fit':
+    'Read on the form which work is ruled out and until when. The worker may be able to appeal: ask your external prevention service.',
+  'peoplePapers.outcome.choose': 'Choose what the form says',
+  'peoplePapers.outcome.fit': 'Fit for the work',
+  'peoplePapers.outcome.adapted': 'Measures or other work asked',
+  'peoplePapers.outcome.not-fit': 'Not this work, for now or for good',
   'peoplePapers.role.partner': 'Working partner',
   'peoplePapers.role.helper': 'Self-employed helper',
   'peoplePapers.partner.startsOn': 'started on {date}',
@@ -11756,6 +11778,9 @@ export const pagesEn = {
   'peoplePapers.field.declaredOn': 'Day of the declaration',
   'peoplePapers.field.askedOn': 'Day the renewal was asked for',
   'peoplePapers.field.temporaryUntil': 'Last day of the temporary paper',
+  'peoplePapers.field.outcome': 'Decision of the occupational physician',
+  'peoplePapers.field.decidedOn': 'Day of the decision',
+  'peoplePapers.field.nextOn': 'Next date on the form',
   'peoplePapers.field.name': 'Name',
   'peoplePapers.field.role': 'Role',
   'peoplePapers.field.startsOn': 'Start of the activity',
@@ -11767,6 +11792,10 @@ export const pagesEn = {
   'peoplePapers.field.forPosting': 'Is the liaison person for posted workers',
   'peoplePapers.hint.temporaryUntil':
     'Only if the authority gave a paper for the time until its decision.',
+  'peoplePapers.hint.outcome':
+    'Only the decision. Do not record a reason or an illness anywhere in Flie.',
+  'peoplePapers.hint.nextOn':
+    'The next assessment, or the last day the decision holds. Leave empty if the form gives none.',
   'peoplePapers.hint.registeredOn': 'As the company shows it. Do not record a national number.',
   'choices.dimonaReferences.title': 'Reference of the Dimona declaration',
   'choices.dimonaReferences.question':
@@ -11786,6 +11815,24 @@ export const pagesEn = {
   'choices.permitRenewals.law':
     'In Flanders and Wallonia the renewal is asked for at the latest two months before the end. Flie found no term for Brussels. Flie only warns and blocks nothing.',
   'choices.permitRenewals.link': 'Open the dossier',
+  'choices.fitnessDecisions.title': 'Decision after a health assessment',
+  'choices.fitnessDecisions.question':
+    'Do you want to record whether your own worker is fit for the work, according to the occupational physician?',
+  'choices.fitnessDecisions.on': 'Yes, with health data',
+  'choices.fitnessDecisions.what':
+    'The decision, its day and the next date on the form. Stored encrypted and always removable. No reason, illness or copy. Only administrators see it and each reading is recorded. The ready-to-start check only says that the dossier asks for a look.',
+  'choices.fitnessDecisions.law':
+    'This is health data (GDPR, art. 9). First settle the legal ground, the access and the keeping period with your adviser. Keep the forms themselves outside Flie: the employer must keep them (Code on Well-being at Work, art. I.4-52). Flie blocks nobody.',
+  'choices.fitnessDecisions.link': 'Open the dossier',
+  'choices.premiumCertificates.title': 'Worker’s certificate number on the premium sheet',
+  'choices.premiumCertificates.question':
+    'Do you want to pick a worker’s recorded certificate number for a customer’s premium sheet?',
+  'choices.premiumCertificates.on': 'Yes, let me pick the number',
+  'choices.premiumCertificates.what':
+    'The office picks from the certificates of the kind “Other” that have a number. Only the number goes on the sheet, not the name. It stays readable there: clear the field to remove it. A sheet kept as issued does not change. While this is off, you can still type a number.',
+  'choices.premiumCertificates.law':
+    'Some premium forms ask for the certificate number of whoever placed or checked the work. The number points to a person, so tell your workers that customers can receive it.',
+  'choices.premiumCertificates.link': 'Open the invoices',
   'choices.workingPartners.title': 'Working partners and helpers',
   'choices.workingPartners.question':
     'Do you want to record per company which partners and helpers work along, and whether they are registered in the KBO?',

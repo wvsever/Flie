@@ -66,6 +66,7 @@ import {
   flexiJobStore,
   noticeNumberStore,
   permitRenewalStore,
+  fitnessStore,
   studentContractStore,
   workerRequestStore,
   workingPartnerStore,
@@ -2201,7 +2202,11 @@ function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
 
 /** Renovation premium sheet of an invoice (BC17, ADR 0088); administrators only. */
 function premiumSheetDeps(c: Context): premiumSheets.PremiumSheetDeps {
-  return { premiums: new D1PremiumSheetStore(c.env.DB), clock: c.sites.clock };
+  return {
+    premiums: new D1PremiumSheetStore(c.env.DB),
+    choices: c.sites.choices,
+    clock: c.sites.clock,
+  };
 }
 
 const QUOTATION_HANDLERS = {
@@ -2803,6 +2808,12 @@ const PEOPLE_PAPER_HANDLERS = {
     'permitRenewal',
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
+  ),
+  ...sealedRegister(
+    'fitnessDecisions',
+    'fitnessDecision',
+    officeRecords.FITNESS_REGISTER,
+    fitnessStore,
   ),
   ...sealedRegister(
     'workingPartners',

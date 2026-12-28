@@ -32,6 +32,8 @@ import {
   CONTACT_FIELDS,
   declaredLate,
   DIMONA_FIELDS,
+  FITNESS_FIELDS,
+  fitnessNote,
   NO_PAPERS,
   PAPER_REGISTERS,
   PARTNER_FIELDS,
@@ -82,6 +84,8 @@ interface WorkerLine {
   /** The Dimona reference and the permit's renewal (ADR 0202); null while not kept or asked. */
   readonly dimona: readonly PaperLine[] | null;
   readonly renewal: readonly PaperLine[] | null;
+  /** The outcome of the health assessment (ADR 0210); null while not kept, or for another employer. */
+  readonly fitness: readonly PaperLine[] | null;
   /** Whether the company marked the worker as a PC 124 blue-collar worker, if it did. */
   readonly profile: SafetyProfile | null;
 }
@@ -385,6 +389,21 @@ interface WithholdingLine {
                   (changed)="readPapers()"
                 />
               }
+              @if (line.fitness; as fitness) {
+                <flie-people-papers
+                  data-papers="fitness"
+                  path="/fitness-decisions"
+                  [heading]="i18n.t('peoplePapers.fitness')"
+                  [add]="i18n.t('peoplePapers.fitness.add')"
+                  [owner]="line.worker.displayName"
+                  [ids]="{ workerId: line.worker.id, engagementId: line.engagement.id }"
+                  [fields]="fitnessFields"
+                  [lines]="fitness"
+                  [today]="today()"
+                  [single]="true"
+                  (changed)="readPapers()"
+                />
+              }
               <flie-safety-qualifications
                 [records]="line.safety"
                 [profile]="line.profile"
@@ -427,6 +446,7 @@ export class Dossier implements OnInit {
   protected readonly employerKinds = EMPLOYER_KINDS;
   protected readonly dimonaFields = DIMONA_FIELDS;
   protected readonly renewalFields = RENEWAL_FIELDS;
+  protected readonly fitnessFields = FITNESS_FIELDS;
   protected readonly partnerFields = PARTNER_FIELDS;
   protected readonly contactFields = CONTACT_FIELDS;
   protected readonly today = computed(() => localToday(this.company.timeZone()));
@@ -508,6 +528,7 @@ export class Dossier implements OnInit {
             ),
             long: longPosting(engagement, today),
             dimona: this.dimonaLines(engagement, employer.ownCompany),
+            fitness: this.fitnessLines(engagement, employer.ownCompany),
             // Only beside a permit: nobody else is asked whether they need one.
             renewal: this.renewalLines(
               engagement.id,
@@ -605,6 +626,36 @@ export class Dossier implements OnInit {
         values: { askedOn: record.askedOn, temporaryUntil: record.temporaryUntil },
       }));
     return permit || lines.length > 0 ? lines : null;
+  }
+
+  private fitnessLines(engagement: Engagement, ownCompany: boolean): PaperLine[] | null {
+    const { fitness } = this.papers();
+    // Another employer follows its own workers' health.
+    if (fitness === null || !ownCompany) return null;
+    return fitness
+      .filter((record) => record.engagementId === engagement.id)
+      .map((record) => {
+        const note = fitnessNote(record, engagement.endsOn, this.today());
+        const decided = this.i18n.t('peoplePapers.fitness.on', {
+          date: this.date(record.decidedOn),
+        });
+        return {
+          ...record,
+          title: this.i18n.t(`peoplePapers.outcome.${record.outcome}`),
+          meta:
+            record.nextOn === null
+              ? decided
+              : `${decided}, ${this.i18n.t('peoplePapers.fitness.next', {
+                  date: this.date(record.nextOn),
+                })}`,
+          note: note === null ? null : this.i18n.t(`peoplePapers.fitness.${note}`),
+          values: {
+            outcome: record.outcome,
+            decidedOn: record.decidedOn,
+            nextOn: record.nextOn,
+          },
+        };
+      });
   }
 
   private companyPeople(

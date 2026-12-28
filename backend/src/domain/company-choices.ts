@@ -339,6 +339,10 @@ export interface CompanyChoiceValues {
   readonly dimonaReferences: boolean;
   /** Whether the days about a work permit's renewal are recorded, encrypted (BC36, ADR 0202). */
   readonly permitRenewals: boolean;
+  /** Whether the outcome of a worker's health assessment is recorded, encrypted (BC8, BC37, ADR 0210). */
+  readonly fitnessDecisions: boolean;
+  /** Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211). */
+  readonly premiumCertificates: boolean;
   /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
   readonly workingPartners: boolean;
   /** Whether contact persons at another company are recorded, encrypted (BC36, ADR 0203). */
@@ -530,6 +534,8 @@ export type ChoiceCard =
   | 'workerRequests'
   | 'dimonaReferences'
   | 'permitRenewals'
+  | 'fitnessDecisions'
+  | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
   | 'companySize'
@@ -598,6 +604,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerRequests',
   'dimonaReferences',
   'permitRenewals',
+  'fitnessDecisions',
+  'premiumCertificates',
   'workingPartners',
   'companyContacts',
   'companySize',
@@ -735,6 +743,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerRequests: false,
   dimonaReferences: false,
   permitRenewals: false,
+  fitnessDecisions: false,
+  premiumCertificates: false,
   workingPartners: false,
   companyContacts: false,
   companySize: null,
@@ -810,6 +820,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerRequests: null,
     dimonaReferences: null,
     permitRenewals: null,
+    fitnessDecisions: null,
+    premiumCertificates: null,
     workingPartners: null,
     companyContacts: null,
     companySize: null,
@@ -885,6 +897,8 @@ type Added = Pick<
   | 'workerRequests'
   | 'dimonaReferences'
   | 'permitRenewals'
+  | 'fitnessDecisions'
+  | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
   | 'companySize'
@@ -968,6 +982,10 @@ function readAddedChoices(
   if (typeof dimonaReferences !== 'boolean') return { field: 'dimonaReferences' };
   const permitRenewals = sent('permitRenewals');
   if (typeof permitRenewals !== 'boolean') return { field: 'permitRenewals' };
+  const fitnessDecisions = sent('fitnessDecisions');
+  if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
+  const premiumCertificates = sent('premiumCertificates');
+  if (typeof premiumCertificates !== 'boolean') return { field: 'premiumCertificates' };
   const workingPartners = sent('workingPartners');
   if (typeof workingPartners !== 'boolean') return { field: 'workingPartners' };
   const companyContacts = sent('companyContacts');
@@ -1050,6 +1068,8 @@ function readAddedChoices(
       workerRequests,
       dimonaReferences,
       permitRenewals,
+      fitnessDecisions,
+      premiumCertificates,
       workingPartners,
       companyContacts,
       companySize: companySize as CompanySize | null,
@@ -1463,6 +1483,8 @@ export function changedCards(
   if (differs('workerRequests')) changed.push('workerRequests');
   if (differs('dimonaReferences')) changed.push('dimonaReferences');
   if (differs('permitRenewals')) changed.push('permitRenewals');
+  if (differs('fitnessDecisions')) changed.push('fitnessDecisions');
+  if (differs('premiumCertificates')) changed.push('premiumCertificates');
   if (differs('workingPartners')) changed.push('workingPartners');
   if (differs('companyContacts')) changed.push('companyContacts');
   if (differs('companySize')) changed.push('companySize');

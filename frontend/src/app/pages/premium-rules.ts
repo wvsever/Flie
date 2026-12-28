@@ -326,6 +326,13 @@ export interface PremiumSources {
     readonly orderTitle: string;
     readonly addedAt: string;
   }[];
+  /** Workers' recorded certificates with a number, while the company chose it (ADR 0211). */
+  readonly certificates?: readonly {
+    readonly number: string;
+    readonly label: string;
+    readonly workerName: string;
+    readonly validUntil: string | null;
+  }[];
   /** The product facts typed on the quotation line that an invoice line bills (ADR 0166). */
   readonly quoted: Readonly<Record<string, PremiumLine>>;
 }

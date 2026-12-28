@@ -8298,6 +8298,11 @@ export const pagesFr: PageMessages = {
   'premium.done': 'Travaux réalisés le',
   'premium.useOrder': 'Reprendre le {date} du bon de travail « {title} »',
   'premium.takeOver': 'Reprendre du devis',
+  'premium.certificate.hint':
+    'Choisissez un certificat enregistré ou tapez un numéro. Seul le numéro figure sur la fiche.',
+  'premium.certificate.none':
+    'Aucun certificat de type « Autre » avec un numéro n’est enregistré dans le dossier. Vous pouvez en taper un.',
+  'premium.certificate.until': '{name}, {label}, valable jusqu’au {date} inclus',
   'premium.takenOver':
     'Les données des produits viennent du devis. Comparez-les à ce qui a été placé, puis enregistrez la fiche.',
   'premium.kind': 'Catégorie de prime',
@@ -12028,6 +12033,8 @@ export const pagesFr: PageMessages = {
   'ready.code.work-permit-ended':
     'le permis de travail au dossier a expiré le {date} et aucun document ultérieur n’est noté. Demandez s’il y en a un nouveau et renseignez-le dans le dossier.',
   'ready.permit.asked': 'Le renouvellement a été demandé le {date}.',
+  'ready.code.fitness-look':
+    'l’évaluation de santé enregistrée pour ce travailleur demande votre attention. Consultez-la dans le dossier et vérifiez si ce travail y correspond.',
   'officeRecords.error.phone':
     'Ce numéro de téléphone n’est pas correct. Utilisez des chiffres et des espaces, avec un plus devant pour un autre pays.',
   'officeRecords.error.email': 'Cette adresse e-mail n’est pas correcte.',
@@ -12050,6 +12057,22 @@ export const pagesFr: PageMessages = {
   'peoplePapers.dimona.on': 'déclaré le {date}',
   'peoplePapers.dimona.late':
     'La déclaration est postérieure au début de cet engagement ({date}). Demandez à votre secrétariat social si c’est correct.',
+  'peoplePapers.fitness': 'Évaluation de santé',
+  'peoplePapers.fitness.add': 'Enregistrer la décision',
+  'peoplePapers.fitness.on': 'décision du {date}',
+  'peoplePapers.fitness.next': 'date suivante sur le formulaire {date}',
+  'peoplePapers.fitness.left':
+    'Ce travailleur est parti. Supprimez cette donnée si vous n’en avez plus besoin.',
+  'peoplePapers.fitness.passed':
+    'La date du formulaire est dépassée. Demandez la prochaine évaluation à votre service externe de prévention.',
+  'peoplePapers.fitness.adapted':
+    'Lisez sur le formulaire quelles mesures ou quel autre travail le médecin demande.',
+  'peoplePapers.fitness.not-fit':
+    'Lisez sur le formulaire quel travail est exclu et jusqu’à quand. Le travailleur peut peut-être introduire un recours : demandez-le à votre service externe de prévention.',
+  'peoplePapers.outcome.choose': 'Choisissez ce que dit le formulaire',
+  'peoplePapers.outcome.fit': 'Apte au travail',
+  'peoplePapers.outcome.adapted': 'Mesures ou autre travail demandés',
+  'peoplePapers.outcome.not-fit': 'Pas ce travail, temporairement ou définitivement',
   'peoplePapers.role.partner': 'Associé actif',
   'peoplePapers.role.helper': 'Aidant indépendant',
   'peoplePapers.partner.startsOn': 'début le {date}',
@@ -12068,6 +12091,9 @@ export const pagesFr: PageMessages = {
   'peoplePapers.field.declaredOn': 'Jour de la déclaration',
   'peoplePapers.field.askedOn': 'Jour de la demande de renouvellement',
   'peoplePapers.field.temporaryUntil': 'Dernier jour du document temporaire',
+  'peoplePapers.field.outcome': 'Décision du médecin du travail',
+  'peoplePapers.field.decidedOn': 'Jour de la décision',
+  'peoplePapers.field.nextOn': 'Date suivante sur le formulaire',
   'peoplePapers.field.name': 'Nom',
   'peoplePapers.field.role': 'Rôle',
   'peoplePapers.field.startsOn': 'Début de l’activité',
@@ -12079,6 +12105,10 @@ export const pagesFr: PageMessages = {
   'peoplePapers.field.forPosting': 'Est la personne de liaison pour les travailleurs détachés',
   'peoplePapers.hint.temporaryUntil':
     'Seulement si l’administration a remis un document en attendant la décision.',
+  'peoplePapers.hint.outcome':
+    'Uniquement la décision. N’indiquez nulle part dans Flie un motif ou une maladie.',
+  'peoplePapers.hint.nextOn':
+    'La prochaine évaluation, ou le dernier jour de validité de la décision. Laissez vide si le formulaire n’en donne pas.',
   'peoplePapers.hint.registeredOn':
     'Comme l’entreprise le montre. Ne notez pas de numéro de registre national.',
   'choices.dimonaReferences.title': 'Référence de la déclaration Dimona',
@@ -12099,6 +12129,25 @@ export const pagesFr: PageMessages = {
   'choices.permitRenewals.law':
     'En Flandre et en Wallonie, le renouvellement se demande au plus tard deux mois avant la fin. Pour Bruxelles, Flie n’a pas trouvé de délai. Flie avertit seulement et ne bloque rien.',
   'choices.permitRenewals.link': 'Ouvrir le dossier',
+  'choices.fitnessDecisions.title': 'Décision après une évaluation de santé',
+  'choices.fitnessDecisions.question':
+    'Voulez-vous enregistrer si votre propre travailleur est apte au travail selon le médecin du travail ?',
+  'choices.fitnessDecisions.on': 'Oui, avec des données de santé',
+  'choices.fitnessDecisions.what':
+    'La décision, son jour et la date suivante sur le formulaire. Conservé chiffré et toujours supprimable. Ni motif, ni maladie, ni copie. Seuls les administrateurs le voient et chaque consultation est enregistrée. Le contrôle avant démarrage dit seulement que le dossier demande votre attention.',
+  'choices.fitnessDecisions.law':
+    'Ce sont des données de santé (RGPD, art. 9). Réglez d’abord la base légale, l’accès et la durée de conservation avec votre conseiller. Conservez les formulaires en dehors de Flie : l’employeur doit les garder (Code du bien-être au travail, art. I.4-52). Flie ne bloque personne.',
+  'choices.fitnessDecisions.link': 'Ouvrir le dossier',
+  'choices.premiumCertificates.title':
+    'Numéro de certificat d’un travailleur sur la fiche de prime',
+  'choices.premiumCertificates.question':
+    'Voulez-vous choisir le numéro de certificat enregistré d’un travailleur pour la fiche de prime d’un client ?',
+  'choices.premiumCertificates.on': 'Oui, me laisser choisir le numéro',
+  'choices.premiumCertificates.what':
+    'Le bureau choisit parmi les certificats de type « Autre » qui ont un numéro. Seul le numéro figure sur la fiche, pas le nom. Il y reste lisible : videz le champ pour l’enlever. Une fiche conservée telle que délivrée ne change pas. Si ce choix est désactivé, vous pouvez toujours taper un numéro.',
+  'choices.premiumCertificates.law':
+    'Certains formulaires de prime demandent le numéro du certificat de la personne qui a placé ou vérifié les travaux. Ce numéro renvoie à une personne : informez vos travailleurs que des clients peuvent le recevoir.',
+  'choices.premiumCertificates.link': 'Ouvrir les factures',
   'choices.workingPartners.title': 'Associés actifs et aidants',
   'choices.workingPartners.question':
     'Voulez-vous noter par entreprise quels associés et aidants collaborent, et s’ils sont inscrits à la BCE ?',

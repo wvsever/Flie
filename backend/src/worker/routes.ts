@@ -359,6 +359,10 @@ export type RouteId =
   | 'permitRenewals.add'
   | 'permitRenewal.update'
   | 'permitRenewal.remove'
+  | 'fitnessDecisions.list'
+  | 'fitnessDecisions.add'
+  | 'fitnessDecision.update'
+  | 'fitnessDecision.remove'
   | 'workingPartners.list'
   | 'workingPartners.add'
   | 'workingPartner.update'
@@ -1476,6 +1480,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/permit-renewals/:id',
     methods: { PUT: 'permitRenewal.update', DELETE: 'permitRenewal.remove' },
+  },
+  {
+    path: '/fitness-decisions',
+    methods: { GET: 'fitnessDecisions.list', POST: 'fitnessDecisions.add' },
+  },
+  {
+    path: '/fitness-decisions/:id',
+    methods: { PUT: 'fitnessDecision.update', DELETE: 'fitnessDecision.remove' },
   },
   {
     path: '/working-partners',

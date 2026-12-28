@@ -121,6 +121,7 @@ async function fixture(): Promise<void> {
         ['student-contract', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['dimona-reference', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['permit-renewal', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
+        ['fitness-decision', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['worker-request', null, '2026-12-31'],
         ['weather-notice-number', null, '2026-12-31'],
       ] as const
@@ -536,6 +537,7 @@ describe('personal data export', () => {
         'weatherNoticeNumbers',
         'dimonaReferences',
         'permitRenewals',
+        'fitnessDecisions',
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',

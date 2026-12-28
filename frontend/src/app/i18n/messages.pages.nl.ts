@@ -8219,6 +8219,11 @@ export const pagesNl: PageMessages = {
   'premium.done': 'Werken uitgevoerd op',
   'premium.useOrder': '{date} overnemen van de werkbon ‘{title}’',
   'premium.takeOver': 'Overnemen uit de offerte',
+  'premium.certificate.hint':
+    'Kies een geregistreerd attest of typ een nummer. Alleen het nummer komt op de fiche.',
+  'premium.certificate.none':
+    'In het dossier staat geen attest van het type ‘Andere’ met een nummer. Je kunt er een typen.',
+  'premium.certificate.until': '{name}, {label}, geldig tot en met {date}',
   'premium.takenOver':
     'De productgegevens komen uit de offerte. Vergelijk ze met wat er geplaatst is en sla de fiche dan op.',
   'premium.kind': 'Premiecategorie',
@@ -11914,6 +11919,8 @@ export const pagesNl: PageMessages = {
   'ready.code.work-permit-ended':
     'de arbeidsvergunning in het dossier liep af op {date} en er is geen later document genoteerd. Vraag of er een nieuwe is, en vul die in het dossier in.',
   'ready.permit.asked': 'De verlenging is gevraagd op {date}.',
+  'ready.code.fitness-look':
+    'de geregistreerde gezondheidsbeoordeling van deze werknemer vraagt aandacht. Bekijk ze in het dossier en ga na of dit werk erbij past.',
   'officeRecords.error.phone':
     'Dit telefoonnummer klopt niet. Gebruik cijfers en spaties, met een plus vooraan voor een ander land.',
   'officeRecords.error.email': 'Dit e-mailadres klopt niet.',
@@ -11936,6 +11943,22 @@ export const pagesNl: PageMessages = {
   'peoplePapers.dimona.on': 'aangegeven op {date}',
   'peoplePapers.dimona.late':
     'De aangifte is van na het begin van deze tewerkstelling ({date}). Vraag je sociaal secretariaat of dit klopt.',
+  'peoplePapers.fitness': 'Gezondheidsbeoordeling',
+  'peoplePapers.fitness.add': 'Besluit registreren',
+  'peoplePapers.fitness.on': 'besluit van {date}',
+  'peoplePapers.fitness.next': 'volgende datum op het formulier {date}',
+  'peoplePapers.fitness.left':
+    'Deze werknemer is weg. Verwijder dit als je het niet meer nodig hebt.',
+  'peoplePapers.fitness.passed':
+    'De datum op het formulier is voorbij. Vraag je externe preventiedienst om de volgende beoordeling.',
+  'peoplePapers.fitness.adapted':
+    'Lees op het formulier welke maatregelen of welk ander werk de arts vraagt.',
+  'peoplePapers.fitness.not-fit':
+    'Lees op het formulier welk werk niet mag en tot wanneer. De werknemer kan misschien in beroep gaan: vraag het je externe preventiedienst.',
+  'peoplePapers.outcome.choose': 'Kies wat het formulier zegt',
+  'peoplePapers.outcome.fit': 'Geschikt voor het werk',
+  'peoplePapers.outcome.adapted': 'Maatregelen of ander werk gevraagd',
+  'peoplePapers.outcome.not-fit': 'Dit werk niet, tijdelijk of definitief',
   'peoplePapers.role.partner': 'Werkende vennoot',
   'peoplePapers.role.helper': 'Zelfstandige helper',
   'peoplePapers.partner.startsOn': 'begonnen op {date}',
@@ -11954,6 +11977,9 @@ export const pagesNl: PageMessages = {
   'peoplePapers.field.declaredOn': 'Dag van de aangifte',
   'peoplePapers.field.askedOn': 'Dag waarop de verlenging is gevraagd',
   'peoplePapers.field.temporaryUntil': 'Laatste dag van het tijdelijke document',
+  'peoplePapers.field.outcome': 'Besluit van de arbeidsarts',
+  'peoplePapers.field.decidedOn': 'Dag van het besluit',
+  'peoplePapers.field.nextOn': 'Volgende datum op het formulier',
   'peoplePapers.field.name': 'Naam',
   'peoplePapers.field.role': 'Rol',
   'peoplePapers.field.startsOn': 'Begin van de activiteit',
@@ -11965,6 +11991,9 @@ export const pagesNl: PageMessages = {
   'peoplePapers.field.forPosting': 'Is de verbindingspersoon voor gedetacheerde werknemers',
   'peoplePapers.hint.temporaryUntil':
     'Alleen als de overheid een document gaf voor de tijd tot de beslissing.',
+  'peoplePapers.hint.outcome': 'Alleen het besluit. Noteer nergens in Flie een reden of ziekte.',
+  'peoplePapers.hint.nextOn':
+    'De volgende beoordeling, of de laatste dag waarop het besluit geldt. Laat leeg als het formulier er geen geeft.',
   'peoplePapers.hint.registeredOn': 'Zoals het bedrijf het toont. Noteer geen rijksregisternummer.',
   'choices.dimonaReferences.title': 'Kenmerk van de Dimona-aangifte',
   'choices.dimonaReferences.question':
@@ -11984,6 +12013,24 @@ export const pagesNl: PageMessages = {
   'choices.permitRenewals.law':
     'In Vlaanderen en Wallonië vraag je de verlenging ten laatste twee maanden voor het einde. Voor Brussel vond Flie geen termijn. Flie waarschuwt alleen en houdt niets tegen.',
   'choices.permitRenewals.link': 'Open het dossier',
+  'choices.fitnessDecisions.title': 'Besluit na een gezondheidsbeoordeling',
+  'choices.fitnessDecisions.question':
+    'Wil je bijhouden of je eigen werknemer volgens de arbeidsarts geschikt is voor het werk?',
+  'choices.fitnessDecisions.on': 'Ja, met gezondheidsgegevens',
+  'choices.fitnessDecisions.what':
+    'Het besluit, de dag ervan en de volgende datum op het formulier. Versleuteld bewaard en altijd te verwijderen. Geen reden, ziekte of kopie. Alleen beheerders zien het en elke inzage wordt geregistreerd. De startcontrole zegt alleen dat het dossier aandacht vraagt.',
+  'choices.fitnessDecisions.law':
+    'Dit zijn gezondheidsgegevens (AVG, art. 9). Regel eerst de rechtsgrond, de toegang en de bewaartermijn met je adviseur. Bewaar de formulieren zelf buiten Flie: de werkgever moet ze bijhouden (Codex over het welzijn op het werk, art. I.4-52). Flie blokkeert niemand.',
+  'choices.fitnessDecisions.link': 'Open het dossier',
+  'choices.premiumCertificates.title': 'Attestnummer van een werknemer op de premiefiche',
+  'choices.premiumCertificates.question':
+    'Wil je het geregistreerde attestnummer van een werknemer kiezen voor de premiefiche van een klant?',
+  'choices.premiumCertificates.on': 'Ja, laat me het nummer kiezen',
+  'choices.premiumCertificates.what':
+    'Het kantoor kiest uit de attesten van het type ‘Andere’ met een nummer. Alleen het nummer komt op de fiche, niet de naam. Het blijft daar leesbaar: maak het veld leeg om het weg te halen. Een fiche die als uitgereikt is bewaard, verandert niet. Staat dit uit, dan kun je nog altijd een nummer typen.',
+  'choices.premiumCertificates.law':
+    'Sommige premieformulieren vragen het attestnummer van wie het werk plaatste of nakeek. Het nummer verwijst naar een persoon: laat je werknemers weten dat klanten het kunnen krijgen.',
+  'choices.premiumCertificates.link': 'Open de facturen',
   'choices.workingPartners.title': 'Werkende vennoten en helpers',
   'choices.workingPartners.question':
     'Wil je per bedrijf noteren welke vennoten en helpers meewerken, en of ze in de KBO zijn ingeschreven?',

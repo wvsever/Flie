@@ -286,14 +286,30 @@ const REFUSALS = ['not-issued', 'too-many-statements'] as const;
                             [id]="fieldId(line.id, field)"
                             [type]="date(field) ? 'date' : 'text'"
                             [attr.inputmode]="decimal(field) ? 'decimal' : null"
-                            [attr.list]="
-                              field === 'declarationNumber' ? 'premium-declarations' : null
+                            [attr.list]="listOf(field)"
+                            [attr.aria-describedby]="
+                              field === 'certificateNumber' && certificates() !== null
+                                ? 'premium-certificates-hint-' + line.id
+                                : null
                             "
                             maxlength="80"
                             autocomplete="off"
                             [value]="typed()[fieldId(line.id, field)] ?? ''"
                             (input)="fill(line.id, field, $any($event.target).value)"
                           />
+                          @if (field === 'certificateNumber' && certificates(); as recorded) {
+                            <span
+                              class="muted small"
+                              [id]="'premium-certificates-hint-' + line.id"
+                              >{{
+                                i18n.t(
+                                  recorded.length === 0
+                                    ? 'premium.certificate.none'
+                                    : 'premium.certificate.hint'
+                                )
+                              }}</span
+                            >
+                          }
                         }
                       </div>
                     }
@@ -304,6 +320,11 @@ const REFUSALS = ['not-issued', 'too-many-statements'] as const;
             <datalist id="premium-declarations">
               @for (declaration of declarations(); track declaration.reference) {
                 <option [value]="declaration.reference"></option>
+              }
+            </datalist>
+            <datalist id="premium-certificates">
+              @for (one of certificates() ?? []; track $index) {
+                <option [value]="one.number">{{ one.text }}</option>
               }
             </datalist>
           }
@@ -413,6 +434,21 @@ export class PremiumSheetPage implements OnInit {
     return input === null ? { title: '', sections: [] } : premiumContent(this.i18n, input);
   });
   protected readonly declarations = computed(() => this.atSite('declarations'));
+  /** Recorded certificates to pick from, or null while the company does not use them (ADR 0211). */
+  protected readonly certificates = computed(
+    () =>
+      this.input()?.sources.certificates?.map(({ number, label, workerName, validUntil }) => ({
+        number,
+        text:
+          validUntil === null
+            ? `${workerName}, ${label}`
+            : this.i18n.t('premium.certificate.until', {
+                name: workerName,
+                label,
+                date: this.i18n.formatLocalDate(validUntil),
+              }),
+      })) ?? null,
+  );
   /** The latest finished work order at the site: a date to take over, not a claim. */
   protected readonly lastOrder = computed(() => this.atSite('orders')[0] ?? null);
 
@@ -455,6 +491,14 @@ export class PremiumSheetPage implements OnInit {
 
   protected fieldId(lineId: string, field: PremiumField): string {
     return `premium-${lineId}-${field}`;
+  }
+
+  /** The id of the list a field suggests from. */
+  protected listOf(field: PremiumField): string | null {
+    if (field === 'declarationNumber') return 'premium-declarations';
+    return field === 'certificateNumber' && this.certificates() !== null
+      ? 'premium-certificates'
+      : null;
   }
 
   protected decimal(field: PremiumField): boolean {

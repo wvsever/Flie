@@ -199,3 +199,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45"></a>[BC38: every Peppol provider](decisions/d-5e0c3f7a-2b64-4c19-9d38-a1f27c60be45.md)
 - <a id="d-f641961e-d3eb-4984-9149-522c8507e2aa"></a>[A supervisor enters an accident, damage or theft from the site (BC37, BC73)](decisions/d-f641961e-d3eb-4984-9149-522c8507e2aa.md)
 - <a id="d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93"></a>[The owner agrees to encrypting the older accident log and work permits](decisions/d-7a0d5c1e-3b8f-4c62-9e47-51f2c08b6d93.md)
+- <a id="d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65"></a>[The company chooses whether to record fitness for work and to use certificate numbers on a premium sheet](decisions/d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65.md)
