@@ -1,0 +1,894 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cf0a1197cb2d1b8f4327adfa",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv1956a"
+  },
+  "baseCommit": "f42cc1d14f097cc758b1c4e48b36851b17162b23",
+  "startedAt": "2026-12-29T15:58:06Z",
+  "completedAt": "2026-12-29T16:06:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "sourceSha256": "edbd6fb55bc6c3128d8fe88e855a64d31372bc965cb89a9ddca6fc74b7a253c5"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "sourceSha256": "dade0606fe7cb415c3d987ea950ced8fcb6c323b721169102096ac83b6855d00"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "sourceSha256": "701c9bf5a4f14df007382bc79ed3d436ffbca6bc4f12187538a9b5fb9441c538"
+    },
+    {
+      "sourceId": "notice-periods-act-2026-06-03",
+      "sourceSha256": "172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da"
+    },
+    {
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "sourceSha256": "c4eb9f985b1cc19fe34542c0503d92182198bac962edab65090a212b72249c6b"
+    },
+    {
+      "sourceId": "pc124-notice-periods-royal-decree-2013-06-02",
+      "sourceSha256": "242627bb7794f00c5f0accff33b2323605f7f97cec480dae0b5fe19c936a8028"
+    },
+    {
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "sourceSha256": "32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ],
+  "assigned": [
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "lk-2e634006-dfbf-4305-a627-793dff04b422"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "inputSha256": "452ce47743319ecab599d81fa517ce00cf550cb4bb91f34b6133cb760eb93a7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "'Before that the exclusion covered a period of twenty weeks' is right for the wording that arts. 40 and 41 of the Act of 19 December 2025 replaced, but that twenty-week wording is itself marked in the footnotes of arts. 52 and 73/1 as an amendment of the Act of 30 October 2022, in force on 28 November 2022. The exclusion was inserted from 9 January 2017; the wording from 2017 to 2022 is not in the passages read. As written, the sentence can be read as covering the whole earlier period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'immediately before that (wording of the Act of 30 October 2022, in force 28 November 2022)' and that the 2017 wording is not archived.",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the effective period is unverified beyond the footnotes, while the record now quotes arts. 40 to 42 of the amending Act itself. Stale note only.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47cdaeaaee240bbd957b2d1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36be5b4828df968126626c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ef0f9480dc152ee49523b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82f105ea780fdf6e9f32c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ee9ab378bd83844d113fcc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740af577d98ac8a9bb3a1022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a27a89404b0e77b022dfbd42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f010ae2b81cece2aed969ff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766175df14c185591d15bd7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read in full: arts. 31/1, 52 and 73/1 of the 1978 Act and arts. 37 to 42 of the Act of 19 December 2025. Causes, actors, the period 'tijdens de periode van uitvoering' and the application to incapacities from 1 January 2026 match the text. Counter-scenario checked: an occupational illness or a work or commuting accident during the adapted work is outside the exclusion, as condition 1 says. Who pays instead stays UNKNOWN in the record.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "452ce47743319ecab599d81fa517ce00cf550cb4bb91f34b6133cb760eb93a7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Coordinated health insurance Act of 14 July 1994, art. 100, § 2: not archived, so the authorisation it requires was not read."
+      ]
+    },
+    {
+      "propositionId": "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+      "inputSha256": "1679fa92f2a4db9dec3c0b5134258cdad030d1cf134d6e3e41c2e27cb0c54244",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 57 of the 1978 Act releases the employer wholly or partly from the wage-maintenance duties set by or under, among others, arts. 49 to 52, where a generally binding collective agreement charges a fund for subsistence security with that duty. Construction has such a fund. The record does not mention art. 57. No archived agreement that charges the fund with the art. 51, § 7 wage was found, so whether the release ever applies here is UNKNOWN.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or exception naming art. 57 and stating that no such agreement was found or verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "A generally binding PC 124 agreement charging the fund with the wage duties of art. 51, if one exists",
+          "id": "f1"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/2/text",
+          "explanation": "RVA sheet T66 states this ceiling for temporary unemployment benefits. The record calls it the ceiling 'for unemployment benefits', the wording of the decree. It is labelled as guidance and the legal amount stays UNKNOWN, so nothing is misapplied, but the scope of the sheet could be named.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'for temporary unemployment benefits'.",
+          "evidenceIds": [
+            "e23"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7efe7040072c97d8690e0a87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f1f784d99167a8ef655d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98724888ed0aa3d04568cd3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3019e10605dd5c7789217332",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad04da36f1ab1ed76026bcbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read in full: the royal decree of 3 May 1999 (arts. 1 to 4 and preamble) and arts. 51, 56 and 57 of the 1978 Act. The two scales, the triggers of art. 51, § 7, third and fourth paragraphs, the late-communication limit, the same-month exemption and the dates 1 October 1999, 1 January 1999 and 1 October 2012 match. The reading of art. 2 as the specific scale for the combined failure is marked as an own reading. Counter-scenario checked: ordinary economic unemployment with timely communication owes no normal wage.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1679fa92f2a4db9dec3c0b5134258cdad030d1cf134d6e3e41c2e27cb0c54244",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "The instrument that fixes the unemployment-benefit wage ceiling: not read; only RVA guidance is archived.",
+        "Any royal decree under art. 56, second or fourth paragraph: not checked."
+      ]
+    },
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "c6e6940df50a5bc2d73f5c731fa04899cd0c441e1fb05e4d999d869323cbbc6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 119.2, § 2, limits this title when only part of the work under one contract is homework: the title then governs the work done or to be done at home or at the place the worker chose, and the ordinary rules govern the rest. The record lists the two telework exclusions of art. 119.1, § 2, but not this limit. For a worker who falls ill on a day of work at the undertaking, art. 31, § 2, applies and a certificate is due only on rule or request.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition or exception for mixed contracts with art. 119.2, § 2 (passage p-037c62ae90534de70fcbb520).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/3/text",
+          "explanation": "The UNKNOWN on § 2/1 is justified, but the reasoning leaves out art. 119.2, § 1: the ordinary provisions on the contracts of manual and white-collar workers apply to homeworkers as far as the title does not derogate. That provision bears directly on both readings. It supports the first reading, yet does not settle it, because § 2/1 is worded as a derogation from art. 31, § 2, only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 119.2, § 1, in the first reading and keep the UNKNOWN.",
+          "evidenceIds": [
+            "e10",
+            "e11"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the telework exclusion of 28 July 2006 'the latest part of the wording in this record'. Since exception 3 now quotes art. 31, § 2/1, with 'tweemaal' in force from 1 January 2026, that is no longer true. The start date is still right for the homeworker's own duty and its exclusions. The statement that art. 119.9 applies since 1 March 1997 has no evidence ID.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the date concerns arts. 119.1 and 119.9 and that the open question on § 2/1 concerns wording in force from 1 January 2026; cite the 1997 footnote.",
+          "evidenceIds": [
+            "e8",
+            "e10",
+            "e12"
+          ],
+          "rootCause": "STALE_NOTE",
+          "id": "f3"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "The actor cites only e1, which does not name the homeworker or the cause; e11 and e5 do.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add e5 and e11 to the actor.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e11"
+          ],
+          "rootCause": "OTHER",
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c972e5af98b8af4c7ce8661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3d72cf7751f3ec3490241cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9c5ab55e537e8e426b61a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb5296b83a2b69866f78ab65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-037c62ae90534de70fcbb520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d3c9032c2c633a8e3b973d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0829336c5cb9ed919f6e385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1087d9b13835873bdda46fce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read in full: arts. 31, 31/2, 119.1, 119.2, 119.9, 119.10 and 119.12. Immediate notice, certificate within two working days without prior rule or request, force majeure, other term by agreement or work rules, and the loss of pay for days before a late certificate match art. 119.9. Read together with lk-5a9b2e15; the two records agree on the homeworker rule and on the UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c6e6940df50a5bc2d73f5c731fa04899cd0c441e1fb05e4d999d869323cbbc6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "National Labour Council agreement on telework: not read for this item."
+      ]
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "3aba19b99aafd949948cd0fd488244368c45c059674f14c7d35447c8a6127c66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says the number of certificate-free first days before 1 January 2026 is not in the archive. It is: art. 33 of the Act of 19 December 2025 (incapacity-return-to-work-act-2025-12-19, passage p-cfa0a87e68bdd8450dda13fe) replaces the word 'driemaal' in art. 31, § 2/1, by 'tweemaal'; art. 34 puts this in force on 1 January 2026. The earlier number was three.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation by a timing entry: three times a year under the Act of 30 October 2022 (in force 28 November 2022) until 31 December 2025, twice from 1 January 2026, citing arts. 33 and 34.",
+          "evidenceIds": [
+            "e8",
+            "e11"
+          ],
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The control window of at most four consecutive hours between 07:00 and 20:00 exists only where a collective agreement or the work rules set it (art. 31, § 3, second paragraph). The entry states it without that condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'only if a collective agreement or the work rules set it'.",
+          "evidenceIds": [
+            "e5",
+            "e9"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f2"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Art. 31, § 3/1, excuses the missing immediate notice under force majeure and the avoided control for a legitimate reason. The entry states the possible loss of pay without these two excuses, and the quotation stops before the words on the days that precede the notice, the certificate or the control.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both excuses and extend the quotation.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "No quotation carries the condition for the certificate duty ('Indien een collectieve arbeidsovereenkomst of het arbeidsreglement dit voorschrijft of ... op verzoek van de werkgever') or the means by which small undertakings may derogate. Both stand in the cited passage and the claims are correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote these words.",
+          "evidenceIds": [
+            "e2",
+            "e4"
+          ],
+          "rootCause": "OTHER",
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa9c5ab55e537e8e426b61a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb5296b83a2b69866f78ab65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1087d9b13835873bdda46fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c972e5af98b8af4c7ce8661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-037c62ae90534de70fcbb520",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read in full: arts. 31, 31/2, 119.1, 119.2 and 119.9 of the 1978 Act and arts. 33 and 34 of the Act of 19 December 2025. Notice, conditional certificate, two working days, two exempt first days from 1 January 2026, the derogation for undertakings under 50 workers, the address notice and the holiday rule match. Counter-scenario checked: without a rule or request no certificate is due outside holidays. Read together with lk-41b4413e.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3aba19b99aafd949948cd0fd488244368c45c059674f14c7d35447c8a6127c66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "inputSha256": "ea6e598b3b10e90a74c7a0d7f3c88f63ed3ba3ee439f4acccc1b3d511a96debc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5/text",
+          "explanation": "The student entry names art. 126, second and third paragraphs, but not the first paragraph: where the writing of arts. 123 and 124 is missing, or the data were not communicated to the social-security institution, the student may end the contract at any time without notice and without compensation. The archived wording has a footnote with entry into force 'onbepaald', so which version is in force is UNKNOWN. The linked record lk-d669b23c does state this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the first paragraph in one sentence with the UNKNOWN on its version.",
+          "evidenceIds": [
+            "e73"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The trial period of art. 5 of the Act of 24 July 1987 (temporary work: the first three working days, unless otherwise agreed, without notice or compensation) is not listed, although the comparable student rule is. lk-2e634006 does list it. The replacement-contract entry also describes only art. 11ter, § 1; §§ 2 and 3 extend it to replacing persons under a public-law regime and incapacitated workers in adapted work.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a short entry or a reference to lk-2e634006 and lk-4a87503f for these cases.",
+          "evidenceIds": [
+            "e76"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "Some quotations still start after the first characters of a word that the earlier damaged file had lost: e44 begins with 'n week' and e61 with 'week', so the number 'één' is not quoted; e23, e66 and e68 stop inside 'anciënniteit'. The recopied source has the full words and the claims are correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the full words from the recopied passages.",
+          "evidenceIds": [
+            "e44",
+            "e61",
+            "e23",
+            "e66",
+            "e68"
+          ],
+          "rootCause": "EXTRACTION",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-827086bae4f59c54e076af18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6be9f3fdc99b1dfdf3f9dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5924b8ff13a9595089b4c1ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c8f9a36e52ed883cc9a477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da7cae447e3176d6d4514e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-127dbfd51e6ad65aef7922ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121cac168b882ef0e255ed53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685c522352731d4143c80b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d493570f69d3307b88bc988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fa47e567caad6a41a17bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee939b0777ada28605c66b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b5533515547a569f75a1064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d53243d974bb86b9828ef47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e095f834432d080527937f37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-012fed62ddf71e1f665977e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8442325fe3c77869af4cc4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e4c127deca6a76388d5d3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3e2d9035b659d357c9bc1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638bf1e82e5e03cc312039c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6120d8e02f04f2b12b849f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0939b533a03a3e41ab1caf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba22ef30c84a2e4765b228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7143b5e61767c963e7b0c3c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-143605cc87fbda2795384171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f2844d1873c27e96b83d69e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a072eff1b1d9ee2f9ca33ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f6ddfbd2569525680e0a833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccf359ce17276a7123e1e7a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60251dea6eca9b9e343c279f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4351803a1ee17ab657459684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dafb0c0057fcedeaa25e0c16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea041b52c64f0db64b696be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550aad9ed9b25c6984267dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9cd0a92de19154975e37885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68cf02870ed91a1991a423aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2185028e0bced4241a3cb164",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0babd7ba82737b2e2054fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1bc6233da001780d4fc2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29227defb532b364e6fda99e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c98054c35e2518186551e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35846d3fa7b5fd11dd394afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7797da723d6d5eb727650178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Every row of both scales was compared with art. 37/2, with arts. 2 to 6 of the Act of 3 June 2026, arts. 2 to 4 of the Act of 26 March 2018, art. 3 of the Act of 26 December 2013 and art. 24 of the Act of 18 May 2026; all agree, as do the transitional rules (new rows below six months only for contracts starting from 1 August 2026; 52 weeks only for contracts starting from 1 June 2026; 2018 rows by date of notice). Arts. 35, 37, 37/1 to 37/13, 40, 11ter and 126 to 130 and arts. 67 to 71 of the 2013 Act were read. Reading 'lacks both the schedule and a reference' fits art. 124, last paragraph. The statements on the PC 124 decrees of 2012 and 2013 match those texts. Read together with lk-2e634006.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ea6e598b3b10e90a74c7a0d7f3c88f63ed3ba3ee439f4acccc1b3d511a96debc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Royal decree of 28 November 1969, art. 17: not read for this item.",
+        "Royal decree of 13 January 1982 (PC 124 notice periods): not archived.",
+        "Parliamentary documents of the Act of 3 June 2026: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "inputSha256": "bc269cd0994b820f1f3b1875f103626b5f89b949811e4013f7b87fd5658d9eee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/4/text",
+          "explanation": "The student entry gives art. 126, second and third paragraphs, but leaves out the first: where the writing of arts. 123 and 124 is missing, or the data were not communicated to the social-security institution, the student may end the contract at any time without notice and without compensation. Limitation 4 says that Title VII does not say what is owed when a student contract ends without the notice of art. 130 and outside art. 129; for this case, and for the trial period of art. 127, it does say so: nothing. The archived wording carries 'onbepaald' as entry into force, so which version is in force is UNKNOWN. The linked record lk-d669b23c states the rule, which is why this is not rated higher.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the first paragraph with the UNKNOWN on its version and narrow limitation 4 to the remaining cases.",
+          "evidenceIds": [
+            "e17",
+            "e32"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/7/text",
+          "explanation": "Art. 5 of the Act of 24 July 1987 has two prohibitions. For an agency worker successive trial periods are prohibited only in the same function and with the same user (third paragraph); for workers under successive contracts for temporary work the same function is enough (fourth paragraph). The entry gives one rule for 'contracts for temporary work under the Act' and can wrongly deny a new trial period to an agency worker sent to another user. It also leaves out that another agreed trial period must be proportionate to the expected duration and the nature of the work (second paragraph).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate the two prohibitions and add the proportionality condition; quote both paragraphs.",
+          "evidenceIds": [
+            "e22",
+            "e24"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f2"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4, § 1, third paragraph, of the Act of 24 July 1987: if the required writing of a contract for temporary work is missing, the open-ended rules apply, and the worker may end the contract within seven days of starting without notice or compensation. This is another case without indemnity and is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it to the entry on temporary work or name it in the limitations (passage p-ba20600c9b24bbc92ae04aa0).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 1 January 2022 for art. 37, § 4, but not 10 November 2022 for the prohibitions of successive trial periods that exceptions 4 and 7 quote (art. 127, second paragraph, of the 1978 Act and art. 5, fourth paragraph, of the 1987 Act, both by the Act of 7 October 2022).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 10 November 2022 for those two parts.",
+          "evidenceIds": [
+            "e18",
+            "e24"
+          ],
+          "rootCause": "STALE_NOTE",
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0939b533a03a3e41ab1caf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-012fed62ddf71e1f665977e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9e292b3e7c36c11e5e7fd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-629f1c9093320d4be582811d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3e2d9035b659d357c9bc1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638bf1e82e5e03cc312039c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4193835a7f64c2751dff64d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6120d8e02f04f2b12b849f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e095f834432d080527937f37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba22ef30c84a2e4765b228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b391030540aa808bfc3c8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a072eff1b1d9ee2f9ca33ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8442325fe3c77869af4cc4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03bcdd9e4ff062efd4da28e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba20600c9b24bbc92ae04aa0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3bf8d3e6aeba27b4bbdac5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1479940fe2896f923ad29af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35846d3fa7b5fd11dd394afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7797da723d6d5eb727650178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90c710bf01982876c4d3850a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-827086bae4f59c54e076af18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6be9f3fdc99b1dfdf3f9dd6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read in full: arts. 11ter, 37, 37/5, 37/7, 37/9, 37/10, 40, 120 and 123 to 130 of the 1978 Act, arts. 4 to 6 of the 1987 Act, art. 40 of the Labour Act and art. 113 of the Act of 26 December 2013. The indemnity, its cap, notice in the first half for at most six months, the first-contract rule, the lower indemnity of § 2, fourth paragraph, both incapacity rules, the art. 17 contracts and the re-employment rule match. Counter-scenario checked: urgent reason owes no indemnity under art. 40, § 1. Read together with lk-1a8ff38e.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bc269cd0994b820f1f3b1875f103626b5f89b949811e4013f7b87fd5658d9eee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "unreadSources": [
+        "Royal decree of 28 November 1969, art. 17: not read for this item."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run by the remote factory executor at f42cc1d14f097cc758b1c4e48b36851b17162b23"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.8,
+      "detail": "run by the remote factory executor at f42cc1d14f097cc758b1c4e48b36851b17162b23"
+    }
+  ],
+  "notes": "Blind final review of six corrected records. No result file, review field, second opinion, pull request text, correction note or other thread on these digests was opened. All quotations were compared with the archived passages and the source files' SHA-256 values were recomputed. Open findings are MINOR or INFO. Suggested followUp, because the remark concerns an exception, scope or number a reader could rely on: lk-2e634006 (student without a written contract; successive trial periods of agency workers), lk-5a9b2e15 (number of certificate-free days before 2026), lk-41b4413e (mixed homework contracts)."
+}
