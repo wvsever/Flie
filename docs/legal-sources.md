@@ -3257,3 +3257,11 @@ Original acquisition: [Actions run 52473729788](https://github.com/wvsever/Flie/
 |---|---|---|---|---|---|---|
 | `employment-contracts-act-1978-recopy-2026-12` | [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather), new copy with readable characters](https://www.ejustice.just.fgov.be/eli/wet/1978/07/03/1978070303/justel) | browser | LEGISLATION | VERIFIED | 433413 | `5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b` |
 | `wellbeing-at-work-code-2017-recopy-2026-12` | [Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text, new copy with readable characters, without the images of 60 places, mostly annexes](https://www.ejustice.just.fgov.be/eli/wet/2017/04/28/2017A10461/justel) | browser | LEGISLATION | VERIFIED | 2239760 | `5cab9546a923aa5b04fb31bfa8ae7e4e71fec6fa17741f3168c92b4935f484bf` |
+
+## Copy taken on 29 December 2026 (issue #630, wage amounts from 1 January 2027)
+
+Downloaded by hand with a plain request on 29 December 2026 at 09:54:59 UTC (HTTP 200, no redirect, no bot check), because the acquisition workflow takes only legislation. A second request less than a minute later returned the same bytes. The page is dated 1 December 2026 and refers to the Belgian Official Gazette of 30 November 2026. That notice (numac 2026203150) is not archived, so the amounts are not checked against it and their legal basis stays UNKNOWN. The page does not say which provision each of the two yearly amounts belongs to. The amounts apply from 1 January 2027, not in 2026.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `fod-waso-employment-contracts-amounts-2027-01-01` | [FOD WASO](https://werk.belgie.be/nl/news/aanpassing-op-1-januari-2027-van-de-loonbedragen-bepaald-bij-de-wet-van-3-juli-1978), news item: wage amounts of the Act of 3 July 1978 from 1 January 2027 (EUR 45,692 and EUR 91,384 a year), art. 29 threshold EUR 4,404 a month, art. 39ter budget EUR 1,892; *not law* | fetch | INSTRUCTION | VERIFIED | 69,651 | `d8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931` |
