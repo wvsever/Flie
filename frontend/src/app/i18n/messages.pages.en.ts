@@ -1101,6 +1101,10 @@ export const pagesEn = {
   'quotes.holdsHint': 'Printed on this copy. An empty day is not printed.',
   'quotes.print': 'Print customer copy',
   'quotes.saved': 'Draft saved.',
+  'quotes.signed': 'Signed copy',
+  'quotes.signedHint':
+    'Keep the copy the customer signed with this version, as proof. Adding it accepts nothing: record the answer above. Only administrators can open it. It is deleted when the customer is erased from Flie, or once the project has been archived for longer than the period you chose for ended records, so keep the original in your own files too.',
+  'quotes.signedAdd': 'Add the signed copy as a PDF or photo',
   'quotes.mail': 'E-mail to the customer',
   'quotes.mailOpening': 'Here is our quotation “{title}”.',
   'quotes.mailLine': '- {description}: {quantity} × {price} = {amount}, {tax}',

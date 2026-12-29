@@ -1113,6 +1113,10 @@ export const pagesNl: PageMessages = {
   'quotes.holdsHint': 'Komt op dit exemplaar. Een lege dag wordt niet afgedrukt.',
   'quotes.print': 'Exemplaar voor de klant afdrukken',
   'quotes.saved': 'Ontwerp bewaard.',
+  'quotes.signed': 'Ondertekend exemplaar',
+  'quotes.signedHint':
+    'Bewaar het exemplaar dat de klant ondertekende bij deze versie, als bewijs. Toevoegen is nog geen aanvaarding: leg het antwoord hierboven vast. Alleen beheerders kunnen het openen. Het wordt verwijderd als de klant uit Flie wordt gewist, of als het project langer gearchiveerd is dan de termijn die u koos voor afgesloten gegevens. Bewaar het origineel dus ook in uw eigen dossier.',
+  'quotes.signedAdd': 'Het ondertekende exemplaar toevoegen als PDF of foto',
   'quotes.mail': 'E-mail aan de klant',
   'quotes.mailOpening': 'Hierbij onze offerte “{title}”.',
   'quotes.mailLine': '- {description}: {quantity} × {price} = {amount}, {tax}',

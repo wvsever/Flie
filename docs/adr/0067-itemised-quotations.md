@@ -114,3 +114,20 @@ Accepted by the agent. Every quotation started empty, so the office typed the sa
 - No migration. Administrators only, like every quotation route.
 
 Evidence: [EV-5d5768f9-a344-4263-9fbc-f890022a235e](../evidence/ev-5d5768f9-a344-4263-9fbc-f890022a235e.md).
+
+## Amendment: the signed copy (29 December 2026)
+
+Status: accepted by the agent on 29 December 2026 within [BC69](../belgian-construction/bc69.md), under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. Migration `0316_quotation_signed_copies.sql`.
+
+The office records that a customer accepted a quotation, but the proof stayed on paper. An administrator can now keep the copy the customer signed: a PDF or a photo, at most five per version and 5 MB each.
+
+- **With one version.** A signature stands under one price, so an amended version starts without a copy. A draft takes none.
+- **It accepts nothing.** Adding a copy does not change the version's state, and accepting never asks for one. Flie does not read the file.
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget. Without the key nothing can be added or opened; removing still works. A table of its own.
+- **Administrators only.** A supervisor who reads the accepted work without prices is not shown it, and neither is the customer.
+- **When it goes.** Flie does not delete quotations, and this file holds a name and a signature. So a copy closes at once when an administrator removes it or a customer with access to its project is erased, and at night when such a customer was deactivated, or the project archived, longer ago than the period of ended records. The next nightly run deletes row and object. With two customers on one project, erasing one also removes a copy the other signed, because Flie does not know who signed. The page tells the office to keep the original too.
+- **A customer's export** names each copy with its project, version, size and day. The office hands over the file itself.
+
+How long a company must keep a signed quotation is not decided here.
+
+Evidence: [EV-3c561541-f0e0-48f6-8c47-3fb7db0592e0](../evidence/ev-3c561541-f0e0-48f6-8c47-3fb7db0592e0.md).

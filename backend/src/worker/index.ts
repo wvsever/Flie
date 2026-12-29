@@ -4638,11 +4638,26 @@ const damagePaperDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> 
   enabled: () => Promise.resolve(true),
 });
 
+/** The signed copy goes with a version the customer was sent, never with a draft. */
+const signedQuotationDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'signed-quotation'),
+  kind: 'signed-quotation',
+  nameOf: async (revisionId) => {
+    const revision = await new D1QuotationStore(c.env.DB).getRevision(revisionId);
+    return revision === null || revision.state === 'draft'
+      ? null
+      : `signed ${revision.title} ${String(revision.number)}`;
+  },
+  enabled: () => Promise.resolve(true),
+});
+
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
   deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
-  owner: 'paperId' | 'visitId' | 'inspectionId' | 'removalId' | 'invoiceId' | 'damageId',
-): Record<'list' | 'get' | 'put' | 'remove', Handler> {
+  owner:
+    'paperId' | 'visitId' | 'inspectionId' | 'removalId' | 'invoiceId' | 'damageId' | 'revisionId',
+): Record<'list' | 'of' | 'get' | 'put' | 'remove', Handler> {
   const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
     id,
     [owner]: recordId,
@@ -4652,6 +4667,10 @@ function recordFileHandlers(
   return {
     list: siteRead(
       async (c) => recordFiles.listRecordFiles(await deps(c), c.actor),
+      ({ files, ready }) => ({ files: files.map(shown), ready }),
+    ),
+    of: siteRead(
+      async (c) => recordFiles.listRecordFiles(await deps(c), c.actor, id(c)),
       ({ files, ready }) => ({ files: files.map(shown), ready }),
     ),
     get: async (c) => {
@@ -4687,6 +4706,7 @@ const vehiclePaperFiles = recordFileHandlers(vehiclePaperFileDeps, 'paperId');
 const wasteRemovalFiles = recordFileHandlers(wasteFileDeps, 'removalId');
 const supplierInvoiceFiles = recordFileHandlers(supplierInvoiceFileDeps, 'invoiceId');
 const damagePapers = recordFileHandlers(damagePaperDeps, 'damageId');
+const signedQuotations = recordFileHandlers(signedQuotationDeps, 'revisionId');
 
 /** Files attached to a record (BC37, BC40, BC43, BC45, BC52, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0115, 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
@@ -4718,6 +4738,10 @@ const ATTACHED_FILE_HANDLERS = {
   'damagePaper.get': damagePapers.get,
   'damagePaper.put': damagePapers.put,
   'damagePaper.remove': damagePapers.remove,
+  'signedQuotations.of': signedQuotations.of,
+  'signedQuotation.get': signedQuotations.get,
+  'signedQuotation.put': signedQuotations.put,
+  'signedQuotation.remove': signedQuotations.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,
