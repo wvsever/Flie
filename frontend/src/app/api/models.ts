@@ -1173,6 +1173,9 @@ export interface VehicleAssignment {
 }
 
 export interface VehicleView extends Vehicle {
+  /** When the next service is due (ADR 0215); absent from an older server. */
+  readonly serviceDueOn?: string | null;
+  readonly serviceDueReading?: number | null;
   readonly assignments: readonly (VehicleAssignment & { readonly workerName: string })[];
   readonly lastReading: number | null;
 }

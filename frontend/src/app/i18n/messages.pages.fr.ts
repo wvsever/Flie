@@ -6032,6 +6032,17 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
   'vehiclePapers.derogation': 'Dérogation ou autorisation pour la zone de basses émissions {zone}',
   'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
+  'vehicleService.summary': 'Prochain entretien : {facts}',
+  'vehicleService.none': 'non indiqué',
+  'vehicleService.hint':
+    'Le jour, le relevé du compteur ou les deux, selon l’avis du garage. L’Aperçu vous le rappelle à temps. Il compare le relevé au dernier trajet enregistré dans Flie, à partir de 1 000 avant. Après l’entretien, indiquez le suivant.',
+  'vehicleService.on': 'Au plus tard le',
+  'vehicleService.at': 'Au relevé du compteur ({unit})',
+  'vehicleService.save': 'Enregistrer le prochain entretien',
+  'vehicleService.saveFor': 'Enregistrer le prochain entretien de {vehicle}',
+  'vehicleService.saved': 'Prochain entretien enregistré.',
+  'vehicleService.reminder': 'Véhicules à faire entretenir : {count}.',
+  'vehicleService.reminderItem': '{vehicle} : {when}.',
   'vehiclePapers.notesTitle':
     'Véhicules planifiés après l’expiration de leur certificat de contrôle',
   'vehiclePapers.note':

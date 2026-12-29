@@ -21,9 +21,19 @@ Flie knows a company's vehicles, their papers, trips, loads and fines, but not w
 - At most 10,000 lines; the page says so when it is full.
 - A Worker rolled back to the previous version ignores the table; deleting a vehicle still takes its lines along.
 
-Not built: taking a line over from a supplier invoice or a worker's receipt (the same cost can stand in both, and Flie does not compare them), a credit below zero, a reminder for the next service, and reading a fuel card's file.
+Not built: taking a line over from a supplier invoice or a worker's receipt (the same cost can stand in both, and Flie does not compare them), a credit below zero, and reading a fuel card's file.
 
 ## Alternatives considered
 
 - **Linking supplier invoices to a vehicle.** One fuel card invoice covers many vehicles, and not every company records its supplier invoices in Flie.
 - **Working out the cost per kilometre from trips.** Trips are only those a driver recorded, so the answer would be too high without saying so.
+
+## Amendment, 29 December 2026: the next service
+
+A vehicle can carry **when its next service is due**: a day, an odometer reading in its own unit, or both (migration 0319, two optional columns on `vehicles`). An administrator types them on **Vehicles** from the garage's advice; Flie knows no interval and works out neither.
+
+The **Overview** names an active vehicle when the day is within the reminder period the company set for permits and papers or has passed, or when the last trip recorded in Flie is within 1,000 of the reading or beyond it. The margin of 1,000 is Flie's own choice. Without trips there is no reading to compare, so only the day counts. The Overview now reads the vehicles also for a company that records no papers.
+
+It is a reminder only: nothing blocks a trip or an assignment, workers and supervisors do not see it, and no person is named. After the service the office types the next one; the invoice goes under **What vehicles cost**.
+
+Not built: an e-mail for it, a service history apart from the costs, and using the readings typed with costs.

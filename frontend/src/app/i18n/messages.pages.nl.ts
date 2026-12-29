@@ -5978,6 +5978,17 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.reminderItem': '{name} van {vehicle} verloopt op {date}.',
   'vehiclePapers.derogation': 'Afwijking of vergunning voor de lage-emissiezone {zone}',
   'vehiclePapers.openVehicles': 'Voertuigen openen',
+  'vehicleService.summary': 'Volgend onderhoud: {facts}',
+  'vehicleService.none': 'niet ingevuld',
+  'vehicleService.hint':
+    'De dag, de kilometerstand of allebei, zoals de garage aanraadt. Het Overzicht herinnert je op tijd. Het vergelijkt de stand met de laatste rit in Flie, vanaf 1.000 ervoor. Vul na het onderhoud het volgende in.',
+  'vehicleService.on': 'Uiterlijk op',
+  'vehicleService.at': 'Bij tellerstand ({unit})',
+  'vehicleService.save': 'Volgend onderhoud bewaren',
+  'vehicleService.saveFor': 'Volgend onderhoud van {vehicle} bewaren',
+  'vehicleService.saved': 'Volgend onderhoud bewaard.',
+  'vehicleService.reminder': 'Voertuigen die onderhoud nodig hebben: {count}.',
+  'vehicleService.reminderItem': '{vehicle}: {when}.',
   'vehiclePapers.notesTitle': 'Voertuigen gepland na het einde van hun keuringsbewijs',
   'vehiclePapers.note':
     '{vehicle}: keuringsbewijs verlopen op {date}, en het voertuig is gepland op {dates} met {names}. Registreer het nieuwe keuringsbewijs bij Voertuigen, of plan een ander voertuig.',

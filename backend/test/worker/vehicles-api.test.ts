@@ -142,6 +142,35 @@ describe('vehicles', () => {
     ).toBe(1);
   });
 
+  it('keep when the next service is due, by day and reading, for administrators only', async () => {
+    const created = await json<Vehicle>(await createVehicle());
+    const patch = (body: object, cookie = admin): Promise<Response> =>
+      call(`/api/v1/vehicles/${created.id}`, { method: 'PATCH', cookie, body });
+    expect(created).toMatchObject({ serviceDueOn: null, serviceDueReading: null });
+    const service = { serviceDueOn: '2027-02-01', serviceDueReading: 50_000 };
+    expect((await patch({ ...service, version: 1 }, supervisor)).status).toBe(403);
+    const saved = await patch({ ...service, version: 1 });
+    expect(await json(saved)).toMatchObject({ ...service, version: 2 });
+    expect((await patch({ serviceDueOn: null, version: 1 })).status).toBe(409);
+    for (const [body, field] of [
+      [{ serviceDueOn: '2027-02-30' }, 'serviceDueOn'],
+      [{ serviceDueOn: '1999-12-31' }, 'serviceDueOn'],
+      [{ serviceDueReading: 0 }, 'serviceDueReading'],
+      [{ serviceDueReading: 10_000_000 }, 'serviceDueReading'],
+      [{ serviceDueReading: '50000' }, 'serviceDueReading'],
+    ] as const) {
+      const refused = await patch({ ...body, version: 2 });
+      expect(refused.status).toBe(422);
+      expect(await json(refused)).toMatchObject({ field });
+    }
+    // Another change leaves the service as it is; null clears one half only.
+    expect(await json(await patch({ label: 'Van 2 (demo)', version: 2 }))).toMatchObject(service);
+    expect(await json(await patch({ serviceDueOn: null, version: 3 }))).toMatchObject({
+      serviceDueOn: null,
+      serviceDueReading: 50_000,
+    });
+  });
+
   it('cannot be archived while an assignment runs today or later', async () => {
     const id = await van();
     expect((await assign(id, ROBIN, addDays(today(), -3))).status).toBe(201);

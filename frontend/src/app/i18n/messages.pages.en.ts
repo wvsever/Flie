@@ -5871,6 +5871,17 @@ export const pagesEn = {
   'vehiclePapers.reminderItem': '{name} of {vehicle} ends on {date}.',
   'vehiclePapers.derogation': 'Derogation or permit for the low-emission zone {zone}',
   'vehiclePapers.openVehicles': 'Open Vehicles',
+  'vehicleService.summary': 'Next service: {facts}',
+  'vehicleService.none': 'not recorded',
+  'vehicleService.hint':
+    'The day, the odometer reading or both, as the garage advised. The Overview reminds you in time. It compares the reading with the last trip recorded in Flie, from 1,000 before it. After the service, type the next one.',
+  'vehicleService.on': 'Due on',
+  'vehicleService.at': 'Due at reading ({unit})',
+  'vehicleService.save': 'Save next service',
+  'vehicleService.saveFor': 'Save the next service of {vehicle}',
+  'vehicleService.saved': 'Next service saved.',
+  'vehicleService.reminder': 'Vehicles due for a service: {count}.',
+  'vehicleService.reminderItem': '{vehicle}: {when}.',
   'vehiclePapers.notesTitle': 'Vehicles planned after their inspection certificate ended',
   'vehiclePapers.note':
     '{vehicle}: inspection certificate ended on {date}, and the vehicle is planned on {dates} with {names}. Record the new certificate on Vehicles, or plan another vehicle.',

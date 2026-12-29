@@ -30,6 +30,8 @@ const van: Vehicle = {
   mobileCrane: false,
   hybridCo2: null,
   firstRegisteredOn: null,
+  serviceDueOn: null,
+  serviceDueReading: null,
 };
 
 const assignment = (

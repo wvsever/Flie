@@ -6579,6 +6579,12 @@ paths:
                 firstRegisteredOn:
                   description: From 1900 to today (422 in-the-future); lets the browser estimate a Euro standard.
                   oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                serviceDueOn:
+                  description: The day the next service is due (from 2000), as the office typed it; null clears it.
+                  oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                serviceDueReading:
+                  description: The odometer reading the next service is due at, in the vehicle's unit; null clears it.
+                  oneOf: [{ type: integer, minimum: 1, maximum: 9999999 }, { type: 'null' }]
                 version: { type: integer }
       responses:
         '200':
@@ -29957,6 +29963,8 @@ components:
           mobileCrane,
           hybridCo2,
           firstRegisteredOn,
+          serviceDueOn,
+          serviceDueReading,
         ]
       properties:
         id: { type: string, format: uuid }
@@ -29975,6 +29983,10 @@ components:
           description: A hybrid's CO2 in g/km from the papers; null when it is none or not recorded.
           oneOf: [{ type: integer, minimum: 0, maximum: 999 }, { type: 'null' }]
         firstRegisteredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        serviceDueOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        serviceDueReading:
+          description: The odometer reading the next service is due at, in the vehicle's unit.
+          oneOf: [{ type: integer, minimum: 1, maximum: 9999999 }, { type: 'null' }]
     N1Class:
       type: string
       description: The N1 weight class by reference mass (I up to 1,305 kg, II up to 1,760 kg, III above), from the papers.
