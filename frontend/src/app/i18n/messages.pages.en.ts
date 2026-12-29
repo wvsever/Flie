@@ -13625,6 +13625,22 @@ export const pagesEn = {
   'choices.siteSupplementEntry.law':
     'No law asks for this. The supplement counts only for the time the work really took (agreement no. 123049/CO/124, art. 4), and the supervisor is there to see it. Tell your workers who records it. An AI reading; no lawyer checked it.',
   'choices.siteSupplementEntry.link': 'Open the hours with a supplement',
+  'siteTravel.title': 'Daily travel of the crew',
+  'siteTravel.hint':
+    'Record how somebody of your crew travelled and the kilometres you know, such as those of the van, today or up to six days back. The office checks it and corrects mistakes: phone when you see one. You need a signal to send.',
+  'siteTravel.crewHint':
+    'Who was planned at this site that day, without yourself. For anybody else, phone the office.',
+  'siteTravel.taken':
+    'Kilometres for that day and way of travelling are already recorded for this worker. Phone the office to correct them.',
+  'choices.siteTravelEntry.title': 'Daily travel entered on site',
+  'choices.siteTravelEntry.question':
+    'May supervisors record the daily travel of the crew at their own sites?',
+  'choices.siteTravelEntry.on': 'Yes, up to six days back',
+  'choices.siteTravelEntry.what':
+    'The same record you make yourself: the worker, the day, how they travelled and the kilometres, never an address or a route, for somebody planned at that site that day. Supervisors cannot record their own travel, read what is recorded or change it afterwards. You see who recorded each line and remove what is wrong before it goes to the payroll office. If you choose No later, the lines stay.',
+  'choices.siteTravelEntry.law':
+    'No law asks for this. The allowance follows how a worker travelled and how far (agreement no. 156421/CO/124, art. 5 and 6), and the supervisor often knows who was in the van. Tell your workers who records it. An AI reading; no lawyer checked it.',
+  'choices.siteTravelEntry.link': 'Open the daily travel',
   'choices.siteAccidentEntry.title': 'Accidents entered on site',
   'choices.siteAccidentEntry.question':
     'May supervisors enter an accident at their own sites in the log?',

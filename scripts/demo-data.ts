@@ -3192,6 +3192,8 @@ async function companyChoices(): Promise<{
     keepSiteDocuments: true,
     // Supervisors record hours with a supplement for their crew (ADR 0118); off in a new installation.
     siteSupplementEntry: true,
+    // Supervisors record the daily travel of their crew (ADR 0077); off in a new installation.
+    siteTravelEntry: true,
     version: 0,
   });
 }

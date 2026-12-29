@@ -325,6 +325,8 @@ export type RouteId =
   | 'worksite.report.add'
   | 'worksite.supplements.form'
   | 'worksite.supplements.add'
+  | 'worksite.travel.form'
+  | 'worksite.travel.add'
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
@@ -1555,6 +1557,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/supplement-hours',
     methods: { GET: 'worksite.supplements.form', POST: 'worksite.supplements.add' },
+  },
+  // The crew's daily travel, recorded by a supervisor, a company choice (BC35, ADR 0077).
+  {
+    path: '/worksites/:id/travel-days',
+    methods: { GET: 'worksite.travel.form', POST: 'worksite.travel.add' },
   },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },

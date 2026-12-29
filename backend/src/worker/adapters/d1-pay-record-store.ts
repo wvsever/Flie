@@ -1,4 +1,5 @@
-import type { HoursFromSite, PayRecordStore } from '../../application/pay-records';
+import type { PayRecordStore } from '../../application/pay-records';
+import type { FromSite } from '../../application/site-crew-entry';
 import type { OwnTools, SupplementHours, ToolTrade } from '../../domain/pay-records';
 
 interface HoursRow {
@@ -64,7 +65,7 @@ export class D1PayRecordStore implements PayRecordStore {
     return rows.results.map(toHours);
   }
 
-  async hoursFromSite(month: string): Promise<HoursFromSite[]> {
+  async hoursFromSite(month: string): Promise<FromSite[]> {
     const { results } = await this.db
       .prepare(
         `SELECT h.id, u.display_name AS "by"
@@ -76,7 +77,7 @@ export class D1PayRecordStore implements PayRecordStore {
          ORDER BY h.id LIMIT 20000`,
       )
       .bind(month)
-      .all<HoursFromSite>();
+      .all<FromSite>();
     return results;
   }
 

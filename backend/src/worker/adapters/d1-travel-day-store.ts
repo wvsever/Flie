@@ -1,3 +1,4 @@
+import type { FromSite } from '../../application/site-crew-entry';
 import type { TravelDayStore, WorkerYear } from '../../application/travel-days';
 import { ALLOWANCE_FROM_KM, type TravelDay, type TravelRole } from '../../domain/travel-days';
 
@@ -40,6 +41,22 @@ export class D1TravelDayStore implements TravelDayStore {
       .bind(from, to)
       .all<Row>();
     return rows.results.map(toDay);
+  }
+
+  async fromSite(month: string): Promise<FromSite[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT d.id, u.display_name AS "by"
+         FROM travel_days d
+         JOIN audit_events e ON e.resource_type = 'travel-day' AND e.resource_id = d.id
+         JOIN users u ON u.id = e.actor_user_id
+         WHERE d.travel_date BETWEEN ?1 || '-01' AND ?1 || '-31'
+           AND e.action = 'travel-day.reported'
+         ORDER BY d.id LIMIT 20000`,
+      )
+      .bind(month)
+      .all<FromSite>();
+    return results;
   }
 
   async get(id: string): Promise<TravelDay | null> {
@@ -96,6 +113,7 @@ export class D1TravelDayStore implements TravelDayStore {
     value: TravelDay,
     actorId: string,
     at: string,
+    how: 'add' | 'reported' = 'add',
   ): Promise<'added' | 'duplicate' | 'role-taken'> {
     try {
       await this.db.batch([
@@ -112,7 +130,7 @@ export class D1TravelDayStore implements TravelDayStore {
             Math.round(value.kilometres * 10),
             at,
           ),
-        this.audit('travel-day.add', value.id, actorId, at),
+        this.audit(`travel-day.${how}`, value.id, actorId, at),
       ]);
       return 'added';
     } catch (error: unknown) {

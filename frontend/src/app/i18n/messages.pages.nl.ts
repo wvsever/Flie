@@ -13863,6 +13863,22 @@ export const pagesNl: PageMessages = {
   'choices.siteSupplementEntry.law':
     'Geen wet vraagt dit. De toeslag telt alleen voor de tijd die het werk echt duurde (cao nr. 123049/CO/124, art. 4), en de werfleider ziet dat ter plaatse. Zeg uw arbeiders wie het vastlegt. Een AI-lezing; geen jurist keek ze na.',
   'choices.siteSupplementEntry.link': 'Open de uren met een toeslag',
+  'siteTravel.title': 'Dagelijks vervoer van de ploeg',
+  'siteTravel.hint':
+    'Leg vast hoe iemand van je ploeg zich verplaatste en de kilometers die je kent, zoals die van de bestelwagen, vandaag of tot zes dagen terug. Het kantoor kijkt het na en verbetert fouten: bel als je er een ziet. Je hebt signaal nodig om te versturen.',
+  'siteTravel.crewHint':
+    'Wie die dag op deze werf gepland was, zonder jezelf. Bel het kantoor voor iemand anders.',
+  'siteTravel.taken':
+    'Voor deze arbeider staan er al kilometers voor die dag en vervoerswijze. Bel het kantoor om te verbeteren.',
+  'choices.siteTravelEntry.title': 'Dagelijks vervoer gemeld op de werf',
+  'choices.siteTravelEntry.question':
+    'Mogen werfleiders het dagelijks vervoer van de ploeg op hun eigen werven vastleggen?',
+  'choices.siteTravelEntry.on': 'Ja, tot zes dagen terug',
+  'choices.siteTravelEntry.what':
+    'Hetzelfde als wat u zelf vastlegt: de arbeider, de dag, de vervoerswijze en de kilometers, nooit een adres of een route, voor iemand die die dag op die werf gepland was. Werfleiders kunnen hun eigen vervoer niet vastleggen, niet lezen wat er staat en het achteraf niet wijzigen. U ziet wie elke lijn vastlegde en verwijdert wat fout is voor het naar het loonkantoor gaat. Kiest u later Nee, dan blijven de lijnen staan.',
+  'choices.siteTravelEntry.law':
+    'Geen wet vraagt dit. De vergoeding volgt uit hoe en hoe ver een arbeider zich verplaatste (cao nr. 156421/CO/124, art. 5 en 6), en de werfleider weet vaak wie in de bestelwagen zat. Zeg uw arbeiders wie het vastlegt. Een AI-lezing; geen jurist keek ze na.',
+  'choices.siteTravelEntry.link': 'Open het dagelijks vervoer',
   'choices.siteAccidentEntry.title': 'Ongevallen gemeld op de werf',
   'choices.siteAccidentEntry.question':
     'Mogen werfleiders een ongeval op hun eigen werven in het logboek zetten?',

@@ -45,6 +45,7 @@ export const SUPERVISOR_ROUTES: Routes = [
   // An accident, damage or theft entered from the site, company choices (BC37, BC73, ADR 0200).
   { path: 'sites/:id/report', loadComponent: () => import('./site-report') },
   { path: 'sites/:id/supplement-hours', loadComponent: () => import('./site-supplement-hours') },
+  { path: 'sites/:id/travel-days', loadComponent: () => import('./site-travel-days') },
   // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
   { path: 'purchases', loadComponent: () => import('./purchases') },
   // Subcontractors and suppliers who do not deliver (BC86, ADR 0146), linked from the site page.

@@ -22,6 +22,7 @@ interface Choices {
   readonly siteAccidentEntry?: boolean;
   readonly siteDamageEntry?: boolean;
   readonly siteSupplementEntry?: boolean;
+  readonly siteTravelEntry?: boolean;
   readonly paySpecialWork?: boolean;
   readonly payShiftHours?: boolean;
 }
@@ -31,8 +32,8 @@ interface Choices {
  * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
  * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
  * the site's project keeps that list (BC62). A supervisor also enters an accident or damage, once the
- * company chose it (ADR 0200), and hours with a supplement (BC35). Outside Belgium only the tools and
- * those.
+ * company chose it (ADR 0200), and hours with a supplement and daily travel (BC35). Outside Belgium
+ * only the tools and those.
  */
 @Component({
   selector: 'flie-site-log-links',
@@ -90,6 +91,11 @@ export class SiteLogLinks implements OnInit {
         label: 'siteSupplement.title',
         on: !this.session.isAdmin() && supplements,
       },
+      {
+        path: 'travel-days',
+        label: 'siteTravel.title',
+        on: !this.session.isAdmin() && entry.siteTravelEntry === true,
+      },
       { path: 'tools', label: 'siteTools.title', on: true },
       { path: 'facilities', label: 'facilities.title', on: belgian },
       { path: 'pollution', label: 'pollution.title', on: belgian && pollutionLog === true },
@@ -105,6 +111,7 @@ export class SiteLogLinks implements OnInit {
       readonly label:
         | 'siteReport.title'
         | 'siteSupplement.title'
+        | 'siteTravel.title'
         | 'siteTools.title'
         | 'facilities.title'
         | 'pollution.title'

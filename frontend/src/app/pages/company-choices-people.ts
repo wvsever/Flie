@@ -33,6 +33,8 @@ export interface PeopleChoices {
   readonly keepSiteDocuments: boolean;
   /** Supervisors record hours with a supplement for their crew (ADR 0118). */
   readonly siteSupplementEntry: boolean;
+  /** Supervisors record the daily travel of their crew (ADR 0077). */
+  readonly siteTravelEntry: boolean;
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
@@ -61,6 +63,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'siteQuotedWork', link: '/quotations' },
   { card: 'keepSiteDocuments', link: '/sites' },
   { card: 'siteSupplementEntry', link: '/payroll/supplement-hours' },
+  { card: 'siteTravelEntry', link: '/payroll/travel-days' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
@@ -195,6 +198,7 @@ export class CompanyChoicesPeople {
       siteQuotedWork: stored.siteQuotedWork ?? false,
       keepSiteDocuments: stored.keepSiteDocuments ?? false,
       siteSupplementEntry: stored.siteSupplementEntry ?? false,
+      siteTravelEntry: stored.siteTravelEntry ?? false,
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,

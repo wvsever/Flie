@@ -1,7 +1,8 @@
 /**
  * Daily travel of manual workers (BC35, ADR 0077 amendment). Administrators record how a worker
  * travelled and the day's kilometres, one month at a time, each change with an audit event.
- * Supervisors are refused; a worker reads their own once the company shows it. No address, route or amount is stored, and nothing is
+ * Supervisors are refused here; what they record from the site is in site-travel-days.ts. A worker
+ * reads their own once the company shows it. No address, route or amount is stored, and nothing is
  * refused because of a value.
  */
 import { localDateIn, monthBefore } from '../domain/dates';
@@ -10,6 +11,7 @@ import { readTravelDay, sameTravelDay, type TravelDay } from '../domain/travel-d
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
+import type { FromSite } from './site-crew-entry';
 import type { SiteStore } from './site-ports';
 
 export interface WorkerYear {
@@ -40,7 +42,14 @@ export interface TravelDayStore {
    * 'duplicate' when the id exists, 'role-taken' when the worker already has a total for that day
    * and role. Writes the value and its audit event together.
    */
-  add(value: TravelDay, actorId: string, at: string): Promise<'added' | 'duplicate' | 'role-taken'>;
+  add(
+    value: TravelDay,
+    actorId: string,
+    at: string,
+    how?: 'add' | 'reported',
+  ): Promise<'added' | 'duplicate' | 'role-taken'>;
+  /** Which days of a month a supervisor recorded from the site, and who, from the audit. */
+  fromSite(month: string): Promise<FromSite[]>;
   /** False when there was nothing to remove. */
   remove(id: string, actorId: string, at: string): Promise<boolean>;
 }
@@ -65,12 +74,16 @@ export async function listTravelDays(
   deps: TravelDayDeps,
   actor: Actor | null,
   month: string | null,
-): Promise<Result<{ month: string; days: TravelDay[] }>> {
+): Promise<Result<{ month: string; days: TravelDay[]; fromSite: FromSite[] }>> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   if (month === null || !MONTH.test(month))
     return fail({ kind: 'invalid', field: 'month', reason: 'month' });
-  return ok({ month, days: await deps.travel.month(month) });
+  const [days, fromSite] = await Promise.all([
+    deps.travel.month(month),
+    deps.travel.fromSite(month),
+  ]);
+  return ok({ month, days, fromSite });
 }
 
 export interface TravelYear {

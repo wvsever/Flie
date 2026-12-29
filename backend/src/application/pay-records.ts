@@ -20,17 +20,13 @@ import { hasPermission } from '../domain/roles';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
+import type { FromSite } from './site-crew-entry';
 import type { SiteStore } from './site-ports';
 import { approvedSessions } from './team-work';
 import type { TimeDeps } from './time';
 import type { TimesheetStore } from './time-ports';
 
 type Added = 'added' | 'duplicate' | 'taken';
-
-export interface HoursFromSite {
-  readonly id: string;
-  readonly by: string;
-}
 
 export interface PayRecordStore {
   /** The hours of one month (YYYY-MM), by date and worker. */
@@ -51,7 +47,7 @@ export interface PayRecordStore {
     how?: 'add' | 'reported',
   ): Promise<Added>;
   /** Which hours of a month a supervisor recorded from the site, and who, from the audit. */
-  hoursFromSite(month: string): Promise<HoursFromSite[]>;
+  hoursFromSite(month: string): Promise<FromSite[]>;
   tools(): Promise<OwnTools[]>;
   getTools(id: string): Promise<OwnTools | null>;
   /** 'taken' when the worker already has a value from that day. */
@@ -99,7 +95,7 @@ export interface SupplementMonth {
   /** The approved time that started on each listed worker's day; a day without any is left out. */
   readonly approved: readonly ApprovedDay[];
   /** Which of the hours a supervisor recorded, and who. */
-  readonly fromSite: readonly HoursFromSite[];
+  readonly fromSite: readonly FromSite[];
 }
 
 export interface ApprovedDay {
@@ -127,10 +123,7 @@ async function approvedDays(
   return [...days.values()];
 }
 
-const listed = (
-  lines: readonly HoursFromSite[],
-  hours: readonly SupplementHours[],
-): HoursFromSite[] => {
+const listed = (lines: readonly FromSite[], hours: readonly SupplementHours[]): FromSite[] => {
   const shown = new Set(hours.map(({ id }) => id));
   return lines.filter(({ id }) => shown.has(id));
 };

@@ -143,6 +143,7 @@ describe('company choices', () => {
       siteQuotedWork: false,
       keepSiteDocuments: false,
       siteSupplementEntry: false,
+      siteTravelEntry: false,
       recoveryYearJuly: false,
       quotationValidDays: 0,
     });
@@ -191,6 +192,7 @@ describe('company choices', () => {
       'siteQuotedWork',
       'keepSiteDocuments',
       'siteSupplementEntry',
+      'siteTravelEntry',
       'recoveryYearJuly',
     ];
     const older = Object.fromEntries(
@@ -208,6 +210,7 @@ describe('company choices', () => {
       siteQuotedWork: true,
       keepSiteDocuments: true,
       siteSupplementEntry: true,
+      siteTravelEntry: true,
       recoveryYearJuly: true,
     };
     expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
@@ -227,6 +230,7 @@ describe('company choices', () => {
       'siteQuotedWork',
       'keepSiteDocuments',
       'siteSupplementEntry',
+      'siteTravelEntry',
       'recoveryYear',
     ]);
   });

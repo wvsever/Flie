@@ -106,6 +106,34 @@ test('supervisors and workers are refused', async ({ browser }) => {
   }
 });
 
+test('a supervisor records travel for the crew from the site, and the office sees who did', async ({
+  page,
+  baseURL,
+}) => {
+  await setCompanyChoices(baseURL, { siteTravelEntry: true });
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/sites/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01');
+  await page.getByRole('link', { name: 'Daily travel of the crew' }).click();
+  const form = page.getByRole('region', { name: 'Record a day' });
+  await form.getByLabel(/^Worker/).selectOption({ index: 1 });
+  await form.getByLabel('How they travelled').selectOption('driver-other');
+  await form.getByLabel('Kilometres that day').fill('37.5');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/site-travel.png', fullPage: true });
+  await form.getByRole('button', { name: 'Send to the office' }).click();
+  await expect(page.getByRole('status')).toContainText('37.5 km');
+
+  await page.context().clearCookies();
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/payroll/travel-days');
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'Entered from the site by Sam' }).first(),
+  ).toContainText('37.5 km');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: /^Remove for .*37\.5 km/ }).click();
+  await expect(page.getByRole('status')).toContainText('Removed for');
+});
+
 test('a worker reads their own travel once the company shows it', async ({ page, baseURL }) => {
   await setCompanyChoices(baseURL, { workerOwnTravel: true });
   // Recorded days of this month would depend on the day the test runs, so they are simulated;
