@@ -1,0 +1,618 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T15:30:27Z",
+  "executorCommit": "35103871d29efa2dc98c4daad36b95de13ed7fc6",
+  "requestCommit": "aae061c05a92dd788e5c3edd1f82ca5623c2199c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10248406672,
+   "processPeakRssBytes": 1019490304,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10248406562,
+   "waitedChildCpuNanoseconds": 1609029000,
+   "waitedChildPeakRssBytes": 1019490304
+  },
+  "runAttempt": "1",
+  "runId": "52552618085",
+  "startedAt": "2026-12-29T15:30:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7361ddbc-d40b-48ab-943b-11d7ab46d66f",
+ "requestSha256": "9cc50684c4a028d7824e9fba367f4fab0dab5a029e35199a3b208acfd60f1e43",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "84482e270ce73a5d7f921d9ca02aed2ffac3dd8207f7a22ecc21270079b03986",
+   "digestVersion": "2",
+   "executorCommit": "35103871d29efa2dc98c4daad36b95de13ed7fc6",
+   "mainCommit": "35103871d29efa2dc98c4daad36b95de13ed7fc6",
+   "propositionDigests": {
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3": "57c168468ed3f229a6d8b200fc588835d28c869b1e9b6cb60bb77ae870995aa0",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1": "3f4df9a6e773e845aa74086a042dc2714711d69c2b9230a2d942d56f0f58523d",
+    "lk-92a95cf9-b547-4644-a79b-cd465c07e596": "c706e698d9cba173ac223fac7481a86102fd09c3d958e4fcde58cd8f6512f561"
+   },
+   "sourcesDigest": "fd3cf23dc9d37a29c80492c58c28e47995f49dc10ca6ea8ab133003e2ba2f137",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "feb9846c534f39137651f99ef2901b07440fe21e0248f9f019a156b97ae7a73d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "8e2795b7a4e0a0eca6c59fb092d4b9bdf2086cf8ed9ed687f9635d18fa0ade5e"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f3e165d754af232b735b5cdec95570147fa6b37fe19dcec3da6e6bb4cf65ad41",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f3e165d754af; this record has 57c168468ed3",
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "57c168468ed3f229a6d8b200fc588835d28c869b1e9b6cb60bb77ae870995aa0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2fb4899c868f6f723f0ec967",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a1cd1869105c230f328b28dd",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-80c633dee1a7ecf29befe8e8",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-74913edd4f1b085fd443c19c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb29e0697dc669c84c7fa919",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b730bd2b45adf17a70dba392",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-27faa47ca825737e6586d874",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-594b11149fd19a4bbf2dc666",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-12b10edbf746057a4d6472de",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e6b01b04d8242a70966e60da",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d3c53c6dfcc1507550003e08",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-70e10bf337516a175e86fbe6",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-7dcc3d84890772f7a09e2b96",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-22e04de8f84fa6f1d65745fd",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-22e04de8f84fa6f1d65745fd",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-cb29e0697dc669c84c7fa919",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-22e04de8f84fa6f1d65745fd",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-22e04de8f84fa6f1d65745fd",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-2c8a64b381ce47dfabb888d6",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-58faa581f1f81143d89b6251",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-d6a998ce8f697bdfe8666d9f",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-d6a998ce8f697bdfe8666d9f",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-d6a998ce8f697bdfe8666d9f",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-d6a998ce8f697bdfe8666d9f",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-d788bbd42dae8b35cd2d2b20",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-3f706822b113f413cccf6141",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-a123941742dd12c450ab7efe",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-7dcc3d84890772f7a09e2b96",
+      "sourceId": "be-2001031386-faolex-fr",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "valid": true
+   },
+   {
+    "currentDigest": "378e2f9daa696e22ac135e6963254a5040729b32a395819214034eee76aa43ae",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 378e2f9daa69; this record has 3f4df9a6e773",
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3f4df9a6e773e845aa74086a042dc2714711d69c2b9230a2d942d56f0f58523d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-281147da8d5991ef81f293d4",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-feaec25a417a101fad006eb9",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-feaec25a417a101fad006eb9",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1deed6bd109dfc19ea25614a",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8a0f7a3ef613eb49b427f769",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-576f7660a80cc9ea97f6c8cf",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-281147da8d5991ef81f293d4",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-281147da8d5991ef81f293d4",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "valid": true
+   },
+   {
+    "currentDigest": "0ac56a87ff27fcbd5aeb573071fc72acb631697d27a05676050fc8fe0aaeb7f4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0ac56a87ff27; this record has c706e698d9cb",
+      "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c706e698d9cba173ac223fac7481a86102fd09c3d958e4fcde58cd8f6512f561",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-576f7660a80cc9ea97f6c8cf",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im630",
+ "status": "OK"
+}
