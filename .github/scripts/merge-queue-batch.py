@@ -30,6 +30,9 @@ MAX_FILES = 300
 SOFT_FILES = 120
 # Preparation is deliberately bounded more tightly than ordinary Factory recovery.
 PREPARE_MINUTES = 10
+# A created group keeps its combined CI this long without a runner. Closing the group wastes that run, and
+# the replacement runs join the back of the same runner line (group #1967, 29 December 2026).
+GROUP_RUNNER_WAIT_MINUTES = 10
 # Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
 SYNC_WAKE_GRACE_SECONDS = 120
 # Three durable bypasses per skipped PR, at most twelve skipped PRs and 24 inspected per batch.
@@ -1636,6 +1639,10 @@ def group_ci(q, pr, workflow, nonblocking=False):
         # aggregate check can follow several completed validation jobs.
         reservation = _recovery.ci_wait_decision(run, q.now(), q.CI_QUEUE_WAIT_MINUTES,
                                                  q.CI_STUCK_MINUTES, q.api)
+        if (reservation["reason"] == "CI_RUNNER_WAIT_EXHAUSTED" and ref.startswith(PREFIX)
+                and reservation["idleSeconds"] <= GROUP_RUNNER_WAIT_MINUTES * 60):
+            reservation = dict(reservation, reason="CI_GROUP_RUNNER_WAIT", expired=False,
+                               limitMinutes=GROUP_RUNNER_WAIT_MINUTES)
         batch_diagnostic(q, "validation_run", pr=pr["number"], head=head,
                          base=pr["base"]["sha"], workflow=workflow, state=state,
                          runId=run.get("id"), runAttempt=run.get("run_attempt") or 1,
