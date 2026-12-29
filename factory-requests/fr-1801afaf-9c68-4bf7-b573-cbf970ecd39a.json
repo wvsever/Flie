@@ -1,0 +1,391 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-1801afaf-9c68-4bf7-b573-cbf970ecd39a",
+ "sessionId": "claude-20261229-cv630",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 3406,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-092fd5f6c4515ada795838d9",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-cv630"
+   },
+   "baseCommit": "d44fbabbf33a66719665dc3a9a5ba62dd442d84e",
+   "startedAt": "2026-12-29T14:02:42Z",
+   "completedAt": "2026-12-29T14:05:36Z",
+   "sourceSnapshot": [
+    {
+     "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+     "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+     "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+     "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    }
+   ],
+   "assigned": [
+    "lk-34e5b890-8383-4df1-a88d-968e0ec3910f",
+    "lk-6df412f6-e660-42d0-a5d9-636afcb042d9"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-34e5b890-8383-4df1-a88d-968e0ec3910f",
+     "inputSha256": "1edae992d3780d9acebec07effc23ab75b0893f75d86bae30c2a2b20055de36f",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Text of the 2018 electricity technical regulation as amended by Brugel decision 136 of 17 June 2020 (not archived; the decision lists themes only and does not name art. 81bis)"
+     ],
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CURRENCY",
+       "severity": "CRITICAL",
+       "path": "/quantities",
+       "rootCause": "STALE_VERSION",
+       "evidenceIds": [
+        "e1",
+        "e3",
+        "e5",
+        "e6"
+       ],
+       "resolution": "BOUNDED",
+       "explanation": "Check of finding f1 of run-lr5-opus-w20-8a77-a: the 25 metre trigger and the cost for the network operator (art. 81bis, 2018) were stated as current, although Brugel decision 259 repealed that regulation from 1 April 2024. The finding was right.",
+       "resolutionNote": "Decision 259, arts. 2 and 3, repeals all earlier versions and sets 1 April 2024 as the start. The title, lifecycle and legalValidity now limit the rule to 1 January 2019 to 31 March 2024, so it is no longer presented as current. The later rule was read in both coordinated texts and in the page images of the Gazette of 18 March 2024 (p. 32485 Dutch, p. 32660 French): art. 3.21, ten metres, placement cost for the network user. It is in lk-4cb14ffc, lk-fc8af4ae and lk-6edb38a2. Bounded, not resolved: whether art. 81bis was changed in 2020 cannot be read in the archive.",
+       "resolutionEvidence": [
+        "p-b32e93f1436e33fec4f0bbf1",
+        "p-7a95581f99253ed223ead086",
+        "p-17d2836c3b9426565496717f",
+        "p-1b89c597002ad74e646eaa96",
+        "p-2db110df700d325e4fb1baaf",
+        "p-5079bb0cadb4fd9f822eac65"
+       ]
+      },
+      {
+       "id": "f2",
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/limitations/1",
+       "rootCause": "STALE_NOTE",
+       "resolution": "OPEN",
+       "explanation": "The second limitation and the lifecycle reason say that the rule since 1 April 2024 is UNKNOWN and that no record states it. That is out of date: the Dutch coordinated text published by Brugel is archived, and lk-4cb14ffc, lk-fc8af4ae and lk-6edb38a2 state art. 3.21. The same limitation already gives the new rule correctly in substance.",
+       "proposedCorrection": "At the next change of this record, name the three records and drop the statement that no record states the later rule."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-fb763a1d084ff40e81c5bcf6",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b32e93f1436e33fec4f0bbf1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5c4048eb64251cec8e36f1c5",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-83411fce9b3f65aea7fe6e69",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-7a95581f99253ed223ead086",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3143b2b453878a0263d8f9b0",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-2a1a123a1f9b4e10779e453d",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-17d2836c3b9426565496717f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1b89c597002ad74e646eaa96",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3e44f42e476d713c1dc3057e",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-2db110df700d325e4fb1baaf",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-5079bb0cadb4fd9f822eac65",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "1edae992d3780d9acebec07effc23ab75b0893f75d86bae30c2a2b20055de36f",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "The rule fixed who placed and paid for the fuse cabinet of a long branch cable on private land in Brussels, until 31 March 2024.",
+      "blind": false
+     },
+     "notes": "Not blind: a targeted check of one earlier finding. PASS concerns the record as history only."
+    },
+    {
+     "propositionId": "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+     "inputSha256": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "dependencyDigests": {},
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CURRENCY",
+       "severity": "CRITICAL",
+       "path": "/quantities/0",
+       "rootCause": "STALE_VERSION",
+       "evidenceIds": [
+        "e4",
+        "e6",
+        "e8",
+        "e9"
+       ],
+       "resolution": "RESOLVED",
+       "explanation": "Check of finding f1 of run-lr5-opus-438a-a: EUR 800,000 was stated without an end, so sites between EUR 500,000 and 800,000 could be read as outside the duty since 1 March 2016. The finding was right.",
+       "resolutionNote": "Read in the archived texts: the Act of 8 December 2013 inserted art. 31bis with '800.000 euro' (art. 7) from 1 April 2014 (art. 16, 2°). Art. 1 of the royal decree of 15 February 2016 replaced it by '500.000' and art. 2 set 1 March 2016 as the start; the consolidated art. 31bis, § 2 reads 500.000. The quantity now limits EUR 800,000 to 1 April 2014 to 29 February 2016 and names EUR 500,000 from 1 March 2016. The record is HISTORICAL with applicationUntil 2016-03-01 (exclusive), and 'Contradiction' became 'Amended'. The current amount is in lk-35dba91e-200a-4627-ae4d-00bff61477f4, which the lifecycle reason names.",
+       "resolutionEvidence": [
+        "p-88bbdde0e3f3c112b0180cd2",
+        "p-dad4c71f48f81b06a2585811",
+        "p-b867fd6f1e76d482cb9acb7a",
+        "p-08a77652cd60e6a4886c35ed",
+        "p-d03fc06e3dd6188a0260f476"
+       ]
+      },
+      {
+       "id": "f2",
+       "code": "CURRENCY",
+       "severity": "CRITICAL",
+       "path": "/title",
+       "rootCause": "STALE_VERSION",
+       "evidenceIds": [
+        "e4",
+        "e8",
+        "e9",
+        "e10",
+        "e11"
+       ],
+       "resolution": "RESOLVED",
+       "explanation": "Check of finding f1 of run-lr5-opus-438a-b: the title gave EUR 800,000 as the site threshold without an end date. The finding was right.",
+       "resolutionNote": "Read in the archived texts: the Act of 8 December 2013 inserted art. 31bis with '800.000 euro' (art. 7) from 1 April 2014 (art. 16, 2°). Art. 1 of the royal decree of 15 February 2016 replaced it by '500.000' and art. 2 set 1 March 2016 as the start; the consolidated art. 31bis, § 2 reads 500.000. The title now says 'historical text (applicable 1 April 2014 to 29 February 2016)' and gives EUR 500,000 from 1 March 2016, so it can no longer be read as the current threshold.",
+       "resolutionEvidence": [
+        "p-88bbdde0e3f3c112b0180cd2",
+        "p-dad4c71f48f81b06a2585811",
+        "p-b867fd6f1e76d482cb9acb7a",
+        "p-08a77652cd60e6a4886c35ed",
+        "p-d03fc06e3dd6188a0260f476"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-f59ee867333ff716d23150f1",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-88bbdde0e3f3c112b0180cd2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cedfae87ff560ee519290f06",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-684e757d7515ff91cb3daf66",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-dad4c71f48f81b06a2585811",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1a5018998a2debb80b4a6d2",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1eb093d684096a70339ea3a0",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b867fd6f1e76d482cb9acb7a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-08a77652cd60e6a4886c35ed",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d55820fbbd57755003e857b6",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-339778fe3192c901481f11f3",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-d03fc06e3dd6188a0260f476",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fee3bfac3d569f2235fc79c7",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "The threshold decided whether a Belgian construction site fell under presence registration from 1 April 2014 to 29 February 2016.",
+      "blind": false
+     },
+     "notes": "Not blind: a targeted check of two earlier findings. The passages named in the limitations on the 2027 changes were also read; they do not affect the historical amount."
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "result": "PASS",
+     "kind": "EVIDENCE",
+     "seconds": 13.8,
+     "detail": "run by the remote factory executor at d44fbabbf33a66719665dc3a9a5ba62dd442d84e"
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "result": "PASS",
+     "kind": "GRAPH",
+     "seconds": 7.7,
+     "detail": "run by the remote factory executor at d44fbabbf33a66719665dc3a9a5ba62dd442d84e"
+    }
+   ],
+   "notes": "Independent, non-blind check of three historical CRITICAL findings for issue #630."
+  },
+  "assessments": [
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+    "propositionDigest": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "brugel-electricity-technical-regulation-2026-nl": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89",
+     "brussels-electricity-technical-regulation-coordinated-2026-04-01": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc",
+     "presence-registration-act-2013-12-08": "16af5bc9785fe0429514606a3279cb95a7756fb80593e658bc7a3ede55a54c8e",
+     "threshold-royal-decree-2016-02-15": "47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6",
+     "welfare-act-1996": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-cv630",
+    "resultReference": "docs/legal-knowledge/review/results/lp-092fd5f6c4515ada795838d9-FINAL_REVIEW-claude-20261229-cv630.json",
+    "resultSha256": "4364ebacfe0cdbe2f14701d7bb502001032be37a529923036ceb7c3be12f81bf",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "REASSESSMENT",
+    "findingResolutions": [
+     {
+      "originResultReference": "docs/legal-knowledge/review/results/lp-438ac1f76d191ae75da19338-INITIAL_REVIEW-run-lr5-opus-438a-a.json",
+      "originResultSha256": "789f42a697f41396e14314850553e5c7407c0377492c160dfe973c334f9f2f25",
+      "originFindingId": "f1",
+      "improvementResultReference": "docs/legal-knowledge/review/results/lp-438ac1f76d191ae75da19338-IMPROVEMENT-run-lr5-opus-imp-438a.json",
+      "improvementResultSha256": "92868e7f6c2a1d2588dfa8072a22960fceb77a9d6a62f579a007768b0aec7c41",
+      "improvementFindingId": "f1",
+      "finalFindingId": "f1"
+     },
+     {
+      "originResultReference": "docs/legal-knowledge/review/results/lp-438ac1f76d191ae75da19338-INITIAL_REVIEW-run-lr5-opus-438a-b.json",
+      "originResultSha256": "872a0395ba916716bcf837c502a223d9f518c4969bc79b4528eb1f63b6b79dc1",
+      "originFindingId": "f1",
+      "improvementResultReference": "docs/legal-knowledge/review/results/lp-438ac1f76d191ae75da19338-IMPROVEMENT-run-lr5-opus-imp-438a.json",
+      "improvementResultSha256": "92868e7f6c2a1d2588dfa8072a22960fceb77a9d6a62f579a007768b0aec7c41",
+      "improvementFindingId": "f2",
+      "finalFindingId": "f2"
+     }
+    ],
+    "dimensions": {
+     "legalForce": {
+      "value": "EXPIRED",
+      "rationale": "The amount of EUR 800,000 was replaced by EUR 500,000 from 1 March 2016.",
+      "reviewedScope": "The rule as this historical record states it, on 29 December 2026.",
+      "evidenceRefs": [
+       "p-b867fd6f1e76d482cb9acb7a",
+       "p-08a77652cd60e6a4886c35ed"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {},
+    "findingSubcodes": []
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-34e5b890-8383-4df1-a88d-968e0ec3910f",
+    "propositionDigest": "1edae992d3780d9acebec07effc23ab75b0893f75d86bae30c2a2b20055de36f",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "brugel-decision-259-2024-electricity-technical-regulation": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a",
+     "brugel-decision-80-2018-technical-regulations": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+     "brugel-electricity-technical-regulation-2026-nl": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89",
+     "brussels-electricity-technical-regulation-coordinated-2026-04-01": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-cv630",
+    "resultReference": "docs/legal-knowledge/review/results/lp-092fd5f6c4515ada795838d9-FINAL_REVIEW-claude-20261229-cv630.json",
+    "resultSha256": "4364ebacfe0cdbe2f14701d7bb502001032be37a529923036ceb7c3be12f81bf",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "REASSESSMENT",
+    "findingResolutions": [
+     {
+      "originResultReference": "docs/legal-knowledge/review/results/lp-8a77cc7c5f6a8c276668dbd5-INITIAL_REVIEW-run-lr5-opus-w20-8a77-a.json",
+      "originResultSha256": "440a929dd0615207101d836c836d416c0d9ce782688afcadf7554dc6c72ffab4",
+      "originFindingId": "f1",
+      "improvementResultReference": "docs/legal-knowledge/review/results/lp-8a77cc7c5f6a8c276668dbd5-IMPROVEMENT-run-lr5-opus-w20-8a77-imp.json",
+      "improvementResultSha256": "4fb8a56031ea8b23533ccdfdb12ff921de041ee317236c9d8ead57f30f87244a",
+      "improvementFindingId": "f1",
+      "finalFindingId": "f1"
+     }
+    ],
+    "dimensions": {
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Brugel decision 259, arts. 2 and 3, repealed all earlier versions from 1 April 2024.",
+      "reviewedScope": "The rule as this historical record states it, on 29 December 2026.",
+      "evidenceRefs": [
+       "p-17d2836c3b9426565496717f",
+       "p-1b89c597002ad74e646eaa96"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {},
+    "findingSubcodes": []
+   }
+  ]
+ },
+ "baseCommit": "d44fbabbf33a66719665dc3a9a5ba62dd442d84e",
+ "createdAt": "2026-12-29T14:05:57Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
