@@ -175,11 +175,16 @@ test('a drawing for one site stays away from the crew of the project’s other s
   const onSite = page.getByRole('region', { name: 'Documents for this site' });
   await page.goto(`/sites/${other}`);
   await expect(onSite).toContainText(title);
-  // The other site's list was read, and does not name it.
+  // The other site's list does not name it, nor does its page once that list was read.
+  const listOf = (site: string): Promise<string> =>
+    page.evaluate(async (url) => (await fetch(url)).text(), `/api/v1/worksites/${site}/documents`);
+  expect(await listOf(other)).toContain(title);
+  expect(await listOf(HARBOUR)).toBe('{"documents":[]}');
   const read = page.waitForResponse((response) =>
     response.url().endsWith(`/worksites/${HARBOUR}/documents`),
   );
   await page.goto(`/sites/${HARBOUR}`);
-  expect(await (await read).text()).not.toContain(title);
+  expect((await read).status()).toBe(200);
+  await expect(page.getByRole('heading', { name: 'Snag list' })).toBeVisible();
   await expect(page.getByText(title)).toHaveCount(0);
 });
