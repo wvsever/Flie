@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-92ab4eabd3cd9d912c704684",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv279q"
+  },
+  "baseCommit": "0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+  "startedAt": "2026-12-29T19:47:30Z",
+  "completedAt": "2026-12-29T20:17:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "inputSha256": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The record presents the calculation of the average daily wage as complete, with one exception (voluntary part-time workers). Art. 67 § 1 of the same passage contains two further rules that the record leaves out: for a temporary teacher the average daily wage is 1/312 of the full-time annual wage multiplied by Q/S, and for a worker whose social security contributions were withheld on a flat-rate daily wage it is that flat-rate daily wage as provided for employment in the six-day system. For those workers the general formulas in the title and action give a wrong benefit base. No limitation names these two groups.",
+          "proposedCorrection": "Add both rules of art. 67 § 1, fourth and fifth paragraphs, with quotations, as exceptions; or limit the title and action to workers with a fixed monthly wage, a fixed hourly wage or no fixed wage and name the two other groups as outside the record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/2",
+          "evidenceIds": ["e3"],
+          "explanation": "Quotation e3 stops at \"gedeeld door het aantal betaalde uren\". The action and quantities also state that overtime hours are left out of the paid hours and that the result is multiplied by Q/6 for workers without a fixed wage. The archived text supports both statements, but the quotations in the record do not.",
+          "proposedCorrection": "Extend the evidence with the remaining words of the third paragraph of art. 67 § 1: \"met uitsluiting van het aantal uren (dat overeenstemt met bedoeld loon voor overwerk,) en vermenigvuldigd met Q/6.\"",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "Q and S are left unresolved with a guess (\"typically\"). They are defined in the archived royal decree of 25 November 1991, art. 99, 1° and 2°, for the chapter that contains the benefit rules: Q is the contractual average weekly working time plus paid compensatory-rest hours under a working-time reduction scheme (for certain apprentices, the average number of hours used to calculate their pay), and S is the average weekly working time of the reference person plus the same kind of paid compensatory-rest hours. Without them the formulas Q/6 and S/6 cannot be read. Art. 99 limits its definitions to its own chapter; that the ministerial decree uses the same letters in the same sense is a reading, not an express cross-reference in art. 67.",
+          "proposedCorrection": "Replace the guess with the definitions of art. 99, 1° and 2°, quoted, and say that art. 67 itself does not repeat them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "The record calls the result the unemployment benefit base without the provisions that decide which wage goes in and how much counts. Art. 65 takes, for a fully unemployed worker, the average daily wage at the end of the most recent uninterrupted period of at least four weeks with the same employer, with the reference wage as a floor; art. 66 takes the current work cycle for a temporarily unemployed worker; art. 68 has a separate rule for workers paid by the task. Art. 111 of the royal decree refers to the uniform concept of average daily wage in the royal decree of 10 June 2001, counts only amounts subject to social security contributions and caps the wage. The 10 June 2001 decree on the average daily wage is not in the archive, so how it relates to art. 67 stays unknown.",
+          "proposedCorrection": "Add these provisions as limitations or related records and keep the relation to the royal decree of 10 June 2001 on the average daily wage as UNKNOWN until that text is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Royal decree of 10 June 2001 establishing the uniform concept of average daily wage under art. 39 of the Law of 26 July 1996 (named in art. 111 of the royal decree of 25 November 1991)"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e4"],
+          "explanation": "For voluntary part-time workers the record gives average hourly wage x S/6 but not how the average hourly wage is found. Art. 67 § 2, second paragraph, defines it: the wage received for the work cycle, without overtime pay under art. 29 of the Labour Act of 16 March 1971, divided by the paid hours, without the overtime hours.",
+          "proposedCorrection": "Add the definition of the average hourly wage from art. 67 § 2, second paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 67 read in full, both paragraphs"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 65: reference period and floor for full unemployment"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 66: temporary unemployment"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 68: workers paid by the task"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree art. 99: definitions of Q and S"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree art. 111: concept, contributions, caps"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived): needed to establish how art. 111 of the royal decree and art. 67 of the ministerial decree relate"
+      ],
+      "notes": "Blind review: this session saw no earlier verdict or finding on this record before judging it."
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "inputSha256": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "The record gives 1,000 fibres/m3 as the limit value for the Flemish Region without a territorial exception. VLAREM II art. 2.5.1.1 § 4 applies the values of annex 2.5.1 only in areas other than protection zones. Art. 2.5.1.2 § 2 makes the guide values of annex 2.5.1 the limit values inside protection zones. For asbestos the limit value there is therefore 500 fibres/m3 as an annual average, half of what the record states. Art. 1.1.2 defines a protection zone for air pollution as certain nature areas and reserves, forest reserves and nature parks. No limitation mentions this. How the 24-hour maximum of 5,000 fibres/m3, for which the annex gives no separate guide value, applies inside a protection zone is not stated expressly.",
+          "proposedCorrection": "Quote art. 2.5.1.1 §§ 1 and 4 and art. 2.5.1.2 § 2, limit the 1,000 fibres/m3 value to areas outside protection zones, add 500 fibres/m3 as the limit value inside them, and keep the effect on the 24-hour maximum as UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e1"],
+          "explanation": "The record says that the use of annex 2.5.1 was not researched, but the provisions that give the annex its force are in the same archived text: art. 2.5.1.1 § 1 makes its values the environmental quality standards for air, and art. 2.1.1 says that such standards set the quality the environment must meet in the whole Flemish Region unless expressly stated otherwise and that the policy tasks fall to the government. The actor field rests on e1, which names no addressee.",
+          "proposedCorrection": "Cite arts. 2.1.1 and 2.5.1.1 § 1 for the status of the values and for the addressee.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e4"],
+          "explanation": "The last sentence of annex 2.5.1 says that the guide and limit values must, where appropriate, be converted for the measuring and analysis method used. The record allows equivalent methods but leaves out this condition.",
+          "proposedCorrection": "Add the sentence \"De vermelde richt- en grenswaarden dienen in voorkomend geval omgerekend voor toepassing van de aangewende meet- en analysemethode.\" as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The limitation that force was not verified is out of date. The archived Codex text with the versions in force on 13 December 2026 lists annex 2.5.1 as valid from 1 October 2019 with an open end and has the same asbestos values. The decree of 1 October 2026 changes art. 2.5.1.1 § 1 from 11 December 2026 and does not name annex 2.5.1 among the annexes it repeals or changes.",
+          "proposedCorrection": "Update the limitation and cite the copy of 13 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ddf005a2d77a379d1bc69f7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 2.5.1 in the cited copy"
+        },
+        {
+          "passageId": "p-3bc22f2cd183e292fcbf83b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 2.5.1 in the copy of 13 December 2026: same asbestos values"
+        },
+        {
+          "passageId": "p-41fb8ac0aa504297ea4cc027",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.5.1.1 § 4 in the cited copy"
+        },
+        {
+          "passageId": "p-e2ecd6cb9c2847f66f18a760",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.5.1.2 § 2 in the cited copy"
+        },
+        {
+          "passageId": "p-17cf42dd3bf93ad30592b222",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.5.1.2 § 2 in the copy of 13 December 2026"
+        },
+        {
+          "passageId": "p-f5d8e3da607c1b7aa02d0740",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.5.1.1 § 1 from 11 December 2026"
+        },
+        {
+          "passageId": "p-fd93bcee6c371474c714f946",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.5.1.1 § 4 from 11 December 2026"
+        },
+        {
+          "passageId": "p-d026d78cd1a1c12e88c5f6db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1.1.2: protection zone, air pollution definitions"
+        },
+        {
+          "passageId": "p-6a4b54a66d9e265033677127",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1.1.2 in the copy of 13 December 2026"
+        },
+        {
+          "passageId": "p-1812ee0b3d57ba8b038de841",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.1.1: status of the quality standards"
+        },
+        {
+          "passageId": "p-7375897aaff8b15b7cebdf39",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2.1.1: policy tasks"
+        },
+        {
+          "passageId": "p-c47be332165f48bb3237ea9f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Table of contents: annex 2.5.1 from 1 October 2019, open end"
+        },
+        {
+          "passageId": "p-b941a2d4822eb027685c83ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Amending decree, art. 2"
+        },
+        {
+          "passageId": "p-373cbabf766284d31a30f363",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Amending decree, art. 38: repealed annexes"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Blind review: this session saw no earlier verdict or finding on this record before judging it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "policyVersion": "2.1.0"
+}
