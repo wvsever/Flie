@@ -1,0 +1,749 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T11:31:57Z",
+  "executorCommit": "21f44b01616946ce0691f4be889aafa2ee1881dc",
+  "requestCommit": "ac8b67e2038b8141fac1ec9e667c13a68f6d1476",
+  "resourceUsage": {
+   "processCpuNanoseconds": 639361997,
+   "processPeakRssBytes": 1053818880,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 639361916,
+   "waitedChildCpuNanoseconds": 3845000,
+   "waitedChildPeakRssBytes": 1053818880
+  },
+  "runAttempt": "1",
+  "runId": "52508671325",
+  "startedAt": "2026-12-29T11:31:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-b84c22c8-47d1-48ba-8d47-5eee1344c23c",
+ "requestSha256": "7b3c1d1807515d96092122b3f2bec50a5ffc0bccbf666e34b6e49deed29eb4c0",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "06f72758879653697072570415bc4cb15932923ce8d34d0d24cca03ba9b31d8c",
+   "digestVersion": "2",
+   "executorCommit": "21f44b01616946ce0691f4be889aafa2ee1881dc",
+   "mainCommit": "21f44b01616946ce0691f4be889aafa2ee1881dc",
+   "propositionDigests": {
+    "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625": "65446e70ee6037ef9fadd087c8439b07232577487c6e044659995e218d77d42e",
+    "lk-2b5fd4dc-729d-41df-b29a-333d9b54798d": "9611bd89aefab5674b0cf82192180a0c8b858b28ba44b091e72da60683804981",
+    "lk-3da30e99-69ab-4ba0-8671-9585238db164": "9199f32b9d5d083c8b0e8ee6cb9948be1ec612feea01ab1219337ff12bef27e5",
+    "lk-7aaea6ad-78d3-4678-88df-405fd7fc3b96": "d73583e47c860a3825ce43a19fc14d942ace9e832487fe92be2f65736db0beea",
+    "lk-8895be53-4699-43b6-9686-02015e813900": "9411265a49f3bdcdbf5eb36aedcc01277d65c5457577d2090f39bd467a7cad5a",
+    "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e": "4f18c4de6c823fb609429076b08f322fba404653dc2f8102ffbdb15e2800c3ae",
+    "lk-ac6d166f-d453-41fe-9d81-51298c94f6c1": "1fdef123b0ac61156851cc1238a30a4c27638a7704c9d5811930941eeb89c497",
+    "lk-ba24d63a-5242-4074-b806-cb85ac453593": "edef0c44531ce39b30410ccd17b3238300b63a43cf1b6d545838379e395bb3b8",
+    "lk-c6cadcf0-739d-4e01-afed-3fa36b5edf4e": "4c1cc672b5cdb9db5b9c87202b4f059a4382808492527a9b51f14d1da12bbc2b",
+    "lk-de593022-dac8-4286-97ca-44c8d7b64efb": "31ff75ea553a789cbe1aded5fd5951f812f7f08a8d14fa7f7fc7c76d0ae620e5"
+   },
+   "sourcesDigest": "0bdc90d45768f0bbc1a41421e39a49d7066c831107642f7811d83d3ad0db31ef",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "61ff3e578e531c0dd22ed723d3269c657d6977496738aedc6a211d57c4858ba3",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "19ea5c5979c2c26bd657623ca4ce8b0ea4c9caf89484d383ebfc4015f6ebc1a8"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against e103563e8a30; main is 21f44b016169",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "ff67d83ff2d0eb247dac05a315377556d3bc985fbd6e6c1f41e7a4ae96b58f1a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ff67d83ff2d0; this record has 4f18c4de6c82",
+      "propositionId": "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4f18c4de6c823fb609429076b08f322fba404653dc2f8102ffbdb15e2800c3ae",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-3d3e89c08df0e2067bb0d40b",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+    "valid": true
+   },
+   {
+    "currentDigest": "98bdd920038a9543670a5024af10dea32d555269f95a03bea42c1edfef1e64e9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 98bdd920038a; this record has 31ff75ea553a",
+      "propositionId": "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "31ff75ea553a789cbe1aded5fd5951f812f7f08a8d14fa7f7fc7c76d0ae620e5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4ae8aa2a281314333f6f349f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4ae8aa2a281314333f6f349f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4ae8aa2a281314333f6f349f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9611bd89aefab5674b0cf82192180a0c8b858b28ba44b091e72da60683804981",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2b5fd4dc-729d-41df-b29a-333d9b54798d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d73583e47c860a3825ce43a19fc14d942ace9e832487fe92be2f65736db0beea",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-5f875f1ea355f55e1ae571d2",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7aaea6ad-78d3-4678-88df-405fd7fc3b96",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "4c1cc672b5cdb9db5b9c87202b4f059a4382808492527a9b51f14d1da12bbc2b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-98724888ed0aa3d04568cd3d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c6cadcf0-739d-4e01-afed-3fa36b5edf4e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "65446e70ee6037ef9fadd087c8439b07232577487c6e044659995e218d77d42e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9411265a49f3bdcdbf5eb36aedcc01277d65c5457577d2090f39bd467a7cad5a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-12f1f784d99167a8ef655d55",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8895be53-4699-43b6-9686-02015e813900",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "edef0c44531ce39b30410ccd17b3238300b63a43cf1b6d545838379e395bb3b8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ec5aac7c38660c45f086607",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ba24d63a-5242-4074-b806-cb85ac453593",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "1fdef123b0ac61156851cc1238a30a4c27638a7704c9d5811930941eeb89c497",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4ae8aa2a281314333f6f349f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4ae8aa2a281314333f6f349f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4ae8aa2a281314333f6f349f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-43466fcadae227899e930923",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-43466fcadae227899e930923",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-43466fcadae227899e930923",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ac6d166f-d453-41fe-9d81-51298c94f6c1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9199f32b9d5d083c8b0e8ee6cb9948be1ec612feea01ab1219337ff12bef27e5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a6120d8e02f04f2b12b849f6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1479940fe2896f923ad29af6",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3da30e99-69ab-4ba0-8671-9585238db164",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
