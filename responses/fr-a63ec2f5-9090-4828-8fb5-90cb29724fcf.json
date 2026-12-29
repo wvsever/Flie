@@ -1,0 +1,626 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T19:29:38Z",
+  "executorCommit": "872f184b7c7e5ab877ed30d350fdeb6394cb5c9f",
+  "requestCommit": "8c99e32c4368447f45ea512dc34f64c13a745a98",
+  "resourceUsage": {
+   "processCpuNanoseconds": 108793969623,
+   "processPeakRssBytes": 1970442240,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 108793969422,
+   "waitedChildCpuNanoseconds": 52393367000,
+   "waitedChildPeakRssBytes": 1970442240
+  },
+  "runAttempt": "1",
+  "runId": "52595334101",
+  "startedAt": "2026-12-29T19:26:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-a63ec2f5-9090-4828-8fb5-90cb29724fcf",
+ "requestSha256": "a4514efc53e2d6d6079e76372083045c538a8b9c47bc62459f0c29bf5cf38c29",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-29T23:29:05Z",
+   "fence": 3413,
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-57c398b260ac68f20590b3d3c772ad2fb75bc9f7b3b2909ca36291a286ddf28f"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "explanation": "Section 5 establishes cumulative stable/non-reactive waste, relevant acceptance criteria, exclusion of biodegradable cells, and a distinct isolated-cell regime including binder-bound or plastic-packaged fibres. Section 6 expressly requires category 3 fitting-out and closure conditions even if category 1 conditions are relaxed by the permit. Category 3 acceptance criteria under art. 5.2.4.1.7 §4 apply, asbestos cement is exempt from §3 tests but other asbestos building material requires the prescribed procedure. Daily cover material preference and work-plan requirement are omitted. These are landfill-operator obligations, not a general contractor acceptance entitlement.",
+      "id": "f1",
+      "path": "/conditions/0",
+      "proposedCorrection": "Separate §§5 and 6 into distinct conditions and management obligations; include category 3 mandatory safeguards, test exception scope and cover/work-plan requirements.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+     "observationId": "lf-39193801f08b9fce02e087f42696682fe4996d9aa6a521f3aae62a883768996d",
+     "openSourceGaps": [
+      "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+      "Authentic Gazette text and complete current Flemish amendment history; full category 3 acceptance, permit and procedure A dependencies.",
+      "Authentic current Gazette text and complete applicable acceptance/permit regime (art. 5.2.4.1.7 §4 and procedure A).",
+      "Complete semantic corpus comparison including skipped bucket",
+      "Corpus-wide comparison of equivalent proposition digests",
+      "Corpus-wide semantic duplicate and overlap review.",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Current VLAREM II art. 5.2.4.1.9 and cross-referenced 5.2.4.1.7, permit derogation and current EU landfill provisions.",
+      "Current corpus semantic overlap comparison",
+      "Full art. 5.2.4.1.2 §1, 5.2.4.1.7 §§3–4, fitting-out, financial-security and closure provisions; applicable permit, directive and later consolidated primary version passages.",
+      "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "389e5bc71ae97f1fde9e79abf1740a8044dd95a1ebf4645cb28da71e0d2048bf",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-64a6448b758d923e808328dc-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+     "originResultSha256": "3712735116820df4b4d8d4e63cc59705edde7a127f36ca9bd0bc928482866b79",
+     "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-1e0a0826390350025770dd1e1719de098b5386d8dbb6050d9f87d9c8458d4f03"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e6",
+       "e7",
+       "e8",
+       "e12"
+      ],
+      "explanation": "Section 6 requires category 3 fitting-out and closure even when a permit relaxes category 1 conditions, including financial security. All waste must meet category 3 acceptance criteria; only asbestos cement is exempt from the specified tests, while other bonded materials require procedure A. The structured exception is materially incomplete; a warning in limitations does not supply the conditions.",
+      "id": "f1",
+      "path": "/exceptions/0",
+      "proposedCorrection": "Split the category 2 and category 1-relaxation regimes; include permit, closure and test conditions and link art. 5.2.4.1.7 section 4.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+     "observationId": "lf-8ff2bae16a762a855572c63d321973bdc9bdb3af37f89ea4673a2e281d0c3868",
+     "openSourceGaps": [
+      "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+      "Authentic Gazette text and complete current Flemish amendment history; full category 3 acceptance, permit and procedure A dependencies.",
+      "Authentic current Gazette text and complete applicable acceptance/permit regime (art. 5.2.4.1.7 §4 and procedure A).",
+      "Complete semantic corpus comparison including skipped bucket",
+      "Corpus-wide comparison of equivalent proposition digests",
+      "Corpus-wide semantic duplicate and overlap review.",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Current VLAREM II art. 5.2.4.1.9 and cross-referenced 5.2.4.1.7, permit derogation and current EU landfill provisions.",
+      "Current corpus semantic overlap comparison",
+      "Full art. 5.2.4.1.2 §1, 5.2.4.1.7 §§3–4, fitting-out, financial-security and closure provisions; applicable permit, directive and later consolidated primary version passages.",
+      "Landfill Directive 1999/31/EC art. 6(c) and VLAREM II arts. 5.2.4.1.7 §4 and 5.2.4.1.2 §1 in applicable versions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "28654f0ca5b3d40639746285b5f3c162e5a6dd4e182349f16317501c546b016a",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-d4815c33f133730fc6f6ca14-INITIAL_REVIEW-chatgpt-lr7c-p1-20261216-0644.json",
+     "originResultSha256": "88a8a775dde40e199166b7009e87975bdc317fe6d9d666ee25386959c9331fd4",
+     "propositionId": "lk-19502389-9964-4096-aa79-87a759e5f83c",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-711e8fbcba0fb35f05ae968f6ad94c3df8af84ca6259672ccbe3ab1654af50c8"
+     ],
+     "finding": {
+      "code": "CURRENCY",
+      "evidenceIds": [
+       "e1",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "explanation": "Art. 26 §1 repealed 1 April 2019; preserve as historical. Act 21 December 2018 Art. 45 replaces the legal basis, with changed wording of the construction derogation.",
+      "id": "f1",
+      "path": "/action/text",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "observationId": "lf-4357f83f2d815b5b28f040818618259fecc70b6a4e1c44f4005199bc855afc1a",
+     "openSourceGaps": [
+      "2007 applicable version of Article 34bis",
+      "Act 21 December 2018 NUMAC 2018206244",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed.",
+      "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+      "Authentic 2018 Act NUMAC 2018206244 arts 47-48; contemporaneous Article 34bis and parent statutory provisions, later Article 30bis §§3 and 3/1.",
+      "Authentic 2018 amending Act in corpus",
+      "Complete Article 26 repeal footnote and commencement; historical applicable Article 34bis before 2010 and subsequent versions.",
+      "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected. Historical version of article 34bis applicable to the 2007 decree.",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Contemporaneous Article 34bis of RD 28 November 1969, including 2008-2009 text and intervening amendments; historical Article 30bis scope and commencement chain; corpus-wide duplicate comparison.",
+      "Corpus-wide duplicate comparison.",
+      "Corpus-wide semantic comparison of historical propositions and successor records.",
+      "Corpus-wide semantic duplicate analysis",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review.",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Exact repeal commencement instrument/note, complete historically applicable Art. 34bis versions and present amendment chain.",
+      "Exact repeal footnote, historical Article 34bis version and full current Article 30bis and Article 34bis temporal coverage.",
+      "Exhaustive semantic overlap comparison not completed",
+      "Full 2018 repeal/commencement text, complete current art. 30bis §3/1 and art. 34bis, visual original Gazette verification",
+      "Full corpus semantic comparison",
+      "Full corpus semantic comparison and canonical selection not completed.",
+      "Full decree article 26 repeal annotation and historical version of article 34bis, including amendments applicable during the historical interval",
+      "Full intervening 2007–2019 amendment history, complete current Article 30bis and Article 34bis implementing chain, and historical source-page visual verification; no complete current successor applicability attestation.",
+      "Full semantic duplicate comparison",
+      "Historical and current Article 34bis of RD 28 November 1969, including its scope and calculation.",
+      "Historical article 34bis, repeal of article 26(1) and applicable article 30bis debt definition; original Gazette page",
+      "Historical/current Article 34bis provision mechanics.",
+      "Original Gazette PDF visual/layout verification and complete historical amendment/commencement chain remain unverified.",
+      "Original art. 34bis version in 2008 and amendment instruments, decree repeal footnote and Gazette visual verification.",
+      "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status.",
+      "Targeted comparison against historical and successor propositions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "1b988e0b0268f4020c5f1306430e8356b2eb52a02d95642af27598b8141a74d2",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-b705c22e6296114def8e3c61-INITIAL_REVIEW-chatgpt-lr7c-p0p1-20261217-2317.json",
+     "originResultSha256": "b8ea2a695d0c35e4dfa81d32ad042eb1d9496b452b2ac61dcb1268e2611d3524",
+     "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+     "subcodes": [
+      "OUTDATED_LEGISLATION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-fe49668c69a39b140d75734794a814f5ed19a3d5acb5a313f26aa55b66d2491e"
+     ],
+     "finding": {
+      "code": "CURRENCY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "explanation": "Original §1 confirms declarations and inclusive EUR 2,500 threshold; its PC124 proviso for employers without contributions in the corresponding prior-year quarter substitutes paid art. 34bis advances for the preceding threshold. Consolidated decree §1 is removed under amendment marker 3. Later Act art. 30bis §3/1 contains the advance-payment derogation without repeating the prior-year-quarter qualification in the retained wording. Do not copy the historical qualifier into the successor rule; art. 34bis itself needs review.",
+      "id": "f1",
+      "path": "/exceptions/0",
+      "proposedCorrection": "Preserve historical wording and separately bind successor provision and exact art. 34bis scope; verify repeal date and avoid automatic withholding status computation from this historical record.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "observationId": "lf-4d283973b91a762bd3948ab4845636013b58dd18476407d780063bb618b8fad2",
+     "openSourceGaps": [
+      "2007 applicable version of Article 34bis",
+      "Act 21 December 2018 NUMAC 2018206244",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed.",
+      "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+      "Authentic 2018 Act NUMAC 2018206244 arts 47-48; contemporaneous Article 34bis and parent statutory provisions, later Article 30bis §§3 and 3/1.",
+      "Authentic 2018 amending Act in corpus",
+      "Complete Article 26 repeal footnote and commencement; historical applicable Article 34bis before 2010 and subsequent versions.",
+      "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected. Historical version of article 34bis applicable to the 2007 decree.",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Contemporaneous Article 34bis of RD 28 November 1969, including 2008-2009 text and intervening amendments; historical Article 30bis scope and commencement chain; corpus-wide duplicate comparison.",
+      "Corpus-wide duplicate comparison.",
+      "Corpus-wide semantic comparison of historical propositions and successor records.",
+      "Corpus-wide semantic duplicate analysis",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review.",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Exact repeal commencement instrument/note, complete historically applicable Art. 34bis versions and present amendment chain.",
+      "Exact repeal footnote, historical Article 34bis version and full current Article 30bis and Article 34bis temporal coverage.",
+      "Exhaustive semantic overlap comparison not completed",
+      "Full 2018 repeal/commencement text, complete current art. 30bis §3/1 and art. 34bis, visual original Gazette verification",
+      "Full corpus semantic comparison",
+      "Full corpus semantic comparison and canonical selection not completed.",
+      "Full decree article 26 repeal annotation and historical version of article 34bis, including amendments applicable during the historical interval",
+      "Full intervening 2007–2019 amendment history, complete current Article 30bis and Article 34bis implementing chain, and historical source-page visual verification; no complete current successor applicability attestation.",
+      "Full semantic duplicate comparison",
+      "Historical and current Article 34bis of RD 28 November 1969, including its scope and calculation.",
+      "Historical article 34bis, repeal of article 26(1) and applicable article 30bis debt definition; original Gazette page",
+      "Historical/current Article 34bis provision mechanics.",
+      "Original Gazette PDF visual/layout verification and complete historical amendment/commencement chain remain unverified.",
+      "Original art. 34bis version in 2008 and amendment instruments, decree repeal footnote and Gazette visual verification.",
+      "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status.",
+      "Targeted comparison against historical and successor propositions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "479cb4a083b22a4729c6634bbdb29291c6e81e51004261e29af2cf9333af1f11",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-827894af6a1f5c805ce527d6-INITIAL_REVIEW-chatgpt-20261220-1723-lr7c-c8e2.json",
+     "originResultSha256": "0875ba7f8504da607b696c3118beadb5cb805888e2af8cc0ce4643474aebe9e1",
+     "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+     "subcodes": [
+      "OUTDATED_LEGISLATION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-c8c307e2b267a221cfb51f6e0327b9d578cfda9bb8e473a74bfd74d8f00f3122"
+     ],
+     "finding": {
+      "code": "CURRENCY",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The indexed 2018 Act (NUMAC 2018206244) art. 47 repeals art. 26 §§1,2,2/1. Art. 48 and publication on 17 January 2019 establish 1 April 2019. Historical restriction is mentioned only in limitations; structured historical scope must not be confused with the successor statutory criteria.",
+      "id": "f1",
+      "path": "/limitations",
+      "proposedCorrection": "Bind repeal and historical-only scope to the amending Act; preserve history and verify successor links separately.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "observationId": "lf-99cea7a4c6b753706642d8b7228341fca4d10aa57de8da9ce3c0757336fab400",
+     "openSourceGaps": [
+      "2007 applicable version of Article 34bis",
+      "Act 21 December 2018 NUMAC 2018206244",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed.",
+      "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+      "Authentic 2018 Act NUMAC 2018206244 arts 47-48; contemporaneous Article 34bis and parent statutory provisions, later Article 30bis §§3 and 3/1.",
+      "Authentic 2018 amending Act in corpus",
+      "Complete Article 26 repeal footnote and commencement; historical applicable Article 34bis before 2010 and subsequent versions.",
+      "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected. Historical version of article 34bis applicable to the 2007 decree.",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Contemporaneous Article 34bis of RD 28 November 1969, including 2008-2009 text and intervening amendments; historical Article 30bis scope and commencement chain; corpus-wide duplicate comparison.",
+      "Corpus-wide duplicate comparison.",
+      "Corpus-wide semantic comparison of historical propositions and successor records.",
+      "Corpus-wide semantic duplicate analysis",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review.",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Exact repeal commencement instrument/note, complete historically applicable Art. 34bis versions and present amendment chain.",
+      "Exact repeal footnote, historical Article 34bis version and full current Article 30bis and Article 34bis temporal coverage.",
+      "Exhaustive semantic overlap comparison not completed",
+      "Full 2018 repeal/commencement text, complete current art. 30bis §3/1 and art. 34bis, visual original Gazette verification",
+      "Full corpus semantic comparison",
+      "Full corpus semantic comparison and canonical selection not completed.",
+      "Full decree article 26 repeal annotation and historical version of article 34bis, including amendments applicable during the historical interval",
+      "Full intervening 2007–2019 amendment history, complete current Article 30bis and Article 34bis implementing chain, and historical source-page visual verification; no complete current successor applicability attestation.",
+      "Full semantic duplicate comparison",
+      "Historical and current Article 34bis of RD 28 November 1969, including its scope and calculation.",
+      "Historical article 34bis, repeal of article 26(1) and applicable article 30bis debt definition; original Gazette page",
+      "Historical/current Article 34bis provision mechanics.",
+      "Original Gazette PDF visual/layout verification and complete historical amendment/commencement chain remain unverified.",
+      "Original art. 34bis version in 2008 and amendment instruments, decree repeal footnote and Gazette visual verification.",
+      "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status.",
+      "Targeted comparison against historical and successor propositions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "563a99716da105af0a5298d8facb105c27d26d99690a9e712babcb6a28c11210",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-f3e1e015ed0c4549252e071d-INITIAL_REVIEW-chatgpt-lr7d-p0-20261217-a.json",
+     "originResultSha256": "3d92adc38b59add404ff91cdf9b01edd8828ab778e64de9f82f2eb8ad34dd933",
+     "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+     "subcodes": [
+      "OUTDATED_LEGISLATION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-c8c307e2b267a221cfb51f6e0327b9d578cfda9bb8e473a74bfd74d8f00f3122"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "explanation": "The original text limits the substitution of the EUR 2500 criterion to the PC124 employer with no contributions due in the corresponding prior-year quarter. The archived later art. 34bis (2010 replacement and subsequent amendments) cannot establish the contemporaneous mechanics; successor art. 30bis §3/1 has different wording.",
+      "id": "f2",
+      "path": "/exceptions/0",
+      "proposedCorrection": "Retain the original qualifier only for the historical text; verify the historical cross-reference and separate successor treatment.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "observationId": "lf-e980871125322a513b79edeccb5145a5274a926c4fef0a5ac31cf0831cab2185",
+     "openSourceGaps": [
+      "2007 applicable version of Article 34bis",
+      "Act 21 December 2018 NUMAC 2018206244",
+      "Advisory duplicate search skipped one bucket; exhaustive semantic comparison with the consolidated-version records was not completed.",
+      "Archived consolidated deletion markers and Act of 21 December 2018 NUMAC 2018206244 arts 47–48, Gazette reproduction independently read at https://etaamb.openjustice.be/nl/wet-van-21-december-2018_n2018206244.html. Repealed from 1 April 2019; source acquisition and exact archive passage of the amending Act not established here.",
+      "Authentic 2018 Act NUMAC 2018206244 arts 47-48; contemporaneous Article 34bis and parent statutory provisions, later Article 30bis §§3 and 3/1.",
+      "Authentic 2018 amending Act in corpus",
+      "Complete Article 26 repeal footnote and commencement; historical applicable Article 34bis before 2010 and subsequent versions.",
+      "Complete amendment and application chain for article 26, including the operative 2018 repeal footnote and successor provisions; original Gazette page layout not independently inspected. Historical version of article 34bis applicable to the 2007 decree.",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Contemporaneous Article 34bis of RD 28 November 1969, including 2008-2009 text and intervening amendments; historical Article 30bis scope and commencement chain; corpus-wide duplicate comparison.",
+      "Corpus-wide duplicate comparison.",
+      "Corpus-wide semantic comparison of historical propositions and successor records.",
+      "Corpus-wide semantic duplicate analysis",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review.",
+      "Corpus-wide semantic equivalence and overlap analysis.",
+      "Exact repeal commencement instrument/note, complete historically applicable Art. 34bis versions and present amendment chain.",
+      "Exact repeal footnote, historical Article 34bis version and full current Article 30bis and Article 34bis temporal coverage.",
+      "Exhaustive semantic overlap comparison not completed",
+      "Full 2018 repeal/commencement text, complete current art. 30bis §3/1 and art. 34bis, visual original Gazette verification",
+      "Full corpus semantic comparison",
+      "Full corpus semantic comparison and canonical selection not completed.",
+      "Full decree article 26 repeal annotation and historical version of article 34bis, including amendments applicable during the historical interval",
+      "Full intervening 2007–2019 amendment history, complete current Article 30bis and Article 34bis implementing chain, and historical source-page visual verification; no complete current successor applicability attestation.",
+      "Full semantic duplicate comparison",
+      "Historical and current Article 34bis of RD 28 November 1969, including its scope and calculation.",
+      "Historical article 34bis, repeal of article 26(1) and applicable article 30bis debt definition; original Gazette page",
+      "Historical/current Article 34bis provision mechanics.",
+      "Original Gazette PDF visual/layout verification and complete historical amendment/commencement chain remain unverified.",
+      "Original art. 34bis version in 2008 and amendment instruments, decree repeal footnote and Gazette visual verification.",
+      "Original repeal act and amendment footnote 3; operative art. 34bis historical/current versions, later amendment chain and current official status.",
+      "Targeted comparison against historical and successor propositions"
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "aca9de5c1fcd84f12cfb1df3ebe4db2212fdb9b9bb6a7cfae9f45c0432900a4e",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-f3e1e015ed0c4549252e071d-INITIAL_REVIEW-chatgpt-lr7d-p0-20261217-a.json",
+     "originResultSha256": "3d92adc38b59add404ff91cdf9b01edd8828ab778e64de9f82f2eb8ad34dd933",
+     "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-b18216608aa570010d5262146304398ec28588f3e9ab8fd5826670d0b6c75a45"
+     ],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3"
+      ],
+      "explanation": "Article 9quinquies expressly limits correction to data under Art 5bis §2(2), §3(1)(1), Art 6(6)(2) and Art 7/1 second paragraph. Art 7/1 second paragraph concerns oral fixed-term flexi-job contracts; general hour-based Dimona actor is overbroad. Visually checked deposited CAO 202768/CO/124 pp 1,2,5 https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-015875.pdf: Art 1 employer and agencies, Arts 2–4 conditional construction-site exclusion with pensioner safety-training exception, Art 8 stated 1 July 2026 to 30 June 2027, Art 9 replaces July CAO. Art 2 itself distinguishes statutory opt-out decree from generally binding CAO. RSZ 2026/4 administrative guidance corroborates special declaration model https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/dimona/flexidimona.html. External sources not archived or bound to this review.",
+      "id": "f1",
+      "path": "/actor/text",
+      "proposedCorrection": "LR7-D: narrow trigger to enumerated legal cross-references; verify current flexi eligibility, actor and opt-out/binding status. Route decision reassessment for conditional construction relevance; no automatic approval.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+     "observationId": "lf-04fde1dfe108b1728b3f61d728b57e01e028e71c0b8b9e13f0190bc068ffdade",
+     "openSourceGaps": [
+      "Authentic current Dimona decree, Act 16 November 2015 as amended by Act 28 June 2026, deposited CAO 202768 and applicable opt-out or binding decree; complete eligibility and current technical contract.",
+      "Corpus-wide canonical comparison.",
+      "Corpus-wide semantic comparison.",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Current Act of 16 November 2015 on flexi-jobs including 2026 amendments, applicable sectoral instruments and binding status of CAO 202768. Archive identity for the 2016 amendment must be resolved by full dossier/NUMAC, not date.",
+      "Current authentic Dimona royal decree and amendment chain after 31 March 2022; current RSZ instructions and declaration contract where applicable.",
+      "Current authoritative Dimona decree, flexi-job legislation and construction opt-out/binding status including 2026 amendments.",
+      "Current full text of article 7/1 and all cross-referenced regimes.",
+      "Current scope of flexi-jobs, occasional work and temporary work; boundary-time interpretation.",
+      "Official consolidated Dimona decree and relevant amending instruments after the archived 31 March 2022 consolidation; current applicability and any implementing derogations not exhaustively verified.",
+      "Post-31 March 2022 consolidated Dimona decree and relevant implementing changes; current RSZ instructions not independently verified.",
+      "Remaining full-context reading list not exhaustively examined; judgments confined to named archived articles.",
+      "Royal Decree 1 July 2006 dossier 2006-07-01/62 Article 1; Act 11 November 2013 dossier 2013-11-11/01 Articles 4 and 7; Act 1 December 2016 dossier 2016-12-01/13 Article 2(4); authentic amended Dimona decree NUMAC 2002022901 and current applicability of Articles 5bis, 6 and 7/1.",
+      "Semantic comparison with other propositions."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "4ea070ce30aa30e45bd6e2714a9f11e6bbacc8ab085a631f6b37ce1d413240bd",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-14e2792dc693e558c48c1036-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+     "originResultSha256": "e3e9c21dbf714a36de8866db62aa77e1fdb85201081a9e00c8ffe014161e6aeb",
+     "propositionId": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+     "subcodes": [
+      "INCORRECT_SCOPE"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-9e0091d4f85ee1184c313151254b833a30402ffdb5af14457f05ea8ed305709b"
+     ],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3"
+      ],
+      "explanation": "Article 9quinquies explicitly enumerates Article 5bis §2(2), §3 first paragraph (1), Article 6(6)(2) and Article 7/1 second paragraph. The broad phrase 'under an hour-based Dimona' can wrongly encompass other hourly declarations. The prepared Article 7/1 context identifies orally concluded fixed-duration flexi-job contracts for daily times, and Article 9ter separately covers earlier endings. Eight hours from initially declared end and 08:00 next calendar day for ends between 20 and 24 hours are supported in the archive.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Restrict exact declaration types and triggering event, preserve original end time as anchor, distinguish early-ending correction and cancellation, and verify current instructions and legal scope before employer automation.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+     "observationId": "lf-27058e7857045fddbeba32430e3653961adda5a0762e38322d1eaf6957d962f2",
+     "openSourceGaps": [
+      "Authentic current Dimona decree, Act 16 November 2015 as amended by Act 28 June 2026, deposited CAO 202768 and applicable opt-out or binding decree; complete eligibility and current technical contract.",
+      "Corpus-wide canonical comparison.",
+      "Corpus-wide semantic comparison.",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Current Act of 16 November 2015 on flexi-jobs including 2026 amendments, applicable sectoral instruments and binding status of CAO 202768. Archive identity for the 2016 amendment must be resolved by full dossier/NUMAC, not date.",
+      "Current authentic Dimona royal decree and amendment chain after 31 March 2022; current RSZ instructions and declaration contract where applicable.",
+      "Current authoritative Dimona decree, flexi-job legislation and construction opt-out/binding status including 2026 amendments.",
+      "Current full text of article 7/1 and all cross-referenced regimes.",
+      "Current scope of flexi-jobs, occasional work and temporary work; boundary-time interpretation.",
+      "Official consolidated Dimona decree and relevant amending instruments after the archived 31 March 2022 consolidation; current applicability and any implementing derogations not exhaustively verified.",
+      "Post-31 March 2022 consolidated Dimona decree and relevant implementing changes; current RSZ instructions not independently verified.",
+      "Remaining full-context reading list not exhaustively examined; judgments confined to named archived articles.",
+      "Royal Decree 1 July 2006 dossier 2006-07-01/62 Article 1; Act 11 November 2013 dossier 2013-11-11/01 Articles 4 and 7; Act 1 December 2016 dossier 2016-12-01/13 Article 2(4); authentic amended Dimona decree NUMAC 2002022901 and current applicability of Articles 5bis, 6 and 7/1.",
+      "Semantic comparison with other propositions."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "9d78e3ebaad83d26e52e19735fdb92daf39ece9f04f5fefd8f0a230111119921",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-56d3a282bf202e3d0b56e948-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+     "originResultSha256": "8a28f0acd46eff1233d6857471be3b6a9bc56148c2e3dc39ced6d8bf373210e9",
+     "propositionId": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+     "subcodes": [
+      "INCORRECT_SCOPE"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-49ef0fdd391ceaf0dce46c2b1a9eaf37029e0861d5ca62bbd1b0fc3ac7e5ab23"
+     ],
+     "finding": {
+      "code": "CURRENCY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3"
+      ],
+      "explanation": "Original and consolidated art. 38 explicitly restrict the derogation to 1 January 2008 through 31 May 2009. The period is spent; no present-day PC 124-only declaration scope follows.",
+      "id": "f1",
+      "path": "/timing/0",
+      "proposedCorrection": "Keep historical restriction and exclude as current operative scope; verify successors separately.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+     "observationId": "lf-5607f70cb99037e10caae652dc879ab36422d74419df77b65aaf9fd627ee15b4",
+     "openSourceGaps": [
+      "Authoritative original amending instruments and complete current version chain; archived bilingual extraction and consolidated text reviewed, original PDF page image and intervening amendments not independently verified.",
+      "Complete contemporaneous Article 30bis §7, Article 1 and PC 124 activity boundaries.",
+      "Complete current statutory scope and historical implementing amendments outside the reviewed interval",
+      "Complete historical cross-reference and authentic amendment/commencement chain; context bundle contains excerpts or omitted material",
+      "Complete semantic comparison against current proposition corpus",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review.",
+      "Corpus-wide semantic duplicate search beyond this package and the displayed context references",
+      "Corpus-wide semantic duplicate/overlap verification.",
+      "Corpus-wide uniqueness search not completed.",
+      "Exhaustive semantic overlap search not completed",
+      "Full contemporaneous Art 30bis §7, Art 1 and PC 124 activity boundaries.",
+      "Full corpus semantic comparison",
+      "Full historical PC 124 activities and complete related art. 30bis/art. 1 scope chain not reviewed.",
+      "Full historical PC 124 activity definition for the stated interval and visual verification of the original Gazette; other historical exceptions were not exhaustively examined.",
+      "Full semantic duplicate comparison",
+      "Historical PC 124 scope and article 30bis(7); original Gazette page",
+      "Historical PC 124 scope instrument/version and complete semantic comparison against parallel records",
+      "Historical PC124 definition and complete linked original legislation, Gazette visual check.",
+      "Historical article 30bis(7) and precise PC 124 activity definition for the transitional interval.",
+      "Historical construction Joint Committee scope",
+      "Historical scope of the construction Joint Committee and complete applicable Article 30bis(7)/Article 1 version chain",
+      "Historically applicable PC124 scope and complete article 30bis §7 amendment chain for any historical case beyond the quoted derogation",
+      "Original Gazette visual page and full current successor chain not independently verified.",
+      "Semantic comparison and canonical selection not completed.",
+      "Targeted comparison against historical and successor propositions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "e730d85a31171f016cd0814eb163d674af7a3cd084dfdbc833a2cee1a9b2ec5c",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+     "originResultSha256": "805b2b3d102eadd3c519fc661eedd08829f1cf6980b3b113f18954182bd7be30",
+     "propositionId": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c",
+     "subcodes": [
+      "OUTDATED_LEGISLATION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-aec03210c795545e2d0641ad41a91713fd6a4fac01649c100b5088573c5baeb5"
+     ],
+     "finding": {
+      "code": "CURRENCY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "explanation": "Consolidated art. 39 confirms pre-1 June written contracts, exemption under art. 38, before-1 August filing and work not completed before 1 October 2009. The one-time filing deadline is spent.",
+      "id": "f1",
+      "path": "/timing/0",
+      "proposedCorrection": "Preserve as spent historical duty; never use the 2009 deadline operationally.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+     "observationId": "lf-d8eebaed4de19c3c41a86b0dc45eee9f43b67a6856ddab5320128681b25f510f",
+     "openSourceGaps": [
+      "Authoritative original amending instruments and complete current version chain; archived bilingual extraction and consolidated text reviewed, original PDF page image and intervening amendments not independently verified.",
+      "Complete contemporaneous Article 30bis §7, Article 1 and historical exception chain.",
+      "Complete historical Articles 30 and 31 and comparison of parallel historical propositions",
+      "Complete historical article 30bis context and historical case facts; no current catch-up obligation claimed",
+      "Complete historical articles 30–31 and Gazette visual check.",
+      "Complete historical cross-reference and authentic amendment/commencement chain; context bundle contains excerpts or omitted material",
+      "Complete original Article 30",
+      "Complete original Article 30 (cross-referenced information and definitions); targeted context excerpt was cut.",
+      "Complete original Article 30 information and applicable historic Article 31 exemptions, original Gazette visual verification and complete historical context.",
+      "Complete original Article 30 text and historical Article 30bis(7) context; context excerpt of Article 30 was cut",
+      "Complete original article 30 and historical article 30bis(7) applicable to this transitional duty.",
+      "Complete semantic comparison against current proposition corpus",
+      "Complete semantic duplicate comparison across current corpus.",
+      "Contemporaneous Art 30bis §7, Art 1 and full historical exception chain.",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic duplicate review.",
+      "Corpus-wide semantic duplicate search beyond this package and the displayed context references",
+      "Corpus-wide semantic duplicate/overlap verification.",
+      "Corpus-wide uniqueness search not completed.",
+      "Exhaustive semantic overlap search not completed",
+      "Full corpus semantic comparison",
+      "Full current successor declaration provisions and historical cross-reference verification for arts. 30–31",
+      "Full original arts. 30-31 and historical declaration information requirements not exhaustively assessed.",
+      "Full semantic duplicate comparison",
+      "Historical arts. 30 and 31 content, art. 38 scope and original Gazette page",
+      "Original Gazette visual page and complete current successor chain not independently verified.",
+      "Semantic comparison and canonical selection not completed.",
+      "Targeted comparison against historical and successor propositions"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "f4480d38c551d9feb845971e6075afa0640185e46babfe74a0a6e0d3436bfdd4",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ab6382d4a3ca8860a33b056d-INITIAL_REVIEW-chatgpt-lr7c-20261220-1725-e7b3.json",
+     "originResultSha256": "805b2b3d102eadd3c519fc661eedd08829f1cf6980b3b113f18954182bd7be30",
+     "propositionId": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a",
+     "subcodes": [
+      "OUTDATED_LEGISLATION"
+     ]
+    }
+   ],
+   "findingTargetsSha256": "75a3a03a0d057e9a9f8c84e32d85533d9b49227683add3db5089463b0d0a27d3",
+   "members": [
+    {
+     "digest": "6e0b08b3c92562982928d507eeaf347b42f5577f7ea562ff8a2416970ae08dc5",
+     "id": "lk-19502389-9964-4096-aa79-87a759e5f83c"
+    },
+    {
+     "digest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+     "id": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db"
+    },
+    {
+     "digest": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+     "id": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f"
+    },
+    {
+     "digest": "8e9f88380c69cf8c52ff0ae934caa76ac0aac8bca2c652662a41299d8c4acb10",
+     "id": "lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c"
+    },
+    {
+     "digest": "f7d5fc999f5b0ad52c966290dd2b804bb1c1862e47be5494eed4b07b63ccb11d",
+     "id": "lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a"
+    }
+   ],
+   "packageId": "lp-01e1ef2581966076f78acfaa",
+   "role": "IMPROVER",
+   "session": "claude-20261229-im279r",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 3413,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 6495,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im279r",
+ "status": "OK"
+}
