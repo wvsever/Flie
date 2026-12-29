@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2ecc845e4c3b1990c11a9c41",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv1936b"
+  },
+  "baseCommit": "1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+  "startedAt": "2026-12-29T09:03:00Z",
+  "completedAt": "2026-12-29T09:08:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "association-work-act-2020-12-24",
+      "sourceSha256": "a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "sourceSha256": "701c9bf5a4f14df007382bc79ed3d436ffbca6bc4f12187538a9b5fb9441c538"
+    },
+    {
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8"
+    }
+  ],
+  "assigned": [
+    "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+    "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+    "lk-76b74dc0-e13d-41f8-ac3a-e33b464706d6",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-86e7ed96-8772-4be4-99ed-9d2acf2f20a6",
+    "lk-8cfb7b1e-8417-404c-aa66-dfe8ed5ff656",
+    "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+    "lk-92c4c905-8d17-4cfe-9291-8d4ade858ed7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+      "inputSha256": "68ba7fca82a51bb27778e1f41b1e37360a8a1b2f3a4ce3aea132888720d02383",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 56 of the same Act (passage p-cf9fc511be76eb0ee0e5b67f) is not stated or linked. For the periods set by, among others, arts. 49, 51 and 52, it gives the manual worker the normal wage only for the days of ordinary activity for which he could have claimed wages had he been able to work, and has that wage calculated under the public-holidays legislation. The seven days' wage therefore reads as seven paid days, while the days of ordinary inactivity in that period carry no wage. This changes the amount owed. No other proposition in the corpus states this rule. The limitation that leaves open whether the seven days are calendar or working days should be read with art. 56: the nature of the period stays unstated, but the days that are paid are settled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition quoting art. 56, first and third paragraphs: within the period, the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; the King may derogate on the advice of the National Labour Council (second paragraph). Word the title and amount as 'normal wage during a period of seven days', and check the start date of the art. 56 wording (Act of 9 July 2004, in force 25 July 2004).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d493bc2161fbf74de7a68238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e90c29e78d79bc7187961fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33761c146c9f54f6f45484a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93a6aa025365ae55f007b75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9fd65be2fb90befd11ddbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54550060ba14eee90adb94c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Suspension, first day under art. 27, loss of wage on refusing replacement work, and the art. 51bis condition agree with arts. 27, 49 and 51bis. Negative case: a suspension for bad weather (art. 50) does not give this wage. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "c6080623cf2a6dbb9160245fd6c0c64445c1675e56cc331c37685deef1bd1cd8"
+      }
+    },
+    {
+      "propositionId": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "inputSha256": "4df3d12aad7fcb8976fa8aa036d78a8a62b8c6219a56cd839e2fddb34cbf884c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the employee's duties (address, certificate, request) and the employer's duty to pay the wage. They sit in separate paragraphs of art. 31/2 and have different addressees. The text of each is correct, and one event triggers them, so no reader is misled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "When the record is next edited, consider a separate record for the employer's wage duty under art. 31/2, second paragraph.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1087d9b13835873bdda46fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 31/2 and art. 68, 2°, a) of the royal decree of 30 March 1967 read in full. Negative case: a worker who falls ill before the holiday starts is outside art. 31/2. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "attestation": {
+        "propositionSha256": "4df3d12aad7fcb8976fa8aa036d78a8a62b8c6219a56cd839e2fddb34cbf884c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-76b74dc0-e13d-41f8-ac3a-e33b464706d6",
+      "inputSha256": "3b8a6063a29e4c11b8ba0ffad101c00ccd4901a3edd631b7bd03df2063e4658e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "This limitation says arts. 91, 92 and 94 were not read; the fourth limitation says they were. The first statement is out of date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the sentence that arts. 91, 92 and 94 were not read.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the entitlement of art. 93 and the payment deadlines of art. 99. Each is stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "When next edited, consider separate records for art. 93 and art. 99.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "No start date is recorded. Art. 99 has an amendment marker (Act of 17 July 1985) without a date, so an unknown start date is right; it could be recorded explicitly as unknown.",
+          "resolution": "OPEN",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6255ff970977f66c0035665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b091b82d3c22b405e2ab8986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b2c27f465d45fcbf5607b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4268776a0b7d2cda02d18ffb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805e876fec3f6e43a7831abc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 91 to 94 and 99 read. Negative case: a representative without an exclusive clientele or sector has no art. 93 right. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "attestation": {
+        "propositionSha256": "3b8a6063a29e4c11b8ba0ffad101c00ccd4901a3edd631b7bd03df2063e4658e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "399add338ae6687ca3c5bc469ef7d78d356a13a5b98186d6cebd545f7e0dd217",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says without qualification that the average weekly working time must be respected. Under art. 77/5, § 2, this applies only where art. 20bis of the Labour Act is applied; the condition states this correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the title: 'where art. 20bis of the Labour Act applies'.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5dc92cbe5924a21c544a3228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9e65a1d5f3dc52f3c5ac84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 77/5 read in full with art. 77/4. Negative case: hours above the average outside an art. 20bis regime do not postpone the suspension under § 2. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "unreadSources": [
+        "Labour Act arts. 16, 20bis and 26bis, Act of 14 December 2000 arts. 7 and 8, Public Holidays Act arts. 11 and 12: not re-read here; the record only names them, as art. 77/5 does."
+      ],
+      "attestation": {
+        "propositionSha256": "399add338ae6687ca3c5bc469ef7d78d356a13a5b98186d6cebd545f7e0dd217",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-86e7ed96-8772-4be4-99ed-9d2acf2f20a6",
+      "inputSha256": "e0ca4e7fc6bb4bb2351d5e7d12b74d05af5a61aa4aa24f95207052e3daca86a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-92278fa94c3197b996434662",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 2bis read in full. Negative case: a bonus outside the Act of 22 May 2001 is not covered by this exclusion. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "unreadSources": [
+        "Act of 22 May 2001 on employee participation: its conditions were not checked for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "e0ca4e7fc6bb4bb2351d5e7d12b74d05af5a61aa4aa24f95207052e3daca86a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8cfb7b1e-8417-404c-aa66-dfe8ed5ff656",
+      "inputSha256": "c8247aa3b8c4b2514f663ccf9993346905d0dc16c72c13c7153ce0c057ed3203",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The kind is 'definition', but the action states a payment duty (art. 90) and the scope rule of art. 88 is a condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use the kind that fits the art. 90 payment duty, or split the scope rule of art. 88 off.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-880d60e6da85666f993b73bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3e42d134d7449ee95278209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9fd65be2fb90befd11ddbb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Arts. 88 and 90 read in full; no amendment marker on either. Negative case: an order refused in writing within the term is not presumed accepted. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "attestation": {
+        "propositionSha256": "c8247aa3b8c4b2514f663ccf9993346905d0dc16c72c13c7153ce0c057ed3203",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+      "inputSha256": "ff67d83ff2d0eb247dac05a315377556d3bc985fbd6e6c1f41e7a4ae96b58f1a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins rules with different addressees, triggers and consequences, which can be amended separately: the maximum durations and the week of full work (§ 2, first paragraph, and § 3); the notice to the workers (§ 2, second to fourth paragraphs); the same-day notice to the RVA with the economic reasons (§ 2, fifth paragraph); the information of the works council or union delegation (§ 2bis); the monthly first-day communication and its exemption (§ 3quater); and four wage sanctions (§ 7). The related record on art. 49 was split for this reason, and no reason for keeping this one whole is given.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into atomic records for these rules, each limited to the default regime of § 2 where that applies, with the PC 124 derogation (royal decree of 30 July 2010) on the notice and duration records. § 2bis, § 3quater and § 7 also apply under a § 1 regime, so do not limit those successors to § 2.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e7",
+            "e8",
+            "e11"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 56 of the same Act (passage p-cf9fc511be76eb0ee0e5b67f) is not stated or linked. For the periods set by, among others, arts. 49, 51 and 52, it gives the manual worker the normal wage only for the days of ordinary activity for which he could have claimed wages had he been able to work, and has that wage calculated under the public-holidays legislation. The sanction of 'seven days' normal pay' therefore reads as seven paid days, while the days of ordinary inactivity in that period carry no wage. This changes the amount owed. No other proposition in the corpus states this rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition quoting art. 56, first and third paragraphs: within the period, the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; the King may derogate on the advice of the National Labour Council (second paragraph). Word the title and amount as 'normal wage during a period of seven days', and check the start date of the art. 56 wording (Act of 9 July 2004, in force 25 July 2004).",
+          "evidenceIds": [
+            "e8"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that it is unclear which provisions the later paragraph of § 7 means and that the decree setting that wage was not read. The royal decree of 3 May 1999 is archived (normal-wage-economic-unemployment-royal-decree-1999-05-03): art. 2 names art. 51, § 7, first and third paragraphs, and sets the scale. Record lk-9e084cd6-adbe-47bd-971f-faa71e0311ae states it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation by a reference to that decree and record in the successor on the sanctions.",
+          "evidenceIds": [
+            "e13"
+          ],
+          "rootCause": "STALE_NOTE",
+          "missingSource": "none missing: normal-wage-economic-unemployment-royal-decree-1999-05-03, art. 2",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98724888ed0aa3d04568cd3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f1f784d99167a8ef655d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Each stated rule was compared with art. 51 and the PC 124 royal decree of 30 July 2010, arts. 1 to 5; apart from the findings the content agrees. Negative case: a PC 124 employer does not use the seven-day notice of § 2 for a full suspension. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "unreadSources": [
+        "Royal decrees under art. 51, § 1, for sectors other than PC 124."
+      ],
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "c6080623cf2a6dbb9160245fd6c0c64445c1675e56cc331c37685deef1bd1cd8"
+      }
+    },
+    {
+      "propositionId": "lk-92c4c905-8d17-4cfe-9291-8d4ade858ed7",
+      "inputSha256": "4f3514dd1df1c46a93ffc8a702a4349d01cba8a9293c30c9c1ecab219fac7abf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor refers to art. 71 without saying whom it covers; only a limitation does. An earlier limitation still says that art. 71 was not read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the actor or a condition: fixed term, or clearly defined work, of less than three months; delete the outdated limitation.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9e7512ff939c03552af734f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d64550fdfb3334a704e9c32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a18524815897c8c2593e09a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Arts. 54, § 2, 71 and 72 read. Art. 56 belongs to the title on manual workers and does not apply here. Negative case: an employee under art. 70 does not fall under art. 72. Limit: the Justel consolidation was read as archived; later amendments and the Gazette text were not checked.",
+      "attestation": {
+        "propositionSha256": "4f3514dd1df1c46a93ffc8a702a4349d01cba8a9293c30c9c1ecab219fac7abf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.8
+    }
+  ]
+}
