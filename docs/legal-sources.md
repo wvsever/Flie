@@ -3248,3 +3248,12 @@ Original acquisition: [Actions run 51928659261](https://github.com/wvsever/Flie/
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `incapacity-return-to-work-act-2025-12-19` | [Act of 19 December 2025 implementing a strengthened return-to-work policy in case of incapacity for work, NUMAC 2025009870, Gazette of 30 December 2025, consolidated with the acts of 22 February 2026 and 30 November 2026](https://www.ejustice.just.fgov.be/eli/wet/2025/12/19/2025009870/justel) | browser | LEGISLATION | VERIFIED | 87381 | `dade0606fe7cb415c3d987ea950ced8fcb6c323b721169102096ac83b6855d00` |
+
+## Reviewed acquisition batch 2026-12-29 (run 52473729788)
+
+Original acquisition: [Actions run 52473729788](https://github.com/wvsever/Flie/actions/runs/52473729788). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `employment-contracts-act-1978-recopy-2026-12` | [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather), new copy with readable characters](https://www.ejustice.just.fgov.be/eli/wet/1978/07/03/1978070303/justel) | browser | LEGISLATION | VERIFIED | 433413 | `5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b` |
+| `wellbeing-at-work-code-2017-recopy-2026-12` | [Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text, new copy with readable characters, without the images of 60 places, mostly annexes](https://www.ejustice.just.fgov.be/eli/wet/2017/04/28/2017A10461/justel) | browser | LEGISLATION | VERIFIED | 2239760 | `5cab9546a923aa5b04fb31bfa8ae7e4e71fec6fa17741f3168c92b4935f484bf` |
