@@ -136,6 +136,28 @@ BC79 to BC93 were added on 24 December 2026 at the project owner's request, from
 | <a id="ticket-bc92"></a>[BC92](belgian-construction/bc92.md) | P3 | After an inspection or a stop order: what was asked, by when, and what was sent | BC6, BC7, BC37, BC46 |
 | <a id="ticket-bc93"></a>[BC93](belgian-construction/bc93.md) | P3 | The customer stops the job: what was done, bought and lost, on one sheet | B1, B3, F1, BC13 |
 
+## Third reading of 29 December 2026: BC94 to BC108
+
+BC94 to BC108 were added on 29 December 2026 at the project owner's request, from a [third reading of the propositions](legal-analysis-2026-12-29.md). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 202). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+
+| Ticket | Priority | Scope | Depends on |
+|---|---|---|---|
+| <a id="ticket-bc94"></a>[BC94](belgian-construction/bc94.md) | P1 | Dust from concrete, stone and hardwood: the yearly instruction and the note for each worker | BC8, BC11, BC37, BC49, BC72, BC75 |
+| <a id="ticket-bc95"></a>[BC95](belgian-construction/bc95.md) | P1 | A product you installed at a customer's home breaks down: the choice, the extra year and the supplier's bill | BC13, BC24, BC64; useful with BC40, BC56 and BC57 |
+| <a id="ticket-bc96"></a>[BC96](belgian-construction/bc96.md) | P1 | Month end: finished work not yet invoiced, and supplier invoices that have not come | BC10, BC13, BC38, BC65, BC66; uses BC15 and BC76 where present |
+| <a id="ticket-bc97"></a>[BC97](belgian-construction/bc97.md) | P2 | Public works: how many days of the contract term are used, and what a delay costs | BC6, BC12, BC25, BC43 |
+| <a id="ticket-bc98"></a>[BC98](belgian-construction/bc98.md) | P2 | Quotation for a boiler, heat pump or air conditioner: may this still be placed here, and where is the proof | B1, BC10, BC13, BC17, BC56, BC57, BC69 |
+| <a id="ticket-bc99"></a>[BC99](belgian-construction/bc99.md) | P2 | Taking something off a worker's wage: may it, how much, and on what paper | BC53, BC60, BC72, BC73 |
+| <a id="ticket-bc100"></a>[BC100](belgian-construction/bc100.md) | P2 | Our own yard and workshop: what stands there, is it notified, and which date comes back | BC45, BC49, BC52, BC67, BC72 |
+| <a id="ticket-bc101"></a>[BC101](belgian-construction/bc101.md) | P2 | You build and sell homes: who owes the energy declaration, and what must stand in the deed | BC11, BC24, BC40, BC62, BC65 |
+| <a id="ticket-bc102"></a>[BC102](belgian-construction/bc102.md) | P2 | Demolition, formwork, props and scaffolds: who is the competent person that day | BC8, BC11, BC23, BC37 |
+| <a id="ticket-bc103"></a>[BC103](belgian-construction/bc103.md) | P2 | Tell the neighbours before the work starts: the letter and the last day to deliver it | BC11, BC16, BC54 |
+| <a id="ticket-bc104"></a>[BC104](belgian-construction/bc104.md) | P2 | Recycled rubble on site: its paper, where it lies, and taking it away before handover | BC13, BC39, BC52, BC65 |
+| <a id="ticket-bc105"></a>[BC105](belgian-construction/bc105.md) | P2 | Pay days that keep your own company off the list of debtors | BC3, BC34, BC66, BC67 |
+| <a id="ticket-bc106"></a>[BC106](belgian-construction/bc106.md) | P2 | A faulty or recalled product: where did we install it, and who supplied it | BC13, BC40, BC49, BC56, BC57, BC64 |
+| <a id="ticket-bc107"></a>[BC107](belgian-construction/bc107.md) | P2 | The external prevention service: check its bill, ask what is included, and the last day to change | BC37, BC67, BC70 |
+| <a id="ticket-bc108"></a>[BC108](belgian-construction/bc108.md) | P2 | Are our work rules up to date, and how do we change them | BC12, BC41, BC44, BC67 |
+
 ## Cross-cutting user experience
 
 The worker's Today screen remains simple and unrestricted for internal time. Show only relevant next actions; permit a manual site selection or unknown-site start and shared-device workflows. Official actor and timing restrictions apply only to statutory actions. Office screens show obligations, evidence status and deadlines, not blanket compliance badges. Provide NL/FR/EN first; consider PL/RO/PT/UK language support after pilot demand and native review. Offer an official link/manual evidence path before every costly or unavailable integration.
