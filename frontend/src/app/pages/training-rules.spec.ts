@@ -3,6 +3,7 @@ import {
   sectorYear,
   trainingRemarks,
   trainingsOf,
+  workerPremiums,
   yearHours,
   type Training,
 } from './training-rules';
@@ -125,4 +126,72 @@ it('puts each day of a training over the turn of the year in its own year', () =
   expect(yearHours([over, informal], 2027)).toEqual([{ workerId: 'an', formal: 240, informal: 0 }]);
   expect(trainingsOf([over, informal], 2026)).toEqual([informal, over]);
   expect(trainingsOf([over, informal], 2027)).toEqual([over]);
+});
+
+describe('workerPremiums', () => {
+  const lines = (...entries: [string, string, number][]) =>
+    entries.map(([workerId, date, hours]) => ({ workerId, date, minutes: hours * 60 }));
+  const course = (
+    kind: Training['kind'],
+    endsOn: string,
+    ...entries: [string, string, number][]
+  ): Training => training({ kind, startsOn: endsOn, endsOn, attendance: lines(...entries) });
+  const euros = (one: Training, all = [one]): [string, number][] =>
+    workerPremiums(one, all, TODAY).map(({ workerId, euro }) => [workerId, euro]);
+
+  it('gives 55 euro for each day of 8 hours in a winter or Saturday course', () => {
+    for (const kind of ['winter', 'saturday'] as const)
+      expect(
+        euros(
+          course(
+            kind,
+            '2026-12-12',
+            ['an', '2026-12-05', 8],
+            ['an', '2026-12-12', 8.5],
+            ['bo', '2026-12-05', 7.75],
+          ),
+        ),
+      ).toEqual([
+        ['an', 110],
+        ['bo', 0],
+      ]);
+  });
+
+  it('gives 10 euro an hour for evenings of 4 hours, and 300 at most in a school year', () => {
+    const autumn = course(
+      'evening',
+      '2026-10-20',
+      ...[1, 2, 5, 6, 7].map((day): [string, string, number] => ['an', `2026-10-0${day}`, 5]),
+      ['an', '2026-10-20', 3.5],
+    );
+    expect(workerPremiums(autumn, [autumn], TODAY)).toEqual([
+      { workerId: 'an', days: 0, minutes: 25 * 60, euro: 250, capped: false },
+    ]);
+    const later = course(
+      'evening',
+      '2026-12-02',
+      ['an', '2026-12-01', 4],
+      ['an', '2026-12-02', 4],
+      ['bo', '2026-12-02', 4],
+    );
+    expect(workerPremiums(later, [later, autumn], TODAY)).toMatchObject([
+      { workerId: 'an', euro: 50, capped: true },
+      { workerId: 'bo', euro: 40, capped: false },
+    ]);
+    // The earlier course keeps its amount, and the year before has a maximum of its own.
+    expect(euros(autumn, [later, autumn])).toEqual([['an', 250]]);
+    const august = course('evening', '2026-08-31', ['an', '2026-08-31', 5]);
+    expect(euros(later, [later, august])[0]).toEqual(['an', 80]);
+  });
+
+  it('gives nothing for another kind, or before the course ends', () => {
+    expect(euros(course('weekday', '2026-12-12', ['an', '2026-12-12', 8]))).toEqual([]);
+    const running = training({
+      kind: 'winter',
+      startsOn: '2026-12-14',
+      endsOn: '2027-01-15',
+      attendance: lines(['an', '2026-12-14', 8]),
+    });
+    expect(euros(running)).toEqual([]);
+  });
 });

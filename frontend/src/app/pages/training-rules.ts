@@ -138,6 +138,68 @@ export function trainingRemarks(
   return remarks;
 }
 
+/** What Constructiv pays the worker: per day of 8 hours, or per evening hour up to a maximum. */
+const PREMIUM_DAY = 55;
+const PREMIUM_HOUR = 10;
+const PREMIUM_EVENING_MOST = 300;
+
+export interface WorkerPremium {
+  readonly workerId: string;
+  /** Days of at least 8 hours, for a winter or Saturday course. */
+  readonly days: number;
+  /** Minutes in evenings of at least 4 hours. */
+  readonly minutes: number;
+  readonly euro: number;
+  /** Whether the year's maximum for evenings took something off. */
+  readonly capped: boolean;
+}
+
+/**
+ * The premium each worker could get after a finished winter, Saturday or evening course: art. 42
+ * of the agreement above, and arts. 6 and 7 of the premium agreement of the same day
+ * (legal-sources/pc124-training-premium-cao-binding-2023-12-14), both extended to the same last
+ * day. Whether the worker followed it all and passed, Flie does not know. The maximum for
+ * evenings is "per schooljaar", read here as the year from 1 September; earlier evening courses
+ * use it up first.
+ */
+export function workerPremiums(
+  training: Training,
+  all: readonly Training[],
+  today: string,
+): readonly WorkerPremium[] {
+  const { kind, attendance } = training;
+  if (training.endsOn > today) return [];
+  if (kind !== 'winter' && kind !== 'saturday' && kind !== 'evening') return [];
+  const people = [...new Set(attendance.map(({ workerId }) => workerId))];
+  if (kind !== 'evening')
+    return people.map((workerId) => {
+      const days = attendance.filter(
+        (line) => line.workerId === workerId && line.minutes >= DAY_MINUTES,
+      ).length;
+      return { workerId, days, minutes: 0, euro: days * PREMIUM_DAY, capped: false };
+    });
+  const evenings = (one: Training, id: string): TrainingAttendance[] =>
+    one.attendance.filter(({ workerId, minutes }) => workerId === id && minutes >= SHORTEST);
+  const before = all
+    .filter((one) => one.kind === 'evening')
+    .sort((a, b) => a.endsOn.localeCompare(b.endsOn) || a.startsOn.localeCompare(b.startsOn));
+  const earlier = before.slice(0, Math.max(0, before.indexOf(training)));
+  return people.map((workerId) => {
+    const own = evenings(training, workerId);
+    let euro = 0;
+    for (const year of new Set(own.map(({ date }) => sectorYear(date)))) {
+      const worth = (lines: readonly TrainingAttendance[]): number =>
+        (total(lines.filter(({ date }) => sectorYear(date) === year)) / 60) * PREMIUM_HOUR;
+      const used = worth(earlier.flatMap((one) => evenings(one, workerId)));
+      euro += Math.min(worth(own), Math.max(0, PREMIUM_EVENING_MOST - used));
+    }
+    const minutes = total(own);
+    euro = Math.round(euro * 100) / 100;
+    const full = Math.round((minutes / 60) * PREMIUM_HOUR * 100) / 100;
+    return { workerId, days: 0, minutes, euro, capped: euro < full };
+  });
+}
+
 export interface YearHours {
   readonly workerId: string;
   readonly formal: number;
