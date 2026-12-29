@@ -1131,6 +1131,10 @@ export const pagesFr: PageMessages = {
   'quotes.holdsHint': 'Figure sur cet exemplaire. Un jour vide n’est pas imprimé.',
   'quotes.print': 'Imprimer l’exemplaire du client',
   'quotes.saved': 'Brouillon enregistré.',
+  'quotes.signed': 'Exemplaire signé',
+  'quotes.signedHint':
+    'Conservez avec cette version l’exemplaire signé par le client, comme preuve. L’ajouter ne vaut pas acceptation : enregistrez la réponse ci-dessus. Seuls les administrateurs peuvent l’ouvrir. Il est supprimé lorsque le client est effacé de Flie, ou lorsque le projet est archivé depuis plus longtemps que la durée choisie pour les données clôturées. Conservez donc aussi l’original dans votre propre dossier.',
+  'quotes.signedAdd': 'Ajouter l’exemplaire signé en PDF ou en photo',
   'quotes.mail': 'E-mail au client',
   'quotes.mailOpening': 'Voici notre devis « {title} ».',
   'quotes.mailLine': '- {description} : {quantity} × {price} = {amount}, {tax}',

@@ -785,6 +785,10 @@ export type RouteId =
   | 'damagePaper.get'
   | 'damagePaper.put'
   | 'damagePaper.remove'
+  | 'signedQuotations.of'
+  | 'signedQuotation.get'
+  | 'signedQuotation.put'
+  | 'signedQuotation.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -1933,6 +1937,16 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/damage-files/:id/files/:fileId',
     methods: { GET: 'damagePaper.get', PUT: 'damagePaper.put', DELETE: 'damagePaper.remove' },
+  },
+  // The signed copy of a sent quotation (BC69, ADR 0067); administrators only.
+  { path: '/quotation-revisions/:id/files', methods: { GET: 'signedQuotations.of' } },
+  {
+    path: '/quotation-revisions/:id/files/:fileId',
+    methods: {
+      GET: 'signedQuotation.get',
+      PUT: 'signedQuotation.put',
+      DELETE: 'signedQuotation.remove',
+    },
   },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
