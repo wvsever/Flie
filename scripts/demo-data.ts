@@ -3188,6 +3188,8 @@ async function companyChoices(): Promise<{
     siteDamageEntry: true,
     // Supervisors read the accepted work without prices (ADR 0067); off in a new installation.
     siteQuotedWork: true,
+    // Phones keep the drawings opened to today's sites (ADR 0188); off in a new installation.
+    keepSiteDocuments: true,
     version: 0,
   });
 }

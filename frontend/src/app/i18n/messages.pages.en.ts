@@ -13195,6 +13195,11 @@ export const pagesEn = {
   'siteDocuments.hint':
     'From the office. If you downloaded one earlier, open it here again: only the newest version is listed. You need a signal to open one.',
   'siteDocuments.added': 'added {date}',
+  'siteDocuments.hintKept':
+    'From the office. Only the newest version is listed. A document marked “on this phone” also opens without a signal.',
+  'siteDocuments.offline':
+    'No signal. Your phone read this list on {date} at {time}. The office can have replaced or closed a document since. Those marked “on this phone” open.',
+  'siteDocuments.needsSignal': 'opens with a signal only',
   'siteDocuments.newVersion': 'new version',
   'documents.replaces': 'Replaces an older version',
   'documents.replacesHint':
@@ -13623,6 +13628,15 @@ export const pagesEn = {
   'choices.siteQuotedWork.law':
     'No law asks for this. It saves the supervisor a call to the office about what was sold.',
   'choices.siteQuotedWork.link': 'Open the quotations',
+  'choices.keepSiteDocuments.title': 'Site documents without a signal',
+  'choices.keepSiteDocuments.question':
+    'May phones keep the documents you opened to a site, so they open without a signal?',
+  'choices.keepSiteDocuments.on': 'Yes, those of today’s sites',
+  'choices.keepSiteDocuments.what':
+    'Nothing on the server. The Today page of a supervisor or worker downloads the documents they may open on that day’s sites, at most 25 MB together. The copies on the phone are not encrypted and stay after signing out. Flie removes one when the page next opens with a signal and the document was replaced, closed or is of another day’s site. Until then someone can still see an older drawing; the page then says when it read the list.',
+  'choices.keepSiteDocuments.law':
+    'No law asks for this. It helps in a basement or on a site without coverage. Leave it off when your documents show names or prices that must not stay on a phone.',
+  'choices.keepSiteDocuments.link': 'Open the sites',
   'quotedWork.title': 'What the customer accepted',
   'quotedWork.hint':
     'For the whole project, without prices. Ask the office before you do anything more or different.',

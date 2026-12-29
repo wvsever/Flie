@@ -18386,6 +18386,7 @@ paths:
                 siteAccidentEntry: { type: boolean }
                 siteDamageEntry: { type: boolean }
                 siteQuotedWork: { type: boolean }
+                keepSiteDocuments: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
@@ -20256,7 +20257,15 @@ paths:
           description: By site and title.
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/SiteDocuments' }
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SiteDocuments'
+                  - type: object
+                    required: [keepOnPhone]
+                    properties:
+                      keepOnPhone:
+                        type: boolean
+                        description: The company choice keepSiteDocuments; while false the phone drops what it kept.
         '401': { $ref: '#/components/responses/Problem' }
   /project-documents/{id}/file:
     parameters:
@@ -26488,6 +26497,7 @@ components:
           siteAccidentEntry,
           siteDamageEntry,
           siteQuotedWork,
+          keepSiteDocuments,
           recoveryYearJuly,
           quotationValidDays,
           weatherListActivity,
@@ -26795,6 +26805,9 @@ components:
         siteQuotedWork:
           type: boolean
           description: Whether supervisors see at their own sites the work the customer accepted, without prices (ADR 0067); off by default.
+        keepSiteDocuments:
+          type: boolean
+          description: Whether phones keep the documents opened to today's sites, to open without a signal (ADR 0188); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -27092,6 +27105,7 @@ components:
               siteAccidentEntry,
               siteDamageEntry,
               siteQuotedWork,
+              keepSiteDocuments,
               quotationValidDays,
               recoveryYear,
               weatherList,
@@ -27202,6 +27216,7 @@ components:
             siteAccidentEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteDamageEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteQuotedWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            keepSiteDocuments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }

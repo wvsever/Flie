@@ -26,6 +26,7 @@ import {
   type AttachedFileDeps,
   type OpenedFile,
 } from './attached-files';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { CustomerActor } from './customer-ports';
 import { sharedDocumentIds, type CustomerHandoverDeps } from './handover-shares';
 import type { Actor } from './identity-ports';
@@ -270,13 +271,15 @@ export async function listSiteDocuments(
   return documents === null ? notFound : ok({ documents });
 }
 
-/** Those of every site the reader is assigned to today. */
+/** Those of every site the reader is assigned to today, and whether their phone may keep them. */
 export async function listMySiteDocuments(
-  deps: ProjectDocumentDeps,
+  deps: ProjectDocumentDeps & Pick<CompanyChoicesDeps, 'choices'>,
   actor: Actor | null,
-): Promise<Result<{ readonly documents: readonly SiteDocument[] }>> {
+): Promise<Result<{ readonly documents: readonly SiteDocument[]; readonly keepOnPhone: boolean }>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
-  return ok({ documents: (await siteDocuments(deps, actor, null)) ?? [] });
+  const documents = (await siteDocuments(deps, actor, null)) ?? [];
+  const { keepSiteDocuments } = await currentChoices(deps.choices);
+  return ok({ documents, keepOnPhone: keepSiteDocuments });
 }
 
 /** Judged again for every request, so an ended assignment or a closed document counts at once. */

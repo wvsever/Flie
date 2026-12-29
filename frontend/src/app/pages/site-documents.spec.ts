@@ -1,11 +1,33 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { Session } from '../session/session.service';
 import { I18n } from '../i18n/i18n.service';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { ProjectDocumentList } from './project-documents';
 import { SiteDocuments } from './site-documents';
+
+/** Keeps values as they are: the test's structuredClone does not copy a Blob. */
+class BlobStore extends MemoryDeviceStore {
+  private readonly values = new Map<string, unknown>();
+  override get<T>(key: string): Promise<T | undefined> {
+    return Promise.resolve(this.values.get(key) as T | undefined);
+  }
+  override set(key: string, value: unknown): Promise<void> {
+    this.values.set(key, value);
+    return Promise.resolve();
+  }
+  override delete(key: string): Promise<void> {
+    this.values.delete(key);
+    return Promise.resolve();
+  }
+  override keys(prefix: string): Promise<string[]> {
+    return Promise.resolve([...this.values.keys()].filter((key) => key.startsWith(prefix)));
+  }
+}
 
 // BC40, ADR 0188 amendment: documents the office opens to a site; synthetic data.
 describe('documents opened to a site', () => {
@@ -24,8 +46,13 @@ describe('documents opened to a site', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new BlobStore(true)) },
+      ],
     });
+    TestBed.inject(Session).user.set({ id: 'robin', displayName: 'Robin', role: 'employee' });
     http = TestBed.inject(HttpTestingController);
     await TestBed.inject(I18n).loadPages();
   });
@@ -36,7 +63,7 @@ describe('documents opened to a site', () => {
   it('names the site on the reader’s own day, not on the site’s page', async () => {
     const mine = TestBed.createComponent(SiteDocuments);
     await settle(mine);
-    http.expectOne('/api/v1/me/site-documents').flush({ documents: [onSite] });
+    http.expectOne('/api/v1/me/site-documents').flush({ documents: [onSite], keepOnPhone: false });
     await settle(mine);
     expect(textOf(mine)).toContain(
       'Harbour (demo) · Other document · PDF, 200 kB · added 20 Dec 2026',
@@ -53,12 +80,71 @@ describe('documents opened to a site', () => {
     expect(textOf(site)).not.toContain('Harbour');
   });
 
+  it('opens without a signal while the company chose it, and says when the phone read the list', async () => {
+    const fetched: string[] = [];
+    vi.stubGlobal('fetch', (url: string) => {
+      fetched.push(url);
+      return Promise.resolve(new Response(new Uint8Array(url.endsWith('d2') ? 26 * 1024 ** 2 : 9)));
+    });
+    vi.spyOn(window.URL, 'createObjectURL').mockReturnValue('blob:kept');
+    const open = async (
+      documents: object[] | null,
+      keepOnPhone = true,
+    ): Promise<[string, (string | null)[]]> => {
+      const fixture = TestBed.createComponent(SiteDocuments);
+      await settle(fixture);
+      const request = http.expectOne('/api/v1/me/site-documents');
+      if (documents === null) request.error(new ProgressEvent('error'), { status: 0 });
+      else request.flush({ documents, keepOnPhone });
+      await settle(fixture);
+      const links = (fixture.nativeElement as HTMLElement).querySelectorAll('a');
+      const shown: [string, (string | null)[]] = [
+        textOf(fixture),
+        [...links].map((link) => link.getAttribute('href')),
+      ];
+      fixture.destroy();
+      return shown;
+    };
+    try {
+      const large = { ...onSite, id: 'd2', title: 'Large scan' };
+      const [text, links] = await open([onSite, large]);
+      expect(text).toContain('also opens without a signal');
+      expect(links).toEqual(['blob:kept', '/api/v1/worksites/s1/documents/d2']);
+      expect(fetched).toHaveLength(2);
+
+      // Without a signal the kept one opens; the one too large to keep has no link.
+      const [offline, kept] = await open(null);
+      expect(offline).toContain('No signal. Your phone read this list on');
+      expect(offline).toContain('opens with a signal only');
+      expect(kept).toEqual(['blob:kept']);
+
+      // Replaced by a newer one: the older file leaves the phone.
+      await open([{ ...onSite, id: 'd3' }]);
+      const device = await TestBed.inject(DEVICE_STORE);
+      expect(await device.keys('cache:robin:site-document')).toEqual([
+        'cache:robin:site-documents',
+        'cache:robin:site-document:d3',
+      ]);
+
+      // Switched off: nothing stays, and nothing is fetched.
+      const before = fetched.length;
+      const [off] = await open([{ ...onSite, id: 'd3' }], false);
+      expect(off).toContain('You need a signal to open one.');
+      expect(await device.keys('cache:robin:site-document')).toEqual([]);
+      expect(fetched).toHaveLength(before);
+      expect(await open(null)).toEqual(['', []]);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    }
+  });
+
   it('says when a document is a newer version', async () => {
     const mine = TestBed.createComponent(SiteDocuments);
     await settle(mine);
     http
       .expectOne('/api/v1/me/site-documents')
-      .flush({ documents: [{ ...onSite, newVersion: true }] });
+      .flush({ documents: [{ ...onSite, newVersion: true }], keepOnPhone: false });
     await settle(mine);
     expect(textOf(mine)).toContain('200 kB · new version · added 20 Dec 2026');
   });
@@ -101,7 +187,7 @@ describe('documents opened to a site', () => {
       const fixture = TestBed.createComponent(SiteDocuments);
       await settle(fixture);
       const request = http.expectOne('/api/v1/me/site-documents');
-      if (answer === 'none') request.flush({ documents: [] });
+      if (answer === 'none') request.flush({ documents: [], keepOnPhone: false });
       else request.flush(null, { status: 403, statusText: 'Forbidden' });
       await settle(fixture);
       expect(textOf(fixture).trim()).toBe('');

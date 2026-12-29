@@ -10,7 +10,7 @@ import {
 import { Api, ApiError } from '../api/api';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
-import { SheetFiles } from '../offline/sheet-files';
+import { FileAddresses, SheetFiles } from '../offline/sheet-files';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
 import { ProductSheetLinks } from './product-sheet-links';
@@ -97,7 +97,7 @@ export class MyProductSheets implements OnInit, OnDestroy {
   protected readonly offline = signal(false);
   /** Addresses of the files on this phone, by product. */
   protected readonly files = signal<ReadonlyMap<string, string>>(new Map());
-  private urls: string[] = [];
+  private readonly addresses = new FileAddresses();
   private gone = false;
   private readonly onOnline = (): void => {
     void this.load();
@@ -111,7 +111,7 @@ export class MyProductSheets implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.gone = true;
     window.removeEventListener('online', this.onOnline);
-    this.release();
+    this.addresses.release();
   }
 
   protected quantity(thousandths: number): string {
@@ -143,11 +143,6 @@ export class MyProductSheets implements OnInit, OnDestroy {
     await this.show();
   }
 
-  private release(): void {
-    for (const url of this.urls) URL.revokeObjectURL(url);
-    this.urls = [];
-  }
-
   /** Gives each kept file an address that only this page can open. */
   private async show(): Promise<void> {
     const blobs = new Map<string, Blob>();
@@ -156,15 +151,6 @@ export class MyProductSheets implements OnInit, OnDestroy {
       if (blob !== null) blobs.set(sheet.id, blob);
     }
     if (this.gone) return;
-    this.release();
-    this.files.set(
-      new Map(
-        [...blobs].map(([id, blob]) => {
-          const url = URL.createObjectURL(blob);
-          this.urls.push(url);
-          return [id, url];
-        }),
-      ),
-    );
+    this.files.set(this.addresses.of(blobs));
   }
 }

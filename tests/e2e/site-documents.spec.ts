@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, installedForOffline, setCompanyChoices, signInAs } from './support';
 
 // BC40, ADR 0188 amendment: a drawing the office opens to the site's crew.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
@@ -60,4 +60,50 @@ test('a drawing opened to the crew is on their day and on the site’s page', as
   await expect(mine.getByRole('listitem')).toHaveCount(1);
   await expect(mine).toContainText(`${title} B`);
   await expect(mine).toContainText('new version');
+});
+
+test('a drawing kept on the phone opens without a signal, and says how old the list is', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const title = 'Cellar drawing (demo)';
+  await setCompanyChoices(baseURL, { keepSiteDocuments: true });
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/projects/${PROJECT}/handover`);
+  const documents = page.getByRole('region', {
+    name: 'Product, as-built and maintenance documents',
+  });
+  await documents.getByLabel('What it is').selectOption({ label: 'Other document' });
+  await documents.getByLabel('Name of the document').fill(title);
+  await documents.getByLabel('File', { exact: true }).setInputFiles({
+    name: 'cellar.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7\nInvented cellar\n%%EOF'),
+  });
+  await documents.getByRole('button', { name: 'Add document' }).click();
+  await documents
+    .getByLabel(`Who on the site can open ${title}`)
+    .selectOption({ label: 'The site’s supervisors and crew' });
+  await expect(documents.getByRole('status')).toContainText('Saved.');
+
+  const context = await browser.newContext({ serviceWorkers: 'allow' });
+  const phone = await context.newPage();
+  await signInAs(phone, /Robin/);
+  await installedForOffline(phone);
+  await phone.reload();
+  await phone.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  const mine = phone.getByRole('region', { name: 'Documents for this site' });
+  const row = mine.getByRole('listitem').filter({ hasText: title });
+  await expect(row).toContainText('on this phone', { timeout: 15_000 });
+
+  await context.setOffline(true);
+  await phone.reload();
+  await expect(mine).toContainText('No signal. Your phone read this list on');
+  await mine.scrollIntoViewIfNeeded();
+  await expectNoAxeViolations(phone);
+  const download = phone.waitForEvent('download');
+  await row.getByRole('link', { name: title }).click();
+  expect((await download).suggestedFilename()).toBe(`${title}.pdf`);
+  await context.close();
 });
