@@ -20,6 +20,7 @@ import {
   mealCsv,
   mealRows,
   monthsOf,
+  quarterToCorrect,
   type HoursMethod,
   type MealLists,
   type MealNoteKind,
@@ -168,9 +169,11 @@ const NOTES: Readonly<Record<MealNoteKind, MessageKey>> = {
 export class MealDays implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
-  private readonly current = quarterOf(localToday(inject(CompanyProfile).timeZone()));
+  private readonly today = localToday(inject(CompanyProfile).timeZone());
+  private readonly current = quarterOf(this.today);
   protected readonly notes = NOTES;
-  protected readonly quarter = signal(this.current);
+  /** In the month in which last quarter's number is put right, the page opens on that quarter. */
+  protected readonly quarter = signal(quarterToCorrect(this.today) ?? this.current);
   protected readonly error = signal<string | null>(null);
   protected readonly dailyHours = signal(Number.NaN);
   protected readonly maximumDays = signal(Number.NaN);

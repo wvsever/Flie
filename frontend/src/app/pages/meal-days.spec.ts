@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { localToday } from '../shared/today';
-import { monthsOf } from '../shared/meal-days';
+import { monthsOf, quarterToCorrect } from '../shared/meal-days';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import { quarterOf, shiftQuarter } from './contract-quarters';
@@ -11,7 +11,9 @@ import { MealDays } from './meal-days';
 
 // BC35, ADR 0118 amendment; synthetic data.
 const AN = '11111111-1111-4111-8111-111111111111';
-const current = quarterOf(localToday('Europe/Brussels'));
+const today = localToday('Europe/Brussels');
+/** The quarter the page opens on, whatever day the test runs. */
+const current = quarterToCorrect(today) ?? quarterOf(today);
 
 describe('MealDays', () => {
   let fixture: ComponentFixture<MealDays>;

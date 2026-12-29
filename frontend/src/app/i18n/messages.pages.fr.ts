@@ -5972,6 +5972,20 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.categoryHint':
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.bans.title': 'Quand le transport exceptionnel ne peut pas circuler',
+  'vehiclePapers.bans.permit': 'L’autorisation peut en disposer autrement ; lisez-la donc d’abord.',
+  'vehiclePapers.bans.day':
+    'De 6 h à 21 h : plus de 4,00 m de large, plus de 30,00 m de long, ou plus de 3,50 m de large sur une autoroute de moins de trois bandes dans le sens suivi.',
+  'vehiclePapers.bans.rush':
+    'De 7 h à 9 h et de 16 h à 18 h, en Wallonie seulement les jours ouvrables. Pas pour un véhicule de 60 tonnes, 3,50 m de large et 27 m de long au plus, sauf si l’autorisation impose des manœuvres particulières ou une vitesse réduite.',
+  'vehiclePapers.bans.weekend':
+    'Le week-end, jusqu’au dimanche minuit : dès le samedi 12 h en Flandre et à Bruxelles, dès le samedi 22 h en Wallonie. Certaines grues mobiles sont exemptées.',
+  'vehiclePapers.bans.holidays':
+    'Les jours fériés en Flandre et à Bruxelles, dès 16 h la veille et jusqu’à minuit. Le texte wallon ne cite pas les jours fériés.',
+  'vehiclePapers.bans.weather':
+    'Par mauvais temps. Flandre et Bruxelles : neige ou verglas sur la route, brouillard, ou chute de neige ou pluie avec moins de 200 m de visibilité. Wallonie : une alerte de l’IRM, orange ou rouge pour routes glissantes ou brouillard, rouge pour vent, pluie ou orage.',
+  'vehiclePapers.bans.source':
+    'Arrêté royal du 2 juin 2010, art. 30 (texte au 13 août 2024), pour la Flandre et Bruxelles ; arrêté wallon du 21 mars 2024, art. 35. Flie ne sait pas quel trajet est un transport exceptionnel et ne vérifie rien. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'vehiclePapers.onBoardHint':
     'L’autorisation et ses annexes éventuelles doivent être à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un. En Flandre, ce doit être l’original (arrêté royal du 2 juin 2010, art. 36) ; en Wallonie, le décret du 4 avril 2019 s’applique (art. 8, § 2). Pour Bruxelles, demandez à l’autorité qui a délivré l’autorisation. Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.addFile': 'Ajouter le document lui-même',
@@ -10112,6 +10126,8 @@ export const pagesFr: PageMessages = {
   'mealDays.title': 'Jours pour les chèques-repas',
   'mealDays.intro':
     'Combien de jours chaque travailleur a réellement prestés dans un trimestre, d’après les semaines approuvées : un chèque par jour.',
+  'mealDays.reminder':
+    'Si votre entreprise donne des chèques-repas, rectifiez le nombre du trimestre passé au plus tard le {date} : voir Jours pour les chèques-repas.',
   'mealDays.quarter': 'Trimestre',
   'mealDays.previous': 'Trimestre précédent',
   'mealDays.next': 'Trimestre suivant',

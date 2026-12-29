@@ -5,6 +5,7 @@
  * the month after the quarter; or by hours, only where a collective agreement or the work rules
  * say so. Pure functions; no amount, and nothing is stored. An AI reading; no lawyer checked it.
  */
+import { quarterOf, shiftQuarter } from '../pages/contract-quarters';
 import type { StudentList } from '../pages/team-learners';
 import { pc124FitOn, type WorkerCategories } from './joint-committee';
 import { employerOn, type TeamPerson } from './team-work';
@@ -63,6 +64,11 @@ export function correctionDay(quarter: string): string {
   const year = Number(quarter.slice(0, 4));
   // Day 0 of the month after next is the last day of the month after the quarter.
   return new Date(Date.UTC(year, Number(quarter.slice(6)) * 3 + 1, 0)).toISOString().slice(0, 10);
+}
+
+/** In the first month of a quarter: the quarter before, whose number must be right by month end. */
+export function quarterToCorrect(today: string): string | null {
+  return Number(today.slice(5, 7)) % 3 === 1 ? shiftQuarter(quarterOf(today), -1) : null;
 }
 
 function onList(list: StudentList | null, workerId: string, date: string): boolean {

@@ -5815,6 +5815,20 @@ export const pagesEn = {
   'vehiclePapers.categoryHint':
     'As the authorisation states it. Flie works out no validity from the category: type the end date printed on the authorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.bans.title': 'When exceptional transport may not drive',
+  'vehiclePapers.bans.permit': 'The authorisation can say otherwise, so read it first.',
+  'vehiclePapers.bans.day':
+    'From 6:00 to 21:00: wider than 4.00 m, longer than 30.00 m, or wider than 3.50 m on a motorway with fewer than three lanes in its direction.',
+  'vehiclePapers.bans.rush':
+    'From 7:00 to 9:00 and from 16:00 to 18:00, in Wallonia only on working days. Not for a vehicle of at most 60 tonnes, 3.50 m wide and 27 m long, unless its authorisation orders special manoeuvres or a lower speed.',
+  'vehiclePapers.bans.weekend':
+    'At the weekend, until Sunday midnight: from Saturday 12:00 in Flanders and Brussels, from Saturday 22:00 in Wallonia. Some mobile cranes are exempt.',
+  'vehiclePapers.bans.holidays':
+    'On public holidays in Flanders and Brussels, from 16:00 the day before until midnight. The Walloon text names no public holidays.',
+  'vehiclePapers.bans.weather':
+    'In bad weather. Flanders and Brussels: snow or ice on the road, fog, or snowfall or rain with less than 200 m of sight. Wallonia: a KMI warning, orange or red for slippery roads or fog, red for wind, rain or thunderstorms.',
+  'vehiclePapers.bans.source':
+    'Royal decree of 2 June 2010, art. 30 (text to 13 August 2024), for Flanders and Brussels; Walloon decree of 21 March 2024, art. 35. Flie does not know which trip is an exceptional transport and checks nothing. An AI read the texts; no lawyer checked them.',
   'vehiclePapers.onBoardHint':
     'The authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one. In Flanders it must be the original (royal decree of 2 June 2010, art. 36); in Wallonia the decree of 4 April 2019 applies (art. 8, § 2). For Brussels, ask the authority that gave the authorisation. Flie does not check this. Not checked by a specialist.',
   'vehiclePapers.addFile': 'Add the paper itself',
@@ -9843,6 +9857,8 @@ export const pagesEn = {
   'mealDays.title': 'Days for meal vouchers',
   'mealDays.intro':
     'How many days each worker really worked in a quarter, from the approved weeks: one voucher per day.',
+  'mealDays.reminder':
+    'If your company gives meal vouchers, put last quarter’s number right by {date}: see Days for meal vouchers.',
   'mealDays.quarter': 'Quarter',
   'mealDays.previous': 'Previous quarter',
   'mealDays.next': 'Next quarter',

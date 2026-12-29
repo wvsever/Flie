@@ -6,6 +6,7 @@ import {
   mealCsv,
   mealRows,
   monthsOf,
+  quarterToCorrect,
   type MealLists,
   type WorkedDays,
 } from './meal-days';
@@ -71,6 +72,15 @@ describe('days for meal vouchers', () => {
       '2026-10-31',
       '2027-01-31',
       '2027-04-30',
+    ]);
+  });
+
+  it('names the quarter to put right only in the month after it', () => {
+    expect(['2027-01-31', '2027-02-01', '2026-12-29', '2026-10-01'].map(quarterToCorrect)).toEqual([
+      '2026-Q4',
+      null,
+      null,
+      '2026-Q3',
     ]);
   });
 

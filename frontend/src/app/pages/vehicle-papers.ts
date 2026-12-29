@@ -26,6 +26,15 @@ import {
 } from './vehicle-paper-rules';
 
 /** Refusals the server explains; its check is the one that counts. */
+/** Royal decree of 2 June 2010, art. 30; Walloon decree of 21 March 2024, art. 35. Help text only. */
+const TRANSPORT_BANS: readonly MessageKey[] = [
+  'vehiclePapers.bans.day',
+  'vehiclePapers.bans.rush',
+  'vehiclePapers.bans.weekend',
+  'vehiclePapers.bans.holidays',
+  'vehiclePapers.bans.weather',
+];
+
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'vehicle-archived': 'vehiclePapers.archived',
   'too-many-papers': 'vehiclePapers.tooMany',
@@ -211,6 +220,16 @@ export function paperName(i18n: I18n, paper: Pick<VehiclePaper, 'kind' | 'catego
           @if (kind() === 'exceptional-transport') {
             <p class="muted small">{{ i18n.t('vehiclePapers.categoryHint') }}</p>
             <p class="muted small" data-on-board>{{ i18n.t('vehiclePapers.onBoardHint') }}</p>
+            <details class="small" data-bans>
+              <summary>{{ i18n.t('vehiclePapers.bans.title') }}</summary>
+              <p>{{ i18n.t('vehiclePapers.bans.permit') }}</p>
+              <ul>
+                @for (ban of bans; track ban) {
+                  <li>{{ i18n.t(ban) }}</li>
+                }
+              </ul>
+              <p class="muted">{{ i18n.t('vehiclePapers.bans.source') }}</p>
+            </details>
           }
           <p class="small" data-regional-pages>
             {{ i18n.t('vehiclePapers.regionalPages') }}
@@ -262,6 +281,7 @@ export class VehiclePapers {
   readonly saved = output();
   protected readonly kinds = VEHICLE_PAPER_KINDS;
   protected readonly categories = TRANSPORT_CATEGORIES;
+  protected readonly bans = TRANSPORT_BANS;
   protected readonly regionalPages = REGIONAL_PAGES;
   protected readonly regionKey = (region: 'flanders' | 'brussels' | 'wallonia'): MessageKey =>
     `region.${region}`;

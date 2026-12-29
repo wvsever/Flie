@@ -70,6 +70,7 @@ Accepted by the agent under the owner's wish of 24 December 2026 that Flie cover
 - **Only the company's own workers.** Days for an agency or another employer are left out; days without any recorded engagement are named, not lost.
 - **Notes, not exclusions.** The agreement leaves out students and flexi-jobbers (art. 1) and is about manual workers under PC 124. The page says on how many days one of those applies, or that Flie doesn't know, and still shows the count: a company may give vouchers under rules of its own.
 - **Counting by hours** is allowed only where a collective agreement or, in some companies, the work rules lay it down. The office types the normal hours a day and the quarter's maximum from there; Flie keeps neither.
+- **In the first month of a quarter** Payroll shows a line with the last day to put last quarter's number right, for a company that gives vouchers, and the page opens on that quarter. It stays that whole month, because Flie does not know whether it was done.
 - **A CSV file** for the payroll office, built on the device.
 
 Not built: amounts and the worker's share, the monthly credit on expected days, meals the company pays or provides, and a check against the vouchers really ordered. An AI read the texts; no lawyer checked them. Evidence: [EV-4eddec0a-e462-41c2-98f0-9323e61120ef](../evidence/ev-4eddec0a-e462-41c2-98f0-9323e61120ef.md).

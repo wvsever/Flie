@@ -240,6 +240,10 @@ describe('Vehicles', () => {
     const onBoard = root.querySelector('[data-on-board]')?.textContent;
     expect(onBoard).toContain('royal decree of 2 June 2010, art. 36');
     expect(onBoard).toContain('decree of 4 April 2019 applies (art. 8, § 2)');
+    // When it may not drive, per region, as help text only (ADR 0049 amendment of 29 December 2026).
+    const bans = root.querySelectorAll('[data-bans] li');
+    expect(bans).toHaveLength(5);
+    expect(bans[2]?.textContent).toContain('Saturday 12:00 in Flanders and Brussels');
     expect(pages()).toHaveLength(3);
     expect(pages().some((url) => inspection.includes(url))).toBe(false);
     type('#paper-until-v1', '2027-04-05');
