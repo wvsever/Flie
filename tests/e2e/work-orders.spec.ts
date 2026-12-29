@@ -344,3 +344,47 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await expectNoAxeViolations(supervisor);
   await supervisorContext.close();
 });
+
+test('the worker’s button stays under the finger when the server confirms the action before it', async ({
+  browser,
+}) => {
+  const title = `Hang the door ${String(Date.now())} (demo)`;
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR}`);
+  const orders = admin.getByRole('region', { name: 'Work orders' });
+  await orders.getByLabel('Title').fill(title);
+  await orders.getByRole('button', { name: 'Create' }).click();
+  const row = orders.getByRole('listitem').filter({ hasText: title });
+  await row.getByLabel('Assign to').selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign' }).click();
+  await expect(row).toContainText('For Robin Worker (demo)');
+  await adminContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  let answer: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => (answer = resolve));
+  await workerContext.route('**/api/v1/work-orders/*/actions', async (route) => {
+    await held;
+    await route.continue();
+  });
+  const mine = worker
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await mine.getByRole('button', { name: 'Start' }).click();
+  await expect(mine).toContainText('Waiting to be sent');
+  // Pressed before the answer, released after it.
+  await mine.getByRole('button', { name: 'Mark complete' }).hover();
+  await worker.mouse.down();
+  const reloaded = worker.waitForResponse('**/api/v1/me/work-orders');
+  answer();
+  await reloaded;
+  await expect(mine).not.toContainText('Waiting to be sent');
+  await worker.mouse.up();
+  await expect(mine.getByLabel('Note for the supervisor (optional)')).toBeVisible();
+  await workerContext.close();
+});

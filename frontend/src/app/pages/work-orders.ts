@@ -5,6 +5,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
   untracked,
@@ -222,6 +223,9 @@ const MY_STYLES = `
   .wo-tile > p {
     margin: 0;
   }
+  .wo-waiting {
+    min-height: 1lh;
+  }
 `;
 
 /** Title, state, site, date, description and note of one order. */
@@ -343,9 +347,6 @@ export class WorkOrderNote {
           @for (order of view(); track order.id) {
             <li class="row wo-row wo-tile" [attr.data-state]="order.state">
               <flie-work-order-summary [order]="order" [today]="today()" />
-              @if (waiting().has(order.id)) {
-                <p class="small muted wo-note" role="status">{{ i18n.t('workOrders.waiting') }}</p>
-              }
               @for (refused of refusedFor(order.id); track refused.id) {
                 <div class="notice notice-error wo-note" role="alert">
                   <p>
@@ -434,6 +435,13 @@ export class WorkOrderNote {
                   </button>
                 </div>
               }
+              @if (waitingLine().has(order.id)) {
+                <!-- Below the buttons, and it keeps its height once shown: the buttons then stay
+                     where they are, also at the end of the page, when the server has answered. -->
+                <p class="small muted wo-note wo-waiting" role="status">
+                  {{ waiting().has(order.id) ? i18n.t('workOrders.waiting') : '' }}
+                </p>
+              }
             </li>
           }
         </ul>
@@ -480,6 +488,11 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
           .map((action) => workOrderIdOf(action)),
       ),
   );
+  /** Orders that waited since this list opened: their line stays, empty once the action is sent. */
+  protected readonly waitingLine = linkedSignal<Set<string | null>, Set<string | null>>({
+    source: this.waiting,
+    computation: (waiting, before) => new Set([...(before?.value ?? []), ...waiting]),
+  });
 
   constructor() {
     super();

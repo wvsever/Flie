@@ -110,12 +110,22 @@ describe('MyWorkOrders', () => {
     expect(root.textContent).toContain('Assigned');
     button(root, 'Start').click();
     await settle(fixture);
+    // Neither above the button nor gone once this is sent: the button would move, and a browser
+    // makes no click of a press that ends beside the button.
+    const waiting = root.querySelector('.wo-waiting');
+    if (waiting === null) throw new Error('no waiting line');
+    expect(waiting.textContent).toContain('Waiting to be sent');
+    expect(button(root, 'Mark complete').compareDocumentPosition(waiting)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
     const request = http.expectOne({ method: 'POST', url: '/api/v1/work-orders/o1/actions' });
     expect(request.request.body).toMatchObject({ action: 'start', version: 2 });
     expect((request.request.body as { mutationId: string }).mutationId).toMatch(/^[0-9a-f-]{36}$/);
     request.flush({ workOrder: order({ state: 'in-progress', version: 3 }), replayed: false });
     await settle(fixture);
     expect(root.textContent).toContain('In progress');
+    expect(waiting.isConnected).toBe(true);
+    expect(waiting.textContent.trim()).toBe('');
     expect(() => button(root, 'Mark complete')).not.toThrow();
   });
 
