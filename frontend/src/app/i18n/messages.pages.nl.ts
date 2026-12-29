@@ -4267,6 +4267,15 @@ export const pagesNl: PageMessages = {
   'emissions.crane': 'Mobiele kraan',
   'emissions.craneHint':
     'Alleen een voertuig van categorie N3 dat niet is uitgerust om goederen te vervoeren en een kraan heeft met een hefmoment van minstens 400 kNm. Een vrachtwagen met een laadkraan is er geen.',
+  'emissions.code': 'Code naast het euronummer',
+  'emissions.codeHint':
+    'Als je het certificaat van overeenstemming hebt: in vak 47 staat naast het euronummer een code, zoals AP voor een bestelwagen of D voor een zware vrachtwagen. Met dezelfde code eindigt het derde deel van het typegoedkeuringsnummer. Typ ze en Flie kiest de euronorm. De code wordt niet bewaard.',
+  'emissions.codeFound':
+    'Deze code betekent {euro}. Die staat nu gekozen in de lijst; bewaar om ze te houden.',
+  'emissions.codeUnknown':
+    'Flie kent geen euronorm voor deze code. Codes van Euro 5 en ouder staan niet in de tabellen. Kies voor een zware vrachtwagen eerst de categorie, en bij N2 de massa. Kies anders de norm zelf.',
+  'emissions.euro6e':
+    'De zoneregels die Flie gelezen heeft, noemen Euro 6e niet. De Planning-pagina telt die als minstens Euro 6d. Kijk bij twijfel op de pagina van de zone zelf.',
   'emissions.lettersHint':
     'Op het certificaat van overeenstemming, vak 47, staat bij Euro VI van een vrachtwagen een letter. Kies Euro VI-D of VI-E als er D of E staat, en Euro 6 voor A, B of C.',
   'emissions.parkingDisc':

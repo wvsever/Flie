@@ -4310,6 +4310,15 @@ export const pagesFr: PageMessages = {
   'emissions.crane': 'Grue mobile',
   'emissions.craneHint':
     'Uniquement un véhicule de catégorie N3 non équipé pour le transport de marchandises et muni d’une grue d’un moment de levage d’au moins 400 kNm. Un camion avec une grue de chargement n’en est pas une.',
+  'emissions.code': 'Code à côté du numéro Euro',
+  'emissions.codeHint':
+    'Si vous avez le certificat de conformité : la rubrique 47 indique un code à côté du numéro Euro, par exemple AP pour une camionnette ou D pour un camion lourd. Le même code termine la troisième partie du numéro de réception par type. Tapez-le et Flie choisit la norme Euro. Le code n’est pas conservé.',
+  'emissions.codeFound':
+    'Ce code signifie {euro}. Cette norme est maintenant choisie dans la liste ; enregistrez pour la garder.',
+  'emissions.codeUnknown':
+    'Flie ne connaît pas de norme Euro pour ce code. Les codes d’Euro 5 et plus anciens ne sont pas dans ses tableaux. Pour un camion lourd, choisissez d’abord sa catégorie, et pour N2 sa masse. Sinon, choisissez la norme vous-même.',
+  'emissions.euro6e':
+    'Les règles de zone que Flie a lues ne mentionnent pas Euro 6e. La page Planning la compte comme au moins Euro 6d. En cas de doute, consultez la page de la zone elle-même.',
   'emissions.lettersHint':
     'Sur le certificat de conformité, rubrique 47, l’Euro VI d’un camion porte une lettre. Choisissez Euro VI-D ou VI-E si elle est D ou E, et Euro 6 pour A, B ou C.',
   'emissions.parkingDisc':
