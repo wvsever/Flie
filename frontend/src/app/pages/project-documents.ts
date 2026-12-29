@@ -79,10 +79,29 @@ import {
                   }
                 </select>
               </label>
+              @if (siteOptions(one); as options) {
+                <label class="row-meta">
+                  {{ i18n.t('documents.forSite') }}
+                  <select
+                    [attr.aria-label]="i18n.t('documents.forSiteOf', { name: one.title })"
+                    [disabled]="run.busy()"
+                    (change)="forSite(one, $any($event.target).value)"
+                  >
+                    @for (option of options; track option.value) {
+                      <option
+                        [value]="option.value"
+                        [selected]="option.value === (one.onlyWorksiteId ?? '')"
+                      >
+                        {{ option.label }}
+                      </option>
+                    }
+                  </select>
+                </label>
+              }
             }
             @if (parts() === null && one.replaced !== true && one.siteAccess === 'crew') {
               <div class="row-actions">
-                @for (site of activeSites(); track site.id) {
+                @for (site of crewSites(one); track site.id) {
                   <a
                     class="btn btn-secondary"
                     [routerLink]="['/sites', site.id]"
@@ -206,9 +225,6 @@ export class ProjectDocumentList {
   protected readonly shown = computed(() =>
     this.stored().documents.filter(({ kind }) => this.parts() === null || kind === 'product'),
   );
-  protected readonly activeSites = computed(() =>
-    this.sites().filter(({ state }) => state === 'active'),
-  );
   protected readonly kindOptions = computed((): FieldOption[] =>
     DOCUMENT_KINDS.map((kind) => ({ value: kind, label: this.i18n.t(`documents.kind.${kind}`) })),
   );
@@ -240,6 +256,41 @@ export class ProjectDocumentList {
     if (older === undefined) return;
     this.kind.set(older.kind);
     if (this.title().trim() === '') this.title.set(older.title);
+  }
+
+  /** The active sites whose crew may open it. */
+  protected crewSites(one: ProjectDocument): Worksite[] {
+    const only = one.onlyWorksiteId ?? null;
+    return this.sites().filter(
+      ({ id, state }) => state === 'active' && (only === null || id === only),
+    );
+  }
+
+  /** Every site or one of them; null with a single site, where there is nothing to choose. */
+  protected siteOptions(one: ProjectDocument): FieldOption[] | null {
+    const only = one.onlyWorksiteId ?? null;
+    const sites = this.sites().filter(({ id, state }) => state === 'active' || id === only);
+    if (only === null && sites.length < 2) return null;
+    return [
+      { value: '', label: this.i18n.t('documents.everySite') },
+      ...sites.map(({ id, label }) => ({ value: id, label })),
+      // Its site was deleted or left the project: nobody on the other sites sees it.
+      ...(only === null || sites.some(({ id }) => id === only)
+        ? []
+        : [{ value: only, label: this.i18n.t('documents.siteGone') }]),
+    ];
+  }
+
+  /** Keeps a document to one site, or gives it to every site again; who may open it stays. */
+  protected async forSite(one: ProjectDocument, value: string): Promise<void> {
+    await this.run.do(
+      () =>
+        this.api.send('PUT', `/project-documents/${one.id}/site-access`, {
+          siteAccess: one.siteAccess ?? null,
+          onlyWorksiteId: value === '' ? null : value,
+        }),
+      'documents.siteSaved',
+    );
   }
 
   /** Opens a document to the project's sites, or closes it there (BC40). */

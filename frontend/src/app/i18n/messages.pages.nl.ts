@@ -13449,6 +13449,11 @@ export const pagesNl: PageMessages = {
   'documents.access.supervisors': 'De werfleiders van de werf',
   'documents.access.crew': 'De werfleiders en de ploeg van de werf',
   'documents.accessSaved': 'Bewaard. Wie op de werf is, ziet het zodra de pagina opnieuw opent.',
+  'documents.forSite': 'Voor welke werf',
+  'documents.forSiteOf': 'Voor welke werf {name} is',
+  'documents.everySite': 'Alle werven van dit project',
+  'documents.siteGone': 'Een werf die niet meer bij dit project hoort',
+  'documents.siteSaved': 'Bewaard.',
   'documents.tellCrew': 'Laat het de ploeg van {site} weten',
   'documents.tellCrewOf': 'Laat de ploeg van {site} weten dat {name} er is',
   'documents.crewNew':

@@ -41,6 +41,8 @@ export interface ProjectDocument extends DocumentFields {
   readonly addedAt: string;
   /** Who on the project's sites may open it; null: nobody there. */
   readonly siteAccess: SiteAccess | null;
+  /** The one site it is for; null: every site of the project. */
+  readonly onlyWorksiteId: string | null;
   /** Whether a newer stored document replaces it: then only the office still sees it. */
   readonly replaced: boolean;
 }
@@ -66,6 +68,7 @@ const view = (file: AttachedFile, replaced: ReadonlySet<string> = new Set()): Pr
           sizeBytes: file.content.sizeBytes,
           addedAt: file.createdAt,
           siteAccess: file.siteAccess ?? null,
+          onlyWorksiteId: file.onlyWorksiteId ?? null,
           replaced: replaced.has(file.id),
         },
       ];
@@ -95,7 +98,7 @@ export async function listProjectDocuments(
 /**
  * Announces a document: what it is and its title, before its bytes come in a request of their own.
  * It is listed once those arrived; one that never got them goes after a day. One that replaces an
- * older document is open to the same people on the site as that one was.
+ * older document is for the same site and open to the same people there as that one was.
  */
 export async function announceDocument(
   deps: ProjectDocumentDeps,
@@ -136,6 +139,7 @@ export async function announceDocument(
       id,
       document: { kind, title, part, replacesId },
       siteAccess: older?.siteAccess ?? null,
+      onlyWorksiteId: older?.onlyWorksiteId ?? null,
       objectKey: newAttachedKey(deps.random),
       content: null,
       createdAt: new Date(deps.clock.now()).toISOString(),
@@ -150,12 +154,18 @@ async function documentFor(
   deps: ProjectDocumentDeps,
   actor: Actor | null,
   id: string,
-): Promise<Result<{ actorId: string; owner: { kind: 'project'; id: string } }>> {
+): Promise<
+  Result<{ actorId: string; owner: { kind: 'project'; id: string }; onlyWorksiteId: string | null }>
+> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const file = UUID.test(id) ? await deps.attached.get(id) : null;
   return file?.owner?.kind === 'project'
-    ? ok({ actorId: allowed.value.userId, owner: { kind: 'project', id: file.owner.id } })
+    ? ok({
+        actorId: allowed.value.userId,
+        owner: { kind: 'project', id: file.owner.id },
+        onlyWorksiteId: file.onlyWorksiteId ?? null,
+      })
     : notFound;
 }
 
@@ -197,22 +207,32 @@ export async function removeDocument(
   return found.ok ? removeAttached(deps, found.value.owner, id, found.value.actorId) : found;
 }
 
-/** Opens a document to the project's sites, or closes it there; the same again is fine. */
+/**
+ * Opens a document to the project's sites or to one of them, or closes it there; the same again is
+ * fine. The site is only checked when it changes, so a document can be closed after its site left.
+ */
 export async function setDocumentAccess(
   deps: ProjectDocumentDeps,
   actor: Actor | null,
   id: string,
   raw: unknown,
-): Promise<Result<{ readonly siteAccess: SiteAccess | null }>> {
+): Promise<Result<Pick<ProjectDocument, 'siteAccess' | 'onlyWorksiteId'>>> {
   const found = await documentFor(deps, actor, id);
   if (!found.ok) return found;
   const read = readSiteAccess(asBody(raw));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
   const { siteAccess } = read.fields;
-  const { owner, actorId } = found.value;
+  const { owner, actorId, onlyWorksiteId: current } = found.value;
+  const { onlyWorksiteId = current } = read.fields;
+  if (
+    onlyWorksiteId !== null &&
+    onlyWorksiteId !== current &&
+    (await deps.store.getWorksite(onlyWorksiteId))?.projectId !== owner.id
+  )
+    return fail({ kind: 'invalid', field: 'onlyWorksiteId', reason: 'unknown' });
   const at = new Date(deps.clock.now()).toISOString();
-  await deps.attached.setSiteAccess(id, owner.id, siteAccess, actorId, at);
-  return ok({ siteAccess });
+  await deps.attached.setSiteAccess(id, owner.id, siteAccess, onlyWorksiteId, actorId, at);
+  return ok({ siteAccess, onlyWorksiteId });
 }
 
 /** What a site shows of a document: never the energy part, nor who else may open it. */

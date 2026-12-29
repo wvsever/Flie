@@ -20391,7 +20391,9 @@ paths:
     put:
       operationId: setProjectDocumentSiteAccess
       summary: Say who on the project's sites may open a document (administrators, BC40, ADR 0188).
-      description: Null closes it to the sites again. The same answer again changes nothing.
+      description: >-
+        Null closes it to the sites again. The same answer again changes nothing. Without
+        onlyWorksiteId the site it is for stays as it was.
       requestBody:
         required: true
         content:
@@ -20401,6 +20403,10 @@ paths:
               required: [siteAccess]
               properties:
                 siteAccess: { $ref: '#/components/schemas/SiteAccess' }
+                onlyWorksiteId:
+                  type: [string, 'null']
+                  format: uuid
+                  description: The one site of the project it is for; null for every site.
       responses:
         '200': { description: Saved. }
         '401': { $ref: '#/components/responses/Problem' }
@@ -27684,7 +27690,17 @@ components:
       type: object
       description: A document of a project (BC40, BC62, ADR 0188).
       required:
-        [id, kind, title, part, contentType, sizeBytes, addedAt, siteAccess, replacesId, replaced]
+        - id
+        - kind
+        - title
+        - part
+        - contentType
+        - sizeBytes
+        - addedAt
+        - siteAccess
+        - onlyWorksiteId
+        - replacesId
+        - replaced
       properties:
         id: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/DocumentKind' }
@@ -27694,6 +27710,10 @@ components:
         sizeBytes: { type: integer, minimum: 1, maximum: 5242880 }
         addedAt: { type: string, format: date-time }
         siteAccess: { $ref: '#/components/schemas/SiteAccess' }
+        onlyWorksiteId:
+          type: [string, 'null']
+          format: uuid
+          description: The one site of the project it is for; null for every site.
         replacesId: { type: [string, 'null'], format: uuid }
         replaced: { type: boolean, description: Whether a newer stored document replaces it. }
     HandoverLine:

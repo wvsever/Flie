@@ -38,6 +38,8 @@ export interface AttachedFile<O extends OwnerRef = FileOwner> {
   readonly document: DocumentFields | null;
   /** Who on the project's sites may open a document; absent or null: nobody there. */
   readonly siteAccess?: SiteAccess | null;
+  /** The one site of the project a document is for; absent or null: every site. */
+  readonly onlyWorksiteId?: string | null;
   readonly objectKey: string;
   /** Null while a document is only announced. */
   readonly content: FileContent | null;
@@ -68,14 +70,15 @@ export interface AttachedFileStore extends FileStore {
   eventPhotos(projectId: string): Promise<{ readonly id: string; readonly eventId: string }[]>;
   /**
    * Stored documents opened to the sites of their project, for these sites, by title; without
-   * those that a newer stored document replaces.
+   * those that a newer stored document replaces or that are for another site.
    */
   forSites(worksiteIds: readonly string[]): Promise<SiteFile[]>;
-  /** With its audit event; false when the file is gone or already has this access. */
+  /** With its audit event; false when the file is gone or already has this access and site. */
   setSiteAccess(
     id: string,
     projectId: string,
     access: SiteAccess | null,
+    onlyWorksiteId: string | null,
     actorId: string,
     at: string,
   ): Promise<boolean>;
