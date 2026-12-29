@@ -17142,6 +17142,76 @@ paths:
                     type: array
                     items: { $ref: '#/components/schemas/SiteReportLine' }
         '403': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/supplement-hours:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteSupplementForm
+      summary: Which hours with a supplement a supervisor may record here, and the crew of a day (supervisors, ADR 0118).
+      description: >-
+        For the supervisors of the site today; another site is 404. specialWork and shiftHours say what the company
+        records and lets supervisors enter; the crew is who was planned at the site that day without the reader, and
+        is empty while both are false. No recorded hour is returned.
+      parameters:
+        - name: day
+          in: query
+          required: false
+          description: Today or one of the six days before; today when left out.
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The form.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, today, specialWork, shiftHours, crew]
+                properties:
+                  siteLabel: { type: string }
+                  today: { type: string, format: date }
+                  specialWork: { type: boolean }
+                  shiftHours: { type: boolean }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSiteSupplementHours
+      summary: Record a crew member's time on work with a supplement from the site (supervisors, ADR 0118).
+      description: >-
+        The supervisor supervised the site that day, today or up to six days back, and the worker was planned there;
+        never for oneself. The answer repeats nothing. The same id and fields again answer 200. 409 switched-off,
+        site-archived, kind-taken, mutation-reused. 422 not-supervised, diary-window, not-on-site or own-hours.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SupplementHours' }
+      responses:
+        '200': { description: Recorded before. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recorded, replayed]
+                properties:
+                  recorded: { type: boolean, const: true }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/site-reports:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -17749,7 +17819,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [month, specialWork, shiftHours, hours, approved]
+                required: [month, specialWork, shiftHours, hours, approved, fromSite]
                 properties:
                   month: { type: string }
                   specialWork: { type: boolean }
@@ -17769,6 +17839,15 @@ paths:
                         workerId: { type: string, format: uuid }
                         date: { type: string, format: date }
                         minutes: { type: integer, minimum: 0 }
+                  fromSite:
+                    type: array
+                    description: Which of the hours a supervisor recorded from the site, and who.
+                    items:
+                      type: object
+                      required: [id, by]
+                      properties:
+                        id: { type: string, format: uuid }
+                        by: { type: string }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -18387,6 +18466,7 @@ paths:
                 siteDamageEntry: { type: boolean }
                 siteQuotedWork: { type: boolean }
                 keepSiteDocuments: { type: boolean }
+                siteSupplementEntry: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
@@ -26498,6 +26578,7 @@ components:
           siteDamageEntry,
           siteQuotedWork,
           keepSiteDocuments,
+          siteSupplementEntry,
           recoveryYearJuly,
           quotationValidDays,
           weatherListActivity,
@@ -26808,6 +26889,9 @@ components:
         keepSiteDocuments:
           type: boolean
           description: Whether phones keep the documents opened to today's sites, to open without a signal (ADR 0188); off by default.
+        siteSupplementEntry:
+          type: boolean
+          description: Whether supervisors record hours with a sector supplement for the crew at their own sites (BC35, ADR 0118); off by default, and needs paySpecialWork or payShiftHours.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -27106,6 +27190,7 @@ components:
               siteDamageEntry,
               siteQuotedWork,
               keepSiteDocuments,
+              siteSupplementEntry,
               quotationValidDays,
               recoveryYear,
               weatherList,
@@ -27217,6 +27302,7 @@ components:
             siteDamageEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteQuotedWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
             keepSiteDocuments: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            siteSupplementEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }

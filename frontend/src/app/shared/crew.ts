@@ -8,26 +8,31 @@ import {
   signal,
 } from '@angular/core';
 import { ApiError } from '../api/api';
-import type { Worker } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+
+/** Somebody an entry is recorded for. */
+export interface CrewMember {
+  readonly id: string;
+  readonly displayName: string;
+}
 
 /** What became of one entry recorded for several people, one request each. */
 export interface CrewResult {
-  readonly added: readonly Worker[];
+  readonly added: readonly CrewMember[];
   /** Who already had such an entry that day; nothing changed for them. */
-  readonly taken: readonly Worker[];
+  readonly taken: readonly CrewMember[];
   /** What stopped it; those after it were not tried. */
   readonly error: unknown;
 }
 
 /** Sends one person at a time, so each keeps an own record and audit event (BC35). */
 export async function recordForEach(
-  crew: readonly Worker[],
+  crew: readonly CrewMember[],
   takenReason: string,
-  send: (worker: Worker) => Promise<unknown>,
+  send: (worker: CrewMember) => Promise<unknown>,
 ): Promise<CrewResult> {
-  const added: Worker[] = [];
-  const taken: Worker[] = [];
+  const added: CrewMember[] = [];
+  const taken: CrewMember[] = [];
   for (const worker of crew) {
     try {
       await send(worker);
@@ -48,7 +53,7 @@ export function crewNotice(
   value: string,
   errorText: (error: unknown) => string,
 ): { text: string; error: boolean } {
-  const names = (workers: readonly Worker[]): string =>
+  const names = (workers: readonly CrewMember[]): string =>
     new Intl.ListFormat(i18n.locale(), { type: 'conjunction' }).format(
       workers.map((worker) => worker.displayName),
     );
@@ -109,7 +114,7 @@ export function crewNotice(
 })
 export class CrewPicker {
   protected readonly i18n = inject(I18n);
-  readonly workers = input.required<readonly Worker[]>();
+  readonly workers = input.required<readonly CrewMember[]>();
   /** The person chosen above, who is not offered again; empty while nobody is. */
   readonly first = input.required<string>();
   readonly hint = input.required<string>();

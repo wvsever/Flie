@@ -3190,6 +3190,8 @@ async function companyChoices(): Promise<{
     siteQuotedWork: true,
     // Phones keep the drawings opened to today's sites (ADR 0188); off in a new installation.
     keepSiteDocuments: true,
+    // Supervisors record hours with a supplement for their crew (ADR 0118); off in a new installation.
+    siteSupplementEntry: true,
     version: 0,
   });
 }

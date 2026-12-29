@@ -12,17 +12,12 @@ import type { Worker } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { hoursLabel } from '../shared/absences';
 import { crewNotice, CrewPicker, recordForEach } from '../shared/crew';
 import { holdFocus } from '../shared/focus';
 import {
   approvedNote,
   combineNotes,
-  parseTime,
-  supplementArticle,
   supplementCsv,
-  supplementOf,
-  supplementPercent,
   type ApprovedDay,
   type ApprovedNote,
   type CombineNote,
@@ -30,7 +25,7 @@ import {
 } from '../shared/pay-records';
 import { localToday } from '../shared/today';
 import { AgreementLinks } from './agreement-links';
-import { SUPPLEMENTS, type SupplementGroup } from './sector-allowances-data';
+import { describeWork, NO_WORK, SupplementWork, type Work } from './supplement-work';
 
 interface Month {
   readonly month: string;
@@ -39,6 +34,8 @@ interface Month {
   readonly hours: readonly SupplementHours[];
   /** Absent in an answer from before it. */
   readonly approved?: readonly ApprovedDay[];
+  /** The hours a supervisor recorded from the site, and who; absent in an earlier answer. */
+  readonly fromSite?: readonly { readonly id: string; readonly by: string }[];
 }
 
 interface DayRow {
@@ -52,14 +49,6 @@ interface WorkerRow {
   readonly name: string;
   readonly days: readonly DayRow[];
 }
-
-const GROUP_TITLES: Readonly<Record<SupplementGroup, MessageKey>> = {
-  hours: 'allowances.hours',
-  danger: 'allowances.danger',
-  unhealthy: 'allowances.unhealthy',
-  heavy: 'allowances.heavy',
-};
-const GROUPS = Object.keys(GROUP_TITLES) as readonly SupplementGroup[];
 
 /** Refusals the page explains itself. */
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -75,7 +64,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-supplement-hours',
-  imports: [RouterLink, AgreementLinks, CrewPicker],
+  imports: [RouterLink, AgreementLinks, CrewPicker, SupplementWork],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -138,70 +127,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 (input)="date.set($any($event.target).value)"
               />
             </div>
-            <div class="field">
-              <label class="field-label" for="supplement-kind">{{
-                i18n.t('payRecords.kind')
-              }}</label>
-              <select
-                id="supplement-kind"
-                required
-                aria-describedby="supplement-kind-hint"
-                (change)="choose($any($event.target).value)"
-              >
-                <option value="" [selected]="kind() === ''">
-                  {{ i18n.t('payRecords.kindChoose') }}
-                </option>
-                @for (group of kinds(); track group.group) {
-                  <optgroup [label]="i18n.t(group.title)">
-                    @for (one of group.rows; track one.id) {
-                      <option [value]="one.id" [selected]="one.id === kind()">
-                        {{ one.text[i18n.language()] }}
-                      </option>
-                    }
-                  </optgroup>
-                }
-              </select>
-              <!-- The whole text: a phone cuts a long choice off. -->
-              <span id="supplement-kind-hint" class="muted small">{{ hint() }}</span>
-            </div>
-            @if (percents().length > 1) {
-              <div class="field">
-                <label class="field-label" for="supplement-case">{{
-                  i18n.t('payRecords.case')
-                }}</label>
-                <select
-                  id="supplement-case"
-                  aria-describedby="supplement-case-hint"
-                  (change)="caseNo.set(+$any($event.target).value)"
-                >
-                  @for (percent of percents(); track $index) {
-                    <option [value]="$index" [selected]="$index === caseNo()">
-                      {{ percentLabel(percent) }}
-                    </option>
-                  }
-                </select>
-                <span id="supplement-case-hint" class="muted small">{{
-                  i18n.t('payRecords.caseHint')
-                }}</span>
-              </div>
-            }
-            <div class="field">
-              <label class="field-label" for="supplement-time">{{
-                i18n.t('payRecords.time')
-              }}</label>
-              <input
-                id="supplement-time"
-                type="text"
-                required
-                autocomplete="off"
-                aria-describedby="supplement-time-hint"
-                [value]="time()"
-                (input)="time.set($any($event.target).value)"
-              />
-              <span id="supplement-time-hint" class="muted small">{{
-                i18n.t('payRecords.timeHint')
-              }}</span>
-            </div>
+            <flie-supplement-work
+              [specialWork]="stored()?.specialWork === true"
+              [shiftHours]="stored()?.shiftHours === true"
+              (workChange)="work.set($event)"
+            />
             <flie-crew-picker
               [workers]="active()"
               [first]="workerId()"
@@ -245,7 +175,14 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                             }
                             @for (value of day.hours; track value.id) {
                               <div class="row">
-                                <span class="row-main">{{ describe(value) }}</span>
+                                <div class="row-main">
+                                  <span>{{ describe(value) }}</span>
+                                  @if (fromSite().get(value.id); as name) {
+                                    <span class="muted" data-from-site>{{
+                                      i18n.t('siteReport.by', { name })
+                                    }}</span>
+                                  }
+                                </div>
                                 <div class="row-actions">
                                   <button
                                     type="button"
@@ -294,7 +231,7 @@ export class SupplementHoursPage implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   /** Null while the chosen month has not been read. */
-  private readonly stored = signal<Month | null>(null);
+  protected readonly stored = signal<Month | null>(null);
   private readonly workers = signal<readonly Worker[]>([]);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly busy = signal(false);
@@ -304,9 +241,7 @@ export class SupplementHoursPage implements OnInit {
   /** The others of a crew, by id; the person chosen above may be among them. */
   protected readonly crew = signal<ReadonlySet<string>>(new Set());
   protected readonly date = signal('');
-  protected readonly kind = signal('');
-  protected readonly caseNo = signal(0);
-  protected readonly time = signal('');
+  protected readonly work = signal<Work>(NO_WORK);
   protected readonly off = computed(() => {
     const stored = this.stored();
     return stored !== null && !stored.specialWork && !stored.shiftHours;
@@ -316,27 +251,9 @@ export class SupplementHoursPage implements OnInit {
       .filter((worker) => worker.active && !worker.erased)
       .sort((a, b) => a.displayName.localeCompare(b.displayName)),
   );
-  /** The kinds of work the company records: shifts and special work are two choices. */
-  protected readonly kinds = computed(() => {
-    const stored = this.stored();
-    return GROUPS.filter((group) =>
-      group === 'hours' ? stored?.shiftHours === true : stored?.specialWork === true,
-    ).map((group) => ({
-      group,
-      title: GROUP_TITLES[group],
-      rows: SUPPLEMENTS.filter((one) => one.group === group),
-    }));
-  });
-  protected readonly percents = computed(() => supplementOf(this.kind())?.percents ?? []);
-  protected readonly hint = computed(() => {
-    const one = supplementOf(this.kind());
-    if (one === null) return this.i18n.t('payRecords.kindHint');
-    return this.i18n.t('payRecords.kindWhole', {
-      work: one.text[this.i18n.language()],
-      article: supplementArticle(one),
-      percent: one.percents.map((percent) => this.percentLabel(percent)).join(' / '),
-    });
-  });
+  protected readonly fromSite = computed(
+    () => new Map((this.stored()?.fromSite ?? []).map(({ id, by }) => [id, by])),
+  );
   private readonly names = computed(
     () => new Map(this.workers().map((worker) => [worker.id, worker.displayName])),
   );
@@ -375,26 +292,12 @@ export class SupplementHoursPage implements OnInit {
       });
   }
 
-  protected choose(kind: string): void {
-    this.kind.set(kind);
-    this.caseNo.set(0);
-  }
-
   protected noteKey(note: CombineNote | ApprovedNote): MessageKey {
     return `payRecords.note.${note}`;
   }
 
-  protected percentLabel(percent: number): string {
-    const number = new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 1 });
-    return `+${number.format(percent)}%`;
-  }
-
   protected describe(value: SupplementHours): string {
-    return this.i18n.t('payRecords.value', {
-      time: hoursLabel(value.minutes),
-      work: supplementOf(value.supplement)?.text[this.i18n.language()] ?? value.supplement,
-      percent: this.percentLabel(supplementPercent(value)),
-    });
+    return describeWork(this.i18n, value);
   }
 
   protected dated(value: SupplementHours): string {
@@ -419,8 +322,8 @@ export class SupplementHoursPage implements OnInit {
 
   protected async add(): Promise<void> {
     const worker = this.active().find((w) => w.id === this.workerId());
-    if (worker === undefined || this.date() === '' || this.kind() === '') return;
-    const minutes = parseTime(this.time());
+    const { supplement, caseNo, minutes } = this.work();
+    if (worker === undefined || this.date() === '' || supplement === '') return;
     if (minutes === null) {
       this.notice.set({ text: this.i18n.t('payRecords.badTime'), error: true });
       return;
@@ -429,8 +332,8 @@ export class SupplementHoursPage implements OnInit {
       id: crypto.randomUUID(),
       workerId: worker.id,
       date: this.date(),
-      supplement: this.kind(),
-      caseNo: this.caseNo(),
+      supplement,
+      caseNo,
       minutes,
     };
     const crew = [

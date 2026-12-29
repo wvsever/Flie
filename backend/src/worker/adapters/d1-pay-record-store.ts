@@ -1,4 +1,4 @@
-import type { PayRecordStore } from '../../application/pay-records';
+import type { HoursFromSite, PayRecordStore } from '../../application/pay-records';
 import type { OwnTools, SupplementHours, ToolTrade } from '../../domain/pay-records';
 
 interface HoursRow {
@@ -64,6 +64,22 @@ export class D1PayRecordStore implements PayRecordStore {
     return rows.results.map(toHours);
   }
 
+  async hoursFromSite(month: string): Promise<HoursFromSite[]> {
+    const { results } = await this.db
+      .prepare(
+        `SELECT h.id, u.display_name AS "by"
+         FROM supplement_hours h
+         JOIN audit_events e ON e.resource_type = 'supplement-hours' AND e.resource_id = h.id
+         JOIN users u ON u.id = e.actor_user_id
+         WHERE h.work_date BETWEEN ?1 || '-01' AND ?1 || '-31'
+           AND e.action = 'supplement-hours.reported'
+         ORDER BY h.id LIMIT 20000`,
+      )
+      .bind(month)
+      .all<HoursFromSite>();
+    return results;
+  }
+
   async hoursOf(workerId: string, from: string): Promise<SupplementHours[]> {
     const rows = await this.db
       .prepare(
@@ -101,7 +117,7 @@ export class D1PayRecordStore implements PayRecordStore {
   // Table and column names come from the two constants above, never from a request.
   private audit(
     kind: Kind,
-    verb: 'add' | 'remove',
+    verb: 'add' | 'remove' | 'reported',
     id: string,
     actorId: string,
     at: string,
@@ -121,9 +137,10 @@ export class D1PayRecordStore implements PayRecordStore {
     id: string,
     actorId: string,
     at: string,
+    how: 'add' | 'reported' = 'add',
   ): Promise<'added' | 'duplicate' | 'taken'> {
     try {
-      await this.db.batch([statement, this.audit(kind, 'add', id, actorId, at)]);
+      await this.db.batch([statement, this.audit(kind, how, id, actorId, at)]);
       return 'added';
     } catch (error: unknown) {
       if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message))
@@ -145,6 +162,7 @@ export class D1PayRecordStore implements PayRecordStore {
     value: SupplementHours,
     actorId: string,
     at: string,
+    how: 'add' | 'reported' = 'add',
   ): Promise<'added' | 'duplicate' | 'taken'> {
     const { id, workerId, date, supplement, caseNo, minutes } = value;
     const statement = this.db
@@ -153,7 +171,7 @@ export class D1PayRecordStore implements PayRecordStore {
          VALUES (?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(id, workerId, date, supplement, caseNo, minutes, at);
-    return this.insert(HOURS, statement, id, actorId, at);
+    return this.insert(HOURS, statement, id, actorId, at, how);
   }
 
   addTools(value: OwnTools, actorId: string, at: string): Promise<'added' | 'duplicate' | 'taken'> {

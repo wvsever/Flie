@@ -671,6 +671,21 @@ describe('SiteLogLinks', () => {
     expect(links()).not.toContain(report);
   });
 
+  it('lets a supervisor record hours with a supplement once the company chose it and records them', async () => {
+    const hours = `/sites/${SITE}/supplement-hours`;
+    for (const [role, choices, shown] of [
+      ['supervisor', { siteSupplementEntry: true }, false],
+      ['supervisor', { siteSupplementEntry: true, payShiftHours: true }, true],
+      ['supervisor', { paySpecialWork: true }, false],
+      ['admin', { siteSupplementEntry: true, paySpecialWork: true }, false],
+    ] as const) {
+      TestBed.resetTestingModule();
+      await render(SiteLogLinks, role, inputs);
+      await answer('/company-choices', choices);
+      expect(links().includes(hours)).toBe(shown);
+    }
+  });
+
   it('links the energy evidence only when the project keeps that list', async () => {
     await render(SiteLogLinks, 'supervisor', inputs);
     await answer('/company-choices', { energyEvidence: true });

@@ -21,7 +21,7 @@ The payroll office needs more facts than hours, wage category and travel ([ADR 0
 
 The office decides whether work fits a description; the articles depend on facts Flie does not hold. The sector's tool lists date from 1963 and are not saved, so the page says that Flie does not hold them.
 
-Not built: comparing these hours with approved time, meal vouchers, work clothes, and board and lodging per worker, these lines in the payroll file (built on 27 December 2026 as a column, see [ADR 0023](0023-payroll-mappings.md#amendment-recorded-supplements-and-travel-27-december-2026)), and a foreman recording them on site. The Dutch and French texts need a native speaker's review.
+Not built: comparing these hours with approved time, meal vouchers, work clothes, and board and lodging per worker, these lines in the payroll file (built on 27 December 2026 as a column, see [ADR 0023](0023-payroll-mappings.md#amendment-recorded-supplements-and-travel-27-december-2026)), and a foreman recording them on site (built on 29 December 2026, see the last amendment). The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
@@ -46,3 +46,17 @@ Accepted by the agent under the owner's wish of 24 December 2026; no migration a
 - **A kind the company no longer records is left out**, as on the office's page. It stays in the data export.
 - **Hidden** while there is nothing and without a connection; nothing is kept on the phone.
 - **Own tools stay off the screen**, because the allowance is paid twice a year and the worker knows which tools they own. A supervisor still sees none of it.
+
+## Amendment, 29 December 2026: recorded from the site
+
+Accepted by the agent under the owner's words of 28 December 2026 that such choices are the company's. The person who sees how long the work took is the supervisor; until now the office typed it over. No migration.
+
+- **A company choice, off by default** (`siteSupplementEntry`, [ADR 0045](0045-company-choices.md)). It works only for the kinds the company records at all: special work, shift hours or both.
+- **Who and when, as in [ADR 0200](0200-entered-from-the-site.md):** a supervisor of the site today and on that day, from today up to six days back, for a worker planned there that day. An archived site is refused.
+- **Never their own hours.** They count towards pay, so the office records those.
+- **The same record** in the same table, with the same unique total per worker, day and case. A second one is refused, which tells the supervisor that a time for that work is already there, but not how much.
+- **Nothing is read back, changed or removed.** The page repeats only what was just sent. The office corrects.
+- **The office sees who recorded a line**, from the audit event `supplement-hours.reported`. After that event's period the line no longer says it.
+- **A connection is needed**; nothing is kept on the phone. The same content sent again after a lost answer counts once.
+
+Rejected: letting the office approve each line first, because the office already goes through the month before the file leaves; showing the supervisor the month, which would open pay facts about the crew to more people. Evidence: [EV-2d636244-3a07-4532-b129-ac2b38dbd763](../evidence/ev-2d636244-3a07-4532-b129-ac2b38dbd763.md).

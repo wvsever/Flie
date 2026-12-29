@@ -2,8 +2,8 @@
  * Hours with a supplement and own tools per worker (BC35, ADR 0118). Administrators record them,
  * each kind only while the company has switched it on, each change with an audit event. While a
  * kind is off, none is taken, changed or returned; what is stored stays, and the person's export,
- * erasure and retention still cover it. Supervisors are refused; a worker reads their own hours once
- * the company shows them.
+ * erasure and retention still cover it. Supervisors are refused here; what they record from the site is
+ * in site-supplement-hours.ts. A worker reads their own hours once the company shows them.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import { localDateIn, monthBefore, type LocalDate } from '../domain/dates';
@@ -27,6 +27,11 @@ import type { TimesheetStore } from './time-ports';
 
 type Added = 'added' | 'duplicate' | 'taken';
 
+export interface HoursFromSite {
+  readonly id: string;
+  readonly by: string;
+}
+
 export interface PayRecordStore {
   /** The hours of one month (YYYY-MM), by date and worker. */
   hours(month: string): Promise<SupplementHours[]>;
@@ -39,7 +44,14 @@ export interface PayRecordStore {
    * 'duplicate' when the id exists, 'taken' when the worker already has a total for that day and
    * kind. Writes the value and its audit event together.
    */
-  addHours(value: SupplementHours, actorId: string, at: string): Promise<Added>;
+  addHours(
+    value: SupplementHours,
+    actorId: string,
+    at: string,
+    how?: 'add' | 'reported',
+  ): Promise<Added>;
+  /** Which hours of a month a supervisor recorded from the site, and who, from the audit. */
+  hoursFromSite(month: string): Promise<HoursFromSite[]>;
   tools(): Promise<OwnTools[]>;
   getTools(id: string): Promise<OwnTools | null>;
   /** 'taken' when the worker already has a value from that day. */
@@ -86,6 +98,8 @@ export interface SupplementMonth {
   readonly hours: readonly SupplementHours[];
   /** The approved time that started on each listed worker's day; a day without any is left out. */
   readonly approved: readonly ApprovedDay[];
+  /** Which of the hours a supervisor recorded, and who. */
+  readonly fromSite: readonly HoursFromSite[];
 }
 
 export interface ApprovedDay {
@@ -113,6 +127,14 @@ async function approvedDays(
   return [...days.values()];
 }
 
+const listed = (
+  lines: readonly HoursFromSite[],
+  hours: readonly SupplementHours[],
+): HoursFromSite[] => {
+  const shown = new Set(hours.map(({ id }) => id));
+  return lines.filter(({ id }) => shown.has(id));
+};
+
 export async function listSupplementHours(
   deps: PayRecordDeps,
   actor: Actor | null,
@@ -132,6 +154,7 @@ export async function listSupplementHours(
     shiftHours,
     hours,
     approved: await approvedDays(deps, hours),
+    fromSite: hours.length === 0 ? [] : listed(await deps.records.hoursFromSite(month), hours),
   });
 }
 

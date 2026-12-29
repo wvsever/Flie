@@ -21,6 +21,9 @@ interface Choices {
   readonly accidentLog?: boolean;
   readonly siteAccidentEntry?: boolean;
   readonly siteDamageEntry?: boolean;
+  readonly siteSupplementEntry?: boolean;
+  readonly paySpecialWork?: boolean;
+  readonly payShiftHours?: boolean;
 }
 
 /**
@@ -28,7 +31,8 @@ interface Choices {
  * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
  * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
  * the site's project keeps that list (BC62). A supervisor also enters an accident or damage, once the
- * company chose it (ADR 0200). Outside Belgium only the tools and that.
+ * company chose it (ADR 0200), and hours with a supplement (BC35). Outside Belgium only the tools and
+ * those.
  */
 @Component({
   selector: 'flie-site-log-links',
@@ -71,12 +75,20 @@ export class SiteLogLinks implements OnInit {
     const belgian = this.country() === 'BE';
     const { pollutionLog, signRounds, pumpingLog, ...entry } = this.choices();
     const accident = entry.accidentLog === true && entry.siteAccidentEntry === true;
+    const supplements =
+      entry.siteSupplementEntry === true &&
+      (entry.paySpecialWork === true || entry.payShiftHours === true);
     const flemish = this.region() === null || this.region() === 'flanders';
     return [
       {
         path: 'report',
         label: 'siteReport.title',
         on: !this.session.isAdmin() && (accident || entry.siteDamageEntry === true),
+      },
+      {
+        path: 'supplement-hours',
+        label: 'siteSupplement.title',
+        on: !this.session.isAdmin() && supplements,
       },
       { path: 'tools', label: 'siteTools.title', on: true },
       { path: 'facilities', label: 'facilities.title', on: belgian },
@@ -92,6 +104,7 @@ export class SiteLogLinks implements OnInit {
       readonly path: string;
       readonly label:
         | 'siteReport.title'
+        | 'siteSupplement.title'
         | 'siteTools.title'
         | 'facilities.title'
         | 'pollution.title'

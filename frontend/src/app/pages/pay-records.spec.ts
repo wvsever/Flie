@@ -102,6 +102,29 @@ describe('pay records (BC35)', () => {
     expect(root.querySelector(`[data-worker="${ANN}"]`)?.textContent).toContain('Ann (demo)');
   });
 
+  it('names the supervisor who recorded a line from the site', async () => {
+    open(SupplementHoursPage);
+    const one = {
+      id: 'h1',
+      workerId: ANN,
+      date: today,
+      supplement: 'torch',
+      caseNo: 0,
+      minutes: 60,
+    };
+    http.expectOne(`${HOURS}?month=${month}`).flush({
+      month,
+      specialWork: true,
+      shiftHours: false,
+      hours: [one, { ...one, id: 'h2', supplement: 'spray' }],
+      fromSite: [{ id: 'h1', by: 'Sam (demo)' }],
+    });
+    workers();
+    await settle(fixture);
+    const marks = [...root.querySelectorAll('[data-from-site]')];
+    expect(marks.map((mark) => mark.textContent)).toEqual(['Entered from the site by Sam (demo)']);
+  });
+
   it('compares each line of a day with the approved time', async () => {
     const one = (id: string, day: string, minutes: number) => ({
       id,

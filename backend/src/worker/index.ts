@@ -325,6 +325,7 @@ import * as wasteRemovals from '../application/waste-removals';
 import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
 import * as siteReports from '../application/site-reports';
+import * as siteSupplements from '../application/site-supplement-hours';
 import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import { D1SiteReportStore } from './adapters/d1-site-report-store';
@@ -4968,7 +4969,33 @@ function payRecordDeps(c: Context): payRecords.PayRecordDeps {
   };
 }
 
+const siteSupplementDeps = (c: Context): siteSupplements.SiteSupplementDeps => ({
+  ...payRecordDeps(c),
+  ...c.sites,
+  crewMessages: new D1CrewMessageStore(c.env.DB),
+});
+
 const PAY_RECORD_HANDLERS = {
+  'worksite.supplements.form': siteRead(
+    (c) =>
+      siteSupplements.siteSupplementForm(
+        siteSupplementDeps(c),
+        c.actor,
+        id(c),
+        c.url.searchParams.get('day'),
+      ),
+    (value) => value,
+  ),
+  'worksite.supplements.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteSupplements.addSiteSupplementHours(
+        siteSupplementDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
   'me.supplementHours': siteRead(
     (c) => payRecords.mySupplementHours(payRecordDeps(c), c.actor),
     (value) => value,

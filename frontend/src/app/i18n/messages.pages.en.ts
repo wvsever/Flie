@@ -13601,6 +13601,22 @@ export const pagesEn = {
   'siteReport.error.notOnSite':
     'This worker was not planned at this site that day. Phone the office.',
   'siteReport.error.future': 'That day or time has not come yet.',
+  'siteSupplement.title': 'Hours with a supplement',
+  'siteSupplement.hint':
+    'Record how long somebody of your crew did work for which the construction agreement sets a supplement, today or up to six days back. The office checks it and corrects mistakes: phone when you see one. You need a signal to send.',
+  'siteSupplement.crewHint':
+    'Who was planned at this site that day, without yourself. For anybody else, phone the office.',
+  'siteSupplement.taken':
+    'A time for that work on that day is already recorded for this worker. Phone the office to correct it.',
+  'choices.siteSupplementEntry.title': 'Hours with a supplement entered on site',
+  'choices.siteSupplementEntry.question':
+    'May supervisors record the hours with a sector supplement of the crew at their own sites?',
+  'choices.siteSupplementEntry.on': 'Yes, up to six days back',
+  'choices.siteSupplementEntry.what':
+    'The same record you make yourself: the worker, the day, the kind of work and the time, for somebody planned at that site that day. Supervisors cannot record their own hours, read what is recorded or change it afterwards. You see who recorded each line and remove what is wrong before it goes to the payroll office. This works only for the kinds of work you record under the choice for the payroll office. If you choose No later, the lines stay.',
+  'choices.siteSupplementEntry.law':
+    'No law asks for this. The supplement counts only for the time the work really took (agreement no. 123049/CO/124, art. 4), and the supervisor is there to see it. Tell your workers who records it. An AI reading; no lawyer checked it.',
+  'choices.siteSupplementEntry.link': 'Open the hours with a supplement',
   'choices.siteAccidentEntry.title': 'Accidents entered on site',
   'choices.siteAccidentEntry.question':
     'May supervisors enter an accident at their own sites in the log?',
