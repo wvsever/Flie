@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1431. Passage ranges: 179373.
+Sources: 1433. Passage ranges: 181636.
 
 ## Extraction status
 
-- EXTRACTED: 1400
+- EXTRACTED: 1402
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -635,6 +635,7 @@ Sources: 1431. Passage ranges: 179373.
 | [Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text](sources/email-advertising-royal-decree-2003-04-04.md) | VERIFIED | EXTRACTED | 18 |
 | [Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text](sources/employment-competitiveness-act-1996-07-26.md) | VERIFIED | EXTRACTED | 89 |
 | [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)](sources/employment-contracts-act-1978.md) | VERIFIED | EXTRACTED | 276 |
+| [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather), new copy with readable characters](sources/employment-contracts-act-1978-recopy-2026-12.md) | VERIFIED | EXTRACTED | 276 |
 | [Act of 5 September 2001 improving the employment rate of workers (outplacement), consolidated](sources/employment-rate-outplacement-act-2001-09-05.md) | VERIFIED | EXTRACTED | 95 |
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text](sources/epidemic-emergency-police-measures-act-2021-08-14.md) | VERIFIED | EXTRACTED | 33 |
@@ -1400,6 +1401,7 @@ Sources: 1431. Passage ranges: 179373.
 | [Walloon government decree of 16 December 2020 on signalling works, containers and obstacles on the public road, consolidated](sources/walloon-worksite-signalling-decree-2020.md) | VERIFIED | EXTRACTED | 139 |
 | [Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octies)](sources/welfare-act-1996.md) | VERIFIED | EXTRACTED | 231 |
 | [Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text](sources/wellbeing-at-work-code-2017.md) | VERIFIED | EXTRACTED | 1987 |
+| [Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text, new copy with readable characters, without the images of 60 places, mostly annexes](sources/wellbeing-at-work-code-2017-recopy-2026-12.md) | VERIFIED | EXTRACTED | 1987 |
 | [Royal decree of 12 May 2024 on administrative simplification and updating of various provisions of the well-being at work Codex](sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md) | VERIFIED | EXTRACTED | 147 |
 | [Royal decree of 20 December 2024 amending the KB/WIB 92 on the exemptions from paying over payroll withholding tax](sources/withholding-exemption-amendment-royal-decree-2024-12-20.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 3 August 2012 implementing art. 21 of the Act of 7 November 2011 and amending the royal decree of 27 December 2007 on arts. 400 to 406 CIT 92 and art. 30bis of the Act of 27 June 1969, Justel text](sources/withholding-registration-royal-decree-2012-08-03.md) | VERIFIED | EXTRACTED | 11 |

@@ -13617,6 +13617,30 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'dade0606fe7cb415c3d987ea950ced8fcb6c323b721169102096ac83b6855d00',
   },
+  {
+    id: 'employment-contracts-act-1978-recopy-2026-12',
+    title:
+      'Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1978/07/03/1978070303/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b',
+    recopyOf: 'employment-contracts-act-1978',
+  },
+  {
+    id: 'wellbeing-at-work-code-2017-recopy-2026-12',
+    title:
+      'Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text, new copy with readable characters, without the images of 60 places, mostly annexes',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2017/04/28/2017A10461/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5cab9546a923aa5b04fb31bfa8ae7e4e71fec6fa17741f3168c92b4935f484bf',
+    recopyOf: 'wellbeing-at-work-code-2017',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
