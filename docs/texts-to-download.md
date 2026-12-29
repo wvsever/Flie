@@ -599,7 +599,7 @@ Compared the archive tree, source register and existing download checklist with 
 
 ### Occupational health and safety — EU parent instruments
 
-- [ ] **Directive 92/57/EEC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1992/57/oj)). Temporary or mobile construction sites, safety coordination and minimum site requirements; compare Belgian implementing rules.
+- [ ] **Directive 92/57/EEC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1992/57/oj)). Temporary or mobile construction sites, safety coordination and minimum site requirements; compare Belgian implementing rules. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `eu-31992l0057-en-original` ([source](https://publications.europa.eu/resource/celex/31992L0057?language=eng)).
 - [ ] **Directive 89/391/EEC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1989/391/oj)). Occupational safety and health framework; prevention, employer duties and worker participation.
 - [ ] **Directive 2009/104/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2009/104/oj)). Work equipment, including temporary work at height; compare Belgian Codex Book IV.
 - [ ] **Directive 98/24/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1998/24/oj)). Chemical agents at work; include current annexes and amendment chain, notably 2024/869 already on the checklist.
@@ -814,7 +814,7 @@ Address not found yet:
 
 - [ ] Council of State judgment no. 252.839 of 1 February 2022 on the Flemish low-emission-zone rules (vehicles older than 40 years). `lk-5f794f4e`, `lk-e111ae95`.
 - [ ] Annex 6 to the Brussels waste ordinance of 14 June 2012, Belgian Official Gazette of 12 May 2021, p. 47674; the merged Justel text leaves the image out. `lk-1f159ee0`.
-- [ ] Cooperation agreement of 21 June 1999 on major-accident hazards, as changed on 1 June 2006 (historical version). `lk-947e30eb`.
+- [ ] Cooperation agreement of 21 June 1999 on major-accident hazards, as changed on 1 June 2006 (historical version). `lk-947e30eb`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `major-accidents-cooperation-agreement-1999-06-21` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1008031)) and `major-accidents-cooperation-agreement-amendment-2006-06-01` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1021254)).
 - [ ] The other decrees that changed the Walloon road-works decree of 30 April 2009: 21 December 2016, 26 October 2017, 30 November 2017 and 17 December 2020; and the original text in the Belgian Official Gazette of 18 June 2009, p. 42597. Only the merged Wallex text is archived. The same records as the decree of 28 November 2013.
 - [ ] *Code de bonne pratique pour la prévention des dégâts aux installations souterraines*, reference document QR-A-5 of the Walloon standard specifications Qualiroutes. Start from the [Qualiroutes page](https://infrastructures.wallonie.be/pouvoirs-locaux/nos-thematiques/routes/qualite--construction/qualiroutes.html). `lk-0befad91`, `lk-0e16b0d8`, `lk-1b4663eb`, `lk-3bb86b96`, `lk-8a042f9f`, `lk-c6fb3598`, `lk-dd2de094`.
 - [ ] The regulations of the Walloon works coordination commission (*Commission de coordination des chantiers*) that the 2009 decree asks for and that are not in the two archived decrees of 16 July 2015: legitimate reasons (art. 9), art. 13, § 4, the fees of the pilot coordinator (art. 15, § 6), the appeal (art. 28), the as-built plan (art. 35, § 2), and arts. 48 and 48bis. Some may not exist. `lk-04f762b9`, `lk-1af82adb`, `lk-6575fe89`, `lk-a0c5dd3a`, `lk-aa861ba6`, `lk-d3e05ce0`, `lk-fb2ae472`.
@@ -825,10 +825,10 @@ Address not found yet:
 
 From the first review of unlinked records ([review report](legal-knowledge/research-results/unlinked-records-review-round-8-2026-12-25.md)); not in the archive, address not looked up yet:
 
-- [ ] Flemish shipping decree (Scheepvaartdecreet), consolidated; only the amending decree of 5 June 2026 is archived. `lk-6bafa256`, `lk-6e6b7511`, `lk-9768a7b1`, `lk-d3448123`.
-- [ ] Cooperation agreement of 2 February 2018 on residence and work permits for foreign workers, in particular art. 19 (incomplete applications). `lk-104eab6d`.
-- [ ] Cooperation agreement of 6 December 2018 implementing the one of 2 February 2018. `lk-20169a53`.
-- [ ] Flemish decree of 30 April 2004 on social supervision, consolidated, in particular art. 13/2 (administrative fines); only the amending decree of 27 October 2023 is archived. `lk-57e1a3a2`, `lk-78833604`.
+- [ ] Flemish shipping decree (Scheepvaartdecreet), consolidated; only the amending decree of 5 June 2026 is archived. `lk-6bafa256`, `lk-6e6b7511`, `lk-9768a7b1`, `lk-d3448123`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `flemish-shipping-decree-2022-01-21` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1036996)).
+- [ ] Cooperation agreement of 2 February 2018 on residence and work permits for foreign workers, in particular art. 19 (incomplete applications). `lk-104eab6d`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `foreign-workers-cooperation-agreement-2018-02-02` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1029511)).
+- [ ] Cooperation agreement of 6 December 2018 implementing the one of 2 February 2018. `lk-20169a53`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `foreign-workers-cooperation-agreement-2018-12-06` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1030066)).
+- [ ] Flemish decree of 30 April 2004 on social supervision, consolidated, in particular art. 13/2 (administrative fines); only the amending decree of 27 October 2023 is archived. `lk-57e1a3a2`, `lk-78833604`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `flemish-social-supervision-decree-2004-04-30` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1013298)).
 - [ ] National Labour Council collective agreement no. 43 of 2 May 1988 with the current amount of the guaranteed average minimum monthly income. `lk-8fac266f`.
 - [ ] National Labour Council collective agreement no. 85 on telework. `lk-0ab56994`, `lk-d98dd94e`.
 - [ ] Income Tax Code 1992, arts. 66, 32/1 and 32/2, consolidated, income 2026. `lk-43fdf21d`, `lk-cebcfded`, `lk-68abbdd5`.
@@ -836,7 +836,7 @@ From the first review of unlinked records ([review report](legal-knowledge/resea
 - [ ] Annexes 1 and 3 to Book VIII of the Code of Economic Law (accessibility requirements, criteria for a disproportionate burden). `lk-4887b147`, `lk-c18485ea`, `lk-dd622376`.
 - [ ] The Flemish ministerial list of middle-skilled functions with a structural shortage and the current VDAB shortage-occupation list. `lk-fd37d9d1`.
 - [ ] The royal decree that sets the start of chapter 12 (removals sector), if it exists. `lk-04e71ef5`, `lk-2d92d993`, `lk-b376fa89`, `lk-f2675dda`.
-- [ ] Regulation (Euratom, EC) No 2185/96 (on-the-spot checks by the Commission), English. `lk-664bb649`.
+- [ ] Regulation (Euratom, EC) No 2185/96 (on-the-spot checks by the Commission), English. `lk-664bb649`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `eu-31996r2185-en-original` ([source](https://publications.europa.eu/resource/celex/31996R2185?language=eng)).
 
 ## Texts missing from review round 9, 26 December 2026
 
@@ -849,10 +849,10 @@ Reviewers named these texts as needed for a record but not in the archive ([revi
 - [ ] Antwerp fee regulation that applied before 1 January 2026. `lk-441c3765`.
 - [ ] Implementing royal decree under art. III.31 of the Code of Economic Law (public display of company-register data). `lk-e444775a`.
 - [ ] Any royal decree that sets an earlier date under art. 77 of the Programme Act of 22 December 2023. `lk-7710ef61`.
-- [ ] Arts. 11.10.1 to 11.10.3 of the Flemish heritage decision as in force before 1 January 2023. `lk-f1ac6079`.
+- [ ] Arts. 11.10.1 to 11.10.3 of the Flemish heritage decision as in force before 1 January 2023. `lk-f1ac6079`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `flemish-heritage-government-decree-2014-version-2022-12-31` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1024695&datum=2022-12-31)).
 - [ ] The act that introduced the form version of 3 November 2026. `lk-d1e6c969`.
-- [ ] Flemish decree of 22 December 2023 on the Vastgoedinformatieplatform. `lk-22b34796`.
-- [ ] Annex 5.17.2 of VLAREM II as it applied before 1 January 2025. `lk-b4ff82f1`.
+- [ ] Flemish decree of 22 December 2023 on the Vastgoedinformatieplatform. `lk-22b34796`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `flemish-property-information-platform-decree-2023-12-22` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1039162)).
+- [ ] Annex 5.17.2 of VLAREM II as it applied before 1 January 2025. `lk-b4ff82f1`. *Address found 29 December 2026:* listed for download in `legal-acquisition-2026-12-29.json` as `flemish-vlarem-ii-1995-version-2024-12-31` ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1003794&datum=2024-12-31)).
 - [ ] OVAM standard procedures for the soil remediation project and for aftercare. `lk-a0ae05a4`, `lk-a2ee6cd9`.
 - [ ] Code of Companies and Associations, rules on a partial demerger. `lk-25f2682e`.
 - [ ] NBN D 51-004, NBN EN 1775 and NBN D 51-001 (gas installations). Paid standards; not law. `lk-8321a951`.
