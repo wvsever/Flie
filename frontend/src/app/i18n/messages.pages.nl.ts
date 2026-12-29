@@ -11463,6 +11463,10 @@ export const pagesNl: PageMessages = {
   'damage.photoSaved': 'Foto opgeslagen.',
   'damage.photoHint':
     'Hoogstens 20, zonder herkenbare mensen. Ze blijven zolang het dossier blijft.',
+  'damage.papers': 'Papieren',
+  'damage.papersHint':
+    'De brieven van de verzekeraar, het verslag van de expert of een offerte voor de herstelling. Geen papier dat een verdachte noemt of over een verwonding gaat: bewaar het proces-verbaal buiten Flie en vul hierboven het nummer in. De papieren verdwijnen samen met het dossier.',
+  'damage.paperAdd': 'Een papier toevoegen als PDF of foto',
   'damage.summary': 'Samenvatting voor de verzekeraar',
   'damage.summaryHint':
     'Gemaakt van wat het kantoor intypte. Kijk het na voor je het verstuurt: Flie verstuurt niets.',

@@ -1184,3 +1184,88 @@ describe('the invoice itself with a supplier invoice (BC38, ADR 0080)', () => {
     expect([await keys(), await rows('SELECT id FROM supplier_invoice_files')]).toEqual([[], []]);
   });
 });
+
+describe('the papers of a damage or theft file (BC73, ADR 0139)', () => {
+  const DAMAGE = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000601';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const paper = (id: string): string => `/damage-files/${DAMAGE}/files/${id}`;
+  const papers = async (): Promise<unknown> =>
+    (await json(await raw('GET', '/damage-papers')))['files'];
+  const record = () =>
+    send(
+      'POST',
+      '/damage-files',
+      {
+        id: DAMAGE,
+        kind: 'theft',
+        happenedOn: today,
+        place: 'Harbour site (demo)',
+        description: 'Two drills gone.',
+      },
+      201,
+    );
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', paper(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  it('are stored sealed, downloaded, and audited on the damage file', async () => {
+    await record();
+    const id = await add();
+    expect(await papers()).toEqual([
+      expect.objectContaining({ id, damageId: DAMAGE, sizeBytes: PDF.length }),
+    ]);
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', paper(id));
+    expect(read.headers.get('content-disposition')).toMatch(/^attachment; filename="damage/);
+    expect(await read.text()).toBe(TEXT);
+    await send('DELETE', paper(id));
+    expect([await papers(), await keys()]).toEqual([[], []]);
+    expect(
+      await rows(
+        "SELECT action, resource_type, metadata FROM audit_events WHERE action LIKE 'damage-file.paper-%' ORDER BY action",
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `damage-file.paper-${change}`,
+        resource_type: 'damage-file',
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('are for administrators only', async () => {
+    await record();
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/damage-papers', { cookie })).status).toBe(403);
+      expect((await raw('GET', paper(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', paper(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', paper(id), { cookie })).status).toBe(403);
+    }
+  });
+
+  it.each(['by hand', 'by the period of ended records'])(
+    'close with their damage file and go at night (%s)',
+    async (how) => {
+      await record();
+      const id = await add();
+      await nightly();
+      expect(await keys()).toHaveLength(1);
+      if (how === 'by hand') await send('DELETE', `/damage-files/${DAMAGE}`);
+      else {
+        await env.DB.prepare(
+          "UPDATE damage_files SET happened_on = '2001-01-01', closed_on = '2001-01-02'",
+        ).run();
+        const { version } = await send('GET', '/retention-policy');
+        await send('PUT', '/retention-policy', { endedRecordYears: 1, version });
+        await nightly();
+      }
+      expect((await raw('GET', paper(id))).status).toBe(404);
+      await nightly();
+      expect([await keys(), await rows('SELECT id FROM damage_papers')]).toEqual([[], []]);
+    },
+  );
+});

@@ -11265,6 +11265,10 @@ export const pagesEn = {
   'damage.photoConfirm': 'Remove this photo? This cannot be undone.',
   'damage.photoSaved': 'Photo saved.',
   'damage.photoHint': 'At most 20, without recognisable people. They stay as long as the file.',
+  'damage.papers': 'Papers',
+  'damage.papersHint':
+    'The insurer’s letters, the expert’s report or a repair quote. No paper that names a suspect or tells about an injury: keep the police report outside Flie and type its number above. Papers go when the file goes.',
+  'damage.paperAdd': 'Add a paper as a PDF or photo',
   'damage.summary': 'Summary for the insurer',
   'damage.summaryHint':
     'Made from what the office typed. Check it before you send it: Flie sends nothing.',

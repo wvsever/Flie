@@ -17,6 +17,7 @@ import {
   type Tool,
 } from './office-rules';
 import { PrintButton } from './print-button';
+import { RecordFileList, type DamagePapers, type RecordFile } from './record-files';
 import { RegisterForm, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
 
@@ -27,12 +28,12 @@ interface TermEnd {
 
 /**
  * A file per damage or theft (BC73, ADR 0139), for administrators: the facts, the policy, the days
- * the insurer waits for, the amounts and photos, a summary and a letter to send. The page asks not to
+ * the insurer waits for, the amounts, photos and papers, a summary and a letter to send. The page asks not to
  * name suspects or anybody's health. Flie knows no term of a policy and reports nothing itself.
  */
 @Component({
   selector: 'flie-damage-files',
-  imports: [RouterLink, RegisterForm, PrintButton, DamageLetter],
+  imports: [RouterLink, RegisterForm, PrintButton, DamageLetter, RecordFileList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .photos {
@@ -186,6 +187,20 @@ interface TermEnd {
                       />
                     </label>
                     <p class="small muted">{{ i18n.t('damage.photoHint') }}</p>
+                    <h3>{{ i18n.t('damage.papers') }}</h3>
+                    <p class="small muted">{{ i18n.t('damage.papersHint') }}</p>
+                    @if (!stored().ready) {
+                      <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+                    }
+                    <flie-record-files
+                      base="/damage-files"
+                      [record]="file.id"
+                      [name]="label(file)"
+                      add="damage.paperAdd"
+                      [files]="papersOf(file.id)"
+                      [ready]="stored().ready"
+                      (changed)="refreshPapers()"
+                    />
                     <flie-print-button [sheet]="sheet" />
                     <article
                       #sheet
@@ -278,6 +293,8 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   /** The file whose photos and summary are open. */
   protected readonly open = signal<string | null>(null);
   protected readonly photos = signal<readonly string[]>([]);
+  /** The papers of every file, as the server holds them. */
+  protected readonly stored = signal<DamagePapers>({ files: [], ready: true });
   protected readonly termDays = signal('');
   protected readonly termFrom = signal('');
   protected readonly termUnit = signal<'days' | 'hours'>('days');
@@ -359,6 +376,19 @@ export class DamageFiles extends RegisterPage<DamageFile> {
     ];
   });
 
+  protected papersOf(id: string): RecordFile[] {
+    return this.stored().files.filter(({ damageId }) => damageId === id);
+  }
+  private async loadPapers(): Promise<void> {
+    this.stored.set(await this.api.get<DamagePapers>('/damage-papers'));
+  }
+  protected async refreshPapers(): Promise<void> {
+    await this.run(async () => {
+      await this.loadPapers();
+      return null;
+    });
+  }
+
   protected override async prepare(): Promise<void> {
     const [sites, vehicles, tools, papers, reports] = await Promise.all([
       this.api.get<{ worksites: Worksite[] }>('/worksites'),
@@ -366,6 +396,7 @@ export class DamageFiles extends RegisterPage<DamageFile> {
       this.api.get<Register<Tool>>('/tools'),
       this.api.get<Register<CompanyPaper>>('/company-papers'),
       this.api.get<{ damage: { id: string; by: string }[] }>('/site-reports'),
+      this.loadPapers(),
     ]);
     this.reported.set(new Map(reports.damage.map(({ id, by }) => [id, by])));
     this.sites.set(sites.worksites);

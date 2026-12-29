@@ -110,6 +110,7 @@ export async function resetDatabase(): Promise<void> {
       'vehicle_paper_files',
       'waste_removal_files',
       'supplier_invoice_files',
+      'damage_papers',
       'economic_unemployment_notice_workers',
       'economic_unemployment_notices',
       'purchase_delivery_lines',

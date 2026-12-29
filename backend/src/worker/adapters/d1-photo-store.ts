@@ -101,6 +101,8 @@ const FILE_TABLES = [
   'waste_removal_files',
   // The invoices themselves of suppliers (BC38, ADR 0080).
   'supplier_invoice_files',
+  // The papers of damage and theft files (BC73, ADR 0139).
+  'damage_papers',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {
