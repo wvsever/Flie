@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import { D1VehicleStore } from '../../src/worker/adapters/d1-vehicle-store';
 import worker from '../../src/worker/index';
 import { DEMO, call, json, resetDatabase, signIn, workerEnv } from '../support/api';
@@ -169,6 +170,37 @@ describe('vehicles', () => {
       serviceDueOn: null,
       serviceDueReading: 50_000,
     });
+  });
+
+  it('count in the weekly office e-mail when a service is near, by the rules of the Overview', async () => {
+    const day = today();
+    const count = async (): Promise<number> =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', day, day)).counts.services;
+    const { id } = await json<Vehicle>(await createVehicle());
+    let version = 1;
+    const set = async (body: object): Promise<number> => {
+      const response = await call(`/api/v1/vehicles/${id}`, {
+        method: 'PATCH',
+        cookie: admin,
+        body: { ...body, version: version++ },
+      });
+      expect(response.status).toBe(200);
+      return count();
+    };
+    expect(await count()).toBe(0);
+    expect(await set({ serviceDueOn: addDays(day, 15) })).toBe(0);
+    expect(await set({ serviceDueOn: addDays(day, 14) })).toBe(1);
+    expect(await set({ serviceDueOn: null, serviceDueReading: 1_000 })).toBe(0); // No trip yet.
+    await env.DB.prepare(
+      `INSERT INTO vehicle_trips (id, vehicle_id, worker_id, trip_date, recorded_start_reading,
+         recorded_end_reading, start_reading, end_reading, recorded_by, recorded_at, updated_at)
+       SELECT ?1, ?2, ?3, ?4, 48900, 49000, 48900, 49000, (SELECT id FROM users LIMIT 1), ?5, ?5`,
+    )
+      .bind(crypto.randomUUID(), id, ROBIN, day, new Date().toISOString())
+      .run();
+    expect(await set({ serviceDueReading: 50_001 })).toBe(0);
+    expect(await set({ serviceDueReading: 50_000 })).toBe(1);
+    expect(await set({ state: 'archived' })).toBe(0);
   });
 
   it('cannot be archived while an assignment runs today or later', async () => {

@@ -36,4 +36,6 @@ The **Overview** names an active vehicle when the day is within the reminder per
 
 It is a reminder only: nothing blocks a trip or an assignment, workers and supervisors do not see it, and no person is named. After the service the office types the next one; the invoice goes under **What vehicles cost**.
 
-Not built: an e-mail for it, a service history apart from the costs, and using the readings typed with costs.
+The **weekly office e-mail** ([ADR 0137](0137-office-registers.md)), where the company switched it on, counts these vehicles by the same rules: a number only, no vehicle. The count joins the statement that reads the others, so the nightly run makes no extra call.
+
+Not built: a service history apart from the costs, and using the readings typed with costs.
