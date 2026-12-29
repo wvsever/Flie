@@ -56,7 +56,23 @@ test('a drawing opened to the crew is on their day and on the site’s page', as
   await documents.getByRole('button', { name: 'Add document' }).click();
   await expect(documents).toContainText('Replaced by a newer version');
   await expectNoAxeViolations(page);
-  await page.goto(`/sites/${HARBOUR}`);
+
+  // The office tells the crew, with a message Flie starts and a person sends.
+  await documents
+    .getByRole('link', {
+      name: new RegExp(`^Tell the crew of .* about ${title.replace(/[()]/g, '\\$&')} B$`),
+    })
+    .first()
+    .click();
+  await expect(page).toHaveURL(new RegExp(`/sites/${HARBOUR}$`));
+  const messages = page.getByRole('region', { name: 'Crew messages' });
+  await expect(messages.getByLabel('Message', { exact: true })).toHaveValue(
+    new RegExp('There is a new version of'),
+  );
+  await expect(messages.getByLabel('Message', { exact: true })).toBeFocused();
+  await expect(messages.getByLabel('Message', { exact: true })).toBeInViewport();
+  await messages.getByRole('button', { name: 'Send to the crew' }).click();
+  await expect(messages.getByRole('listitem').first()).toContainText(`“${title} B”`);
   await expect(mine.getByRole('listitem')).toHaveCount(1);
   await expect(mine).toContainText(`${title} B`);
   await expect(mine).toContainText('new version');

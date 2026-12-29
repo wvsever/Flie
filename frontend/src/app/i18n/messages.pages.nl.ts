@@ -13422,6 +13422,12 @@ export const pagesNl: PageMessages = {
   'documents.access.supervisors': 'De werfleiders van de werf',
   'documents.access.crew': 'De werfleiders en de ploeg van de werf',
   'documents.accessSaved': 'Bewaard. Wie op de werf is, ziet het zodra de pagina opnieuw opent.',
+  'documents.tellCrew': 'Laat het de ploeg van {site} weten',
+  'documents.tellCrewOf': 'Laat de ploeg van {site} weten dat {name} er is',
+  'documents.crewNew':
+    'Er is een document voor deze werf: “{name}”. Open het in Flie onder “Documenten voor deze werf”.',
+  'documents.crewNewVersion':
+    'Er is een nieuwe versie van “{older}” (toegevoegd op {day}): “{name}”. Werk niet meer met de oude. Open de nieuwe in Flie onder “Documenten voor deze werf”.',
   'siteDocuments.title': 'Documenten voor deze werf',
   'siteDocuments.hint':
     'Van het kantoor. Heb je er eerder een gedownload, open het dan hier opnieuw: alleen de nieuwste versie staat in de lijst. Je hebt signaal nodig om er een te openen.',

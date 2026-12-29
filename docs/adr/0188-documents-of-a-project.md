@@ -64,7 +64,7 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `03
 - **Removing.** Without the newest version, the one before it is the newest again, also on the site, and the question before removing says so. Removing one in the middle joins its neighbours.
 - **Rollback.** An older Worker ignores the column and shows a site every version that is open to it again.
 
-Not built: a version number, comparing two drawings, and a message to the crew when a newer one arrives.
+Not built: a version number, and comparing two drawings. Telling the crew has an amendment of its own, below.
 
 ## Amendment: documents without a signal (29 December 2026)
 
@@ -77,3 +77,14 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). No migration:
 - **What goes:** with a signal, Today drops a file that was replaced or closed or is of another day's site, and everything once the choice is off. A phone that never opens Today with a signal again keeps its copies.
 - **The site's own page** still needs a signal, as before.
 - **Alternatives.** Keeping them without asking the company was rejected for the reason above. Refusing to open a kept file after some days was rejected: the date tells the reader, and an old drawing can still be the right one.
+
+## Amendment: telling the crew (29 December 2026)
+
+Accepted by the agent for [BC40](../belgian-construction/bc40.md). No migration and no server change.
+
+- **Why.** A newer drawing took the older one's place without a word, so a crew that had already looked that day could go on from the old one.
+- **Flie starts the message, a person sends it.** Beside a document the crew may open, the office gets one link per active site of the project. It opens that site's crew messages ([ADR 0034](0034-crew-messages.md)) with an instruction already written: which document, and for a newer version which older one not to work from. The sender can change it, add languages, choose today or tomorrow and ask for a confirmation.
+- **Not for a replaced document**, nor for one that only supervisors may open: the crew could not open it.
+- **Nothing links the message to the document.** The text stays as it was sent when the document is later replaced or closed.
+
+Rejected: sending it automatically, because a correction of a typing error needs no message, and because the crew of the day may not be the crew the drawing is for. Evidence: [EV-7cba6e67-d920-4558-9d92-a380a745b547](../evidence/ev-7cba6e67-d920-4558-9d92-a380a745b547.md).

@@ -13557,6 +13557,12 @@ export const pagesFr: PageMessages = {
   'documents.access.supervisors': 'Les chefs de ce chantier',
   'documents.access.crew': 'Les chefs et l’équipe de ce chantier',
   'documents.accessSaved': 'Enregistré. Le chantier le voit dès que la page s’ouvre à nouveau.',
+  'documents.tellCrew': 'Prévenir l’équipe de {site}',
+  'documents.tellCrewOf': 'Prévenir l’équipe de {site} pour {name}',
+  'documents.crewNew':
+    'Il y a un document pour ce chantier : « {name} ». Ouvrez-le dans Flie sous « Documents pour ce chantier ».',
+  'documents.crewNewVersion':
+    'Il y a une nouvelle version de « {older} » (ajoutée le {day}) : « {name} ». Ne travaillez plus avec l’ancienne. Ouvrez la nouvelle dans Flie sous « Documents pour ce chantier ».',
   'siteDocuments.title': 'Documents pour ce chantier',
   'siteDocuments.hint':
     'Du bureau. Si vous en avez déjà téléchargé un, ouvrez-le à nouveau ici : seule la version la plus récente est dans la liste. Il faut du réseau pour en ouvrir un.',
