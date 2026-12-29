@@ -14045,6 +14045,18 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '5e787630726cd3660f8dc171e808dc144b310181a84fe64687c20ffc4f64fc3f',
   },
   {
+    id: 'fod-waso-employment-contracts-amounts-2027-01-01',
+    title:
+      'FOD WASO news: adjustment on 1 January 2027 of the wage amounts set by the Act of 3 July 1978, including the art. 29 threshold (not law)',
+    url: 'https://werk.belgie.be/nl/news/aanpassing-op-1-januari-2027-van-de-loonbedragen-bepaald-bij-de-wet-van-3-juli-1978',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    effectiveFrom: '2027-01-01',
+    ext: 'html',
+    sha256: 'd8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931',
+  },
+  {
     id: 'rsz-dmfa-remuneration-codes',
     title: 'RSZ administrative instructions, filling in the DmfA, remuneration codes (not law)',
     url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/fill_in_dmfa/dmfa_fillinrules/salarydata/remunerationcode.html',
