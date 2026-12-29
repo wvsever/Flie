@@ -5919,6 +5919,20 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.categoryHint':
     'Zoals de vergunning ze vermeldt. Flie leidt uit de categorie geen geldigheid af: typ de einddatum die op de vergunning staat.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.bans.title': 'Wanneer uitzonderlijk vervoer niet mag rijden',
+  'vehiclePapers.bans.permit': 'De vergunning kan iets anders bepalen; lees die dus eerst.',
+  'vehiclePapers.bans.day':
+    'Van 6.00 tot 21.00 uur: breder dan 4,00 m, langer dan 30,00 m, of breder dan 3,50 m op een autosnelweg met minder dan drie rijstroken in de rijrichting.',
+  'vehiclePapers.bans.rush':
+    'Van 7.00 tot 9.00 en van 16.00 tot 18.00 uur, in Wallonië alleen op werkdagen. Niet voor een voertuig van hoogstens 60 ton, 3,50 m breed en 27 m lang, tenzij de vergunning bijzondere manoeuvres of een lagere snelheid oplegt.',
+  'vehiclePapers.bans.weekend':
+    'In het weekend, tot zondag middernacht: vanaf zaterdag 12.00 uur in Vlaanderen en Brussel, vanaf zaterdag 22.00 uur in Wallonië. Sommige kraanwagens zijn vrijgesteld.',
+  'vehiclePapers.bans.holidays':
+    'Op feestdagen in Vlaanderen en Brussel, vanaf 16.00 uur de dag voordien tot middernacht. De Waalse tekst noemt geen feestdagen.',
+  'vehiclePapers.bans.weather':
+    'Bij slecht weer. Vlaanderen en Brussel: sneeuw of ijzel op de weg, mist, of sneeuwval of regen met minder dan 200 m zicht. Wallonië: een waarschuwing van het KMI, oranje of rood voor gladheid of mist, rood voor wind, regen of onweer.',
+  'vehiclePapers.bans.source':
+    'Koninklijk besluit van 2 juni 2010, art. 30 (tekst tot 13 augustus 2024), voor Vlaanderen en Brussel; Waals besluit van 21 maart 2024, art. 35. Flie weet niet welke rit uitzonderlijk vervoer is en controleert niets. Gelezen door een AI; geen jurist keek het na.',
   'vehiclePapers.onBoardHint':
     'De vergunning en de eventuele bijlagen moeten aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is. In Vlaanderen moet het de originele zijn (koninklijk besluit van 2 juni 2010, art. 36); in Wallonië geldt het decreet van 4 april 2019 (art. 8, § 2). Vraag het voor Brussel aan de overheid die de vergunning gaf. Flie controleert dit niet. Niet nagekeken door een specialist.',
   'vehiclePapers.addFile': 'Het document zelf toevoegen',
@@ -10012,6 +10026,46 @@ export const pagesNl: PageMessages = {
   'planPartTime.late':
     '{name}, {date}: de laatste dag voor de kennisgeving was {last}. De werknemer mag deze wijziging weigeren.',
   'planPartTime.note': 'U kunt nog altijd publiceren. Termijnen en afwijkingen:',
+  'mealDays.title': 'Dagen voor maaltijdcheques',
+  'mealDays.intro':
+    'Hoeveel dagen elke werknemer in een kwartaal echt werkte, uit de goedgekeurde weken: één cheque per dag.',
+  'mealDays.reminder':
+    'Geeft je onderneming maaltijdcheques? Zet het aantal van vorig kwartaal recht uiterlijk op {date}: zie Dagen voor maaltijdcheques.',
+  'mealDays.quarter': 'Kwartaal',
+  'mealDays.previous': 'Vorig kwartaal',
+  'mealDays.next': 'Volgend kwartaal',
+  'mealDays.quarterName': 'Kwartaal {number} van {year}',
+  'mealDays.list': 'Dagen per werknemer',
+  'mealDays.early':
+    'De bouw-cao over maaltijdcheques begint op 1 april 2026. Voor dit kwartaal tellen alleen de regels van je onderneming.',
+  'mealDays.correction': 'Zet het aantal cheques van dit kwartaal recht uiterlijk op {date}.',
+  'mealDays.days': 'Gewerkte dagen: {days}',
+  'mealDays.month': '{month}: {days}',
+  'mealDays.byHours': 'Cheques volgens uren: {count}',
+  'mealDays.waiting': 'Dagen die op goedkeuring wachten, niet geteld: {days}',
+  'mealDays.note.student':
+    'Dagen met een studentenovereenkomst: {days}. De bouw-cao geeft daarvoor geen cheques.',
+  'mealDays.note.flexi':
+    'Dagen met een flexi-job: {days}. De bouw-cao geeft daarvoor geen cheques.',
+  'mealDays.note.otherStaff':
+    'Dagen als personeel buiten PC 124: {days}. De bouw-cao gaat niet over hen.',
+  'mealDays.note.unknownStaff':
+    'Dagen waarvoor Flie niet weet of dit een arbeider onder PC 124 is: {days}.',
+  'mealDays.empty': 'Geen geregistreerde dagen in dit kwartaal.',
+  'mealDays.unknown':
+    'Niet geteld, omdat voor sommige dagen geen tewerkstelling geregistreerd is: {names}.',
+  'mealDays.download': 'Lijst downloaden (CSV)',
+  'mealDays.hoursTitle': 'In de plaats volgens uren tellen',
+  'mealDays.hoursHint':
+    'Alleen voor een onderneming met verschillende arbeidsregelingen tegelijk die deze methode vastlegde in een cao of, waar dat mag, in haar arbeidsreglement. Beide cijfers staan daarin. Flie bewaart ze niet.',
+  'mealDays.dailyHours': 'Normale uren per dag van een voltijdse werknemer',
+  'mealDays.maximumDays': 'Meeste dagen die een voltijdse werknemer in het kwartaal kan werken',
+  'mealDays.limitsTitle': 'Wat de lijst niet weet',
+  'mealDays.limits':
+    'Werk over middernacht telt op de dag waarop het begon. Uitzendkrachten staan er niet bij: vraag het uitzendkantoor naar hun cheques. Studenten en flexi-jobbers worden alleen vermeld als je die lijsten in Flie bijhoudt. Een maaltijd die je onderneming betaalt of geeft, kan het aantal veranderen; Flie weet daar niets van.',
+  'mealDays.amounts': 'Hoeveel een cheque waard is, en andere toeslagen',
+  'mealDays.source':
+    'Cao 199088 van PC 124 van 19 maart 2026, art. 1 en 11 tot 13; koninklijk besluit van 28 november 1969, art. 19bis, § 2, 2°. Gelezen door een AI; geen jurist keek het na.',
   'teamWork.title': 'Ploegwerk op de werf',
   'teamWork.intro':
     'Geef aan wie op een werf samenwerkte en aan welke taak. Flie maakt dan de maandlijst voor uw loonadministratie.',
