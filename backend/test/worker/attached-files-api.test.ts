@@ -1094,3 +1094,93 @@ describe('the receipt itself with a waste removal (BC52, ADR 0115)', () => {
     expect([await keys(), await rows('SELECT id FROM waste_removal_files')]).toEqual([[], []]);
   });
 });
+
+describe('the invoice itself with a supplier invoice (BC38, ADR 0080)', () => {
+  const INVOICE = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000501';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const file = (id: string): string => `/supplier-invoices/${INVOICE}/files/${id}`;
+  const files = async (): Promise<unknown> =>
+    (await json(await raw('GET', '/supplier-invoice-files')))['files'];
+  const record = (issuedOn: string) =>
+    send(
+      'POST',
+      '/supplier-invoices',
+      {
+        id: INVOICE,
+        kind: 'invoice',
+        companyNumber: '0876543270',
+        supplierName: 'Roofing Example (synthetic)',
+        number: 'SYNTH/12',
+        issuedOn,
+        dueOn: null,
+        netCents: 10_000,
+        vatCents: 2_100,
+        projectId: null,
+      },
+      201,
+    );
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  it('is stored sealed, downloaded under supplier and number, and audited on the invoice', async () => {
+    await record(today);
+    const id = await add();
+    expect(await files()).toEqual([
+      expect.objectContaining({ id, invoiceId: INVOICE, sizeBytes: PDF.length }),
+    ]);
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', file(id));
+    expect(read.headers.get('content-disposition')).toMatch(
+      /^attachment; filename="[\w .()-]+\.pdf"$/,
+    );
+    expect(await read.text()).toBe(TEXT);
+    await send('DELETE', file(id));
+    expect([await files(), await keys()]).toEqual([[], []]);
+    expect(
+      await rows(
+        "SELECT action, metadata FROM audit_events WHERE action LIKE 'supplier-invoice.file-%' ORDER BY action",
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `supplier-invoice.file-${change}`,
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('is for administrators only', async () => {
+    await record(today);
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/supplier-invoice-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', file(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', file(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', file(id), { cookie })).status).toBe(403);
+    }
+  });
+
+  it('closes at once when its invoice is removed, and goes at night', async () => {
+    await record(today);
+    const id = await add();
+    await nightly();
+    expect(await keys()).toHaveLength(1);
+    await send('DELETE', `/supplier-invoices/${INVOICE}`);
+    expect((await raw('GET', file(id))).status).toBe(404);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM supplier_invoice_files')]).toEqual([[], []]);
+  });
+
+  it('goes with an invoice past the years for payments', async () => {
+    await record(today);
+    const id = await add();
+    await env.DB.prepare("UPDATE supplier_invoices SET issued_on = '2001-01-01'").run();
+    await nightly();
+    expect((await raw('GET', file(id))).status).toBe(404);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM supplier_invoice_files')]).toEqual([[], []]);
+  });
+});

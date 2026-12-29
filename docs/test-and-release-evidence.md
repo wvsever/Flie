@@ -272,3 +272,4 @@
 | [EV-54541de8-1849-4c70-ad1d-bbbd88b1ea44](evidence/ev-54541de8-1849-4c70-ad1d-bbbd88b1ea44.md#ev-54541de8-1849-4c70-ad1d-bbbd88b1ea44) | The premium for a worker's course (BC74) |
 | [EV-c5f54f45-0ad8-427e-b923-5bc4bee79873](evidence/ev-c5f54f45-0ad8-427e-b923-5bc4bee79873.md#ev-c5f54f45-0ad8-427e-b923-5bc4bee79873) | Official registrations in the inspection dossier (BC37) |
 | [EV-028248d9-d5fc-4919-855c-26e7f2a54bb9](evidence/ev-028248d9-d5fc-4919-855c-26e7f2a54bb9.md#ev-028248d9-d5fc-4919-855c-26e7f2a54bb9) | The quotation itself by e-mail (BC69) |
+| [EV-7ff5e4bb-e756-47ae-9c83-173034093894](evidence/ev-7ff5e4bb-e756-47ae-9c83-173034093894.md#ev-7ff5e4bb-e756-47ae-9c83-173034093894) | The invoice itself with a supplier invoice (BC38) |

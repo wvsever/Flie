@@ -62,3 +62,16 @@ Status: accepted by the agent on 28 December 2026. The same field, in the page o
 Adding a worker, site, order or tool clears the search, so that the new line is in sight. The list of projects under **Sites** has no search: its rows hold forms, and hiding a row would lose what somebody typed in it.
 
 Evidence: [EV-91d9d67e-b674-4a35-8e82-42798fc02afd](../evidence/ev-91d9d67e-b674-4a35-8e82-42798fc02afd.md).
+
+## Amendment: the invoice itself as a file (29 December 2026)
+
+Status: accepted by the agent on 29 December 2026 within [BC38](../belgian-construction/bc38.md), under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. Migration `0314_supplier_invoice_files.sql`.
+
+Flie kept the facts of a supplier's invoice only. Whoever approves or pays one had to look for the paper elsewhere. An administrator can now add the invoice itself to its line: a PDF or a scan, at most five files per invoice and 5 MB each. Adding one is never asked for, and Flie does not read it.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget. Without the key nothing can be added or opened; removing still works. A table of its own.
+- **Administrators only,** like the invoices.
+- **Still not the company's archive.** A file goes with its invoice: when an administrator removes either, or after the years the company chose for payments. Those years can be shorter than the law asks a company to keep an invoice, so the page says to keep it in the accounting too. The next nightly run deletes row and object.
+- **The structured XML file** is still read on the device and not stored, and what comes from a Peppol provider's inbox is not kept either.
+
+Evidence: [EV-7ff5e4bb-e756-47ae-9c83-173034093894](../evidence/ev-7ff5e4bb-e756-47ae-9c83-173034093894.md).

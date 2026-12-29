@@ -777,6 +777,10 @@ export type RouteId =
   | 'wasteRemovalFile.get'
   | 'wasteRemovalFile.put'
   | 'wasteRemovalFile.remove'
+  | 'supplierInvoiceFiles.list'
+  | 'supplierInvoiceFile.get'
+  | 'supplierInvoiceFile.put'
+  | 'supplierInvoiceFile.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -1908,6 +1912,16 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'wasteRemovalFile.get',
       PUT: 'wasteRemovalFile.put',
       DELETE: 'wasteRemovalFile.remove',
+    },
+  },
+  // The invoice itself with a supplier invoice (BC38, ADR 0080); administrators only.
+  { path: '/supplier-invoice-files', methods: { GET: 'supplierInvoiceFiles.list' } },
+  {
+    path: '/supplier-invoices/:id/files/:fileId',
+    methods: {
+      GET: 'supplierInvoiceFile.get',
+      PUT: 'supplierInvoiceFile.put',
+      DELETE: 'supplierInvoiceFile.remove',
     },
   },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },

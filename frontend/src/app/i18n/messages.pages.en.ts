@@ -7544,7 +7544,7 @@ export const pagesEn = {
   'supplierInvoices.hint':
     'Record an invoice or credit note you received, link it to a project and start its payment from here.',
   'supplierInvoices.never':
-    'Flie keeps the main facts only. Keep the invoice itself in your accounting. Flie does not book or pay it, and does not say it is valid.',
+    'Flie keeps the main facts, and the invoice itself when you add it. It is not your archive: keep the invoice in your accounting too. Flie does not book or pay it, and does not say it is valid.',
   'supplierInvoices.addTitle': 'Record an invoice',
   'supplierInvoices.file': 'Invoice file (optional)',
   'supplierInvoices.fileHint':
@@ -7600,6 +7600,7 @@ export const pagesEn = {
   'supplierInvoices.truncated': 'Only the 1,000 latest are shown.',
   'supplierInvoices.due': 'due {day}',
   'supplierInvoices.amounts': '{net} without VAT, {vat} VAT',
+  'supplierInvoices.addFile': 'Add the invoice as a PDF or scan',
   'supplierInvoices.keptUntil': 'kept until the end of {year}',
   'supplierInvoices.notKnown': 'Not in a project’s chain and never checked.',
   'supplierInvoices.pay': 'Before you pay',

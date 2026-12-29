@@ -55,6 +55,21 @@ test('the office records a received invoice once and starts its payment', async 
   await expect(page.getByRole('status')).toContainText(`Project of ${number} saved.`);
   await expectNoAxeViolations(page);
 
+  // The PDF the supplier sent, stored encrypted and only downloaded.
+  const line = page.locator(`[data-invoice="${number}"]`);
+  await line.getByText(/^\s*Add the invoice as a PDF or scan/).click();
+  await line.getByLabel(/^File for Roofing Example/).setInputFiles({
+    name: 'invoice.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic invoice'),
+  });
+  const paper = line.getByRole('link', { name: /^Download PDF/ });
+  await expect(paper).toBeVisible();
+  const saved = page.waitForEvent('download');
+  await paper.click();
+  expect((await saved).suggestedFilename()).toMatch(/\.pdf$/);
+  await expectNoAxeViolations(page);
+
   // The supplier is in no chain and was never checked: record a check first.
   await page.getByRole('link', { name: /^Record a check for Roofing Example/ }).click();
   const check = page.getByRole('form', { name: 'Record a check' });

@@ -4614,10 +4614,21 @@ const wasteFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> =>
   enabled: async () => (await currentChoices(wasteDeps(c).choices)).wasteRegister,
 });
 
+const supplierInvoiceFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'supplier-invoice'),
+  kind: 'supplier-invoice',
+  nameOf: async (invoiceId) => {
+    const invoice = await new D1SupplierInvoiceStore(c.env.DB).get(invoiceId);
+    return invoice === null ? null : `${invoice.supplierName} ${invoice.number}`;
+  },
+  enabled: () => Promise.resolve(true),
+});
+
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
   deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
-  owner: 'paperId' | 'visitId' | 'inspectionId' | 'removalId',
+  owner: 'paperId' | 'visitId' | 'inspectionId' | 'removalId' | 'invoiceId',
 ): Record<'list' | 'get' | 'put' | 'remove', Handler> {
   const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
     id,
@@ -4661,6 +4672,7 @@ const visitFiles = recordFileHandlers(visitFileDeps, 'visitId');
 const inspectionFiles = recordFileHandlers(inspectionFileDeps, 'inspectionId');
 const vehiclePaperFiles = recordFileHandlers(vehiclePaperFileDeps, 'paperId');
 const wasteRemovalFiles = recordFileHandlers(wasteFileDeps, 'removalId');
+const supplierInvoiceFiles = recordFileHandlers(supplierInvoiceFileDeps, 'invoiceId');
 
 /** Files attached to a record (BC37, BC40, BC43, BC45, BC52, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0115, 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
@@ -4684,6 +4696,10 @@ const ATTACHED_FILE_HANDLERS = {
   'wasteRemovalFile.get': wasteRemovalFiles.get,
   'wasteRemovalFile.put': wasteRemovalFiles.put,
   'wasteRemovalFile.remove': wasteRemovalFiles.remove,
+  'supplierInvoiceFiles.list': supplierInvoiceFiles.list,
+  'supplierInvoiceFile.get': supplierInvoiceFiles.get,
+  'supplierInvoiceFile.put': supplierInvoiceFiles.put,
+  'supplierInvoiceFile.remove': supplierInvoiceFiles.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,
