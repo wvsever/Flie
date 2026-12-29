@@ -698,6 +698,18 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `UPDATE quotation_answers SET customer_id = NULL WHERE customer_id IN (${OLD_CUSTOMERS})`,
   },
   { sql: `DELETE FROM handover_receipts WHERE customer_id IN (${OLD_CUSTOMERS})` },
+  // The signed copies of quotations (BC69, ADR 0067) hold a customer's name and signature. They
+  // go with a customer of the project, before the access rows that say who that is, and once the
+  // project was archived before the cutoff. The next sweep of files deletes them.
+  {
+    sql: `UPDATE quotation_signed_copies SET revision_id = NULL WHERE id IN (
+     SELECT s.id FROM quotation_signed_copies s
+       JOIN quotation_revisions r ON r.id = s.revision_id
+       JOIN quotations q ON q.id = r.quotation_id JOIN projects p ON p.id = q.project_id
+     WHERE (p.state = 'archived' AND p.updated_at < ?2)
+       OR p.id IN (SELECT a.project_id FROM customer_project_access a
+         WHERE a.customer_id IN (${OLD_CUSTOMERS})))`,
+  },
   // Access rows of those customers, and any access that ended before the cutoff day or is to a
   // project archived before the cutoff, so it no longer keeps that project.
   {

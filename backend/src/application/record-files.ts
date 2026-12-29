@@ -3,7 +3,8 @@
  * certificate of a maintenance visit (BC57, ADR 0116), the report of an equipment inspection
  * (BC37, ADR 0111), a vehicle's paper (BC45, ADR 0049), the receipt of a waste removal (BC52,
  * ADR 0115) a supplier's invoice (BC38, ADR 0080) or
- * a paper of a damage file (BC73, ADR 0139). An administrator adds, opens and removes a scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
+ * a paper of a damage file (BC73, ADR 0139)
+ * or the signed copy of a quotation (BC69, ADR 0067). An administrator adds, opens and removes a scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
  */
 import {
   DOCUMENT_MAX_BYTES,
@@ -32,7 +33,8 @@ export type RecordKind =
   | 'vehicle-paper'
   | 'waste-removal'
   | 'supplier-invoice'
-  | 'damage-file';
+  | 'damage-file'
+  | 'signed-quotation';
 export interface RecordOwner {
   readonly kind: RecordKind;
   readonly id: string;
@@ -46,8 +48,8 @@ export interface RecordFile {
   readonly addedAt: string;
 }
 export interface RecordFileStore extends FileStore<RecordOwner> {
-  /** The stored files of every record of this kind, oldest first. */
-  all(): Promise<RecordFile[]>;
+  /** The stored files of every record of this kind, or of one record; oldest first. */
+  all(recordId?: string): Promise<RecordFile[]>;
 }
 export interface RecordFileDeps extends FileDeps<RecordOwner> {
   readonly attached: RecordFileStore;
@@ -64,6 +66,7 @@ const switchedOff = fail({ kind: 'conflict', reason: 'switched-off' });
 export async function listRecordFiles(
   deps: RecordFileDeps,
   actor: Actor | null,
+  recordId?: string,
 ): Promise<
   Result<{
     readonly files: readonly RecordFile[];
@@ -73,7 +76,7 @@ export async function listRecordFiles(
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const files = (await deps.enabled()) ? await deps.attached.all() : [];
+  const files = (await deps.enabled()) ? await deps.attached.all(recordId) : [];
   return ok({ files, ready: deps.sealer !== null });
 }
 

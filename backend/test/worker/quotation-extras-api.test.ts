@@ -3,7 +3,16 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
-import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+import {
+  call,
+  DEMO,
+  json,
+  ORIGIN,
+  resetDatabase,
+  signIn,
+  workerEnv,
+  type EnvOverrides,
+} from '../support/api';
 
 // BC10 and BC18, ADR 0163: extra work with a price, approved by the customer, then billed.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
@@ -449,5 +458,138 @@ describe('extra work the customer approves', () => {
     expect(await answers()).toMatchObject([
       { answer: 'approved', answeredOn: today, customerName: null },
     ]);
+  });
+});
+
+describe('the signed copy of a quotation (BC69, ADR 0067)', () => {
+  const TEXT = '%PDF-1.7 signed by Dana Homeowner (synthetic)';
+  const KEYED: EnvOverrides = {
+    OFFICIAL_ID_KEY: btoa(
+      String.fromCharCode(...Array.from({ length: 32 }, (_, index) => index + 1)),
+    ),
+  };
+  const file = (id: string, rev = revision): string => `/quotation-revisions/${rev}/files/${id}`;
+  const raw = (method: string, path: string, cookie = admin): Promise<Response> =>
+    Promise.resolve(
+      worker.fetch(
+        new Request(`${ORIGIN}/api/v1${path}`, {
+          method,
+          headers: { cookie, 'content-type': 'application/pdf', 'sec-fetch-site': 'same-origin' },
+          ...(method === 'PUT' ? { body: new TextEncoder().encode(TEXT) } : {}),
+        }),
+        workerEnv(KEYED),
+      ),
+    );
+  const add = async (rev = revision): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', file(id, rev))).status).toBe(201);
+    return id;
+  };
+  const list = async (rev = revision) =>
+    (await json<{ files: unknown[] }>(await raw('GET', `/quotation-revisions/${rev}/files`))).files;
+  const nightly = () =>
+    worker.scheduled(
+      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+      workerEnv(KEYED),
+    );
+  const left = async (): Promise<number[]> => [
+    (await rows('SELECT id FROM quotation_signed_copies')).length,
+    (await env.FILES.list()).objects.length,
+  ];
+  const keepYears = async (): Promise<void> => {
+    const { version } = await send('GET', '/retention-policy');
+    await send('PUT', '/retention-policy', { endedRecordYears: 1, version });
+  };
+
+  beforeEach(async () => {
+    for (const { key } of (await env.FILES.list()).objects) await env.FILES.delete(key);
+  });
+
+  it('is kept sealed with its own version, downloaded and removed', async () => {
+    const other = await sent('Another one (synthetic)');
+    const id = await add();
+    await add(other.rev);
+    expect(await list()).toEqual([
+      expect.objectContaining({ id, revisionId: revision, contentType: 'application/pdf' }),
+    ]);
+    for (const { key } of (await env.FILES.list()).objects)
+      expect(await (await env.FILES.get(key))?.text()).not.toContain('Dana');
+    const read = await raw('GET', file(id));
+    expect(read.headers.get('content-disposition')).toMatch(/^attachment; filename="signed/);
+    expect(await read.text()).toBe(TEXT);
+    expect((await raw('GET', file(id, other.rev))).status).toBe(404);
+    expect((await raw('DELETE', file(id))).status).toBe(200);
+    expect([await list(), await left()]).toEqual([[], [1, 1]]);
+    expect(
+      await rows(
+        `SELECT action, metadata FROM audit_events WHERE resource_id = '${revision}'
+           AND action LIKE '%signed-copy%' ORDER BY action`,
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `quotation-revision.signed-copy-${change}`,
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('takes none for a draft, and is for administrators only', async () => {
+    const [id, draft] = [crypto.randomUUID(), crypto.randomUUID()];
+    await send(
+      'POST',
+      '/quotations',
+      { id, revisionId: draft, projectId: PROJECT, title: 'D' },
+      201,
+    );
+    expect((await raw('PUT', file(crypto.randomUUID(), draft))).status).toBe(404);
+    const stored = await add();
+    for (const role of [DEMO.supervisor, DEMO.employee]) {
+      const cookie = await signIn(role);
+      const path = `/quotation-revisions/${revision}/files`;
+      expect((await raw('GET', path, cookie)).status).toBe(403);
+      expect((await raw('GET', file(stored), cookie)).status).toBe(403);
+      expect((await raw('PUT', file(crypto.randomUUID()), cookie)).status).toBe(403);
+      expect((await raw('DELETE', file(stored), cookie)).status).toBe(403);
+    }
+    expect((await raw('GET', file(stored), dana.cookie)).status).toBe(401);
+  });
+
+  it('is named in the customer’s export and goes when they are erased', async () => {
+    const id = await add();
+    await nightly();
+    expect(await left()).toEqual([1, 1]);
+    const { sections } = (await send('GET', `/customers/${dana.id}/export`)) as {
+      sections: Record<string, unknown[]>;
+    };
+    expect(sections['signedQuotations']).toMatchObject([{ version: 1, sizeBytes: TEXT.length }]);
+    await env.DB.prepare("UPDATE customers SET state = 'deactivated', deactivated_at = ?")
+      .bind(new Date().toISOString())
+      .run();
+    await send('POST', `/customers/${dana.id}/erase`, {
+      confirmName: 'Dana Homeowner (synthetic)',
+    });
+    expect((await raw('GET', file(id))).status).toBe(404);
+    await nightly();
+    expect(await left()).toEqual([0, 0]);
+  });
+
+  it.each([
+    [
+      'its customer was deactivated',
+      "UPDATE customers SET state = 'deactivated', deactivated_at = '2001-01-01T00:00:00.000Z'",
+    ],
+    [
+      'its project was archived',
+      "UPDATE projects SET state = 'archived', updated_at = '2001-01-01T00:00:00.000Z'",
+    ],
+  ])('goes once %s longer ago than the period of ended records', async (_, change) => {
+    await add();
+    await env.DB.prepare(change).run();
+    await nightly();
+    expect(await left()).toEqual([1, 1]);
+    await keepYears();
+    await nightly();
+    await nightly();
+    expect(await left()).toEqual([0, 0]);
   });
 });

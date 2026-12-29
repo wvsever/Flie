@@ -52,6 +52,7 @@ import {
   type TypedPremium,
 } from './quotation-premium';
 import { QuotationMeasures } from './quotation-measures';
+import { QuotationSigned } from './quotation-signed';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
 import { QuotationPriceChange, type NewPrices } from './quotation-price-change';
 import { QuotationVat } from './quotation-vat';
@@ -107,6 +108,7 @@ type Parsed = TotalsLine & {
     QuotationHolds,
     QuotationMail,
     QuotationMeasures,
+    QuotationSigned,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -632,6 +634,14 @@ type Parsed = TotalsLine & {
               [contract]="contract()"
             />
           </article>
+          <!-- Kept per version: a copy is signed for one price. -->
+          @for (each of [shown]; track each.id) {
+            <flie-quotation-signed
+              [revisionId]="each.id"
+              [title]="each.title"
+              [version]="each.number"
+            />
+          }
           @if (shown.safetyPlan.requested) {
             <!-- Kept per version, so another version's papers are read afresh. -->
             @for (each of [shown]; track each.id) {
