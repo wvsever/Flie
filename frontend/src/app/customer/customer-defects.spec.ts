@@ -47,6 +47,8 @@ describe('CustomerDefects (BC64, ADR 0193)', () => {
     await settle(fixture);
   };
   afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
     http.verify();
   });
 
@@ -93,5 +95,52 @@ describe('CustomerDefects (BC64, ADR 0193)', () => {
     select.dispatchEvent(new Event('change'));
     await settle(fixture);
     expect(must(root().querySelector('button')).disabled).toBe(false);
+  });
+
+  it('adds a photo to an open report, again under the same id after a failure', async () => {
+    // The test page has no canvas, so the photo goes as it was picked.
+    vi.stubGlobal('createImageBitmap', () =>
+      Promise.resolve({ width: 1, height: 1, close: () => undefined }),
+    );
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage: () => undefined,
+    } as unknown as null);
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((done) => {
+      done(new Blob(['x'], { type: 'image/webp' }));
+    });
+    const [report] = FOUND.reports;
+    const open1 = {
+      ...must(report ?? null),
+      progress: 'received' as const,
+      photos: 1,
+      photosLeft: 1,
+    };
+    await open({ ...FOUND, reports: [open1, { ...open1, id: 'r2', photosLeft: 0 }] });
+    expect(root().querySelectorAll('input[type="file"]')).toHaveLength(1);
+    const picked = new File(['x'], 'sink.jpg', { type: 'image/jpeg', lastModified: 1 });
+    const pick = async (): Promise<void> => {
+      const field = must(root().querySelector<HTMLInputElement>('input[type="file"]'));
+      Object.defineProperty(field, 'files', { value: [picked], configurable: true });
+      field.dispatchEvent(new Event('change'));
+      await settle(fixture);
+    };
+    const sent = (): ReturnType<HttpTestingController['expectOne']> =>
+      http.expectOne(({ url }) => url.startsWith(`${PATH}/r1/photos/`));
+    await pick();
+    const first = sent();
+    expect(first.request.method).toBe('PUT');
+    first.flush(null, { status: 503, statusText: 'Unavailable' });
+    await settle(fixture);
+    http.expectOne(PATH).flush({ ...FOUND, reports: [open1] });
+    await settle(fixture);
+    await pick();
+    const again = sent();
+    expect(again.request.url).toBe(first.request.url);
+    again.flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne(PATH).flush({ ...FOUND, reports: [{ ...open1, photos: 2, photosLeft: 0 }] });
+    await settle(fixture);
+    expect(root().querySelector('input[type="file"]')).toBeNull();
+    expect(must(root().querySelector('[data-defect]')).textContent).toMatch(/2/);
   });
 });

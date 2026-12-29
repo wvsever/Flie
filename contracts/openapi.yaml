@@ -770,6 +770,50 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/defects/{reportId}/photos/{photoId}:
+    put:
+      operationId: putCustomerDefectPhoto
+      summary: Add a photo to a defect this customer reported (BC64, ADR 0193).
+      description: >-
+        At most 2 MiB, WebP, JPEG or PNG matching the Content-Type header, and stored encrypted. The customer cannot read
+        or remove it afterwards. A repeat answers 200 with replayed true. 409 reasons are switched-off, closed,
+        too-many-photos (five by the customer, ten per complaint), storage-budget and mutation-reused. An installation
+        without a key or photo storage answers 503, a demo installation 403. Another customer's report answers 404.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - name: reportId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: photoId
+          in: path
+          required: true
+          description: Chosen by the client, so a retried upload finds the same photo.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [replayed]
+                properties:
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /customer/extras/{id}/answer:
     post:
       operationId: answerCustomerExtra
@@ -18478,7 +18522,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -18585,6 +18629,7 @@ paths:
                 keepSiteDocuments: { type: boolean }
                 siteSupplementEntry: { type: boolean }
                 siteTravelEntry: { type: boolean }
+                customerDefectPhotos: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
@@ -25473,17 +25518,24 @@ components:
             version: { type: integer, minimum: 1 }
     CustomerDefectReport:
       type: object
-      required: [id, siteLabel, note, reportedOn, progress]
+      required: [id, siteLabel, note, reportedOn, progress, photos, photosLeft]
       properties:
         id: { type: string, format: uuid }
         siteLabel: { type: [string, 'null'] }
         note: { type: string, description: The customer's own words. }
         reportedOn: { type: string, format: date }
         progress: { type: string, enum: [received, in-progress, done, not-taken-on] }
+        photos: { type: integer, description: How many photos the customer added. }
+        photosLeft:
+          type: integer
+          description: >-
+            How many more they may add, of at most five; 0 for a closed report, while the choice
+            customerDefectPhotos is off, and on an installation without a key.
     AfterSalesPhoto:
       type: object
-      required: [id, contentType, sizeBytes, receivedAt]
+      required: [id, contentType, sizeBytes, receivedAt, byCustomer]
       properties:
+        byCustomer: { type: boolean, description: Whether the customer added it to their report. }
         id: { type: string, format: uuid }
         contentType: { type: string }
         sizeBytes: { type: integer }
@@ -26704,6 +26756,7 @@ components:
           keepSiteDocuments,
           siteSupplementEntry,
           siteTravelEntry,
+          customerDefectPhotos,
           recoveryYearJuly,
           quotationValidDays,
           weatherListActivity,
@@ -27020,6 +27073,9 @@ components:
         siteTravelEntry:
           type: boolean
           description: Whether supervisors record the daily travel of the crew at their own sites (BC35, ADR 0077); off by default.
+        customerDefectPhotos:
+          type: boolean
+          description: Whether customers add photos to a defect they report (BC64, ADR 0193); off by default, and needs customerDefects.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -27320,6 +27376,7 @@ components:
               keepSiteDocuments,
               siteSupplementEntry,
               siteTravelEntry,
+              customerDefectPhotos,
               quotationValidDays,
               recoveryYear,
               weatherList,
@@ -27433,6 +27490,7 @@ components:
             keepSiteDocuments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteSupplementEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteTravelEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            customerDefectPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }

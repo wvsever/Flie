@@ -34,3 +34,7 @@ An administrator can e-mail each of the three papers from the same page, as a co
 ## Amendment: reports by customers (24 December 2026)
 
 A customer can open a file from their own area, as a company choice that is off by default ([ADR 0193](0193-defects-reported-by-customers.md)).
+
+## Amendment: photos from customers (29 December 2026)
+
+A customer can add photos to the defect they reported, as a company choice that is off by default. They stand with the complaint, encrypted and marked as from the customer ([ADR 0193, amendment](0193-defects-reported-by-customers.md#amendment-29-december-2026-photos-from-the-customer)).

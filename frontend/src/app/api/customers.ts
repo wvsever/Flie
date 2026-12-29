@@ -200,6 +200,21 @@ export class CustomerApi {
     );
   }
 
+  /** A photo with a defect they reported; the office reads it, the customer not any more. */
+  async addDefectPhoto(
+    projectId: string,
+    reportId: string,
+    photoId: string,
+    image: Blob,
+  ): Promise<void> {
+    const path = [projectId, reportId, photoId].map(encodeURIComponent);
+    await this.api.send(
+      'PUT',
+      `/customer/projects/${path[0] ?? ''}/defects/${path[1] ?? ''}/photos/${path[2] ?? ''}`,
+      image,
+    );
+  }
+
   /** The handover file the office shared, with the version before it (ADR 0164). */
   customerHandover(projectId: string): Promise<CustomerHandoverPage> {
     return this.api.get<CustomerHandoverPage>(

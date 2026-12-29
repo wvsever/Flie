@@ -131,6 +131,9 @@ const LINKS = { visit: 'visitId', order: 'workOrderId', snag: 'snagId' } as cons
                     loading="lazy"
                   />
                 </a>
+                @if (photo.byCustomer === true) {
+                  <span class="muted small">{{ i18n.t('afterSales.photoByCustomer') }}</span>
+                }
                 <button
                   type="button"
                   class="btn btn-secondary"

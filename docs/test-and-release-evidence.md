@@ -264,3 +264,4 @@
 | [EV-7cc7a574-153d-4704-b71c-ebb54003d18a](evidence/ev-7cc7a574-153d-4704-b71c-ebb54003d18a.md#ev-7cc7a574-153d-4704-b71c-ebb54003d18a) | What changed after a week was given to payroll (BC35, BC53) |
 | [EV-20832e07-f166-475b-86cb-f073b866e508](evidence/ev-20832e07-f166-475b-86cb-f073b866e508.md#ev-20832e07-f166-475b-86cb-f073b866e508) | Agency limits and days away after an accident (BC15, BC8, BC37) |
 | [EV-6196857a-d125-49dc-9015-2336984180f3](evidence/ev-6196857a-d125-49dc-9015-2336984180f3.md#ev-6196857a-d125-49dc-9015-2336984180f3) | A project document for one site (BC40) |
+| [EV-ce45a834-15a2-459f-936d-d22c4f782126](evidence/ev-ce45a834-15a2-459f-936d-d22c4f782126.md#ev-ce45a834-15a2-459f-936d-d22c4f782126) | Photos from a customer with a defect (BC64) |

@@ -32,6 +32,7 @@ import type { PhotoStore } from './photo-ports';
 import type { ObjectStore, StoredObject } from './ports';
 import { addRecord, administrator, updateRecord, type RecordStore } from './records';
 import { fail, ok, type Result } from './result';
+import { NO_RECORD_KEY, UnreadableRecord, type FileSealer } from './sealed-records';
 import { today, type SiteDeps } from './sites';
 
 export interface AfterSalesPhotoView {
@@ -39,6 +40,8 @@ export interface AfterSalesPhotoView {
   readonly contentType: string;
   readonly sizeBytes: number;
   readonly receivedAt: string;
+  /** Whether the customer added it to their report (ADR 0193). */
+  readonly byCustomer: boolean;
 }
 /** A file as listed: with the names and dates of what it refers to. */
 export interface AfterSalesView extends AfterSalesFile {
@@ -71,6 +74,8 @@ export interface AfterSalesPhoto {
   readonly sha256: string;
   readonly state: 'reserved' | 'stored';
   readonly createdAt: string;
+  /** Added by the customer; its object is then sealed with the installation's key. */
+  readonly byCustomer: boolean;
 }
 type SweptPhoto = Pick<AfterSalesPhoto, 'id' | 'objectKey'>;
 export interface AfterSalesSweep {
@@ -93,10 +98,12 @@ export interface AfterSalesStore extends RecordStore<AfterSalesFields> {
   getPhoto(id: string): Promise<AfterSalesPhoto | null>;
   countPhotos(fileId: string): Promise<number>;
   reservePhoto(photo: AfterSalesPhoto): Promise<'reserved' | 'duplicate'>;
-  markPhotoStored(id: string, actorId: string, at: string): Promise<void>;
+  /** The actor is null when the customer added it. */
+  markPhotoStored(id: string, actorId: string | null, at: string): Promise<void>;
   removePhoto(id: string, actorId: string, at: string): Promise<boolean>;
   /**
-   * What the nightly run removes, in one call to D1: photos reserved before `reservedBefore`, and
+   * What the nightly run removes, in one call to D1: photos reserved before `reservedBefore`,
+   * photos by a customer whose report is gone because the customer was erased, and
    * the oldest files closed before `beforeDay` with their photos. Likewise the visits by an
    * inspectorate closed before `visitsBefore`, or whose site was archived before it.
    */
@@ -116,8 +123,12 @@ export interface AfterSalesDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choi
   readonly photos: PhotoStore;
   readonly objects: ObjectStore;
   readonly sha256Hex: (bytes: Uint8Array) => Promise<string>;
+  /** For the photos customers add; null without the installation's key. */
+  readonly fileSealer: () => Promise<FileSealer | null>;
 }
 
+/** What a customer's photo is bound to, beside its id. */
+const SCOPE = 'after_sales_photos.object';
 const switchedOff = fail({ kind: 'conflict', reason: 'switched-off' });
 const reused = fail({ kind: 'conflict', reason: 'mutation-reused' });
 const nowIn = (deps: AfterSalesDeps): string => new Date(deps.clock.now()).toISOString();
@@ -218,6 +229,7 @@ const photoView = (photo: AfterSalesPhoto): AfterSalesPhotoView => ({
   contentType: photo.contentType,
   sizeBytes: photo.sizeBytes,
   receivedAt: photo.createdAt,
+  byCustomer: photo.byCustomer,
 });
 
 /** Reserved first and marked stored once the object is written; a repeat completes or replays. */
@@ -230,10 +242,13 @@ export async function uploadAfterSalesPhoto(
   return allowed.ok ? storeFilePhoto(deps, allowed.value.userId, upload) : allowed;
 }
 
-/** Stores a photo for someone whose right to do so was checked: the office, or the technician. */
+/**
+ * Stores a photo for someone whose right to do so was checked: the office, the technician, or with
+ * null the customer who reported the defect, whose photo is sealed.
+ */
 export async function storeFilePhoto(
   deps: AfterSalesDeps,
-  actorId: string,
+  actorId: string | null,
   upload: PhotoUpload,
 ): Promise<PhotoOutcome> {
   const { fileId, photoId, bytes } = upload;
@@ -245,14 +260,26 @@ export async function storeFilePhoto(
   if (type === null || !isPhotoType(upload.declaredType) || upload.declaredType !== type)
     return fail({ kind: 'invalid', field: 'contentType', reason: 'type' });
 
+  const byCustomer = actorId === null;
+  const sealer = byCustomer ? await deps.fileSealer() : null;
+  if (byCustomer && sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
   const sha256 = await deps.sha256Hex(bytes);
   const write = async (photo: AfterSalesPhoto, replayed: boolean): Promise<PhotoOutcome> => {
-    await deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType });
+    await (sealer === null
+      ? deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType })
+      : deps.objects.put(photo.objectKey, await sealer.sealFile(SCOPE, photo.id, bytes), {
+          contentType: 'application/octet-stream',
+        }));
     await deps.afterSales.markPhotoStored(photo.id, actorId, nowIn(deps));
     return ok({ photo: photoView(photo), replayed });
   };
   const replay = async (existing: AfterSalesPhoto | null): Promise<PhotoOutcome> => {
-    if (existing?.fileId !== fileId || existing.sha256 !== sha256) return reused;
+    if (
+      existing?.fileId !== fileId ||
+      existing.sha256 !== sha256 ||
+      existing.byCustomer !== byCustomer
+    )
+      return reused;
     return existing.state === 'stored'
       ? ok({ photo: photoView(existing), replayed: true })
       : write(existing, true);
@@ -273,6 +300,7 @@ export async function storeFilePhoto(
     sha256,
     state: 'reserved',
     createdAt: nowIn(deps),
+    byCustomer,
   };
   return (await deps.afterSales.reservePhoto(photo)) === 'reserved'
     ? write(photo, false)
@@ -298,7 +326,15 @@ export async function photoOfFile(
   const photo = UUID.test(photoId) ? await deps.afterSales.getPhoto(photoId) : null;
   if (photo?.fileId !== fileId || photo.state !== 'stored') return fail({ kind: 'not-found' });
   const object = await deps.objects.get(photo.objectKey);
-  return object === null ? fail({ kind: 'not-found' }) : ok({ photo: photoView(photo), object });
+  if (object === null) return fail({ kind: 'not-found' });
+  if (!photo.byCustomer) return ok({ photo: photoView(photo), object });
+  const sealer = await deps.fileSealer();
+  if (sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
+  const sealed = new Uint8Array(await new Response(object.body).arrayBuffer());
+  const bytes = await sealer.openFile(SCOPE, photoId, sealed);
+  const { body } = new Response(bytes);
+  if (bytes === undefined || body === null) throw new UnreadableRecord();
+  return ok({ photo: photoView(photo), object: { ...object, size: bytes.byteLength, body } });
 }
 
 export async function removeAfterSalesPhoto(

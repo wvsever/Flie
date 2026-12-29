@@ -80,7 +80,7 @@ function concretePath(path: string, fixture: Fixture): string {
   };
   return `/api/v1${path
     .replace(':id', ids[first] ?? crypto.randomUUID())
-    .replace(/:(?:photoId|documentId)/, crypto.randomUUID())}`;
+    .replace(/:(?:photoId|documentId|reportId)/g, () => crypto.randomUUID())}`;
 }
 
 describe('the customer boundary (BC18, ADR 0029)', () => {
