@@ -70,6 +70,18 @@ export const OFFICE_LINES = [
 const existsInYear = (month: number, day: number): boolean =>
   isLocalDate(`2024-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
 
+/** What a vehicle can cost (BC45, ADR 0215); fuel includes charging. */
+export const VEHICLE_COST_KINDS = [
+  'fuel',
+  'service',
+  'tyres',
+  'insurance',
+  'tax',
+  'inspection',
+  'lease',
+  'other',
+] as const;
+
 export const REGISTERS = {
   companyPapers: {
     table: 'company_papers',
@@ -308,6 +320,27 @@ export const REGISTERS = {
     audit: ['vehicleId', 'productId'],
     order: 'vehicle_id, created_at, id',
     max: 2000,
+  },
+  vehicleCosts: {
+    table: 'vehicle_costs',
+    resource: 'vehicle-cost',
+    fields: {
+      vehicleId: { column: 'vehicle_id', type: 'id', required: true },
+      kind: { column: 'kind', type: 'choice', values: VEHICLE_COST_KINDS, required: true },
+      costOn: { column: 'cost_on', type: 'day', required: true, past: true },
+      amountCents: {
+        column: 'amount_cents',
+        type: 'number',
+        min: 0,
+        max: 100_000_000,
+        required: true,
+      },
+      reading: { column: 'reading', type: 'number', min: 0, max: 999_999 },
+      note: { column: 'note', type: 'text', max: 100 },
+    },
+    audit: ['vehicleId', 'kind'],
+    order: 'cost_on DESC, created_at DESC, id',
+    max: 10_000,
   },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;

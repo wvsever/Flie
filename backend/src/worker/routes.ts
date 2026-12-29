@@ -280,6 +280,10 @@ export type RouteId =
   | 'damageFiles.add'
   | 'damageFile.update'
   | 'damageFile.remove'
+  | 'vehicleCosts.list'
+  | 'vehicleCosts.add'
+  | 'vehicleCost.update'
+  | 'vehicleCost.remove'
   | 'vehicleLoads.list'
   | 'vehicleLoads.add'
   | 'vehicleLoad.update'
@@ -1294,6 +1298,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
   { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },
   { path: '/damage-files/:id', methods: { PUT: 'damageFile.update', DELETE: 'damageFile.remove' } },
+  { path: '/vehicle-costs', methods: { GET: 'vehicleCosts.list', POST: 'vehicleCosts.add' } },
+  {
+    path: '/vehicle-costs/:id',
+    methods: { PUT: 'vehicleCost.update', DELETE: 'vehicleCost.remove' },
+  },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {
     path: '/vehicle-loads/:id',

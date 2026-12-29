@@ -11097,6 +11097,104 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /vehicle-costs:
+    get:
+      operationId: listVehicleCosts
+      summary: What the office spent on each vehicle, newest day first (administrators, BC45, ADR 0215).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/VehicleCost' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addVehicleCost
+      summary: Add a cost of a vehicle.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 10000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleCostFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/VehicleCost' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/VehicleCost' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-costs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateVehicleCost
+      summary: Change a cost against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleCostFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/VehicleCost' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeVehicleCost
+      summary: Remove a cost.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /vehicle-loads:
     get:
       operationId: listVehicleLoads
@@ -25532,6 +25630,28 @@ components:
     DamageFile:
       allOf:
         - $ref: '#/components/schemas/DamageFileFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    VehicleCostFields:
+      type: object
+      description: >-
+        One invoice or receipt. fuel includes charging. The amount is what the company counts, never below zero; reading
+        is the odometer that day in the vehicle's own unit. Flie works out no tax or deductible part.
+      required: [vehicleId, kind, costOn, amountCents]
+      properties:
+        vehicleId: { type: string, format: uuid }
+        kind:
+          { type: string, enum: [fuel, service, tyres, insurance, tax, inspection, lease, other] }
+        costOn: { type: string, format: date, description: Not after today. }
+        amountCents: { type: integer, minimum: 0, maximum: 100000000 }
+        reading: { type: [integer, 'null'], minimum: 0, maximum: 999999 }
+        note: { type: [string, 'null'], maxLength: 100 }
+    VehicleCost:
+      allOf:
+        - $ref: '#/components/schemas/VehicleCostFields'
         - type: object
           required: [id, version]
           properties:

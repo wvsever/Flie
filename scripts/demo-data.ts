@@ -5088,6 +5088,21 @@ async function officeRegisters(vehicleId: string): Promise<number> {
       unit: 'l',
       countedOn: addDays(today, -3),
     });
+  // What the van cost (BC45, ADR 0215): invented invoices.
+  for (const [kind, daysAgo, amountCents, reading] of [
+    ['insurance', 150, 78_000, null],
+    ['service', 60, 31_250, 41_180],
+    ['fuel', 30, 9_140, 42_010],
+    ['fuel', 9, 8_875, 42_760],
+  ] as const)
+    await add('/vehicle-costs', {
+      vehicleId,
+      kind,
+      costOn: addDays(today, -daysAgo),
+      amountCents,
+      reading,
+      note: 'SYNTH-INV',
+    });
   const due = await api<Record<'papers' | 'tools' | 'damage', number>>(
     'admin',
     'GET',
@@ -6115,6 +6130,7 @@ const DATE_COLUMNS = new Set([
   'report_by',
   'answer_by',
   'counted_on',
+  'cost_on',
   // Damage files (BC73).
   'happened_on',
   // Pollution notices (BC84).

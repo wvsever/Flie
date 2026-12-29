@@ -1,0 +1,29 @@
+# ADR 0215 — What a vehicle costs per year
+
+Status: accepted by the agent on 29 December 2026, within [BC45](../belgian-construction/bc45.md) and the owner's words of 24 December 2026 that Flie should cover as much of the administrative burden as possible. Built locally with synthetic data; nothing is deployed.
+
+## Context
+
+Flie knows a company's vehicles, their papers, trips, loads and fines, but not what they cost. Fuel, repairs, insurance and tax arrive as separate invoices, and the office adds them up per van by hand when it has to decide whether to keep one.
+
+## Decision
+
+- **One line per invoice or receipt**, in the office's plain registers ([ADR 0137](0137-office-registers.md); table `vehicle_costs`, migration 0318): the vehicle, the kind (fuel or charging, servicing and repairs, tyres, insurance, tax and tolls, inspection, lease or hire, other), the day, the amount, and optionally the odometer reading and a supplier or invoice number.
+- **Administrators only.** No company choice: the page stays empty until somebody types a line.
+- **The page adds up** per vehicle and calendar year, the most expensive first, and makes a CSV file on the device.
+- **A distance, not a cost per kilometre.** From two readings in a year Flie shows the distance between the lowest and the highest. The costs of a year and the kilometres between two readings do not cover the same days, so Flie divides nothing.
+- **The amount is what the company counts**, without the VAT it gets back. Flie works out no VAT, deductible part or benefit in kind.
+- **No person.** The form asks not to type a worker's name; who had the vehicle stays with its assignments. The audit names the vehicle and kind only.
+- **Deleted** by an administrator, under ended-record retention by its day, and with its vehicle.
+
+## Consequences
+
+- At most 10,000 lines; the page says so when it is full.
+- A Worker rolled back to the previous version ignores the table; deleting a vehicle still takes its lines along.
+
+Not built: taking a line over from a supplier invoice or a worker's receipt (the same cost can stand in both, and Flie does not compare them), a credit below zero, a reminder for the next service, and reading a fuel card's file.
+
+## Alternatives considered
+
+- **Linking supplier invoices to a vehicle.** One fuel card invoice covers many vehicles, and not every company records its supplier invoices in Flie.
+- **Working out the cost per kilometre from trips.** Trips are only those a driver recorded, so the answer would be too high without saying so.
