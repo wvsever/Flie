@@ -1,0 +1,882 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "blocked": [],
+  "packageId": "lp-2cb86536c2b2a28dd903a050",
+  "phase": "FINAL_REVIEW",
+  "policyVersion": "2.1.0",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv1936c"
+  },
+  "startedAt": "2026-12-29T09:03:00Z",
+  "completedAt": "2026-12-29T09:11:24Z",
+  "baseCommit": "1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+  "assigned": [
+    "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+    "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+    "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe",
+    "lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7",
+    "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+    "lk-d8b37195-10c2-4f59-8811-711cb7d0f863",
+    "lk-d98dd94e-8c3a-4991-8b73-efc786f4b246",
+    "lk-dd61d00e-3545-4f45-af21-278127484361"
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+      "inputSha256": "27b4177625a11960d425b22236c775dfd209e09410358c039281c0c1e27ebeed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The cost, the start date and term of the clause and the degressive repayment amount are correct under § 3, 2° to 4°, but only item 1° is quoted. The text stands in the same cited passage.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote § 3, 2°, 3° and 4° from the cited passage."
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "§ 3, 2° also says that wages and travel costs may not be counted in the cost of the training. The record does not mention this.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add that wages and travel costs are not part of the cost."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8b2d0f85d835fb8bffbe51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40b36279f31fd66a70b8f8a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 22bis, §§ 1 to 3 (and §§ 4 to 9 as context). Checked: writing per worker by the start of the training on pain of nullity, open-ended contract only, the listed contents, and the exclusion by a binding joint-committee agreement. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "27b4177625a11960d425b22236c775dfd209e09410358c039281c0c1e27ebeed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 22bis, §§ 1 to 3 (and §§ 4 to 9 as context): employer in PC 124, where the employer pays for a training and the worker has an open-ended contract. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+      "inputSha256": "cf5bdf008b7dda87959f78037af9e21352588c761f8eaf40075d022302b91bd5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says without limit that art. 63 no longer applies from 1 April 2014. Art. 38, 1° ends it on that date only for employers under the Act of 5 December 1968 and their workers; art. 38, 2° ties the end for other employers to a comparable scheme. The exceptions do limit the statement, so the operative text is right.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e4", "e15", "e16"],
+          "proposedCorrection": "Limit the title to employers under the Act of 5 December 1968 and mention art. 38, 2° for the others."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b347b80d5d4aa0bf68482a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab0087e69161397c2035a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3059d93f15fd968f86804121",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3be9e4e8ed77da626ecc1883",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36859db499de89a68ad1d5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-208e795a7c32474db21f15f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39da17e794af514572cdda7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-840ed908412a804d28794948",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae65c5808c6452481b27a4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b73a39b9a5b6a5a186d632b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a509baabd1c7420ec511d431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98689c7ea4e988a7caf6f0fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6efb3adcc3ce869b178623ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e82ddfc15d8441bdd1e2682b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c027d84e4578f15233aa089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a24d59f036d073436036dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3b5e1e460203e411b387e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2cb1514f2744d57181fc38c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ca2aaa81c304d77a957baaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98c9e184f691e891dd0e6460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2dab88958050437ee185623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e566c6a583f800a6c8993a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-441fd2be0a1b3982a1d9788c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90f332eff092f6f8dafae858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6696a03341862c57c3549c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b854b9991a4b249d511fe95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d493570f69d3307b88bc988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550aad9ed9b25c6984267dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9cd0a92de19154975e37885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf02870ed91a1991a423aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2185028e0bced4241a3cb164",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf99391c00c44c565054b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47141779587a13949be5ac3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88779b5e1217cd4d5e8ce74d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3041e85f02dd30bae228e576",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32179704e45a5f775762fa7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1ccc6a444fcf524d21d737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-244a23eedb0ee4a2d1f06acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b755c158de6423e079a6d212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e088739f40863104e812e940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04f2eac140e5506cc09c02e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccad7cc2c821ba34e3fa8dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e057708ac0fd05e2eec56ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-676732458d29506b6de052a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5f1fb00b86ec934fb4eb8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f06ab04bd63ccfcf82a88f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8d4f85cd8962edc7235f595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af5aa594a086e68e700c36ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-992ffe177a4a1bda34ca0446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29227defb532b364e6fda99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b23f06e9cb8cb77e06104d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 63 of the Act, arts. 38, 70 and 97 of the Act of 26 December 2013, NLC agreement no. 109 (arts. 2, 11 and 13), the royal decree of 9 March 2014 and Constitutional Court judgment 116/2015. Checked: the definition, burden of proof, six months' wage, the end of art. 63 on 1 April 2014, the two groups with shortened notice and the shortened notice periods. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "cf5bdf008b7dda87959f78037af9e21352588c761f8eaf40075d022302b91bd5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 63 of the Act, arts. 38, 70 and 97 of the Act of 26 December 2013, NLC agreement no. 109 (arts. 2, 11 and 13), the royal decree of 9 March 2014 and Constitutional Court judgment 116/2015: employer of a manual worker, where the worker is engaged for an indefinite period and the dismissal was notified before 1 April 2014, or falls under one of the two transitional groups. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "fef037ff367a2847d3f93a4974032f1604421b1d848725a0cf33793790ae74de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-796512384cb6d4613548a38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d566ab74640364c4563b2dd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22401e8e653174c47d871eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e94b8840417e58ae3334f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e9e65a1d5f3dc52f3c5ac84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971537648acec870271398cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dc92cbe5924a21c544a3228",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 77/7. Checked: the maximum of sixteen weeks of full suspension and twenty-six weeks of partial work per calendar year and the way both combine. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "fef037ff367a2847d3f93a4974032f1604421b1d848725a0cf33793790ae74de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 77/7: employer using art. 77/4 for white-collar employees, where the undertaking is in difficulty under art. 77/1 and the employee has a white-collar contract. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "4f9a1ce533cdf266fe4c11161381a32c8ced3078d0a18646c52a90b09b35799b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25e94b8840417e58ae3334f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e9e65a1d5f3dc52f3c5ac84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971537648acec870271398cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dc92cbe5924a21c544a3228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 77/4, § 1/1, with the royal decree of 14 November 2011, art. 1ter. Checked: the monthly electronic report of the first actual day of suspension, its window and the exemption. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "4f9a1ce533cdf266fe4c11161381a32c8ced3078d0a18646c52a90b09b35799b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 77/4, § 1/1, with the royal decree of 14 November 2011, art. 1ter: employer using art. 77/4 for white-collar employees, where an employee is actually suspended in the calendar month. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "0f21e7044ecd82294b82373c6b5fa8d9fed13adc96c8ef781ba8ef7ec1243bdf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The conditions for the excluded students rest on an official web page because the royal decree of 14 July 1995 is not archived. The record says so. This point stays UNKNOWN until the decree is read; it does not change the notice periods.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Archive the royal decree of 14 July 1995 and check the excluded groups against it.",
+          "missingSource": "royal decree of 14 July 1995 excluding certain categories of students from title VII of the Act of 3 July 1978"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "Quotation e12 stops in the middle of a word because of the damaged former copy. The new copy has the full words.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Complete the quotation from the new copy."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4193835a7f64c2751dff64d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3e2d9035b659d357c9bc1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dd0280a6e1553a5699fcdd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6120d8e02f04f2b12b849f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638bf1e82e5e03cc312039c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c710bf01982876c4d3850a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae8aa2a281314333f6f349f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898ee9d36a1d6fc809a54f91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84cb47c1f964c71563711595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1479940fe2896f923ad29af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccf359ce17276a7123e1e7a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-827086bae4f59c54e076af18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6be9f3fdc99b1dfdf3f9dd6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 130, with arts. 37, 37/1, 37/4 and 120 to 129. Checked: three and one days up to one month, seven and three days above it, the start of notice, the trial period and the consequences of a missing writing. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "0f21e7044ecd82294b82373c6b5fa8d9fed13adc96c8ef781ba8ef7ec1243bdf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 130, with arts. 37, 37/1, 37/4 and 120 to 129: employer or student, where a student contract under title VII exists and the student is not in an excluded group. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe",
+      "inputSha256": "615db575b3fd19736af5cd6817a9a34cc35dc8ac4d532093fff6f5b99e86ff20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6518e7ffcbf5dd66faa275b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8186e39b9cebdb0b56a2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c20bda94e5e192d46478809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2afb4d9bf3a8d3fc3bc6b72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80661a834de5d1381d0c9210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e94b8840417e58ae3334f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against arts. 77/1, §§ 1 and 2, and 77/2. Checked: the scope, the undertaking in difficulty, the need for a collective agreement or an approved company plan, and their contents. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "dependencyDigests": {
+        "lk-b17259fe-1183-4441-9840-0b82273009de": "7d6581e5aeab0df4e0abf564c44f1442cc9136bbddc5dd0af378042b4e71b34d",
+        "lk-e8c907e8-8307-4523-9b11-335a2990ac17": "bb14197e3c9f302fa1358f64436e0c720ff6ea32fb435646c88a59670b697e22"
+      },
+      "attestation": {
+        "propositionSha256": "615db575b3fd19736af5cd6817a9a34cc35dc8ac4d532093fff6f5b99e86ff20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from arts. 77/1, §§ 1 and 2, and 77/2: employer with white-collar employees, where the employer is within the Act of 5 December 1968 and the undertaking is in difficulty. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7",
+      "inputSha256": "b01933e878a2388d901c0a4b87df432817ca4a59b8cb61c045d87dd26c3b8f47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The repeals of art. 137, 2°, 3° and 5° are stated correctly but not quoted.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote those items from the same article."
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 132 covers sectors and categories of manual workers in which contracts without writing were customary. The record speaks only of sectors.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the categories of manual workers."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1928f8a7b93df9225331288e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9194726d9b15779ed79789d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a329faed031bf46d068b5af4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0f3a4fa988681b7b50f1bcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a96bf77bed45de0f8d00801",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b304a561f50ae43f9e369c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5682cd5dcc7d72ca353bd0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against arts. 132, 133 and 137. Checked: the list of repealed laws, the reservation for arts. 40 and 41, the application to running contracts and the six-month transition. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "b01933e878a2388d901c0a4b87df432817ca4a59b8cb61c045d87dd26c3b8f47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from arts. 132, 133 and 137: employer with a contract from before the Act, where a contract was running when the Act entered into force. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+      "inputSha256": "722a010b618b9865966a4a6df5a0f58acdcc33ae34672f47dfb1899867e57b61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 37, § 1 also says that the worker cannot cure the nullity of the employer's notice other than by the prescribed form and that the court raises it of its own motion. The record gives only the nullity.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add that the nullity of the employer's form cannot be covered by the worker and is raised by the court of its own motion."
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "The exception also covers fixed-term contracts of § 4, while the record is about open-ended contracts. The text keeps both apart.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ada54242bd381129218c6317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a072eff1b1d9ee2f9ca33ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccf359ce17276a7123e1e7a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 37, §§ 1 to 4. Checked: the contents and form of the notice, the effect on the third working day, the special contracts of § 3 and § 4 and the inland-navigation rule. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "722a010b618b9865966a4a6df5a0f58acdcc33ae34672f47dfb1899867e57b61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 37, §§ 1 to 4: employer or worker, where an open-ended contract is ended by notice. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d8b37195-10c2-4f59-8811-711cb7d0f863",
+      "inputSha256": "2af1cab5184f179fc89eeb65ea13663b76fb9b8136e38ff0efbe6e24c1f4624d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/kind",
+          "explanation": "The record type is obligation, while the text gives the employee a right. The wording of the record itself is right.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f9b13dc7d9fba9deffcaef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24cc75b0a494051994f30f12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e882fa7a412059bcaf4a9a7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 30ter. Checked: five extra weeks from 1 January 2027, for requests made and leave starting from that day, on top of the maximum of six weeks. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "2af1cab5184f179fc89eeb65ea13663b76fb9b8136e38ff0efbe6e24c1f4624d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 30ter: employee who adopts a minor child, where the request is made from 1 January 2027 and the leave starts from that day. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d98dd94e-8c3a-4991-8b73-efc786f4b246",
+      "inputSha256": "e092daf606c8ad20a322668df548cc30823bcff4d0b683a667f9b907a84e0ff4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Several listed particulars are correct under art. 119.4, § 2 but not quoted.",
+          "id": "f1",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Quote the remaining items of art. 119.4, § 2."
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins the writing of art. 119.4 and the employer duties of art. 119.3. Both are stated correctly.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Consider separate records for the writing and for the duties."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02ca93620cf2779e2b96af10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddef546489c35b2981201c79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-075cb4672259be3068d42fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e86ae8c3d771a853ee8f9aca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-037c62ae90534de70fcbb520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e7c9e430e17720af7781bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3d72cf7751f3ec3490241cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read against arts. 119.1, 119.3, 119.4 and 119.5. Checked: the writing per worker, the particulars, the help and materials, the right to leave without notice and the telework exclusion. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "e092daf606c8ad20a322668df548cc30823bcff4d0b683a667f9b907a84e0ff4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from arts. 119.1, 119.3, 119.4 and 119.5: employer of a homeworker, where the worker works at home without direct supervision and the worker is not under the telework agreement. Force after 15 June 2026 was not checked."
+      }
+    },
+    {
+      "propositionId": "lk-dd61d00e-3545-4f45-af21-278127484361",
+      "inputSha256": "dd3e00e0519d19675c094ecf38277f7fb2a895cf44a6e2853f9a1ea1ea98e86b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05ceb0ba7b268d0658a7f157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaf3878b62bbd658aafc78d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc0aadd207f05035c72a33d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Read against art. 101. Checked: the clientele, one year of service, three months' wage plus one month at the start of each further five years, the average commission and the proof of no prejudice. Not checked: amendments published after the archived text state of 15 June 2026 (Belgian Official Gazette).",
+      "attestation": {
+        "propositionSha256": "dd3e00e0519d19675c094ecf38277f7fb2a895cf44a6e2853f9a1ea1ea98e86b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The scope as stated follows from art. 101: employer of a commercial representative, where the representative brought in clientele and the representative has at least one year of service. Force after 15 June 2026 was not checked."
+      }
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "constitutional-court-2015-116",
+      "sourceSha256": "6b001c25a111f9da0d82eaf4ae6e9f26261abc3e9dc7af3fba6a48c69708a1d2"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "sourceSha256": "682acfe7b95c8a2e4557a50087dda660e4f1e8afae2fd27406eb73c103f9f05a"
+    },
+    {
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "sourceSha256": "efe86e6e54d9baa2240445da081946a5d5e10343dd7106873681df6a5e2f5db2"
+    },
+    {
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "sourceSha256": "c4eb9f985b1cc19fe34542c0503d92182198bac962edab65090a212b72249c6b"
+    },
+    {
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ]
+}
