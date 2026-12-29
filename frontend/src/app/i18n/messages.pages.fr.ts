@@ -13584,6 +13584,11 @@ export const pagesFr: PageMessages = {
   'documents.access.supervisors': 'Les chefs de ce chantier',
   'documents.access.crew': 'Les chefs et l’équipe de ce chantier',
   'documents.accessSaved': 'Enregistré. Le chantier le voit dès que la page s’ouvre à nouveau.',
+  'documents.forSite': 'Pour quel chantier',
+  'documents.forSiteOf': 'Pour quel chantier est {name}',
+  'documents.everySite': 'Tous les chantiers de ce projet',
+  'documents.siteGone': 'Un chantier qui ne fait plus partie de ce projet',
+  'documents.siteSaved': 'Enregistré.',
   'documents.tellCrew': 'Prévenir l’équipe de {site}',
   'documents.tellCrewOf': 'Prévenir l’équipe de {site} pour {name}',
   'documents.crewNew':

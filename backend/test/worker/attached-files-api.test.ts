@@ -330,6 +330,7 @@ describe('documents of a project', () => {
         sizeBytes: PDF.length,
         addedAt: expect.any(String) as string,
         siteAccess: null,
+        onlyWorksiteId: null,
         replacesId: null,
         replaced: false,
       },
@@ -518,6 +519,73 @@ describe('documents of a project', () => {
     expect(await seen(employee)).toEqual([404, [], 404]);
     await access(null);
     expect(await seen(supervisor)).toEqual(shut);
+  });
+
+  it('can be for one site of the project, and never open wider by themselves', async () => {
+    const projectOf = (site: string, project: string | null): Promise<unknown> =>
+      env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?').bind(project, site).run();
+    await projectOf(SITE, PROJECT);
+    await projectOf(YARD, PROJECT);
+    const plan = { kind: 'other', part: null, title: 'Drawing yard' };
+    const drawing = await add(plan);
+    const access = (id: string, body: object, status = 200): Promise<unknown> =>
+      send('PUT', `/project-documents/${id}/site-access`, body, status);
+    /** Which of both sites lists it, and which one's address gives the file. */
+    const seen = async (id: string): Promise<unknown[]> => {
+      const out: unknown[] = [];
+      for (const site of [SITE, YARD]) {
+        const response = await raw('GET', `/worksites/${site}/documents`);
+        const listed = await json<{ documents: { id: string }[] }>(response);
+        out.push(
+          listed.documents.some((one) => one.id === id),
+          (await raw('GET', `/worksites/${site}/documents/${id}`)).status,
+        );
+      }
+      return out;
+    };
+    const [both, yard, none] = [
+      [true, 200, true, 200],
+      [false, 404, true, 200],
+      [false, 404, false, 404],
+    ];
+    // Chosen while still closed, so no other site sees it in between.
+    await access(drawing, { siteAccess: null, onlyWorksiteId: YARD });
+    expect(await seen(drawing)).toEqual(none);
+    await access(drawing, { siteAccess: 'crew' });
+    expect(await seen(drawing)).toEqual(yard);
+    // Someone assigned to the other site only finds it nowhere.
+    const mine = await raw('GET', '/me/site-documents', { cookie: employee });
+    expect((await json<{ documents: unknown[] }>(mine)).documents).toEqual([]);
+
+    // A newer version is for the same site, and the audit names it by id.
+    const newer = await add({ ...plan, replacesId: drawing });
+    expect(await seen(newer)).toEqual(yard);
+    expect(
+      await rows(
+        "SELECT metadata FROM audit_events WHERE action = 'project.document-added' ORDER BY rowid DESC LIMIT 1",
+      ),
+    ).toEqual([
+      {
+        metadata: JSON.stringify({
+          fileId: newer,
+          replacesId: drawing,
+          siteAccess: 'crew',
+          worksiteId: YARD,
+        }),
+      },
+    ]);
+    await access(newer, { siteAccess: 'crew', onlyWorksiteId: null });
+    expect(await seen(newer)).toEqual(both);
+
+    // Only a site of this project; and once the site leaves it, no other one gets the document.
+    await access(newer, { siteAccess: 'crew', onlyWorksiteId: 'yard' }, 422);
+    await access(newer, { siteAccess: 'crew', onlyWorksiteId: crypto.randomUUID() }, 422);
+    await access(newer, { siteAccess: 'crew', onlyWorksiteId: YARD });
+    await projectOf(YARD, null);
+    expect(await seen(newer)).toEqual(none);
+    await access(newer, { siteAccess: 'supervisors', onlyWorksiteId: YARD });
+    await access(drawing, { siteAccess: 'crew', onlyWorksiteId: null });
+    await access(drawing, { siteAccess: 'crew', onlyWorksiteId: YARD }, 422);
   });
 
   it('are for administrators, and for a customer only while shared', async () => {

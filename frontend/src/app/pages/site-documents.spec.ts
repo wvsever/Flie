@@ -265,4 +265,48 @@ describe('documents opened to a site', () => {
     }
     expect(textOf(fixture)).toContain('Saved.');
   });
+
+  it('can be kept to one site of the project, also after that site left it', async () => {
+    const fixture = TestBed.createComponent(ProjectDocumentList);
+    const show = async (one: object, sites: object[]): Promise<void> => {
+      fixture.componentRef.setInput('projectId', 'p1');
+      fixture.componentRef.setInput('stored', {
+        documents: [{ ...drawing, part: null, siteAccess: 'crew', ...one }],
+        ready: true,
+      });
+      fixture.componentRef.setInput('sites', sites);
+      await settle(fixture);
+    };
+    const select = (): HTMLSelectElement | null =>
+      (fixture.nativeElement as HTMLElement).querySelector(
+        '[aria-label="Which site Drawing floor 1 is for"]',
+      );
+    const options = (): string[] => [...must(select()).options].map(({ text }) => text.trim());
+    const told = (): number =>
+      (fixture.nativeElement as HTMLElement).querySelectorAll('a[href^="/sites/"]').length;
+    const harbour = { id: 's1', label: 'Harbour', state: 'active' };
+    const yard = { id: 's2', label: 'Yard', state: 'active' };
+
+    await show({}, [harbour]);
+    expect(select()).toBeNull();
+    await show({}, [harbour, yard]);
+    expect([options(), told()]).toEqual([['Every site of this project', 'Harbour', 'Yard'], 2]);
+    must(select()).value = 's2';
+    must(select()).dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const sent = http.expectOne('/api/v1/project-documents/d1/site-access');
+    expect(sent.request.body).toEqual({ siteAccess: 'crew', onlyWorksiteId: 's2' });
+    sent.flush({ siteAccess: 'crew', onlyWorksiteId: 's2' });
+    await settle(fixture);
+
+    // Only that site's crew is offered a message.
+    await show({ onlyWorksiteId: 's2' }, [harbour, yard]);
+    expect([must(select()).value, told()]).toEqual(['s2', 1]);
+    await show({ onlyWorksiteId: 's2' }, [harbour]);
+    expect([options().at(-1), must(select()).value, told()]).toEqual([
+      'A site that is no longer in this project',
+      's2',
+      0,
+    ]);
+  });
 });

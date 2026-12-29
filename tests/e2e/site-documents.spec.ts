@@ -1,5 +1,11 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, installedForOffline, setCompanyChoices, signInAs } from './support';
+import {
+  asAdmin,
+  expectNoAxeViolations,
+  installedForOffline,
+  setCompanyChoices,
+  signInAs,
+} from './support';
 
 // BC40, ADR 0188 amendment: a drawing the office opens to the site's crew.
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
@@ -120,4 +126,65 @@ test('a drawing kept on the phone opens without a signal, and says how old the l
   await row.getByRole('link', { name: title }).click();
   expect((await download).suggestedFilename()).toBe(`${title}.pdf`);
   await context.close();
+});
+
+test('a drawing for one site stays away from the crew of the project’s other site', async ({
+  page,
+  baseURL,
+}) => {
+  const title = 'Drawing house 2 (demo)';
+  const other = await asAdmin(baseURL, async (api, headers) => {
+    const response = await api.post('/api/v1/worksites', {
+      headers,
+      data: {
+        projectId: PROJECT,
+        label: 'House 2 (demo)',
+        address: 'Invented street 2',
+        latitude: 50.88,
+        longitude: 4.7,
+      },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    return ((await response.json()) as { id: string }).id;
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/projects/${PROJECT}/handover`);
+  const documents = page.getByRole('region', {
+    name: 'Product, as-built and maintenance documents',
+  });
+  await documents.getByLabel('What it is').selectOption({ label: 'Other document' });
+  await documents.getByLabel('Name of the document').fill(title);
+  await documents.getByLabel('File', { exact: true }).setInputFiles({
+    name: 'house-2.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7\nInvented house 2\n%%EOF'),
+  });
+  await documents.getByRole('button', { name: 'Add document' }).click();
+  await expect(documents).toContainText('Document added.');
+  await documents
+    .getByLabel(`Which site ${title} is for`)
+    .selectOption({ label: 'House 2 (demo)' });
+  await expect(documents.getByRole('status')).toContainText('Saved.');
+  await documents
+    .getByLabel(`Who on the site can open ${title}`)
+    .selectOption({ label: 'The site’s supervisors and crew' });
+  await expect(documents.getByRole('link', { name: `about ${title}` })).toHaveCount(1);
+  await documents.getByLabel(`Which site ${title} is for`).scrollIntoViewIfNeeded();
+  await expectNoAxeViolations(page);
+
+  const onSite = page.getByRole('region', { name: 'Documents for this site' });
+  await page.goto(`/sites/${other}`);
+  await expect(onSite).toContainText(title);
+  // The other site's list does not name it, nor does its page once that list was read.
+  const listOf = (site: string): Promise<string> =>
+    page.evaluate(async (url) => (await fetch(url)).text(), `/api/v1/worksites/${site}/documents`);
+  expect(await listOf(other)).toContain(title);
+  expect(await listOf(HARBOUR)).toBe('{"documents":[]}');
+  const read = page.waitForResponse((response) =>
+    response.url().endsWith(`/worksites/${HARBOUR}/documents`),
+  );
+  await page.goto(`/sites/${HARBOUR}`);
+  expect((await read).status()).toBe(200);
+  await expect(page.getByRole('heading', { name: 'Snag list' })).toBeVisible();
+  await expect(page.getByText(title)).toHaveCount(0);
 });
