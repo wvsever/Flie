@@ -73,7 +73,9 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
   {
     // Defects they reported from their own area (BC64, ADR 0193).
     name: 'defectReports',
-    sql: `SELECT r.file_id AS id, p.label AS project, s.label AS site, r.note, r.created_at AS createdAt
+    sql: `SELECT r.file_id AS id, p.label AS project, s.label AS site, r.note, r.created_at AS createdAt,
+            (SELECT count(*) FROM after_sales_photos ph
+             WHERE ph.file_id = f.id AND ph.by_customer = 1) AS photos
           FROM customer_defect_reports r JOIN after_sales_files f ON f.id = r.file_id
             LEFT JOIN worksites s ON s.id = f.worksite_id LEFT JOIN projects p ON p.id = s.project_id
           WHERE r.customer_id = ?1 ORDER BY r.created_at`,

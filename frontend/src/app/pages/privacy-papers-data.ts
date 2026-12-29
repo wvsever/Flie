@@ -867,6 +867,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
       {
+        when: 'choice.customerDefectPhotos',
+        data: {
+          nl: 'foto’s die een klant bij een gebrek stuurt, versleuteld bewaard',
+          fr: 'photos qu’un client joint à un défaut, conservées chiffrées',
+          en: 'photos a customer sends with a defect, stored encrypted',
+        },
+      },
+      {
         when: 'choice.maintenanceRegister',
         data: {
           nl: 'naam op een onderhoudscontract, looptijd en opzegdagen',
@@ -1359,6 +1367,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Klanten melden zelf een gebrek',
     fr: 'Les clients signalent eux-mêmes un défaut',
     en: 'Customers report a defect themselves',
+  },
+  'choice.customerDefectPhotos': {
+    nl: 'Klanten voegen foto’s toe aan een gebrek',
+    fr: 'Les clients ajoutent des photos à un défaut',
+    en: 'Customers add photos to a defect',
   },
   'choice.paymentYears': {
     nl: 'Bewaartermijn van betalingen',

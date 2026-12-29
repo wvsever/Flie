@@ -55,7 +55,12 @@ export interface AfterSalesFile extends AfterSalesFields {
   readonly finalOn: string | null;
   readonly guaranteeEndsOn: string | null;
   readonly employerName: string | null;
-  readonly photos: readonly { readonly id: string; readonly receivedAt: string }[];
+  readonly photos: readonly {
+    readonly id: string;
+    readonly receivedAt: string;
+    /** Added by the customer to their own report; absent from an older server. */
+    readonly byCustomer?: boolean;
+  }[];
   /** Latest first; absent from an older server. */
   readonly repairs?: readonly AfterSalesRepair[];
 }
