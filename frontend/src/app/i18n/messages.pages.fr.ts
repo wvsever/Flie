@@ -13968,6 +13968,22 @@ export const pagesFr: PageMessages = {
   'choices.customerDefects.law':
     'Aucune loi ne le demande. Un signalement ici peut valoir notification d’un défaut : regardez souvent la liste. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.customerDefects.link': 'Ouvrir les plaintes et réparations',
+  'customerDefects.photos': 'photos envoyées : {count}',
+  'customerDefects.photoHint':
+    'Cinq photos au plus par défaut. Montrez le défaut, pas des personnes. {company} les voit ; vous ne pourrez plus les ouvrir ni les supprimer ici. Une photo envoyée par erreur ? Demandez à {company} de la supprimer.',
+  'customerDefects.photoSent': 'Le bureau a votre photo.',
+  'customerDefects.closed': 'Ce signalement est clôturé ; rien ne peut y être ajouté.',
+  'afterSales.photoByCustomer': 'du client',
+  'choices.customerDefectPhotos.title': 'Photos des clients avec un défaut',
+  'choices.customerDefectPhotos.question':
+    'Les clients peuvent-ils ajouter des photos à un défaut qu’ils signalent ?',
+  'choices.customerDefectPhotos.off': 'Non : seulement des mots',
+  'choices.customerDefectPhotos.on': 'Oui : cinq photos au plus par défaut',
+  'choices.customerDefectPhotos.what':
+    'Fonctionne seulement si les clients peuvent signaler un défaut. Les photos se trouvent dans la plainte, avec la mention qu’elles viennent du client, et le technicien du bon de travail les voit aussi. Flie les conserve chiffrées. Elles comptent dans votre espace pour photos et disparaissent avec la plainte, ou la nuit après l’effacement du client.',
+  'choices.customerDefectPhotos.law':
+    'Aucune loi ne le demande. Une photo peut montrer des personnes ou un logement : supprimez ce dont vous n’avez pas besoin.',
+  'choices.customerDefectPhotos.link': 'Ouvrir les plaintes et réparations',
   'choices.letterMails.title': 'Lettres par e-mail',
   'choices.letterMails.question':
     'Les administrateurs peuvent-ils envoyer des lettres par e-mail depuis Flie ?',

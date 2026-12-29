@@ -27,7 +27,9 @@ export class D1CustomerDefectStore implements CustomerDefectStore {
     const { results } = await this.db
       .prepare(
         `SELECT f.id, s.project_id AS projectId, f.worksite_id AS worksiteId, s.label AS siteLabel,
-           r.note, f.reported_on AS reportedOn, f.state
+           r.note, f.reported_on AS reportedOn, f.state,
+           (SELECT count(*) FROM after_sales_photos p
+            WHERE p.file_id = f.id AND p.by_customer = 1) AS photos
          FROM customer_defect_reports r JOIN after_sales_files f ON f.id = r.file_id
            LEFT JOIN worksites s ON s.id = f.worksite_id
          WHERE r.customer_id = ? ORDER BY r.created_at DESC, f.id`,

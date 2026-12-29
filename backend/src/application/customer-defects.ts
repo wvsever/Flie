@@ -7,6 +7,7 @@
 import { AFTER_SALES_MAX, type AfterSalesState } from '../domain/after-sales';
 import { localDateIn, type LocalDate } from '../domain/dates';
 import { longText, reading, required, UUID, uuid } from '../domain/record-fields';
+import { storeFilePhoto, type AfterSalesDeps, type PhotoUpload } from './after-sales';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { CustomerAccessPort, CustomerActor } from './customer-ports';
 import { asBody } from './records';
@@ -15,6 +16,8 @@ import { today, type SiteDeps } from './sites';
 
 /** The most reports of one customer that the office has not closed. */
 export const OPEN_REPORTS_MAX = 10;
+/** The most photos a customer adds to one report; the office has room for its own beside them. */
+export const REPORT_PHOTOS_MAX = 5;
 
 export interface DefectSite {
   readonly id: string;
@@ -28,6 +31,8 @@ export interface StoredDefectReport {
   readonly note: string;
   readonly reportedOn: LocalDate;
   readonly state: AfterSalesState;
+  /** How many photos the customer added, uploads under way included. */
+  readonly photos: number;
 }
 /** What the customer is told: the reason of a refusal stays with the office. */
 export type DefectProgress = 'received' | 'in-progress' | 'done' | 'not-taken-on';
@@ -37,6 +42,9 @@ export interface CustomerDefectReport {
   readonly note: string;
   readonly reportedOn: LocalDate;
   readonly progress: DefectProgress;
+  readonly photos: number;
+  /** How many more they may add; 0 while that is off or the report is closed. */
+  readonly photosLeft: number;
 }
 
 export interface CustomerDefectStore {
@@ -62,6 +70,8 @@ export interface CustomerDefectStore {
 export interface CustomerDefectDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly defects: CustomerDefectStore;
   readonly customerAccess: CustomerAccessPort;
+  /** Null without the installation's key: then no photo can be added. */
+  readonly fileSealer: AfterSalesDeps['fileSealer'];
 }
 
 const PROGRESS: Readonly<Record<AfterSalesState, DefectProgress>> = {
@@ -71,28 +81,37 @@ const PROGRESS: Readonly<Record<AfterSalesState, DefectProgress>> = {
   done: 'done',
   refused: 'not-taken-on',
 };
-const shown = (report: StoredDefectReport): CustomerDefectReport => ({
+const closed = (report: Pick<StoredDefectReport, 'state'>): boolean =>
+  report.state === 'done' || report.state === 'refused';
+const shown = (
+  report: Omit<StoredDefectReport, 'projectId' | 'worksiteId'>,
+  mayAdd: boolean,
+): CustomerDefectReport => ({
   id: report.id,
   siteLabel: report.siteLabel,
   note: report.note,
   reportedOn: report.reportedOn,
   progress: PROGRESS[report.state],
+  photos: report.photos,
+  photosLeft: mayAdd && !closed(report) ? Math.max(0, REPORT_PHOTOS_MAX - report.photos) : 0,
 });
-const closed = (report: StoredDefectReport): boolean =>
-  report.state === 'done' || report.state === 'refused';
 
 async function mayReport(
   deps: CustomerDefectDeps,
   customer: CustomerActor,
   projectId: string,
-): Promise<Result<{ readonly enabled: boolean }>> {
+): Promise<Result<{ readonly enabled: boolean; readonly photos: boolean }>> {
   if (
     !UUID.test(projectId) ||
     !(await deps.customerAccess.canSeeProject(customer.customerId, projectId, await today(deps)))
   )
     return fail({ kind: 'not-found' });
-  const { afterSales, customerDefects } = await currentChoices(deps.choices);
-  return ok({ enabled: afterSales && customerDefects });
+  const { afterSales, customerDefects, customerDefectPhotos } = await currentChoices(deps.choices);
+  const enabled = afterSales && customerDefects;
+  return ok({
+    enabled,
+    photos: enabled && customerDefectPhotos && (await deps.fileSealer()) !== null,
+  });
 }
 
 /** Not-found for a project they may not see; nothing is listed while the choice is off. */
@@ -117,7 +136,9 @@ export async function listDefects(
   return ok({
     enabled: true,
     sites,
-    reports: reports.filter((report) => report.projectId === projectId).map(shown),
+    reports: reports
+      .filter((report) => report.projectId === projectId)
+      .map((report) => shown(report, allowed.value.photos)),
   });
 }
 
@@ -147,7 +168,7 @@ export async function reportDefect(
   ): Result<{ readonly report: CustomerDefectReport; readonly replayed: boolean }> => {
     const stored = all.find((report) => report.id === id);
     return stored?.note === note && stored.worksiteId === worksiteId
-      ? ok({ report: shown(stored), replayed: true })
+      ? ok({ report: shown(stored, allowed.value.photos), replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   };
   if (reports.some((report) => report.id === id)) return same(reports);
@@ -166,7 +187,35 @@ export async function reportDefect(
   );
   if (added === 'duplicate') return same(await deps.defects.reports(customer.customerId));
   return ok({
-    report: { id, siteLabel: site.label, note, reportedOn, progress: 'received' },
+    report: shown(
+      { id, siteLabel: site.label, note, reportedOn, state: 'new', photos: 0 },
+      allowed.value.photos,
+    ),
     replayed: false,
   });
+}
+
+/** A photo with a report of their own that is not closed; sealed, and never shown back (ADR 0193). */
+export async function addDefectPhoto(
+  deps: CustomerDefectDeps & AfterSalesDeps,
+  customer: CustomerActor,
+  projectId: string,
+  upload: PhotoUpload,
+): Promise<Result<{ readonly replayed: boolean }>> {
+  const allowed = await mayReport(deps, customer, projectId);
+  if (!allowed.ok) return allowed;
+  const report = (await deps.defects.reports(customer.customerId)).find(
+    (one) => one.id === upload.fileId && one.projectId === projectId,
+  );
+  if (report === undefined) return fail({ kind: 'not-found' });
+  if (!allowed.value.enabled || !(await currentChoices(deps.choices)).customerDefectPhotos)
+    return fail({ kind: 'conflict', reason: 'switched-off' });
+  if (closed(report)) return fail({ kind: 'conflict', reason: 'closed' });
+  if (
+    report.photos >= REPORT_PHOTOS_MAX &&
+    (!UUID.test(upload.photoId) || (await deps.afterSales.getPhoto(upload.photoId)) === null)
+  )
+    return fail({ kind: 'conflict', reason: 'too-many-photos' });
+  const stored = await storeFilePhoto(deps, null, upload);
+  return stored.ok ? ok({ replayed: stored.value.replayed }) : stored;
 }

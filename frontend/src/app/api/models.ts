@@ -1939,6 +1939,9 @@ export interface CustomerDefectReport {
   readonly note: string;
   readonly reportedOn: string;
   readonly progress: 'received' | 'in-progress' | 'done' | 'not-taken-on';
+  /** How many photos they added, and may still add; absent from an older server. */
+  readonly photos?: number;
+  readonly photosLeft?: number;
 }
 export interface CustomerDefects {
   readonly enabled: boolean;
