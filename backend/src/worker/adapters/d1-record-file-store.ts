@@ -71,6 +71,13 @@ const TABLES = {
     action: 'damage-file.paper',
     audited: '?4',
   },
+  'signed-quotation': {
+    table: 'quotation_signed_copies',
+    column: 'revision_id',
+    resource: 'quotation-revision',
+    action: 'quotation-revision.signed-copy',
+    audited: '?4',
+  },
 } as const satisfies Record<RecordKind, unknown>;
 
 /**
@@ -103,14 +110,16 @@ export class D1RecordFileStore implements RecordFileStore {
     };
   }
 
-  async all(): Promise<RecordFile[]> {
+  async all(recordId?: string): Promise<RecordFile[]> {
     const rows = await this.db
       .prepare(
         `SELECT id, ${this.at.column} AS recordId, content_type AS contentType, size_bytes AS sizeBytes,
            created_at AS addedAt
          FROM ${this.at.table} WHERE state = 'stored' AND ${this.at.column} IS NOT NULL
+           AND (?1 IS NULL OR ${this.at.column} = ?1)
          ORDER BY created_at, id LIMIT 10000`,
       )
+      .bind(recordId ?? null)
       .all<RecordFile>();
     return rows.results;
   }

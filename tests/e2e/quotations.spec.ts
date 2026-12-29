@@ -60,6 +60,19 @@ test('an administrator prepares, accepts and amends a quotation', async ({ page 
   const copy = page.getByRole('article', { name: 'Quotation' });
   await expect(copy).toContainText('Tiler');
   await expect(copy).not.toContainText('€30.00');
+  // The copy the customer signed, stored encrypted and only downloaded.
+  const signed = page.getByRole('region', { name: 'Signed copy' });
+  await signed.getByText(/^\s*Add the signed copy as a PDF or photo/).click();
+  await signed.getByLabel(/^File for Kitchen tiling/).setInputFiles({
+    name: 'signed.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic signed copy'),
+  });
+  const kept = signed.getByRole('link', { name: /^Download PDF/ });
+  await expect(kept).toBeVisible();
+  const saved = page.waitForEvent('download');
+  await kept.click();
+  expect((await saved).suggestedFilename()).toMatch(/^signed.*\.pdf$/);
   await expectNoAxeViolations(page);
 
   await page.getByRole('button', { name: 'Amend into a new version' }).click();

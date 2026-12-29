@@ -274,3 +274,4 @@
 | [EV-028248d9-d5fc-4919-855c-26e7f2a54bb9](evidence/ev-028248d9-d5fc-4919-855c-26e7f2a54bb9.md#ev-028248d9-d5fc-4919-855c-26e7f2a54bb9) | The quotation itself by e-mail (BC69) |
 | [EV-7ff5e4bb-e756-47ae-9c83-173034093894](evidence/ev-7ff5e4bb-e756-47ae-9c83-173034093894.md#ev-7ff5e4bb-e756-47ae-9c83-173034093894) | The invoice itself with a supplier invoice (BC38) |
 | [EV-1d2545ba-9500-4ffc-8bce-345036c1fa27](evidence/ev-1d2545ba-9500-4ffc-8bce-345036c1fa27.md#ev-1d2545ba-9500-4ffc-8bce-345036c1fa27) | Papers with a damage or theft file (BC73) |
+| [EV-3c561541-f0e0-48f6-8c47-3fb7db0592e0](evidence/ev-3c561541-f0e0-48f6-8c47-3fb7db0592e0.md#ev-3c561541-f0e0-48f6-8c47-3fb7db0592e0) | The signed copy of a quotation (BC69) |
