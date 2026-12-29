@@ -1,0 +1,1374 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T12:20:46Z",
+  "executorCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+  "requestCommit": "a0ad16820848f49aca240edcd19ed24734f317aa",
+  "resourceUsage": {
+   "processCpuNanoseconds": 786877013,
+   "processPeakRssBytes": 1042649088,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 786877472,
+   "waitedChildCpuNanoseconds": 10703000,
+   "waitedChildPeakRssBytes": 1042649088
+  },
+  "runAttempt": "1",
+  "runId": "52518874738",
+  "startedAt": "2026-12-29T12:20:45Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-83343ac2-5566-477d-a085-36d3ce598473",
+ "requestSha256": "3b0b57661aa8e88117b73a6fcc02707cf5179c58534c8e049575bb094697a4ca",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1baf9226f6dfe75c702707657ecf7a33fd7621bf1b1f1bc9ce0c6ff82b29f905",
+   "digestVersion": "2",
+   "executorCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+   "mainCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+   "propositionDigests": {
+    "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06": "2b5dfacebe68508bd9439c921197f955090fc332242eba8fb06fc3c7fb99867d",
+    "lk-1632c950-82b8-460c-a6ee-a6130e87be84": "4c55fb01c411ac44f1060895952540e3e7004b2595943ce57a2f53f3b06df498",
+    "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049": "843db91a7d11e375c1c8bb762f6340e190977629042283f9abb6b8d7a46c6ae4",
+    "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb": "9814535cd4f00a17fdcc83732447f319ac50aee772b856e31d672278724cafd2",
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a": "c0deb3fce3d5bc6a7418768edd3e58a3625a31cae92e1989a04562c519518ffc",
+    "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798": "f46ba34a9314fc0b504cefad4b6107ff63b85a248b8f54b40a45f06ee5bc4970",
+    "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff": "146e936b15f207bdd20ae4863d2a252e1c8cfd0c91ecb1b0937c4b09b2bd34a7",
+    "lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7": "e326c1747c7013fc1aac5fd55b6a0e641930594db4d7ccd6e53259bc57646394",
+    "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa": "79146c846f0014b69712e8bc19631fe847f100dfee5f8212da968fb868e8e955"
+   },
+   "sourcesDigest": "0bdc90d45768f0bbc1a41421e39a49d7066c831107642f7811d83d3ad0db31ef",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "076feeb11e6abcc4abd5a1bced4b844f15beab65ba5aab030c2af8c5acffe645",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "19ea5c5979c2c26bd657623ca4ce8b0ea4c9caf89484d383ebfc4015f6ebc1a8"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1aaffe0a738485c5614bdd9568462aa82e4dbd452a02013315b1e542136f4f5f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1aaffe0a7384; this record has 2b5dfacebe68",
+      "propositionId": "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2b5dfacebe68508bd9439c921197f955090fc332242eba8fb06fc3c7fb99867d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3263ada213a4e01118f846d1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-097bcd5d7ec882c4a7d2202b",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-67cfd423e5685fadb7f67109",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-7d9a951af80c633f57b5dede",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-6ef05d7abef89f23a60177e0",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-5ce081db082614f3d65ec240",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-23d00fdaca6441efe0116700",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+    "valid": true
+   },
+   {
+    "currentDigest": "3b91317b73271f4d69dbc3913ab06a45b7c98550a9b0ef891ae07d8dc1d32e40",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3b91317b7327; this record has 4c55fb01c411",
+      "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4c55fb01c411ac44f1060895952540e3e7004b2595943ce57a2f53f3b06df498",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-669c2d6be90903fcda456fca",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-669c2d6be90903fcda456fca",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-669c2d6be90903fcda456fca",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-fa9c5ab55e537e8e426b61a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-fa9c5ab55e537e8e426b61a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-fa9c5ab55e537e8e426b61a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-fa9c5ab55e537e8e426b61a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-eb5296b83a2b69866f78ab65",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-fa9c5ab55e537e8e426b61a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-eb5296b83a2b69866f78ab65",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-cf00da17e5ab15ff1222d893",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-669c2d6be90903fcda456fca",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-eb5296b83a2b69866f78ab65",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-a27a89404b0e77b022dfbd42",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-f010ae2b81cece2aed969ff9",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-d82f105ea780fdf6e9f32c62",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-8ee9ab378bd83844d113fcc7",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+    "valid": true
+   },
+   {
+    "currentDigest": "18276f3fe0e2f5896a04f7bf6086cad12673763dd4bb68a46ca9cde212ef0e56",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 18276f3fe0e2; this record has 843db91a7d11",
+      "propositionId": "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "843db91a7d11e375c1c8bb762f6340e190977629042283f9abb6b8d7a46c6ae4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-47cdaeaaee240bbd957b2d1d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-47cdaeaaee240bbd957b2d1d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47cdaeaaee240bbd957b2d1d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c36be5b4828df968126626c8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c36be5b4828df968126626c8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-740af577d98ac8a9bb3a1022",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f010ae2b81cece2aed969ff9",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+    "valid": true
+   },
+   {
+    "currentDigest": "ca7b91f6c67490510acbcb3026a96d904cff5a2081d8a8274768754c82b6c790",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ca7b91f6c674; this record has 9814535cd4f0",
+      "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9814535cd4f00a17fdcc83732447f319ac50aee772b856e31d672278724cafd2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f8f1312406a9590e3564e0a",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3f8f1312406a9590e3564e0a",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3f8f1312406a9590e3564e0a",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3f8f1312406a9590e3564e0a",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3f8f1312406a9590e3564e0a",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3f8f1312406a9590e3564e0a",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fe8540e0ece8047cbe237769",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fe8540e0ece8047cbe237769",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe8540e0ece8047cbe237769",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0b878b415bae24256ef2479b",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0b878b415bae24256ef2479b",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0b878b415bae24256ef2479b",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0b878b415bae24256ef2479b",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-0b878b415bae24256ef2479b",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-41f78b25fbc12f2017e5e2d7",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-41f78b25fbc12f2017e5e2d7",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-41f78b25fbc12f2017e5e2d7",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-41f78b25fbc12f2017e5e2d7",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-41f78b25fbc12f2017e5e2d7",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-06db199d5746754c256112d9",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-1c22162b047433d3c85d1c9f",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-cee405e355afe2724b130933",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-a270bfe29fb49d05465928cd",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-a270bfe29fb49d05465928cd",
+      "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-b6ca515416c651065e621c86",
+      "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-34f784e3a90d957b73674d61",
+      "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b9fb6dfb444d47445cce1e82",
+      "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-b50b5852d4424fe372806b71",
+      "sourceId": "nlc-cba-82-outplacement-45-plus",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-435a18bc52b5d36c866a01ab",
+      "sourceId": "nlc-cba-82-outplacement-45-plus",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-1b507e636399fa6f160f7556",
+      "sourceId": "nlc-cba-82-outplacement-45-plus",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-3768614cc70d51f9428cd71f",
+      "sourceId": "employment-rate-outplacement-act-2001-09-05",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+    "valid": true
+   },
+   {
+    "currentDigest": "773de346a7becdcc13d29906d0f2d1532d73d6c5e8f341586ffcaf8349e00a16",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 773de346a7be; this record has c0deb3fce3d5",
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c0deb3fce3d5bc6a7418768edd3e58a3625a31cae92e1989a04562c519518ffc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-47cdaeaaee240bbd957b2d1d",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c36be5b4828df968126626c8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-77ef0f9480dc152ee49523b6",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d82f105ea780fdf6e9f32c62",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8ee9ab378bd83844d113fcc7",
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "valid": true
+   },
+   {
+    "currentDigest": "27b4177625a11960d425b22236c775dfd209e09410358c039281c0c1e27ebeed",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 27b4177625a1; this record has f46ba34a9314",
+      "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f46ba34a9314fc0b504cefad4b6107ff63b85a248b8f54b40a45f06ee5bc4970",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+    "valid": true
+   },
+   {
+    "currentDigest": "cf5bdf008b7dda87959f78037af9e21352588c761f8eaf40075d022302b91bd5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cf5bdf008b7d; this record has 146e936b15f2",
+      "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "146e936b15f207bdd20ae4863d2a252e1c8cfd0c91ecb1b0937c4b09b2bd34a7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3059d93f15fd968f86804121",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-208e795a7c32474db21f15f4",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-208e795a7c32474db21f15f4",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-208e795a7c32474db21f15f4",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ae65c5808c6452481b27a4c6",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ae65c5808c6452481b27a4c6",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-98689c7ea4e988a7caf6f0fe",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-98689c7ea4e988a7caf6f0fe",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8f5afe53e5d2c9cdd3e3ae91",
+      "sourceId": "nar-cao-109-dismissal-reasons",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e82ddfc15d8441bdd1e2682b",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e82ddfc15d8441bdd1e2682b",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-3a24d59f036d073436036dac",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f2cb1514f2744d57181fc38c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f2cb1514f2744d57181fc38c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3a24d59f036d073436036dac",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-a2dab88958050437ee185623",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-441fd2be0a1b3982a1d9788c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-441fd2be0a1b3982a1d9788c",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-1b854b9991a4b249d511fe95",
+      "sourceId": "nar-cao-109-binding-royal-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-c9cd0a92de19154975e37885",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-68cf02870ed91a1991a423aa",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-68cf02870ed91a1991a423aa",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-3041e85f02dd30bae228e576",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-3041e85f02dd30bae228e576",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-3041e85f02dd30bae228e576",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-4b1ccc6a444fcf524d21d737",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-e088739f40863104e812e940",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-b755c158de6423e079a6d212",
+      "sourceId": "constitutional-court-2015-116",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-676732458d29506b6de052a1",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-676732458d29506b6de052a1",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-e8d4f85cd8962edc7235f595",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-29227defb532b364e6fda99e",
+      "sourceId": "pc124-notice-periods-royal-decree-2012-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-550aad9ed9b25c6984267dea",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-3ab0087e69161397c2035a5f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e54",
+      "passageId": "p-e82ddfc15d8441bdd1e2682b",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff",
+    "valid": true
+   },
+   {
+    "currentDigest": "b01933e878a2388d901c0a4b87df432817ca4a59b8cb61c045d87dd26c3b8f47",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b01933e878a2; this record has e326c1747c70",
+      "propositionId": "lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e326c1747c7013fc1aac5fd55b6a0e641930594db4d7ccd6e53259bc57646394",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9194726d9b15779ed79789d0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9194726d9b15779ed79789d0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8a96bf77bed45de0f8d00801",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b304a561f50ae43f9e369c02",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9194726d9b15779ed79789d0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9194726d9b15779ed79789d0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9194726d9b15779ed79789d0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8a96bf77bed45de0f8d00801",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7",
+    "valid": true
+   },
+   {
+    "currentDigest": "5a236640fce233cd47b24a79b308fae244cd47ba86fe5be226a3d7a5ef0b65b9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5a236640fce2; this record has 79146c846f00",
+      "propositionId": "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "79146c846f0014b69712e8bc19631fe847f100dfee5f8212da968fb868e8e955",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3263ada213a4e01118f846d1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-097bcd5d7ec882c4a7d2202b",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2d70678efa83d0571847bd42",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-67cfd423e5685fadb7f67109",
+      "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7d9a951af80c633f57b5dede",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6ef05d7abef89f23a60177e0",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5ce081db082614f3d65ec240",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-23d00fdaca6441efe0116700",
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c9132d78cf8069fe6fb3f442",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 9
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 9,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
