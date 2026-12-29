@@ -13825,6 +13825,22 @@ export const pagesNl: PageMessages = {
   'choices.customerDefects.law':
     'Geen wet vraagt dit. Een melding hier kan tellen als kennisgeving van een gebrek, dus bekijk de lijst vaak. Gelezen door AI; geen jurist keek het na.',
   'choices.customerDefects.link': 'Klachten en herstellingen openen',
+  'customerDefects.photos': 'foto’s gestuurd: {count}',
+  'customerDefects.photoHint':
+    'Hoogstens vijf foto’s per gebrek. Toon het gebrek, geen mensen. {company} ziet ze; u kunt ze hier daarna niet meer openen of verwijderen. Een verkeerde gestuurd? Vraag {company} om ze te verwijderen.',
+  'customerDefects.photoSent': 'Het kantoor heeft uw foto.',
+  'customerDefects.closed': 'Deze melding is afgesloten; er kan niets meer bij.',
+  'afterSales.photoByCustomer': 'van de klant',
+  'choices.customerDefectPhotos.title': 'Foto’s van klanten bij een gebrek',
+  'choices.customerDefectPhotos.question':
+    'Mogen klanten foto’s toevoegen aan een gebrek dat ze melden?',
+  'choices.customerDefectPhotos.off': 'Nee: alleen woorden',
+  'choices.customerDefectPhotos.on': 'Ja: hoogstens vijf foto’s per gebrek',
+  'choices.customerDefectPhotos.what':
+    'Werkt alleen als klanten een gebrek kunnen melden. De foto’s staan bij de klacht, met de vermelding dat ze van de klant komen, en de technicus van de werkbon ziet ze ook. Flie bewaart ze versleuteld. Ze tellen mee in je opslag voor foto’s en verdwijnen met de klacht, of in de nacht nadat je de klant wist.',
+  'choices.customerDefectPhotos.law':
+    'Geen wet vraagt dit. Een foto kan mensen of een woning tonen, dus verwijder wat je niet nodig hebt.',
+  'choices.customerDefectPhotos.link': 'Klachten en herstellingen openen',
   'choices.letterMails.title': 'Brieven per e-mail',
   'choices.letterMails.question': 'Mogen beheerders brieven mailen vanuit Flie?',
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',

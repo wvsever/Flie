@@ -2181,6 +2181,7 @@ const defectDeps = (c: Context): customerDefects.CustomerDefectDeps => ({
   ...c.sites,
   defects: new D1CustomerDefectStore(c.env.DB),
   customerAccess: customerAccess(c.env.DB),
+  fileSealer: () => recordSealer(c.env),
 });
 
 /** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */
@@ -3176,6 +3177,7 @@ const acceptanceRecordDeps = async (
 const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
   ...c.sites,
   afterSales: new D1AfterSalesStore(c.env.DB),
+  fileSealer: () => recordSealer(c.env),
 });
 const stopDeps = (c: Context): projectStops.ProjectStopDeps => ({
   ...c.sites,
@@ -6354,6 +6356,18 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       const result = await customerDefects.reportDefect(defectDeps(c), customer, id(c), body);
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     });
+  },
+  'customer.project.defects.photo': async (c) => {
+    if (c.customer === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const upload = await photoUpload(c);
+    if (upload instanceof Response) return upload;
+    const result = await customerDefects.addDefectPhoto(
+      { ...afterSalesDeps(c), ...defectDeps(c) },
+      c.customer,
+      id(c),
+      { fileId: c.params['reportId'] ?? '', photoId: c.params['photoId'] ?? '', ...upload },
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
   },
   'customer.project.handover': customerRead((c, customer) =>
     handoverShares.getCustomerHandover(handoverDeps(c), customer, id(c)),

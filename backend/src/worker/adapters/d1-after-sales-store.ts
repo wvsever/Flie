@@ -40,7 +40,11 @@ interface PhotoRow {
   sha256: string;
   state: 'reserved' | 'stored';
   created_at: string;
+  by_customer: number;
 }
+/** A photo by a customer who was erased since: their report went, and so must this (ADR 0193). */
+const CUSTOMER_GONE = `by_customer = 1 AND NOT EXISTS (
+  SELECT 1 FROM customer_defect_reports r WHERE r.file_id = after_sales_photos.file_id)`;
 const swept = (rows: D1Result<Row> | undefined): AfterSalesSweep['photos'] =>
   (rows?.results ?? []).map((row) => ({
     id: String(row['id']),
@@ -72,7 +76,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
          ORDER BY f.reported_on DESC, f.created_at DESC, f.id LIMIT ${String(AFTER_SALES_MAX)}`,
       ),
       this.db.prepare(
-        `SELECT id, file_id, content_type, size_bytes, created_at FROM after_sales_photos
+        `SELECT id, file_id, content_type, size_bytes, created_at, by_customer FROM after_sales_photos
          WHERE state = 'stored' ORDER BY created_at, id`,
       ),
       // The author's name is read from users on each request, so erasure's label shows at once.
@@ -89,6 +93,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
         contentType: row.content_type,
         sizeBytes: row.size_bytes,
         receivedAt: row.created_at,
+        byCustomer: row.by_customer === 1,
       };
       byFile.set(row.file_id, [...(byFile.get(row.file_id) ?? []), photo]);
     }
@@ -186,6 +191,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
           sha256: row.sha256,
           state: row.state,
           createdAt: row.created_at,
+          byCustomer: row.by_customer === 1,
         };
   }
 
@@ -202,7 +208,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
       await this.db
         .prepare(
           `INSERT INTO after_sales_photos (id, file_id, object_key, content_type, size_bytes,
-             sha256, state, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+             sha256, state, created_at, by_customer) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           photo.id,
@@ -213,6 +219,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
           photo.sha256,
           photo.state,
           photo.createdAt,
+          photo.byCustomer ? 1 : 0,
         )
         .run();
       return 'reserved';
@@ -227,7 +234,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
     action: string,
     photoId: string,
     fileId: string,
-    actorId: string,
+    actorId: string | null,
     at: string,
   ): D1PreparedStatement {
     return this.db
@@ -242,7 +249,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
     sql: string,
     action: string,
     id: string,
-    actorId: string,
+    actorId: string | null,
     at: string,
   ): Promise<boolean> {
     const photo = await this.getPhoto(id);
@@ -254,10 +261,10 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
     return (result?.meta.changes ?? 0) === 1;
   }
 
-  async markPhotoStored(id: string, actorId: string, at: string): Promise<void> {
+  async markPhotoStored(id: string, actorId: string | null, at: string): Promise<void> {
     await this.photoChange(
       "UPDATE after_sales_photos SET state = 'stored' WHERE id = ? AND state = 'reserved'",
-      'photo-added',
+      actorId === null ? 'photo-added-by-customer' : 'photo-added',
       id,
       actorId,
       at,
@@ -288,7 +295,8 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
       this.db
         .prepare(
           `SELECT id, object_key FROM after_sales_photos
-           WHERE state = 'reserved' AND created_at < ? ORDER BY created_at LIMIT 100`,
+           WHERE (state = 'reserved' AND created_at < ?) OR (${CUSTOMER_GONE})
+           ORDER BY created_at LIMIT 100`,
         )
         .bind(reservedBefore),
       this.db.prepare(old).bind(beforeDay, files),
@@ -321,7 +329,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
     await this.db.batch([
       deleteFor(
         idsOf(found.reservations),
-        "DELETE FROM after_sales_photos WHERE state = 'reserved' AND id",
+        `DELETE FROM after_sales_photos WHERE (state = 'reserved' OR (${CUSTOMER_GONE})) AND id`,
       ),
       deleteFor(
         files,

@@ -291,3 +291,7 @@ Accepted by the agent on 29 December 2026 with the [amendment of ADR 0118](0118-
 ## Amendment: daily travel entered on site (29 December 2026)
 
 Accepted by the agent on 29 December 2026 with the [amendment of ADR 0077](0077-wage-categories.md#amendment-29-december-2026-daily-travel-recorded-from-the-site). One question, off by default, a row of `company_choice_values`: whether supervisors record the daily travel of the crew at their own sites (`siteTravelEntry`). A body without the field keeps its stored value.
+
+## Amendment: photos from customers with a defect (29 December 2026)
+
+Accepted by the agent on 29 December 2026 with the [amendment of ADR 0193](0193-defects-reported-by-customers.md#amendment-29-december-2026-photos-from-the-customer). One question, off by default, a row of `company_choice_values`: whether customers add photos to a defect they report (`customerDefectPhotos`). It needs `customerDefects` and `afterSales`. A body without the field keeps its stored value.

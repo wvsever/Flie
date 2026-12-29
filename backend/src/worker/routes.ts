@@ -702,6 +702,7 @@ export type RouteId =
   | 'customer.extra.answer'
   | 'customer.project.defects'
   | 'customer.project.defects.add'
+  | 'customer.project.defects.photo'
   | 'customer.project.handover'
   | 'customer.handover.receive'
   | 'customer.project.document'
@@ -934,6 +935,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/customer/projects/:id/defects',
     methods: { GET: 'customer.project.defects', POST: 'customer.project.defects.add' },
+  },
+  {
+    path: '/customer/projects/:id/defects/:reportId/photos/:photoId',
+    methods: { PUT: 'customer.project.defects.photo' },
   },
   { path: '/customer/extras/:id/answer', methods: { POST: 'customer.extra.answer' } },
   { path: '/customer/projects/:id/handover', methods: { GET: 'customer.project.handover' } },

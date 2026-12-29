@@ -13588,6 +13588,21 @@ export const pagesEn = {
   'choices.customerDefects.law':
     'No law asks for this. A report here may count as a notice of a defect, so look at the list often. An AI reading; no lawyer checked it.',
   'choices.customerDefects.link': 'Open complaints and repairs',
+  'customerDefects.photos': 'photos sent: {count}',
+  'customerDefects.photoHint':
+    'Up to five photos per defect. Show the defect, not people. {company} sees them; you cannot open or remove them here afterwards. Sent a wrong one? Ask {company} to remove it.',
+  'customerDefects.photoSent': 'The office has your photo.',
+  'customerDefects.closed': 'This report is closed, so nothing can be added to it.',
+  'afterSales.photoByCustomer': 'from the customer',
+  'choices.customerDefectPhotos.title': 'Photos from customers with a defect',
+  'choices.customerDefectPhotos.question': 'Can customers add photos to a defect they report?',
+  'choices.customerDefectPhotos.off': 'No: words only',
+  'choices.customerDefectPhotos.on': 'Yes: up to five photos per defect',
+  'choices.customerDefectPhotos.what':
+    'Works only while customers can report a defect. The photos stand with the complaint, marked as from the customer, and the technician on its work order sees them too. Flie stores them encrypted. They count in your photo storage and go with the complaint, or in the night after you erase the customer.',
+  'choices.customerDefectPhotos.law':
+    'No law asks for this. A photo can show people or a home, so remove what you do not need.',
+  'choices.customerDefectPhotos.link': 'Open complaints and repairs',
   'choices.letterMails.title': 'Letters by e-mail',
   'choices.letterMails.question': 'Can administrators e-mail letters from Flie?',
   'choices.letterMails.off': 'No: the office prints or copies them',

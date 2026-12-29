@@ -179,6 +179,7 @@ export const PRIVACY_CHOICES = {
   keepSiteDocuments: false,
   siteSupplementEntry: true,
   siteTravelEntry: true,
+  customerDefectPhotos: true,
   recoveryYearJuly: false,
   quotationValidDays: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
