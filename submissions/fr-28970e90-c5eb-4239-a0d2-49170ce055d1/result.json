@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2c15bbd8c54538423c7a3681",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-im630"
+  },
+  "baseCommit": "d060e07c7e4d55743568e4a02670cf99195c37dc",
+  "startedAt": "2026-12-29T12:35:00Z",
+  "completedAt": "2026-12-29T12:45:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2001031386-faolex-fr",
+      "sourceSha256": "16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd"
+    },
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-decision-305-2024-electricity-technical-regulation-amendment",
+      "sourceSha256": "527f167f026d640f180a0ae5cbb9d6e1d63205e7bf9ca8598062d5495dd3576c"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+    "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+    "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+    "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+    "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+    "lk-fd571624-b450-4939-9b82-6c8aed44d77b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "0fad82db6c6018ae0f9ee2481fac9edd34b0a0ef6f6b3910f708aef48b4f240b",
+      "outputSha256": "87d9ad2feadf4634d5465b00feb6736d62aa74ef4daa14e71520fdb052ff9f89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The exception for bulk mail is broader here than in the text. Art. 1.15, § 1 allows general contact details only for correspondence of the same kind to more than one hundred addressees that is sent as general information or generated automatically by the systems in a market process. Without those two cases a reader could apply it to any large mailing.",
+          "proposedCorrection": "Add that the exception covers only general information and mail generated automatically in a market process.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The exception now covers only general information and mail generated automatically in a market process.",
+          "resolutionEvidence": [
+            "e20"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The limitation says that the Dutch text of the added articles was compared on PDF page 44 of the Gazette excerpt. Page 44 (printed 32465) holds arts. 1.50-1.52. Art. 1.48 is on PDF page 43 (printed 32464), where § 2 reads the same as p-70e10bf337516a175e86fbe6. The rule is right; only the page reference is wrong.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace page 44 by page 43.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The page reference for art. 1.48 is corrected to PDF page 43.",
+          "resolutionEvidence": [
+            "e14"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "The record says that the Ordinance is not archived. The archived copy holds rules on the form and time of information to households, on remote closing and on the disputes service.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "These rules are added with the date of the copy. Their relation to a suspension under art. 4.34 is marked UNKNOWN.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e04de8f84fa6f1d65745fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb29e0697dc669c84c7fa919",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+      "inputSha256": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+      "outputSha256": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/5/text",
+          "explanation": "The sentence that the supplier of last resort takes over in the winter period rests, for art. 1.24, § 4, on a Dutch quotation that names only the injection point as taken over. The French text (passage p-58987bf2bdb5ac26f5ec5a07) says that the primary service point and, where there is one, the injection point are taken over. The Dutch text of art. 1.23, § 4 (passage p-b754e23c0388be142d2d57e9) supports the takeover for the other case, but the quotation e21 leaves that sentence out. The statement follows the French text and is sound; the language difference is not disclosed.",
+          "proposedCorrection": "Quote the French text of art. 1.24, § 4 and the takeover sentence of art. 1.23, § 4, and record the difference between the Dutch and French text of art. 1.24, § 4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e21",
+            "e22"
+          ],
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The French text of art. 1.24, § 4 and the takeover sentence of art. 1.23, § 4 are quoted, and the language difference is recorded.",
+          "resolutionEvidence": [
+            "e38",
+            "e39"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/5/text",
+          "explanation": "For use without a contract only the notice at each visit (art. 1.13, § 6) is given. Paragraphs 3 to 5 of that article come first: where the meter was found closed or disconnected less than 13 months ago, the operator sends a letter or e-mail that invites the user and the owner to regularise, and a visit is planned if this is not done within six weeks; with an older finding a visit is planned at once (passages p-e5c6db4945d6db205ed3fff9, p-a55ab35a0347c7633ea7067c and p-7f98a4657249c5d0d65fdcd2).",
+          "proposedCorrection": "Add the letter, the six weeks and the 13-month distinction of art. 1.13, §§ 3-5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e23"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The letter, the six weeks and the 13-month distinction of art. 1.13, §§ 3-5 are added.",
+          "resolutionEvidence": [
+            "e36",
+            "e37"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "explanation": "The storage-unit case (art. 3.27bis, § 3) is listed beside cases in force since 1 April 2024. A limitation says only that the article was added later. The coordinated text puts chapter 2bis between single brackets, the mark of decision 305 (passage p-8b4d02075a508394a7b5a68d), and that decision takes effect on 1 January 2025 (passage p-5100716cfce116a0b0c9a1e9). The same date applies to the last-day rule of art. 1.3 in the timing field.",
+          "proposedCorrection": "Give 1 January 2025 as the start for art. 3.27bis and for the added sentence of art. 1.3, with decision 305 as evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e14",
+            "e19"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "1 January 2025 is given as the start for art. 3.27bis and for the added sentence of art. 1.3, with decision 305 as evidence.",
+          "resolutionEvidence": [
+            "e40",
+            "e41"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/7/text",
+          "explanation": "The record says that the protective rules of the Ordinance were not read. The archived copy holds rules on households, the winter period and remote closing that can limit a suspension.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The rules are added with the date of the copy. How far the rule on cutting off limits a suspension under art. 4.34 is marked UNKNOWN.",
+          "resolutionEvidence": [
+            "e28",
+            "e29",
+            "e30",
+            "e32",
+            "e33",
+            "e35",
+            "e34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58faa581f1f81143d89b6251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a998ce8f697bdfe8666d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d788bbd42dae8b35cd2d2b20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63cabe4344bb40cb39d5ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5c6db4945d6db205ed3fff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f98a4657249c5d0d65fdcd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58987bf2bdb5ac26f5ec5a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b754e23c0388be142d2d57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5100716cfce116a0b0c9a1e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b4d02075a508394a7b5a68d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+      "inputSha256": "4bf04349449517ae7482ddc32edd310e29826af7f92b21146ae2f6cb1e952d48",
+      "outputSha256": "84c40f8feeefc3de6279d18d764335fa77593d44d95108bd1430e98fa1b84774",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The regulation itself contains a rule that points elsewhere, and the record says that such provisions were not researched. Art. 1.22, § 4, last paragraph (passage p-57c2e76f1ba76f534d1c3b7a): when a professional contract ends, the access holder bears the cost of putting the access point out of service, unless provided otherwise, and passes it on to the network user where appropriate. Both rules yield to other provisions, so their relation is not settled. The statement in the record remains correct, because it keeps the reservation.",
+          "proposedCorrection": "Add art. 1.22, § 4 as an example of a different rule and keep its relation to § 6 UNKNOWN.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 1.22, § 4 is added as an example of a different rule, and its relation to § 6 is marked UNKNOWN.",
+          "resolutionEvidence": [
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Under § 4 the operator bears the costs of a suspension that is due to neither the user nor the access holder. Under § 6 the user bears the costs of closing the meter. The record does not mention § 4 (lk-79ef2d3c) or say that the relation between the two is not settled by the text.",
+          "proposedCorrection": "If the record is revised, add a relation to lk-79ef2d3c and name the open point.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolutionNote": "A limitation now names § 4 and says that the text does not settle the relation.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "\"Closing the meter\" is defined in art. 1.2 § 2, 53°: the operator cuts the supply at the meter or, without access to the meter, on the public road. The record uses the term without the definition.",
+          "proposedCorrection": "If the record is revised, add the definition. Passages in brugel-electricity-technical-regulation-2026-nl: p-57f0b885ff4053f7d2683cef.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolutionNote": "The definition of art. 1.2, § 2, 53° is added.",
+          "resolutionEvidence": [
+            "e9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The record says that the Ordinance is not archived. The archived copy has a rule that puts the closing costs on the supplier after a wrongful cut.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Art. 32septies, § 1 is added as an example of a rule that provides otherwise, with the date of the copy.",
+          "resolutionEvidence": [
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-068efaec622ee19fcca617e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57c2e76f1ba76f534d1c3b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57f0b885ff4053f7d2683cef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+      "inputSha256": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+      "outputSha256": "1b99f1b62b5606c8f02a1b299105226ec94779b6bacca10fa189aa8086835615",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The record says that art. 3.21 applies to every connection, but the approval of the route (art. 3.64) is given without its limit: that article stands in section 3.3, on low-voltage connections. The parallel rule for works on high-voltage connections (art. 3.53, passage p-8939da567914d7203f643b48) is not mentioned, although it says the same about who does the works and who may do preparatory works.",
+          "proposedCorrection": "State that art. 3.64 stands in the low-voltage section, and add art. 3.53 for high-voltage connections.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e8",
+            "e9"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 3.53 is added for high voltage, and art. 3.64 is marked as a low-voltage rule.",
+          "resolutionEvidence": [
+            "e18"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "Only art. 3.80, § 3 is given for renewal of an older low-voltage connection. Paragraph 4 of the same article (passage p-bbe9cebee81a9dd43305ae03) puts the extra cost of renewing a part longer than the limit of art. 3.13, § 4 on the owner of the building or site, under the applicable tariffs. It is tied to art. 3.13, § 4, not to art. 3.21, but it bears on old cables of more than ten metres.",
+          "proposedCorrection": "Add art. 3.80, § 4 as a separate, related rule and keep UNKNOWN whether an existing cable must be adapted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e13",
+            "e14"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 3.80, § 4 is added as a separate rule. Whether an existing cable must be adapted stays UNKNOWN in the limitations.",
+          "resolutionEvidence": [
+            "e19"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The record says that the Ordinance is not archived. It is now, and its art. 29, § 3 bears on who places the connection.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Art. 29, § 3 of the Ordinance is added and the limits of the archived copy are stated.",
+          "resolutionEvidence": [
+            "e17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f0f8f50f73083e5ea2138ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8939da567914d7203f643b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbe9cebee81a9dd43305ae03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+      "inputSha256": "4d7cba0a59025b357c5ed91708e4f42c158b45ede73f82f69d7d93f2f9239155",
+      "outputSha256": "085dd6f9f20e0d9de212688522b623d4830030913229de123196a90ff01636ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The cabinet is part of the connection, and art. 3.61 (passage p-8540ae00df4c94410f382e6d) says that the costs of making a low-voltage connection are invoiced to the applicant under the applicable tariffs, or to the owner of the installations if the applicant is the access holder. The record names only the network user as the one who bears the cost and does not mention that the invoice may go to another person. How the two rules fit together is not stated in the text.",
+          "proposedCorrection": "Add art. 3.61 as a separate rule on invoicing for low voltage and keep its relation to art. 3.21 UNKNOWN.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 3.61 is added as a separate rule on invoicing. Its relation to art. 3.21 is marked UNKNOWN.",
+          "resolutionEvidence": [
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The difference between the Dutch and the French text is described correctly. Bearing the placement cost does not make the user the owner: the operator owns the connection whatever the user contributes (art. 3.2).",
+          "proposedCorrection": "If the record is revised, add art. 3.2. Passages in brugel-electricity-technical-regulation-2026-nl: p-39b3509103fe2b07922847f1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolutionNote": "A condition now says that paying the placement cost does not make the user the owner (art. 3.2).",
+          "resolutionEvidence": [
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record says that the Ordinance is not archived. It is now, and its art. 9quater, § 1 subjects connection and access to regulated tariffs.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Art. 9quater, § 1 is added and the limits of the archived copy are stated.",
+          "resolutionEvidence": [
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5556139a9b446c3625d2f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8540ae00df4c94410f382e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+      "inputSha256": "28addedea4f099d7ad4b96d8e5a2365bf0ad3dfb67b357e87d5a812e5f29c37f",
+      "outputSha256": "e46baf271409885d79904307be0dca73688e046da228db13bad75ea345543126",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record says that the Ordinance is not archived. The archived copy has a rule on who bears the closing and restoring costs after a wrongful cut at the supplier's request.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Art. 32septies, § 1 is added with the date of the copy, and its relation to art. 4.34 is marked UNKNOWN.",
+          "resolutionEvidence": [
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-068efaec622ee19fcca617e8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+      "inputSha256": "cf6623e8f74f4973814c1c1fddd7c36c998f2de627f7e1e053491991b103e6dd",
+      "outputSha256": "d36ccd42f33dba25c0ee20266fdd44eb456ded9886747a7acd8f54d57d16751d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says rightly that § 5 gives no right of entry, but does not point to art. 1.40, which governs it: the operator may enter to reach its own equipment, with the consent of the user or owner if it is in a dwelling, and refusal can lead to liability and, in case of danger, damage or nuisance, to interruption of supply (§§ 2 and 5, passages p-90eace1a8fe1786c4b04075e and p-4a0a233ccd56d4c6e280eafd).",
+          "proposedCorrection": "Refer to art. 1.40, §§ 2 and 5 in the limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 1.40, §§ 2 and 5 are added as a condition and named in the limitation.",
+          "resolutionEvidence": [
+            "e10",
+            "e11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "explanation": "The paragraph presupposes that a date of suspension was indicated, but no article read here sets how or how long before. The record does not invent such a period.",
+          "proposedCorrection": "If the record is revised, name this as an open point.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolutionNote": "A limitation now says that no general period or form for announcing the date was found.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "The record says that the Ordinance is not archived. The archived copy has rules on entry to the operator's equipment and on police help.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Art. 7, § 5 and art. 25octies, § 4 are added with the date of the copy.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20bebc8d38f1aca93c7b0fde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e17777442de7d2d256f967d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eace1a8fe1786c4b04075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a0a233ccd56d4c6e280eafd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+      "inputSha256": "80e3e502e1bcb939ffad97e9776f4afe94fcb67517b17e25eaa37c79fb0b94d2",
+      "outputSha256": "7773273517b14d0751d4a51966814e1721251367d452db1e13adb7f60a320b44",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "Arts. 3.63 and 3.64 stand in section 3.3, on low-voltage connections. The actor field says so for art. 3.63, but the conditions on art. 3.64 and art. 3.63 do not. Art. 3.53 (passage p-8939da567914d7203f643b48) is the parallel rule on works for high voltage. Art. 3.21 itself applies to every connection.",
+          "proposedCorrection": "Say in the conditions that arts. 3.63 and 3.64 concern low voltage, and add art. 3.53.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e11",
+            "e12"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The conditions now say that arts. 3.63 and 3.64 concern low voltage, and art. 3.53 is added for high voltage.",
+          "resolutionEvidence": [
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The record says that the Ordinance is not archived. It is now, and its art. 29, § 3 bears on who places the connection.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Art. 29, § 3 of the Ordinance is added and the limits of the archived copy are stated.",
+          "resolutionEvidence": [
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f0f8f50f73083e5ea2138ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8939da567914d7203f643b48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-fd571624-b450-4939-9b82-6c8aed44d77b",
+      "inputSha256": "08aa7f6d776c3992cb55814886e4a9b4d90ccbf80b8d13d4b574a37e3ab967d6",
+      "outputSha256": "dc084a41220c9e05ed9e6ee52f8ec12b3ca09b464ad25c44f925bc8c8d74a156",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The text of art. 26decies is not archived, so its conditions stay UNKNOWN. But the archived Brugel decision 305 (section 3, passage p-84f9ae189592704799ca5953) describes the article: the operator may open and close a smart meter remotely, and the Government determines the other remote acts and the cases in which they are allowed. The record says only that the content is unknown.",
+          "proposedCorrection": "Add this description, marked as Brugel's explanation and not as the text of the Ordinance.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The text of art. 26decies itself is now quoted from the dated copy, so the description by Brugel is no longer needed. Current applicability stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record follows the French text (\"se traduit par\", takes the form of). The Dutch text says \"gaat gepaard met\" (is accompanied by). The practical result is the same, but the record does not mention the difference.",
+          "proposedCorrection": "If the record is revised, add the difference as a limitation.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolutionNote": "The title follows the Dutch wording, and the difference between the two languages is recorded.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says that the reach of art. 4.35 'is not recorded here'. The record it depends on, lk-3564fd64, now states that rule of art. 4.35, § 1.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer to lk-3564fd64 for art. 4.35, § 1.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The limitation now refers to the record that states the rule of art. 4.35, § 1.",
+          "resolutionEvidence": [
+            "e3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Takes the form of' follows the French 'se traduit par' (p-9b67d9dca12ccd6c16614325). The Dutch text says that the suspension 'gaat gepaard met' (goes together with) the temporary putting out of service (p-8449faa37da8f4b1bfd87fb1). Both mean that every suspension brings the putting out of service, so the rule does not change.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note the difference in wording, or write 'involves'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The title follows the Dutch wording, and the difference between the two languages is recorded.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The record says that the content of art. 26decies is unknown, although the Ordinance is now archived in a dated copy.",
+          "proposedCorrection": "Read the archived copy and add the rules that bear on this record, with the date of the copy and what stays unknown.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The conditions of art. 26decies are added with the date of the copy, and the record warns that the article must not be used as current text.",
+          "resolutionEvidence": [
+            "e7",
+            "e10",
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-bba3d85a-0aed-4874-b537-5eaefff7f761",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-01733d52-b11a-4a66-99b6-ebd778f851cb",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
