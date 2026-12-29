@@ -27,7 +27,10 @@ export const VEHICLE_CATEGORIES: readonly VehicleCategory[] = ['m1', 'n1', 'n2',
 export const N1_CLASSES: readonly N1Class[] = ['i', 'ii', 'iii'];
 export const N2_MASSES: readonly N2Mass[] = ['light', 'heavy'];
 export const REGIONS: readonly LezRegion[] = ['flanders', 'brussels', 'wallonia'];
-/** Least clean first; the heavy Euro VI letters stand where they rank against the light steps. */
+/**
+ * Least clean first; the heavy Euro VI letters stand where they rank against the light steps. No
+ * saved zone text names Euro 6e or 6e-bis: that they are at least 6d is an assumption (ADR 0035).
+ */
 export const EURO_STANDARDS: readonly EuroStandard[] = [
   'euro-0',
   'euro-1',
@@ -38,6 +41,8 @@ export const EURO_STANDARDS: readonly EuroStandard[] = [
   'euro-6',
   'euro-6d-temp',
   'euro-6d',
+  'euro-6e',
+  'euro-6e-bis',
   'euro-vi-d',
   'euro-vi-e',
   'euro-7',

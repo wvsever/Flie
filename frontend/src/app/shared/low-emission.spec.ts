@@ -483,6 +483,10 @@ describe('masses, cranes, hybrids and the letters of Euro VI', () => {
       zoneAccess({ ...lorry, euroStandard }, from(minimum)).kind;
     expect(access('euro-6', 'euro-vi-d')).toBe('not-allowed');
     expect(access('euro-6d', 'euro-vi-d')).toBe('allowed');
+    expect(access('euro-6e', 'euro-6d')).toBe('allowed');
+    expect(access('euro-6e-bis', 'euro-6e')).toBe('allowed');
+    expect(access('euro-6d', 'euro-6e')).toBe('not-allowed');
+    expect(access('euro-6e', 'euro-7')).toBe('not-allowed');
     expect(access('euro-vi-d', 'euro-6d')).toBe('allowed');
     expect(access('euro-vi-d', 'euro-vi-e')).toBe('not-allowed');
     expect(access('euro-7', 'euro-vi-e')).toBe('allowed');
