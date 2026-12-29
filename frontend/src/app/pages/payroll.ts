@@ -37,6 +37,7 @@ import {
 } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { PayRecordLinks } from './pay-record-links';
+import { PayrollChanges } from './payroll-changes';
 import { PayrollGivenMark } from './payroll-given';
 import { givenOfWeek, weeksEndingIn, type GivenApproval } from './payroll-given-rules';
 import { PayrollMappingEditor } from './payroll-mapping';
@@ -49,7 +50,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
  */
 @Component({
   selector: 'flie-payroll',
-  imports: [PayrollGivenMark, PayrollMappingEditor, PayRecordLinks, RouterLink],
+  imports: [PayrollChanges, PayrollGivenMark, PayrollMappingEditor, PayRecordLinks, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split">
@@ -72,7 +73,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
         <button type="button" class="btn btn-secondary" (click)="move(-7)">
           ← {{ i18n.t('timesheets.previous') }}
         </button>
-        <p class="week-label">{{ weekLabel() }}</p>
+        <p class="week-label" id="payroll-week" tabindex="-1">{{ weekLabel() }}</p>
         <button type="button" class="btn btn-secondary" (click)="move(7)">
           {{ i18n.t('timesheets.next') }} →
         </button>
@@ -280,6 +281,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
                 [approvals]="weekApprovals()"
                 [names]="names()"
                 [refresh]="marked()"
+                (saved)="weekMarked.set(weekMarked() + 1)"
               />
             }
 
@@ -416,6 +418,11 @@ import { PayrollMappingEditor } from './payroll-mapping';
 
       <!-- Laptops: the codes beside the file they produce. -->
       <div class="col col-side">
+        <flie-payroll-changes
+          [refresh]="weekMarked()"
+          (saved)="marked.set(marked() + 1)"
+          (weekChosen)="open($event)"
+        />
         <flie-payroll-mapping
           [mappings]="mappings()"
           [agencyWorkers]="data()?.agencyWorkers ?? 'leave-out'"
@@ -541,6 +548,7 @@ export class Payroll implements OnInit {
   protected readonly periodApprovals = signal<readonly GivenApproval[]>([]);
   /** Goes up when a longer file's weeks were marked, so the week shown reads its mark again. */
   protected readonly marked = signal(0);
+  protected readonly weekMarked = signal(0);
   protected readonly weekLabel = computed(() =>
     this.i18n.t('timesheets.weekOf', {
       from: this.i18n.formatLocalDate(this.week()),
@@ -565,6 +573,13 @@ export class Payroll implements OnInit {
 
   protected async move(days: number): Promise<void> {
     this.week.set(shiftDays(this.week(), days));
+    await this.load();
+  }
+
+  /** Shows the week of a change, from the top of the page. */
+  protected async open(week: string): Promise<void> {
+    this.week.set(week);
+    document.getElementById('payroll-week')?.focus();
     await this.load();
   }
 

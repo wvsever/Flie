@@ -1,6 +1,8 @@
 import type {
+  ChangedWeek,
   GivenApproval,
   GivenWeek,
+  LaterChange,
   PayrollGiven,
   PayrollGivenStore,
 } from '../../application/payroll-given';
@@ -58,11 +60,63 @@ export class D1PayrollGivenStore implements PayrollGivenStore {
     };
   }
 
+  async changedSince(from: string): Promise<ChangedWeek[]> {
+    // A wage category counts until the worker's next one, so one that a later value replaced before
+    // the week began changed nothing in that week.
+    const { results } = await this.db
+      .prepare(
+        `WITH marked AS (
+           SELECT worker_id, week_start, date(week_start, '+6 days') AS week_end, approved_at,
+             payroll_given_at AS given_at
+           FROM timesheet_approvals
+           WHERE payroll_given_at IS NOT NULL AND reopened_at IS NULL AND week_start >= ?1
+         ), changes AS (
+           SELECT resource_type AS kind, metadata ->> 'workerId' AS worker_id,
+             coalesce(metadata ->> 'date', metadata ->> 'startsOn') AS first_day,
+             coalesce(metadata ->> 'date', '9999-12-31') AS last_day, occurred_at
+           FROM audit_events
+           WHERE resource_type IN ('wage-category', 'travel-day', 'supplement-hours')
+             AND occurred_at > (SELECT min(given_at) FROM marked)
+           UNION ALL
+           SELECT 'leave', r.worker_id, r.first_date, r.last_date, c.occurred_at
+           FROM absence_request_changes c JOIN absence_requests r ON r.id = c.request_id
+           WHERE r.last_date >= ?1 AND (c.action = 'approve' OR (c.action = 'cancel' AND EXISTS (
+             SELECT 1 FROM absence_request_changes a
+             WHERE a.request_id = c.request_id AND a.action = 'approve')))
+         )
+         SELECT m.worker_id, m.week_start, m.approved_at, m.given_at,
+           json_group_array(DISTINCT c.kind) AS kinds
+         FROM marked m JOIN changes c ON c.worker_id = m.worker_id AND c.occurred_at > m.given_at
+           AND c.first_day <= m.week_end AND c.last_day >= m.week_start
+         WHERE c.kind <> 'wage-category' OR NOT EXISTS (
+           SELECT 1 FROM wage_categories w WHERE w.worker_id = m.worker_id
+             AND w.starts_on > c.first_day AND w.starts_on <= m.week_start)
+         GROUP BY m.worker_id, m.week_start
+         ORDER BY m.week_start DESC, m.worker_id LIMIT 2000`,
+      )
+      .bind(from)
+      .all<{
+        worker_id: string;
+        week_start: string;
+        approved_at: string;
+        given_at: string;
+        kinds: string;
+      }>();
+    return results.map((r) => ({
+      workerId: r.worker_id,
+      weekStart: r.week_start,
+      approvedAt: r.approved_at,
+      givenAt: r.given_at,
+      kinds: (JSON.parse(r.kinds) as LaterChange[]).sort(),
+    }));
+  }
+
   async mark(
     approvals: readonly GivenApproval[],
     given: boolean,
     actorId: string,
     at: string,
+    told: string | null = null,
   ): Promise<boolean> {
     const named = JSON.stringify(approvals.map((a) => [a.workerId, a.weekStart, a.approvedAt]));
     const [found] = await this.db.batch<{ n: number }>([
@@ -70,10 +124,11 @@ export class D1PayrollGivenStore implements PayrollGivenStore {
       this.db
         .prepare(
           `UPDATE timesheet_approvals SET payroll_given_at = ?2
-           WHERE id IN (${NAMED}) AND (payroll_given_at IS NULL) = ?3
+           WHERE id IN (${NAMED})
+             AND ((payroll_given_at IS NULL) = ?3 OR payroll_given_at < ?5)
              AND (SELECT count(*) FROM (${NAMED})) = ?4`,
         )
-        .bind(named, given ? at : null, given ? 1 : 0, approvals.length),
+        .bind(named, given ? (told ?? at) : null, given ? 1 : 0, approvals.length, told),
       // Names the weeks and the number of approvals, never the people; nothing when nothing changed.
       this.db
         .prepare(

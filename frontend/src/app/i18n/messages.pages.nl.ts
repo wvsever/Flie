@@ -3682,6 +3682,22 @@ export const pagesNl: PageMessages = {
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
   'payroll.kind.weather-stop': 'Slecht weer na aanvang van het werk (bouw)',
+  'payrollChanges.title': 'Gewijzigd nadat de loonadministratie het kreeg',
+  'payrollChanges.intro':
+    'Deze weken zijn gemarkeerd als gegeven aan de loonadministratie, en daarna is er iets toegevoegd of verwijderd dat ook in het bestand staat. Laat het je loonkantoor weten, bijvoorbeeld met een nieuw bestand. Flie verstuurt niets.',
+  'payrollChanges.category': 'looncategorie',
+  'payrollChanges.travel': 'dagelijks vervoer',
+  'payrollChanges.supplement': 'uren met een toeslag',
+  'payrollChanges.leave': 'goedgekeurd verlof',
+  'payrollChanges.week': 'Week van {from}',
+  'payrollChanges.weeks': '{count} weken, van de week van {from} tot de week van {to}',
+  'payrollChanges.open': 'Open de week',
+  'payrollChanges.openOne': 'Open de eerste gewijzigde week van {name}',
+  'payrollChanges.told': 'Loonadministratie weet het',
+  'payrollChanges.toldOne': 'Loonadministratie weet het: wijzigingen van {name}',
+  'payrollChanges.saved': 'Genoteerd: de loonadministratie kent de wijzigingen van {name}.',
+  'payrollChanges.stale':
+    'Een week is intussen heropend of opnieuw goedgekeurd, dus er is niets genoteerd. Laad de pagina opnieuw.',
   'payrollGiven.title': 'Aan de loonadministratie gegeven',
   'payrollGiven.count':
     '{given} van de {total} goedgekeurde weken in dit bestand zijn gemarkeerd als gegeven aan de loonadministratie.',

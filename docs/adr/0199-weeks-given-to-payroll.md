@@ -28,3 +28,18 @@ One moment per approved week, deleted with the approval and in the worker's expo
 
 - **Marking on download.** Rejected: people download to check, and a download is not a handover.
 - **A list of files sent.** Rejected: more to keep, and the question is about weeks.
+
+## Amendment, 29 December 2026: what changed after the mark
+
+Accepted by the agent; not put to the owner. For [BC53](../belgian-construction/bc53.md) and [BC35](../belgian-construction/bc35.md).
+
+The payroll file also holds facts that can change while the approval of a week stays: the wage category, daily travel, hours with a supplement, and approved leave. The payroll page now lists, per worker, the marked weeks of which one of these was added or removed after the mark, with the kind and not the content.
+
+- **Nothing new is stored.** `GET /payroll/given/changes` compares the mark with the audit events of the pay records and with the changes of leave requests. Leave cancelled before a decision never was in a file and does not count.
+- **A wage category counts for the weeks it applied to**: from its first day to the worker's next category. One dated back over several weeks is one line.
+- **"Payroll knows"** moves the mark to the moment the list was read (`told`), never back. A change made in between stays on the list.
+- **455 days back**, at most 2,000 weeks. Flie sends nothing, blocks nothing and makes no separate correction file: the office opens the week and downloads it again, or tells payroll another way.
+
+Limits: a change whose audit event is past its period is no longer known. A record added and removed again after the mark is still listed. Changes to agency statements, weather days and other lists outside the file are not looked at. Reopened hours keep their own notice.
+
+Rejected: a file with only the differences, because no payroll office was asked which form it can read. Evidence: [EV-7cc7a574-153d-4704-b71c-ebb54003d18a](../evidence/ev-7cc7a574-153d-4704-b71c-ebb54003d18a.md).

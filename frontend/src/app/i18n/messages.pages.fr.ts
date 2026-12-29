@@ -3720,6 +3720,22 @@ export const pagesFr: PageMessages = {
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
   'payroll.kind.weather-stop': 'Arrêt pour intempéries après le début du travail (construction)',
+  'payrollChanges.title': 'Modifié après transmission au service de paie',
+  'payrollChanges.intro':
+    'Ces semaines sont marquées comme transmises au service de paie, et un élément qui figure aussi dans le fichier a été ajouté ou supprimé ensuite. Prévenez votre service de paie, par exemple avec un nouveau fichier. Flie n’envoie rien.',
+  'payrollChanges.category': 'catégorie salariale',
+  'payrollChanges.travel': 'trajets quotidiens',
+  'payrollChanges.supplement': 'heures avec un supplément',
+  'payrollChanges.leave': 'congé approuvé',
+  'payrollChanges.week': 'Semaine du {from}',
+  'payrollChanges.weeks': '{count} semaines, de la semaine du {from} à la semaine du {to}',
+  'payrollChanges.open': 'Ouvrir la semaine',
+  'payrollChanges.openOne': 'Ouvrir la première semaine modifiée de {name}',
+  'payrollChanges.told': 'Le service de paie le sait',
+  'payrollChanges.toldOne': 'Le service de paie le sait : modifications de {name}',
+  'payrollChanges.saved': 'Noté : le service de paie connaît les modifications de {name}.',
+  'payrollChanges.stale':
+    'Une semaine a été rouverte ou approuvée à nouveau entre-temps ; rien n’a donc été noté. Rechargez la page.',
   'payrollGiven.title': 'Transmis au service de paie',
   'payrollGiven.count':
     '{given} des {total} semaines approuvées de ce fichier sont marquées comme transmises au service de paie.',
