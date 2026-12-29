@@ -50,7 +50,7 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `03
 - **A copy leaves Flie.** What someone downloaded stays on their phone after the document is closed.
 - **Rollback.** An older Worker ignores the column and closes every document to the sites.
 
-Not built: opening one without a signal, and a document of one site or delivery. A newer version has an amendment of its own, below.
+Not built: a document of one site or delivery. A newer version and opening one without a signal have amendments of their own, below.
 
 ## Amendment: a newer version of a document (28 December 2026)
 
@@ -65,3 +65,15 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `03
 - **Rollback.** An older Worker ignores the column and shows a site every version that is open to it again.
 
 Not built: a version number, comparing two drawings, and a message to the crew when a newer one arrives.
+
+## Amendment: documents without a signal (29 December 2026)
+
+Accepted by the agent for [BC40](../belgian-construction/bc40.md). No migration: the choice is a row of `company_choice_values`.
+
+- **Why.** A cellar or a site without coverage is where a drawing is needed, and the list and its files needed a signal.
+- **The company chooses** (`keepSiteDocuments`, [ADR 0045](0045-company-choices.md)), off by default, because a copy on a phone is not encrypted by Flie and stays after signing out, as for the safety data sheets ([ADR 0175](0175-site-records-without-a-signal.md)).
+- **What the phone keeps:** the list of Today and the files the reader may open on that day's sites, at most 25 MB together, under the signed-in account. It fetches none while the phone asks to save data. A document that is not kept says that it needs a signal.
+- **Without a signal** the card says when the phone read the list, because the office can have replaced or closed a document since. Someone can then still open an older drawing: the date is a warning, not a guard.
+- **What goes:** with a signal, Today drops a file that was replaced or closed or is of another day's site, and everything once the choice is off. A phone that never opens Today with a signal again keeps its copies.
+- **The site's own page** still needs a signal, as before.
+- **Alternatives.** Keeping them without asking the company was rejected for the reason above. Refusing to open a kept file after some days was rejected: the date tells the reader, and an old drawing can still be the right one.

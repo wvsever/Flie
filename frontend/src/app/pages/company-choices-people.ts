@@ -29,6 +29,8 @@ export interface PeopleChoices {
   readonly siteDamageEntry: boolean;
   /** Supervisors see the accepted work at their own sites, without prices (ADR 0067). */
   readonly siteQuotedWork: boolean;
+  /** Phones keep the documents opened to today's sites (ADR 0188). */
+  readonly keepSiteDocuments: boolean;
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
@@ -55,6 +57,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'siteAccidentEntry', link: '/accidents' },
   { card: 'siteDamageEntry', link: '/damage-files' },
   { card: 'siteQuotedWork', link: '/quotations' },
+  { card: 'keepSiteDocuments', link: '/sites' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
@@ -187,6 +190,7 @@ export class CompanyChoicesPeople {
       siteAccidentEntry: stored.siteAccidentEntry ?? false,
       siteDamageEntry: stored.siteDamageEntry ?? false,
       siteQuotedWork: stored.siteQuotedWork ?? false,
+      keepSiteDocuments: stored.keepSiteDocuments ?? false,
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,

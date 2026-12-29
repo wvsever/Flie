@@ -494,6 +494,13 @@ describe('documents of a project', () => {
     expect(read.headers.get('content-disposition')).toContain('attachment');
     expect(await read.text()).toBe(TEXT);
 
+    // Whether the reader's phone may keep them is the company's choice, off by default.
+    const keep = async (): Promise<unknown> =>
+      (await send('GET', '/me/site-documents', undefined, 200, employee))['keepOnPhone'];
+    expect(await keep()).toBe(false);
+    await choose({ keepSiteDocuments: true });
+    expect(await keep()).toBe(true);
+
     await access('everyone', 422);
     await access(undefined, 422);
     await access(null, 403, supervisor);

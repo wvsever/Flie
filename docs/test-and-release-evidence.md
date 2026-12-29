@@ -256,3 +256,4 @@
 | [EV-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34](evidence/ev-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34.md#ev-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34) | Fitness decisions and certificate numbers as company choices (BC8, BC17, BC37) |
 | [EV-98e636bf-0885-4acf-bcd5-1e11ff831b5f](evidence/ev-98e636bf-0885-4acf-bcd5-1e11ff831b5f.md#ev-98e636bf-0885-4acf-bcd5-1e11ff831b5f) | A newer version of a project document (BC40) |
 | [EV-646187bb-8641-4029-a75e-2298da1a63bd](evidence/ev-646187bb-8641-4029-a75e-2298da1a63bd.md#ev-646187bb-8641-4029-a75e-2298da1a63bd) | Reminder for a missing processing agreement (BC63) |
+| [EV-32d7ee7a-804b-475a-8d88-e60bb8a3be0b](evidence/ev-32d7ee7a-804b-475a-8d88-e60bb8a3be0b.md#ev-32d7ee7a-804b-475a-8d88-e60bb8a3be0b) | Site documents without a signal (BC40) |

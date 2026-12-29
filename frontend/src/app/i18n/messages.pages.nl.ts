@@ -13426,6 +13426,11 @@ export const pagesNl: PageMessages = {
   'siteDocuments.hint':
     'Van het kantoor. Heb je er eerder een gedownload, open het dan hier opnieuw: alleen de nieuwste versie staat in de lijst. Je hebt signaal nodig om er een te openen.',
   'siteDocuments.added': 'toegevoegd op {date}',
+  'siteDocuments.hintKept':
+    'Van het kantoor. Alleen de nieuwste versie staat in de lijst. Een document met “op deze telefoon” gaat ook zonder signaal open.',
+  'siteDocuments.offline':
+    'Geen signaal. Je telefoon las deze lijst op {date} om {time}. Het kantoor kan sindsdien een document vervangen of afgesloten hebben. Die met “op deze telefoon” gaan open.',
+  'siteDocuments.needsSignal': 'gaat alleen open met signaal',
   'siteDocuments.newVersion': 'nieuwe versie',
   'documents.replaces': 'Vervangt een oudere versie',
   'documents.replacesHint':
@@ -13862,6 +13867,15 @@ export const pagesNl: PageMessages = {
   'choices.siteQuotedWork.law':
     'Geen wet vraagt dit. Zo hoeft de werfleider niet naar kantoor te bellen om te weten wat verkocht is.',
   'choices.siteQuotedWork.link': 'Open de offertes',
+  'choices.keepSiteDocuments.title': 'Werfdocumenten zonder signaal',
+  'choices.keepSiteDocuments.question':
+    'Mogen telefoons de documenten bewaren die u voor een werf openstelde, zodat ze zonder signaal opengaan?',
+  'choices.keepSiteDocuments.on': 'Ja, die van de werven van vandaag',
+  'choices.keepSiteDocuments.what':
+    'Niets op de server. De pagina Vandaag van een werfleider of arbeider downloadt de documenten die hij of zij op de werven van die dag mag openen, samen hoogstens 25 MB. De kopieën op de telefoon zijn niet versleuteld en blijven na het afmelden staan. Flie verwijdert er een zodra de pagina weer met signaal opengaat en het document vervangen of afgesloten is, of bij een werf van een andere dag hoort. Tot dan kan iemand nog een oudere tekening zien; de pagina zegt dan wanneer ze de lijst las.',
+  'choices.keepSiteDocuments.law':
+    'Geen wet vraagt dit. Het helpt in een kelder of op een werf zonder bereik. Laat het uit als uw documenten namen of prijzen tonen die niet op een telefoon mogen blijven.',
+  'choices.keepSiteDocuments.link': 'Open de werven',
   'quotedWork.title': 'Wat de klant aanvaard heeft',
   'quotedWork.hint':
     'Voor het hele project, zonder prijzen. Vraag het kantoor voor je iets meer of iets anders doet.',

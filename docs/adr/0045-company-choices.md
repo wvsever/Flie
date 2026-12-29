@@ -279,3 +279,7 @@ Agreed by the owner on 28 December 2026. One question, off by default, a row of 
 ## Amendment: fitness decisions and certificate numbers (28 December 2026)
 
 Left to each company by the owner on 28 December 2026. Two choices, off by default, each a row of `company_choice_values`: `fitnessDecisions` ([ADR 0210](0210-fitness-decisions.md)) and `premiumCertificates` ([ADR 0211](0211-certificate-numbers-on-the-premium-sheet.md)). A body without the fields keeps the stored values.
+
+## Amendment: site documents without a signal (29 December 2026)
+
+Accepted by the agent on 29 December 2026 with the [amendment of ADR 0188](0188-documents-of-a-project.md#amendment-documents-without-a-signal-29-december-2026). One question, off by default, a row of `company_choice_values`: whether phones keep the documents opened to that day's sites (`keepSiteDocuments`). A body without the field keeps its stored value.

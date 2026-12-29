@@ -13561,6 +13561,11 @@ export const pagesFr: PageMessages = {
   'siteDocuments.hint':
     'Du bureau. Si vous en avez déjà téléchargé un, ouvrez-le à nouveau ici : seule la version la plus récente est dans la liste. Il faut du réseau pour en ouvrir un.',
   'siteDocuments.added': 'ajouté le {date}',
+  'siteDocuments.hintKept':
+    'Du bureau. Seule la version la plus récente est dans la liste. Un document « sur ce téléphone » s’ouvre aussi sans réseau.',
+  'siteDocuments.offline':
+    'Pas de réseau. Votre téléphone a lu cette liste le {date} à {time}. Le bureau peut avoir remplacé ou fermé un document depuis. Ceux « sur ce téléphone » s’ouvrent.',
+  'siteDocuments.needsSignal': 's’ouvre seulement avec du réseau',
   'siteDocuments.newVersion': 'nouvelle version',
   'documents.replaces': 'Remplace une version plus ancienne',
   'documents.replacesHint':
@@ -14006,6 +14011,15 @@ export const pagesFr: PageMessages = {
   'choices.siteQuotedWork.law':
     'Aucune loi ne le demande. Le chef de chantier n’a plus à appeler le bureau pour savoir ce qui a été vendu.',
   'choices.siteQuotedWork.link': 'Ouvrir les devis',
+  'choices.keepSiteDocuments.title': 'Documents de chantier sans réseau',
+  'choices.keepSiteDocuments.question':
+    'Les téléphones peuvent-ils garder les documents que vous avez ouverts à un chantier, pour les ouvrir sans réseau ?',
+  'choices.keepSiteDocuments.on': 'Oui, ceux des chantiers du jour',
+  'choices.keepSiteDocuments.what':
+    'Rien sur le serveur. La page Aujourd’hui d’un chef de chantier ou d’un ouvrier télécharge les documents qu’il peut ouvrir sur les chantiers de ce jour, 25 Mo au plus ensemble. Les copies sur le téléphone ne sont pas chiffrées et y restent après la déconnexion. Flie en retire une dès que la page s’ouvre à nouveau avec du réseau et que le document est remplacé, fermé ou d’un chantier d’un autre jour. D’ici là, quelqu’un peut encore voir un ancien plan ; la page dit alors quand elle a lu la liste.',
+  'choices.keepSiteDocuments.law':
+    'Aucune loi ne le demande. Cela aide dans une cave ou sur un chantier sans couverture. Laissez ce choix désactivé si vos documents montrent des noms ou des prix qui ne doivent pas rester sur un téléphone.',
+  'choices.keepSiteDocuments.link': 'Ouvrir les chantiers',
   'quotedWork.title': 'Ce que le client a accepté',
   'quotedWork.hint':
     'Pour tout le projet, sans les prix. Demandez au bureau avant de faire plus ou autre chose.',
