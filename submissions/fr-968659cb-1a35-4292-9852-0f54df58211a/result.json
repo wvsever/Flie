@@ -1,0 +1,1004 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69c8b6eff4913d6a682d2d11",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv1966s"
+  },
+  "baseCommit": "81f67893087b46c3f74915530f9c5ea3d0165f72",
+  "startedAt": "2026-12-29T21:47:41Z",
+  "completedAt": "2026-12-29T21:59:43Z",
+  "assigned": [
+    "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c",
+    "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+    "lk-2044075b-1498-41fa-9e49-218a829c8524",
+    "lk-2499fdf6-827d-479a-81c1-34b121d6b260",
+    "lk-2c91089f-1947-4be3-8667-51d588b2b992",
+    "lk-327f46a0-c219-40a8-8c84-c0351192c6f3",
+    "lk-6122ac2a-a4a8-4108-90bb-ef9676b894aa",
+    "lk-61ad9763-27e3-46fd-a415-61baebb743cd",
+    "lk-7652fffd-a599-469c-b382-fc7e7e444d9c",
+    "lk-792fda42-011d-4e36-a83b-c628c5f914b9",
+    "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+    "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+    "lk-8cff0119-5622-4d09-a410-c9bcf904ebf4",
+    "lk-a8b9c286-03a5-4977-850d-16c48b4952c5",
+    "lk-b04b649a-3e7c-4406-9146-eb99191ca6db",
+    "lk-bdb7ad54-7818-4532-ab1c-34e6171641c1",
+    "lk-cc394f82-53e2-4cc4-937e-ff34a48fb6a2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c",
+      "inputSha256": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5, § 1, 1°, read in both languages against the record.",
+      "attestation": {
+        "propositionSha256": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°, read in the archive); no present duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+      "inputSha256": "ca6a33273e259a94ed84f9bd2ba22c03df6e76e6beac0e1a572921044d6aaf7a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "explanation": "Art. 5.2.4.1.9, § 1, allows a category 2 landfill to take hazardous waste only without prejudice to art. 5.2.4.1.2, § 1. The record quotes this sentence in e6 and restates it in the last condition, but leaves that reservation out; it is not in the limitations either. Art. 5.2.4.1.2, § 1 (passage p-3f04d32729cf3b375c9e2131) lists waste that no landfill may accept, among others waste under a landfill ban of the Materials Decree or its implementing decrees, waste with insufficient bearing capacity and waste that is flammable under landfill conditions. The record says the operator may have the waste deposited if both sets of conditions are met, so for other suitable asbestos waste it can read as a permission where a ban applies. The split parent lk-19502389 stated the reservation (its third condition), so the rule was lost in the split. No specific ban on bonded asbestos was found in the texts read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Add to the last condition: without prejudice to art. 5.2.4.1.2, § 1, which lists waste that may not be accepted at any landfill, with its passage as evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24292b5f03511cb97089a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f04d32729cf3b375c9e2131",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5.2.4.1.9, §§ 1 and 5, art. 5.2.4.1.2 and art. 5.2.4.1.10 read; the older and the December 2026 copies have the same text for § 5. All other conditions match the source."
+    },
+    {
+      "propositionId": "lk-2044075b-1498-41fa-9e49-218a829c8524",
+      "inputSha256": "fd828cba3b41a4f93621d495dd09d3be1b9f548f85acdc646e3a9e56032a24bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "The present chain liability is a stepped one: the contractor that engaged the defaulting subcontractor is addressed first, the principal last. The record says jointly liable without this order. It is only a pointer to the present law.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Add that the liability is applied in steps."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Report, point on joint liability; present references checked against art. 30bis, § 3/2, and recovery code art. 54, § 8.",
+      "attestation": {
+        "propositionSha256": "fd828cba3b41a4f93621d495dd09d3be1b9f548f85acdc646e3a9e56032a24bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A report to the King explains a decree and binds nobody; present rules stand in art. 30bis of the Act of 27 June 1969 and the recovery code.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2499fdf6-827d-479a-81c1-34b121d6b260",
+      "inputSha256": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5, § 1, 2°, read in both languages against the record.",
+      "attestation": {
+        "propositionSha256": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°, read in the archive); no present duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2c91089f-1947-4be3-8667-51d588b2b992",
+      "inputSha256": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c13974912b7010baa8df60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5, § 2, read in both languages against the record.",
+      "attestation": {
+        "propositionSha256": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°, read in the archive); no present duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-327f46a0-c219-40a8-8c84-c0351192c6f3",
+      "inputSha256": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins point 3° (professional register, every applicant) and point 4° (two proofs, only an applicant that was an employer). The actors are stated separately, so no meaning is lost, but these are two separately amendable points.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Optional: one record per point."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5, § 1, 3° and 4°.",
+      "attestation": {
+        "propositionSha256": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°, read in the archive); no present duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6122ac2a-a4a8-4108-90bb-ef9676b894aa",
+      "inputSha256": "cd9dc5d1e11db1a5b5da008c7ce52317399ca6334925f2ff9582f69689a8db5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation keeps other changes to the statutes between 2016 and 2026 as UNKNOWN. Art. 2 of the archived agreement of 19 March 2026 (passage p-2a148a430f08209c8e442607) itself says that the statutes were last amended and coordinated by the agreement of 30 June 2016. The caution is wider than the archive requires; it does no harm.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the agreement of 19 March 2026 names the agreement of 30 June 2016 as the last amendment and coordination."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Art. 36, § 1, of the statutes (passage p-8710bd1bcf1b30a33ebc6605) makes the financial year the calendar year, so the report is due by 30 June. The record leaves the end of the financial year open.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the financial year of art. 36, § 1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710bd1bcf1b30a33ebc6605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 19, § 1, second paragraph.",
+      "attestation": {
+        "propositionSha256": "cd9dc5d1e11db1a5b5da008c7ce52317399ca6334925f2ff9582f69689a8db5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Statutes in force since 1 October 2016 for an indefinite period, made generally binding by royal decree of 11 August 2017; they concern only the bodies of the fund.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-61ad9763-27e3-46fd-a415-61baebb743cd",
+      "inputSha256": "64949948200792ca950c014b53f12378a959146517ad639375d44746d1db2305",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Report, point on withholdings; present references checked against art. 30bis, § 4, and recovery code art. 55.",
+      "attestation": {
+        "propositionSha256": "64949948200792ca950c014b53f12378a959146517ad639375d44746d1db2305",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A report to the King explains a decree and binds nobody; present rules stand in art. 30bis of the Act of 27 June 1969 and the recovery code.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7652fffd-a599-469c-b382-fc7e7e444d9c",
+      "inputSha256": "11ed3aecb36bc7260b2ebb22ef57472f62730b3ee635924e1e323164b01d9e3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation keeps other changes to the statutes between 2016 and 2026 as UNKNOWN. Art. 2 of the archived agreement of 19 March 2026 (passage p-2a148a430f08209c8e442607) itself says that the statutes were last amended and coordinated by the agreement of 30 June 2016. The caution is wider than the archive requires; it does no harm.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the agreement of 19 March 2026 names the agreement of 30 June 2016 as the last amendment and coordination."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae7f7f5f33cf77491354c470",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8712b4af1e41b5d595271098",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. 19, § 4, and 20, § 6.",
+      "attestation": {
+        "propositionSha256": "11ed3aecb36bc7260b2ebb22ef57472f62730b3ee635924e1e323164b01d9e3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Statutes in force since 1 October 2016 for an indefinite period, made generally binding by royal decree of 11 August 2017; they concern only the bodies of the fund.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-792fda42-011d-4e36-a83b-c628c5f914b9",
+      "inputSha256": "e4079212e6c4330f540e9177b5b78975027402395f3c99423eb3779ae68486b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Neither the deadline of art. 8 (at the latest when the worker starts) nor the periods for corrections are stated or linked, and art. 6, § 1, 6° (passage p-c853d16bdc6bb72302deda07), which makes an agency declare start and end per day for certain users, is not mentioned.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a reference to arts. 6 and 8 and to the records on corrections (lk-cdcd3e17, lk-c488298d)."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "1 July 2007 is the start of the wording inserted by the royal decree of 30 April 2007. Art. 9 already referred to art. 5bis from 1 July 2006, so an earlier version appears to have existed.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e11"
+          ],
+          "proposedCorrection": "Say that the base of the present wording applies from 1 July 2007."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31b80c8576f1c54205383e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cc8af3febf3c6524c54455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5bis, §§ 1, 2 and 4, arts. 8bis and 2/4 read in full.",
+      "attestation": {
+        "propositionSha256": "e4079212e6c4330f540e9177b5b78975027402395f3c99423eb3779ae68486b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The consolidated text in the archive of December 2026 shows art. 5bis, § 2, in force for these employers; the definitions of art. 8bis and art. 2/4 were read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+      "inputSha256": "c6f1a64b51d0004302d4e07990d487bc16f64404c6914a512cb88e2f3eb6474a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 6, § 1, 6°, of the same decree (passage p-c853d16bdc6bb72302deda07) still makes an agency with a hotel-sector user declare both the start and the end time. The record gives the agency the choice of a day block without mentioning this. The more specific and later texts, art. 5bis, § 3, and art. 31ter, second paragraph, expressly give agencies that choice, so the statement stands, but the tension should be shown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation that names art. 6, § 1, 6°, and why art. 5bis, § 3, is followed."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Art. 31ter makes a hotel-sector employer that does not declare under § 3, 1°, keep a working-time register listing the occasional workers. This follows from choosing the day block; the record does not mention it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Mention it in the limitation on art. 31ter."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8995a7bce270b7d6df18d9f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5bis, §§ 3 and 4, and art. 31ter read in full.",
+      "attestation": {
+        "propositionSha256": "c6f1a64b51d0004302d4e07990d487bc16f64404c6914a512cb88e2f3eb6474a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The consolidated text in the archive of December 2026 shows art. 5bis, § 3, in force from 1 October 2013; art. 31ter was read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+      "inputSha256": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The source heads points 1° to 8° as the conditions under which the permit may relax the category 1 conditions for fitting-out and finishing. The record lists them as conditions of the deposit without saying so. For the relaxed route the result is the same; for a landfill that meets category 1 in full the record is stricter than § 6.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "proposedCorrection": "Say that the listed conditions are those under which the permit may relax the category 1 conditions."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The general list of waste that no landfill may accept (art. 5.2.4.1.2, § 1, passage p-3f04d32729cf3b375c9e2131) also applies here and is not mentioned. § 6 itself does not refer to it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Mention art. 5.2.4.1.2, § 1, in the limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b3fbbe5cbf3bdf1f9459557",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f04d32729cf3b375c9e2131",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5.2.4.1.9, § 6, and art. 5.2.4.1.7, §§ 3 and 4, read.",
+      "attestation": {
+        "propositionSha256": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Codex copy of 13 December 2026 shows § 6 in the version in force from 1 October 2019.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8cff0119-5622-4d09-a410-c9bcf904ebf4",
+      "inputSha256": "72412ed14e9aab1f4644a5c579562f7f4edb619f43c482c7d01a985552d6da93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation keeps other changes to the statutes between 2016 and 2026 as UNKNOWN. Art. 2 of the archived agreement of 19 March 2026 (passage p-2a148a430f08209c8e442607) itself says that the statutes were last amended and coordinated by the agreement of 30 June 2016. The caution is wider than the archive requires; it does no harm.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the agreement of 19 March 2026 names the agreement of 30 June 2016 as the last amendment and coordination."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e760f84d31eee6fec111c8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 20, § 5.",
+      "attestation": {
+        "propositionSha256": "72412ed14e9aab1f4644a5c579562f7f4edb619f43c482c7d01a985552d6da93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Statutes in force since 1 October 2016 for an indefinite period, made generally binding by royal decree of 11 August 2017; they concern only the bodies of the fund.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a8b9c286-03a5-4977-850d-16c48b4952c5",
+      "inputSha256": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Points 6° and 8° concern two different kinds of applicants. The duty is the same (proof of recognition), so joining them loses nothing.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5, § 1, 6° and 8°.",
+      "attestation": {
+        "propositionSha256": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°, read in the archive); no present duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b04b649a-3e7c-4406-9146-eb99191ca6db",
+      "inputSha256": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 43 excludes from the start on 1 January 2008 only art. 2, § 5, art. 3, last paragraph, and art. 9, § 1, last paragraph. It does not name art. 5, § 1, 5° or 7°. That these attestation points also waited for the central commission follows only by inference, because they concern the applicants of art. 2, § 5. The record states it as the text of art. 43 for all rules on these applicants.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Name the provisions that art. 43 lists and mark the effect on art. 5, § 1, 5° and 7°, as an inference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dbd796f4e58768db2d5db8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b04df1aafecf56af98f92134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9f2d89aa0822ffe7376690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af73a8d18ab29068a106cf27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5, § 1, 5° and 7°, art. 2, § 5, and art. 43.",
+      "attestation": {
+        "propositionSha256": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°, read in the archive); no present duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bdb7ad54-7818-4532-ab1c-34e6171641c1",
+      "inputSha256": "59fce8a3c84375f823fb657f1ab9b0382609eca42431a30f6dfb3748fa8e675c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation keeps other changes to the statutes between 2016 and 2026 as UNKNOWN. Art. 2 of the archived agreement of 19 March 2026 (passage p-2a148a430f08209c8e442607) itself says that the statutes were last amended and coordinated by the agreement of 30 June 2016. The caution is wider than the archive requires; it does no harm.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the agreement of 19 March 2026 names the agreement of 30 June 2016 as the last amendment and coordination."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0bc241575d9fb22fe64f77c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 19, § 2.",
+      "attestation": {
+        "propositionSha256": "59fce8a3c84375f823fb657f1ab9b0382609eca42431a30f6dfb3748fa8e675c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Statutes in force since 1 October 2016 for an indefinite period, made generally binding by royal decree of 11 August 2017; they concern only the bodies of the fund.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cc394f82-53e2-4cc4-937e-ff34a48fb6a2",
+      "inputSha256": "1758a8aeee03a91bfcb58f1747b9635590b09fcb39fdfed11e6e26399c3827d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation keeps other changes to the statutes between 2016 and 2026 as UNKNOWN. Art. 2 of the archived agreement of 19 March 2026 (passage p-2a148a430f08209c8e442607) itself says that the statutes were last amended and coordinated by the agreement of 30 June 2016. The caution is wider than the archive requires; it does no harm.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the agreement of 19 March 2026 names the agreement of 30 June 2016 as the last amendment and coordination."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a62d7939690b0942b74c087a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2999446db74927468ba49ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a148a430f08209c8e442607",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 19, § 1, first paragraph.",
+      "attestation": {
+        "propositionSha256": "1758a8aeee03a91bfcb58f1747b9635590b09fcb39fdfed11e6e26399c3827d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Statutes in force since 1 October 2016 for an indefinite period, made generally binding by royal decree of 11 August 2017; they concern only the bodies of the fund.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 81f67893087b46c3f74915530f9c5ea3d0165f72",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 81f67893087b46c3f74915530f9c5ea3d0165f72",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+      "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2026",
+      "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "sourceSha256": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    }
+  ]
+}
