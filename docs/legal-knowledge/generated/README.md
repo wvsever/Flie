@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1434. Passage ranges: 181646.
+Sources: 1435. Passage ranges: 182077.
 
 ## Extraction status
 
-- EXTRACTED: 1403
+- EXTRACTED: 1404
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -501,6 +501,7 @@ Sources: 1434. Passage ranges: 181646.
 | [Royal decree of 3 May 1999 amending the royal decree of 16 December 1981 on bad-weather wages in construction](sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated](sources/bad-weather-wages-royal-decree-1981.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464](sources/be-1999012464-gazette-article.md) | VERIFIED | EXTRACTED | 18 |
+| [Brussels ordinance of 19 July 2001 on the organisation of the electricity market in the Brussels-Capital Region, French Justel consolidation up to 18 February 2025, secondary copy from FAOLEX, without the contents of annexes 2 to 6](sources/be-2001031386-faolex-fr.md) | SECONDARY_SOURCE | EXTRACTED | 431 |
 | [Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715](sources/be-2006022715-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Royal decree of 30 April 2007 amending the Dimona decree of 5 November 2002, NUMAC 2007022691, Gazette 5 June 2007](sources/be-2007022691-gazette-article.md) | VERIFIED | EXTRACTED | 34 |
 | [Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex](sources/be-2011035991-gazette-article.md) | VERIFIED | EXTRACTED | 57 |

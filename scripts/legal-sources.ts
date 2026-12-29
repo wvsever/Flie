@@ -13641,6 +13641,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '5cab9546a923aa5b04fb31bfa8ae7e4e71fec6fa17741f3168c92b4935f484bf',
     recopyOf: 'wellbeing-at-work-code-2017',
   },
+  {
+    id: 'be-2001031386-faolex-fr',
+    title:
+      'Brussels ordinance of 19 July 2001 on the organisation of the electricity market in the Brussels-Capital Region, French Justel consolidation up to 18 February 2025, secondary copy from FAOLEX, without the contents of annexes 2 to 6',
+    url: 'https://faolex.fao.org/docs/pdf/bel150932.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
