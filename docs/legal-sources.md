@@ -3265,3 +3265,11 @@ Downloaded by hand with a plain request on 29 December 2026 at 09:54:59 UTC (HTT
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `fod-waso-employment-contracts-amounts-2027-01-01` | [FOD WASO](https://werk.belgie.be/nl/news/aanpassing-op-1-januari-2027-van-de-loonbedragen-bepaald-bij-de-wet-van-3-juli-1978), news item: wage amounts of the Act of 3 July 1978 from 1 January 2027 (EUR 45,692 and EUR 91,384 a year), art. 29 threshold EUR 4,404 a month, art. 39ter budget EUR 1,892; *not law* | fetch | INSTRUCTION | VERIFIED | 69,651 | `d8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931` |
+
+## Reviewed acquisition batch 2026-12-29 (run 52490767311)
+
+Original acquisition: [Actions run 52490767311](https://github.com/wvsever/Flie/actions/runs/52490767311). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2001031386-faolex-fr` | [Brussels ordinance of 19 July 2001 on the organisation of the electricity market in the Brussels-Capital Region, French Justel consolidation up to 18 February 2025, secondary copy from FAOLEX, without the contents of annexes 2 to 6](https://faolex.fao.org/docs/pdf/bel150932.pdf) | browser | LEGISLATION | SECONDARY_SOURCE | 586626 | `16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd` |
