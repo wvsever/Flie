@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-71f3ae4a-379e-43da-93d5-a3446cdcaeb5",
+  "sessionId": "claude-20261229-rw1936a",
+  "operation": "submit.result",
+  "parameters": {
+    "packageId": "lp-a7bf6465b210c95fc2105e6d",
+    "fence": 3382,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a7bf6465b210c95fc2105e6d",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261229-rw1936a"
+      },
+      "baseCommit": "1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+      "startedAt": "2026-12-29T09:06:00Z",
+      "completedAt": "2026-12-29T09:11:14Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "collective-agreements-act-1968",
+          "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+        },
+        {
+          "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+          "sourceSha256": "edbd6fb55bc6c3128d8fe88e855a64d31372bc965cb89a9ddca6fc74b7a253c5"
+        },
+        {
+          "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+          "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+        },
+        {
+          "sourceId": "employment-rate-outplacement-act-2001-09-05",
+          "sourceSha256": "7b4b3b57d6accc8a52da96eda40bbda80088b8a9a517458daa57d5604da2b6e6"
+        },
+        {
+          "sourceId": "judicial-code-part-3-competence-1967",
+          "sourceSha256": "6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1"
+        },
+        {
+          "sourceId": "labour-act-1971",
+          "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+        },
+        {
+          "sourceId": "notice-periods-act-2026-06-03",
+          "sourceSha256": "172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da"
+        },
+        {
+          "sourceId": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06",
+          "sourceSha256": "a5528f1a4f6270a7499d7c1af1b5f01d2fcd9098ebf2a8e8dde962ca6ca415be"
+        },
+        {
+          "sourceId": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01",
+          "sourceSha256": "4fef504ba1eabb8f1e273ccd7c7c95fccc73149eecf038f12d32ed7845cf368d"
+        },
+        {
+          "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+          "sourceSha256": "3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd"
+        },
+        {
+          "sourceId": "temporary-work-act-1987",
+          "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+        },
+        {
+          "sourceId": "unified-status-act-2013-12-26",
+          "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+        },
+        {
+          "sourceId": "welfare-act-1996",
+          "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+        }
+      ],
+      "assigned": [
+        "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+        "lk-228eea22-b377-41e6-b6d4-39a5ade3e5bb",
+        "lk-2e634006-dfbf-4305-a627-793dff04b422",
+        "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+        "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+        "lk-6cd24916-bd5d-41c3-8a0c-4b6d491147d4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+          "inputSha256": "c30e00d7f00de2af7a8bb956b90d2103599c30f372aa38e79cef828da15d1644",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Art. 37, § 3 (in force 1 January 2022), gives open-ended contracts concluded under art. 17, § 1, first paragraph, 1° and 3° to 7°, of the royal decree of 28 November 1969 their own notice: the period is set in the contract and is at least 14 days (under six months of seniority) or one month (from six months), unless a generally binding agreement departs from it. The record says that the employer or employee must observe the art. 37/2 scale 'subject to the exceptions below' and does not list this one, so it states the wrong notice for these contracts. The general remark that the exceptions may be incomplete does not tell the reader this.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception for these contracts with quotations from art. 37, § 3, and its footnote 2. State that art. 17 contracts of this kind are not typical for construction only if a source supports it.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-827086bae4f59c54e076af18",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-c6be9f3fdc99b1dfdf3f9dd6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-5924b8ff13a9595089b4c1ac",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "notice-periods-act-2026-06-03: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-d3c8f9a36e52ed883cc9a477",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "notice-periods-act-2026-06-03: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "notice-periods-act-2026-06-03: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-230115811614637416317aae",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "notice-periods-act-2026-06-03: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-1da7cae447e3176d6d4514e5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "notice-periods-act-2026-06-03: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-127dbfd51e6ad65aef7922ea",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-121cac168b882ef0e255ed53",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-685c522352731d4143c80b7f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-4d493570f69d3307b88bc988",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-32fa47e567caad6a41a17bc4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "economic-growth-social-cohesion-act-2018-03-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-6bee939b0777ada28605c66b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "economic-growth-social-cohesion-act-2018-03-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "economic-growth-social-cohesion-act-2018-03-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-6b5533515547a569f75a1064",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "economic-growth-social-cohesion-act-2018-03-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-1d53243d974bb86b9828ef47",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-e095f834432d080527937f37",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-012fed62ddf71e1f665977e8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-8442325fe3c77869af4cc4c3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-21e4c127deca6a76388d5d3a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-4d3e2d9035b659d357c9bc1a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-638bf1e82e5e03cc312039c9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-a6120d8e02f04f2b12b849f6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-e0939b533a03a3e41ab1caf9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-0fba22ef30c84a2e4765b228",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-7143b5e61767c963e7b0c3c5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-143605cc87fbda2795384171",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-7f2844d1873c27e96b83d69e",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-a072eff1b1d9ee2f9ca33ec3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 37, §§ 2 to 4: the exceptions missing from the record."
+            }
+          ],
+          "unreadSources": [
+            "Art. 17 of the royal decree of 28 November 1969: the categories were not worked out here.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Every row of both scales, the counter-notice, the transitional rules of 2013, 2018 and 2026 and arts. 37/3 to 37/11 were compared and match. The only material point is the missing exception."
+        },
+        {
+          "propositionId": "lk-228eea22-b377-41e6-b6d4-39a5ade3e5bb",
+          "inputSha256": "ee0a75afd35869e35818e65ec1789afc628c8db60c8b846266445c8c1af20c71",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/conditions",
+              "explanation": "The pay thresholds of art. 65, § 2, also apply to white-collar employees through art. 86, § 1. The record names 'article 65 rules' without mentioning them.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-48ffa781d2b3d3fd16b56aaa",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-f95308f099429ce76abbbfe9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-de9fd65be2fb90befd11ddbb",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-410555a40393beaa1a6aa1c1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "unified-status-act-2013-12-26: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "National Labour Council agreement on the derogation clause: not archived.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against arts. 65 and 86 in full and art. 112 of the Act of 26 December 2013. The derogation reaches only points 2° and 3° and the no-effect rule, as stated; the pay thresholds of art. 65, § 2, still apply. Negative scenario: a small contractor without international activity or its own research department cannot use the derogation clause.",
+          "attestation": {
+            "propositionSha256": "ee0a75afd35869e35818e65ec1789afc628c8db60c8b846266445c8c1af20c71",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2014-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+          "inputSha256": "8a5c004056fcee69ce57421e6541038ce1880965b4f1e1fa727a727d00e4a6ed",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Two rules of art. 37 on fixed-term contracts are missing. § 4 (in force 1 January 2022): fixed-term contracts under art. 17, § 1, first paragraph, 1° and 3° to 7°, of the royal decree of 28 November 1969 can be ended by notice from either party, set in the contract and at least 14 days (term under six months) or one month (term of at least six months). § 2, with art. 37/5: a worker with a fixed-term contract in a re-employment programme may give notice, of seven days. For these contracts the record wrongly leaves only the indemnity of art. 40, § 1, or notice in the first half of the term.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add both as exceptions with quotations from art. 37, §§ 2 and 4, and art. 37/5.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e0939b533a03a3e41ab1caf9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-012fed62ddf71e1f665977e8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-8c9e292b3e7c36c11e5e7fd9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-629f1c9093320d4be582811d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-4d3e2d9035b659d357c9bc1a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-638bf1e82e5e03cc312039c9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-4193835a7f64c2751dff64d4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-a6120d8e02f04f2b12b849f6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-e095f834432d080527937f37",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-0fba22ef30c84a2e4765b228",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "temporary-work-act-1987: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-24b8107523ffe4cde0dd8232",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "labour-act-1971: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-a072eff1b1d9ee2f9ca33ec3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 37, §§ 2 to 4: the exceptions missing from the record."
+            }
+          ],
+          "unreadSources": [
+            "Art. 17 of the royal decree of 28 November 1969: the categories were not worked out here.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Arts. 37/7, 37/9, 37/10, 40, 11ter, 120 to 130 and the temporary-work and maternity texts were compared; what the record states matches."
+        },
+        {
+          "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+          "inputSha256": "ca7b91f6c67490510acbcb3026a96d904cff5a2081d8a8274768754c82b6c790",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/exceptions/1",
+              "explanation": "The link with Constructiv is in the cited art. 17 passage but not quoted.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f8f1312406a9590e3564e0a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-fe8540e0ece8047cbe237769",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-rate-outplacement-act-2001-09-05: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-0b878b415bae24256ef2479b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-41f78b25fbc12f2017e5e2d7",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-06db199d5746754c256112d9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-1c22162b047433d3c85d1c9f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-cee405e355afe2724b130933",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-a270bfe29fb49d05465928cd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-b6ca515416c651065e621c86",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-34f784e3a90d957b73674d61",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-b9fb6dfb444d47445cce1e82",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "National Labour Council agreements no. 82 and 82bis: not archived.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against art. 41, art. 11/6 of the Act of 5 September 2001 and arts. 3, 15, 17 and 24 of the PC 124 agreement. Negative scenario: a worker paid in lieu of notice has no notice period and no paid absence under art. 41.",
+          "attestation": {
+            "propositionSha256": "ca7b91f6c67490510acbcb3026a96d904cff5a2081d8a8274768754c82b6c790",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2014-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+          "inputSha256": "7b9af9ae335fd06b83601862d91aab1351c37103597b998d9320eea2a5f1d45b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/actor",
+              "explanation": "The text concerns the transfer of the right of use, at the start of or during the contract; the record is shorter.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1bad7f3e93cce66c3928c49a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against the whole of art. 21/1. Negative scenario: a number that the employer supplied itself cannot be claimed under this article.",
+          "attestation": {
+            "propositionSha256": "7b9af9ae335fd06b83601862d91aab1351c37103597b998d9320eea2a5f1d45b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2024-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-6cd24916-bd5d-41c3-8a0c-4b6d491147d4",
+          "inputSha256": "c5423df44f22b28a967d4e4f78b5278e2718a6acad192008782f966794309ab0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions/2",
+              "explanation": "Not stated: if the court finds the dismissal of the delegate unfounded, the indemnity of art. 28, § 2, is due (art. 28, § 3, third paragraph).",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/legalValidity",
+              "explanation": "The record has no start date, unlike the other records on this Act.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7143b5e61767c963e7b0c3c5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-dc0f8a05ba6409b5934353ca",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-ba46353b7e9cf2eb1867ea4b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-35607ed97a34681c92f80867",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-b5b30a3430e48f925edb56d3",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "welfare-act-1996: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-ec31323c8b493b9fd0e22edc",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-10cde32372a6a084adce8bd4",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-531c1ef1ee8f4850f6b263bd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-35aba692f88ac19e553d518a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "collective-agreements-act-1968: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-0dad1acd886805f39558a1df",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "judicial-code-part-3-competence-1967: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-5a6a002f60a546d68b7a3f2f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-cf42d347efb6c8188580618f",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Act of 19 March 1991 (special dismissal rules): not archived.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against art. 35, arts. 11, 27, 28 and 29 of the PC 124 agreement, art. 52 of the Welfare Act and art. 32 of the Act of 5 December 1968. The Gazette date is within one year of 1 January 2016, so the binding force from that date holds. The Act of 19 March 1991 stays UNKNOWN, as the record says. Negative scenario: a delegate protected through art. 52 of the Welfare Act cannot be dismissed directly under art. 35.",
+          "attestation": {
+            "propositionSha256": "c5423df44f22b28a967d4e4f78b5278e2718a6acad192008782f966794309ab0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "NOT_CHECKED"
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.0
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.0
+        }
+      ]
+    }
+  },
+  "baseCommit": "1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+  "createdAt": "2026-12-29T09:11:15Z",
+  "actor": {
+    "family": "Opus"
+  }
+}

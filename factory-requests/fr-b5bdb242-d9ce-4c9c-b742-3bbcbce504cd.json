@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-b5bdb242-d9ce-4c9c-b742-3bbcbce504cd",
+  "sessionId": "claude-20261229-rw1936a",
+  "operation": "submit.result",
+  "parameters": {
+    "packageId": "lp-f98f13245ba9af353d2a3b77",
+    "fence": 3384,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f98f13245ba9af353d2a3b77",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261229-rw1936a"
+      },
+      "baseCommit": "1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+      "startedAt": "2026-12-29T09:06:00Z",
+      "completedAt": "2026-12-29T09:11:14Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+          "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+        },
+        {
+          "sourceId": "fire-safety-royal-decree-1994",
+          "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+          "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+        },
+        {
+          "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+          "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+        },
+        {
+          "sourceId": "rva-communications-royal-decree-2011",
+          "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61"
+        },
+        {
+          "sourceId": "wellbeing-at-work-code-2017",
+          "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+        },
+        {
+          "sourceId": "wellbeing-at-work-code-2017-recopy-2026-12",
+          "sourceSha256": "5cab9546a923aa5b04fb31bfa8ae7e4e71fec6fa17741f3168c92b4935f484bf"
+        }
+      ],
+      "assigned": [
+        "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+        "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+        "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef",
+        "lk-23bf0453-8653-4058-b393-280b2ea1fd70",
+        "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+        "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+        "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58",
+        "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+          "inputSha256": "7e1171b3aca1b1c5a31057e0a2e46fdc8e9ea80d9ab6f3e61f6c672515e655f3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "INFO",
+              "path": "/actor",
+              "explanation": "The actor is inferred from the exemption, not named in the text.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0887e8391b47c67ebce7d3c6",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "flemish-permit-free-acts-decree-2010-07-16: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-413f6dff82de3eb96e2d2524",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "flemish-permit-free-acts-decree-2010-07-16: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-19f86fb107ea7c7278daba5d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "flemish-permit-free-acts-decree-2010-07-16-codex: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 17 January 2014 and its commencement: Gazette text not read.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Both quoted versions and the list of amending decrees were checked: the decrees of 6 February, 10 July and 16 October 2026 do not amend arts. 1.6 or 13.2. Negative scenario: works that fail one of the stated requirements are not exempt.",
+          "attestation": {
+            "propositionSha256": "7e1171b3aca1b1c5a31057e0a2e46fdc8e9ea80d9ab6f3e61f6c672515e655f3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2025-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06",
+          "inputSha256": "1aaffe0a738485c5614bdd9568462aa82e4dbd452a02013315b1e542136f4f5f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The limit to buildings to be erected and extensions is in the cited passage but not quoted, and the word 'liquid' rests on the unquoted heading of point 4.6.2.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote both passages."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c9132d78cf8069fe6fb3f442",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-3263ada213a4e01118f846d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-8ae280be87ceb59a7c68ba7c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-097bcd5d7ec882c4a7d2202b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-2d70678efa83d0571847bd42",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "wellbeing-at-work-code-2017-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-67cfd423e5685fadb7f67109",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "wellbeing-at-work-code-2017-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Images of annexes 1, 2/1, 3/1 and 4/1 of the fire-safety royal decree and art. 52 ARAB: not archived as text.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Negative scenario: a building whose building application was submitted before 1 July 2022 is not caught by point 4.6.2 (point 4.9); the record says so.",
+          "attestation": {
+            "propositionSha256": "1aaffe0a738485c5614bdd9568462aa82e4dbd452a02013315b1e542136f4f5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2022-07-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-1120c6a4-ad18-41d1-8c4e-78cfacd00fef",
+          "inputSha256": "82db8d3bfc2190b97998adef48661e927a6238e553fed4041a5fa2f121788747",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8c20bda94e5e192d46478809",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-e2afb4d9bf3a8d3fc3bc6b72",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against the whole of art. 77/1. Negative scenario: a company plan of an undertaking with a union delegation (§ 2, 2°) has no right to the derogation of § 6, first paragraph; only the optional second paragraph applies.",
+          "dependencyDigests": {
+            "lk-5d00c73c-8c45-4903-be37-16048a905d2f": "37aa633f92b235c16cdcb3026589a745e4a1e4299844ef57398ec76c0a249e2d"
+          },
+          "attestation": {
+            "propositionSha256": "82db8d3bfc2190b97998adef48661e927a6238e553fed4041a5fa2f121788747",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2012-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-23bf0453-8653-4058-b393-280b2ea1fd70",
+          "inputSha256": "74fdee6a014a5906ab1a9b68d209629844f898dd42de686bd2883a6922daaec2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/conditions/5",
+              "explanation": "The fax option of art. 3, § 2, of the RVA decree is stated but not quoted.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e9e65a1d5f3dc52f3c5ac84",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-80661a834de5d1381d0c9210",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-b8186e39b9cebdb0b56a2cce",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-25e94b8840417e58ae3334f7",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-56356583f1d75137596b66b9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-d566ab74640364c4563b2dd7",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-5dc92cbe5924a21c544a3228",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "rva-communications-royal-decree-2011: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-4898a6b9595ce88a1bdb7642",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "rva-communications-royal-decree-2011: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-971537648acec870271398cf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against arts. 77/1 to 77/7, 30quinquies and the RVA decree arts. 2 and 3. Negative scenario: manual workers fall under art. 51, not this regime.",
+          "dependencyDigests": {
+            "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7": "399add338ae6687ca3c5bc469ef7d78d356a13a5b98186d6cebd545f7e0dd217",
+            "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42": "fef037ff367a2847d3f93a4974032f1604421b1d848725a0cf33793790ae74de",
+            "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe": "615db575b3fd19736af5cd6817a9a34cc35dc8ac4d532093fff6f5b99e86ff20",
+            "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180": "11b331af9e5b189050876cdeb7a2a9fe3ab80a61e996fda534535c859fbcc47e"
+          },
+          "attestation": {
+            "propositionSha256": "74fdee6a014a5906ab1a9b68d209629844f898dd42de686bd2883a6922daaec2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2018-02-15 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+          "inputSha256": "9a03313c845996ed3c56f51b8d5f3bc9202c734d6f5d3cabc6ba7a018f5a6fe8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-919e14292599ce4d64ae846b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Act of 27 December 2012 (inserting act): not archived.",
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "The provision is marked as not yet in force ('onbepaald'); the record says so and states no current duty. Negative scenario: the article gives the King a power and puts no duty on an employer today.",
+          "attestation": {
+            "propositionSha256": "9a03313c845996ed3c56f51b8d5f3bc9202c734d6f5d3cabc6ba7a018f5a6fe8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "NOT_CHECKED"
+          }
+        },
+        {
+          "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+          "inputSha256": "37aa633f92b235c16cdcb3026589a745e4a1e4299844ef57398ec76c0a249e2d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/conditions/1",
+              "explanation": "The words 'bij ontstentenis van dergelijke werklieden' are not quoted.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-971537648acec870271398cf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-22401e8e653174c47d871eb1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against the whole provision of § 7. Negative scenario: a day that the employee works under partial work gives no supplement.",
+          "attestation": {
+            "propositionSha256": "37aa633f92b235c16cdcb3026589a745e4a1e4299844ef57398ec76c0a249e2d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2012-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58",
+          "inputSha256": "99b587e91d6858a012b04ed0cb125343e4ad72ea8e0deef272a8a59e821471ea",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The condition states the cascade 1° to 4° but cites only the heading words. The wording is in passage p-b8186e39b9cebdb0b56a2cce, which lk-23bf0453 quotes.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the quotations of 1° to 4° from p-b8186e39b9cebdb0b56a2cce."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e9e65a1d5f3dc52f3c5ac84",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-b8186e39b9cebdb0b56a2cce",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-80661a834de5d1381d0c9210",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-971537648acec870271398cf",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "employment-contracts-act-1978-recopy-2026-12: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read against the whole of art. 77/4. Negative scenario: an undertaking that does not meet one of the entry conditions cannot use the scheme.",
+          "dependencyDigests": {
+            "lk-23bf0453-8653-4058-b393-280b2ea1fd70": "74fdee6a014a5906ab1a9b68d209629844f898dd42de686bd2883a6922daaec2",
+            "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe": "615db575b3fd19736af5cd6817a9a34cc35dc8ac4d532093fff6f5b99e86ff20"
+          },
+          "attestation": {
+            "propositionSha256": "99b587e91d6858a012b04ed0cb125343e4ad72ea8e0deef272a8a59e821471ea",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2012-01-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        },
+        {
+          "propositionId": "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa",
+          "inputSha256": "5a236640fce233cd47b24a79b308fae244cd47ba86fe5be226a3d7a5ef0b65b9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-c9132d78cf8069fe6fb3f442",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-3263ada213a4e01118f846d1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-8ae280be87ceb59a7c68ba7c",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-097bcd5d7ec882c4a7d2202b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-cf0feb19503e93013f112731",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "fire-safety-royal-decree-1994: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-9731886e2fcce40d31195b68",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "wellbeing-at-work-code-2017: quotation compared with the archived text."
+            },
+            {
+              "passageId": "p-bb19f0c489db9f3087b57d4d",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "wellbeing-at-work-code-2017: quotation compared with the archived text."
+            }
+          ],
+          "unreadSources": [
+            "Justel consolidation only; the authentic Gazette text was not compared, and amendments that Justel does not list are unknown."
+          ],
+          "notes": "Read together with lk-0d3844cb at its current digest; that record still supports the dependency. Negative scenario: a building whose building application was submitted before 1 July 2022 does not get this duty; the record says so.",
+          "dependencyDigests": {
+            "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06": "1aaffe0a738485c5614bdd9568462aa82e4dbd452a02013315b1e542136f4f5f"
+          },
+          "attestation": {
+            "propositionSha256": "5a236640fce233cd47b24a79b308fae244cd47ba86fe5be226a3d7a5ef0b65b9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "blind": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Scope, actor and start date 2022-07-01 compared with the cited articles and their footnotes in the archived consolidation; later unlisted amendments unknown."
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.0
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.0
+        }
+      ]
+    }
+  },
+  "baseCommit": "1d62ee97f563589cd1338b58fbf7d3a781420ed3",
+  "createdAt": "2026-12-29T09:11:15Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
