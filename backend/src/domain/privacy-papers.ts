@@ -155,6 +155,7 @@ export const PRIVACY_CHOICES = {
   permitRenewals: true,
   ninePointsAnswers: true,
   fitnessDecisions: true,
+  awayStays: true,
   premiumCertificates: true,
   workingPartners: true,
   companyContacts: true,

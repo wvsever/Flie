@@ -578,6 +578,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       'choice.paySpecialWork',
       'choice.payShiftHours',
       'choice.payOwnTools',
+      'choice.awayStays',
       'choice.mobilityCount',
       'holds.payRecords',
     ],
@@ -605,6 +606,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'uren in ploegen, ’s nachts of volgens het getij',
           fr: 'heures en équipes, de nuit ou selon la marée',
           en: 'hours in shifts, at night or with the tide',
+        },
+      },
+      {
+        when: 'choice.awayStays',
+        data: {
+          nl: 'dagen waarop iemand niet naar huis kon, en of het bedrijf kost en huisvesting gaf of betaalt (versleuteld)',
+          fr: 'jours où la personne n’a pas pu rentrer chez elle, et si l’entreprise a fourni ou paie la nourriture et le logement (chiffré)',
+          en: 'days on which somebody could not go home, and whether the company gave or pays for board and lodging (encrypted)',
         },
       },
       {
@@ -1547,6 +1556,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Uren in ploegen, ’s nachts of volgens het getij',
     fr: 'Heures en équipes, de nuit ou selon la marée',
     en: 'Hours in shifts, at night or with the tide',
+  },
+  'choice.awayStays': {
+    nl: 'Werk ver van huis',
+    fr: 'Travail loin du domicile',
+    en: 'Work away from home',
   },
   'choice.payOwnTools': { nl: 'Eigen gereedschap', fr: 'Outils personnels', en: 'Own tools' },
   'choice.partTime': {

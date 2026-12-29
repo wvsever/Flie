@@ -119,6 +119,7 @@ describe('company choices', () => {
       permitRenewals: false,
       ninePointsAnswers: false,
       fitnessDecisions: false,
+      awayStays: false,
       premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,

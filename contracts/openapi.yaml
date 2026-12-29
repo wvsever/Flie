@@ -15509,6 +15509,98 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /away-stays:
+    get:
+      operationId: listAwayStays
+      summary: Days on which a worker could not go home, with board and lodging or the amount for it (administrators, BC35, ADR 0214).
+      description: >-
+        While the company choice awayStays is off, enabled is false and the list is
+        empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/AwayStay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addAwayStay
+      summary: Record one (administrators).
+      description: >-
+        No address, site or amount has a field. A day that is already in another line of the same worker gives 409
+        already-there. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice awayStays is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AwayStayFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AwayStay' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AwayStay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /away-stays/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateAwayStay
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AwayStayFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AwayStay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeAwayStay
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worker-requests:
     get:
       operationId: listWorkerRequests
@@ -18626,6 +18718,7 @@ paths:
                 permitRenewals: { type: boolean }
                 ninePointsAnswers: { type: boolean }
                 fitnessDecisions: { type: boolean }
+                awayStays: { type: boolean }
                 premiumCertificates: { type: boolean }
                 workingPartners: { type: boolean }
                 companyContacts: { type: boolean }
@@ -24616,6 +24709,37 @@ components:
               obtainedOn: { type: string, format: date }
               validUntil: { type: [string, 'null'], format: date }
         unemploymentDays: { type: array, items: { type: string, format: date } }
+    AwayStayFields:
+      type: object
+      required: [workerId, from, to, days, lodging, meals]
+      properties:
+        workerId: { type: string, format: uuid }
+        from: { type: string, format: date }
+        to:
+          type: string
+          format: date
+          description: In the same month as from, and not after today.
+        days:
+          type: integer
+          minimum: 1
+          maximum: 31
+          description: Working days from the first to the last day; never more than there are days.
+        lodging:
+          {
+            type: string,
+            enum: [provided, paid],
+            description: Given by the company,
+            or an amount per working day.,
+          }
+        meals: { type: string, enum: [provided, paid] }
+    AwayStay:
+      allOf:
+        - $ref: '#/components/schemas/AwayStayFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
     WorkerRequestFields:
       type: object
       required: [workerId, kind, madeOn]
@@ -27037,6 +27161,7 @@ components:
           permitRenewals,
           ninePointsAnswers,
           fitnessDecisions,
+          awayStays,
           premiumCertificates,
           workingPartners,
           companyContacts,
@@ -27317,6 +27442,9 @@ components:
         fitnessDecisions:
           type: boolean
           description: Whether the outcome of a worker's health assessment is recorded, encrypted (BC8 and BC37, ADR 0210); off by default.
+        awayStays:
+          type: boolean
+          description: Whether days on which a worker could not go home are recorded, encrypted (BC35, ADR 0214); off by default.
         premiumCertificates:
           type: boolean
           description: Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211); off by default.
@@ -27660,6 +27788,7 @@ components:
               permitRenewals,
               ninePointsAnswers,
               fitnessDecisions,
+              awayStays,
               premiumCertificates,
               workingPartners,
               companyContacts,
@@ -27774,6 +27903,7 @@ components:
             permitRenewals: { $ref: '#/components/schemas/CompanyChoiceChange' }
             ninePointsAnswers: { $ref: '#/components/schemas/CompanyChoiceChange' }
             fitnessDecisions: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            awayStays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             premiumCertificates: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workingPartners: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companyContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
