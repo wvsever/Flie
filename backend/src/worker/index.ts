@@ -4625,10 +4625,23 @@ const supplierInvoiceFileDeps = async (c: Context): Promise<recordFiles.RecordFi
   enabled: () => Promise.resolve(true),
 });
 
+const damagePaperDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'damage-file'),
+  kind: 'damage-file',
+  nameOf: async (fileId) => {
+    const file = await new D1OfficeRegisterStore(c.env.DB).get(REGISTERS.damageFiles, fileId);
+    if (file === null) return null;
+    const day = file['happenedOn'];
+    return typeof day === 'string' ? `damage ${day}` : 'damage';
+  },
+  enabled: () => Promise.resolve(true),
+});
+
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
   deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
-  owner: 'paperId' | 'visitId' | 'inspectionId' | 'removalId' | 'invoiceId',
+  owner: 'paperId' | 'visitId' | 'inspectionId' | 'removalId' | 'invoiceId' | 'damageId',
 ): Record<'list' | 'get' | 'put' | 'remove', Handler> {
   const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
     id,
@@ -4673,6 +4686,7 @@ const inspectionFiles = recordFileHandlers(inspectionFileDeps, 'inspectionId');
 const vehiclePaperFiles = recordFileHandlers(vehiclePaperFileDeps, 'paperId');
 const wasteRemovalFiles = recordFileHandlers(wasteFileDeps, 'removalId');
 const supplierInvoiceFiles = recordFileHandlers(supplierInvoiceFileDeps, 'invoiceId');
+const damagePapers = recordFileHandlers(damagePaperDeps, 'damageId');
 
 /** Files attached to a record (BC37, BC40, BC43, BC45, BC52, BC57, BC61, BC62 and BC67; ADRs 0049, 0111, 0115, 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
@@ -4700,6 +4714,10 @@ const ATTACHED_FILE_HANDLERS = {
   'supplierInvoiceFile.get': supplierInvoiceFiles.get,
   'supplierInvoiceFile.put': supplierInvoiceFiles.put,
   'supplierInvoiceFile.remove': supplierInvoiceFiles.remove,
+  'damagePapers.list': damagePapers.list,
+  'damagePaper.get': damagePapers.get,
+  'damagePaper.put': damagePapers.put,
+  'damagePaper.remove': damagePapers.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,

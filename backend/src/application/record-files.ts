@@ -2,7 +2,8 @@
  * The paper itself with a record that names one: a company paper (BC67, ADR 0137), the
  * certificate of a maintenance visit (BC57, ADR 0116), the report of an equipment inspection
  * (BC37, ADR 0111), a vehicle's paper (BC45, ADR 0049), the receipt of a waste removal (BC52,
- * ADR 0115) or a supplier's invoice (BC38, ADR 0080). An administrator adds, opens and removes a scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
+ * ADR 0115) a supplier's invoice (BC38, ADR 0080) or
+ * a paper of a damage file (BC73, ADR 0139). An administrator adds, opens and removes a scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
  */
 import {
   DOCUMENT_MAX_BYTES,
@@ -30,7 +31,8 @@ export type RecordKind =
   | 'equipment-inspection'
   | 'vehicle-paper'
   | 'waste-removal'
-  | 'supplier-invoice';
+  | 'supplier-invoice'
+  | 'damage-file';
 export interface RecordOwner {
   readonly kind: RecordKind;
   readonly id: string;

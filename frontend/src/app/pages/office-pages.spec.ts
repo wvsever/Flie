@@ -44,7 +44,7 @@ async function render<T>(page: Type<T>, answers: Answers, query: Record<string, 
       for (const request of http.match((one) => one.method === 'GET'))
         request.flush(
           answers[request.request.url.replace('/api/v1', '')] ??
-            (request.request.url.endsWith('/company-paper-files')
+            (/\/(company-paper-files|damage-papers)$/.test(request.request.url)
               ? { files: [], ready: true }
               : list()),
         );
@@ -560,6 +560,16 @@ describe('office pages', () => {
     const page = await render(DamageFiles, {
       ...LOOKUPS,
       '/damage-files/d1/photos': { photos: ['f1'] },
+      '/damage-papers': {
+        files: ['d1', 'd2'].map((damageId) => ({
+          id: `paper-${damageId}`,
+          damageId,
+          contentType: 'application/pdf',
+          sizeBytes: 2048,
+          addedAt: `${TODAY}T10:00:00.000Z`,
+        })),
+        ready: true,
+      },
       '/damage-files': list({
         id: 'd1',
         version: 1,
@@ -588,6 +598,12 @@ describe('office pages', () => {
     );
     open?.click();
     await page.answer();
+    // Only the papers of this file.
+    expect(
+      [...page.root.querySelectorAll('flie-record-files a')].map((link) =>
+        link.getAttribute('href'),
+      ),
+    ).toEqual(['/api/v1/damage-files/d1/files/paper-d1']);
     const sheet = page.root.querySelector('.print-sheet');
     expect(sheet?.querySelector('img')?.getAttribute('src')).toBe(
       '/api/v1/damage-files/d1/photos/f1',

@@ -781,6 +781,10 @@ export type RouteId =
   | 'supplierInvoiceFile.get'
   | 'supplierInvoiceFile.put'
   | 'supplierInvoiceFile.remove'
+  | 'damagePapers.list'
+  | 'damagePaper.get'
+  | 'damagePaper.put'
+  | 'damagePaper.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -1923,6 +1927,12 @@ const ROUTES: readonly RouteDefinition[] = [
       PUT: 'supplierInvoiceFile.put',
       DELETE: 'supplierInvoiceFile.remove',
     },
+  },
+  // The papers of a damage or theft file (BC73, ADR 0139); administrators only.
+  { path: '/damage-papers', methods: { GET: 'damagePapers.list' } },
+  {
+    path: '/damage-files/:id/files/:fileId',
+    methods: { GET: 'damagePaper.get', PUT: 'damagePaper.put', DELETE: 'damagePaper.remove' },
   },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },

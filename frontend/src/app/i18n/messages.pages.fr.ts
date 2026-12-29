@@ -11568,6 +11568,10 @@ export const pagesFr: PageMessages = {
   'damage.photoSaved': 'Photo enregistrée.',
   'damage.photoHint':
     'Au plus 20, sans personnes reconnaissables. Elles restent aussi longtemps que le dossier.',
+  'damage.papers': 'Documents',
+  'damage.papersHint':
+    'Les lettres de l’assureur, le rapport de l’expert ou un devis de réparation. Aucun document qui nomme un suspect ou parle d’une blessure : conservez le procès-verbal hors de Flie et indiquez son numéro ci-dessus. Les documents disparaissent avec le dossier.',
+  'damage.paperAdd': 'Ajouter un document en PDF ou en photo',
   'damage.summary': 'Résumé pour l’assureur',
   'damage.summaryHint':
     'Établi d’après ce que le bureau a saisi. Vérifiez-le avant de l’envoyer : Flie n’envoie rien.',

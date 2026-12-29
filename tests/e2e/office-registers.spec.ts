@@ -172,6 +172,18 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   const letter = page.getByRole('article', { name: 'Letter: report to the insurer' });
   await expect(letter).toContainText('Two drills gone.');
   await expect(letter).toContainText('Photos enclosed: 1.');
+  // The expert's report, stored encrypted and only downloaded.
+  await page.getByText(/^\s*Add a paper as a PDF or photo/).click();
+  await page.getByLabel(/^File for Theft/).setInputFiles({
+    name: 'expert.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7 synthetic report'),
+  });
+  const paper = page.getByRole('link', { name: /^Download PDF/ });
+  await expect(paper).toBeVisible();
+  const saved = page.waitForEvent('download');
+  await paper.click();
+  expect((await saved).suggestedFilename()).toMatch(/^damage.*\.pdf$/);
   await expectNoAxeViolations(page);
 
   const made = await page.evaluate(async () => {

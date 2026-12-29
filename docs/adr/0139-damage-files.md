@@ -45,3 +45,17 @@ Accepted by the agent for [BC73](../belgian-construction/bc73.md) under the deci
 ## Amendment, 26 December 2026: entered from the site
 
 A company can let a supervisor open a file for damage or theft at their own site and add photos for a day. Reading and completing stay with administrators ([ADR 0200](0200-entered-from-the-site.md)).
+
+## Amendment: the papers of a file (29 December 2026)
+
+Status: accepted by the agent on 29 December 2026 within [BC73](../belgian-construction/bc73.md), under the owner's wish of 24 December 2026 that Flie covers as much of the office's paperwork as possible. Migration `0315_damage_papers.sql`.
+
+A claim collects letters from the insurer, the expert's report and repair quotes. A file could hold photos only. An administrator can now add these papers to it as a PDF or a photo, at most five per file and 5 MB each.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget. Without the key nothing can be added or opened; removing still works. A table of its own.
+- **Suspects and health stay out.** The page asks not to add a paper that names a suspect or tells about an injury, and to keep the police report outside Flie: its number has a field. Flie does not read a paper, so it cannot check this.
+- **Administrators only,** also when a supervisor entered the damage from the site ([ADR 0200](0200-entered-from-the-site.md)).
+- **They go with their file,** by hand or after the period of ended records. The next nightly run deletes row and object.
+- **Not in the printed summary or the letter.** The office encloses what it chooses.
+
+Evidence: [EV-1d2545ba-9500-4ffc-8bce-345036c1fa27](../evidence/ev-1d2545ba-9500-4ffc-8bce-345036c1fa27.md).
