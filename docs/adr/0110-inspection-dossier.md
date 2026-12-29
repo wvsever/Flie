@@ -45,3 +45,14 @@ Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration.
 - The contents are still not stored. A button fills in the same inspection and days, and the person makes the dossier again; the page says that it then shows what is recorded now, which can differ from what was handed over.
 
 Evidence: [EV-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2](../evidence/ev-b7d9e1c4-2f83-4a56-8c70-5e19a6d3f0b2.md).
+
+## Amendment: the official registrations sent from Flie (29 December 2026)
+
+Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration.
+
+- The social inspection's dossier lists every registration of presence that Flie sent to Checkinatwork or CIaO for the site on those days ([ADR 0017](0017-official-attendance-ports.md)): person, day, action, hour and the service's answer. A line is called received only with the service's reference; a refused or unknown one is shown as such, never left out. Administrators could already read them per day.
+- A person's days with a registration that the service did not confirm, and no confirmed one of the same kind that day, stand under what is open. A day with working time and no registration is not flagged: the company may register in the official service itself, which Flie cannot see.
+- Registrations not sent from Flie stay under what the dossier does not hold. No installation has a real provider enabled today, so the list says that Flie sent none.
+- The well-being inspection's dossier does not get them. Somebody with a registration at the site is named in the dossier even without an assignment or time there.
+
+Evidence: [EV-c5f54f45-0ad8-427e-b923-5bc4bee79873](../evidence/ev-c5f54f45-0ad8-427e-b923-5bc4bee79873.md).

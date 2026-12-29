@@ -7735,7 +7735,7 @@ export const pagesEn = {
   'inspection.kind.social': 'Social inspection',
   'inspection.kind.well-being': 'Well-being at work inspection',
   'inspection.scope.social':
-    'Holds people, employers, hours, posting papers, insurance, basic safety training and risk assessments. Leaves out the prior notice, the coordinator, toolbox talks and other qualifications.',
+    'Holds people, employers, hours, registrations sent from Flie, posting papers, insurance, basic safety training and risk assessments. Leaves out the prior notice, the coordinator, toolbox talks and other qualifications.',
   'inspection.scope.well-being':
     'Holds people, employers, safety qualifications, risk assessments, toolbox talks, the prior notice, the coordinator’s company and the company’s prevention plans and external service. Leaves out hours, posting papers and insurance.',
   'inspection.from': 'First day',
@@ -7778,10 +7778,22 @@ export const pagesEn = {
   'inspection.col.start': 'Start',
   'inspection.col.stop': 'Stop',
   'inspection.col.worked': 'Worked',
+  'inspection.registrations': 'Official registrations sent from Flie',
+  'inspection.registrationsHint':
+    'Everything Flie sent to Checkinatwork or CIaO for this site on these days, with the service’s answer. Only a line with a reference was received.',
+  'inspection.registrationsNone': 'Flie sent no official registration for this site on these days.',
+  'inspection.registration.unconfirmed': 'The service did not confirm a registration',
+  'inspection.item.registration': 'Official registration of presence',
+  'inspection.col.registration': 'Registration',
+  'inspection.col.answer': 'Answer of the service',
+  'inspection.action.in': 'arrival',
+  'inspection.action.out': 'departure',
+  'inspection.action.presence': 'daily presence',
   'inspection.outside': 'Not in this dossier',
   'inspection.outsideHint':
     'An inspector may ask for these too. Ask your social secretariat or adviser, or look in your own files.',
-  'inspection.outside.attendance': 'Registrations in Checkinatwork or CIaO',
+  'inspection.outside.attendance':
+    'Registrations in Checkinatwork or CIaO that were not sent from Flie',
   'inspection.outside.dimona': 'Dimona declarations',
   'inspection.outside.contracts': 'Employment, agency and student contracts',
   'inspection.outside.pay': 'Individual accounts, pay slips and proof of payment',

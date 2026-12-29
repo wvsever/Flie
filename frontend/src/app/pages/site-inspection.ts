@@ -251,6 +251,50 @@ interface MadeDossier {
             </section>
           }
 
+          @if (dossier.social?.registrations; as sent) {
+            <section class="card" aria-labelledby="inspection-registrations">
+              <h2 id="inspection-registrations">{{ i18n.t('inspection.registrations') }}</h2>
+              <p class="small">
+                {{
+                  i18n.t(
+                    sent.length === 0
+                      ? 'inspection.registrationsNone'
+                      : 'inspection.registrationsHint'
+                  )
+                }}
+              </p>
+              @if (sent.length > 0) {
+                <div
+                  class="inspection-table"
+                  tabindex="0"
+                  role="group"
+                  aria-labelledby="inspection-registrations"
+                >
+                  <table class="small">
+                    <thead>
+                      <tr>
+                        <th scope="col">{{ i18n.t('inspection.col.day') }}</th>
+                        <th scope="col">{{ i18n.t('inspection.col.person') }}</th>
+                        <th scope="col">{{ i18n.t('inspection.col.registration') }}</th>
+                        <th scope="col">{{ i18n.t('inspection.col.answer') }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (line of registrations(); track $index) {
+                        <tr>
+                          <td>{{ line.day }}</td>
+                          <td>{{ line.name }}</td>
+                          <td>{{ line.what }}</td>
+                          <td>{{ line.answer }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            </section>
+          }
+
           <section class="card" aria-labelledby="inspection-outside">
             <h2 id="inspection-outside">{{ i18n.t('inspection.outside') }}</h2>
             <p class="small">{{ i18n.t('inspection.outsideHint') }}</p>
@@ -324,21 +368,35 @@ export class SiteInspection implements OnInit {
       .filter((item) => item !== 'equipment' || (this.dossier()?.equipment ?? null) === null)
       .map((item) => `inspection.outside.${item}` as MessageKey),
   );
+  /** What Flie sent to the official service, with its answer in words. */
+  protected readonly registrations = computed(() => {
+    const dossier = this.dossier();
+    return (dossier?.social?.registrations ?? []).map((one) => ({
+      day: this.i18n.formatLocalDate(one.registrationDate),
+      name: dossier?.people.find((person) => person.workerId === one.workerId)?.name ?? '',
+      what: [
+        one.provider === 'ciao' ? 'CIaO' : 'Checkinatwork',
+        this.i18n.t(`inspection.action.${one.action}`),
+        // A daily presence has no hour of its own.
+        ...(one.action === 'presence' ? [] : [this.clock(one.occurredAt)]),
+      ].join(' · '),
+      answer: this.i18n.t(`official.state.${one.state}`, {
+        reference: one.receiptReference ?? '',
+        codes: one.problems.join(', '),
+      }),
+    }));
+  });
   protected readonly sessions = computed(() => {
     const dossier = this.dossier();
     const timeZone = this.company.timeZone();
-    const clock = (iso: string): string =>
-      new Intl.DateTimeFormat(this.i18n.locale(), {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone,
-      }).format(new Date(iso));
     return (dossier?.social?.sessions ?? []).map((session) => ({
       day: this.i18n.formatLocalDate(localToday(timeZone, new Date(session.startedAt))),
       name: dossier?.people.find((person) => person.workerId === session.workerId)?.name ?? '',
-      start: clock(session.startedAt),
+      start: this.clock(session.startedAt),
       stop:
-        session.endedAt === null ? this.i18n.t('inspection.notStopped') : clock(session.endedAt),
+        session.endedAt === null
+          ? this.i18n.t('inspection.notStopped')
+          : this.clock(session.endedAt),
       worked: formatWorked(session.workedMs),
     }));
   });
@@ -371,6 +429,14 @@ export class SiteInspection implements OnInit {
   protected change(field: { set(value: string): void }, value: string): void {
     field.set(value);
     this.dossier.set(null);
+  }
+
+  private clock(iso: string): string {
+    return new Intl.DateTimeFormat(this.i18n.locale(), {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: this.company.timeZone(),
+    }).format(new Date(iso));
   }
 
   protected kindKey(kind: Inspector): MessageKey {
@@ -456,9 +522,11 @@ export class SiteInspection implements OnInit {
 
   protected status(line: EvidenceLine): string {
     const key =
-      line.item === 'time' && line.state !== 'recorded'
-        ? `inspection.time.${line.state}`
-        : `inspection.state.${line.state}`;
+      line.item === 'registration'
+        ? 'inspection.registration.unconfirmed'
+        : line.item === 'time' && line.state !== 'recorded'
+          ? `inspection.time.${line.state}`
+          : `inspection.state.${line.state}`;
     const details = this.details(line);
     const state = this.i18n.t(key as MessageKey);
     return details === '' ? state : `${state} · ${details}`;

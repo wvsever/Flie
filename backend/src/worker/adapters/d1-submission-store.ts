@@ -155,6 +155,18 @@ export class D1SubmissionStore implements SubmissionStore {
     return rows.results.map(toSubmission);
   }
 
+  async listForSite(worksiteId: string, from: string, to: string): Promise<Submission[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM official_submissions
+         WHERE worksite_id = ? AND registration_date BETWEEN ? AND ?
+         ORDER BY registration_date, occurred_at, created_at`,
+      )
+      .bind(worksiteId, from, to)
+      .all<Row>();
+    return rows.results.map(toSubmission);
+  }
+
   async listUnsettled(limit: number): Promise<Submission[]> {
     const rows = await this.db
       .prepare(
