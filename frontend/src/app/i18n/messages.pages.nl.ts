@@ -11668,6 +11668,18 @@ export const pagesNl: PageMessages = {
     'Meer dan 160 uur winteropleiding in deze winter; Constructiv betaalt er hoogstens 160: {names}.',
   'trainings.remark.over-evening':
     'Meer dan 40 uur avondopleiding tussen 1 september en 31 augustus; Constructiv betaalt er hoogstens 40: {names}.',
+  'trainings.premium': 'Premie voor de werknemer, betaald door Constructiv',
+  'trainings.premium.requested':
+    'Alleen voor wie de opleiding op vraag van je bedrijf volgde, helemaal en met goed gevolg: € 55 per dag van minstens 8 uur. Je bedrijf betaalt dit niet. Vraag Constructiv hoe de werknemer de premie aanvraagt.',
+  'trainings.premium.evening':
+    'Alleen voor wie de hele opleiding met goed gevolg volgde: € 10 per uur, op avonden van minstens 4 uur, en hoogstens € 300 per schooljaar, hier geteld vanaf 1 september. Je bedrijf betaalt dit niet. Vraag Constructiv hoe de werknemer de premie aanvraagt.',
+  'trainings.premium.late':
+    'Een deel van de opleiding valt na 31 december 2026; vraag of de premie dan nog bestaat.',
+  'trainings.premium.days': '{name}: {days} × € 55 = {amount}',
+  'trainings.premium.hours': '{name}: {hours} uur, {amount}',
+  'trainings.premium.capped': '{name}: {hours} uur, {amount} door het maximum per schooljaar',
+  'trainings.premium.noDay': '{name}: geen dag van minstens 8 uur',
+  'trainings.premium.noEvening': '{name}: geen avond van minstens 4 uur',
   'trainings.printClaim': 'Druk de lijst voor de aanvraag af',
   'trainings.printClaimOne': 'Druk de lijst voor de aanvraag van {title} af',
   'trainings.claimTitle': 'Opleiding: lijst voor de terugbetaling',
