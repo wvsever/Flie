@@ -1,0 +1,4406 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-e6f5ba45-1bc2-4d3b-acb5-776f09b26b12",
+ "sessionId": "claude-20261229-sr1966b",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 3422,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-ea44396abf8bbfd1af1b3824",
+   "phase": "INITIAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-sr1966b"
+   },
+   "baseCommit": "dc98210efb634a5fc6d4200557f5c8ebbae7e566",
+   "startedAt": "2026-12-29T22:52:03Z",
+   "completedAt": "2026-12-29T22:58:37Z",
+   "sourceSnapshot": [
+    {
+     "sourceId": "constructiv-statutes-cao-2016",
+     "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+     "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2026",
+     "sourceSha256": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801"
+    },
+    {
+     "sourceId": "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03",
+     "sourceSha256": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719"
+    },
+    {
+     "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+     "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+     "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+     "sourceId": "recovery-code-art-54",
+     "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+     "sourceId": "recovery-code-art-55",
+     "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+     "sourceId": "royal-decree-2007-12-27-gazette",
+     "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+     "sourceId": "rsz-royal-decree-1969",
+     "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "withholding-registration-royal-decree-2012-08-03",
+     "sourceSha256": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    }
+   ],
+   "assigned": [
+    "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c",
+    "lk-2044075b-1498-41fa-9e49-218a829c8524",
+    "lk-2499fdf6-827d-479a-81c1-34b121d6b260",
+    "lk-2c91089f-1947-4be3-8667-51d588b2b992",
+    "lk-327f46a0-c219-40a8-8c84-c0351192c6f3",
+    "lk-6122ac2a-a4a8-4108-90bb-ef9676b894aa",
+    "lk-61ad9763-27e3-46fd-a415-61baebb743cd",
+    "lk-7652fffd-a599-469c-b382-fc7e7e444d9c",
+    "lk-792fda42-011d-4e36-a83b-c628c5f914b9",
+    "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+    "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+    "lk-8cff0119-5622-4d09-a410-c9bcf904ebf4",
+    "lk-a8b9c286-03a5-4977-850d-16c48b4952c5",
+    "lk-b04b649a-3e7c-4406-9146-eb99191ca6db",
+    "lk-bdb7ad54-7818-4532-ab1c-34e6171641c1",
+    "lk-cc394f82-53e2-4cc4-937e-ff34a48fb6a2"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c",
+     "inputSha256": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e5"
+       ],
+       "explanation": "The record does not mention two transitional rules of the same decree. Art. 32 (passage p-630755c4783a8d3868fec2d9): until the last day of the quarter in which the central IT platform became operational, applications were filed directly with the registration commission, not through an enterprise counter. Art. 36 (passage p-085febe83d7b63c5528017cd): applications pending when the decree entered into force stayed under the earlier decree unless the new rules were more favourable. The listed documents themselves are stated correctly.",
+       "proposedCorrection": "Add one limitation that names the transitional rules of arts. 32 and 36.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1d90a79dc6ea6073883c4dc6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a2c384e0d588b4b090f12f96",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1d1808fd998b4f680cf0380",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c367fdfbff202daaca6c5b6c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-630755c4783a8d3868fec2d9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-085febe83d7b63c5528017cd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1970196a4b92568123f0d381",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ba125c8a346a8813a4c243da",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+     ],
+     "attestation": {
+      "propositionSha256": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-2044075b-1498-41fa-9e49-218a829c8524",
+     "inputSha256": "fd828cba3b41a4f93621d495dd09d3be1b9f548f85acdc646e3a9e56032a24bd",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/limitations/2",
+       "evidenceIds": [
+        "e6"
+       ],
+       "explanation": "The limitation names only art. 30bis, § 3, as covering debts that arise during the performance of the contract. Art. 54, § 6, of the recovery code (passage p-ee3900eb7aca95b2eaf67fd9) has the same rule for tax debts. The limitation is right as far as it goes.",
+       "proposedCorrection": "Add art. 54, § 6, of the recovery code to that sentence.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-07a31f6a647d23be01194a45",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-db38d9a6a5ee242177fc6071",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2e81f493b150b2b7a3791242",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-9d2b77695488d488f2cfb44a",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "fd828cba3b41a4f93621d495dd09d3be1b9f548f85acdc646e3a9e56032a24bd",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "A report to the King from 2007 that explains a decree; it lays down no rule for a present case.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-2499fdf6-827d-479a-81c1-34b121d6b260",
+     "inputSha256": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e8"
+       ],
+       "explanation": "The record does not mention two transitional rules of the same decree. Art. 32 (passage p-630755c4783a8d3868fec2d9): until the last day of the quarter in which the central IT platform became operational, applications were filed directly with the registration commission, not through an enterprise counter. Art. 36 (passage p-085febe83d7b63c5528017cd): applications pending when the decree entered into force stayed under the earlier decree unless the new rules were more favourable. The listed documents themselves are stated correctly.",
+       "proposedCorrection": "Add one limitation that names the transitional rules of arts. 32 and 36.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-33c13974912b7010baa8df60",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1d90a79dc6ea6073883c4dc6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a2c384e0d588b4b090f12f96",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1d1808fd998b4f680cf0380",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c367fdfbff202daaca6c5b6c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-630755c4783a8d3868fec2d9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-085febe83d7b63c5528017cd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1970196a4b92568123f0d381",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ba125c8a346a8813a4c243da",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+     ],
+     "attestation": {
+      "propositionSha256": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-2c91089f-1947-4be3-8667-51d588b2b992",
+     "inputSha256": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e5"
+       ],
+       "explanation": "The record does not mention two transitional rules of the same decree. Art. 32 (passage p-630755c4783a8d3868fec2d9): until the last day of the quarter in which the central IT platform became operational, applications were filed directly with the registration commission, not through an enterprise counter. Art. 36 (passage p-085febe83d7b63c5528017cd): applications pending when the decree entered into force stayed under the earlier decree unless the new rules were more favourable. The listed documents themselves are stated correctly.",
+       "proposedCorrection": "Add one limitation that names the transitional rules of arts. 32 and 36.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "GRAPH",
+       "severity": "MINOR",
+       "path": "/relationships",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "The rule of art. 5, § 2, replaces the criminal record document of § 1, 1° and 2°, but the record has no relationship to the records that state those points (lk-0e385a74 and lk-2499fdf6). Both of those records do state the replacement as an exception in words, so nothing is lost for a reader.",
+       "proposedCorrection": "Add EXCEPTION_TO relationships to lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c and lk-2499fdf6-827d-479a-81c1-34b121d6b260.",
+       "rootCause": "OTHER",
+       "id": "f2",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-a2c384e0d588b4b090f12f96",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-33c13974912b7010baa8df60",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1d1808fd998b4f680cf0380",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c367fdfbff202daaca6c5b6c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-630755c4783a8d3868fec2d9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-085febe83d7b63c5528017cd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1970196a4b92568123f0d381",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ba125c8a346a8813a4c243da",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+     ],
+     "attestation": {
+      "propositionSha256": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-327f46a0-c219-40a8-8c84-c0351192c6f3",
+     "inputSha256": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e4"
+       ],
+       "explanation": "The record does not mention two transitional rules of the same decree. Art. 32 (passage p-630755c4783a8d3868fec2d9): until the last day of the quarter in which the central IT platform became operational, applications were filed directly with the registration commission, not through an enterprise counter. Art. 36 (passage p-085febe83d7b63c5528017cd): applications pending when the decree entered into force stayed under the earlier decree unless the new rules were more favourable. The listed documents themselves are stated correctly.",
+       "proposedCorrection": "Add one limitation that names the transitional rules of arts. 32 and 36.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "ATOMICITY",
+       "severity": "MINOR",
+       "path": "/action/text",
+       "evidenceIds": [
+        "e1",
+        "e2"
+       ],
+       "explanation": "Points 3° and 4° have different actors: every applicant for the professional register, only an applicant who was an employer for the two proofs. The record keeps the two actors clearly apart, so no reader is misled, but it does not say why the points were kept together.",
+       "proposedCorrection": "Split points 3° and 4°, or state why they stay together.",
+       "rootCause": "COMPOUND",
+       "id": "f2",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-6dbd796f4e58768db2d5db8b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1d1808fd998b4f680cf0380",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c367fdfbff202daaca6c5b6c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-630755c4783a8d3868fec2d9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-085febe83d7b63c5528017cd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1970196a4b92568123f0d381",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ba125c8a346a8813a4c243da",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+     ],
+     "attestation": {
+      "propositionSha256": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-6122ac2a-a4a8-4108-90bb-ef9676b894aa",
+     "inputSha256": "cd9dc5d1e11db1a5b5da008c7ce52317399ca6334925f2ff9582f69689a8db5a",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "INFO",
+       "path": "/limitations/1",
+       "evidenceIds": [
+        "e3"
+       ],
+       "explanation": "The record keeps other changes to the statutes between 2016 and 2026 UNKNOWN. The archived agreement of 19 March 2026, art. 2 (passage p-2a148a430f08209c8e442607), says that the statutes were last amended and coordinated by the agreement of 30 June 2016, so the archive does settle that period. The royal decree of 3 December 2026 that made the 2026 agreement generally binding is not mentioned. The limitation is too cautious, not misleading.",
+       "proposedCorrection": "State that, according to art. 2 of the agreement of 19 March 2026, the statutes were last amended and coordinated by the agreement of 30 June 2016, and name the royal decree of 3 December 2026.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing/0",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "The six months run from the end of the financial year, but the record does not say when that is. Art. 36, § 1, of the statutes (passage p-8710bd1bcf1b30a33ebc6605) sets the financial year at 1 January to 31 December.",
+       "proposedCorrection": "Add that the financial year runs from 1 January to 31 December (art. 36, § 1).",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f2",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2999446db74927468ba49ef2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2fdfba92833b0ebbe21c9624",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ad41b42967da3c1081679444",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a148a430f08209c8e442607",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-010722715ffeb91a5416b6c4",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-90e1cd85c384c02939c518f5",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b6560837f44889b97e619711",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0840674d6d8bc128d2805534",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-f35ca299bec949dfb44e811c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-59c34c89b8a7a2676ccf82e8",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-516f81b37479cb85a29547f7",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c23ce2d6d0d66d7bddedd77e",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-8710bd1bcf1b30a33ebc6605",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-670bf5abe9466745a14923ef",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "cd9dc5d1e11db1a5b5da008c7ce52317399ca6334925f2ff9582f69689a8db5a",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-61ad9763-27e3-46fd-a415-61baebb743cd",
+     "inputSha256": "64949948200792ca950c014b53f12378a959146517ad639375d44746d1db2305",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "EVIDENCE",
+       "severity": "INFO",
+       "path": "/limitations/3",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "The sentence on the present law (35% and 15% excluding VAT, limited to the debts, EUR 7,143.00, the exception for certain foreign employers) carries no evidence reference. It was checked here and agrees with art. 30bis, § 4, of the Act of 27 June 1969 and art. 55 of the recovery code as archived.",
+       "proposedCorrection": "Optional: add evidence for art. 30bis, § 4, and art. 55, or shorten the sentence to a pointer.",
+       "rootCause": "OTHER",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-95b9dd2baf6dec2ae331e522",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-189afc8ccc76624d88bdc10b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-07a31f6a647d23be01194a45",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-2e81f493b150b2b7a3791242",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0092b24d6492a5a0f04cfbbd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0efd8e5d3aecc5d521db4e14",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ca666b97bb201a4a20e8cb9b",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-9d2b77695488d488f2cfb44a",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "64949948200792ca950c014b53f12378a959146517ad639375d44746d1db2305",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "A report to the King from 2007 that explains a decree; it lays down no rule for a present case.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-7652fffd-a599-469c-b382-fc7e7e444d9c",
+     "inputSha256": "11ed3aecb36bc7260b2ebb22ef57472f62730b3ee635924e1e323164b01d9e3f",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "INFO",
+       "path": "/limitations/1",
+       "evidenceIds": [
+        "e5"
+       ],
+       "explanation": "The record keeps other changes to the statutes between 2016 and 2026 UNKNOWN. The archived agreement of 19 March 2026, art. 2 (passage p-2a148a430f08209c8e442607), says that the statutes were last amended and coordinated by the agreement of 30 June 2016, so the archive does settle that period. The royal decree of 3 December 2026 that made the 2026 agreement generally binding is not mentioned. The limitation is too cautious, not misleading.",
+       "proposedCorrection": "State that, according to art. 2 of the agreement of 19 March 2026, the statutes were last amended and coordinated by the agreement of 30 June 2016, and name the royal decree of 3 December 2026.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-ae7f7f5f33cf77491354c470",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2999446db74927468ba49ef2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8712b4af1e41b5d595271098",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2fdfba92833b0ebbe21c9624",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ad41b42967da3c1081679444",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a148a430f08209c8e442607",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-010722715ffeb91a5416b6c4",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-90e1cd85c384c02939c518f5",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b6560837f44889b97e619711",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0840674d6d8bc128d2805534",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-f35ca299bec949dfb44e811c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-59c34c89b8a7a2676ccf82e8",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-516f81b37479cb85a29547f7",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c23ce2d6d0d66d7bddedd77e",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "11ed3aecb36bc7260b2ebb22ef57472f62730b3ee635924e1e323164b01d9e3f",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-792fda42-011d-4e36-a83b-c628c5f914b9",
+     "inputSha256": "e4079212e6c4330f540e9177b5b78975027402395f3c99423eb3779ae68486b8",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/limitations",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "Art. 6, § 1, 6°, of the same decree (passage p-c853d16bdc6bb72302deda07, stated in lk-314efe34) also requires an agency to state the start and end time per day for an occasional worker with a user in agriculture, horticulture or the hotel sector. The record does not mention it. For the sectors of this record the duty is the same, so the outcome does not change.",
+       "proposedCorrection": "Name art. 6, § 1, 6°, for agencies and link lk-314efe34.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "GRAPH",
+       "severity": "MINOR",
+       "path": "/relationships",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "The record has no link to the rules that complete this duty: the time limit of art. 8 (at the latest when the worker starts, passage p-71dd376c2bb5f7468353ed45, stated in lk-fec6f464) and the rules on changing the declared end time in arts. 9ter and 9quinquies (passages p-46ec6ae27090d7d094a5af1c and p-57812c220f75e7d72eb72edd, stated in lk-c488298d and lk-cdcd3e17).",
+       "proposedCorrection": "Link those records or name arts. 8, 9ter and 9quinquies in a limitation.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f2",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/conditions/1",
+       "evidenceIds": [
+        "e6",
+        "e7"
+       ],
+       "explanation": "The limit of 100 days for agency workers with a user in horticulture is correct and stands in the cited passage, but the text quoted in e6 and e7 leaves that number out.",
+       "proposedCorrection": "Extend the quotation to the words that set the 100 days.",
+       "rootCause": "EXTRACTION",
+       "id": "f3",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-259f507f60119ae7f872150c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a31b80c8576f1c54205383e2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-58cc8af3febf3c6524c54455",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7b30e2c9e38e8227f628456f",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c853d16bdc6bb72302deda07",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-71dd376c2bb5f7468353ed45",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-bc2be6fcbda8be688d4cb848",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-46ec6ae27090d7d094a5af1c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-57812c220f75e7d72eb72edd",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "e4079212e6c4330f540e9177b5b78975027402395f3c99423eb3779ae68486b8",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "The article names the sectors it covers. Construction (PC 124) is not among them.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+     "inputSha256": "c6f1a64b51d0004302d4e07990d487bc16f64404c6914a512cb88e2f3eb6474a",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MAJOR",
+       "path": "/action/text",
+       "evidenceIds": [
+        "e1",
+        "e3"
+       ],
+       "explanation": "The record tells a temporary-work agency with a hotel-sector user that the start time alone is enough for a day block. Art. 6, § 1, 6°, of the same decree (passage p-c853d16bdc6bb72302deda07) still requires an agency, for an occasional worker with a user in the hotel sector, to state both the start and the end time per day. Later amendments keep naming that point beside art. 5bis, § 3 (arts. 9ter and 9quinquies, passages p-46ec6ae27090d7d094a5af1c and p-57812c220f75e7d72eb72edd), and lk-314efe34 states that duty. Point 6° dates from 2006 and the present art. 5bis, § 3, from 2013, so the later rule may prevail, but no archived source settles that. The record mentions neither the provision nor the tension between the two, so an agency that reads only this record could leave out the end time that another provision in force asks for. For a hotel-sector employer that is not an agency the record is correct.",
+       "proposedCorrection": "For agencies, add art. 6, § 1, 6°, and say that its relation to the day block of art. 5bis, § 3, is UNKNOWN as long as no instruction of the National Social Security Office is archived. Link lk-314efe34.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "GRAPH",
+       "severity": "MINOR",
+       "path": "/relationships",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "The record has no link to the rules that complete this duty: the time limit of art. 8 (at the latest when the worker starts, passage p-71dd376c2bb5f7468353ed45, stated in lk-fec6f464) and the rules on changing the declared end time in arts. 9ter and 9quinquies (passages p-46ec6ae27090d7d094a5af1c and p-57812c220f75e7d72eb72edd, stated in lk-c488298d and lk-cdcd3e17).",
+       "proposedCorrection": "Link those records or name arts. 8, 9ter and 9quinquies in a limitation.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f2",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-259f507f60119ae7f872150c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8995a7bce270b7d6df18d9f5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7b30e2c9e38e8227f628456f",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c853d16bdc6bb72302deda07",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-71dd376c2bb5f7468353ed45",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-bc2be6fcbda8be688d4cb848",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-46ec6ae27090d7d094a5af1c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-57812c220f75e7d72eb72edd",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dimona instructions of the National Social Security Office (RSZ) on occasional workers with a user in the hotel sector: not archived. They are needed to see how art. 6, § 1, 6°, and the day block of art. 5bis, § 3, are applied together."
+     ]
+    },
+    {
+     "propositionId": "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+     "inputSha256": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "A category 1 landfill may accept only waste that its permit expressly allows (art. 5.2.4.1.10, § 2, passage p-5b1513e4f73233c5d6edd3b1; see also art. 5.2.4.1.2, § 1, passage p-3f04d32729cf3b375c9e2131). The record does not mention this general condition. It does say that the rule gives a contractor no right to have the waste accepted.",
+       "proposedCorrection": "Add a limitation that the permit must expressly allow the waste (art. 5.2.4.1.10, § 2).",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "EVIDENCE",
+       "severity": "INFO",
+       "path": "/timing/0",
+       "evidenceIds": [
+        "e1",
+        "e10"
+       ],
+       "explanation": "The start date of 1 October 2019 is correct but comes from the heading of the article version (passage p-eea5233f9de4db1f16f809d7), not from the quotations in e1 and e10.",
+       "proposedCorrection": "Cite the heading passage for the date.",
+       "rootCause": "EXTRACTION",
+       "id": "f2",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-d19519476fa43ea7b7859d92",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9b3fbbe5cbf3bdf1f9459557",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-24292b5f03511cb97089a07d",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-eea5233f9de4db1f16f809d7",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-5b1513e4f73233c5d6edd3b1",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b75207536f640360d1528231",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-3f04d32729cf3b375c9e2131",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "Applies in the Flemish Region to the operator of a landfill that receives building material with bound asbestos.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-8cff0119-5622-4d09-a410-c9bcf904ebf4",
+     "inputSha256": "72412ed14e9aab1f4644a5c579562f7f4edb619f43c482c7d01a985552d6da93",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "INFO",
+       "path": "/limitations/1",
+       "evidenceIds": [
+        "e3"
+       ],
+       "explanation": "The record keeps other changes to the statutes between 2016 and 2026 UNKNOWN. The archived agreement of 19 March 2026, art. 2 (passage p-2a148a430f08209c8e442607), says that the statutes were last amended and coordinated by the agreement of 30 June 2016, so the archive does settle that period. The royal decree of 3 December 2026 that made the 2026 agreement generally binding is not mentioned. The limitation is too cautious, not misleading.",
+       "proposedCorrection": "State that, according to art. 2 of the agreement of 19 March 2026, the statutes were last amended and coordinated by the agreement of 30 June 2016, and name the royal decree of 3 December 2026.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-4e760f84d31eee6fec111c8f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2fdfba92833b0ebbe21c9624",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ad41b42967da3c1081679444",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a148a430f08209c8e442607",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-010722715ffeb91a5416b6c4",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-90e1cd85c384c02939c518f5",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b6560837f44889b97e619711",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0840674d6d8bc128d2805534",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-f35ca299bec949dfb44e811c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-59c34c89b8a7a2676ccf82e8",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-516f81b37479cb85a29547f7",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c23ce2d6d0d66d7bddedd77e",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "72412ed14e9aab1f4644a5c579562f7f4edb619f43c482c7d01a985552d6da93",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-a8b9c286-03a5-4977-850d-16c48b4952c5",
+     "inputSha256": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e4"
+       ],
+       "explanation": "The record does not mention two transitional rules of the same decree. Art. 32 (passage p-630755c4783a8d3868fec2d9): until the last day of the quarter in which the central IT platform became operational, applications were filed directly with the registration commission, not through an enterprise counter. Art. 36 (passage p-085febe83d7b63c5528017cd): applications pending when the decree entered into force stayed under the earlier decree unless the new rules were more favourable. The listed documents themselves are stated correctly.",
+       "proposedCorrection": "Add one limitation that names the transitional rules of arts. 32 and 36.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-6dbd796f4e58768db2d5db8b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b04df1aafecf56af98f92134",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1d1808fd998b4f680cf0380",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c367fdfbff202daaca6c5b6c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-630755c4783a8d3868fec2d9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-085febe83d7b63c5528017cd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1970196a4b92568123f0d381",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ba125c8a346a8813a4c243da",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+     ],
+     "attestation": {
+      "propositionSha256": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-b04b649a-3e7c-4406-9146-eb99191ca6db",
+     "inputSha256": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e5",
+        "e9"
+       ],
+       "explanation": "The record does not mention two transitional rules of the same decree. Art. 32 (passage p-630755c4783a8d3868fec2d9): until the last day of the quarter in which the central IT platform became operational, applications were filed directly with the registration commission, not through an enterprise counter. Art. 36 (passage p-085febe83d7b63c5528017cd): applications pending when the decree entered into force stayed under the earlier decree unless the new rules were more favourable. The listed documents themselves are stated correctly.",
+       "proposedCorrection": "Add one limitation that names the transitional rules of arts. 32 and 36.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      },
+      {
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/timing",
+       "evidenceIds": [
+        "e5",
+        "e9"
+       ],
+       "explanation": "Art. 43 names only art. 2, § 5, art. 3, last paragraph, and art. 9, § 1, last paragraph, for the delayed application. That the delay also reached the documents of art. 5, § 1, 5° and 7°, follows only by inference, because those points concern the applicants of art. 2, § 5. The record does not mark this as an inference.",
+       "proposedCorrection": "State that art. 43 does not name art. 5 and that the effect on points 5° and 7° is inferred.",
+       "rootCause": "OVERGENERALISED",
+       "id": "f2",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-6dbd796f4e58768db2d5db8b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b04df1aafecf56af98f92134",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4c9f2d89aa0822ffe7376690",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-af73a8d18ab29068a106cf27",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1d1808fd998b4f680cf0380",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c367fdfbff202daaca6c5b6c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-630755c4783a8d3868fec2d9",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-085febe83d7b63c5528017cd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-1970196a4b92568123f0d381",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b4b412cdf72881d38420fedd",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-ba125c8a346a8813a4c243da",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "unreadSources": [
+      "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+     ],
+     "attestation": {
+      "propositionSha256": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityBasis": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-bdb7ad54-7818-4532-ab1c-34e6171641c1",
+     "inputSha256": "59fce8a3c84375f823fb657f1ab9b0382609eca42431a30f6dfb3748fa8e675c",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "INFO",
+       "path": "/limitations/1",
+       "evidenceIds": [
+        "e3"
+       ],
+       "explanation": "The record keeps other changes to the statutes between 2016 and 2026 UNKNOWN. The archived agreement of 19 March 2026, art. 2 (passage p-2a148a430f08209c8e442607), says that the statutes were last amended and coordinated by the agreement of 30 June 2016, so the archive does settle that period. The royal decree of 3 December 2026 that made the 2026 agreement generally binding is not mentioned. The limitation is too cautious, not misleading.",
+       "proposedCorrection": "State that, according to art. 2 of the agreement of 19 March 2026, the statutes were last amended and coordinated by the agreement of 30 June 2016, and name the royal decree of 3 December 2026.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-0bc241575d9fb22fe64f77c7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2999446db74927468ba49ef2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2fdfba92833b0ebbe21c9624",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ad41b42967da3c1081679444",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a148a430f08209c8e442607",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-010722715ffeb91a5416b6c4",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-90e1cd85c384c02939c518f5",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b6560837f44889b97e619711",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0840674d6d8bc128d2805534",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-f35ca299bec949dfb44e811c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-59c34c89b8a7a2676ccf82e8",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-516f81b37479cb85a29547f7",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c23ce2d6d0d66d7bddedd77e",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "59fce8a3c84375f823fb657f1ab9b0382609eca42431a30f6dfb3748fa8e675c",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-cc394f82-53e2-4cc4-937e-ff34a48fb6a2",
+     "inputSha256": "1758a8aeee03a91bfcb58f1747b9635590b09fcb39fdfed11e6e26399c3827d8",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "code": "COVERAGE",
+       "severity": "INFO",
+       "path": "/limitations/1",
+       "evidenceIds": [
+        "e3"
+       ],
+       "explanation": "The record keeps other changes to the statutes between 2016 and 2026 UNKNOWN. The archived agreement of 19 March 2026, art. 2 (passage p-2a148a430f08209c8e442607), says that the statutes were last amended and coordinated by the agreement of 30 June 2016, so the archive does settle that period. The royal decree of 3 December 2026 that made the 2026 agreement generally binding is not mentioned. The limitation is too cautious, not misleading.",
+       "proposedCorrection": "State that, according to art. 2 of the agreement of 19 March 2026, the statutes were last amended and coordinated by the agreement of 30 June 2016, and name the royal decree of 3 December 2026.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolution": "OPEN"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-a62d7939690b0942b74c087a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2999446db74927468ba49ef2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2fdfba92833b0ebbe21c9624",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ad41b42967da3c1081679444",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2a148a430f08209c8e442607",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-010722715ffeb91a5416b6c4",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-90e1cd85c384c02939c518f5",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-b6560837f44889b97e619711",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-0840674d6d8bc128d2805534",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-f35ca299bec949dfb44e811c",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-59c34c89b8a7a2676ccf82e8",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-516f81b37479cb85a29547f7",
+       "outcome": "CONTEXT_ONLY"
+      },
+      {
+       "passageId": "p-c23ce2d6d0d66d7bddedd77e",
+       "outcome": "CONTEXT_ONLY"
+      }
+     ],
+     "dependencyDigests": {},
+     "attestation": {
+      "propositionSha256": "1758a8aeee03a91bfcb58f1747b9635590b09fcb39fdfed11e6e26399c3827d8",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "CONFIRMED",
+      "applicabilityBasis": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "blind": true
+     }
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "result": "PASS",
+     "kind": "EVIDENCE",
+     "seconds": 13.8,
+     "detail": "run by the remote factory executor at dc98210efb634a5fc6d4200557f5c8ebbae7e566"
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "result": "PASS",
+     "kind": "GRAPH",
+     "seconds": 7.6,
+     "detail": "run by the remote factory executor at dc98210efb634a5fc6d4200557f5c8ebbae7e566"
+    }
+   ],
+   "notes": "Second independent review of 16 records, made without reading earlier reviews of them. Titles and the SPLIT state of some parent records were visible during a duplicate search; no verdict on any of the 16 was seen."
+  },
+  "assessments": [
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c",
+    "propositionDigest": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement agrees with the text as first published. Whether the wording stayed the same until 31 August 2012 could not be checked, so no unqualified value is given.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "p-630755c4783a8d3868fec2d9",
+       "p-085febe83d7b63c5528017cd",
+       "p-b74ad4a3ac742c2d167ca9b0",
+       "p-1970196a4b92568123f0d381",
+       "p-b4b412cdf72881d38420fedd",
+       "p-ba125c8a346a8813a4c243da"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Arts. 1 to 18 were repealed from 1 September 2012 by the royal decree of 3 August 2012.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Applicant for registration as a contractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "Contractor registration was repealed from 1 September 2012"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-2044075b-1498-41fa-9e49-218a829c8524",
+    "propositionDigest": "fd828cba3b41a4f93621d495dd09d3be1b9f548f85acdc646e3a9e56032a24bd",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-07a31f6a647d23be01194a45",
+       "p-2e81f493b150b2b7a3791242",
+       "p-ee3900eb7aca95b2eaf67fd9",
+       "p-db38d9a6a5ee242177fc6071",
+       "p-9d2b77695488d488f2cfb44a"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-07a31f6a647d23be01194a45",
+       "p-2e81f493b150b2b7a3791242",
+       "p-ee3900eb7aca95b2eaf67fd9",
+       "p-db38d9a6a5ee242177fc6071",
+       "p-9d2b77695488d488f2cfb44a"
+      ],
+      "missingSources": [
+       "Art. 30bis of the Act of 27 June 1969 and arts. 400 to 408 of the Income Tax Code 1992 in the wording of 2008: not archived in a dated version"
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement is supported by its cited passage.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "A report to the King lays down no rule, so it has no legal force to establish. The 2008 wording of the operative acts was not read.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "A report to the King from 2007 that explains a decree; it lays down no rule for a present case.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Principal or contractor who pays a contractor or subcontractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "The text is a report to the King from 2007"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "A report to the King from 2007 that explains a decree; it lays down no rule for a present case.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-2499fdf6-827d-479a-81c1-34b121d6b260",
+    "propositionDigest": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement agrees with the text as first published. Whether the wording stayed the same until 31 August 2012 could not be checked, so no unqualified value is given.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "p-630755c4783a8d3868fec2d9",
+       "p-085febe83d7b63c5528017cd",
+       "p-b74ad4a3ac742c2d167ca9b0",
+       "p-1970196a4b92568123f0d381",
+       "p-b4b412cdf72881d38420fedd",
+       "p-ba125c8a346a8813a4c243da"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Arts. 1 to 18 were repealed from 1 September 2012 by the royal decree of 3 August 2012.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Applicant for registration as a contractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "Contractor registration was repealed from 1 September 2012"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-2c91089f-1947-4be3-8667-51d588b2b992",
+    "propositionDigest": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement agrees with the text as first published. Whether the wording stayed the same until 31 August 2012 could not be checked, so no unqualified value is given.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1, f2).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "p-630755c4783a8d3868fec2d9",
+       "p-085febe83d7b63c5528017cd",
+       "p-b74ad4a3ac742c2d167ca9b0",
+       "p-1970196a4b92568123f0d381",
+       "p-b4b412cdf72881d38420fedd",
+       "p-ba125c8a346a8813a4c243da"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Arts. 1 to 18 were repealed from 1 September 2012 by the royal decree of 3 August 2012.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Applicant for registration as a contractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "Contractor registration was repealed from 1 September 2012"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "MISSING_DEPENDENCY"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-327f46a0-c219-40a8-8c84-c0351192c6f3",
+    "propositionDigest": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement agrees with the text as first published. Whether the wording stayed the same until 31 August 2012 could not be checked, so no unqualified value is given.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "p-630755c4783a8d3868fec2d9",
+       "p-085febe83d7b63c5528017cd",
+       "p-b74ad4a3ac742c2d167ca9b0",
+       "p-1970196a4b92568123f0d381",
+       "p-b4b412cdf72881d38420fedd",
+       "p-ba125c8a346a8813a4c243da"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Arts. 1 to 18 were repealed from 1 September 2012 by the royal decree of 3 August 2012.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Applicant for registration as a contractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "Contractor registration was repealed from 1 September 2012"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Two duties with different actors in one record (f2).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "NON_ATOMIC"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-6122ac2a-a4a8-4108-90bb-ef9676b894aa",
+    "propositionDigest": "cd9dc5d1e11db1a5b5da008c7ce52317399ca6334925f2ff9582f69689a8db5a",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e",
+       "p-8710bd1bcf1b30a33ebc6605",
+       "p-670bf5abe9466745a14923ef"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1, f2).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e",
+       "p-8710bd1bcf1b30a33ebc6605",
+       "p-670bf5abe9466745a14923ef"
+      ],
+      "missingSources": []
+     },
+     "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement is supported by its cited passage.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The agreement of 30 June 2016 runs for an indefinite period and was made generally binding; art. 2 of the agreement of 19 March 2026 confirms it as the last coordinated text.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-90e1cd85c384c02939c518f5"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Board of directors of Constructiv",
+       "jurisdiction": "BE",
+       "facts": [
+        "The board acts under the statutes as coordinated on 30 June 2016",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "MISSING_DEFINITION"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-61ad9763-27e3-46fd-a415-61baebb743cd",
+    "propositionDigest": "64949948200792ca950c014b53f12378a959146517ad639375d44746d1db2305",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-07a31f6a647d23be01194a45",
+       "p-2e81f493b150b2b7a3791242",
+       "p-0092b24d6492a5a0f04cfbbd",
+       "p-0efd8e5d3aecc5d521db4e14",
+       "p-ca666b97bb201a4a20e8cb9b",
+       "p-2bba2ae34f1f7d38f95a79c2",
+       "p-9d2b77695488d488f2cfb44a"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: none).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-07a31f6a647d23be01194a45",
+       "p-2e81f493b150b2b7a3791242",
+       "p-0092b24d6492a5a0f04cfbbd",
+       "p-0efd8e5d3aecc5d521db4e14",
+       "p-ca666b97bb201a4a20e8cb9b",
+       "p-2bba2ae34f1f7d38f95a79c2",
+       "p-9d2b77695488d488f2cfb44a"
+      ],
+      "missingSources": [
+       "Art. 30bis of the Act of 27 June 1969 and arts. 400 to 408 of the Income Tax Code 1992 in the wording of 2008: not archived in a dated version"
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The statements are correct, but part of one statement is not covered by a quotation in the record.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-07a31f6a647d23be01194a45",
+       "p-2e81f493b150b2b7a3791242",
+       "p-0092b24d6492a5a0f04cfbbd",
+       "p-0efd8e5d3aecc5d521db4e14",
+       "p-ca666b97bb201a4a20e8cb9b",
+       "p-2bba2ae34f1f7d38f95a79c2",
+       "p-9d2b77695488d488f2cfb44a"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "A report to the King lays down no rule, so it has no legal force to establish. The 2008 wording of the operative acts was not read.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "A report to the King from 2007 that explains a decree; it lays down no rule for a present case.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Principal or contractor who pays a contractor or subcontractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "The text is a report to the King from 2007"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "A report to the King from 2007 that explains a decree; it lays down no rule for a present case.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-7652fffd-a599-469c-b382-fc7e7e444d9c",
+    "propositionDigest": "11ed3aecb36bc7260b2ebb22ef57472f62730b3ee635924e1e323164b01d9e3f",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement is supported by its cited passage.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The agreement of 30 June 2016 runs for an indefinite period and was made generally binding; art. 2 of the agreement of 19 March 2026 confirms it as the last coordinated text.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "p-2a148a430f08209c8e442607",
+       "p-90e1cd85c384c02939c518f5"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Board of directors of Constructiv",
+       "jurisdiction": "BE",
+       "facts": [
+        "The board acts under the statutes as coordinated on 30 June 2016",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-792fda42-011d-4e36-a83b-c628c5f914b9",
+    "propositionDigest": "e4079212e6c4330f540e9177b5b78975027402395f3c99423eb3779ae68486b8",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "p-7b30e2c9e38e8227f628456f",
+       "p-c853d16bdc6bb72302deda07",
+       "p-71dd376c2bb5f7468353ed45",
+       "p-bc2be6fcbda8be688d4cb848",
+       "p-46ec6ae27090d7d094a5af1c",
+       "p-57812c220f75e7d72eb72edd"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1, f2).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "p-7b30e2c9e38e8227f628456f",
+       "p-c853d16bdc6bb72302deda07",
+       "p-71dd376c2bb5f7468353ed45",
+       "p-bc2be6fcbda8be688d4cb848",
+       "p-46ec6ae27090d7d094a5af1c",
+       "p-57812c220f75e7d72eb72edd"
+      ],
+      "missingSources": [
+       "Dimona instructions of the National Social Security Office (RSZ): not archived"
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The statements are correct, but part of one statement is not covered by a quotation in the record.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "p-7b30e2c9e38e8227f628456f",
+       "p-c853d16bdc6bb72302deda07",
+       "p-71dd376c2bb5f7468353ed45",
+       "p-bc2be6fcbda8be688d4cb848",
+       "p-46ec6ae27090d7d094a5af1c",
+       "p-57812c220f75e7d72eb72edd"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Shown as the current text in the archived consolidation of December 2026.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The article names the sectors it covers. Construction (PC 124) is not among them. How the National Social Security Office applies the article was not checked.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Employer in a sector named in the article",
+       "jurisdiction": "BE",
+       "facts": [
+        "The employer takes on an occasional worker",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "The article names the sectors it covers. Construction (PC 124) is not among them.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "MISSING_DEPENDENCY"
+     },
+     {
+      "findingId": "f3",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+    "propositionDigest": "c6f1a64b51d0004302d4e07990d487bc16f64404c6914a512cb88e2f3eb6474a",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Correct for a hotel-sector employer. For a temporary-work agency it leaves out art. 6, § 1, 6°, which asks for both times (f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "p-7b30e2c9e38e8227f628456f",
+       "p-c853d16bdc6bb72302deda07",
+       "p-71dd376c2bb5f7468353ed45",
+       "p-bc2be6fcbda8be688d4cb848",
+       "p-46ec6ae27090d7d094a5af1c",
+       "p-57812c220f75e7d72eb72edd"
+      ],
+      "missingSources": [
+       "Dimona instructions of the National Social Security Office (RSZ) on occasional workers with a user in the hotel sector: not archived. They are needed to see how art. 6, § 1, 6°, and the day block of art. 5bis, § 3, are applied together."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1, f2).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "p-7b30e2c9e38e8227f628456f",
+       "p-c853d16bdc6bb72302deda07",
+       "p-71dd376c2bb5f7468353ed45",
+       "p-bc2be6fcbda8be688d4cb848",
+       "p-46ec6ae27090d7d094a5af1c",
+       "p-57812c220f75e7d72eb72edd"
+      ],
+      "missingSources": [
+       "Dimona instructions of the National Social Security Office (RSZ) on occasional workers with a user in the hotel sector: not archived. They are needed to see how art. 6, § 1, 6°, and the day block of art. 5bis, § 3, are applied together."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [
+       "Dimona instructions of the National Social Security Office (RSZ) on occasional workers with a user in the hotel sector: not archived. They are needed to see how art. 6, § 1, 6°, and the day block of art. 5bis, § 3, are applied together."
+      ]
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Shown as the current text in the archived consolidation of December 2026.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The article names the sectors it covers. Construction (PC 124) is not among them. How the National Social Security Office applies the article was not checked.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Employer in a sector named in the article",
+       "jurisdiction": "BE",
+       "facts": [
+        "The employer takes on an occasional worker",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "For agencies the relation between art. 5bis, § 3, and art. 6, § 1, 6°, is not addressed (f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "p-c853d16bdc6bb72302deda07"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "The article names the sectors it covers. Construction (PC 124) is not among them.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "MISSING_DEPENDENCY"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-7cb6e1b5-b715-43a0-b41f-2317ea7e24ec",
+    "propositionDigest": "f7c9ed3540ec9ffe4885b5a5a632e5cd60fdf0e03cc5e07b792c5944283c5d5e",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "p-24292b5f03511cb97089a07d",
+       "p-eea5233f9de4db1f16f809d7",
+       "p-5b1513e4f73233c5d6edd3b1",
+       "p-b75207536f640360d1528231",
+       "p-3f04d32729cf3b375c9e2131"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "p-24292b5f03511cb97089a07d",
+       "p-eea5233f9de4db1f16f809d7",
+       "p-5b1513e4f73233c5d6edd3b1",
+       "p-b75207536f640360d1528231",
+       "p-3f04d32729cf3b375c9e2131"
+      ],
+      "missingSources": []
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The statements are correct, but part of one statement is not covered by a quotation in the record.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "p-24292b5f03511cb97089a07d",
+       "p-eea5233f9de4db1f16f809d7",
+       "p-5b1513e4f73233c5d6edd3b1",
+       "p-b75207536f640360d1528231",
+       "p-3f04d32729cf3b375c9e2131"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived Codex copy of 13 December 2026 shows the same article version, in force from 1 October 2019.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "p-eea5233f9de4db1f16f809d7"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Applies in the Flemish Region to the operator of a landfill that receives building material with bound asbestos.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Operator of a landfill",
+       "jurisdiction": "BE-VLG",
+       "facts": [
+        "The landfill receives building material with bound asbestos",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "INDIRECT",
+      "rationale": "Construction work produces building material with bound asbestos, but the rule addresses the landfill operator, not the contractor.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-8cff0119-5622-4d09-a410-c9bcf904ebf4",
+    "propositionDigest": "72412ed14e9aab1f4644a5c579562f7f4edb619f43c482c7d01a985552d6da93",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement is supported by its cited passage.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The agreement of 30 June 2016 runs for an indefinite period and was made generally binding; art. 2 of the agreement of 19 March 2026 confirms it as the last coordinated text.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-90e1cd85c384c02939c518f5"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Board of directors of Constructiv",
+       "jurisdiction": "BE",
+       "facts": [
+        "The board acts under the statutes as coordinated on 30 June 2016",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-a8b9c286-03a5-4977-850d-16c48b4952c5",
+    "propositionDigest": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement agrees with the text as first published. Whether the wording stayed the same until 31 August 2012 could not be checked, so no unqualified value is given.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "p-630755c4783a8d3868fec2d9",
+       "p-085febe83d7b63c5528017cd",
+       "p-b74ad4a3ac742c2d167ca9b0",
+       "p-1970196a4b92568123f0d381",
+       "p-b4b412cdf72881d38420fedd",
+       "p-ba125c8a346a8813a4c243da"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Arts. 1 to 18 were repealed from 1 September 2012 by the royal decree of 3 August 2012.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Applicant for registration as a contractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "Contractor registration was repealed from 1 September 2012"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-b04b649a-3e7c-4406-9146-eb99191ca6db",
+    "propositionDigest": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf",
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "Every statement agrees with the text as first published. Whether the wording stayed the same until 31 August 2012 could not be checked, so no unqualified value is given.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "p-630755c4783a8d3868fec2d9",
+       "p-085febe83d7b63c5528017cd",
+       "p-b74ad4a3ac742c2d167ca9b0",
+       "p-1970196a4b92568123f0d381",
+       "p-b4b412cdf72881d38420fedd",
+       "p-ba125c8a346a8813a4c243da"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cited quotations support the statements, but a needed source is not archived.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "missingSources": [
+       "Dated versions of the royal decree of 27 December 2007 between 1 January 2008 and 31 August 2012: not archived, so changes to art. 5 in that period could not be checked."
+      ]
+     },
+     "legalForce": {
+      "value": "REPEALED",
+      "rationale": "Arts. 1 to 18 were repealed from 1 September 2012 by the royal decree of 3 August 2012.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Applicant for registration as a contractor",
+       "jurisdiction": "BE",
+       "facts": [
+        "The case is dated 29 December 2026",
+        "Contractor registration was repealed from 1 September 2012"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Repealed from 1 September 2012 (royal decree of 3 August 2012, arts. 1 and 2, 2°), so it applies to no present case; checked as history of contractor registration.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     },
+     {
+      "findingId": "f2",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-bdb7ad54-7818-4532-ab1c-34e6171641c1",
+    "propositionDigest": "59fce8a3c84375f823fb657f1ab9b0382609eca42431a30f6dfb3748fa8e675c",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement is supported by its cited passage.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The agreement of 30 June 2016 runs for an indefinite period and was made generally binding; art. 2 of the agreement of 19 March 2026 confirms it as the last coordinated text.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-90e1cd85c384c02939c518f5"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Board of directors of Constructiv",
+       "jurisdiction": "BE",
+       "facts": [
+        "The board acts under the statutes as coordinated on 30 June 2016",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   },
+   {
+    "schemaVersion": "1.0.0",
+    "propositionId": "lk-cc394f82-53e2-4cc4-937e-ff34a48fb6a2",
+    "propositionDigest": "1758a8aeee03a91bfcb58f1747b9635590b09fcb39fdfed11e6e26399c3827d8",
+    "digestVersion": "2",
+    "dependencyDigests": {},
+    "sourceDigests": {
+     "constructiv-statutes-cao-2016": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+     "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23",
+     "constructiv-statutes-cao-2026": "bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801",
+     "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719",
+     "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+     "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+     "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+     "recovery-code-art-54": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+     "recovery-code-art-55": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+     "royal-decree-2007-12-27-gazette": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+     "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+     "social-security-act-1969": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+     "withholding-registration-royal-decree-2012-08-03": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    },
+    "policyVersion": "2.1.0",
+    "asOf": "2026-12-29",
+    "reviewerSession": "claude-20261229-sr1966b",
+    "resultReference": "docs/legal-knowledge/review/results/lp-ea44396abf8bbfd1af1b3824-INITIAL_REVIEW-claude-20261229-sr1966b.json",
+    "resultSha256": "b767c4afe417a79df5b8650fe3c6afd2bc8ca625a487ebd3c17a49c1099ca07f",
+    "provenance": "INDEPENDENT_SEMANTIC",
+    "lifecycleStage": "CLASSIFICATION",
+    "dimensions": {
+     "correctness": {
+      "value": "CORRECT",
+      "rationale": "Every statement agrees with the cited passages and the related provisions that were read. The findings add context and do not contradict a statement.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Related context is missing from the record or from the archive (findings: f1).",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-010722715ffeb91a5416b6c4",
+       "p-90e1cd85c384c02939c518f5",
+       "p-b6560837f44889b97e619711",
+       "p-0840674d6d8bc128d2805534",
+       "p-f35ca299bec949dfb44e811c",
+       "p-59c34c89b8a7a2676ccf82e8",
+       "p-516f81b37479cb85a29547f7",
+       "p-c23ce2d6d0d66d7bddedd77e"
+      ],
+      "missingSources": []
+     },
+     "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each statement is supported by its cited passage.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     },
+     "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The agreement of 30 June 2016 runs for an indefinite period and was made generally binding; art. 2 of the agreement of 19 March 2026 confirms it as the last coordinated text.",
+      "reviewedScope": "Legal force on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "p-2a148a430f08209c8e442607",
+       "p-90e1cd85c384c02939c518f5"
+      ],
+      "missingSources": []
+     },
+     "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "The scenario below on 29 December 2026.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": [],
+      "scenario": {
+       "actor": "Board of directors of Constructiv",
+       "jurisdiction": "BE",
+       "facts": [
+        "The board acts under the statutes as coordinated on 30 June 2016",
+        "The case is dated 29 December 2026"
+       ]
+      }
+     },
+     "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One rule or statement with its own conditions.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search for records that cite the same passages found only the split parent and records on other rules.",
+      "reviewedScope": "Records in the corpus at dc98210ef that cite the same passages.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     },
+     "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, act, conditions and exceptions fit together without a gap or contradiction in the text that was read.",
+      "reviewedScope": "The full record against every cited passage and the related provisions listed in the review item.",
+      "evidenceRefs": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "missingSources": []
+     }
+    },
+    "productRelevance": {
+     "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Internal governance of the sector fund Constructiv; it applies to its board and places no duty on a construction company.",
+      "reviewedScope": "Relevance for a Belgian construction company.",
+      "evidenceRefs": [
+       "e1"
+      ],
+      "missingSources": []
+     }
+    },
+    "findingSubcodes": [
+     {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+     }
+    ]
+   }
+  ]
+ },
+ "baseCommit": "3d26d039b6ca7163ca7332b8a94b15fce4c46c06",
+ "createdAt": "2026-12-29T22:58:42Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
