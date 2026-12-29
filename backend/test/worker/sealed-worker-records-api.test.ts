@@ -167,9 +167,28 @@ const ninePoints = (over: Fields = {}): Fields => ({
   rented: ['6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f99'],
   ...over,
 });
+const stay = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  from: '2026-11-02',
+  to: '2026-11-06',
+  days: 5,
+  lodging: 'provided',
+  meals: 'paid',
+  ...over,
+});
 /** Read lists that leave an event, because of what they say about somebody. */
 const AUDITED: readonly string[] = ['worker-request', 'nine-points', 'fitness-decision'];
 const REGISTERS = [
+  {
+    path: 'away-stays',
+    choice: 'awayStays',
+    type: 'away-stay',
+    section: 'awayStays',
+    make: stay,
+    change: { days: 4 },
+    secret: '2026-11-0',
+  },
   {
     path: 'nine-points',
     choice: 'ninePointsAnswers',
@@ -290,7 +309,7 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
     expect(row?.['sealed']).toMatch(/^v1\.[\w-]{16}\.[\w-]+$/);
     expect(JSON.stringify({ ...row, created_at: '', updated_at: '' })).not.toContain(secret);
     expect(row?.['kept_from']).toBe(
-      type === 'worker-request' || type === 'weather-notice-number' ? '2026-12-31' : null,
+      ['worker-request', 'weather-notice-number', 'away-stay'].includes(type) ? '2026-12-31' : null,
     );
     expect(await events(type)).toEqual([`${type}.add{}`]);
     await send('GET', path);
@@ -399,6 +418,36 @@ describe('what a record may be about', () => {
       'already-there',
     ]);
     expect((await send('POST', path, noticeNumber({ workerId: KIM }))).status).toBe(201);
+  });
+
+  it('counts no day of a worker away from home twice, and only days that passed (BC35)', async () => {
+    await choose({ awayStays: true });
+    const refused = async (over: Fields) => reasonOf(await send('POST', 'away-stays', stay(over)));
+    expect((await send('POST', 'away-stays', stay())).status).toBe(201);
+    expect(await refused({ from: '2026-11-06', to: '2026-11-10' })).toEqual([
+      409,
+      undefined,
+      'already-there',
+    ]);
+    const next = stay({ from: '2026-11-09', to: '2026-11-10', days: 2 });
+    expect((await send('POST', 'away-stays', next)).status).toBe(201);
+    const moved = { ...next, from: '2026-11-05', version: 1 };
+    expect(await reasonOf(await send('PUT', `away-stays/${String(next['id'])}`, moved))).toEqual([
+      409,
+      undefined,
+      'already-there',
+    ]);
+    expect((await send('POST', 'away-stays', stay({ workerId: KIM }))).status).toBe(201);
+    expect(await refused({ to: '2026-11-01' })).toEqual([422, 'to', 'before-start']);
+    expect(await refused({ to: '2026-12-01' })).toEqual([422, 'to', 'same-month']);
+    expect(await refused({ days: 6 })).toEqual([422, 'days', 'days']);
+    expect(await refused({ meals: undefined })).toEqual([422, 'meals', 'required']);
+    const tomorrow = addDays(today, 1);
+    expect(await refused({ from: tomorrow, to: tomorrow, days: 1 })).toEqual([
+      422,
+      'to',
+      'not-after-today',
+    ]);
   });
 
   it('takes the nine points only for somebody at another company, no agency (BC85)', async () => {

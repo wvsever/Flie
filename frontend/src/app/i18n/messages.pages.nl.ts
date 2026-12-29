@@ -10066,6 +10066,38 @@ export const pagesNl: PageMessages = {
   'planPartTime.late':
     '{name}, {date}: de laatste dag voor de kennisgeving was {last}. De werknemer mag deze wijziging weigeren.',
   'planPartTime.note': 'U kunt nog altijd publiceren. Termijnen en afwijkingen:',
+  'awayStays.title': 'Werk ver van huis',
+  'awayStays.intro':
+    'Leg vast wanneer een arbeider niet elke dag naar huis kon, en of je kost en huisvesting gaf of het bedrag ervoor betaalt. De maand is te downloaden als bestand voor het loonkantoor.',
+  'awayStays.add': 'Dagen toevoegen',
+  'awayStays.change': 'Deze dagen wijzigen',
+  'awayStays.from': 'Eerste dag',
+  'awayStays.to': 'Laatste dag',
+  'awayStays.toHint':
+    'In dezelfde maand als de eerste dag. Voeg voor de volgende maand een tweede lijn toe.',
+  'awayStays.days': 'Werkdagen',
+  'awayStays.daysHint': 'Het bedrag geldt per werkdag. Tel dagen zonder werk dus niet mee.',
+  'awayStays.lodging': 'Huisvesting',
+  'awayStays.meals': 'Kost',
+  'awayStays.choose': 'Kies',
+  'awayStays.form.provided': 'Wij zorgden ervoor',
+  'awayStays.form.paid': 'Wij betalen het bedrag per werkdag',
+  'awayStays.list': 'Dagen per maand',
+  'awayStays.period': '{from} tot en met {to}, werkdagen: {days}',
+  'awayStays.lodging.provided': 'Huisvesting: gegeven door het bedrijf',
+  'awayStays.lodging.paid': 'Huisvesting: bedrag per werkdag',
+  'awayStays.meals.provided': 'Kost: gegeven door het bedrijf',
+  'awayStays.meals.paid': 'Kost: bedrag per werkdag',
+  'awayStays.worked': 'Dagen met goedgekeurde tijd: {approved}. Wacht op goedkeuring: {waiting}.',
+  'awayStays.otherEmployer':
+    'Op minstens één van deze dagen stond deze werknemer niet als je eigen werknemer genoteerd. Kijk na wie betaalt.',
+  'awayStays.empty': 'Niets vastgelegd voor deze maand.',
+  'awayStays.download': 'Maand downloaden (CSV)',
+  'awayStays.know': 'Wat de sector zegt',
+  'awayStays.decide':
+    'Flie beslist niet of een werf te ver is om elke dag naar huis te gaan, en berekent geen bedrag. Gaf je maar een van de twee, kies dan voor het andere het bedrag.',
+  'awayStays.source':
+    'Cao van paritair comité 124 over de arbeidsvoorwaarden, hoofdstuk over kost en huisvesting. Gelezen door AI; geen jurist keek dit na.',
   'mealDays.title': 'Dagen voor maaltijdcheques',
   'mealDays.intro':
     'Hoeveel dagen elke werknemer in een kwartaal echt werkte, uit de goedgekeurde weken: één cheque per dag.',
@@ -11571,6 +11603,10 @@ export const pagesNl: PageMessages = {
   'officeRecords.error.required':
     'Er ontbreekt een datum of een naam. Vul eerst de vorige stap in.',
   'officeRecords.error.past-period': 'Deze dag is ouder dan je bedrijf deze lijst bewaart.',
+  'officeRecords.error.same-month':
+    'De laatste dag valt in een andere maand. Voeg één lijn per maand toe.',
+  'officeRecords.error.days':
+    'Vul de werkdagen in: minstens 1, en niet meer dan er dagen zijn van de eerste tot en met de laatste.',
   'officeRecords.error.self': 'Iemand kan niet de eigen begeleider zijn.',
   'officeRecords.error.too-late': 'Die achttiende verjaardag ligt te ver weg. Kijk het jaar na.',
   'sickList.title': 'Ziektebriefjes en terugbetaling per werknemer',
@@ -12183,6 +12219,15 @@ export const pagesNl: PageMessages = {
   'choices.ninePointsAnswers.law':
     'Geen tekst die Flie las, verplicht je om dit blad te bewaren of zegt hoelang. Een inspecteur mag opvragen wat je bewaart, en het kan tegen je gebruikt worden. Vraag je adviseur voor je dit aanzet.',
   'choices.ninePointsAnswers.link': 'Open de werknemers',
+  'choices.awayStays.title': 'Werk ver van huis',
+  'choices.awayStays.question':
+    'Wil je vastleggen wanneer een arbeider niet elke dag naar huis kan?',
+  'choices.awayStays.on': 'Ja, versleuteld',
+  'choices.awayStays.what':
+    'De eerste en laatste dag, het aantal werkdagen, en of je kost en huisvesting gaf of het bedrag betaalt. Geen adres en geen bedrag. Alleen beheerders zien het, en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijnen en verwijdert niets.',
+  'choices.awayStays.law':
+    'De bouw-cao (paritair comité 124) vraagt kost en huisvesting, of een bedrag per werkdag, als een werf te ver is om elke dag naar huis te gaan. Flie vond geen regel die je verplicht deze lijst bij te houden.',
+  'choices.awayStays.link': 'Open werk ver van huis',
   'choices.fitnessDecisions.title': 'Besluit na een gezondheidsbeoordeling',
   'choices.fitnessDecisions.question':
     'Wil je bijhouden of je eigen werknemer volgens de arbeidsarts geschikt is voor het werk?',

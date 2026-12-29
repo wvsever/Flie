@@ -64,6 +64,7 @@ import {
   D1EngagementPapers,
   dimonaStore,
   flexiJobStore,
+  awayStayStore,
   ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
@@ -2819,6 +2820,7 @@ const PEOPLE_PAPER_HANDLERS = {
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
   ),
+  ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
   ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
   ...sealedRegister(
     'fitnessDecisions',

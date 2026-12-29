@@ -36,6 +36,8 @@ const REASONS = [
   'unknown',
   'hours',
   'before-request',
+  'same-month',
+  'days',
   'personal-data-key-missing',
   'personal-data-unreadable',
   'phone',
@@ -187,7 +189,11 @@ export abstract class RegisterPage<F extends object> {
   template: `
     <header class="page-header">
       <p class="small">
-        <a routerLink="/plan">← {{ i18n.t('economic.back') }}</a>
+        @if (payroll()) {
+          <a routerLink="/payroll">← {{ i18n.t('wageCategories.back') }}</a>
+        } @else {
+          <a routerLink="/plan">← {{ i18n.t('economic.back') }}</a>
+        }
       </p>
       <h1>{{ heading() }}</h1>
       <p class="muted">{{ intro() }}</p>
@@ -217,6 +223,8 @@ export class RegisterHead {
   readonly intro = input.required<string>();
   readonly notice = input.required<RegisterNotice | null>();
   readonly enabled = input.required<boolean | null>();
+  /** For a register that belongs to the payroll export: the way back goes there. */
+  readonly payroll = input(false);
 }
 
 /** Change and remove for one record; removing asks once more in the same place. */

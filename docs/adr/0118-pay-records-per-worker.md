@@ -21,7 +21,7 @@ The payroll office needs more facts than hours, wage category and travel ([ADR 0
 
 The office decides whether work fits a description; the articles depend on facts Flie does not hold. The sector's tool lists date from 1963 and are not saved, so the page says that Flie does not hold them.
 
-Not built: comparing these hours with approved time, meal vouchers, work clothes, and board and lodging per worker, these lines in the payroll file (built on 27 December 2026 as a column, see [ADR 0023](0023-payroll-mappings.md#amendment-recorded-supplements-and-travel-27-december-2026)), and a foreman recording them on site (built on 29 December 2026, see the last amendment). The Dutch and French texts need a native speaker's review.
+Not built: comparing these hours with approved time, meal vouchers, work clothes, and board and lodging per worker (built on 29 December 2026, see [ADR 0214](0214-work-away-from-home.md)), these lines in the payroll file (built on 27 December 2026 as a column, see [ADR 0023](0023-payroll-mappings.md#amendment-recorded-supplements-and-travel-27-december-2026)), and a foreman recording them on site (built on 29 December 2026, see the last amendment). The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
