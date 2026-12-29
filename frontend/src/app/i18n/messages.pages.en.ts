@@ -13191,6 +13191,12 @@ export const pagesEn = {
   'documents.access.supervisors': 'The site’s supervisors',
   'documents.access.crew': 'The site’s supervisors and crew',
   'documents.accessSaved': 'Saved. Someone on the site sees it from their next visit to the page.',
+  'documents.tellCrew': 'Tell the crew of {site}',
+  'documents.tellCrewOf': 'Tell the crew of {site} about {name}',
+  'documents.crewNew':
+    'There is a document for this site: “{name}”. Open it in Flie under “Documents for this site”.',
+  'documents.crewNewVersion':
+    'There is a new version of “{older}” (added {day}): “{name}”. Do not work from the older one. Open the new one in Flie under “Documents for this site”.',
   'siteDocuments.title': 'Documents for this site',
   'siteDocuments.hint':
     'From the office. If you downloaded one earlier, open it here again: only the newest version is listed. You need a signal to open one.',

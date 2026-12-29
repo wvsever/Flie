@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Router, provideRouter } from '@angular/router';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
@@ -49,6 +50,7 @@ describe('documents opened to a site', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         { provide: DEVICE_STORE, useValue: Promise.resolve(new BlobStore(true)) },
       ],
     });
@@ -192,6 +194,47 @@ describe('documents opened to a site', () => {
       await settle(fixture);
       expect(textOf(fixture).trim()).toBe('');
     }
+  });
+
+  it('starts a message to the crew of each active site, only for the newest they can open', async () => {
+    const go = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const older = { ...drawing, id: 'd0', title: 'Floor A', part: null, replaced: true };
+    const documents = [
+      { ...older, siteAccess: 'crew' },
+      { ...drawing, part: null, siteAccess: 'crew', replacesId: 'd0' },
+      { ...drawing, id: 'd2', title: 'Prices', part: null, siteAccess: 'supervisors' },
+      { ...drawing, id: 'd3', title: 'Sheet', part: null, siteAccess: 'crew' },
+    ];
+    const fixture = TestBed.createComponent(ProjectDocumentList);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.componentRef.setInput('stored', { documents, ready: true });
+    fixture.componentRef.setInput('sites', [
+      { id: 's1', label: 'Harbour', state: 'active' },
+      { id: 's2', label: 'Old yard', state: 'archived' },
+    ]);
+    await settle(fixture);
+    const links = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>(
+        'a[href="/sites/s1"], a[href="/sites/s2"]',
+      ),
+    ];
+    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+      'Tell the crew of Harbour about Drawing floor 1',
+      'Tell the crew of Harbour about Sheet',
+    ]);
+    for (const link of links) link.click();
+    expect(go.mock.calls.map(([, extras]) => extras?.state?.['crewMessage'] as unknown)).toEqual([
+      {
+        kind: 'instruction',
+        tomorrow: false,
+        body: 'There is a new version of “Floor A” (added 20 Dec 2026): “Drawing floor 1”. Do not work from the older one. Open the new one in Flie under “Documents for this site”.',
+      },
+      {
+        kind: 'instruction',
+        tomorrow: false,
+        body: 'There is a document for this site: “Sheet”. Open it in Flie under “Documents for this site”.',
+      },
+    ]);
   });
 
   it('is chosen by the office, per document', async () => {

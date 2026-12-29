@@ -7,10 +7,13 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
+import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { preparedDocument } from '../shared/file-upload';
+import type { CrewMessageDraft } from '../shared/crew-message-draft';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
@@ -31,8 +34,21 @@ import {
  */
 @Component({
   selector: 'flie-project-documents',
-  imports: [FormField, RunMessage],
+  imports: [FormField, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* The list of choices may not push the row under the Remove button on a phone. */
+    [data-document] .row-main {
+      flex-basis: 18rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    [data-document] .row-actions {
+      margin-top: 0.5rem;
+    }
+    select {
+      max-width: 100%;
+    }
+  `,
   template: `
     <ul class="rows">
       @for (one of shown(); track one.id) {
@@ -63,6 +79,21 @@ import {
                   }
                 </select>
               </label>
+            }
+            @if (parts() === null && one.replaced !== true && one.siteAccess === 'crew') {
+              <div class="row-actions">
+                @for (site of activeSites(); track site.id) {
+                  <a
+                    class="btn btn-secondary"
+                    [routerLink]="['/sites', site.id]"
+                    [state]="{ crewMessage: crewMessage(one) }"
+                    [attr.aria-label]="
+                      i18n.t('documents.tellCrewOf', { name: one.title, site: site.label })
+                    "
+                    >{{ i18n.t('documents.tellCrew', { site: site.label }) }}</a
+                  >
+                }
+              </div>
             }
           </div>
           <button
@@ -150,6 +181,8 @@ export class ProjectDocumentList {
   readonly stored = input.required<ProjectDocuments>();
   /** Only product documents, for these parts of the energy evidence; null shows every document. */
   readonly parts = input<readonly EnergyPart[] | null>(null);
+  /** The project's sites, whose crews can be told about a document they may open. */
+  readonly sites = input<readonly Worksite[]>([]);
   readonly changed = output();
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
@@ -172,6 +205,9 @@ export class ProjectDocumentList {
 
   protected readonly shown = computed(() =>
     this.stored().documents.filter(({ kind }) => this.parts() === null || kind === 'product'),
+  );
+  protected readonly activeSites = computed(() =>
+    this.sites().filter(({ state }) => state === 'active'),
   );
   protected readonly kindOptions = computed((): FieldOption[] =>
     DOCUMENT_KINDS.map((kind) => ({ value: kind, label: this.i18n.t(`documents.kind.${kind}`) })),
@@ -215,6 +251,23 @@ export class ProjectDocumentList {
         }),
       'documents.accessSaved',
     );
+  }
+
+  /** The start of a message to a site's crew; the sender reads, changes and sends it there. */
+  protected crewMessage(one: ProjectDocument): CrewMessageDraft {
+    const older = this.stored().documents.find(({ id }) => id === one.replacesId);
+    return {
+      kind: 'instruction',
+      tomorrow: false,
+      body:
+        older === undefined
+          ? this.i18n.t('documents.crewNew', { name: one.title })
+          : this.i18n.t('documents.crewNewVersion', {
+              name: one.title,
+              older: older.title,
+              day: this.added(older),
+            }),
+    };
   }
 
   protected details(one: ProjectDocument): string {

@@ -159,6 +159,7 @@ const AT_ONCE = 6;
               <flie-project-documents
                 [projectId]="id()"
                 [stored]="documents()"
+                [sites]="sites()"
                 (changed)="readDocuments()"
               />
             }
@@ -188,6 +189,7 @@ export class ProjectHandover implements OnInit {
   protected readonly lines = signal<readonly DossierLine[] | null>(null);
   /** Whether the company keeps energy evidence; the dossier leaves it out otherwise. */
   protected readonly energy = signal(false);
+  protected readonly sites = signal<readonly Worksite[]>([]);
   protected readonly documents = signal<ProjectDocuments>({ documents: [], ready: false });
   protected readonly cut = signal(false);
   protected readonly bundled = BUNDLED;
@@ -321,8 +323,9 @@ export class ProjectHandover implements OnInit {
         this.api.get<ProjectDocuments>(`${project}/documents`),
       ]);
       this.label.set(projects.projects.find((one) => one.id === this.id())?.label ?? '');
+      this.sites.set(sitesOf(sites.worksites, this.id()));
       const lists = await Promise.all(
-        sitesOf(sites.worksites, this.id()).map((site) =>
+        this.sites().map((site) =>
           this.api.get<{ workOrders: WorkOrder[] }>(`/worksites/${site.id}/work-orders`),
         ),
       );

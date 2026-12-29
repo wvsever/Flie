@@ -104,6 +104,16 @@ describe('SiteCrewMessages', () => {
     history.replaceState(null, '');
   });
 
+  it('starts as an instruction when the other page says so', async () => {
+    const crewMessage = { body: 'New drawing', tomorrow: false, kind: 'instruction' };
+    history.replaceState({ crewMessage }, '');
+    await render([]);
+    expect(must(root.querySelector<HTMLSelectElement>('#crew-message-kind')).value).toBe(
+      'instruction',
+    );
+    history.replaceState(null, '');
+  });
+
   it('lists who confirmed, in which language, and who has no login', async () => {
     await render([SENT]);
     expect(root.textContent).toContain('1 of 2 confirmed');
