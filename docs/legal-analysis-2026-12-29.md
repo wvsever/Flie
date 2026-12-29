@@ -2,13 +2,13 @@
 
 [Back to the documentation index](README.md) · [Delivery plan](belgian-construction-plan.md) · [Second reading, 24 December 2026](legal-analysis-2026-12-24.md)
 
-The project owner asked on 29 December 2026 to analyse more propositions for more BC tickets. This page records what was read, the fifteen tickets proposed (BC94 to BC108), four points in what is already built, and what was left out. It is an AI reading, not legal advice; nothing in it is validated by a specialist.
+The project owner asked on 29 December 2026 to analyse more propositions for more BC tickets. This page records what was read, the tickets proposed (BC94 to BC108, and BC109 to BC126 the same evening), four points in what is already built, and what was left out. It is an AI reading, not legal advice; nothing in it is validated by a specialist.
 
 ## What was read
 
 - **Focus:** the earlier readings went mostly by titles. This time nine agents, each with one theme, read who must do what and by when for 6,650 propositions, 966 of them new since the second reading. Rejected ones, those already cited in this documentation, most duties of authorities, and older definitions and references were left out.
 - **How deep:** long lines were cut at about 260 characters. The articles behind each proposed ticket were opened in the saved texts; most other texts were not.
-- **Check:** every quotation on the pages of BC94 to BC108 was compared by script with the saved text of the passage it names. No rejected proposition is used. Most supporting propositions are not reviewed; several rules have none, and most pages say so.
+- **Check:** every quotation on the pages of BC94 to BC126 was compared by script with the saved text of the passage it names. No rejected proposition is used. Most supporting propositions are not reviewed; several rules have none, and most pages say so.
 - **Not checked:** changes to the law after the saved copies, court judgments, and how often companies meet each case.
 
 ## Proposed tickets
@@ -35,6 +35,33 @@ All of them advise and never block, file or pay, and none changes a worker's scr
 
 **Personal data.** The owner's conditions of 24 December 2026 apply: encrypted, and deletable by an administrator ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). New personal data is a company setting that is off by default: a training day (BC94), who is competent for what (BC102), a contact's name and number (BC103) and which customers were told (BC106). BC99 stores nothing.
 
+## Eighteen more, the same evening
+
+The owner said that evening that there may be as many BC tickets as needed. BC109 to BC126 are ideas of the three readings that had been folded into older tickets, or left waiting, and that can stand on their own. For each, the articles that are quoted were opened. They are worth less on average than BC94 to BC108: most are P3, for a smaller group or a rarer moment.
+
+| Ticket | Priority | Title | Why, and the main reservation |
+|---|---|---|---|
+| [BC109](belgian-construction/bc109.md) | P2 | The yearly closure: who has too few holiday days, and what to do by when | Yearly for every company that closes. The core steps are guidance of the unemployment office. |
+| [BC110](belgian-construction/bc110.md) | P3 | The yearly notice to all workers: the company doctor, and who to call | Small, but for every employer. |
+| [BC111](belgian-construction/bc111.md) | P3 | Asbestos roof off a shed and solar panels on it: dates and papers for the premium | Few jobs, large amounts. Only roofers and solar installers in Flanders. |
+| [BC112](belgian-construction/bc112.md) | P3 | Site power: asked, checked, connected late, ended | Only for contractors with their own site board. Little is known outside Flanders. |
+| [BC113](belgian-construction/bc113.md) | P3 | The crew cannot work and it is not the weather: pay for that day and what to report | Rare. Which events on a site count is not settled. |
+| [BC114](belgian-construction/bc114.md) | P3 | Finished works as references: the list and the certificate, asked in time | For companies that seek recognition or tenders. Which proof is accepted is open. |
+| [BC115](belgian-construction/bc115.md) | P3 | Your company grows: what may change at 20 and 50 people | Once in several years. The list is incomplete. |
+| [BC116](belgian-construction/bc116.md) | P2 | Goods arrive damaged: the letter to the carrier before the claim is lost | A short period, and the claim is lost after it. Only against a carrier. |
+| [BC117](belgian-construction/bc117.md) | P2 | Public works: the authority does not start, stops the work or pays late | Three rights on public contracts that Flie does not count today. |
+| [BC118](belgian-construction/bc118.md) | P3 | Public works: a new levy or a price shock, and whether it can be claimed | Two clear tests; the judgement about what was foreseeable stays with people. |
+| [BC119](belgian-construction/bc119.md) | P3 | Lorries with a tachograph: downloads, inspection and driver cards | Only for companies with heavy lorries. Flie would hold no driving data. |
+| [BC120](belgian-construction/bc120.md) | P2 | Your own depot and office: the fire file, the extinguishers and the yearly exercise | Every company with its own depot. Flie does nothing with it today. |
+| [BC121](belgian-construction/bc121.md) | P2 | Temporary contracts: signed before the start, and when a chain gets too long | Every company that hires for a limited time. The sector agreement is from 2007. |
+| [BC122](belgian-construction/bc122.md) | P3 | Your own tools and machines in another EU country: the list for VAT | Only for work across the border. The accountant decides. |
+| [BC123](belgian-construction/bc123.md) | P3 | Parking places kept free for a container, crane or lift: signs up in time | Read for Ghent only. |
+| [BC124](belgian-construction/bc124.md) | P2 | You do not agree with a supplier's invoice: say so in time | Every company. The law names no number of days. |
+| [BC125](belgian-construction/bc125.md) | P3 | A statement of hours with each pay slip, when working weeks are not equal | Payroll may do it already. Whether the construction regime falls under it is open. |
+| [BC126](belgian-construction/bc126.md) | P3 | Long service: extra leave days and the bonus after 25 and 35 years | Easy to miss after many years. The bonus amounts date from 2009. |
+
+New personal data, each a company setting that is off by default: contacts of advisers (BC110), days of a driver card (BC119), the kind and days of a contract (BC121), number plates on a photo (BC123) and a confirmed start day (BC126).
+
 ## Points in what is already built
 
 Found while comparing the texts with the app. They are not repaired by this page.
@@ -60,23 +87,13 @@ Found while comparing the texts with the app. They are not repaired by this page
 
 These are not new tickets. Their articles must be opened again before building.
 
-- **[BC13](belgian-construction/bc13.md):** Goods damaged in transport: a written reservation to the carrier by the second day after receipt, seven days for hidden damage (Economic Law Code, art. X.47). [lk-fbf291b9](legal-knowledge/propositions/lk-fbf291b9-9e19-4d46-b6c9-bba040904668.json) (not reviewed)
-- **[BC16](belgian-construction/bc16.md):** Own site power: day asked, day promised, check before use and every year, and in Flanders the thirty days to claim for a late connection (Energy Decision, art. 3.1.43).
-- **[BC17](belgian-construction/bc17.md):** Flanders, asbestos roof off a shed together with solar panels: €12 per m², with its dates and what the invoice must state (Energy Decision, art. 6.4.1/5/2, § 3). [lk-11769f61](legal-knowledge/propositions/lk-11769f61-fe07-4775-bbb1-9f240afa38a9.json) (not reviewed)
-- **[BC25](belgian-construction/bc25.md):** The authority pays late: slow down or stop with fifteen days' notice (royal decree of 14 January 2013, art. 70). [lk-854df95f](legal-knowledge/propositions/lk-854df95f-61da-4218-9f13-0d588d100e15.json) (not reviewed)
 - **[BC27](belgian-construction/bc27.md):** Urgent repair near a transport pipeline: phone first, confirm in writing within 24 hours (royal decree of 21 September 1988, art. 5/1). [lk-cbb03225](legal-knowledge/propositions/lk-cbb03225-601b-494d-9d84-41969acb02c5.json) (not reviewed)
-- **[BC28](belgian-construction/bc28.md):** List of own tools and machines taken to another EU country, for VAT. [lk-9e60ca81](legal-knowledge/propositions/lk-9e60ca81-e92b-4a3b-83ae-b0180006a77d.json) (not reviewed)
-- **[BC31](belgian-construction/bc31.md):** Finished works as references: list and certificate asked at the final acceptance. [lk-d34bac4b](legal-knowledge/propositions/lk-d34bac4b-b743-4711-85e7-5a7f6b3d92f7.json) (not reviewed)
-- **[BC42](belgian-construction/bc42.md):** Rest days still owed come before temporary unemployment, as the weather notice already says (Employment Contracts Act, art. 51bis). Also a day lost through a breakdown or strike. [lk-f7cb768c](legal-knowledge/propositions/lk-f7cb768c-bbd0-4c04-a624-bc6afec56219.json) (not reviewed)
-- **[BC43](belgian-construction/bc43.md):** Works suspended by the authority: when the added days give a right to damages (same decree, art. 38/12). [lk-c73de28f](legal-knowledge/propositions/lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8.json) (not reviewed)
+- **[BC42](belgian-construction/bc42.md):** Rest days still owed come before temporary unemployment, as the weather notice already says (Employment Contracts Act, art. 51bis). [lk-f7cb768c](legal-knowledge/propositions/lk-f7cb768c-bbd0-4c04-a624-bc6afec56219.json) (not reviewed)
 - **[BC45](belgian-construction/bc45.md):** Company number visible on vans used mainly for building work (Economic Law Code, art. III.25). [lk-14428a5f](legal-knowledge/propositions/lk-14428a5f-f7db-4233-bcae-ab21da44d9ca.json) (not reviewed)
 - **[BC56](belgian-construction/bc56.md):** The customer's old heating-oil tank when the boiler goes: emptied and cleaned within 36 months (VLAREM II, art. 6.5.5.5); the owner's duty. [lk-ce444134](legal-knowledge/propositions/lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8.json) (not reviewed)
 - **[BC57](belgian-construction/bc57.md):** Refilling air conditioners and heat pumps: since 1 January 2026 no new gas with a GWP of 2,500 or more, reclaimed gas until 2032 (Regulation (EU) 2024/573, art. 13(4)). [lk-c91d4e08](legal-knowledge/propositions/lk-c91d4e08-e25a-4b13-8c40-8df9b31c000e.json) (not reviewed)
-- **[BC67](belgian-construction/bc67.md):** Yearly notice to all workers that they can see the company doctor, with a contact sheet for the wall (Code, art. I.4-9); and what changes when the company reaches 20, 30 or 50 people. [lk-1fc2cee0](legal-knowledge/propositions/lk-1fc2cee0-c114-444d-9aed-bf836178dd1c.json) (not reviewed)
-- **[BC71](belgian-construction/bc71.md):** Yearly closure: list per worker how many holiday days are missing for it, with the declaration to the unemployment office after the month. [lk-709d91e8](legal-knowledge/propositions/lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad.json) (not reviewed), [lk-1699270a](legal-knowledge/propositions/lk-1699270a-7498-40c3-bcd9-64fe2b2e174f.json) (not reviewed)
 - **[BC72](belgian-construction/bc72.md):** Harnesses and lanyards: inspection at least every twelve months and after each fall (Code, art. IX.2-26). [lk-adebd33d](legal-knowledge/propositions/lk-adebd33d-fe78-48ba-b4e6-5f12dcaabe2a.json) (not reviewed)
 - **[BC82](belgian-construction/bc82.md):** Amounts for seizure of wages from 1 January 2027 (royal decree of 9 December 2026).
-- **[BC87](belgian-construction/bc87.md):** Reserved parking places for a container or lift in Ghent: signs up 48 hours before, with a note of the cars already there. [lk-80e62468](legal-knowledge/propositions/lk-80e62468-8e05-4810-8074-4283fe193b6b.json) (not reviewed)
 - **[BC88](belgian-construction/bc88.md):** Near a suspect plot the pump may not start before the laboratory results are there (VLAREM II, art. 5.53.6.1.6). [lk-ba0dc8f6](legal-knowledge/propositions/lk-ba0dc8f6-02e3-48ee-8baf-78594d8b6b1c.json) (not reviewed)
 - **[BC90](belgian-construction/bc90.md):** No motorised lifting or moving equipment for student workers, with narrow exceptions (Code, art. X.3-11/1). [lk-f5160b47](legal-knowledge/propositions/lk-f5160b47-311e-44eb-8a47-5bdfef88eb8a.json) (not reviewed)
 - **[BC92](belgian-construction/bc92.md):** Flemish environmental fine: thirty days for a written defence. [lk-a0ce1f03](legal-knowledge/propositions/lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7.json) (not reviewed)

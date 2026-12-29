@@ -158,6 +158,31 @@ BC94 to BC108 were added on 29 December 2026 at the project owner's request, fro
 | <a id="ticket-bc107"></a>[BC107](belgian-construction/bc107.md) | P2 | The external prevention service: check its bill, ask what is included, and the last day to change | BC37, BC67, BC70 |
 | <a id="ticket-bc108"></a>[BC108](belgian-construction/bc108.md) | P2 | Are our work rules up to date, and how do we change them | BC12, BC41, BC44, BC67 |
 
+## Folded ideas on their own, 29 December 2026: BC109 to BC126
+
+The project owner said the same evening that there may be as many BC tickets as needed. BC109 to BC126 are ideas from the three readings that had been folded into older tickets ([why each](legal-analysis-2026-12-29.md#eighteen-more-the-same-evening)). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 203). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+
+| Ticket | Priority | Scope | Depends on |
+|---|---|---|---|
+| <a id="ticket-bc109"></a>[BC109](belgian-construction/bc109.md) | P2 | The yearly closure: who has too few holiday days, and what to do by when | BC12, BC42, BC71 |
+| <a id="ticket-bc110"></a>[BC110](belgian-construction/bc110.md) | P3 | The yearly notice to all workers: the company doctor, and who to call | BC20, BC37, BC44, BC67 |
+| <a id="ticket-bc111"></a>[BC111](belgian-construction/bc111.md) | P3 | Asbestos roof off a shed and solar panels on it: dates and papers for the premium | BC2, BC8, BC17, BC48, BC56 |
+| <a id="ticket-bc112"></a>[BC112](belgian-construction/bc112.md) | P3 | Site power: asked, checked, connected late, ended | BC11, BC16, BC72 |
+| <a id="ticket-bc113"></a>[BC113](belgian-construction/bc113.md) | P3 | The crew cannot work and it is not the weather: pay for that day and what to report | BC6, BC7, BC42, BC93 |
+| <a id="ticket-bc114"></a>[BC114](belgian-construction/bc114.md) | P3 | Finished works as references: the list and the certificate, asked in time | BC31, BC40, BC58, BC65 |
+| <a id="ticket-bc115"></a>[BC115](belgian-construction/bc115.md) | P3 | Your company grows: what may change at 20 and 50 people | BC1, BC41, BC67, BC110 |
+| <a id="ticket-bc116"></a>[BC116](belgian-construction/bc116.md) | P2 | Goods arrive damaged: the letter to the carrier before the claim is lost | BC13, BC20, BC73 |
+| <a id="ticket-bc117"></a>[BC117](belgian-construction/bc117.md) | P2 | Public works: the authority does not start, stops the work or pays late | BC25, BC43, BC97 |
+| <a id="ticket-bc118"></a>[BC118](belgian-construction/bc118.md) | P3 | Public works: a new levy or a price shock, and whether it can be claimed | BC25, BC43 |
+| <a id="ticket-bc119"></a>[BC119](belgian-construction/bc119.md) | P3 | Lorries with a tachograph: downloads, inspection and driver cards | BC8, BC45, BC53 |
+| <a id="ticket-bc120"></a>[BC120](belgian-construction/bc120.md) | P2 | Your own depot and office: the fire file, the extinguishers and the yearly exercise | BC67, BC100 |
+| <a id="ticket-bc121"></a>[BC121](belgian-construction/bc121.md) | P2 | Temporary contracts: signed before the start, and when a chain gets too long | BC44, BC53 |
+| <a id="ticket-bc122"></a>[BC122](belgian-construction/bc122.md) | P3 | Your own tools and machines in another EU country: the list for VAT | BC28, BC72 |
+| <a id="ticket-bc123"></a>[BC123](belgian-construction/bc123.md) | P3 | Parking places kept free for a container, crane or lift: signs up in time | BC16, BC87 |
+| <a id="ticket-bc124"></a>[BC124](belgian-construction/bc124.md) | P2 | You do not agree with a supplier's invoice: say so in time | BC13, BC34, BC66, BC70 |
+| <a id="ticket-bc125"></a>[BC125](belgian-construction/bc125.md) | P3 | A statement of hours with each pay slip, when working weeks are not equal | BC22, BC35, BC55 |
+| <a id="ticket-bc126"></a>[BC126](belgian-construction/bc126.md) | P3 | Long service: extra leave days and the bonus after 25 and 35 years | BC29, BC53, BC71 |
+
 ## Cross-cutting user experience
 
 The worker's Today screen remains simple and unrestricted for internal time. Show only relevant next actions; permit a manual site selection or unknown-site start and shared-device workflows. Official actor and timing restrictions apply only to statutory actions. Office screens show obligations, evidence status and deadlines, not blanket compliance badges. Provide NL/FR/EN first; consider PL/RO/PT/UK language support after pilot demand and native review. Offer an official link/manual evidence path before every costly or unavailable integration.
