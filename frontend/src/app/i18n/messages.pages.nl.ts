@@ -13166,6 +13166,10 @@ export const pagesNl: PageMessages = {
   'officeReminder.request': 'Privacyvraag: antwoord ten laatste op {day}',
   'officeReminder.requestPassed': 'Privacyvraag: de laatste dag om te antwoorden was {day}',
   'officeReminder.privacyPapers': 'Instellingen gewijzigd sinds je ontwerp van de privacypapieren',
+  'officeReminder.agreement':
+    '{count} partijen verwerken persoonsgegevens voor je zonder genoteerde overeenkomst',
+  'officeReminder.agreement.one':
+    '1 partij verwerkt persoonsgegevens voor je zonder genoteerde overeenkomst',
   'officeReminder.term':
     '{count} termijnen die je een onderaannemer of leverancier gaf, zijn verstreken',
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',

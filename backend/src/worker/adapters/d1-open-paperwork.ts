@@ -147,6 +147,9 @@ const OPEN = `SELECT
      -- A record without a last day counts one year: the refresher is yearly.
      HAVING MAX(COALESCE(q.valid_until, date(q.obtained_on, '+1 year', '-1 day'))) <= date(?1, '+30 days'))
   ) AS asbestosTrainings,
+  (SELECT COUNT(*) FROM privacy_papers p, json_each(p.answers, '$.recipients') r
+   WHERE p.id = 1 AND json_extract(r.value, '$.role') = 'processor'
+     AND json_extract(r.value, '$.agreementOn') IS NULL) AS agreementsMissing,
   (SELECT draft_settings FROM privacy_papers WHERE id = 1) AS draft`;
 
 /** The two statements, for a batch with the caller's own: the nightly run counts its calls. */
@@ -181,6 +184,7 @@ export function readPaperwork(
       parse('asbestosNotices') as (Omit<OpenNotice, 'moved'> & { moved: number })[]
     ).map((order) => ({ ...order, moved: order.moved === 1 })),
     asbestosTrainings: Number(row['asbestosTrainings'] ?? 0),
+    agreementsMissing: Number(row['agreementsMissing'] ?? 0),
     draft: typeof row['draft'] === 'string' ? (JSON.parse(row['draft']) as PrivacySettings) : null,
     holds: readHolds(holds?.results[0] as Record<string, number> | undefined),
   };

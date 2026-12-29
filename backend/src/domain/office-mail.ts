@@ -38,6 +38,8 @@ export interface OfficeCounts {
   readonly privacyLog: number;
   /** 1 when a setting changed since the draft privacy papers (BC63). */
   readonly privacyPapers: number;
+  /** Processors of personal data without a day of an agreement noted (BC63). */
+  readonly privacyAgreements: number;
   /** Terms given to a subcontractor or supplier that passed (BC86). */
   readonly terms: number;
   /** Hazardous products in use without a sheet or an answer about diisocyanates (BC49). */
@@ -114,6 +116,7 @@ const KINDS = [
   'lateSnags',
   'privacyLog',
   'privacyPapers',
+  'privacyAgreements',
   'terms',
   'contracts',
   'products',
@@ -162,6 +165,7 @@ export const NOTHING_DUE: OfficeCounts = {
   lateSnags: 0,
   privacyLog: 0,
   privacyPapers: 0,
+  privacyAgreements: 0,
   terms: 0,
   contracts: 0,
   products: 0,
@@ -200,6 +204,7 @@ export const paperworkCounts = (open: {
   readonly privacyRequests: readonly unknown[];
   readonly privacyIncidents: readonly unknown[];
   readonly privacySettingsChanged: boolean;
+  readonly agreementsMissing: number;
   readonly termsPassed: number;
   readonly contractDates: number;
   readonly productsToComplete: number;
@@ -217,6 +222,7 @@ export const paperworkCounts = (open: {
   | 'lateSnags'
   | 'privacyLog'
   | 'privacyPapers'
+  | 'privacyAgreements'
   | 'terms'
   | 'contracts'
   | 'products'
@@ -232,6 +238,7 @@ export const paperworkCounts = (open: {
   lateSnags: open.lateSnags.reduce((sum, { count }) => sum + count, 0),
   privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
   privacyPapers: open.privacySettingsChanged ? 1 : 0,
+  privacyAgreements: open.agreementsMissing,
   terms: open.termsPassed,
   contracts: open.contractDates,
   products: open.productsToComplete,
@@ -279,6 +286,7 @@ const WORDS: Readonly<
       lateSnags: 'Open snags whose last day has passed',
       privacyLog: 'Privacy requests and data incidents to answer',
       privacyPapers: 'Privacy papers to look at again, because settings changed',
+      privacyAgreements: 'Processors of personal data without an agreement noted',
       terms: 'Terms given to a subcontractor or supplier that have passed',
       contracts: 'Contracts with private customers with a last day to meet',
       products: 'Hazardous products in use without a sheet or an answer about diisocyanates',
@@ -333,6 +341,7 @@ const WORDS: Readonly<
       lateSnags: 'Open opleverpunten waarvan de uiterste dag voorbij is',
       privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
       privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
+      privacyAgreements: 'Verwerkers van persoonsgegevens zonder genoteerde overeenkomst',
       terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
       contracts: 'Contracten met particuliere klanten met een uiterste dag',
       products:
@@ -390,6 +399,7 @@ const WORDS: Readonly<
       lateSnags: 'Réserves ouvertes dont le dernier jour est passé',
       privacyLog: 'Demandes et incidents liés aux données à traiter',
       privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
+      privacyAgreements: 'Sous-traitants de données personnelles sans contrat noté',
       terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
       contracts: 'Contrats avec des clients particuliers avec un dernier jour à respecter',
       products: 'Produits dangereux utilisés sans fiche ou sans réponse sur les diisocyanates',

@@ -50,4 +50,8 @@ Accepted by the agent for [BC63](../belgian-construction/bc63.md). Every draft e
 - **An older page** that saves without the list keeps the stored one.
 - **Personal data.** A recipient can be one person, such as a bookkeeper. An administrator removes the line; the audit names no one.
 
-Not built: a reminder for a missing agreement, and other processors than those of data in Flie.
+Not built: other processors than those of data in Flie.
+
+## Amendment: a reminder for a missing agreement (29 December 2026)
+
+Accepted by the agent for [BC63](../belgian-construction/bc63.md). No migration. The Overview and the weekly office e-mail count the recipients the company itself marked as handling data on its behalf, while no day of an agreement is typed in ([ADR 0171](0171-open-paperwork-reminders.md)). Only the number, never a name; the link opens **Privacy papers**. A recipient without a role gives no reminder, because Flie does not judge who is a processor, and the line says "without an agreement noted", because one can exist that nobody typed in. No extra database call.

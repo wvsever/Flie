@@ -16730,6 +16730,7 @@ paths:
                     privacyRequests,
                     privacyIncidents,
                     privacySettingsChanged,
+                    agreementsMissing,
                     termsPassed,
                     contractDates,
                     productsToComplete,
@@ -16849,6 +16850,12 @@ paths:
                   privacySettingsChanged:
                     type: boolean
                     description: Whether a setting changed since the draft privacy papers; false without a draft.
+                  agreementsMissing:
+                    type: integer
+                    minimum: 0
+                    description: >-
+                      Recipients the company marked as handling data on its behalf, without a day of an agreement
+                      noted (BC63, ADR 0119).
                   termsPassed:
                     type: integer
                     minimum: 0

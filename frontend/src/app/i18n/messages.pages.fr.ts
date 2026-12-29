@@ -13298,6 +13298,10 @@ export const pagesFr: PageMessages = {
     'Demande sur les données : le dernier jour pour répondre était le {day}',
   'officeReminder.privacyPapers':
     'Des paramètres ont changé depuis votre projet de documents de confidentialité',
+  'officeReminder.agreement':
+    '{count} tiers traitent des données personnelles pour vous sans contrat noté',
+  'officeReminder.agreement.one':
+    '1 tiers traite des données personnelles pour vous sans contrat noté',
   'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
   'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
   'officeReminder.contract':
