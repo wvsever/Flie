@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aa1a3c91954a7bada87540f1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "e9a514fcf99cfc9ffd51c2a0ce8ed1776e49330b",
+  "startedAt": "2026-12-29T07:36:00Z",
+  "completedAt": "2026-12-29T08:29:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    }
+  ],
+  "assigned": ["lk-074fa834-efef-4f51-ada5-749c9b279c7e"],
+  "items": [
+    {
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "inputSha256": "056420c0bf9e3674aa8a2fc8ef44d1a50dbc7c443c000973297f2d30f9ee14e7",
+      "outputSha256": "7e1171b3aca1b1c5a31057e0a2e46fdc8e9ea80d9ab6f3e61f6c672515e655f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Requirement 1° lists four alternative grounds: importance for the living environment; a folkloric, historical or aesthetic value; serving as a reference for a neighbourhood; or adding to a local sense of place. The title and this exception name only the living environment and local identity. A small element with only a historical or aesthetic value is also excluded from the exemption. The quotation e2 is complete.",
+          "proposedCorrection": "Add 'or of folkloric, historical or aesthetic value' to the title and to exceptions/0, and say 'small elements and constructions'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "The exception and the title now name the folkloric, historical and aesthetic value of requirement 1°.",
+          "resolutionEvidence": ["e9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The record has no start date, although its own evidence supports one: the present wording of art. 13.2, first paragraph, dates from 24 August 2024 (Justel footnote 5 and the Codex version start), and the present art. 1.6, second paragraph, from 1 January 2025. The split siblings for art. 13.1 and art. 13.2, second paragraph, use 1 January 2025. The footnote 'onbepaald' on the inventory reference is overtaken by the Codex version that contains it.",
+          "proposedCorrection": "Add legalValidity.applicationFrom KNOWN 2025-01-01 (latest part stated: art. 1.6, second paragraph) with a quotation of footnote (5) of art. 1.6, and mention 24 August 2024 for art. 13.2 itself; or explain why it stays UNKNOWN.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8"],
+          "resolutionNote": "The start date is 1 January 2025, the latest start among the parts stated, with the footnote quoted.",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-716eab99-921d-4e27-9217-ab086ee5a349",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-d4571a45-397e-47da-b1a6-3d6435ab14f1",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
