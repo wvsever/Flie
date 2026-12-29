@@ -10,6 +10,7 @@ Tick an item on its page when it is decided or done, and remove its row here.
 
 | Item | About | Where |
 |---|---|---|
+| 202 | Accept, change or decline the proposed tickets BC94 to BC108 | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 38 | BC6: told not to come or stopped after arrival, and the monthly notice as a next action | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 42 | BC11: Dimona at the latest at the start, and the Limosa next action | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
 | 92 | BC5: agreement source, and a weather day the worker could not start marked for the payroll office | [2. From the reading of 5 December 2026, not built](owner-decisions/readings.md) |
