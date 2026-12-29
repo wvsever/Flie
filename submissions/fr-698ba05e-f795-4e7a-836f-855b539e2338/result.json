@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-834a001e3abe5515f091b86c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv6d378e"
+  },
+  "baseCommit": "0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+  "startedAt": "2026-12-29T20:09:43Z",
+  "completedAt": "2026-12-29T20:14:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991-11-26-fr",
+      "sourceSha256": "e4873f75bfcb558b446e5ee133750c26b38a1bbf5eee166eeb9ecae0136ad764"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    },
+    {
+      "sourceId": "programme-act-2025-07-18",
+      "sourceSha256": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810"
+    },
+    {
+      "sourceId": "pc124-cao-2026-02-05-supplementary-unemployment-allowances",
+      "sourceSha256": "39dc60facc097517032ae519023f786922e961217794573fd1715ddced501f3f"
+    },
+    {
+      "sourceId": "pc124-cao-2026-02-05-special-frost-allowance",
+      "sourceSha256": "94ba6a7a68ae1ba4235b3e7535833d4bbd88b02ffe336ecd3a7dc04f9be84a1b"
+    }
+  ],
+  "assigned": [
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "inputSha256": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The title says that frost days paid by the fund count as professional past 'for benefit duration', without limit. Art. 70 MB has two different definitions. For art. 114 § 1, second subparagraph, KB, which extends the duration of the benefit by one month per 104 days, art. 70 § 1 counts only working days (art. 37 KB) and equated days (art. 38 KB). Fund-compensated frost days are not in § 1, and art. 38 § 1 KB does not list them as such. They appear only in art. 70 § 2, 7°, which serves art. 114 § 2, second subparagraph: the 31 or more years of professional past that exempt a worker aged 55 or over from the time limit. The action text cites § 2, but nowhere does the record say what § 2 is or that § 1 leaves these days out. The last limitation even describes art. 114 as benefit periods 'extended by professional past', which is the § 1 rule. A reader would conclude that frost days buy extra benefit months under this provision. Negative scenario: a worker of 40 cannot rely on art. 70 § 2, 7° for the extension. A frost day counts there only on another ground, for example art. 38 § 1, 10° KB if temporary unemployment benefit was granted for it.",
+          "proposedCorrection": "Limit the title to the exemption from the time limit in art. 114 § 2 (age 55 and sufficient professional past). Add art. 70 § 1 and art. 114 §§ 1-2 KB as evidence, state as an exclusion that category 7° is not part of the definition for the monthly extension in § 1, and note the separate route of art. 38 § 1, 10° KB. Correct the limitation on art. 114.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "explanation": "The record does not give the conditions that decide when the definition matters: the worker is 55 or older at the benefit application (art. 114 § 2, first subparagraph, 2°, KB) and proves at least 31 years, rising to 35 from 2030. It also omits the conversion in art. 70 § 3: days divided by 312, with a remainder of 156 or more counting as one year.",
+          "proposedCorrection": "Add these conditions with quotations, or refer to a separate record that holds them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "The transitional rules are only mentioned as something to verify, but they are archived. Workers admitted to benefits before 1 March 2026 fall under art. 212 of the Programme Act of 18 July 2025, and art. 214 prescribes its own calculation of professional past for them. The new art. 70 § 2 therefore does not govern those cases.",
+          "proposedCorrection": "State that art. 212 and 214 of the Programme Act of 18 July 2025 apply to workers admitted before 1 March 2026, with quotations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": [
+            "e4"
+          ],
+          "explanation": "'The days may be proven by all legal means' is not a condition for counting frost days. It is a separate rule of evidence in art. 70 § 3 that covers all days of §§ 1 and 2.",
+          "proposedCorrection": "Move the rule of evidence to its own record, or present it as a rule of evidence and not as a condition.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "Two limitations contradict each other. The second says that art. 114 and the frost scheme were not verified and that it is unknown whether the fund still pays frost compensation. The last says both are archived. The archived PC 124 agreements of 5 February 2026 provide for frost allowances paid by Constructiv. What remains unknown is only whether those supplementary allowances are the compensation meant by art. 70 § 2, 7°.",
+          "proposedCorrection": "Remove the outdated part of the second limitation and keep the remaining unknown.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae12658753ef3822b16ec9b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 70 §§ 1-3 MB: separate definitions for art. 114 § 1 and § 2; frost days only in § 2, 7°."
+        },
+        {
+          "passageId": "p-3dab4a68efc9e4d5fc654a94",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "End of art. 70 and amendment marker (law of 18 July 2025, art. 203, 1 March 2026)."
+        },
+        {
+          "passageId": "p-79fbb6cae8f41be62f15a669",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of the section on professional past as an employee."
+        },
+        {
+          "passageId": "p-524d9f3122d515ed434371a8",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 71, training for care professions."
+        },
+        {
+          "passageId": "p-ceb49157f55ead972368c651",
+          "outcome": "CONTEXT_ONLY",
+          "note": "French art. 70: same structure as the Dutch text; \"journées chômées pour cause de gel\" in § 2, 7° only."
+        },
+        {
+          "passageId": "p-a32669b1c7eb2cbbd939b8af",
+          "outcome": "CONTEXT_ONLY",
+          "note": "French end of art. 70."
+        },
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 114 § 1 (one month per 104 days, at most twelve) and § 2 (no time limit from age 55 with 31 years or more)."
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 114 § 2 (35 years from 2030) and § 4."
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 114 amendment markers."
+        },
+        {
+          "passageId": "p-91ca336f898d1309dc37b3c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 38 § 1: closed list of equated days; no fund-compensated frost days, but 10° temporary unemployment benefit days."
+        },
+        {
+          "passageId": "p-630609f8f0500581af69a94f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 37, working days."
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 119, 3°: delegation to the minister to define professional past."
+        },
+        {
+          "passageId": "p-bf42aa26f1a598c673cf0548",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 203 of the Programme Act: enacted wording of art. 70, identical on this point."
+        },
+        {
+          "passageId": "p-6fb7a0db93dc4952e89f6a87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of art. 203."
+        },
+        {
+          "passageId": "p-3c5cee74ff3fcd54e58f86b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 207: sections 1 to 3 enter into force on 1 March 2026."
+        },
+        {
+          "passageId": "p-e0248fbfe8e85f927a8679e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 212 § 1: transitional rule for workers admitted before 1 March 2026."
+        },
+        {
+          "passageId": "p-13b57b28b333082b4f6a0453",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 212 §§ 2-4: transitional rule for workers aged 55 on 30 June 2025."
+        },
+        {
+          "passageId": "p-bcefec435d2d09b2eda84faa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 214: separate calculation of professional past for the transitional rules."
+        },
+        {
+          "passageId": "p-2948dc404ba31f41886950e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2: frost allowance of Constructiv for workers put on temporary unemployment because of frost or persistent snow."
+        },
+        {
+          "passageId": "p-d7e1db03494adaa063b2dca0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2: special supplementary frost allowance paid by Constructiv."
+        }
+      ],
+      "unreadSources": [
+        "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991."
+      ],
+      "dependencyDigests": {},
+      "notes": "All five quotations match the archive, and the action text is correct for art. 114 § 2. No review results, second opinions or explanations of this record were opened. The record's own last limitation contains an earlier second-reader comment of 8 December 2026, which was visible in the bundle, so this review is not claimed as fully blind."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.7
+    }
+  ]
+}

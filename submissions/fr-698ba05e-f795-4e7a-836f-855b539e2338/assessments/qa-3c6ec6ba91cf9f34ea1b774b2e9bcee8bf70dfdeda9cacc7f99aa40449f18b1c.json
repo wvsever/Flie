@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+  "propositionDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-ministerial-decree-1991-11-26-fr": "e4873f75bfcb558b446e5ee133750c26b38a1bbf5eee166eeb9ecae0136ad764",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+    "programme-act-2025-07-18": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810",
+    "pc124-cao-2026-02-05-supplementary-unemployment-allowances": "39dc60facc097517032ae519023f786922e961217794573fd1715ddced501f3f",
+    "pc124-cao-2026-02-05-special-frost-allowance": "94ba6a7a68ae1ba4235b3e7535833d4bbd88b02ffe336ecd3a7dc04f9be84a1b"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-29",
+  "reviewerSession": "claude-20261229-rv6d378e",
+  "resultReference": "docs/legal-knowledge/review/results/lp-834a001e3abe5515f091b86c-INITIAL_REVIEW-claude-20261229-rv6d378e.json",
+  "resultSha256": "74939a200986d996ff450e2089c53f2e0e05719e2080a57210051cbf6c9fd0d1",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The action is right for art. 114 § 2. The title extends it to benefit duration in general, while § 1 of art. 70 leaves fund-compensated frost days out (f1).",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "p-dae12658753ef3822b16ec9b",
+        "p-305e02c08e7859900753da55",
+        "p-91ca336f898d1309dc37b3c6"
+      ],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The age and career conditions, the conversion into years and the transitional rules are missing from the record (f2, f3).",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "p-dae12658753ef3822b16ec9b",
+        "p-305e02c08e7859900753da55",
+        "p-e0248fbfe8e85f927a8679e2",
+        "p-bcefec435d2d09b2eda84faa"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations are exact, but none shows art. 70 § 1 or art. 114, which are needed to limit the claim. The link with the current Constructiv allowances is not established.",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e5",
+        "p-dae12658753ef3822b16ec9b"
+      ],
+      "missingSources": [
+        "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991."
+      ]
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Art. 203 of the Programme Act replaced art. 70, and art. 207 puts sections 1 to 3 into force on 1 March 2026. The archived consolidation, updated to 23 October 2026, shows no later change to art. 70.",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "e5",
+        "p-bf42aa26f1a598c673cf0548",
+        "p-3c5cee74ff3fcd54e58f86b9"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "It applies to a worker aged 55 or over who must prove a sufficient career, not to the monthly extension of the benefit duration.",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "p-dae12658753ef3822b16ec9b",
+        "p-305e02c08e7859900753da55",
+        "p-e0248fbfe8e85f927a8679e2"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Construction worker claiming full unemployment benefit",
+        "jurisdiction": "BE",
+        "facts": [
+          "The worker is 55 or older when applying",
+          "The application is made on or after 1 March 2026",
+          "The worker had frost days compensated by the construction fund"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "The record combines the definition with a separate rule of evidence for all days (f4).",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "e2",
+        "e4",
+        "p-dae12658753ef3822b16ec9b"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "Among the records that cite the two unemployment decrees, no other record cites art. 70 § 2, 7° or a frost quotation.",
+      "reviewedScope": "Records citing the Dutch texts of the ministerial and royal decrees of November 1991.",
+      "evidenceRefs": [
+        "e2",
+        "p-dae12658753ef3822b16ec9b"
+      ],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The contrast between the definitions in § 1 and § 2 is missing.",
+      "reviewedScope": "Art. 70 MB of 26 November 1991, arts. 37, 38, 114 and 119 KB of 25 November 1991, and arts. 203, 207, 212 and 214 of the Programme Act of 18 July 2025.",
+      "evidenceRefs": [
+        "p-dae12658753ef3822b16ec9b",
+        "p-305e02c08e7859900753da55"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "It concerns construction workers, but it is a rule for the benefit authority and creates no duty for the employer.",
+      "reviewedScope": "Construction employers and their workers.",
+      "evidenceRefs": [
+        "e2",
+        "p-dae12658753ef3822b16ec9b"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_SCOPE"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f5",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ]
+}
