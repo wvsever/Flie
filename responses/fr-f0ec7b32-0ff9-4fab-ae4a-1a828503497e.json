@@ -1,0 +1,1676 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T12:16:46Z",
+  "executorCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+  "requestCommit": "82f4fc62eaecbd85d7dbf395d627b78f7d2efa5f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10176344124,
+   "processPeakRssBytes": 1011421184,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10176343884,
+   "waitedChildCpuNanoseconds": 1598663000,
+   "waitedChildPeakRssBytes": 1011421184
+  },
+  "runAttempt": "1",
+  "runId": "52518385274",
+  "startedAt": "2026-12-29T12:16:34Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f0ec7b32-0ff9-4fab-ae4a-1a828503497e",
+ "requestSha256": "7958ae34ac05b255fc4d989855457a7998c6ec64b2e48aa26edc0cf50904427d",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "7d256893e4e2e94a98e305282a8ebddb89852019eb6c1d42078863065bd1894a",
+   "digestVersion": "2",
+   "executorCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+   "mainCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+   "propositionDigests": {
+    "lk-057a7bdd-6eee-439e-a260-082dacbcd041": "2c0989691b43fc159db750035ea1e20b054f09a82dede9435ee30d0059e02c4e",
+    "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2": "c19e4b0fc4d748f2a76b081a77ab6cae3fe9b28a6c164c799a3b6b4e8aa63ccd",
+    "lk-33499f3f-cf77-478a-965e-f6251b246055": "075441f45f4e0838c793dce61e5d3415206107e4079f4a15bd97cf472dd03c02",
+    "lk-504ab0db-b3cd-4992-a3ab-babb82100402": "cab36182a2f55956c722e27115888b9b7d93f317f2a5f5afc01aa1bf774b5614",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1": "877861c044c418bf7c45f532a5ec6de80c5394b9699e91d9842852bbeb311b4f",
+    "lk-82b067c1-a315-410e-8251-29fd9f09288d": "e532619386ca6f8301984c93403ff71967e12d46cefd38910dd3c1d0c46a24c9",
+    "lk-92a95cf9-b547-4644-a79b-cd465c07e596": "feaba5e45e0b7e13d29ad37c877105dd6c6aed95d8b433e212e9d6fe24748b2e",
+    "lk-ac81ed72-edfd-432d-9177-a8d669016410": "8d3cd792d8d1ee94f243f5a58fd0f317058a5757ae80b70bc5e5bbefb95a605a",
+    "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43": "0d88779c3405915dc852b2aa538e80fc4e940f5eb79a920122ad3bf2ca84ba9e",
+    "lk-e8d59948-85fa-4a49-b327-117f35ca8130": "2409d33a5df1bfc37c9b071785c6c93bae696e787e93ab663593b74a7b25fe91"
+   },
+   "sourcesDigest": "0bdc90d45768f0bbc1a41421e39a49d7066c831107642f7811d83d3ad0db31ef",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "635f4e21785b091fe489f9f63d5b051693f2a253150b8bf7a4bd707db426a9be",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "19ea5c5979c2c26bd657623ca4ce8b0ea4c9caf89484d383ebfc4015f6ebc1a8"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "cc500f3caba0a471feb293d0141d1688297c927cfba0a02b8a6f958a81d81b9a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cc500f3caba0; this record has c19e4b0fc4d7",
+      "propositionId": "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c19e4b0fc4d748f2a76b081a77ab6cae3fe9b28a6c164c799a3b6b4e8aa63ccd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-a72719a96ed494a959daa741",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1382e93c-dd6f-4dc1-99cc-35f5827219c2",
+    "valid": true
+   },
+   {
+    "currentDigest": "9cbe40a2ce204ba3f5f84f2426924194385cdd0179efd76ab4b9a1290d9ea87a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9cbe40a2ce20; this record has 8d3cd792d8d1",
+      "propositionId": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8d3cd792d8d1ee94f243f5a58fd0f317058a5757ae80b70bc5e5bbefb95a605a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-69a0e5d305a2c00bac81c0b8",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+    "valid": true
+   },
+   {
+    "currentDigest": "5a4ec3a26a9500cc67fa3d374684460f363094e5172e9208315929b005b38ef0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5a4ec3a26a95; this record has e532619386ca",
+      "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e532619386ca6f8301984c93403ff71967e12d46cefd38910dd3c1d0c46a24c9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-0a11205bdfa64dbc42859f72",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-ab474cfd3cc8fbfc187a0722",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-2278a1d7feb7f14b6f3e023d",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-5d3e6c0d481ab798eb129a96",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-5d3e6c0d481ab798eb129a96",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-8fafc9570489895d4a059535",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-8fafc9570489895d4a059535",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-e63ae39aa7295325930e6aa1",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+    "valid": true
+   },
+   {
+    "currentDigest": "12c8dbc02004aadb9efe7e0eb5dc71f951a06eba917f8a8cf18ede7b18df03ca",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 12c8dbc02004; this record has cab36182a2f5",
+      "propositionId": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cab36182a2f55956c722e27115888b9b7d93f317f2a5f5afc01aa1bf774b5614",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-79d7e5f02b18b8787d0530d2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-79d7e5f02b18b8787d0530d2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-79d7e5f02b18b8787d0530d2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-79d7e5f02b18b8787d0530d2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2fbf286b61b3b41a9aec17d4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2fbf286b61b3b41a9aec17d4",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-79d7e5f02b18b8787d0530d2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-79d7e5f02b18b8787d0530d2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fd994e92c6b8e4c23f983959",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7624e41109c28d34f01f6afb",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-410555a40393beaa1a6aa1c1",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+    "valid": true
+   },
+   {
+    "currentDigest": "d383d66cd14e41024be72456b2f8ef203ef2adb38983462bc79ac27e94577004",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d383d66cd14e; this record has 075441f45f4e",
+      "propositionId": "lk-33499f3f-cf77-478a-965e-f6251b246055",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "075441f45f4e0838c793dce61e5d3415206107e4079f4a15bd97cf472dd03c02",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c9caaca4f9d198e00dbe85e2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c9caaca4f9d198e00dbe85e2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c9caaca4f9d198e00dbe85e2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e900bc22f5372b9d493768e1",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c9caaca4f9d198e00dbe85e2",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7624e41109c28d34f01f6afb",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-33499f3f-cf77-478a-965e-f6251b246055",
+    "valid": true
+   },
+   {
+    "currentDigest": "5feb926a9699ca30acd47a73ad22829d8d02b256b64e7ff317b80560f4691c7d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5feb926a9699; this record has 2409d33a5df1",
+      "propositionId": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2409d33a5df1bfc37c9b071785c6c93bae696e787e93ab663593b74a7b25fe91",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-af4ca1b32dee560937cf9513",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-af4ca1b32dee560937cf9513",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-af4ca1b32dee560937cf9513",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-af4ca1b32dee560937cf9513",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-af4ca1b32dee560937cf9513",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c306b6652645cb47a4c6b43f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-c306b6652645cb47a4c6b43f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c306b6652645cb47a4c6b43f",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-5c884887b5315d44bf1efc03",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-410555a40393beaa1a6aa1c1",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-f95308f099429ce76abbbfe9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+    "valid": true
+   },
+   {
+    "currentDigest": "88fb6d7b56493ac0e0dbaea89dbcef91234ac536951dee317b385286e335165b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 88fb6d7b5649; this record has 0d88779c3405",
+      "propositionId": "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0d88779c3405915dc852b2aa538e80fc4e940f5eb79a920122ad3bf2ca84ba9e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-935468092eba26ee8973c77b",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-410555a40393beaa1a6aa1c1",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3f64f6b79eb92a3933d93278",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-3efe4ea3dd606134099805c9",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-6f9764cc80371f7c767812fc",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-6f9764cc80371f7c767812fc",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-6f9764cc80371f7c767812fc",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-0206dbd04986d6b0f2093e0f",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-0206dbd04986d6b0f2093e0f",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-25050c81814fcd11fbd2fb7b",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-213e2bf76e10fa93ffd2f6e3",
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+      "sourceId": "collective-agreements-act-1968",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-3874b65e820b4486bed8247a",
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-5586e368a5e669841a6ef211",
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-c2b02aba753f12e84d37f0ee",
+      "sourceId": "pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-6e3e2857f626a447929f0a1b",
+      "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-68b43383ad0fca03262c0083",
+      "sourceId": "pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-40b36279f31fd66a70b8f8a0",
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+    "valid": true
+   },
+   {
+    "currentDigest": "e5130062acd5193b5f0afacf8f4e5ce7683114b4a9460b44aa1e4bf3da7d44d5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e5130062acd5; this record has 2c0989691b43",
+      "propositionId": "lk-057a7bdd-6eee-439e-a260-082dacbcd041",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2c0989691b43fc159db750035ea1e20b054f09a82dede9435ee30d0059e02c4e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd059509e72943d64bc8bb43",
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-057a7bdd-6eee-439e-a260-082dacbcd041",
+    "valid": true
+   },
+   {
+    "currentDigest": "6cd5943386dfedbe77859657dd38993fd555f9e229d72fa07a1a66e3e3ebc196",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6cd5943386df; this record has feaba5e45e0b",
+      "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "feaba5e45e0b7e13d29ad37c877105dd6c6aed95d8b433e212e9d6fe24748b2e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+    "valid": true
+   },
+   {
+    "currentDigest": "32df882b1e8d9a5151f06107923f48b5f5d18f2e4a9a2aa7072eecb45c908e22",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 32df882b1e8d; this record has 877861c044c4",
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "877861c044c418bf7c45f532a5ec6de80c5394b9699e91d9842852bbeb311b4f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-281147da8d5991ef81f293d4",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-20783b362f9a378287671cab",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-feaec25a417a101fad006eb9",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-feaec25a417a101fad006eb9",
+      "sourceId": "unified-status-act-2013-12-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1deed6bd109dfc19ea25614a",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-cb1643e119db2f18ea0fb3c0",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8a0f7a3ef613eb49b427f769",
+      "sourceId": "labour-act-2026-05-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "sourceId": "be-2025203331-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 10
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 10,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im630",
+ "status": "OK"
+}
