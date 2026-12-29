@@ -7762,7 +7762,7 @@ export const pagesFr: PageMessages = {
   'supplierInvoices.hint':
     'Enregistrez une facture ou une note de crédit reçue, liez-la à un projet et préparez son paiement à partir d’ici.',
   'supplierInvoices.never':
-    'Flie ne conserve que les données principales. Conservez la facture elle-même dans votre comptabilité. Flie ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
+    'Flie conserve les données principales, et la facture elle-même si vous l’ajoutez. Ce n’est pas votre archive : conservez aussi la facture dans votre comptabilité. Flie ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
   'supplierInvoices.addTitle': 'Enregistrer une facture',
   'supplierInvoices.file': 'Fichier de la facture (facultatif)',
   'supplierInvoices.fileHint':
@@ -7819,6 +7819,7 @@ export const pagesFr: PageMessages = {
   'supplierInvoices.truncated': 'Seules les 1 000 plus récentes sont affichées.',
   'supplierInvoices.due': 'échéance le {day}',
   'supplierInvoices.amounts': '{net} hors TVA, {vat} de TVA',
+  'supplierInvoices.addFile': 'Ajouter la facture en PDF ou en scan',
   'supplierInvoices.keptUntil': 'conservée jusque fin {year}',
   'supplierInvoices.notKnown': 'Dans la chaîne d’aucun projet et jamais contrôlé.',
   'supplierInvoices.pay': 'Avant de payer',

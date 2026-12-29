@@ -7689,7 +7689,7 @@ export const pagesNl: PageMessages = {
   'supplierInvoices.hint':
     'Leg een ontvangen factuur of creditnota vast, koppel ze aan een project en start de betaling van hieruit.',
   'supplierInvoices.never':
-    'Flie bewaart alleen de hoofdgegevens. Bewaar de factuur zelf in je boekhouding. Flie boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
+    'Flie bewaart de hoofdgegevens, en de factuur zelf als je ze toevoegt. Het is niet je archief: bewaar de factuur ook in je boekhouding. Flie boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
   'supplierInvoices.addTitle': 'Een factuur vastleggen',
   'supplierInvoices.file': 'Factuurbestand (optioneel)',
   'supplierInvoices.fileHint':
@@ -7745,6 +7745,7 @@ export const pagesNl: PageMessages = {
   'supplierInvoices.truncated': 'Alleen de 1.000 recentste worden getoond.',
   'supplierInvoices.due': 'vervalt op {day}',
   'supplierInvoices.amounts': '{net} zonder btw, {vat} btw',
+  'supplierInvoices.addFile': 'De factuur toevoegen als PDF of scan',
   'supplierInvoices.keptUntil': 'bewaard tot eind {year}',
   'supplierInvoices.notKnown': 'Niet in de keten van een project en nooit gecontroleerd.',
   'supplierInvoices.pay': 'Voor je betaalt',

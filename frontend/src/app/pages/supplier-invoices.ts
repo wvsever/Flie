@@ -20,6 +20,7 @@ import { formatCompanyNumber } from './chain';
 import { ClaimWarning } from './claim-warning';
 import { EInvoiceInbox, type OpenedDocument } from './e-invoice-inbox';
 import { isDay } from './payment-advice-rules';
+import { RecordFileList, type RecordFile, type SupplierInvoiceFiles } from './record-files';
 import {
   INVOICE_FILE_MAX_BYTES,
   readInvoiceFile,
@@ -56,12 +57,12 @@ interface SupplierInvoiceListing {
  * Invoices received from suppliers (BC38, ADR 0080; administrators). The office opens the
  * structured invoice file it received, or types the facts; the file is read here and never sent.
  * Flie shows what the file leaves out as advice, records a document once, and stays without a
- * project until a person links one. From there Before a payment starts with its amounts. Flie
+ * project until a person links one. The invoice itself can be added to it as a PDF or scan. From there Before a payment starts with its amounts. Flie
  * approves, books and pays nothing, and is not the company's archive.
  */
 @Component({
   selector: 'flie-supplier-invoices',
-  imports: [ClaimWarning, EInvoiceInbox, ListSearch, RouterLink],
+  imports: [ClaimWarning, EInvoiceInbox, ListSearch, RecordFileList, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -233,6 +234,9 @@ interface SupplierInvoiceListing {
           @if (listing.truncated) {
             <p class="notice" role="note">{{ i18n.t('supplierInvoices.truncated') }}</p>
           }
+          @if (listing.invoices.length > 0 && files()?.ready === false) {
+            <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+          }
           <flie-list-search
             fieldId="supplier-invoices-search"
             [hint]="i18n.t('supplierInvoices.searchHint')"
@@ -299,6 +303,17 @@ interface SupplierInvoiceListing {
                         >{{ i18n.t('paymentAdvice.record', { name: invoice.supplierName }) }}</a
                       >
                     </span>
+                  }
+                  @if (files(); as stored) {
+                    <flie-record-files
+                      base="/supplier-invoices"
+                      [record]="invoice.id"
+                      [name]="invoice.supplierName + ' ' + invoice.number"
+                      add="supplierInvoices.addFile"
+                      [files]="filesOf(invoice, stored)"
+                      [ready]="stored.ready"
+                      (changed)="loadFiles()"
+                    />
                   }
                 </div>
                 <div class="row-actions">
@@ -368,6 +383,8 @@ export class SupplierInvoicesPage implements OnInit {
   ] as const;
 
   protected readonly listing = signal<SupplierInvoiceListing | null>(null);
+  /** The invoices themselves, added as files; null until they are read. */
+  protected readonly files = signal<SupplierInvoiceFiles | null>(null);
   private readonly counterparties = signal<WithholdingListing | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly busy = signal(false);
@@ -450,6 +467,7 @@ export class SupplierInvoicesPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    void this.loadFiles();
   }
 
   protected setText(field: keyof typeof NO_TEXTS, value: string): void {
@@ -578,6 +596,19 @@ export class SupplierInvoicesPage implements OnInit {
 
   protected formatNumber(companyNumber: string): string {
     return formatCompanyNumber(companyNumber);
+  }
+
+  protected filesOf(invoice: SupplierInvoice, stored: SupplierInvoiceFiles): readonly RecordFile[] {
+    return stored.files.filter((file) => file.invoiceId === invoice.id);
+  }
+
+  /** The list stays usable when the files cannot be read. */
+  protected async loadFiles(): Promise<void> {
+    try {
+      this.files.set(await this.api.get<SupplierInvoiceFiles>('/supplier-invoice-files'));
+    } catch (error: unknown) {
+      this.fail(error);
+    }
   }
 
   private async load(): Promise<void> {

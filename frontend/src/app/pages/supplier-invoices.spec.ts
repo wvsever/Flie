@@ -8,6 +8,14 @@ import { syntheticUbl } from '../testing/synthetic-ubl';
 import { SupplierInvoicesPage } from './supplier-invoices';
 
 const PATH = '/api/v1/supplier-invoices';
+const FILES = '/api/v1/supplier-invoice-files';
+const STORED = {
+  id: 'f1',
+  invoiceId: 'i1',
+  contentType: 'application/pdf',
+  sizeBytes: 2048,
+  addedAt: '2026-12-05T10:00:00.000Z',
+};
 const INVOICE = {
   id: 'i1',
   kind: 'invoice',
@@ -53,6 +61,7 @@ describe('SupplierInvoicesPage (BC38, ADR 0080)', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SupplierInvoicesPage);
     fixture.detectChanges();
+    http.expectOne(FILES).flush({ files: [STORED], ready: true });
     await load();
     root = fixture.nativeElement as HTMLElement;
   });
@@ -86,6 +95,15 @@ describe('SupplierInvoicesPage (BC38, ADR 0080)', () => {
     await settle(fixture);
     await settle(fixture);
   };
+
+  it('keeps the invoice itself with its own line, and offers to add one to each', () => {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-paper-file] a')];
+    expect(links.map((one) => one.getAttribute('href'))).toEqual([
+      '/api/v1/supplier-invoices/i1/files/f1',
+    ]);
+    expect(links[0]?.getAttribute('aria-label')).toContain('Roofing Example (synthetic) SYNTH-1');
+    expect(text().match(/Add the invoice as a PDF or scan/g)).toHaveLength(2);
+  });
 
   it('finds documents by number, company number or missing project', async () => {
     const found = async (query: string): Promise<(string | null)[]> => {

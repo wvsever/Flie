@@ -1993,6 +1993,13 @@ export class D1RetentionStore implements RetentionStore {
         )
         .bind(beforeDay, limit),
     );
+    // The invoice itself (ADR 0080): let go first, as a detached row would count as a deleted one. The
+    // file and its row go with the next sweep of files.
+    matches.push(
+      this.db
+        .prepare(`UPDATE supplier_invoice_files SET invoice_id = NULL WHERE invoice_id IN (${old})`)
+        .bind(beforeDay, limit),
+    );
     // Customers' payments go once the invoice and its last entry are that old (BC66, ADR 0133), and
     // a bankruptcy file once it was closed before it (BC77, ADR 0136): the same years and the same
     // call, as a run may make fewer than 50 to D1.
@@ -2009,7 +2016,7 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
+    const [, , , , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
       await this.db.batch([
         ...matches,
         statement(`DELETE FROM supplier_invoice_settlements
