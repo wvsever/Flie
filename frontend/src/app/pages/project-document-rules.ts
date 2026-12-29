@@ -40,6 +40,8 @@ export interface ProjectDocument {
   readonly sizeBytes: number;
   readonly addedAt: string;
   readonly siteAccess?: SiteAccess | null;
+  /** The one site it is for; null: every site of the project. */
+  readonly onlyWorksiteId?: string | null;
   readonly replacesId?: string | null;
   /** Whether a newer document replaces it: the site and the handover file leave it out. */
   readonly replaced?: boolean;

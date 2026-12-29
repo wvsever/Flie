@@ -46,11 +46,11 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `03
 - **The office decides per document**, and starts with nobody: only the office, the site's supervisors, or its supervisors and crew. Documents stored before stay closed. The page asks to check for prices and names first.
 - **Who reads it.** Someone who supervises a site of the project that day, or for the crew anyone assigned to such a site that day. The server judges this again for every list and every file, so an ended assignment or a closed document counts at once. The addresses for the office stay closed to them.
 - **Where.** On the site's page, and on Today for the sites of that day. A site shows the name, kind, size and day added, not the part of the energy evidence nor who else may open it.
-- **Every site of the project** gets it. A document for one site only is not built; its name can say which site it is about.
+- **Every site of the project** gets it, unless the office keeps it to one site (amendment of 29 December 2026, below).
 - **A copy leaves Flie.** What someone downloaded stays on their phone after the document is closed.
 - **Rollback.** An older Worker ignores the column and closes every document to the sites.
 
-Not built: a document of one site or delivery. A newer version and opening one without a signal have amendments of their own, below.
+Not built: a document of one delivery. A newer version, opening one without a signal and a document for one site have amendments of their own, below.
 
 ## Amendment: a newer version of a document (28 December 2026)
 
@@ -88,3 +88,17 @@ Accepted by the agent for [BC40](../belgian-construction/bc40.md). No migration 
 - **Nothing links the message to the document.** The text stays as it was sent when the document is later replaced or closed.
 
 Rejected: sending it automatically, because a correction of a typing error needs no message, and because the crew of the day may not be the crew the drawing is for. Evidence: [EV-7cba6e67-d920-4558-9d92-a380a745b547](../evidence/ev-7cba6e67-d920-4558-9d92-a380a745b547.md).
+
+## Amendment: a document for one site (29 December 2026)
+
+Accepted by the agent for [BC40](../belgian-construction/bc40.md). Migration `0310` adds `only_worksite_id` to `attached_files`.
+
+- **Why.** Every site of the project got a document that was opened, so a crew could work from the drawing of another house or phase.
+- **The office picks the site** beside the document, in a project with more than one active site. "Every site of this project" stays the default, and nothing changes for documents already stored. It can be picked while the document is still closed, so no other site sees it in between.
+- **It counts everywhere the site reads:** the site's page, Today, the file's own address and what a phone keeps without a signal. The links that start a message to the crew are only for that site.
+- **A newer version** is for the same site as the older one.
+- **It never opens wider by itself.** The column is no reference on purpose: when the site is deleted or goes to another project, no site matches and the document stays closed until the office picks again. The page then says so.
+- **The handover file** and the customer are not affected: they are about the project.
+- **Rollback.** An older Worker ignores the column and shows the document on every site of the project again.
+
+Not built: a document for two of three sites, or for one delivery. Evidence: [EV-6196857a-d125-49dc-9015-2336984180f3](../evidence/ev-6196857a-d125-49dc-9015-2336984180f3.md).

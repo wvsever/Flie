@@ -70,12 +70,22 @@ export function readDocument(body: Body): Read<DocumentFields & { readonly id: s
   });
 }
 
-/** The new access of a document; null closes it to the sites again. */
-export function readSiteAccess(body: Body): Read<{ readonly siteAccess: SiteAccess | null }> {
+/**
+ * The new access of a document; null closes it to the sites again. The one site it is for: null for
+ * every site of the project, undefined to leave that as it is.
+ */
+export function readSiteAccess(body: Body): Read<{
+  readonly siteAccess: SiteAccess | null;
+  readonly onlyWorksiteId: string | null | undefined;
+}> {
   return reading(() =>
     body['siteAccess'] === undefined
       ? refuse('siteAccess', 'required')
-      : { siteAccess: oneOf(body, 'siteAccess', SITE_ACCESS) },
+      : {
+          siteAccess: oneOf(body, 'siteAccess', SITE_ACCESS),
+          onlyWorksiteId:
+            body['onlyWorksiteId'] === undefined ? undefined : uuid(body, 'onlyWorksiteId'),
+        },
   );
 }
 
