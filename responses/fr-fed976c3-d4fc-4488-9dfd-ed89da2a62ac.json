@@ -1,0 +1,494 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T19:31:49Z",
+  "executorCommit": "872f184b7c7e5ab877ed30d350fdeb6394cb5c9f",
+  "requestCommit": "5c251cffac05f9471b60fc28ccda56042ea81128",
+  "resourceUsage": {
+   "processCpuNanoseconds": 143769215,
+   "processPeakRssBytes": 1092788224,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 143768734,
+   "waitedChildCpuNanoseconds": 3527000,
+   "waitedChildPeakRssBytes": 1092788224
+  },
+  "runAttempt": "1",
+  "runId": "52596301886",
+  "startedAt": "2026-12-29T19:31:49Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-fed976c3-d4fc-4488-9dfd-ed89da2a62ac",
+ "requestSha256": "f17f4b1e77c963ec09f7047c85e5917847fbc8ed676dad6fd60ab9e84daa834e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "9fb75d1fc4ad48b4fecee9ca8e9d97d9009c5b1ba6d1763fe2baf23dbb3b7c18",
+   "digestVersion": "2",
+   "executorCommit": "872f184b7c7e5ab877ed30d350fdeb6394cb5c9f",
+   "mainCommit": "872f184b7c7e5ab877ed30d350fdeb6394cb5c9f",
+   "propositionDigests": {
+    "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+    "lk-2499fdf6-827d-479a-81c1-34b121d6b260": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+    "lk-2c91089f-1947-4be3-8667-51d588b2b992": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+    "lk-327f46a0-c219-40a8-8c84-c0351192c6f3": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+    "lk-a8b9c286-03a5-4977-850d-16c48b4952c5": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+    "lk-b04b649a-3e7c-4406-9146-eb99191ca6db": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+    "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97": "4ff2a7ba358c218942e4a249554908521c87d369aca33f7a1635513c4870c668"
+   },
+   "sourcesDigest": "fd3cf23dc9d37a29c80492c58c28e47995f49dc10ca6ea8ab133003e2ba2f137",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "6fd07eef154835cd4fe2abdf61f2a7c8fb2d167fe13a4b56f83c08ee57a4a0ab",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "8e2795b7a4e0a0eca6c59fb092d4b9bdf2086cf8ed9ed687f9635d18fa0ade5e"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "4e72aed8981122bbe1b374d00b022e05ed633dc54c21fd58a6d18042411d945d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4e72aed89811; this record has 4ff2a7ba358c",
+      "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4ff2a7ba358c218942e4a249554908521c87d369aca33f7a1635513c4870c668",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-33c13974912b7010baa8df60",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6dbd796f4e58768db2d5db8b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6dbd796f4e58768db2d5db8b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b04df1aafecf56af98f92134",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "11d72b47992177de051e8317c582f7706e410d22c9375f79b2b5a1d4010a2d06",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1d90a79dc6ea6073883c4dc6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a2c384e0d588b4b090f12f96",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b1d1808fd998b4f680cf0380",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0e385a74-4ca2-41aa-b5be-fcffb8c5e98c",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "cbf40abb71e9d9a8752d202531b23cf29eae16782e8d5bb23ff9ff17d7aff1a3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-33c13974912b7010baa8df60",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-33c13974912b7010baa8df60",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-33c13974912b7010baa8df60",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1d90a79dc6ea6073883c4dc6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a2c384e0d588b4b090f12f96",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b1d1808fd998b4f680cf0380",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2499fdf6-827d-479a-81c1-34b121d6b260",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "bdbd0eb8c0f7451c31ffe2f76f113505ed60eaffab7a5cbee6932aab27869241",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6dbd796f4e58768db2d5db8b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6dbd796f4e58768db2d5db8b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b1d1808fd998b4f680cf0380",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-327f46a0-c219-40a8-8c84-c0351192c6f3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c65be2909f7f087347390f469e1d6f47553a2e24ae9e8029207f159c9536842a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6dbd796f4e58768db2d5db8b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b04df1aafecf56af98f92134",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4c9f2d89aa0822ffe7376690",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b1d1808fd998b4f680cf0380",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b04b649a-3e7c-4406-9146-eb99191ca6db",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "4c9db0be0ba272572c5df98aa395dd0bee58f2af1471a610a552557d1cfc2518",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6dbd796f4e58768db2d5db8b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b04df1aafecf56af98f92134",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b1d1808fd998b4f680cf0380",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a8b9c286-03a5-4977-850d-16c48b4952c5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "575154fd3e5567d510ffe71a20426f8e32557c6f33cc2dc7b1361dda41c666a1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a2c384e0d588b4b090f12f96",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-af73a8d18ab29068a106cf27",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-33c13974912b7010baa8df60",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-33c13974912b7010baa8df60",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b1d1808fd998b4f680cf0380",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c367fdfbff202daaca6c5b6c",
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2c91089f-1947-4be3-8667-51d588b2b992",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im279r",
+ "status": "OK"
+}
