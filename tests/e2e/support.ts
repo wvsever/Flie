@@ -30,6 +30,17 @@ export function collectProblems(page: Page): string[] {
   return problems;
 }
 
+/**
+ * Waits until the service worker holds the whole app, some four hundred files. Until then a page
+ * that goes offline may miss one, and a loaded machine answers other requests too late. Only for a
+ * context that goes offline: give the others no service worker, so they do not download it all.
+ */
+export async function installedForOffline(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+}
+
 /** Signs in with a synthetic demo account through the local development sign-in. */
 /**
  * Signs in as the demo member whose name matches, through the same development endpoints as the

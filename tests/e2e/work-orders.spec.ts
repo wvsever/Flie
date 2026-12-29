@@ -1,8 +1,11 @@
 import { expect, test } from './fixtures';
-import { belgianDay, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
-
-// Goes offline: the app must come from the service worker, as on a phone.
-test.use({ serviceWorkers: 'allow' });
+import {
+  belgianDay,
+  expectNoAxeViolations,
+  setWorkerScreens,
+  signInAs,
+  installedForOffline,
+} from './support';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
@@ -122,9 +125,10 @@ test('the worker books material on their order, also offline, and the supervisor
   await expect(row).toContainText('For Robin Worker (demo)');
   await adminContext.close();
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const mine = worker
     .getByRole('region', { name: 'Work orders' })
     .getByRole('listitem')
@@ -271,9 +275,10 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await expect(row).toContainText('For Robin Worker (demo)');
   await adminContext.close();
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const mine = worker
     .getByRole('region', { name: 'Work orders' })
     .getByRole('listitem')
