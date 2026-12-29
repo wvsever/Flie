@@ -686,6 +686,20 @@ describe('SiteLogLinks', () => {
     }
   });
 
+  it('lets a supervisor record daily travel once the company chose it', async () => {
+    const travel = `/sites/${SITE}/travel-days`;
+    for (const [role, choices, shown] of [
+      ['supervisor', {}, false],
+      ['supervisor', { siteTravelEntry: true }, true],
+      ['admin', { siteTravelEntry: true }, false],
+    ] as const) {
+      TestBed.resetTestingModule();
+      await render(SiteLogLinks, role, inputs);
+      await answer('/company-choices', choices);
+      expect(links().includes(travel)).toBe(shown);
+    }
+  });
+
   it('links the energy evidence only when the project keeps that list', async () => {
     await render(SiteLogLinks, 'supervisor', inputs);
     await answer('/company-choices', { energyEvidence: true });

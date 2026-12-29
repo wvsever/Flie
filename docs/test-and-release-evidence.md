@@ -260,3 +260,4 @@
 | [EV-2d636244-3a07-4532-b129-ac2b38dbd763](evidence/ev-2d636244-3a07-4532-b129-ac2b38dbd763.md#ev-2d636244-3a07-4532-b129-ac2b38dbd763) | Hours with a supplement recorded from the site (BC35) |
 | [EV-7cba6e67-d920-4558-9d92-a380a745b547](evidence/ev-7cba6e67-d920-4558-9d92-a380a745b547.md#ev-7cba6e67-d920-4558-9d92-a380a745b547) | Telling a crew about a new document (BC40) |
 | [EV-3bbee075-62bf-463d-a10c-acc04a8bb180](evidence/ev-3bbee075-62bf-463d-a10c-acc04a8bb180.md#ev-3bbee075-62bf-463d-a10c-acc04a8bb180) | Open snags on all sites without a signal (BC19) |
+| [EV-3ef66260-2540-4c9f-b66d-547f5f34148c](evidence/ev-3ef66260-2540-4c9f-b66d-547f5f34148c.md#ev-3ef66260-2540-4c9f-b66d-547f5f34148c) | Daily travel recorded from the site (BC35) |

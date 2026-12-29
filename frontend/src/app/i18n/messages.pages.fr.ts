@@ -14007,6 +14007,22 @@ export const pagesFr: PageMessages = {
   'choices.siteSupplementEntry.law':
     'Aucune loi ne le demande. Le supplément ne compte que pour le temps réel du travail (CCT n° 123049/CO/124, art. 4), et le chef de chantier le voit sur place. Dites à vos ouvriers qui le note. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.siteSupplementEntry.link': 'Ouvrir les heures avec un supplément',
+  'siteTravel.title': 'Trajets quotidiens de l’équipe',
+  'siteTravel.hint':
+    'Notez comment une personne de votre équipe s’est déplacée et les kilomètres que vous connaissez, comme ceux de la camionnette, aujourd’hui ou jusqu’à six jours en arrière. Le bureau vérifie et corrige les erreurs : appelez si vous en voyez une. Il faut du réseau pour envoyer.',
+  'siteTravel.crewHint':
+    'Les personnes prévues sur ce chantier ce jour-là, sans vous-même. Pour quelqu’un d’autre, appelez le bureau.',
+  'siteTravel.taken':
+    'Des kilomètres pour ce jour et ce mode de déplacement sont déjà notés pour cet ouvrier. Appelez le bureau pour les corriger.',
+  'choices.siteTravelEntry.title': 'Trajets quotidiens signalés sur chantier',
+  'choices.siteTravelEntry.question':
+    'Les chefs de chantier peuvent-ils noter les trajets quotidiens de l’équipe sur leurs propres chantiers ?',
+  'choices.siteTravelEntry.on': 'Oui, jusqu’à six jours en arrière',
+  'choices.siteTravelEntry.what':
+    'La même chose que ce que vous notez vous-même : l’ouvrier, le jour, le mode de déplacement et les kilomètres, jamais une adresse ni un itinéraire, pour une personne prévue sur ce chantier ce jour-là. Les chefs de chantier ne peuvent ni noter leurs propres trajets, ni lire ce qui est noté, ni le modifier ensuite. Vous voyez qui a noté chaque ligne et vous supprimez ce qui est faux avant l’envoi au bureau de paie. Si vous choisissez Non plus tard, les lignes restent.',
+  'choices.siteTravelEntry.law':
+    'Aucune loi ne le demande. L’indemnité dépend du mode de déplacement et de la distance (CCT n° 156421/CO/124, art. 5 et 6), et le chef de chantier sait souvent qui était dans la camionnette. Dites à vos ouvriers qui le note. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.siteTravelEntry.link': 'Ouvrir les trajets quotidiens',
   'choices.siteAccidentEntry.title': 'Accidents signalés sur chantier',
   'choices.siteAccidentEntry.question':
     'Les chefs de chantier peuvent-ils inscrire dans le registre un accident survenu sur leurs propres chantiers ?',

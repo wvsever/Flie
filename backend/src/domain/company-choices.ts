@@ -408,6 +408,8 @@ export interface CompanyChoiceValues {
   readonly keepSiteDocuments: boolean;
   /** Whether supervisors record hours with a sector supplement for their crew (BC35, ADR 0118). */
   readonly siteSupplementEntry: boolean;
+  /** Whether supervisors record the daily travel of their crew (BC35, ADR 0077). */
+  readonly siteTravelEntry: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -563,6 +565,7 @@ export type ChoiceCard =
   | 'siteQuotedWork'
   | 'keepSiteDocuments'
   | 'siteSupplementEntry'
+  | 'siteTravelEntry'
   | 'recoveryYear'
   | 'quotationValidDays';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
@@ -636,6 +639,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'siteQuotedWork',
   'keepSiteDocuments',
   'siteSupplementEntry',
+  'siteTravelEntry',
   'recoveryYear',
   'quotationValidDays',
 ];
@@ -781,6 +785,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   siteQuotedWork: false,
   keepSiteDocuments: false,
   siteSupplementEntry: false,
+  siteTravelEntry: false,
   recoveryYearJuly: false,
   quotationValidDays: 0,
 };
@@ -858,6 +863,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     siteQuotedWork: null,
     keepSiteDocuments: null,
     siteSupplementEntry: null,
+    siteTravelEntry: null,
     recoveryYear: null,
     quotationValidDays: null,
   },
@@ -938,6 +944,7 @@ type Added = Pick<
   | 'siteQuotedWork'
   | 'keepSiteDocuments'
   | 'siteSupplementEntry'
+  | 'siteTravelEntry'
   | 'recoveryYearJuly'
   | 'quotationValidDays'
 >;
@@ -1062,6 +1069,8 @@ function readAddedChoices(
   if (typeof keepSiteDocuments !== 'boolean') return { field: 'keepSiteDocuments' };
   const siteSupplementEntry = sent('siteSupplementEntry');
   if (typeof siteSupplementEntry !== 'boolean') return { field: 'siteSupplementEntry' };
+  const siteTravelEntry = sent('siteTravelEntry');
+  if (typeof siteTravelEntry !== 'boolean') return { field: 'siteTravelEntry' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   const quotationValidDays = sent('quotationValidDays');
@@ -1121,6 +1130,7 @@ function readAddedChoices(
       siteQuotedWork,
       keepSiteDocuments,
       siteSupplementEntry,
+      siteTravelEntry,
       recoveryYearJuly,
       quotationValidDays,
     },
@@ -1536,6 +1546,7 @@ export function changedCards(
   if (differs('siteQuotedWork')) changed.push('siteQuotedWork');
   if (differs('keepSiteDocuments')) changed.push('keepSiteDocuments');
   if (differs('siteSupplementEntry')) changed.push('siteSupplementEntry');
+  if (differs('siteTravelEntry')) changed.push('siteTravelEntry');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   if (differs('quotationValidDays')) changed.push('quotationValidDays');
   return changed;

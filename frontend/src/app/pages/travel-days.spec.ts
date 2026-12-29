@@ -75,8 +75,8 @@ describe('TravelDays (BC35)', () => {
     for (const request of http.match((r) => r.url.startsWith('/api/v1/payroll/travel-year')))
       request.flush({ year: 2026, thresholdKilometres: 28_500, enabled, workers });
   };
-  const month = (value: string, days: TravelDay[]): void => {
-    http.expectOne(`${PATH}?month=${value}`).flush({ month: value, days });
+  const month = (value: string, days: TravelDay[], fromSite: object[] = []): void => {
+    http.expectOne(`${PATH}?month=${value}`).flush({ month: value, days, fromSite });
   };
 
   beforeEach(async () => {
@@ -113,6 +113,18 @@ describe('TravelDays (BC35)', () => {
     );
   }
   const submit = () => root().querySelector('form')?.dispatchEvent(new Event('submit'));
+
+  it('names the supervisor who recorded a day from the site', async () => {
+    set('#travel-month', '2026-06', 'change');
+    month(
+      '2026-06',
+      [day('a', '2026-06-01', 'train', 58), day('b', '2026-06-02', 'own', 12)],
+      [{ id: 'b', by: 'Sam (demo)' }],
+    );
+    await settle(fixture);
+    const marks = [...root().querySelectorAll('[data-from-site]')];
+    expect(marks.map((mark) => mark.textContent)).toEqual(['Entered from the site by Sam (demo)']);
+  });
 
   it('shows a month per worker and day, notes a day under 10 km and states no amount', async () => {
     expect(text()).toContain('No travel recorded for this month.');

@@ -1450,6 +1450,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Heures avec un supplément signalées sur chantier',
     en: 'Hours with a supplement entered on site',
   },
+  'choice.siteTravelEntry': {
+    nl: 'Dagelijks vervoer gemeld op de werf',
+    fr: 'Trajets quotidiens signalés sur chantier',
+    en: 'Daily travel entered on site',
+  },
   'choice.flexiJobs': {
     nl: 'Flexi-jobbers',
     fr: 'Travailleurs en flexi-job',

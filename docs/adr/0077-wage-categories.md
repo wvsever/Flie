@@ -43,7 +43,7 @@ The travel agreement of 30 September 2019 (156421/CO/124) pays by means of trave
 - **Kilometres are typed, never taken from a trip or a location.** A vehicle trip ([ADR 0021](0021-vehicles-and-mileage.md)) says what a vehicle drove, not what a passenger is owed.
 - **Privacy.** The audit names the worker and the date, not the role or the distance. The days are in the person's data export (`travelDays`), deleted on erasure, and deleted with the approved time records of their week ([ADR 0012](0012-record-retention.md)).
 
-Not built at the time: the 28,500 km a year that gives a mobility day (built since, see the next amendment). Still not built: the two parts of art. 7, rates and allowances, entry by a crew leader, entry for a whole crew at once (built since, see the last amendment), and a check against vehicle trips.
+Not built at the time: the 28,500 km a year that gives a mobility day (built since, see the next amendment). Still not built: the two parts of art. 7, rates and allowances, entry by a crew leader (a supervisor can since 29 December 2026, see the last amendment), entry for a whole crew at once (built since, see the amendment of 25 December 2026), and a check against vehicle trips.
 
 Alternatives considered: columns in the payroll file (kilometres counted twice); one role per day (a train and bus trip could not be recorded).
 
@@ -61,7 +61,7 @@ The travel agreement of 5 February 2026 (198496/CO/124, `pc124-cao-2026-02-05-tr
 
 **Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. The register of the federal labour service of 24 December 2026 shows no royal decree making the 2026 agreement generally binding; since its notice of 1 April 2026 it binds the other PC 124 employers from 16 April 2026, unless a written individual contract departs from it (Act of 5 December 1968, art. 26). No specialist has validated the count.
 
-Not built: planning or recording the mobility day itself, and its pay. A worker can read their own total since 26 December 2026 (last amendment).
+Not built: planning or recording the mobility day itself, and its pay. A worker can read their own total since 26 December 2026 (see that amendment).
 
 ## Amendment: supplements and own tools (24 December 2026)
 
@@ -102,3 +102,17 @@ Accepted by the agent; no migration and nothing new is stored. Built locally wit
 - Nobody sees a colleague's kilometres, and supervisors see none of their crew's. The card needs a connection.
 
 Since 27 December 2026 the weekly office e-mail counts those dates too ([ADR 0137](0137-office-registers.md#amendment-27-december-2026-starters-and-toilets-in-the-weekly-e-mail)).
+
+## Amendment, 29 December 2026: daily travel recorded from the site
+
+Accepted by the agent under the owner's words of 28 December 2026 that such choices are the company's. The supervisor often knows who was in the van and how far it drove; until now the office typed it over. No migration.
+
+- **A company choice, off by default** (`siteTravelEntry`, [ADR 0045](0045-company-choices.md)).
+- **Who and when, as for the hours with a supplement** ([ADR 0118](0118-pay-records-per-worker.md#amendment-29-december-2026-recorded-from-the-site)): a supervisor of the site today and on that day, from today up to six days back, for a worker planned there that day. An archived site is refused. Both now share one check (`site-crew-entry.ts`).
+- **Never their own travel.** It counts towards pay, so the office records it.
+- **The same record** in the same table, with one total per worker, day and way of travelling. A second one is refused, which tells the supervisor that a total is already there, but not how much.
+- **Nothing is read back, changed or removed**, and no address or route is asked. The page repeats only what was just sent. The office corrects.
+- **The office sees who recorded a line**, from the audit event `travel-day.reported`. After that event's period the line no longer says it.
+- **A connection is needed**; nothing is kept on the phone. The same content sent again after a lost answer counts once.
+
+Rejected: filling in the kilometres from the vehicle's trips, because a trip does not say who sat in the van. Evidence: [EV-3ef66260-2540-4c9f-b66d-547f5f34148c](../evidence/ev-3ef66260-2540-4c9f-b66d-547f5f34148c.md).

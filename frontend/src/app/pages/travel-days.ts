@@ -16,16 +16,14 @@ import { I18n } from '../i18n/i18n.service';
 import { crewNotice, CrewPicker, recordForEach } from '../shared/crew';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
+import { belowAllowance, totalKilometres, travelCsv, type TravelDay } from '../shared/travel-days';
 import {
-  belowAllowance,
-  parseKilometres,
-  totalKilometres,
-  TRAVEL_ARTICLES,
-  TRAVEL_ROLES,
-  travelCsv,
-  type TravelDay,
-  type TravelRole,
-} from '../shared/travel-days';
+  describeTravel,
+  kilometreLabel,
+  NO_TRAVEL,
+  TravelFields,
+  type Travel,
+} from './travel-fields';
 import { TravelYearCard } from './travel-year';
 
 /** One worker's day: its totals per role, and whether it stays under 10 km. */
@@ -56,7 +54,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-travel-days',
-  imports: [RouterLink, TravelYearCard, AgreementLinks, CrewPicker],
+  imports: [RouterLink, TravelYearCard, AgreementLinks, CrewPicker, TravelFields],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -107,35 +105,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
               (input)="date.set($any($event.target).value)"
             />
           </div>
-          <div class="field">
-            <label class="field-label" for="travel-role">{{ i18n.t('travelDays.role') }}</label>
-            <select
-              id="travel-role"
-              aria-describedby="travel-role-hint"
-              (change)="role.set($any($event.target).value)"
-            >
-              @for (option of roles; track option) {
-                <option [value]="option" [selected]="option === role()">
-                  {{ i18n.t(roleKey(option)) }}
-                </option>
-              }
-            </select>
-            <span id="travel-role-hint" class="muted small">{{ hint() }}</span>
-          </div>
-          <div class="field">
-            <label class="field-label" for="travel-km">{{ i18n.t('travelDays.km') }}</label>
-            <input
-              id="travel-km"
-              type="text"
-              inputmode="decimal"
-              required
-              autocomplete="off"
-              aria-describedby="travel-km-hint"
-              [value]="kilometres()"
-              (input)="kilometres.set($any($event.target).value)"
-            />
-            <span id="travel-km-hint" class="muted small">{{ i18n.t('travelDays.kmHint') }}</span>
-          </div>
+          <flie-travel-fields (travelChange)="travel.set($event)" />
           <flie-crew-picker
             [workers]="active()"
             [first]="workerId()"
@@ -183,7 +153,14 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                           }
                           @for (value of day.days; track value.id) {
                             <div class="row">
-                              <span class="row-main">{{ describe(value) }}</span>
+                              <div class="row-main">
+                                <span>{{ describe(value) }}</span>
+                                @if (fromSite().get(value.id); as name) {
+                                  <span class="muted" data-from-site>{{
+                                    i18n.t('siteReport.by', { name })
+                                  }}</span>
+                                }
+                              </div>
                               <div class="row-actions">
                                 <button
                                   type="button"
@@ -233,7 +210,6 @@ export class TravelDays implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
-  protected readonly roles = TRAVEL_ROLES;
   /** Null while the chosen month has not been read. */
   private readonly days = signal<readonly TravelDay[] | null>(null);
   private readonly workers = signal<readonly Worker[]>([]);
@@ -249,16 +225,14 @@ export class TravelDays implements OnInit {
   /** The others of a crew, by id; the person chosen above may be among them. */
   protected readonly crew = signal<ReadonlySet<string>>(new Set());
   protected readonly date = signal('');
-  protected readonly role = signal<TravelRole>('passenger');
-  protected readonly kilometres = signal('');
+  protected readonly travel = signal<Travel>(NO_TRAVEL);
   protected readonly active = computed(() =>
     this.workers()
       .filter((worker) => worker.active && !worker.erased)
       .sort((a, b) => a.displayName.localeCompare(b.displayName)),
   );
-  protected readonly hint = computed(() =>
-    this.i18n.t(`travelDays.hint.${this.role()}`, { article: TRAVEL_ARTICLES[this.role()] }),
-  );
+  /** Which days a supervisor recorded from the site, and who; absent in an earlier answer. */
+  protected readonly fromSite = signal<ReadonlyMap<string, string>>(new Map());
   private readonly names = computed(
     () => new Map(this.workers().map((worker) => [worker.id, worker.displayName])),
   );
@@ -296,19 +270,12 @@ export class TravelDays implements OnInit {
       });
   }
 
-  protected roleKey(role: TravelRole): MessageKey {
-    return `travelDays.role.${role}`;
-  }
-
   protected km(value: number): string {
-    return new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 1 }).format(value);
+    return kilometreLabel(this.i18n, value);
   }
 
   protected describe(value: TravelDay): string {
-    return this.i18n.t('travelDays.value', {
-      role: this.i18n.t(this.roleKey(value.role)),
-      km: this.km(value.kilometres),
-    });
+    return describeTravel(this.i18n, value);
   }
 
   protected dated(value: TravelDay): string {
@@ -324,10 +291,13 @@ export class TravelDays implements OnInit {
     if (month !== this.month()) this.days.set(null);
     this.month.set(month);
     try {
-      const { days } = await this.api.get<{ days: TravelDay[] }>(
-        `/payroll/travel-days?month=${month}`,
-      );
-      if (this.month() === month) this.days.set(days);
+      const { days, fromSite = [] } = await this.api.get<{
+        days: TravelDay[];
+        fromSite?: { id: string; by: string }[];
+      }>(`/payroll/travel-days?month=${month}`);
+      if (this.month() !== month) return;
+      this.fromSite.set(new Map(fromSite.map(({ id, by }) => [id, by])));
+      this.days.set(days);
     } catch (error: unknown) {
       this.fail(error);
     }
@@ -336,7 +306,7 @@ export class TravelDays implements OnInit {
   protected async add(): Promise<void> {
     const worker = this.active().find((w) => w.id === this.workerId());
     if (worker === undefined || this.date() === '') return;
-    const kilometres = parseKilometres(this.kilometres());
+    const { role, kilometres } = this.travel();
     if (kilometres === null) {
       this.notice.set({ text: this.i18n.t('travelDays.badKm'), error: true });
       return;
@@ -345,7 +315,7 @@ export class TravelDays implements OnInit {
       id: crypto.randomUUID(),
       workerId: worker.id,
       date: this.date(),
-      role: this.role(),
+      role,
       kilometres,
     };
     const crew = [

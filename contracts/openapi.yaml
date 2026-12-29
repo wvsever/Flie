@@ -17212,6 +17212,75 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/travel-days:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteTravelForm
+      summary: Whether a supervisor may record daily travel here, and the crew of a day (supervisors, ADR 0077).
+      description: >-
+        For the supervisors of the site today; another site is 404. enabled says whether the company
+        lets supervisors enter it; the crew is who was planned at the site that day without the reader, and is empty
+        while it is false. No recorded travel is returned.
+      parameters:
+        - name: day
+          in: query
+          required: false
+          description: Today or one of the six days before; today when left out.
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The form.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, today, enabled, crew]
+                properties:
+                  siteLabel: { type: string }
+                  today: { type: string, format: date }
+                  enabled: { type: boolean }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSiteTravelDay
+      summary: Record a crew member's travel on one day from the site (supervisors, ADR 0077).
+      description: >-
+        The supervisor supervised the site that day, today or up to six days back, and the worker was planned there;
+        never for oneself. The answer repeats nothing. The same id and fields again answer 200. 409 switched-off,
+        site-archived, role-taken, mutation-reused. 422 not-supervised, diary-window, not-on-site or own-travel.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TravelDay' }
+      responses:
+        '200': { description: Recorded before. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recorded, replayed]
+                properties:
+                  recorded: { type: boolean, const: true }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/site-reports:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -17728,12 +17797,21 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [month, days]
+                required: [month, days, fromSite]
                 properties:
                   month: { type: string }
                   days:
                     type: array
                     items: { $ref: '#/components/schemas/TravelDay' }
+                  fromSite:
+                    type: array
+                    description: Which of the days a supervisor recorded from the site, and who.
+                    items:
+                      type: object
+                      required: [id, by]
+                      properties:
+                        id: { type: string, format: uuid }
+                        by: { type: string }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
     post:
@@ -18467,6 +18545,7 @@ paths:
                 siteQuotedWork: { type: boolean }
                 keepSiteDocuments: { type: boolean }
                 siteSupplementEntry: { type: boolean }
+                siteTravelEntry: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
@@ -26579,6 +26658,7 @@ components:
           siteQuotedWork,
           keepSiteDocuments,
           siteSupplementEntry,
+          siteTravelEntry,
           recoveryYearJuly,
           quotationValidDays,
           weatherListActivity,
@@ -26892,6 +26972,9 @@ components:
         siteSupplementEntry:
           type: boolean
           description: Whether supervisors record hours with a sector supplement for the crew at their own sites (BC35, ADR 0118); off by default, and needs paySpecialWork or payShiftHours.
+        siteTravelEntry:
+          type: boolean
+          description: Whether supervisors record the daily travel of the crew at their own sites (BC35, ADR 0077); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -27191,6 +27274,7 @@ components:
               siteQuotedWork,
               keepSiteDocuments,
               siteSupplementEntry,
+              siteTravelEntry,
               quotationValidDays,
               recoveryYear,
               weatherList,
@@ -27303,6 +27387,7 @@ components:
             siteQuotedWork: { $ref: '#/components/schemas/CompanyChoiceChange' }
             keepSiteDocuments: { $ref: '#/components/schemas/CompanyChoiceChange' }
             siteSupplementEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            siteTravelEntry: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }

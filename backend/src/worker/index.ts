@@ -326,6 +326,7 @@ import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
 import * as siteReports from '../application/site-reports';
 import * as siteSupplements from '../application/site-supplement-hours';
+import * as siteTravel from '../application/site-travel-days';
 import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import { D1SiteReportStore } from './adapters/d1-site-report-store';
@@ -4935,7 +4936,24 @@ function travelDayDeps(c: Context): travelDays.TravelDayDeps {
   };
 }
 
+const siteTravelDeps = (c: Context): siteTravel.SiteTravelDeps => ({
+  ...c.sites,
+  travel: new D1TravelDayStore(c.env.DB),
+  choices: new D1CompanyChoicesStore(c.env.DB),
+  crewMessages: new D1CrewMessageStore(c.env.DB),
+});
+
 const TRAVEL_DAY_HANDLERS = {
+  'worksite.travel.form': siteRead(
+    (c) =>
+      siteTravel.siteTravelForm(siteTravelDeps(c), c.actor, id(c), c.url.searchParams.get('day')),
+    (value) => value,
+  ),
+  'worksite.travel.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteTravel.addSiteTravelDay(siteTravelDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
   'travelDays.list': siteRead(
     (c) => travelDays.listTravelDays(travelDayDeps(c), c.actor, c.url.searchParams.get('month')),
     (value) => value,
