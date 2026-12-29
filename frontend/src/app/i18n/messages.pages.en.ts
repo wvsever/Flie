@@ -4634,6 +4634,8 @@ export const pagesEn = {
   'openSnags.more': 'This list stops at {count} snags. There are more on the sites themselves.',
   'openSnags.searchHint': 'Search by site, place, description or company.',
   'openSnags.none': 'No snag is open on an active site.',
+  'openSnags.offline':
+    'No signal. This phone read the list on {date} at {time}. What was recorded, fixed or accepted since is not in it.',
   'openSnags.noMatch': 'No snag matches this choice.',
   'openSnags.print': 'Print this list',
   'openSnags.printedSearch': 'Only what matches the search “{query}”.',

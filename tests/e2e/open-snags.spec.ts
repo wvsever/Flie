@@ -1,5 +1,11 @@
 import { expect, test } from './fixtures';
-import { asAdmin, collectProblems, expectNoAxeViolations, signInAs } from './support';
+import {
+  asAdmin,
+  collectProblems,
+  expectNoAxeViolations,
+  installedForOffline,
+  signInAs,
+} from './support';
 
 test.use({ freshDataPerTest: true });
 
@@ -64,4 +70,40 @@ test("the office finds one company's snags on all sites; a supervisor sees their
   await expect(rows).toHaveCount(2);
   await expect(rows.filter({ hasText: 'Gutter (demo)' })).toHaveCount(0);
   expect(problems).toEqual([]);
+});
+
+test('without a signal the page shows the list the phone last read', async ({
+  browser,
+  baseURL,
+}) => {
+  await asAdmin(baseURL, async (api, headers) => {
+    const response = await api.post(`/api/v1/worksites/${HARBOUR}/snags`, {
+      headers,
+      data: {
+        id: crypto.randomUUID(),
+        location: 'Cellar (demo)',
+        description: 'Damp wall (demo)',
+        responsibleEmployerId: ROOFING,
+      },
+    });
+    expect(response.status()).toBe(201);
+  });
+  const context = await browser.newContext({ serviceWorkers: 'allow' });
+  const phone = await context.newPage();
+  await signInAs(phone, /Alex Admin/);
+  await installedForOffline(phone);
+  await phone.goto('/open-snags');
+  await phone.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  const row = phone.locator('[data-snag]').filter({ hasText: 'Cellar (demo)' });
+  await expect(row).toBeVisible();
+
+  await context.setOffline(true);
+  await phone.reload();
+  await expect(phone.locator('[data-kept]')).toContainText('No signal.');
+  await expect(row).toBeVisible();
+  await expectNoAxeViolations(phone);
+  await context.setOffline(false);
+  await expect(phone.locator('[data-kept]')).toHaveCount(0);
+  await expect(row).toBeVisible();
+  await context.close();
 });

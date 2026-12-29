@@ -101,4 +101,15 @@ Evidence: [EV-7ff2deb4-c040-4ba6-99f3-0fceb7a6e3d2](../evidence/ev-7ff2deb4-c040
 
 ## Amendment, 28 December 2026: one e-mail for all sites
 
-Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). An administrator e-mails a company its open snags on all sites from the same page. What the letter holds and how long it is kept stands in [ADR 0190](0190-letters-by-email.md#amendment-a-subcontractors-snags-on-all-sites-28-december-2026). `GET /open-snags` now names the own company, which gets no such letter. Still not built: the page without a signal.
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). An administrator e-mails a company its open snags on all sites from the same page. What the letter holds and how long it is kept stands in [ADR 0190](0190-letters-by-email.md#amendment-a-subcontractors-snags-on-all-sites-28-december-2026). `GET /open-snags` now names the own company, which gets no such letter. The page without a signal has an amendment of its own, below.
+
+## Amendment, 29 December 2026: that page without a signal
+
+Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). No migration and no change on the server.
+
+- **The phone keeps the list it last read**, for the signed-in account, as it already does for each site's own snags. Without a signal the page shows it with the day and time it was read, and says that later changes are not in it. The choices, the search and printing work; the paper says it too.
+- **No letter from a kept list**, because a snag may have been fixed since.
+- **With a signal again** the page reads the list anew, and once more two seconds later when that failed: a browser says it is online a moment before its network answers. Somebody the server refuses keeps no copy; a phone that never opens the page with a signal again keeps its last one.
+- Snags recorded without a signal wait on their site's own list and are not added here.
+
+Evidence: [EV-3bbee075-62bf-463d-a10c-acc04a8bb180](../evidence/ev-3bbee075-62bf-463d-a10c-acc04a8bb180.md).

@@ -1,15 +1,17 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ViewEncapsulation,
   computed,
   inject,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Api } from '../api/api';
+import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { AccountCache } from '../offline/account-cache';
 import { ListSearch } from '../shared/list-search';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { PRINT_AREA_STYLES, printArea } from '../shared/print-area';
@@ -47,6 +49,14 @@ export interface OpenSnags {
   readonly ownCompanyId: string | null;
 }
 
+/** The list as this phone last read it, for a place without a signal. */
+interface KeptSnags {
+  readonly readAt: string;
+  readonly page: OpenSnags;
+}
+const KEPT = 'open-snags';
+const AGAIN_MS = 2000;
+
 /** What the page shows: everything, what still has to be fixed, what is late or what to accept. */
 const PARTS = ['all', 'open', 'late', 'fixed'] as const;
 type Part = (typeof PARTS)[number];
@@ -56,7 +66,8 @@ const NOBODY = 'nobody';
 /**
  * What is still to be fixed or accepted on every active site (BC19, ADR 0040), for administrators
  * and for supervisors on the sites they lead today. One company's snags on all sites stand
- * together, for a call or a visit, also on paper. Changes are made on the site's own list.
+ * together, for a call or a visit, also on paper. Changes are made on the site's own list. Without a signal it shows the list as this
+ * phone last read it.
  */
 @Component({
   selector: 'flie-open-snags',
@@ -73,6 +84,11 @@ const NOBODY = 'nobody';
       <h1>{{ i18n.t('openSnags.title') }}</h1>
       <p class="small muted">{{ i18n.t('openSnags.hint') }}</p>
       <flie-run-message [run]="run" />
+      @if (readAt(); as readAt) {
+        <p class="notice small" role="note" data-kept>
+          {{ i18n.t('openSnags.offline', moment(readAt)) }}
+        </p>
+      }
       @if (page(); as page) {
         @if (page.more) {
           <p class="notice small" role="note">
@@ -192,6 +208,9 @@ const NOBODY = 'nobody';
           @if (page.more) {
             <p>{{ i18n.t('openSnags.more', { count: page.snags.length }) }}</p>
           }
+          @if (readAt(); as readAt) {
+            <p>{{ i18n.t('openSnags.offline', moment(readAt)) }}</p>
+          }
           <p>{{ i18n.t('snags.printedOn', { date: i18n.formatLocalDate(today()) }) }}</p>
           @for (group of groups(); track group.snags[0]?.worksiteId) {
             <h2>{{ group.siteLabel }}</h2>
@@ -236,9 +255,12 @@ export default class OpenSnagsPage {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly session = inject(Session);
+  private readonly cache = inject(AccountCache);
   protected readonly profile = inject(CompanyProfile);
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly page = signal<OpenSnags | null>(null);
+  /** When the kept list on screen was read; null for one the server just gave. */
+  protected readonly readAt = signal<string | null>(null);
   protected readonly parts = PARTS;
   protected readonly nobody = NOBODY;
   protected readonly company = signal('');
@@ -279,13 +301,14 @@ export default class OpenSnagsPage {
 
   /**
    * The company an administrator can e-mail all its open snags to, whatever the other choices show;
-   * never the own company, nor from a list that was cut off.
+   * never the own company, nor from a list that was cut off or is kept on the phone.
    */
   protected readonly mailable = computed(() => {
     const page = this.page();
     const id = this.company();
     if (!this.session.isAdmin() || page === null || page.more || id === page.ownCompanyId)
       return null;
+    if (this.readAt() !== null) return null;
     const party = this.companies().find((each) => each.id === id);
     const open = forCompany(page.snags, id).filter((snag) => snag.state === 'open');
     return party === undefined || open.length === 0 ? null : { ...party, open };
@@ -296,6 +319,12 @@ export default class OpenSnagsPage {
   >(null);
 
   constructor() {
+    window.addEventListener('online', this.back);
+    inject(DestroyRef).onDestroy(() => {
+      this.gone = true;
+      clearTimeout(this.again);
+      window.removeEventListener('online', this.back);
+    });
     void this.run.do(() => Promise.resolve());
   }
 
@@ -306,6 +335,35 @@ export default class OpenSnagsPage {
   protected today(): string {
     return localToday(this.profile.timeZone());
   }
+
+  /** The day and time of a kept list, in the company's time zone. */
+  protected moment(at: string): { date: string; time: string } {
+    const timeZone = this.profile.timeZone();
+    return {
+      date: this.i18n.formatLocalDate(localToday(timeZone, new Date(at))),
+      time: new Date(at).toLocaleTimeString(this.i18n.locale(), { timeZone, timeStyle: 'short' }),
+    };
+  }
+
+  /** Whether the page shows a kept list, or none. */
+  private old(): boolean {
+    return this.readAt() !== null || this.page() === null;
+  }
+
+  private gone = false;
+  private again: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * The signal came back: reads the list again, and once more a little later when that failed,
+   * because a browser says so a moment before its network answers.
+   */
+  private readonly back = (): void => {
+    clearTimeout(this.again);
+    if (!this.old()) return;
+    void this.run.refresh().then(() => {
+      if (this.old() && !this.gone)
+        this.again = setTimeout(() => void this.run.refresh(), AGAIN_MS);
+    });
+  };
 
   protected chooseCompany(id: string): void {
     this.mailing.set(null);
@@ -333,6 +391,23 @@ export default class OpenSnagsPage {
   }
 
   private async load(): Promise<void> {
-    this.page.set(await this.api.get<OpenSnags>('/open-snags'));
+    try {
+      const page = await this.api.get<OpenSnags>('/open-snags');
+      this.readAt.set(null);
+      this.page.set(page);
+      await this.cache.put(KEPT, { readAt: new Date().toISOString(), page } satisfies KeptSnags);
+    } catch (error: unknown) {
+      if (!(error instanceof ApiError)) throw error;
+      // Somebody who may no longer read it keeps no copy either.
+      if (error.status === 403 || error.status === 404) {
+        this.page.set(null);
+        await this.cache.drop(KEPT);
+      }
+      const kept = error.status === 0 ? await this.cache.get<KeptSnags>(KEPT) : undefined;
+      if (kept === undefined) throw error;
+      this.mailing.set(null);
+      this.readAt.set(kept.readAt);
+      this.page.set(kept.page);
+    }
   }
 }

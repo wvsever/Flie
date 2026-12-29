@@ -4772,6 +4772,8 @@ export const pagesFr: PageMessages = {
     'Cette liste s’arrête à {count} réserves. Il y en a d’autres sur les chantiers mêmes.',
   'openSnags.searchHint': 'Cherchez par chantier, endroit, description ou entreprise.',
   'openSnags.none': 'Aucune réserve n’est ouverte sur un chantier actif.',
+  'openSnags.offline':
+    'Pas de réseau. Ce téléphone a lu la liste le {date} à {time}. Ce qui a été noté, levé ou accepté depuis n’y figure pas.',
   'openSnags.noMatch': 'Aucune réserve ne correspond à ce choix.',
   'openSnags.print': 'Imprimer cette liste',
   'openSnags.printedSearch': 'Seulement ce qui correspond à la recherche « {query} ».',
