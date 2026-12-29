@@ -1,0 +1,843 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dc88e84dd4ddcdd8b3ad7501",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rw630a"
+  },
+  "baseCommit": "71a16d1787ec422f7412a50b85d1ed81b461c33c",
+  "startedAt": "2026-12-29T13:09:31Z",
+  "completedAt": "2026-12-29T13:20:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2001031386-faolex-fr",
+      "sourceSha256": "16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd"
+    },
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-decision-305-2024-electricity-technical-regulation-amendment",
+      "sourceSha256": "527f167f026d640f180a0ae5cbb9d6e1d63205e7bf9ca8598062d5495dd3576c"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+    "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+    "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+    "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+    "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+    "lk-fd571624-b450-4939-9b82-6c8aed44d77b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "87d9ad2feadf4634d5465b00feb6736d62aa74ef4daa14e71520fdb052ff9f89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": [
+            "e15",
+            "e16"
+          ],
+          "explanation": "The condition says that a household cut without permission of the justice of the peace is allowed only for a serious threat to safety or to the network. The last paragraph of art. 25sexies, section 4 (p-2c8a64b381ce47dfabb888d6) gives a second case: where a supplier asks for a cut of a point without a contract, the permission is no longer required once the final customer did not regularise within forty days or the absence of a final customer is confirmed. The word 'only' is therefore wrong, and it contradicts the linked record lk-3564fd64, which states this second case. It also narrows the duty to inform by registered letter, which art. 25sexies, section 4, attaches to any cut made without that permission on the basis of the article.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove 'only' and name both cases, or refer to lk-3564fd64 for the cases and state the registered letter with the reasons, the duration and a copy to Brugel for every cut without permission under art. 25sexies, section 4."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/4/text",
+          "evidenceIds": [
+            "e18",
+            "e19"
+          ],
+          "explanation": "Art. 30novies, section 2, of the Ordinance also deals with the suspensive effect of a complaint that the disputes service takes up and with provisional measures. The remedy condition does not mention them; for a user whose access is suspended they matter.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one sentence on the suspensive effect and the provisional measures, with a quotation from art. 30novies, section 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cd1869105c230f328b28dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb29e0697dc669c84c7fa919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b730bd2b45adf17a70dba392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27faa47ca825737e6586d874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b01b04d8242a70966e60da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e10bf337516a175e86fbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e04de8f84fa6f1d65745fd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56"
+      }
+    },
+    {
+      "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+      "inputSha256": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/8/text",
+          "evidenceIds": [
+            "e32",
+            "e33"
+          ],
+          "explanation": "The winter condition says that a household is not cut off between 1 October and 31 March, except for safety. Art. 25octies, section 6, words the ban for cuts that rest on permission of the justice of the peace and for points whose contract ends in the winter period. The general wording can be read more broadly than the text.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the two situations that art. 25octies, section 6, covers."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8688991247104a5562272cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa28c2cdbeb5b1f24cb8afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8714923eeb7fe3e8235e738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2743edb3471169a60331f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ae60a0b577b62eb0310830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f851ca13b2bdae66479ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05639a93bbf67c18e4862ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b785308fd11902e4caabb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995414996e8594a7807fa888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ca8e0c16f6ae8db955bd0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2244b1b20a8e54bf0e4d66b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ad7c5599df4f7128ac5a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd182b63ae6ebadb33831636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b754e23c0388be142d2d57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f84b118090f826187c80666f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ff2ec654909d3dc6ca2c029",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fbf1eacbff89a8e9d23b414",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58faa581f1f81143d89b6251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a998ce8f697bdfe8666d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d788bbd42dae8b35cd2d2b20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63cabe4344bb40cb39d5ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5c6db4945d6db205ed3fff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f98a4657249c5d0d65fdcd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58987bf2bdb5ac26f5ec5a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5100716cfce116a0b0c9a1e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b4d02075a508394a7b5a68d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+      "inputSha256": "84c40f8feeefc3de6279d18d764335fa77593d44d95108bd1430e98fa1b84774",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/evidence",
+          "evidenceIds": [],
+          "explanation": "The record has no graph link to the sibling records on art. 4.34, sections 1 and 4 (lk-3564fd64 and lk-4cb14ffc).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider RELATED links; no change to the rule is needed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f428d6e384cf5264dbc48680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfe583f39da86aa4e6c7f8b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068efaec622ee19fcca617e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57c2e76f1ba76f534d1c3b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57f0b885ff4053f7d2683cef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "84c40f8feeefc3de6279d18d764335fa77593d44d95108bd1430e98fa1b84774",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+      "inputSha256": "1b99f1b62b5606c8f02a1b299105226ec94779b6bacca10fa189aa8086835615",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059d551a609cfba46cab18a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668a9bec97d7aebe5889a1f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491d0a61edc1aa56c616d441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0cfc72c09579b04eb5fc045",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-758583baa56148ed99e9b32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5669cfa28896a5375251861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d8d4ecfcf449e5011831da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7af11e3bf430f7667f239dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-837960fe770916d51f5345b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f0f8f50f73083e5ea2138ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8939da567914d7203f643b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbe9cebee81a9dd43305ae03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "1b99f1b62b5606c8f02a1b299105226ec94779b6bacca10fa189aa8086835615",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+      "inputSha256": "085dd6f9f20e0d9de212688522b623d4830030913229de123196a90ff01636ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5556139a9b446c3625d2f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8540ae00df4c94410f382e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "1b99f1b62b5606c8f02a1b299105226ec94779b6bacca10fa189aa8086835615"
+      },
+      "attestation": {
+        "propositionSha256": "085dd6f9f20e0d9de212688522b623d4830030913229de123196a90ff01636ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+      "inputSha256": "e46baf271409885d79904307be0dca73688e046da228db13bad75ea345543126",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ee74868837fda991d3f1c80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac28e485b553b6978a2f544a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068efaec622ee19fcca617e8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56"
+      },
+      "attestation": {
+        "propositionSha256": "e46baf271409885d79904307be0dca73688e046da228db13bad75ea345543126",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+      "inputSha256": "d36ccd42f33dba25c0ee20266fdd44eb456ded9886747a7acd8f54d57d16751d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/3/text",
+          "evidenceIds": [],
+          "explanation": "The condition on a judgment that ends a household's supply contract does not mention the delay of one month that art. 25octies, section 5, of the Ordinance sets before the cut.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the delay or refer to art. 25octies, section 5."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b3f448c48805de03f0e45d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbf026c99493ccca4e4f592d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20bebc8d38f1aca93c7b0fde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e17777442de7d2d256f967d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eace1a8fe1786c4b04075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a0a233ccd56d4c6e280eafd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56"
+      },
+      "attestation": {
+        "propositionSha256": "d36ccd42f33dba25c0ee20266fdd44eb456ded9886747a7acd8f54d57d16751d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+      "inputSha256": "7773273517b14d0751d4a51966814e1721251367d452db1e13adb7f60a320b44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0f3233b674a809c4c41f155",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059d551a609cfba46cab18a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668a9bec97d7aebe5889a1f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f0f8f50f73083e5ea2138ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8939da567914d7203f643b48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "1b99f1b62b5606c8f02a1b299105226ec94779b6bacca10fa189aa8086835615"
+      },
+      "attestation": {
+        "propositionSha256": "7773273517b14d0751d4a51966814e1721251367d452db1e13adb7f60a320b44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fd571624-b450-4939-9b82-6c8aed44d77b",
+      "inputSha256": "dc084a41220c9e05ed9e6ee52f8ec12b3ca09b464ad25c44f925bc8c8d74a156",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b67d9dca12ccd6c16614325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Brussels electricity Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived.",
+        "Network operator tariffs, model access contract and implementing orders: not read."
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56"
+      },
+      "attestation": {
+        "propositionSha256": "dc084a41220c9e05ed9e6ee52f8ec12b3ca09b464ad25c44f925bc8c8d74a156",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rule compared with the Dutch and French coordinated regulation at 1 April 2026 and with Brugel decision 259 for the start on 1 April 2024. What the record takes from the Ordinance is confirmed only as the text of 18 February 2025; its present applicability stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 71a16d1787ec422f7412a50b85d1ed81b461c33c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 71a16d1787ec422f7412a50b85d1ed81b461c33c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.8
+    }
+  ],
+  "notes": "Reviewed without opening earlier reviews of these records. Dutch Gazette pages 32485, 32521 and 32522 of 18 March 2024 were also read as page images; the French page images were not opened."
+}
