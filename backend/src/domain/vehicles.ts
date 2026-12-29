@@ -39,6 +39,10 @@ export interface Vehicle extends EmissionFacts {
   readonly unit: OdometerUnit;
   readonly state: RecordState;
   readonly version: number;
+  /** The day the next service is due, as the office typed it (ADR 0215); null when not recorded. */
+  readonly serviceDueOn: LocalDate | null;
+  /** The odometer reading the next service is due at, in the vehicle's unit; null when not recorded. */
+  readonly serviceDueReading: number | null;
 }
 
 /** One worker's use of one vehicle over an inclusive date range; a null end is open-ended. */

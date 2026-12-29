@@ -35,6 +35,7 @@ import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
+import { SERVICES_DUE } from './services-due';
 
 interface Row {
   id: string;
@@ -86,7 +87,8 @@ const PAPERS_DUE = `SELECT
   ${QUOTATIONS_TO_ASK} AS quotations,
   (SELECT count(*) FROM ${CLAIMS_DUE}) AS claims,
   ${RECEIPTS_TO_REPAY} AS repayments,
-  ${INBOX_UNREAD} AS inbox`;
+  ${INBOX_UNREAD} AS inbox,
+  ${SERVICES_DUE} AS services`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what

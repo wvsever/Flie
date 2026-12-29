@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import { D1VehicleStore } from '../../src/worker/adapters/d1-vehicle-store';
 import worker from '../../src/worker/index';
 import { DEMO, call, json, resetDatabase, signIn, workerEnv } from '../support/api';
@@ -140,6 +141,66 @@ describe('vehicles', () => {
         .bind(vehicle.id)
         .first('n'),
     ).toBe(1);
+  });
+
+  it('keep when the next service is due, by day and reading, for administrators only', async () => {
+    const created = await json<Vehicle>(await createVehicle());
+    const patch = (body: object, cookie = admin): Promise<Response> =>
+      call(`/api/v1/vehicles/${created.id}`, { method: 'PATCH', cookie, body });
+    expect(created).toMatchObject({ serviceDueOn: null, serviceDueReading: null });
+    const service = { serviceDueOn: '2027-02-01', serviceDueReading: 50_000 };
+    expect((await patch({ ...service, version: 1 }, supervisor)).status).toBe(403);
+    const saved = await patch({ ...service, version: 1 });
+    expect(await json(saved)).toMatchObject({ ...service, version: 2 });
+    expect((await patch({ serviceDueOn: null, version: 1 })).status).toBe(409);
+    for (const [body, field] of [
+      [{ serviceDueOn: '2027-02-30' }, 'serviceDueOn'],
+      [{ serviceDueOn: '1999-12-31' }, 'serviceDueOn'],
+      [{ serviceDueReading: 0 }, 'serviceDueReading'],
+      [{ serviceDueReading: 10_000_000 }, 'serviceDueReading'],
+      [{ serviceDueReading: '50000' }, 'serviceDueReading'],
+    ] as const) {
+      const refused = await patch({ ...body, version: 2 });
+      expect(refused.status).toBe(422);
+      expect(await json(refused)).toMatchObject({ field });
+    }
+    // Another change leaves the service as it is; null clears one half only.
+    expect(await json(await patch({ label: 'Van 2 (demo)', version: 2 }))).toMatchObject(service);
+    expect(await json(await patch({ serviceDueOn: null, version: 3 }))).toMatchObject({
+      serviceDueOn: null,
+      serviceDueReading: 50_000,
+    });
+  });
+
+  it('count in the weekly office e-mail when a service is near, by the rules of the Overview', async () => {
+    const day = today();
+    const count = async (): Promise<number> =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', day, day)).counts.services;
+    const { id } = await json<Vehicle>(await createVehicle());
+    let version = 1;
+    const set = async (body: object): Promise<number> => {
+      const response = await call(`/api/v1/vehicles/${id}`, {
+        method: 'PATCH',
+        cookie: admin,
+        body: { ...body, version: version++ },
+      });
+      expect(response.status).toBe(200);
+      return count();
+    };
+    expect(await count()).toBe(0);
+    expect(await set({ serviceDueOn: addDays(day, 15) })).toBe(0);
+    expect(await set({ serviceDueOn: addDays(day, 14) })).toBe(1);
+    expect(await set({ serviceDueOn: null, serviceDueReading: 1_000 })).toBe(0); // No trip yet.
+    await env.DB.prepare(
+      `INSERT INTO vehicle_trips (id, vehicle_id, worker_id, trip_date, recorded_start_reading,
+         recorded_end_reading, start_reading, end_reading, recorded_by, recorded_at, updated_at)
+       SELECT ?1, ?2, ?3, ?4, 48900, 49000, 48900, 49000, (SELECT id FROM users LIMIT 1), ?5, ?5`,
+    )
+      .bind(crypto.randomUUID(), id, ROBIN, day, new Date().toISOString())
+      .run();
+    expect(await set({ serviceDueReading: 50_001 })).toBe(0);
+    expect(await set({ serviceDueReading: 50_000 })).toBe(1);
+    expect(await set({ state: 'archived' })).toBe(0);
   });
 
   it('cannot be archived while an assignment runs today or later', async () => {

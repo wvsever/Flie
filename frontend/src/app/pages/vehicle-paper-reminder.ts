@@ -15,6 +15,7 @@ import { derogationsEndingSoon } from '../shared/derogations-ending';
 import { localToday, shiftDays } from '../shared/today';
 import { papersEndingSoon, type VehiclePaperAnswer } from './vehicle-paper-rules';
 import { paperName } from './vehicle-papers';
+import { servicesDue } from './vehicle-service-rules';
 
 /** Reminders listed by name; the rest are counted. */
 const LISTED = 5;
@@ -22,7 +23,8 @@ const LISTED = 5;
 /**
  * The Overview's reminder about vehicle papers (BC45, ADR 0049), for administrators: papers of
  * active vehicles whose last day is within the company's reminder period, with no later paper
- * of the same kind recorded, and their derogations for a low-emission zone (BC21). Shown only when there is something to say; a failure leaves it
+ * of the same kind recorded, their derogations for a low-emission zone (BC21), and the next service
+ * the office typed (ADR 0215). Shown only when there is something to say; a failure leaves it
  * out. Nothing is sent by e-mail, and nothing blocks a trip.
  */
 @Component({
@@ -30,6 +32,19 @@ const LISTED = 5;
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (services(); as services) {
+      <div class="notice" role="status" data-service-reminder>
+        <p>{{ i18n.t('vehicleService.reminder', { count: services.length }) }}</p>
+        <ul>
+          @for (item of services.slice(0, listed); track item.id) {
+            <li>{{ item.text }}</li>
+          }
+        </ul>
+        <p>
+          <a routerLink="/vehicles">{{ i18n.t('vehiclePapers.openVehicles') }}</a>
+        </p>
+      </div>
+    }
     @if (reminder(); as reminder) {
       @if (reminder.items.length > 0) {
         <div class="notice" role="status">
@@ -100,6 +115,29 @@ export class VehiclePaperReminder implements OnInit {
     return { days: reminderDays, items };
   });
 
+  protected readonly services = computed(() => {
+    const answer = this.answer();
+    if (answer === null) return null;
+    const due = servicesDue(
+      answer.vehicles,
+      localToday(this.company.timeZone()),
+      answer.papers.reminderDays,
+    );
+    const items = due.map(({ vehicle, day, reading }) => ({
+      id: vehicle.id,
+      text: this.i18n.t('vehicleService.reminderItem', {
+        vehicle: vehicle.label,
+        when: [
+          ...(day === null ? [] : [this.i18n.formatLocalDate(day)]),
+          ...(reading === null
+            ? []
+            : [`${new Intl.NumberFormat(this.i18n.locale()).format(reading)} ${vehicle.unit}`]),
+        ].join(' · '),
+      }),
+    }));
+    return items.length === 0 ? null : items;
+  });
+
   ngOnInit(): void {
     void this.load();
   }
@@ -113,8 +151,6 @@ export class VehiclePaperReminder implements OnInit {
       const { derogations } = await this.api.get<{ derogations: Derogation[] }>(
         `/low-emission-derogations?from=${today}&to=${to}`,
       );
-      // A company that records neither pays for no further read.
-      if (papers.papers.length === 0 && derogations.length === 0) return;
       const [{ vehicles }, { zones }] = await Promise.all([
         this.api.get<{ vehicles: VehicleView[] }>('/vehicles'),
         derogations.length === 0
