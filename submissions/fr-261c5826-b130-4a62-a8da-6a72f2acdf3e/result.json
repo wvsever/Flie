@@ -1,0 +1,771 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7baa4e5f203e84069b6b9ad1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-tr1936c"
+  },
+  "baseCommit": "e103563e8a3057a7d6b53054c7c8379127c811f8",
+  "startedAt": "2026-12-29T09:56:00Z",
+  "completedAt": "2026-12-29T10:33:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "sourceSha256": "473086ffb9e1b656d7bdf38fc9be0799525eefdf9aa10d23db3376f0a3d6e87c"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "sourceSha256": "5e787630726cd3660f8dc171e808dc144b310181a84fe64687c20ffc4f64fc3f"
+    },
+    {
+      "sourceId": "pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06",
+      "sourceSha256": "2faac225122dc3d834945823c47912ca090ba04dd40fe415bb50334e6b52d8a6"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12",
+      "sourceSha256": "16c114d016ba544fa39837ce770cc5626c79669fc34bb82c0084a9cc2c1ac483"
+    },
+    {
+      "sourceId": "pc124-cao-binding-2015-04-10-working-conditions-123026",
+      "sourceSha256": "f0e1a3a019458ede634aa8d926957c694cb9b307f437f98e00a6c581d78293d0"
+    },
+    {
+      "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+      "sourceSha256": "3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd"
+    },
+    {
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    },
+    {
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "sourceSha256": "70eeb4d322b9251f22b4cfbfc5ee4664edd33475ab1392cd57ad1418ada4c588"
+    }
+  ],
+  "assigned": [
+    "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+    "lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c",
+    "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+    "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+    "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+    "lk-e8d59948-85fa-4a49-b327-117f35ca8130"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+      "inputSha256": "0f319a6857112384f148eaf45f89314928313fc154fcd14e27fcba77df1613ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 37/13, first paragraph, also lets the dismissed worker ask for a transition path, and the fourth paragraph caps the placement at the notice period still to be worked. The record states neither; its limitation mentions only the minimum duration.",
+          "proposedCorrection": "Add that the worker may ask for a path and that the placement lasts at most as long as the notice period to be worked.",
+          "evidenceIds": [
+            "e1",
+            "e6"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The early ending is given only as \"observing a notice period\". The fifth paragraph fixes it: art. 37/2, § 1, if the user ends the path and § 2 if the worker does, on seniority counted from the start of the path; and if the user ends it, the worker may leave the path by counter-notice with immediate effect.",
+          "proposedCorrection": "State the art. 37/2 basis, the seniority start and the counter-notice.",
+          "evidenceIds": [
+            "e9"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The note that attendance obligations \"sit with the user (art. 19 of the 1987 Act)\" goes further than the cited text. Art. 37/13 and art. 19 put the labour-protection rules of the workplace on the user; art. 19 lists working time, work rules, health and safety and more, but not construction attendance registration. That duty has its own legal basis, which this record does not cite.",
+          "proposedCorrection": "Limit the note to the labour-protection rules of art. 19, or cite the attendance legislation separately.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ea041b52c64f0db64b696be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce69a865fffd15197878fd0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 19 of the Act of 24 July 1987"
+        },
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31 of the Act of 24 July 1987"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree on the minimum duration of the transition path: not archived"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0f319a6857112384f148eaf45f89314928313fc154fcd14e27fcba77df1613ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian private-sector employment contracts; art. 37/13 in force since 20 November 2022 in the archived consolidation. Applies to construction employers that dismiss with notice.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c",
+      "inputSha256": "944b345c99a395fbcb2b4b9164727c29abc81bc84e2cbb387e5a0138982b5519",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition says that \"for construction\" the royal decree of 16 December 1981 derogates from art. 27. Art. 1 of that decree covers only joint committee 124 undertakings with one of the listed normal activities. The limit appears in the limitations only.",
+          "proposedCorrection": "Put the limit to the activities listed in art. 1 of the 1981 decree in the condition itself.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The a contrario reading is openly marked as an interpretation. The archived RVA infosheet E29 supports it: ordinary wage is due when work could start and then had to stop. It is guidance, not law, and is not cited.",
+          "proposedCorrection": "Optionally cite the infosheet as guidance.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6399be20768115fc56b60dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06ba2f66911e030dbf9f8b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8b176d38b7634e7e44e4f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RVA infosheet E29, guidance"
+        }
+      ],
+      "unreadSources": [
+        "RVA instructions other than infosheet E29: not read"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "944b345c99a395fbcb2b4b9164727c29abc81bc84e2cbb387e5a0138982b5519",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 is named in art. 46, § 2, of the unemployment royal decree. Limited to days without a wage entitlement under the 1981 decree.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+      "inputSha256": "45145cd593f4578f80a06861cdec8674db24e6d271b1c7ac892aa83c28d47561",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The counting rule itself was inserted by the Act of 27 June 2021 and applies from 25 July 2021 (arts. 52, § 6, and 70). Only the sentences on workers outside the 1963 decree date from 1 March 2023 (Act of 28 November 2022). The single date 1 March 2023 understates how long the main rule has applied, and the note speaks only in general of an earlier wording.",
+          "proposedCorrection": "Say in the note that the counting rule applies from 25 July 2021 and only the delegation to the King from 1 March 2023.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "explanation": "The days granted under art. 2, 5°, of the royal decree of 28 August 1963 decide which absence days can be counted. That decree is not archived and was not read; the record says so.",
+          "proposedCorrection": "Archive the 1963 decree and check art. 2, 5°.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "missingSource": "Royal decree of 28 August 1963 on retaining normal wages for short leave, art. 2, 5°"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47cdaeaaee240bbd957b2d1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-669c2d6be90903fcda456fca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36be5b4828df968126626c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d64550fdfb3334a704e9c32",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 August 1963, art. 2, 5°: not archived"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "45145cd593f4578f80a06861cdec8674db24e6d271b1c7ac892aa83c28d47561",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Blue-collar and white-collar workers under arts. 52, 70 and 71 as archived, including construction. The 1963 decree was not read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+      "inputSha256": "88fb6d7b56493ac0e0dbaea89dbcef91234ac536951dee317b385286e335165b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "Art. 22bis, § 5, also requires the term of the clause to be set having regard to the cost and duration of the training. The record gives only the three-year maximum, so any term up to three years could look acceptable.",
+          "proposedCorrection": "Add that the term must take account of the cost and the duration of the training.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "For the shortage-occupation derogation, § 8 says that the place of employment decides which regional list applies, and that the King may draw up a different list. The record speaks only of \"the regional lists\".",
+          "proposedCorrection": "Add the place-of-employment rule and the power of the King.",
+          "evidenceIds": [
+            "e15"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/3/text",
+          "explanation": "The next article of the same generally binding agreement (181689/CO/124, art. 60, passage p-68b43383ad0fca03262c0083) says that a training clause under art. 22bis may be added to the contract when the worker follows training. It bears on the open question how art. 59 relates to art. 22bis and is not mentioned. The question itself is rightly kept as unresolved.",
+          "proposedCorrection": "Mention art. 60 next to the unresolved question.",
+          "evidenceIds": [
+            "e30"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/quantities/0/text",
+          "explanation": "The amount of EUR 44,447 and the extended joint-committee agreement (until 31 December 2026) are correct on the review date but end two days later. The 2027 amount is mentioned from secondary sources only.",
+          "proposedCorrection": "Update when the 2027 amounts and any extension of the agreement are archived.",
+          "evidenceIds": [
+            "e16",
+            "e31"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "missingSource": "Official 2027 indexation notice and any extension of agreement 181689/CO/124 after 31 December 2026"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40b36279f31fd66a70b8f8a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-935468092eba26ee8973c77b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410555a40393beaa1a6aa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f64f6b79eb92a3933d93278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec1a0b5eefe1f42daa5e418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9764cc80371f7c767812fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0206dbd04986d6b0f2093e0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25050c81814fcd11fbd2fb7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213e2bf76e10fa93ffd2f6e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5586e368a5e669841a6ef211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2b02aba753f12e84d37f0ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e3e2857f626a447929f0a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68b43383ad0fca03262c0083",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 60 of agreement 181689/CO/124"
+        }
+      ],
+      "unreadSources": [
+        "Official 2027 indexation notice: not archived",
+        "FOD WASO page on the training clause: not archived, not read"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "88fb6d7b56493ac0e0dbaea89dbcef91234ac536951dee317b385286e335165b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment contracts in general, including joint committee 124, on the archived text on 29 December 2026. The open point on art. 59 of agreement 181689/CO/124 stays UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "0f21e7044ecd82294b82373c6b5fa8d9fed13adc96c8ef781ba8ef7ec1243bdf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The exclusion of students employed for more than 12 months by the same employer is stated in the title and in the exceptions, but e11 to e13 do not show it. It rests on a guidance page that is not archived; the royal decree of 14 July 1995 is not archived either. The record says this openly. The page still carried this rule in a copy retrieved on 28 December 2026.",
+          "proposedCorrection": "Archive the royal decree of 14 July 1995 and the guidance page, then cite them; until then keep the wording \"according to official guidance\".",
+          "evidenceIds": [
+            "e11",
+            "e12"
+          ],
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "BOUNDED",
+          "missingSource": "Royal decree of 14 July 1995 excluding certain categories of students (current text)"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The Act counts the \"duration of the engagement\" without saying how it is measured. The record does not say whether the agreed term or the time actually worked counts. The federal employment service (page not archived) counts from the actual start of work to the end of employment. The choice decides between three and seven days.",
+          "proposedCorrection": "Add the open point and the reading of the federal employment service as guidance.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/4/text",
+          "explanation": "Art. 122 literally allows categories of students to be excluded from the scope of \"this Act\", not only from the student rules. That an excluded student falls under the ordinary notice rules is therefore a reading, supported by guidance, but the record gives it as a plain consequence.",
+          "proposedCorrection": "Mark the statement as an interpretation and mention the literal wording of art. 122.",
+          "evidenceIds": [
+            "e11"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The record has no start date, while the footnote to art. 130 dates the third paragraph (reference to arts. 37, 37/1 and 37/4) to 1 January 2014. The start of the notice periods themselves is not shown in the archived text.",
+          "proposedCorrection": "Add the dated part with its footnote and keep the rest UNKNOWN.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d3e2d9035b659d357c9bc1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638bf1e82e5e03cc312039c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6120d8e02f04f2b12b849f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4193835a7f64c2751dff64d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cb47c1f964c71563711595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-827086bae4f59c54e076af18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a072eff1b1d9ee2f9ca33ec3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 37"
+        },
+        {
+          "passageId": "p-ccf359ce17276a7123e1e7a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 37/1"
+        },
+        {
+          "passageId": "p-21e4c127deca6a76388d5d3a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 37/4"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 July 1995 on excluded students: not archived",
+        "Version of art. 126, first paragraph, before the change marked \"onbepaald\": not in the archived text"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0f21e7044ecd82294b82373c6b5fa8d9fed13adc96c8ef781ba8ef7ec1243bdf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Student contracts under title VII of the Act as archived. The excluded categories rest on guidance only.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+      "inputSha256": "98bdd920038a9543670a5024af10dea32d555269f95a03bea42c1edfef1e64e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The trigger of art. 126, second paragraph, is misstated. The Act names missing particulars on the start and end dates, \"het werkrooster of inzake de verwijzing naar het toepasselijke werkrooster in het arbeidsreglement\". The record says only \"missing start/end dates or working schedule\". Read as written, a student contract that refers to the applicable schedule in the work rules would count as deficient, and the employer would wrongly be held to the conditions of an open-ended contract. The proof that no harm was done also covers that missing reference (e5), which the record leaves out. The trigger is moreover not quoted: e4 and e5 quote only the consequence and the exception.",
+          "proposedCorrection": "Write: no writing under art. 123, or a writing without the start and end dates, or without the work schedule or a reference to the applicable schedule in the work rules; no effect where the employer proves that the missing schedule or reference caused the student no harm. Quote the opening words of the second paragraph.",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The record joins the duty of art. 125 (sending copies) with the consequences of art. 126 (missing writing), which have a different trigger and can be amended separately. The consequences are not quantities, and lk-d669b23c-e04d-46f2-95a1-aca2c01fd825 states them too.",
+          "proposedCorrection": "Split the consequences of art. 126 into their own record, or explain why they stay here.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ],
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The seven days follow the start of the performance of the contract (\"het begin van de uitvoering van de overeenkomst\"). \"Start of the contract\" can be read as the signing date. The action text has it right.",
+          "proposedCorrection": "Write \"after the start of performance of the contract\".",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The note says that the data set by the King (Dimona) were not read. The royal decree of 5 November 2002 is now archived; its art. 7 (p-43466fcadae227899e930923) lists the extra data for students, and its report says the copy no longer has to be sent. Without this the reader cannot see when the exemption applies.",
+          "proposedCorrection": "Read art. 7 of the Dimona decree, cite it for the exemption and renew the note.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ae8aa2a281314333f6f349f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6120d8e02f04f2b12b849f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35846d3fa7b5fd11dd394afa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 124"
+        },
+        {
+          "passageId": "p-7797da723d6d5eb727650178",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 124"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 7 Dimona decree"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree designating the official of art. 125: not archived",
+        "Version of art. 126, first paragraph, before the change marked \"onbepaald\": not in the archived text"
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+      "inputSha256": "5feb926a9699ca30acd47a73ad22829d8d02b256b64e7ff317b80560f4691c7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/2/text",
+          "explanation": "Joint committees may specify the application rules of the clause for their sector (art. 65, § 2). The record does not mention this, nor whether joint committee 124 has designated functions for the middle wage band. That stays UNKNOWN.",
+          "proposedCorrection": "Mention the power and the open point for joint committee 124.",
+          "evidenceIds": [
+            "e6",
+            "e10"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "missingSource": "Any joint committee 124 agreement on non-compete clauses"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The 2026 amounts are correct on the review date but end two days later. The 2027 amounts are mentioned from a secondary source only. The Gazette notice was not checked, as the record says.",
+          "proposedCorrection": "Update when the 2027 amounts are archived.",
+          "evidenceIds": [
+            "e25"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "missingSource": "Official 2027 indexation notice"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence/19",
+          "explanation": "The quotation stops in the middle of a word (\"de dag van de be\"), a remnant of the damaged file. The new copy reads \"de dag van de beëindiging van de overeenkomst voorafgaan\". The meaning is not affected.",
+          "proposedCorrection": "Extend the quotation to the end of the sentence.",
+          "evidenceIds": [
+            "e20"
+          ],
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4ca1b32dee560937cf9513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95308f099429ce76abbbfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c306b6652645cb47a4c6b43f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c884887b5315d44bf1efc03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410555a40393beaa1a6aa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official 2027 indexation notice: not archived",
+        "Joint committee 124 agreements on non-compete clauses: none found, existence UNKNOWN"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5feb926a9699ca30acd47a73ad22829d8d02b256b64e7ff317b80560f4691c7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contracts of manual workers under art. 65 as archived; amounts for 2026 from official information.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e103563e8a3057a7d6b53054c7c8379127c811f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e103563e8a3057a7d6b53054c7c8379127c811f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.0
+    }
+  ],
+  "notes": "Independent review of the revisions of PR 1936 against the archived texts. No earlier review, finding or verdict on these revisions was read. Research review, not legal advice."
+}
