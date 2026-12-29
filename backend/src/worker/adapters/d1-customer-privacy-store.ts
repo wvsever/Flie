@@ -63,6 +63,17 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
           WHERE e.customer_id = ?1 ORDER BY e.updated_at`,
   },
   {
+    // Signed copies of quotations for their projects (BC69, ADR 0067); the office gives the file.
+    name: 'signedQuotations',
+    sql: `SELECT p.label AS project, r.title, r.number AS version, s.size_bytes AS sizeBytes,
+            s.created_at AS addedAt
+          FROM quotation_signed_copies s JOIN quotation_revisions r ON r.id = s.revision_id
+            JOIN quotations q ON q.id = r.quotation_id JOIN projects p ON p.id = q.project_id
+          WHERE s.state = 'stored' AND p.id IN
+            (SELECT a.project_id FROM customer_project_access a WHERE a.customer_id = ?1)
+          ORDER BY s.created_at, s.id`,
+  },
+  {
     // Handover files they confirmed having received (BC40, ADR 0164).
     name: 'handoverReceipts',
     sql: `SELECT p.label AS project, s.number AS version, r.received_at AS receivedAt
@@ -237,6 +248,10 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            AND action LIKE 'quotation.renovation-loan-%'
            AND resource_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
         `DELETE FROM renovation_loans WHERE quotation_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
+        // Nobody can read a signed copy from here on; the nightly run deletes it (ADR 0067).
+        `UPDATE quotation_signed_copies SET revision_id = NULL WHERE revision_id IN
+           (SELECT r.id FROM quotation_revisions r WHERE r.quotation_id IN (${THEIR_QUOTATIONS}))
+           AND ${erased}`,
         `DELETE FROM customer_project_access WHERE customer_id = ?1 AND ${erased}`,
         // Their own words: the visit and its history stay with the office's records.
         `DELETE FROM visit_flags WHERE customer_id = ?1 AND ${erased}`,

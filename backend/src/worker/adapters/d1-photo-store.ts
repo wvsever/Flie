@@ -103,6 +103,8 @@ const FILE_TABLES = [
   'supplier_invoice_files',
   // The papers of damage and theft files (BC73, ADR 0139).
   'damage_papers',
+  // The signed copies of quotations (BC69, ADR 0067).
+  'quotation_signed_copies',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

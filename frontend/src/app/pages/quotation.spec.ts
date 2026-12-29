@@ -92,6 +92,9 @@ describe('QuotationPage (B1)', () => {
     // The last day the price holds, on the copy of a sent version (ADR 0172).
     for (const request of http.match((one) => one.url.endsWith('/follow-up')))
       request.flush({ validUntil: null, askAgainOn: null, lostReason: null, version: 0 });
+    // The signed copies of a sent version (BC69): none here, and never asked for a draft.
+    for (const request of http.match((one) => one.url.endsWith('/files')))
+      request.flush({ files: [], ready: true });
     http.verify();
     fixture.destroy();
   });
