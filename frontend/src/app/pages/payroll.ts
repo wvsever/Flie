@@ -64,6 +64,7 @@ import { PayrollMappingEditor } from './payroll-mapping';
           · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a> ·
           <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a> ·
           <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a> ·
+          <a routerLink="meal-days">{{ i18n.t('mealDays.title') }}</a> ·
           <a routerLink="team-work">{{ i18n.t('teamWork.title') }}</a>
           <flie-pay-record-links />
         </p>

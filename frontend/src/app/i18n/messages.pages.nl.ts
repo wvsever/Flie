@@ -10012,6 +10012,44 @@ export const pagesNl: PageMessages = {
   'planPartTime.late':
     '{name}, {date}: de laatste dag voor de kennisgeving was {last}. De werknemer mag deze wijziging weigeren.',
   'planPartTime.note': 'U kunt nog altijd publiceren. Termijnen en afwijkingen:',
+  'mealDays.title': 'Dagen voor maaltijdcheques',
+  'mealDays.intro':
+    'Hoeveel dagen elke werknemer in een kwartaal echt werkte, uit de goedgekeurde weken: één cheque per dag.',
+  'mealDays.quarter': 'Kwartaal',
+  'mealDays.previous': 'Vorig kwartaal',
+  'mealDays.next': 'Volgend kwartaal',
+  'mealDays.quarterName': 'Kwartaal {number} van {year}',
+  'mealDays.list': 'Dagen per werknemer',
+  'mealDays.early':
+    'De bouw-cao over maaltijdcheques begint op 1 april 2026. Voor dit kwartaal tellen alleen de regels van uw onderneming.',
+  'mealDays.correction': 'Zet het aantal cheques van dit kwartaal recht uiterlijk op {date}.',
+  'mealDays.days': 'Gewerkte dagen: {days}',
+  'mealDays.month': '{month}: {days}',
+  'mealDays.byHours': 'Cheques volgens uren: {count}',
+  'mealDays.waiting': 'Dagen die op goedkeuring wachten, niet geteld: {days}',
+  'mealDays.note.student':
+    'Dagen met een studentenovereenkomst: {days}. De bouw-cao geeft daarvoor geen cheques.',
+  'mealDays.note.flexi':
+    'Dagen met een flexi-job: {days}. De bouw-cao geeft daarvoor geen cheques.',
+  'mealDays.note.otherStaff':
+    'Dagen als personeel buiten PC 124: {days}. De bouw-cao gaat niet over hen.',
+  'mealDays.note.unknownStaff':
+    'Dagen waarvoor Flie niet weet of dit een arbeider onder PC 124 is: {days}.',
+  'mealDays.empty': 'Geen geregistreerde dagen in dit kwartaal.',
+  'mealDays.unknown':
+    'Niet geteld, omdat voor sommige dagen geen tewerkstelling geregistreerd is: {names}.',
+  'mealDays.download': 'Lijst downloaden (CSV)',
+  'mealDays.hoursTitle': 'In de plaats volgens uren tellen',
+  'mealDays.hoursHint':
+    'Alleen voor een onderneming met verschillende arbeidsregelingen tegelijk die deze methode vastlegde in een cao of, waar dat mag, in haar arbeidsreglement. Beide cijfers staan daarin. Flie bewaart ze niet.',
+  'mealDays.dailyHours': 'Normale uren per dag van een voltijdse werknemer',
+  'mealDays.maximumDays': 'Meeste dagen die een voltijdse werknemer in het kwartaal kan werken',
+  'mealDays.limitsTitle': 'Wat de lijst niet weet',
+  'mealDays.limits':
+    'Werk over middernacht telt op de dag waarop het begon. Uitzendkrachten staan er niet bij: vraag het uitzendkantoor naar hun cheques. Studenten en flexi-jobbers worden alleen vermeld als u die lijsten in Flie bijhoudt. Een maaltijd die uw onderneming betaalt of geeft, kan het aantal veranderen; Flie weet daar niets van.',
+  'mealDays.amounts': 'Hoeveel een cheque waard is, en andere toeslagen',
+  'mealDays.source':
+    'Cao 199088 van PC 124 van 19 maart 2026, art. 1 en 11 tot 13; koninklijk besluit van 28 november 1969, art. 19bis, § 2, 2°. Gelezen door een AI; geen jurist keek het na.',
   'teamWork.title': 'Ploegwerk op de werf',
   'teamWork.intro':
     'Geef aan wie op een werf samenwerkte en aan welke taak. Flie maakt dan de maandlijst voor uw loonadministratie.',

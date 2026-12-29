@@ -388,6 +388,7 @@ import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import * as partTime from '../application/part-time';
 import * as wageNotices from '../application/wage-notices';
 import * as teamWork from '../application/team-work';
+import { readWorkedDays } from '../application/worked-days';
 import * as travelDays from '../application/travel-days';
 import * as payRecords from '../application/pay-records';
 import * as privacyLog from '../application/privacy-log';
@@ -5153,6 +5154,11 @@ function teamWorkDeps(c: Context): teamWork.TeamWorkDeps {
 }
 
 const TEAM_WORK_HANDLERS = {
+  // Days worked, for counting meal vouchers (BC35, ADR 0118 amendment).
+  'workedDays.read': siteRead(
+    (c) => readWorkedDays(teamWorkDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
   'teamWork.read': siteRead(
     (c) => teamWork.readTeamWork(teamWorkDeps(c), c.actor, c.url.searchParams.get('month')),
     (value) => value,

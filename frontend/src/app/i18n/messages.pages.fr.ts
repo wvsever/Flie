@@ -10109,6 +10109,45 @@ export const pagesFr: PageMessages = {
   'planPartTime.late':
     '{name}, {date} : le dernier jour pour l’avis était le {last}. Le travailleur peut refuser ce changement.',
   'planPartTime.note': 'Vous pouvez toujours publier. Délais et dérogations :',
+  'mealDays.title': 'Jours pour les chèques-repas',
+  'mealDays.intro':
+    'Combien de jours chaque travailleur a réellement prestés dans un trimestre, d’après les semaines approuvées : un chèque par jour.',
+  'mealDays.quarter': 'Trimestre',
+  'mealDays.previous': 'Trimestre précédent',
+  'mealDays.next': 'Trimestre suivant',
+  'mealDays.quarterName': 'Trimestre {number} de {year}',
+  'mealDays.list': 'Jours par travailleur',
+  'mealDays.early':
+    'La CCT de la construction sur les chèques-repas commence le 1er avril 2026. Pour ce trimestre, seules les règles de votre entreprise comptent.',
+  'mealDays.correction': 'Rectifiez le nombre de chèques de ce trimestre au plus tard le {date}.',
+  'mealDays.days': 'Jours prestés : {days}',
+  'mealDays.month': '{month} : {days}',
+  'mealDays.byHours': 'Chèques selon les heures : {count}',
+  'mealDays.waiting': 'Jours en attente d’approbation, non comptés : {days}',
+  'mealDays.note.student':
+    'Jours sous contrat d’étudiant : {days}. La CCT de la construction n’accorde pas de chèques pour ceux-ci.',
+  'mealDays.note.flexi':
+    'Jours en flexi-job : {days}. La CCT de la construction n’accorde pas de chèques pour ceux-ci.',
+  'mealDays.note.otherStaff':
+    'Jours comme personnel hors CP 124 : {days}. La CCT de la construction ne les concerne pas.',
+  'mealDays.note.unknownStaff':
+    'Jours pour lesquels Flie ne sait pas s’il s’agit d’un ouvrier de la CP 124 : {days}.',
+  'mealDays.empty': 'Aucun jour enregistré ce trimestre.',
+  'mealDays.unknown':
+    'Non compté, car aucune occupation n’est enregistrée pour certains jours : {names}.',
+  'mealDays.download': 'Télécharger la liste (CSV)',
+  'mealDays.hoursTitle': 'Compter plutôt selon les heures',
+  'mealDays.hoursHint':
+    'Uniquement pour une entreprise qui applique plusieurs régimes de travail à la fois et qui a fixé cette méthode dans une CCT ou, là où c’est permis, dans son règlement de travail. Les deux chiffres y figurent. Flie ne les conserve pas.',
+  'mealDays.dailyHours': 'Heures normales par jour d’un travailleur à temps plein',
+  'mealDays.maximumDays':
+    'Nombre maximal de jours qu’un travailleur à temps plein peut prester dans le trimestre',
+  'mealDays.limitsTitle': 'Ce que la liste ignore',
+  'mealDays.limits':
+    'Le travail qui dépasse minuit compte pour le jour où il a commencé. Les intérimaires n’y figurent pas : renseignez-vous auprès de l’agence pour leurs chèques. Les étudiants et flexi-jobbers ne sont signalés que si vous tenez ces listes dans Flie. Un repas payé ou fourni par votre entreprise peut modifier le nombre ; Flie n’en sait rien.',
+  'mealDays.amounts': 'La valeur d’un chèque et les autres suppléments',
+  'mealDays.source':
+    'CCT 199088 de la CP 124 du 19 mars 2026, art. 1 et 11 à 13 ; arrêté royal du 28 novembre 1969, art. 19bis, § 2, 2°. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'teamWork.title': 'Travail en équipe sur chantier',
   'teamWork.intro':
     'Indiquez qui a travaillé ensemble sur un chantier et à quelle tâche. Flie établit alors la liste du mois pour votre service de paie.',

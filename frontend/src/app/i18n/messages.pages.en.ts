@@ -9840,6 +9840,44 @@ export const pagesEn = {
   'planPartTime.late':
     '{name}, {date}: the last day for notice was {last}. The worker may refuse this change.',
   'planPartTime.note': 'You can still publish. Notice days and deviations:',
+  'mealDays.title': 'Days for meal vouchers',
+  'mealDays.intro':
+    'How many days each worker really worked in a quarter, from the approved weeks: one voucher per day.',
+  'mealDays.quarter': 'Quarter',
+  'mealDays.previous': 'Previous quarter',
+  'mealDays.next': 'Next quarter',
+  'mealDays.quarterName': 'Quarter {number} of {year}',
+  'mealDays.list': 'Days per worker',
+  'mealDays.early':
+    'The construction agreement on meal vouchers starts on 1 April 2026. For this quarter, only your company’s own rules count.',
+  'mealDays.correction':
+    'Put the number of vouchers for this quarter right by {date} at the latest.',
+  'mealDays.days': 'Days worked: {days}',
+  'mealDays.month': '{month}: {days}',
+  'mealDays.byHours': 'Vouchers by hours: {count}',
+  'mealDays.waiting': 'Days waiting for approval, not counted: {days}',
+  'mealDays.note.student':
+    'Days on a student contract: {days}. The construction agreement gives no vouchers for them.',
+  'mealDays.note.flexi':
+    'Days on a flexi-job: {days}. The construction agreement gives no vouchers for them.',
+  'mealDays.note.otherStaff':
+    'Days as staff outside PC 124: {days}. The construction agreement is not about them.',
+  'mealDays.note.unknownStaff':
+    'Days for which Flie does not know whether this is a manual worker under PC 124: {days}.',
+  'mealDays.empty': 'No recorded days in this quarter.',
+  'mealDays.unknown': 'Not counted, because no employment is recorded for some days: {names}.',
+  'mealDays.download': 'Download the list (CSV)',
+  'mealDays.hoursTitle': 'Counting by hours instead',
+  'mealDays.hoursHint':
+    'Only for a company with several working-time schedules at the same time that laid this method down in a collective agreement or, where that is allowed, in its work rules. Both figures come from there. Flie does not keep them.',
+  'mealDays.dailyHours': 'Normal hours a day of a full-time worker',
+  'mealDays.maximumDays': 'Most days a full-time worker can work in the quarter',
+  'mealDays.limitsTitle': 'What the list does not know',
+  'mealDays.limits':
+    'Work over midnight counts on the day it started. Workers of an agency are left out: ask the agency about their vouchers. Students and flexi-jobbers are named only if you keep those lists in Flie. A meal your company pays or provides can change the number; Flie does not know about it.',
+  'mealDays.amounts': 'What a voucher is worth, and other supplements',
+  'mealDays.source':
+    'PC 124 agreement 199088 of 19 March 2026, arts. 1 and 11 to 13; royal decree of 28 November 1969, art. 19bis, § 2, 2°. An AI read them; no lawyer checked it.',
   'teamWork.title': 'Team work on site',
   'teamWork.intro':
     'Say who worked together on a site and on which task. Flie then makes the month’s list for your payroll office.',

@@ -60,3 +60,16 @@ Accepted by the agent under the owner's words of 28 December 2026 that such choi
 - **A connection is needed**; nothing is kept on the phone. The same content sent again after a lost answer counts once.
 
 Rejected: letting the office approve each line first, because the office already goes through the month before the file leaves; showing the supervisor the month, which would open pay facts about the crew to more people. Evidence: [EV-2d636244-3a07-4532-b129-ac2b38dbd763](../evidence/ev-2d636244-3a07-4532-b129-ac2b38dbd763.md).
+
+## Amendment, 29 December 2026: the days that give a meal voucher
+
+Accepted by the agent under the owner's wish of 24 December 2026 that Flie covers as much of the paperwork as possible. No migration, no new record and no company choice: administrators already read these hours.
+
+- **The rule.** PC 124 agreement 199088, art. 12, and the royal decree of 28 November 1969, art. 19bis, § 2, 2°: as many vouchers as days on which the worker really worked. Put right by the last day of the month after the quarter (art. 13).
+- **Payroll → Days for meal vouchers** (`/payroll/meal-days`) counts them per worker and quarter, from approved weeks (`GET /payroll/worked-days?month=`). A session counts on the local day it started, so two sessions on one day are one day. Days that wait for approval are shown apart and not counted.
+- **Only the company's own workers.** Days for an agency or another employer are left out; days without any recorded engagement are named, not lost.
+- **Notes, not exclusions.** The agreement leaves out students and flexi-jobbers (art. 1) and is about manual workers under PC 124. The page says on how many days one of those applies, or that Flie doesn't know, and still shows the count: a company may give vouchers under rules of its own.
+- **Counting by hours** is allowed only where a collective agreement or, in some companies, the work rules lay it down. The office types the normal hours a day and the quarter's maximum from there; Flie keeps neither.
+- **A CSV file** for the payroll office, built on the device.
+
+Not built: amounts and the worker's share, the monthly credit on expected days, meals the company pays or provides, and a check against the vouchers really ordered. An AI read the texts; no lawyer checked them. Evidence: [EV-4eddec0a-e462-41c2-98f0-9323e61120ef](../evidence/ev-4eddec0a-e462-41c2-98f0-9323e61120ef.md).

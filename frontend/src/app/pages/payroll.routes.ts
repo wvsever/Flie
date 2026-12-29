@@ -34,6 +34,11 @@ export default [
     path: 'weather-stops',
     loadComponent: () => import('./weather-month').then((m) => m.WeatherMonth),
   },
+  // The days that give a meal voucher, per quarter (BC35, ADR 0118 amendment).
+  {
+    path: 'meal-days',
+    loadComponent: () => import('./meal-days').then((m) => m.MealDays),
+  },
   // Who worked as a team on site, confirmed by the office (BC51, ADR 0125).
   {
     path: 'team-work',
