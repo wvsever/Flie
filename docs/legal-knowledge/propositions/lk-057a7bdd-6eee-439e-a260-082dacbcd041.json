@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-057a7bdd-6eee-439e-a260-082dacbcd041",
   "kind": "financial",
-  "title": "FOD WASO guidance (not law): the employability budget of art. 39ter of the Employment Contracts Act is EUR 1,840 from 1 January to 31 December 2026",
+  "title": "The employability budget of art. 39ter of the Employment Contracts Act is EUR 1,840 from 1 January to 31 December 2026 (Belgian Official Gazette notice of 13 November 2025, under art. 131)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Vanaf 1 januari 2026 worden de loonbedragen bepaald bij de wet van 3 juli 1978 betreffende de arbeidsovereenkomsten aangepast aan het algemene indexcijfer van de conventionele lonen voor bedienden (B.S. 13/11/2025)."
+    },
+    {
+      "id": "e8",
+      "sourceId": "be-2025203331-gazette-article",
+      "sourceSha256": "6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op 1 januari 2026 wordt bijgevolg het bedrag van:"
+    },
+    {
+      "id": "e9",
+      "sourceId": "be-2025203331-gazette-article",
+      "sourceSha256": "6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e",
+      "passageId": "p-6eb5cd030bb310d00067a6c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "d) 1.800 EUR, bedoeld bij het artikel 39ter (dat overeenstemt met een basisbedrag van 666,67 EUR op 1 januari 1985) op 1.840 EUR gebracht."
+    },
+    {
+      "id": "e10",
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "sourceSha256": "d8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931",
+      "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt op 01/01/2027 op 1.892 EUR gebracht"
     }
   ],
   "actor": {
@@ -82,8 +112,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Can use a one-off budget of EUR 1,840 for employability measures according to FOD WASO, instead of the base amount of EUR 1,800.",
-    "evidenceIds": ["e6", "e1"]
+    "text": "Can use a one-off budget of EUR 1,840 for employability measures, instead of the base amount of EUR 1,800.",
+    "evidenceIds": ["e8", "e9", "e6", "e1"]
   },
   "conditions": [
     {
@@ -96,17 +126,21 @@
     {
       "text": "The budget is adjusted every year to the index of conventional wages of white-collar workers of the third quarter; new amounts apply from 1 January of the following year (art. 131). The 2026 amount therefore ends on 31 December 2026.",
       "evidenceIds": ["e3", "e4", "e5"]
+    },
+    {
+      "text": "From 1 January 2027 the FOD WASO (official information, not law) gives EUR 1,892, referring to the Belgian Official Gazette of 30 November 2026; that notice is not archived, so the legal basis for 2027 is UNKNOWN here.",
+      "evidenceIds": ["e10"]
     }
   ],
   "quantities": [
     {
       "text": "EUR 1,840.",
-      "evidenceIds": ["e6"]
+      "evidenceIds": ["e8", "e9", "e6"]
     }
   ],
   "limitations": [
-    "FOD WASO refers to the Belgian Official Gazette of 13 November 2025; that notice is not archived, so the amount rests on guidance only.",
-    "The amount from 1 January 2027 is not archived and is unknown here.",
+    "The amount comes from the archived Gazette notice (be-2025203331-gazette-article); the FOD WASO news item gives the same figure. The notice also prints the index formula; this record cites the resulting amount, not the formula.",
+    "This record covers 2026 only. From 1 January 2027 the FOD WASO (official information, not law) gives EUR 1,892, referring to the Belgian Official Gazette of 30 November 2026; that notice is not archived, so the legal basis for 2027 is UNKNOWN here.",
     "Neither text says which date decides which yearly amount applies (dismissal, request or use of the budget).",
     "Split on 25 December 2026 from lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2; this record states only the indexed amount for 2026.",
     "Research proposition, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
@@ -115,8 +149,8 @@
     "applicationFrom": {
       "status": "KNOWN",
       "value": "2026-01-01",
-      "evidenceIds": ["e6", "e7"],
-      "note": "Date given by FOD WASO."
+      "evidenceIds": ["e8", "e9", "e6", "e7"],
+      "note": "Date given by the Gazette notice."
     },
     "applicationUntil": {
       "status": "KNOWN",
@@ -124,7 +158,7 @@
       "evidenceIds": ["e3", "e5"],
       "note": "Exclusive: art. 131 sets a new amount from 1 January of each following year."
     },
-    "verifiedOn": "2026-12-25"
+    "verifiedOn": "2026-12-29"
   },
   "relationships": [
     {
