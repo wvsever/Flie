@@ -23,6 +23,7 @@ interface Dossier {
     sessions: { workerId: string; workedMs: number }[];
     documents: { kind: string; reference: string }[];
     declarations: { reference: string }[];
+    registrations: Record<string, unknown>[];
   } | null;
   wellBeing: {
     toolboxTalks: { subject: string }[];
@@ -177,6 +178,57 @@ describe('inspection dossiers', () => {
     const text = JSON.stringify(dossier);
     for (const hidden of ['workedMs', 'SYNTH-limosa', 'Confidential reason', 'coordinatorWorkerId'])
       expect(text).not.toContain(hidden);
+  });
+
+  it('gives the social inspection the registrations of the site and days, refused ones too', async () => {
+    const send = (
+      worker: string,
+      site: string,
+      on: string,
+      state: string,
+      reference: string | null,
+    ) =>
+      env.DB.prepare(
+        `INSERT INTO official_submissions (id, provider, worker_id, worksite_id, declaration_reference, action,
+           occurred_at, registration_date, state, receipt_reference, problems, created_by, created_at, updated_at)
+         VALUES (?, 'ciao', ?, ?, 'SYNTH-D', 'in', ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(
+        crypto.randomUUID(),
+        worker,
+        site,
+        `${on}T06:00:00.000Z`,
+        on,
+        state,
+        reference,
+        state === 'rejected' ? '["SYNTH-CODE"]' : '[]',
+        DEMO.admin,
+        `${on}T06:00:00.000Z`,
+        `${on}T06:00:00.000Z`,
+      );
+    await env.DB.prepare('DELETE FROM official_submissions').run();
+    await env.DB.batch([
+      send(ROBIN, HARBOUR, day, 'received', 'SYNTH-RECEIPT'),
+      send(ROBIN, HARBOUR, addDays(day, -1), 'rejected', null),
+      send(ROBIN, HARBOUR, addDays(day, -7), 'received', 'SYNTH-BEFORE'),
+      send(ROBIN, HARBOUR, today, 'received', 'SYNTH-AFTER'),
+      send(KIM, YARD, day, 'received', 'SYNTH-ELSEWHERE'),
+    ]);
+    const dossier = await ask('social');
+    expect(dossier.social?.registrations).toEqual([
+      {
+        workerId: ROBIN,
+        provider: 'ciao',
+        action: 'in',
+        occurredAt: `${addDays(day, -1)}T06:00:00.000Z`,
+        registrationDate: addDays(day, -1),
+        state: 'rejected',
+        receiptReference: null,
+        problems: ['SYNTH-CODE'],
+      },
+      expect.objectContaining({ state: 'received', receiptReference: 'SYNTH-RECEIPT' }),
+    ]);
+    expect(dossier.people.map((p) => p.workerId)).toContain(ROBIN);
+    expect(JSON.stringify(await ask('well-being'))).not.toContain('SYNTH-RECEIPT');
   });
 
   it('names a former worker who was there, as not active', async () => {

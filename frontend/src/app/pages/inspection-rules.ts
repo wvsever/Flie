@@ -4,7 +4,7 @@
  * whom, and what is not recorded or needs a look. It never says that a document is required or
  * that a dossier is complete. Pure functions.
  */
-import type { SafetyKind } from '../api/models';
+import type { OfficialSubmission, SafetyKind } from '../api/models';
 import { shiftDays } from '../shared/today';
 import type { SiteSafetyRecord } from './site-safety-records';
 
@@ -126,6 +126,18 @@ export interface InspectionDossier {
       readonly startsOn: string;
       readonly endsOn: string | null;
     }[];
+    /** Official registrations sent from Flie (ADR 0017); absent from an older server. */
+    readonly registrations?: readonly Pick<
+      OfficialSubmission,
+      | 'workerId'
+      | 'provider'
+      | 'action'
+      | 'occurredAt'
+      | 'registrationDate'
+      | 'state'
+      | 'receiptReference'
+      | 'problems'
+    >[];
   } | null;
   readonly wellBeing: {
     readonly toolboxTalks: readonly SiteSafetyRecord[];
@@ -151,6 +163,7 @@ export type EvidenceItem =
   | 'engagement'
   | 'posting'
   | 'time'
+  | 'registration'
   | 'risk-assessment'
   | 'equipment'
   | 'product-sheet'
@@ -367,6 +380,15 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
         detail: [],
         days: [],
       });
+      const unconfirmed = unconfirmedDays(social.registrations ?? [], person.workerId);
+      if (unconfirmed.length > 0)
+        lines.push({
+          item: 'registration',
+          who: person.name,
+          state: 'partly',
+          detail: [],
+          days: unconfirmed.map(once),
+        });
       for (const engagement of person.engagements) {
         const own = dossier.employers.some(
           (employer) => employer.employerId === engagement.employerId && employer.ownCompany,
@@ -408,6 +430,30 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
     }
   }
   return lines;
+}
+
+/** Days with a registration that the service did not confirm, and no confirmed one of the same kind. */
+function unconfirmedDays(
+  registrations: NonNullable<NonNullable<InspectionDossier['social']>['registrations']>,
+  workerId: string,
+): string[] {
+  const own = registrations.filter((registration) => registration.workerId === workerId);
+  return [
+    ...new Set(
+      own
+        .filter(
+          (one) =>
+            one.state !== 'received' &&
+            !own.some(
+              (other) =>
+                other.state === 'received' &&
+                other.registrationDate === one.registrationDate &&
+                other.action === one.action,
+            ),
+        )
+        .map((one) => one.registrationDate),
+    ),
+  ];
 }
 
 const once = (day: string): Days => ({ from: day, until: day });

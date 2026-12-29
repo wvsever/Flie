@@ -26109,7 +26109,7 @@ components:
             address: { type: string }
         people:
           type: array
-          description: Everyone assigned to the site or with time recorded there in the period.
+          description: Everyone assigned to the site, or with time or a registration there in the period.
           items:
             type: object
             properties:
@@ -26143,6 +26143,35 @@ components:
             sessions: { type: array, items: { type: object } }
             documents: { type: array, items: { type: object } }
             declarations: { type: array, items: { type: object } }
+            registrations:
+              type: array
+              description: Official registrations of presence sent from Flie for this site, whatever the service answered.
+              items:
+                type: object
+                required:
+                  [
+                    workerId,
+                    provider,
+                    action,
+                    occurredAt,
+                    registrationDate,
+                    state,
+                    receiptReference,
+                    problems,
+                  ]
+                properties:
+                  workerId: { type: string, format: uuid }
+                  provider: { type: string, enum: [ciaw, ciao] }
+                  action: { type: string, enum: [in, out, presence] }
+                  occurredAt: { type: string, format: date-time }
+                  registrationDate: { $ref: '#/components/schemas/LocalDate' }
+                  state:
+                    type: string
+                    enum: [prepared, dispatching, received, rejected, outcome-unknown]
+                  receiptReference:
+                    type: [string, 'null']
+                    description: Present only with the service's positive receipt.
+                  problems: { type: array, items: { type: string } }
         wellBeing:
           type: [object, 'null']
           properties:

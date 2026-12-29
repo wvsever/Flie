@@ -16,6 +16,9 @@ test('an administrator makes a dossier for each kind of inspection', async ({ pa
   await expect(dossier.getByRole('heading', { name: 'Social inspection' })).toBeVisible();
   await expect(dossier).toContainText('Declaration of works');
   await expect(dossier).toContainText('Internal working time, not Checkinatwork');
+  await expect(
+    dossier.getByRole('heading', { name: 'Official registrations sent from Flie' }),
+  ).toBeVisible();
   await expect(dossier).not.toContainText('Prior notice');
   await expectNoAxeViolations(page);
 
@@ -26,6 +29,7 @@ test('an administrator makes a dossier for each kind of inspection', async ({ pa
   await expect(dossier).toContainText('Global prevention plan');
   await expect(dossier).not.toContainText('Internal working time');
   await expect(dossier).not.toContainText('Limosa');
+  await expect(dossier).not.toContainText('Official registrations');
   await expectNoAxeViolations(page);
 
   const earlier = page.getByRole('region', { name: 'Made earlier for this site' });

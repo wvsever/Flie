@@ -79,6 +79,28 @@ describe('SiteInspection', () => {
         ],
         documents: [],
         declarations: [{ reference: 'SYNTH-D', startsOn: '2026-01-01', endsOn: null }],
+        registrations: [
+          {
+            workerId: 'w1',
+            provider: 'ciao',
+            action: 'in',
+            occurredAt: '2026-01-12T06:01:00.000Z',
+            registrationDate: '2026-01-12',
+            state: 'received',
+            receiptReference: 'SYNTH-R',
+            problems: [],
+          },
+          {
+            workerId: 'w1',
+            provider: 'ciaw',
+            action: 'presence',
+            occurredAt: '2026-01-13T11:00:00.000Z',
+            registrationDate: '2026-01-13',
+            state: 'rejected',
+            receiptReference: null,
+            problems: ['X1'],
+          },
+        ],
       },
       wellBeing: null,
     });
@@ -93,6 +115,15 @@ describe('SiteInspection', () => {
     expect(root.querySelectorAll('[data-copy-on-site]')).toHaveLength(1);
     expect(section('inspection-time')).toContain('not Checkinatwork');
     expect(section('inspection-time')).toMatch(/12 Jan 2026Kim07:0015:308:00/);
+    expect(section('inspection-registrations')).toContain(
+      '12 Jan 2026KimCIaO · arrival · 07:01Received by the service, reference SYNTH-R',
+    );
+    expect(section('inspection-registrations')).toContain(
+      '13 Jan 2026KimCheckinatwork · daily presenceRefused by the service (X1). Not registered.',
+    );
+    expect(section('inspection-open')).toContain(
+      'The service did not confirm a registration · 13 Jan 2026',
+    );
     expect(section('inspection-outside')).toContain('Dimona declarations');
     expect(section('inspection-outside')).toContain('Inspection reports of cranes');
 

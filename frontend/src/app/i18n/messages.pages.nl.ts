@@ -7881,7 +7881,7 @@ export const pagesNl: PageMessages = {
   'inspection.kind.social': 'Sociale inspectie',
   'inspection.kind.well-being': 'Inspectie welzijn op het werk',
   'inspection.scope.social':
-    'Bevat personen, werkgevers, uren, detacheringsdocumenten, verzekeringen, basisveiligheidsopleiding en risicoanalyses. Laat de voorafgaande kennisgeving, de coördinator, toolboxmeetings en andere kwalificaties weg.',
+    'Bevat personen, werkgevers, uren, registraties verstuurd vanuit Flie, detacheringsdocumenten, verzekeringen, basisveiligheidsopleiding en risicoanalyses. Laat de voorafgaande kennisgeving, de coördinator, toolboxmeetings en andere kwalificaties weg.',
   'inspection.scope.well-being':
     'Bevat personen, werkgevers, veiligheidskwalificaties, risicoanalyses, toolboxmeetings, de voorafgaande kennisgeving, het bedrijf van de coördinator, en de preventieplannen en externe preventiedienst van het bedrijf. Laat uren, detacheringsdocumenten en verzekeringen weg.',
   'inspection.from': 'Eerste dag',
@@ -7924,10 +7924,23 @@ export const pagesNl: PageMessages = {
   'inspection.col.start': 'Begin',
   'inspection.col.stop': 'Einde',
   'inspection.col.worked': 'Gewerkt',
+  'inspection.registrations': 'Officiële registraties verstuurd vanuit Flie',
+  'inspection.registrationsHint':
+    'Alles wat Flie op deze dagen voor deze werf naar Checkinatwork of CIaO verstuurde, met het antwoord van de dienst. Alleen een lijn met een referentie is ontvangen.',
+  'inspection.registrationsNone':
+    'Flie verstuurde op deze dagen geen officiële registratie voor deze werf.',
+  'inspection.registration.unconfirmed': 'De dienst bevestigde een registratie niet',
+  'inspection.item.registration': 'Officiële aanwezigheidsregistratie',
+  'inspection.col.registration': 'Registratie',
+  'inspection.col.answer': 'Antwoord van de dienst',
+  'inspection.action.in': 'aankomst',
+  'inspection.action.out': 'vertrek',
+  'inspection.action.presence': 'dagelijkse aanwezigheid',
   'inspection.outside': 'Niet in dit dossier',
   'inspection.outsideHint':
     'Een inspecteur kan ook dit vragen. Vraag het aan je sociaal secretariaat of adviseur, of kijk in je eigen dossier.',
-  'inspection.outside.attendance': 'Registraties in Checkinatwork of CIaO',
+  'inspection.outside.attendance':
+    'Registraties in Checkinatwork of CIaO die niet vanuit Flie verstuurd zijn',
   'inspection.outside.dimona': 'Dimona-aangiften',
   'inspection.outside.contracts': 'Arbeids-, uitzend- en studentenovereenkomsten',
   'inspection.outside.pay': 'Individuele rekeningen, loonfiches en betaalbewijzen',
