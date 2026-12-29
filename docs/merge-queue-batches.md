@@ -54,6 +54,12 @@ against the older base commit in the pull request's metadata. A timeout
 (10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
+A created group keeps its combined CI for up to 10 minutes without a runner or job progress; every other reservation
+keeps the shorter runner wait (`FLIE_MERGE_QUEUE_CI_QUEUE_WAIT_MINUTES`, default 2). Closing a group wastes its run,
+and the replacement runs join the back of the same runner line: on 29 December 2026 group #1967 was closed after 2.5
+minutes during a shortage of GitHub runners, its CI still passed 18 minutes later, and #1963 merged 37 minutes after
+that.
+
 A PR that no group can take goes first when it is already up to date with main and its CI is green, or still running
 with the queue waiting for it. Otherwise a new worker, which does not know the PR its predecessor had reserved, would
 prepare a group for minutes, move main and discard that CI. Each head and base goes first at most once per worker, and

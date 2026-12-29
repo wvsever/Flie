@@ -1253,6 +1253,31 @@ class BatchTests(unittest.TestCase):
             batch.group_ci(q, source(), "ci.yml")
         self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
 
+    def test_created_group_outlasts_a_short_runner_shortage_but_a_source_does_not(self):
+        # Group #1967 was closed 2.5 minutes after creation while no runner was free.
+        now = datetime.datetime(2026, 12, 29, 20, 47, 23, tzinfo=datetime.timezone.utc)
+        run = {"id": 123, "status": "queued"}
+        q = SimpleNamespace(api=Mock(side_effect=lambda method, path: {"jobs": [], "total_count": 0}
+                            if "/attempts/" in path else {"workflow_runs": [run]}), notice=Mock(),
+                            ci_approval_state=Mock(return_value=("pending", [run], [])),
+                            latest_run=Mock(return_value=run), now=lambda: now,
+                            CI_QUEUE_WAIT_MINUTES=2, CI_STUCK_MINUTES=120)
+        group = source(1967, A, batch.PREFIX + "example")
+        for workflow in ("ci.yml", "legal-quality.yml"):
+            with self.subTest(workflow=workflow):
+                run["created_at"] = (now - datetime.timedelta(seconds=157)).isoformat()
+                self.assertEqual(batch.group_ci(q, group, workflow), "busy")
+                with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_RUNNER_WAIT_EXHAUSTED"):
+                    batch.group_ci(q, source(), workflow)
+                run["created_at"] = (now - datetime.timedelta(minutes=10, seconds=1)).isoformat()
+                with self.assertRaisesRegex(batch._recovery.InfrastructureFailure, "CI_RUNNER_WAIT_EXHAUSTED"):
+                    batch.group_ci(q, group, workflow)
+                # A longer configured wait still applies to groups.
+                q.CI_QUEUE_WAIT_MINUTES = 20
+                self.assertEqual(batch.group_ci(q, group, workflow), "busy")
+                q.CI_QUEUE_WAIT_MINUTES = 2
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
     def test_group_973_queued_aggregate_keeps_reservation_after_job_completion(self):
         # Actual observed timeline: 165s old run, last legal-index job
         # completed one second before the old two-minute abandonment.
