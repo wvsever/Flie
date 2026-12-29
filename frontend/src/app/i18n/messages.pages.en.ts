@@ -7402,6 +7402,16 @@ export const pagesEn = {
   'privacyPapers.periods': 'Record retention',
   'privacyPapers.source':
     'Follows arts. 13, 14, 28 and 30 of the GDPR. The papers cover only what Flie keeps, not your other files or tools. Flie does not say whether your company complies. Not validated by a specialist.',
+  'privacyIncident.open': 'Draft message',
+  'privacyIncident.openOne': 'Draft message: {line}',
+  'privacyIncident.title': 'Drafts about a data incident',
+  'privacyIncident.intro':
+    'What the authority and the people concerned must be told, filled in with what the log and your privacy papers hold. Complete the marked blanks yourself. Flie keeps no draft and sends nothing.',
+  'privacyIncident.paper.authority': 'For the Data Protection Authority',
+  'privacyIncident.paper.people': 'For the people concerned',
+  'privacyIncident.gone': 'This incident is not in the log any more.',
+  'privacyIncident.source':
+    'Follows art. 33(3) and art. 34(2) of the GDPR. The people must be told when the incident probably means a high risk for them; art. 34(3) names exceptions. Your company judges that. An AI reading; no lawyer checked it.',
   'privacyLog.title': 'Privacy requests and incidents',
   'privacyLog.intro':
     'Note who asked about their data and what went wrong with data. Flie shows the last day to answer and the 72-hour moment. It informs nobody.',

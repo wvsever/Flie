@@ -7544,6 +7544,16 @@ export const pagesNl: PageMessages = {
   'privacyPapers.periods': 'Bewaartermijnen',
   'privacyPapers.source':
     'Volgt art. 13, 14, 28 en 30 van de AVG. De papieren gaan alleen over wat Flie bewaart, niet over uw andere bestanden of programma’s. Flie zegt niet of uw bedrijf in orde is. Niet nagekeken door een specialist.',
+  'privacyIncident.open': 'Ontwerpbericht',
+  'privacyIncident.openOne': 'Ontwerpbericht: {line}',
+  'privacyIncident.title': 'Ontwerpen over een incident met gegevens',
+  'privacyIncident.intro':
+    'Wat de autoriteit en de betrokken mensen moeten weten, ingevuld met wat in het logboek en uw privacypapieren staat. Vul de gemarkeerde plaatsen zelf aan. Flie bewaart geen ontwerp en verstuurt niets.',
+  'privacyIncident.paper.authority': 'Voor de Gegevensbeschermingsautoriteit',
+  'privacyIncident.paper.people': 'Voor de betrokken mensen',
+  'privacyIncident.gone': 'Dit incident staat niet meer in het logboek.',
+  'privacyIncident.source':
+    'Volgt art. 33, lid 3 en art. 34, lid 2 van de AVG. De mensen moeten het weten als het incident waarschijnlijk een hoog risico voor hen inhoudt; art. 34, lid 3 noemt uitzonderingen. Uw bedrijf beoordeelt dat. Gelezen door AI; geen jurist keek het na.',
   'privacyLog.title': 'Privacyvragen en incidenten',
   'privacyLog.intro':
     'Leg vast wie iets vroeg over de eigen gegevens en wat er misging met gegevens. Flie toont de laatste dag om te antwoorden en het moment van 72 uur. Het licht niemand in.',

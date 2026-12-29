@@ -7614,6 +7614,16 @@ export const pagesFr: PageMessages = {
   'privacyPapers.periods': 'Durées de conservation',
   'privacyPapers.source':
     'Suit les art. 13, 14, 28 et 30 du RGPD. Les documents ne couvrent que ce que Flie conserve, pas vos autres fichiers ou outils. Flie ne dit pas si votre entreprise est en règle. Non validé par un spécialiste.',
+  'privacyIncident.open': 'Projet de message',
+  'privacyIncident.openOne': 'Projet de message : {line}',
+  'privacyIncident.title': 'Projets au sujet d’un incident de données',
+  'privacyIncident.intro':
+    'Ce que l’autorité et les personnes concernées doivent savoir, complété avec ce que contiennent le registre et vos documents de confidentialité. Complétez vous-même les blancs marqués. Flie ne garde aucun projet et n’envoie rien.',
+  'privacyIncident.paper.authority': 'Pour l’Autorité de protection des données',
+  'privacyIncident.paper.people': 'Pour les personnes concernées',
+  'privacyIncident.gone': 'Cet incident n’est plus dans le registre.',
+  'privacyIncident.source':
+    'Suit l’art. 33, § 3 et l’art. 34, § 2 du RGPD. Les personnes doivent être informées si l’incident présente probablement un risque élevé pour elles ; l’art. 34, § 3 cite des exceptions. Votre entreprise en juge. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'privacyLog.title': 'Demandes et incidents liés aux données',
   'privacyLog.intro':
     'Notez qui a posé une question sur ses données et ce qui s’est mal passé avec des données. Flie montre le dernier jour pour répondre et le moment des 72 heures. Il n’informe personne.',
