@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a7234d3567ba1c7e4084a7c0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-sr630d"
+  },
+  "baseCommit": "35103871d29efa2dc98c4daad36b95de13ed7fc6",
+  "startedAt": "2026-12-29T15:16:47Z",
+  "completedAt": "2026-12-29T15:21:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2001031386-faolex-fr",
+      "sourceSha256": "16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd"
+    },
+    {
+      "sourceId": "be-2025203331-gazette-article",
+      "sourceSha256": "6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e"
+    },
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "sourceSha256": "5e787630726cd3660f8dc171e808dc144b310181a84fe64687c20ffc4f64fc3f"
+    },
+    {
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "sourceSha256": "d8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "notice-periods-act-2026-06-03",
+      "sourceSha256": "172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da"
+    },
+    {
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "sourceSha256": "d20a33ec7df8c64ff7e1e91b90cbc96fff6ece6f9aed82f9335ded53ac4abb22"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-33499f3f-cf77-478a-965e-f6251b246055",
+    "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+    "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+    "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+    "lk-e8d59948-85fa-4a49-b327-117f35ca8130"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "f3e165d754af232b735b5cdec95570147fa6b37fe19dcec3da6e6bb4cf65ad41",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": ["e21", "e22", "e23"],
+          "explanation": "The record says that a household may be cut off without permission of the justice of the peace at a point without a contract once the final customer has not regularised the situation within forty days. The next paragraph of the same art. 25sexies, § 4 (p-58faa581f1f81143d89b6251) limits this: if the administrative or on-site inquiry shows that the final customer is the last occupant known to the network operator, the operator does not cut the point, asks the supplier to cancel the request and informs Brugel. Art. 25octies, § 6 (p-d6a998ce8f697bdfe8666d9f) also bars cutting off a household in the winter period, except for safety reasons, and names requests at a point whose contract ends in that period. The record states the permission without either limit, so it reads as allowing a cut that the Ordinance forbids. Neither the condition nor the limitations mention this.",
+          "proposedCorrection": "Add both limits with quotations from p-58faa581f1f81143d89b6251 and p-d6a998ce8f697bdfe8666d9f, or reduce the condition to what this record needs: every cut made without the permission on the basis of art. 25sexies is notified by registered letter with the precise reasons and the duration, with a copy to Brugel.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": ["e17"],
+          "explanation": "Art. 26decies ends with a rule on the subject of this record: in all cases the user must be informed of the reasons for the remote intervention (p-7dcc3d84890772f7a09e2b96). The record cites the article only for the warning three weeks ahead. Art. 4.34, § 3 of the regulation (p-8449faa37da8f4b1bfd87fb1) links a suspension to a remote closing under art. 26decies. The sentence stands in the paragraph on other remote acts, so whether it also covers a closing is not certain.",
+          "proposedCorrection": "Add the sentence and state that its reach over a remote closing is UNKNOWN; cite art. 4.34, § 3 for the link.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cd1869105c230f328b28dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb29e0697dc669c84c7fa919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b730bd2b45adf17a70dba392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27faa47ca825737e6586d874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b01b04d8242a70966e60da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e10bf337516a175e86fbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e04de8f84fa6f1d65745fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58faa581f1f81143d89b6251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6a998ce8f697bdfe8666d9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived."
+      ],
+      "notes": "The core rule of art. 4.34, § 2, its form, timing and the texts of the regulation are correct in Dutch and French. The correction concerns the added condition on household cuts under the Ordinance. The Ordinance was read in the French secondary copy with changes up to 18 February 2025 only. The review was blind.",
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56"
+      }
+    },
+    {
+      "propositionId": "lk-33499f3f-cf77-478a-965e-f6251b246055",
+      "inputSha256": "a4b0d5c6a4d4afb700227fdb31caf76f51810b1a8547dd1f73ff61372f54821d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-901b432773c3a52aa4f4bd95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad37ccbd2f72669c6c7f03af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9fd65be2fb90befd11ddbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notice NUMAC 2026203150 of 30 November 2026 (amounts from 1 January 2027): not archived."
+      ],
+      "notes": "Arts. 13, 69 and 131 and the Gazette notice support the rule and the 2026 amount (EUR 88,895, art. 69 named). The 2027 amounts are rightly marked as guidance with an UNKNOWN legal basis.",
+      "attestation": {
+        "propositionSha256": "a4b0d5c6a4d4afb700227fdb31caf76f51810b1a8547dd1f73ff61372f54821d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "White-collar employees of Belgian employers, including construction undertakings.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+      "inputSha256": "5216a7c01b3d0228342bc39e5b29664522f7e01a8429f29507d9405e900c24b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f428d6e384cf5264dbc48680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfe583f39da86aa4e6c7f8b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068efaec622ee19fcca617e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57c2e76f1ba76f534d1c3b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57f0b885ff4053f7d2683cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f1d35fb9165f7d888ac498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ca9f6b92d1586b4f59c64af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee74868837fda991d3f1c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f448c48805de03f0e45d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df28466bda2452fbfa02b9db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Dutch text of the Ordinance of 19 July 2001 and its changes after 18 February 2025: not archived."
+      ],
+      "notes": "§ 6 read in both coordinated languages and compared by eye with the Dutch Gazette page 32522, which has the same text. Arts. 32ter and 32septies of the Ordinance and art. 1.22, § 4 of the regulation are stated correctly. Other provisions of the Ordinance on costs of a cut were searched without further result.",
+      "attestation": {
+        "propositionSha256": "5216a7c01b3d0228342bc39e5b29664522f7e01a8429f29507d9405e900c24b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Undertakings that are network users of the Brussels electricity distribution network, including construction undertakings with premises or sites in Brussels.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+      "inputSha256": "fbecf7789dc201236abf3e57b786eb16637ea91485c162077f73fa88bc3172a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6da5823ce31c279d4669a06a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e5be8cd83386c34e57f5b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a182fe7e9778868bb7e345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9fd65be2fb90befd11ddbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410555a40393beaa1a6aa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-591fcd4b5d88b148fb79e94b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notice NUMAC 2026203150 of 30 November 2026 (amounts from 1 January 2027): not archived."
+      ],
+      "notes": "Arts. 104, 105, 106 and 131 and the Gazette notice support the rule and the 2026 amount (EUR 44,447, art. 104 named). The 2027 amounts are rightly marked as guidance with an UNKNOWN legal basis.",
+      "attestation": {
+        "propositionSha256": "fbecf7789dc201236abf3e57b786eb16637ea91485c162077f73fa88bc3172a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commercial representatives of Belgian employers, including construction undertakings.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "378e2f9daa696e22ac135e6963254a5040729b32a395819214034eee76aa43ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "evidenceIds": [],
+          "explanation": "The limitation says that art. 131, third paragraph, defines the base amount and the starting index. In the archived text (p-3efe4ea3dd606134099805c9) the third paragraph is the one on publication and entry into force on 1 January; the definitions stand in the fourth paragraph ('Voor de toepassing van het tweede lid wordt begrepen onder'). The record's own quantity uses the correct count for the second and third paragraphs. The content is right, only the paragraph number is wrong.",
+          "proposedCorrection": "Replace 'third paragraph' by 'fourth paragraph (2° and 4°)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e5"],
+          "explanation": "The action says that the National Employment Office reimburses actual costs up to the budget. Art. 141 of the Act of 15 May 2024 (p-281147da8d5991ef81f293d4) does so under conditions set by the King and excludes, besides restructuring dismissals, costs borne by another public institution under a statute, decree or ordinance, and costs of an outplacement procedure referred to in art. 6, § 1, IX, 12° of the institutional reform Act of 8 August 1980. The record does not mention these exclusions. The right to the budget itself is stated correctly.",
+          "proposedCorrection": "Add the two exclusions and the reference to conditions set by the King, with a quotation from p-281147da8d5991ef81f293d4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0f7a3ef613eb49b427f769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576f7660a80cc9ea97f6c8cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notice NUMAC 2026203150 of 30 November 2026 (amounts from 1 January 2027): not archived."
+      ],
+      "notes": "The right, the threshold, the financing, the dates and the 2026 amount (EUR 1,840, art. 39ter named) are supported. The two minor points do not change the stated right. The 2027 amount is rightly marked as guidance with an UNKNOWN legal basis.",
+      "attestation": {
+        "propositionSha256": "378e2f9daa696e22ac135e6963254a5040729b32a395819214034eee76aa43ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers and their employees, including construction undertakings of joint committee 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+      "inputSha256": "ca68d7cd19ddcfc78cf16d2494313a01509a04e609933a7e03d74d06d18b6307",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/3/text",
+          "evidenceIds": ["e41", "e42"],
+          "explanation": "For holders of a 'rechthebbende' card the record rightly says that art. 15, § 2 sets no increase. Art. 12, § 3 of the same agreement (p-bcad87965378cd70d1d1d41e) does set the increase of EUR 15 and EUR 30 a day on the recovery of the construction allowance for economic unemployment, in which the statutory indemnity is included for these workers. The record concerns art. 51, section 8, so this is outside its rule, but a reader could conclude that no increase applies for card holders.",
+          "proposedCorrection": "Optionally add that the increase for these workers follows from art. 12, § 3 on the construction allowance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2278a1d7feb7f14b6f3e023d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d3e6c0d481ab798eb129a96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fafc9570489895d4a059535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63ae39aa7295325930e6aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ee0df5c90e16f0410052f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcad87965378cd70d1d1d41e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notice NUMAC 2026203150 of 30 November 2026 (amounts from 1 January 2027): not archived."
+      ],
+      "notes": "Leaflet T66, arts. 29, 51, § 8 and 131, the Gazette notice and arts. 12 to 15 and 18 of the PC 124 agreement were read. The recovery rules per group of workers and the 2026 threshold (EUR 4,284, art. 29 named) are correct; the 2027 figure is rightly marked as guidance with an UNKNOWN legal basis.",
+      "attestation": {
+        "propositionSha256": "ca68d7cd19ddcfc78cf16d2494313a01509a04e609933a7e03d74d06d18b6307",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Workers on temporary unemployment; the record treats joint committee 124 expressly.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+      "inputSha256": "0ac56a87ff27fcbd5aeb573071fc72acb631697d27a05676050fc8fe0aaeb7f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e12"],
+          "explanation": "The record says that the Act of 18 May 2026 changed only wording and not the financing of the budget. Art. 10 (p-f8b8c21d2b3ecefc6036adf2) deleted 'op het loon' in § 2, second paragraph, which governs how the employer contributions that finance the budget are withheld. The contributions and the share of the notice are unchanged, but whether the deletion has an effect on the withholding is not stated in the archived texts; the cited footnote (e12) does not support a denial. The parallel record lk-5f44f4fe leaves this open.",
+          "proposedCorrection": "Say that the deletion concerns how the contributions are withheld during a worked notice, that the budget, the 30-week threshold and the share of the notice are unchanged, and that any further effect is UNKNOWN; cite art. 10 of the Act of 18 May 2026.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576f7660a80cc9ea97f6c8cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notice NUMAC 2026203150 of 30 November 2026 (amounts from 1 January 2027): not archived."
+      ],
+      "notes": "The budget, threshold, financing share, exceptions, dates and the 2026 amount (EUR 1,840) are supported by art. 39ter, art. 131, art. 143 and the Gazette notice. The 2027 amount is rightly marked as guidance with an UNKNOWN legal basis.",
+      "attestation": {
+        "propositionSha256": "0ac56a87ff27fcbd5aeb573071fc72acb631697d27a05676050fc8fe0aaeb7f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian employers and their employees, including construction undertakings of joint committee 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+      "inputSha256": "25826a097a6f860a1a2cd97491e84222d86d7d322630aed33b1cd26f65f89195",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 65, § 1 (p-af4ca1b32dee560937cf9513) defines the non-compete clause: the worker undertakes not to do similar activities after leaving, on own account or with a competing employer, and could thereby harm the undertaking by using knowledge particular to it. The record does not give this definition. The rules it states are correct.",
+          "proposedCorrection": "Optionally add the definition of art. 65, § 1 as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "evidenceIds": [],
+          "explanation": "The limitation speaks of passage IDs of the earlier file named in these limitations, but the limitations name none.",
+          "proposedCorrection": "Optionally drop that half of the sentence.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4ca1b32dee560937cf9513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95308f099429ce76abbbfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c306b6652645cb47a4c6b43f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c884887b5315d44bf1efc03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410555a40393beaa1a6aa1c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notice NUMAC 2026203150 of 30 November 2026 (amounts from 1 January 2027): not archived."
+      ],
+      "notes": "All of art. 65 and art. 131 were read. The three wage bands, the company-level procedure, the four conditions, compensation, breach and the 2026 amounts (art. 65 named for both) are correct. The 2027 amounts are rightly marked as guidance with an UNKNOWN legal basis.",
+      "attestation": {
+        "propositionSha256": "25826a097a6f860a1a2cd97491e84222d86d7d322630aed33b1cd26f65f89195",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual workers, the main workforce of construction undertakings.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 35103871d29efa2dc98c4daad36b95de13ed7fc6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 35103871d29efa2dc98c4daad36b95de13ed7fc6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.8
+    }
+  ]
+}
