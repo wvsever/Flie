@@ -17,6 +17,7 @@ import type { CrewMessageStore } from './crew-message-ports';
 import type { Actor } from './identity-ports';
 import type { OfficeRegisterDeps, RegisterRecord } from './office-registers';
 import { fail, ok, type Result } from './result';
+import type { SiteStore } from './site-ports';
 import { today } from './sites';
 
 /** One line a supervisor entered: who and when, never whom or what it is about. */
@@ -59,8 +60,8 @@ async function entries(
 }
 
 /** The site for one of its supervisors today; another site looks like an unknown one. */
-async function supervisedSite(
-  deps: SiteReportDeps,
+export async function supervisedSite(
+  deps: { readonly store: Pick<SiteStore, 'getWorksite' | 'worksiteIdsForUser'> },
   actor: Actor | null,
   worksiteId: string,
   day: LocalDate,
@@ -101,8 +102,8 @@ export async function siteReportForm(
   });
 }
 
-type Recorded = Result<{ readonly recorded: true; readonly replayed: boolean }>;
-const recorded = (replayed: boolean): Recorded => ok({ recorded: true, replayed });
+export type Recorded = Result<{ readonly recorded: true; readonly replayed: boolean }>;
+export const recorded = (replayed: boolean): Recorded => ok({ recorded: true, replayed });
 const REUSED: Recorded = fail({ kind: 'conflict', reason: 'mutation-reused' });
 
 export async function addSiteReport(

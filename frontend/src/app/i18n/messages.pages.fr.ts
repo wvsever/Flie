@@ -13983,6 +13983,22 @@ export const pagesFr: PageMessages = {
   'siteReport.error.notOnSite':
     'Ce travailleur n’était pas prévu sur ce chantier ce jour-là. Appelez le bureau.',
   'siteReport.error.future': 'Ce jour ou cette heure n’est pas encore passé.',
+  'siteSupplement.title': 'Heures avec un supplément',
+  'siteSupplement.hint':
+    'Notez combien de temps une personne de votre équipe a fait un travail pour lequel la CCT de la construction prévoit un supplément, aujourd’hui ou jusqu’à six jours en arrière. Le bureau vérifie et corrige les erreurs : appelez si vous en voyez une. Il faut du réseau pour envoyer.',
+  'siteSupplement.crewHint':
+    'Les personnes prévues sur ce chantier ce jour-là, sans vous-même. Pour quelqu’un d’autre, appelez le bureau.',
+  'siteSupplement.taken':
+    'Un temps pour ce travail ce jour-là est déjà noté pour cet ouvrier. Appelez le bureau pour le corriger.',
+  'choices.siteSupplementEntry.title': 'Heures avec un supplément signalées sur chantier',
+  'choices.siteSupplementEntry.question':
+    'Les chefs de chantier peuvent-ils noter les heures avec un supplément sectoriel de l’équipe sur leurs propres chantiers ?',
+  'choices.siteSupplementEntry.on': 'Oui, jusqu’à six jours en arrière',
+  'choices.siteSupplementEntry.what':
+    'La même chose que ce que vous notez vous-même : l’ouvrier, le jour, le type de travail et le temps, pour une personne prévue sur ce chantier ce jour-là. Les chefs de chantier ne peuvent ni noter leurs propres heures, ni lire ce qui est noté, ni le modifier ensuite. Vous voyez qui a noté chaque ligne et vous supprimez ce qui est faux avant l’envoi au bureau de paie. Cela ne fonctionne que pour les types de travail que vous notez selon le choix pour le bureau de paie. Si vous choisissez Non plus tard, les lignes restent.',
+  'choices.siteSupplementEntry.law':
+    'Aucune loi ne le demande. Le supplément ne compte que pour le temps réel du travail (CCT n° 123049/CO/124, art. 4), et le chef de chantier le voit sur place. Dites à vos ouvriers qui le note. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.siteSupplementEntry.link': 'Ouvrir les heures avec un supplément',
   'choices.siteAccidentEntry.title': 'Accidents signalés sur chantier',
   'choices.siteAccidentEntry.question':
     'Les chefs de chantier peuvent-ils inscrire dans le registre un accident survenu sur leurs propres chantiers ?',

@@ -13839,6 +13839,22 @@ export const pagesNl: PageMessages = {
   'siteReport.error.notOnSite':
     'Deze werknemer was die dag niet op deze werf gepland. Bel het kantoor.',
   'siteReport.error.future': 'Die dag of dat uur moet nog komen.',
+  'siteSupplement.title': 'Uren met een toeslag',
+  'siteSupplement.hint':
+    'Leg vast hoe lang iemand van je ploeg werk deed waarvoor de bouw-cao een toeslag bepaalt, vandaag of tot zes dagen terug. Het kantoor kijkt het na en verbetert fouten: bel als je er een ziet. Je hebt signaal nodig om te versturen.',
+  'siteSupplement.crewHint':
+    'Wie die dag op deze werf gepland was, zonder jezelf. Bel het kantoor voor iemand anders.',
+  'siteSupplement.taken':
+    'Voor deze arbeider staat er die dag al een tijd voor dat werk. Bel het kantoor om te verbeteren.',
+  'choices.siteSupplementEntry.title': 'Uren met een toeslag gemeld op de werf',
+  'choices.siteSupplementEntry.question':
+    'Mogen werfleiders de uren met een sectortoeslag van de ploeg op hun eigen werven vastleggen?',
+  'choices.siteSupplementEntry.on': 'Ja, tot zes dagen terug',
+  'choices.siteSupplementEntry.what':
+    'Hetzelfde als wat u zelf vastlegt: de arbeider, de dag, de soort werk en de tijd, voor iemand die die dag op die werf gepland was. Werfleiders kunnen hun eigen uren niet vastleggen, niet lezen wat er staat en het achteraf niet wijzigen. U ziet wie elke lijn vastlegde en verwijdert wat fout is voor het naar het loonkantoor gaat. Dit werkt alleen voor de soorten werk die u bij de keuze voor het loonkantoor vastlegt. Kiest u later Nee, dan blijven de lijnen staan.',
+  'choices.siteSupplementEntry.law':
+    'Geen wet vraagt dit. De toeslag telt alleen voor de tijd die het werk echt duurde (cao nr. 123049/CO/124, art. 4), en de werfleider ziet dat ter plaatse. Zeg uw arbeiders wie het vastlegt. Een AI-lezing; geen jurist keek ze na.',
+  'choices.siteSupplementEntry.link': 'Open de uren met een toeslag',
   'choices.siteAccidentEntry.title': 'Ongevallen gemeld op de werf',
   'choices.siteAccidentEntry.question':
     'Mogen werfleiders een ongeval op hun eigen werven in het logboek zetten?',

@@ -323,6 +323,8 @@ export type RouteId =
   | 'siteReports.list'
   | 'worksite.report.form'
   | 'worksite.report.add'
+  | 'worksite.supplements.form'
+  | 'worksite.supplements.add'
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
@@ -1548,6 +1550,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/site-reports',
     methods: { GET: 'worksite.report.form', POST: 'worksite.report.add' },
+  },
+  // Hours with a supplement a supervisor records for the crew, a company choice (BC35, ADR 0118).
+  {
+    path: '/worksites/:id/supplement-hours',
+    methods: { GET: 'worksite.supplements.form', POST: 'worksite.supplements.add' },
   },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },

@@ -45,6 +45,35 @@ test('an administrator switches the pay records on, records an hour and removes 
   await expect(page.getByRole('note')).toContainText('does not record this');
 });
 
+test('a supervisor records hours for the crew from the site, and the office sees who did', async ({
+  page,
+  baseURL,
+}) => {
+  await setCompanyChoices(baseURL, { paySpecialWork: true, siteSupplementEntry: true });
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/sites/8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01');
+  await page.getByRole('link', { name: 'Hours with a supplement' }).click();
+  const form = page.getByRole('region', { name: 'Record a day' });
+  await form.getByLabel(/^Worker/).selectOption({ index: 1 });
+  await form.getByLabel('Kind of work').selectOption('cutting-disc');
+  await form.getByLabel('Time on that work').fill('2:15');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/site-supplement.png', fullPage: true });
+  await form.getByRole('button', { name: 'Send to the office' }).click();
+  await expect(page.getByRole('status')).toContainText('2:15');
+
+  await page.context().clearCookies();
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/payroll/supplement-hours');
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'Entered from the site by Sam' }).first(),
+  ).toContainText('2:15');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: /^Remove for .*: 2:15/ }).click();
+  await expect(page.getByRole('status')).toContainText('Removed for');
+  await setCompanyChoices(baseURL, { paySpecialWork: false, siteSupplementEntry: false });
+});
+
 test('a worker reads their own hours on Today once the company shows them', async ({
   page,
   baseURL,

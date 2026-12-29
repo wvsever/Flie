@@ -1445,6 +1445,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Dommages et vols signalés sur chantier',
     en: 'Damage and theft entered on site',
   },
+  'choice.siteSupplementEntry': {
+    nl: 'Uren met een toeslag gemeld op de werf',
+    fr: 'Heures avec un supplément signalées sur chantier',
+    en: 'Hours with a supplement entered on site',
+  },
   'choice.flexiJobs': {
     nl: 'Flexi-jobbers',
     fr: 'Travailleurs en flexi-job',

@@ -283,3 +283,7 @@ Left to each company by the owner on 28 December 2026. Two choices, off by defau
 ## Amendment: site documents without a signal (29 December 2026)
 
 Accepted by the agent on 29 December 2026 with the [amendment of ADR 0188](0188-documents-of-a-project.md#amendment-documents-without-a-signal-29-december-2026). One question, off by default, a row of `company_choice_values`: whether phones keep the documents opened to that day's sites (`keepSiteDocuments`). A body without the field keeps its stored value.
+
+## Amendment: hours with a supplement entered on site (29 December 2026)
+
+Accepted by the agent on 29 December 2026 with the [amendment of ADR 0118](0118-pay-records-per-worker.md#amendment-29-december-2026-recorded-from-the-site). One question, off by default, a row of `company_choice_values`: whether supervisors record hours with a sector supplement for the crew at their own sites (`siteSupplementEntry`). It needs `paySpecialWork` or `payShiftHours`. A body without the field keeps its stored value.
