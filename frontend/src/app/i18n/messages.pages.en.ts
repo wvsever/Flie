@@ -1101,6 +1101,17 @@ export const pagesEn = {
   'quotes.holdsHint': 'Printed on this copy. An empty day is not printed.',
   'quotes.print': 'Print customer copy',
   'quotes.saved': 'Draft saved.',
+  'quotes.mail': 'E-mail to the customer',
+  'quotes.mailOpening': 'Here is our quotation “{title}”.',
+  'quotes.mailLine': '- {description}: {quantity} × {price} = {amount}, {tax}',
+  'quotes.mailQuestions': 'Do you have questions or want to change something? Let us know.',
+  'quotes.mailHint':
+    'The e-mail holds the lines, the prices and the last day the price holds. The withdrawal text and the papers of the safety plan are not in it: give those to the customer separately.',
+  'quotes.mailOff':
+    'To e-mail a quotation from here, an administrator first switches on “Letters by e-mail” under Company choices.',
+  'quotes.mailExpired': 'The last day this price holds has passed. Change it above first.',
+  'quotes.mailTooLong':
+    'This quotation is too long for an e-mail from Flie. Print the customer copy instead.',
   'quotes.moved.in-review': 'Sent for review.',
   'quotes.moved.accepted': 'Accepted: this version is now the project budget.',
   'quotes.moved.rejected': 'Recorded as refused.',
@@ -13705,7 +13716,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation, the reminder that a maintenance contract renews, an order to a supplier and a subcontractor’s snags on a site. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, a quotation and the question about it, the reminder that a maintenance contract renews, an order to a supplier and a subcontractor’s snags on a site. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',

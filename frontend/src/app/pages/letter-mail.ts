@@ -25,7 +25,8 @@ export type LetterKind =
   | 'access-notice'
   | 'purchase-order'
   | 'snag-list'
-  | 'company-snags';
+  | 'company-snags'
+  | 'quotation';
 
 interface SentLetter {
   readonly id: string;

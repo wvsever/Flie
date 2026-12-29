@@ -16060,7 +16060,8 @@ paths:
         it and sends it to the neighbour, so it does not count as sent on the notice. For a purchase-order
         it is the last address an order to the same supplier went to; a closed or cancelled order is refused. A snag-list is about
         a site and one other company with snags there; the address is the last one a list for that company went to.
-        company-snags is about that company alone, for its open snags on every active site.
+        company-snags is about that company alone, for its open snags on every active site. A quotation is the version
+        itself, which goes only while it waits for the customer's answer, like the quotation-question.
       parameters:
         - name: kind
           in: query
@@ -24489,6 +24490,7 @@ components:
           purchase-order,
           snag-list,
           company-snags,
+          quotation,
         ]
     LetterMail:
       type: object

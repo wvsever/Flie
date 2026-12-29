@@ -271,3 +271,4 @@
 | [EV-8020e72a-dfbf-4912-a288-6ffe004a9ce3](evidence/ev-8020e72a-dfbf-4912-a288-6ffe004a9ce3.md#ev-8020e72a-dfbf-4912-a288-6ffe004a9ce3) | Drafts about a data incident (BC63) |
 | [EV-54541de8-1849-4c70-ad1d-bbbd88b1ea44](evidence/ev-54541de8-1849-4c70-ad1d-bbbd88b1ea44.md#ev-54541de8-1849-4c70-ad1d-bbbd88b1ea44) | The premium for a worker's course (BC74) |
 | [EV-c5f54f45-0ad8-427e-b923-5bc4bee79873](evidence/ev-c5f54f45-0ad8-427e-b923-5bc4bee79873.md#ev-c5f54f45-0ad8-427e-b923-5bc4bee79873) | Official registrations in the inspection dossier (BC37) |
+| [EV-028248d9-d5fc-4919-855c-26e7f2a54bb9](evidence/ev-028248d9-d5fc-4919-855c-26e7f2a54bb9.md#ev-028248d9-d5fc-4919-855c-26e7f2a54bb9) | The quotation itself by e-mail (BC69) |

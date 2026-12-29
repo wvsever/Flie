@@ -4,6 +4,7 @@ import {
   effect,
   inject,
   input,
+  output,
   signal,
   untracked,
 } from '@angular/core';
@@ -17,6 +18,12 @@ interface FollowUp {
   readonly askAgainOn: string | null;
   readonly lostReason: string | null;
   readonly version: number;
+}
+
+/** The last day the price of one version holds, or none. */
+export interface HeldPrice {
+  readonly revisionId: string;
+  readonly validUntil: string | null;
 }
 
 /**
@@ -61,6 +68,8 @@ export class QuotationHolds {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly revisionId = input.required<string>();
+  /** What is kept for this version, for the e-mail with the quotation. */
+  readonly kept = output<HeldPrice>();
 
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly stored = signal<FollowUp | null>(null);
@@ -95,5 +104,6 @@ export class QuotationHolds {
     if (id !== this.revisionId()) return;
     this.stored.set(stored);
     this.day.set(stored.validUntil ?? '');
+    this.kept.emit({ revisionId: id, validUntil: stored.validUntil });
   }
 }
