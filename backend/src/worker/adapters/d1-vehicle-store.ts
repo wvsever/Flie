@@ -104,7 +104,10 @@ const euroColumns = (standard: EuroStandard | null): EuroColumns => {
 };
 const euroStandard = (r: VehicleRow): EuroStandard | null => {
   if (r.euro_vi_stage !== null) return `euro-vi-${r.euro_vi_stage}`;
-  return r.euro_6e_step === null ? r.euro_standard : `euro-${r.euro_6e_step}`;
+  // An older Worker may have changed the standard and left the step behind.
+  return r.euro_6e_step === null || r.euro_standard !== 'euro-6d'
+    ? r.euro_standard
+    : `euro-${r.euro_6e_step}`;
 };
 
 const toVehicle = (r: VehicleRow): Vehicle => ({

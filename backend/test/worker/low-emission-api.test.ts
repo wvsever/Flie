@@ -399,6 +399,16 @@ describe('the amendment of 5 December 2026: region, passes per year and vehicle 
       standards.push(vehicles.find((vehicle) => vehicle.id === id)?.euroStandard);
     }
     expect(standards).toEqual(['euro-6e-bis', 'euro-vi-d', 'euro-6e', 'euro-6d', null]);
+    // As an older Worker leaves it after a rollback: another standard, the step still there.
+    await env.DB.prepare(
+      "UPDATE vehicles SET euro_standard = 'euro-5', euro_6e_step = '6e' WHERE id = ?",
+    )
+      .bind(id)
+      .run();
+    const after = await json<{ vehicles: { id: string; euroStandard: unknown }[] }>(
+      await call('/api/v1/vehicles', { cookie: admin }),
+    );
+    expect(after.vehicles.find((vehicle) => vehicle.id === id)?.euroStandard).toBe('euro-5');
   });
 
   // Migration 0258: the letter of a heavy Euro VI has its own column.
