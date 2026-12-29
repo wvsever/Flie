@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+  "propositionDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-29",
+  "reviewerSession": "claude-20261229-rv279q",
+  "resultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+  "resultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The annex values are reproduced correctly, but the limit value of 1,000 fibres/m3 does not apply inside protection zones, where the guide value of 500 is the limit value (f1).",
+      "reviewedScope": "Annex 2.5.1 with arts. 1.1.2, 2.1.1, 2.5.1.1 and 2.5.1.2 of VLAREM II and the amending decree of 1 October 2026",
+      "evidenceRefs": [
+        "e1",
+        "e3",
+        "p-3bc22f2cd183e292fcbf83b3",
+        "p-17cf42dd3bf93ad30592b222",
+        "p-fd93bcee6c371474c714f946"
+      ],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The provisions that apply the annex and set its territorial scope are missing (f1, f2).",
+      "reviewedScope": "Annex 2.5.1 with arts. 1.1.2, 2.1.1, 2.5.1.1 and 2.5.1.2 of VLAREM II and the amending decree of 1 October 2026",
+      "evidenceRefs": [
+        "p-17cf42dd3bf93ad30592b222",
+        "p-fd93bcee6c371474c714f946",
+        "p-f5d8e3da607c1b7aa02d0740",
+        "p-6a4b54a66d9e265033677127"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations match the archive and support the annex values; there is no quotation for the status, the addressee or the area where the values apply.",
+      "reviewedScope": "Quotations e1 to e4 and the record as a whole",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "p-17cf42dd3bf93ad30592b222",
+        "p-fd93bcee6c371474c714f946"
+      ],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived Codex text of 13 December 2026 lists annex 2.5.1 from 1 October 2019 with an open end, and the amending decree of 1 October 2026 leaves it in place. The authentic Gazette text was not compared.",
+      "reviewedScope": "Annex 2.5.1 on the assessment date",
+      "evidenceRefs": [
+        "p-3bc22f2cd183e292fcbf83b3",
+        "p-c47be332165f48bb3237ea9f",
+        "p-b941a2d4822eb027685c83ba",
+        "p-373cbabf766284d31a30f363"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The values apply to ambient air outside protection zones; inside them the stricter rule of art. 2.5.1.2 § 2 applies.",
+      "reviewedScope": "Ambient air in the Flemish Region",
+      "evidenceRefs": [
+        "e3",
+        "p-17cf42dd3bf93ad30592b222",
+        "p-fd93bcee6c371474c714f946"
+      ],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Authority assessing ambient air quality",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "Asbestos fibres are measured in ambient air",
+          "The place lies outside a protection zone as defined in art. 1.1.2"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One parameter of one annex table with its averaging periods and reference conditions.",
+      "reviewedScope": "Whole record",
+      "evidenceRefs": [
+        "e1",
+        "e3"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record title on main states these asbestos values for ambient air; the similar records concern workplace measurement. Checked by title search, not by reading every record.",
+      "reviewedScope": "Titles with fibres/m3 on main",
+      "evidenceRefs": [
+        "e3"
+      ],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The territorial exception and the conversion condition are missing (f1, f3).",
+      "reviewedScope": "Annex 2.5.1 with arts. 1.1.2, 2.1.1, 2.5.1.1 and 2.5.1.2 of VLAREM II and the amending decree of 1 October 2026",
+      "evidenceRefs": [
+        "e4",
+        "p-17cf42dd3bf93ad30592b222",
+        "p-fd93bcee6c371474c714f946"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "An ambient-air standard for the authorities. It is not a workplace or site limit for asbestos removal, as the record itself warns.",
+      "reviewedScope": "Construction companies working with asbestos",
+      "evidenceRefs": [
+        "e1",
+        "e3",
+        "p-7375897aaff8b15b7cebdf39"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "OUTDATED_LEGISLATION"
+    }
+  ]
+}

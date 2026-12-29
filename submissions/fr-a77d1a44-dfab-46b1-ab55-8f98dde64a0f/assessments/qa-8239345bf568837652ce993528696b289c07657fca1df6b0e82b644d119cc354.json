@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+  "propositionDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-29",
+  "reviewerSession": "claude-20261229-rv279q",
+  "resultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+  "resultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The stated formulas match art. 67, but the record presents them as the whole rule while two special rules of the same paragraph are missing (f1).",
+      "reviewedScope": "Art. 67 with arts. 65, 66 and 68 of the ministerial decree and arts. 99 and 111 of the royal decree",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "p-873a4c4b5be6bfdd6850d57d"
+      ],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Definitions of Q and S, the reference period, the floor, the caps and the concept named in art. 111 are missing (f3, f4, f5).",
+      "reviewedScope": "Art. 67 with arts. 65, 66 and 68 of the ministerial decree and arts. 99 and 111 of the royal decree",
+      "evidenceRefs": [
+        "p-873a4c4b5be6bfdd6850d57d",
+        "p-71afdcd8107556b947b27397",
+        "p-09073563713e41f1113ce950",
+        "p-c7806dc2c2ce4e8daa6f9909"
+      ],
+      "missingSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "All quotations match the archive, but e3 stops before the overtime-hours exclusion and the factor Q/6 that the action states (f2).",
+      "reviewedScope": "Quotations e1 to e4 against the archived text",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "p-873a4c4b5be6bfdd6850d57d"
+      ],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived Justel consolidation, updated to 23 October 2026, shows art. 67 as current text; its last recorded change (ministerial decree of 10 January 2003, art. 7) applies from 1 January 2003. The authentic Gazette text was not compared.",
+      "reviewedScope": "Archived consolidation of art. 67",
+      "evidenceRefs": [
+        "p-873a4c4b5be6bfdd6850d57d"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "A construction worker with a fixed hourly wage falls under the Q/6 formula; which wage counts and up to what cap depends on provisions the record does not state.",
+      "reviewedScope": "One full-time worker with a fixed hourly wage",
+      "evidenceRefs": [
+        "e2",
+        "p-873a4c4b5be6bfdd6850d57d",
+        "p-c7806dc2c2ce4e8daa6f9909"
+      ],
+      "missingSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+      ],
+      "scenario": {
+        "actor": "Unemployed full-time construction worker with a fixed hourly wage",
+        "jurisdiction": "BE",
+        "facts": [
+          "The worker has a fixed hourly wage",
+          "The worker is not a voluntary part-time worker",
+          "Contributions are not calculated on a flat-rate daily wage"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One defined term, one actor and one article; the branches are the cases of a single definition.",
+      "reviewedScope": "Whole record",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other proposition cites the art. 67 passage, checked by passage ID over all records on main. A record on the same subject from another source was not searched for by meaning.",
+      "reviewedScope": "Records citing the art. 67 passage",
+      "evidenceRefs": [
+        "p-873a4c4b5be6bfdd6850d57d"
+      ],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The three wage cases and the part-time case are clear, but two cases of the same paragraph and the average hourly wage definition are absent (f1, f5).",
+      "reviewedScope": "Art. 67 with arts. 65, 66 and 68 of the ministerial decree and arts. 99 and 111 of the royal decree",
+      "evidenceRefs": [
+        "p-873a4c4b5be6bfdd6850d57d"
+      ],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "It explains why hourly wage, weekly hours and overtime in payroll data matter for the unemployment benefit of construction workers; the calculation itself is done by the unemployment authorities, not the employer.",
+      "reviewedScope": "Construction employers and workers",
+      "evidenceRefs": [
+        "e2",
+        "e3",
+        "p-873a4c4b5be6bfdd6850d57d"
+      ],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_DEFINITION"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f5",
+      "subcode": "MISSING_DEFINITION"
+    }
+  ]
+}
