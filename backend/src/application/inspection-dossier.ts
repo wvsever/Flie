@@ -22,6 +22,7 @@ import type { HazardousProductStore } from './hazardous-products';
 import type { Actor } from './identity-ports';
 import type { DeclarationDeps } from './declarations';
 import { listEquipmentInspections, type EquipmentInspectionDeps } from './equipment-inspections';
+import type { Submission, SubmissionStore } from './official-attendance-ports';
 import type { PreventionDocumentStore } from './prevention-documents';
 import { fail, ok, type Result } from './result';
 import type { SafetyDeps } from './safety';
@@ -52,7 +53,7 @@ export interface InspectionDossier {
   readonly to: LocalDate;
   readonly madeAt: string;
   readonly site: { readonly label: string; readonly address: string };
-  /** Everyone assigned to the site or with time recorded there in the period. */
+  /** Everyone assigned to the site, or with time or a registration there in the period. */
   readonly people: readonly {
     readonly workerId: string;
     readonly name: string;
@@ -111,6 +112,18 @@ export interface InspectionDossier {
       readonly startsOn: LocalDate;
       readonly endsOn: LocalDate | null;
     }[];
+    /** Official registrations sent from Flie for this site, whatever the service answered. */
+    readonly registrations: readonly Pick<
+      Submission,
+      | 'workerId'
+      | 'provider'
+      | 'action'
+      | 'occurredAt'
+      | 'registrationDate'
+      | 'state'
+      | 'receiptReference'
+      | 'problems'
+    >[];
   } | null;
   readonly wellBeing: {
     readonly toolboxTalks: readonly SiteSafetyRecord[];
@@ -159,6 +172,7 @@ export type InspectionDossierDeps = TimeDeps &
   Pick<DeclarationDeps, 'declarations'> & {
     readonly products: Pick<HazardousProductStore, 'forSites'>;
     readonly dossiers: InspectionDossierLog;
+    readonly submissions: Pick<SubmissionStore, 'listForSite'>;
     readonly prevention: Pick<PreventionDocumentStore, 'list'>;
   };
 
@@ -218,15 +232,17 @@ export async function makeInspectionDossier(
     readonly endsOn: LocalDate | null;
   }): boolean => row.startsOn <= to && (row.endsOn === null || row.endsOn >= from);
   // Time decides who was there for both kinds; only the social dossier shows the hours.
-  const [assignments, sessions, records] = await Promise.all([
+  const [assignments, sessions, records, registrations] = await Promise.all([
     deps.store.listAssignmentsForWorksite(worksiteId),
     siteSessionsBetween(deps, worksiteId, from, to),
     deps.safetyRecords.list(worksiteId),
+    social ? deps.submissions.listForSite(worksiteId, from, to) : [],
   ]);
   const workerIds = [
     ...new Set([
       ...assignments.filter(inPeriod).map((assignment) => assignment.workerId),
       ...sessions.map((session) => session.workerId),
+      ...registrations.map((registration) => registration.workerId),
     ]),
   ];
   const crew = await deps.store.crewRecords(workerIds);
@@ -340,6 +356,16 @@ export async function makeInspectionDossier(
             reference: declaration.declarationReference,
             startsOn: declaration.startsOn,
             endsOn: declaration.endsOn,
+          })),
+          registrations: registrations.map((registration) => ({
+            workerId: registration.workerId,
+            provider: registration.provider,
+            action: registration.action,
+            occurredAt: registration.occurredAt,
+            registrationDate: registration.registrationDate,
+            state: registration.state,
+            receiptReference: registration.receiptReference,
+            problems: registration.problems,
           })),
         }
       : null,

@@ -85,6 +85,8 @@ export interface SubmissionStore {
   listForWorker(workerId: string, limit: number): Promise<Submission[]>;
   /** Every submission for one registration day, newest first. */
   listForDay(date: LocalDate, limit: number): Promise<Submission[]>;
+  /** Every submission for one site between two registration days, oldest first. */
+  listForSite(worksiteId: string, from: LocalDate, to: LocalDate): Promise<Submission[]>;
   /** Submissions not yet received or rejected, of any day, newest first. */
   listUnsettled(limit: number): Promise<Submission[]>;
 }

@@ -7956,7 +7956,7 @@ export const pagesFr: PageMessages = {
   'inspection.kind.social': 'Inspection sociale',
   'inspection.kind.well-being': 'Inspection du bien-être au travail',
   'inspection.scope.social':
-    'Contient les personnes, les employeurs, les heures, les documents de détachement, les assurances, la formation de base à la sécurité et les analyses des risques. Laisse de côté l’avis préalable, le coordinateur, les réunions toolbox et les autres qualifications.',
+    'Contient les personnes, les employeurs, les heures, les enregistrements envoyés depuis Flie, les documents de détachement, les assurances, la formation de base à la sécurité et les analyses des risques. Laisse de côté l’avis préalable, le coordinateur, les réunions toolbox et les autres qualifications.',
   'inspection.scope.well-being':
     'Contient les personnes, les employeurs, les qualifications de sécurité, les analyses des risques, les réunions toolbox, l’avis préalable, l’entreprise du coordinateur, ainsi que les plans et le service externe de prévention de l’entreprise. Laisse de côté les heures, les documents de détachement et les assurances.',
   'inspection.from': 'Premier jour',
@@ -8000,10 +8000,23 @@ export const pagesFr: PageMessages = {
   'inspection.col.start': 'Début',
   'inspection.col.stop': 'Fin',
   'inspection.col.worked': 'Travaillé',
+  'inspection.registrations': 'Enregistrements officiels envoyés depuis Flie',
+  'inspection.registrationsHint':
+    'Tout ce que Flie a envoyé à Checkinatwork ou CIaO pour ce chantier durant ces jours, avec la réponse du service. Seule une ligne avec une référence a été reçue.',
+  'inspection.registrationsNone':
+    'Flie n’a envoyé aucun enregistrement officiel pour ce chantier durant ces jours.',
+  'inspection.registration.unconfirmed': 'Le service n’a pas confirmé un enregistrement',
+  'inspection.item.registration': 'Enregistrement officiel des présences',
+  'inspection.col.registration': 'Enregistrement',
+  'inspection.col.answer': 'Réponse du service',
+  'inspection.action.in': 'arrivée',
+  'inspection.action.out': 'départ',
+  'inspection.action.presence': 'présence journalière',
   'inspection.outside': 'Pas dans ce dossier',
   'inspection.outsideHint':
     'Un inspecteur peut aussi demander ceci. Adressez-vous à votre secrétariat social ou conseiller, ou consultez vos propres dossiers.',
-  'inspection.outside.attendance': 'Enregistrements dans Checkinatwork ou CIaO',
+  'inspection.outside.attendance':
+    'Enregistrements dans Checkinatwork ou CIaO qui n’ont pas été envoyés depuis Flie',
   'inspection.outside.dimona': 'Déclarations Dimona',
   'inspection.outside.contracts': 'Contrats de travail, d’intérim et d’étudiant',
   'inspection.outside.pay': 'Comptes individuels, fiches de paie et preuves de paiement',

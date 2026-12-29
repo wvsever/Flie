@@ -66,6 +66,43 @@ describe('covered', () => {
 });
 
 describe('evidence', () => {
+  it('names the days with a registration the service did not confirm', () => {
+    const sent = (
+      workerId: string,
+      registrationDate: string,
+      state: 'received' | 'rejected' | 'outcome-unknown',
+    ) => ({
+      workerId,
+      provider: 'ciao' as const,
+      action: 'in' as const,
+      occurredAt: `${registrationDate}T06:00:00.000Z`,
+      registrationDate,
+      state,
+      receiptReference: state === 'received' ? 'R' : null,
+      problems: [],
+    });
+    const lines = evidence({
+      ...base,
+      people: [person('a', 'own', 'domestic'), person('b', 'own', 'domestic')],
+      social: {
+        sessions: [],
+        documents: [],
+        declarations: [],
+        registrations: [
+          sent('a', '2026-03-03', 'rejected'),
+          // Refused first and received after: nothing is open for that day.
+          sent('a', '2026-03-04', 'rejected'),
+          sent('a', '2026-03-04', 'received'),
+          sent('a', '2026-03-05', 'outcome-unknown'),
+          sent('b', '2026-03-03', 'received'),
+        ],
+      },
+    }).filter((line) => line.item === 'registration');
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatchObject({ who: 'a', state: 'partly' });
+    expect(lines[0]?.days.map((days) => days.from)).toEqual(['2026-03-03', '2026-03-05']);
+  });
+
   it('asks Limosa and A1 of a posted worker only, for the days they were engaged', () => {
     const result = states({
       ...base,

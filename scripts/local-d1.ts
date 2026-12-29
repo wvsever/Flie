@@ -22,6 +22,7 @@ import {
   renameSync,
   rmSync,
   statSync,
+  writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
 import { repoRoot } from './lib.ts';
@@ -78,26 +79,47 @@ function build(target: string, seeded: boolean): void {
   }
 }
 
+/**
+ * Whether the process that took the lock is gone. Never judged by the lock's age alone: a build
+ * on a busy machine takes minutes, and a second builder would collide with the first.
+ */
+function abandoned(lock: string): boolean {
+  let owner: number;
+  try {
+    owner = Number(readFileSync(join(lock, 'pid'), 'utf8'));
+  } catch {
+    // Just taken, or released meanwhile; only a process that died in between leaves it so.
+    const since = statSync(lock, { throwIfNoEntry: false })?.mtimeMs ?? Date.now();
+    return Date.now() - since > 30_000;
+  }
+  try {
+    process.kill(owner, 0);
+    return false;
+  } catch (error: unknown) {
+    return (error as NodeJS.ErrnoException).code === 'ESRCH';
+  }
+}
+
 /** The cached state directory, built first if needed; safe when several processes ask at once. */
 function cached(seeded: boolean): string {
   const final = join(cacheRoot, cacheKey(seeded));
   const lock = `${final}.lock`;
   mkdirSync(cacheRoot, { recursive: true });
-  const deadline = Date.now() + 180_000;
+  const deadline = Date.now() + 600_000;
   while (!existsSync(final)) {
     try {
       mkdirSync(lock);
     } catch {
       // Another process is building it. A lock left by a process that died is removed.
-      const since = statSync(lock, { throwIfNoEntry: false })?.mtimeMs ?? Date.now();
-      if (Date.now() - since > 120_000) {
-        rmSync(lock, { recursive: true, force: true });
-      }
+      if (abandoned(lock)) rmSync(lock, { recursive: true, force: true });
       if (Date.now() > deadline) throw new Error(`Timed out waiting for ${lock}`);
       sleep(250);
       continue;
     }
     try {
+      writeFileSync(join(lock, 'pid'), String(process.pid));
+      // It may have been finished between the look above and taking the lock.
+      if (existsSync(final)) break;
       const work = mkdtempSync(`${final}.building-`);
       build(work, seeded);
       renameSync(work, final);

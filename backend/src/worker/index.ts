@@ -3128,6 +3128,7 @@ const SITE_SAFETY_RECORD_HANDLERS = {
         choices: new D1CompanyChoicesStore(c.env.DB),
         equipment: new D1EquipmentInspectionStore(c.env.DB),
         products: new D1HazardousProductStore(c.env.DB),
+        submissions: new D1SubmissionStore(c.env.DB),
       },
       c.actor,
       id(c),
