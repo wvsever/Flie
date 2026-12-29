@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-52756596e9feccc8e3ac1046",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv1947a"
+  },
+  "baseCommit": "2530c61e410a9ffdeaa777ca3da6852102819c9e",
+  "startedAt": "2026-12-29T12:53:02Z",
+  "completedAt": "2026-12-29T13:00:31Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "association-work-act-2020-12-24",
+      "sourceSha256": "a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "incapacity-return-to-work-act-2025-12-19",
+      "sourceSha256": "dade0606fe7cb415c3d987ea950ced8fcb6c323b721169102096ac83b6855d00"
+    },
+    {
+      "sourceId": "normal-wage-economic-unemployment-royal-decree-1999-05-03",
+      "sourceSha256": "701c9bf5a4f14df007382bc79ed3d436ffbca6bc4f12187538a9b5fb9441c538"
+    },
+    {
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8"
+    },
+    {
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61"
+    },
+    {
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf"
+    },
+    {
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "sourceSha256": "32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8"
+    }
+  ],
+  "assigned": [
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+    "lk-7aaea6ad-78d3-4678-88df-405fd7fc3b96",
+    "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+    "lk-8895be53-4699-43b6-9686-02015e813900",
+    "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+    "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+    "lk-ac6d166f-d453-41fe-9d81-51298c94f6c1",
+    "lk-ba24d63a-5242-4074-b806-cb85ac453593"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "c26cede54601493928130705524cef3aeb6ca0fac7c5c1e74b0c15dc5ce2d3ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the homeworker owes a certificate \"in every case\". Art. 31, section 2/1, frees workers from a certificate for the first day of incapacity twice a calendar year, by derogation from section 2, second and third paragraphs; art. 119.9 derogates only from section 2, first and second paragraphs. How the two fit together is not settled in the texts read.",
+          "proposedCorrection": "Replace \"in every case\" and state that the effect of art. 31, section 2/1, on homeworkers is UNKNOWN.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c972e5af98b8af4c7ce8661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3d72cf7751f3ec3490241cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c26cede54601493928130705524cef3aeb6ca0fac7c5c1e74b0c15dc5ce2d3ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "inputSha256": "c87aeb306143106bc5d0a430d97a8f09e3570938833834e99df0257eb6171f15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Quotation e1 of art. 52, section 5, stops before the words that limit the rule to non-occupational incapacity that arises in that period.",
+          "proposedCorrection": "Extend e1 to the end of the sentence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "The timing names only art. 73/1 (art. 41 of the Act of 19 December 2025). The parallel change of art. 52, section 5 (art. 40) and the first application are only in the validity note.",
+          "proposedCorrection": "Add art. 40 and the first application to the timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47cdaeaaee240bbd957b2d1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4929ab6f3cc6f96fe9876bd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36be5b4828df968126626c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ef0f9480dc152ee49523b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82f105ea780fdf6e9f32c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ee9ab378bd83844d113fcc7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c87aeb306143106bc5d0a430d97a8f09e3570938833834e99df0257eb6171f15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+      "inputSha256": "66588b797ed408cf142f579242a0d29e63c1056d652e9b6598ca62001909ae0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Under art. 57 of the Act the employer is relieved, in whole or in part, of the wage duties of arts. 49 to 52, 54 and 55 in so far as a generally binding collective agreement charges the sector's subsistence-security fund with them. The record does not mention this.",
+          "proposedCorrection": "Add an exception or limitation pointing to art. 57 and say whether a PC 124 agreement uses it; keep that UNKNOWN if it was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d493bc2161fbf74de7a68238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e90c29e78d79bc7187961fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33761c146c9f54f6f45484a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93a6aa025365ae55f007b75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9fd65be2fb90befd11ddbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54550060ba14eee90adb94c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "66588b797ed408cf142f579242a0d29e63c1056d652e9b6598ca62001909ae0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "c6080623cf2a6dbb9160245fd6c0c64445c1675e56cc331c37685deef1bd1cd8"
+      }
+    },
+    {
+      "propositionId": "lk-7aaea6ad-78d3-4678-88df-405fd7fc3b96",
+      "inputSha256": "d73583e47c860a3825ce43a19fc14d942ace9e832487fe92be2f65736db0beea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98724888ed0aa3d04568cd3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f1f784d99167a8ef655d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7ab48c45bf2c17af9af3d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d73583e47c860a3825ce43a19fc14d942ace9e832487fe92be2f65736db0beea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "c6080623cf2a6dbb9160245fd6c0c64445c1675e56cc331c37685deef1bd1cd8"
+      }
+    },
+    {
+      "propositionId": "lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3",
+      "inputSha256": "8e4f374a66a336243c5d36d50654f38afee067f9ca421447a9d845723bd4a060",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "evidenceIds": [
+            "e10"
+          ],
+          "explanation": "Quotation e10 stops in the middle of a word (\"Paritair Comit\"), a remnant of the damaged earlier extraction. The archived text has the full words.",
+          "proposedCorrection": "Extend the quotation to the full words.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-542663dd427f5ca786dac4aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8e4f374a66a336243c5d36d50654f38afee067f9ca421447a9d845723bd4a060",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8895be53-4699-43b6-9686-02015e813900",
+      "inputSha256": "9411265a49f3bdcdbf5eb36aedcc01277d65c5457577d2090f39bd467a7cad5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The record does not say whether the same-day electronic communication to the RVA counts among the \"formaliteiten van kennisgeving\" of section 7. lk-ecca8dbe marks this as a reading; the text does not settle it expressly.",
+          "proposedCorrection": "Add a limitation that this is a reading and refer to lk-ecca8dbe.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Under art. 57 of the Act the employer is relieved, in whole or in part, of the wage duties of arts. 49 to 52, 54 and 55 in so far as a generally binding collective agreement charges the sector's subsistence-security fund with them. The record does not mention this.",
+          "proposedCorrection": "Add an exception or limitation pointing to art. 57 and say whether a PC 124 agreement uses it; keep that UNKNOWN if it was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f1f784d99167a8ef655d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9411265a49f3bdcdbf5eb36aedcc01277d65c5457577d2090f39bd467a7cad5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9e084cd6-adbe-47bd-971f-faa71e0311ae",
+      "inputSha256": "7cca6a4f5b805c4685c9f5533c64e4cdff41f8b6babbde972bdc59f18bcb2b68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": [
+            "e8"
+          ],
+          "explanation": "The exception says \"again for the next seven days of actual suspension\". Art. 2 of the decree says a following period of seven days, for the days actually suspended in it. The title and the last quantity are correct, so the exception reads differently.",
+          "proposedCorrection": "Write: a second period of seven days, for the days actually suspended in it.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": [
+            "e11"
+          ],
+          "explanation": "The statement that the fourth paragraph has the same limit for late compliance is correct but not quoted; e11 quotes only the third paragraph.",
+          "proposedCorrection": "Quote the matching sentence of art. 51, section 7, fourth paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7efe7040072c97d8690e0a87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe0fea9da9f85170e17e22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f1f784d99167a8ef655d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7cca6a4f5b805c4685c9f5533c64e4cdff41f8b6babbde972bdc59f18bcb2b68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+      "inputSha256": "e0ab953a4b517a3ee4239d6ccc392c64e6f4ce70fd4bdebdc0cf0587abf0cb94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 2 of the royal decree of 14 November 2011 (channel, form and receipt of the communications) is archived in full, while the limitation says the King's rules beyond arts. 1 and 3 were not read.",
+          "proposedCorrection": "Read art. 2 and update the limitation or link the record that states it.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d493bc2161fbf74de7a68238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e90c29e78d79bc7187961fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33761c146c9f54f6f45484a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93a6aa025365ae55f007b75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9fd65be2fb90befd11ddbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54550060ba14eee90adb94c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e0ab953a4b517a3ee4239d6ccc392c64e6f4ce70fd4bdebdc0cf0587abf0cb94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ac6d166f-d453-41fe-9d81-51298c94f6c1",
+      "inputSha256": "1fdef123b0ac61156851cc1238a30a4c27638a7704c9d5811930941eeb89c497",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "explanation": "The exception lists the address of the place of work if it differs from the registered office. The statement is correct (art. 7, 2°, of the royal decree of 5 November 2002) but not quoted; e4 to e6 quote only 1°, 3° and 4°.",
+          "proposedCorrection": "Quote art. 7, 2°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ae8aa2a281314333f6f349f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1fdef123b0ac61156851cc1238a30a4c27638a7704c9d5811930941eeb89c497",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ba24d63a-5242-4074-b806-cb85ac453593",
+      "inputSha256": "edef0c44531ce39b30410ccd17b3238300b63a43cf1b6d545838379e395bb3b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Under art. 57 of the Act the employer is relieved, in whole or in part, of the wage duties of arts. 49 to 52, 54 and 55 in so far as a generally binding collective agreement charges the sector's subsistence-security fund with them. The record does not mention this.",
+          "proposedCorrection": "Add an exception or limitation pointing to art. 57 and say whether a PC 124 agreement uses it; keep that UNKNOWN if it was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "edef0c44531ce39b30410ccd17b3238300b63a43cf1b6d545838379e395bb3b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope and start dates checked against the wording and amendment markers of the archived sources cited; changes after the archived versions and the authentic Gazette text were not checked and stay UNKNOWN.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 2530c61e410a9ffdeaa777ca3da6852102819c9e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 2530c61e410a9ffdeaa777ca3da6852102819c9e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.7
+    }
+  ],
+  "notes": "First independent review after PR 1947 by a session that wrote none of these records. Review and second-opinion fields and earlier conclusions were not read. Quotations were compared with the archived files. Records newly split from an older record are reviewed here for the first time."
+}
