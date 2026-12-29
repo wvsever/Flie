@@ -11472,6 +11472,19 @@ export const pagesEn = {
     'More than 160 hours of winter training this winter; Constructiv pays for at most 160: {names}.',
   'trainings.remark.over-evening':
     'More than 40 hours of evening training between 1 September and 31 August; Constructiv pays for at most 40: {names}.',
+  'trainings.premium': 'Premium for the worker, paid by Constructiv',
+  'trainings.premium.requested':
+    'Only for a worker who took the course at your company’s request, followed all of it and passed: €55 per day of at least 8 hours. Your company does not pay it. Ask Constructiv how the worker applies.',
+  'trainings.premium.evening':
+    'Only for a worker who followed the whole course and passed: €10 per hour, on evenings of at least 4 hours, and at most €300 per school year, counted here from 1 September. Your company does not pay it. Ask Constructiv how the worker applies.',
+  'trainings.premium.late':
+    'Part of the course falls after 31 December 2026; ask whether the premium still exists then.',
+  'trainings.premium.days': '{name}: {days} × €55 = {amount}',
+  'trainings.premium.hours': '{name}: {hours} hours, {amount}',
+  'trainings.premium.capped':
+    '{name}: {hours} hours, {amount} because of the maximum per school year',
+  'trainings.premium.noDay': '{name}: no day of at least 8 hours',
+  'trainings.premium.noEvening': '{name}: no evening of at least 4 hours',
   'trainings.printClaim': 'Print the claim list',
   'trainings.printClaimOne': 'Print the claim list of {title}',
   'trainings.claimTitle': 'Training: list for the refund',

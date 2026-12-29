@@ -11781,6 +11781,19 @@ export const pagesFr: PageMessages = {
     'Plus de 160 heures de formation d’hiver cet hiver ; Constructiv en paie au plus 160 : {names}.',
   'trainings.remark.over-evening':
     'Plus de 40 heures de formation du soir entre le 1er septembre et le 31 août ; Constructiv en paie au plus 40 : {names}.',
+  'trainings.premium': 'Prime pour le travailleur, payée par Constructiv',
+  'trainings.premium.requested':
+    'Seulement pour celui qui a suivi la formation à la demande de votre entreprise, en entier et avec fruit : 55 € par journée d’au moins 8 heures. Votre entreprise ne la paie pas. Demandez à Constructiv comment le travailleur l’obtient.',
+  'trainings.premium.evening':
+    'Seulement pour celui qui a suivi toute la formation avec fruit : 10 € par heure, les soirs d’au moins 4 heures, et au plus 300 € par année scolaire, comptée ici à partir du 1er septembre. Votre entreprise ne la paie pas. Demandez à Constructiv comment le travailleur l’obtient.',
+  'trainings.premium.late':
+    'Une partie de la formation tombe après le 31 décembre 2026 ; demandez si la prime existera encore.',
+  'trainings.premium.days': '{name} : {days} × 55 € = {amount}',
+  'trainings.premium.hours': '{name} : {hours} heures, {amount}',
+  'trainings.premium.capped':
+    '{name} : {hours} heures, {amount} à cause du maximum par année scolaire',
+  'trainings.premium.noDay': '{name} : aucune journée d’au moins 8 heures',
+  'trainings.premium.noEvening': '{name} : aucun soir d’au moins 4 heures',
   'trainings.printClaim': 'Imprimer la liste pour la demande',
   'trainings.printClaimOne': 'Imprimer la liste pour la demande de {title}',
   'trainings.claimTitle': 'Formation : liste pour le remboursement',

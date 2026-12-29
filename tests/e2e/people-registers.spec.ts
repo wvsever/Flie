@@ -96,6 +96,15 @@ test('the office records a training with who was there', async ({ page }) => {
   await expect(page.locator('[data-remarks]')).toContainText('No training plan was sent.');
   expect(records).toMatchObject([{ attendance: [{ workerId: MIA, minutes: 480 }] }]);
   await expectFits(page);
+  // A Saturday course also shows what Constructiv could pay the worker (ADR 0143 amendment).
+  await page.getByLabel('Training', { exact: true }).fill('Welding (demo)');
+  await page.getByLabel('Kind according to Constructiv').selectOption('saturday');
+  await page.getByLabel('First day').fill('2026-10-10');
+  await page.getByLabel('Worker', { exact: true }).selectOption({ label: 'Mia Example (demo)' });
+  await page.getByRole('button', { name: 'Add this person' }).click();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('[data-premiums]')).toHaveText('Mia Example (demo): 1 × €55 = €55.00');
+  await expectFits(page);
 });
 
 test('the office records an apprentice with a mentor and school days', async ({ page }) => {

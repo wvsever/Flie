@@ -288,6 +288,46 @@ describe('TrainingsPage', () => {
   });
 });
 
+describe('TrainingsPage and the premium for the worker', () => {
+  const day = shiftDays(today, -7);
+  const course = {
+    id: ID,
+    version: 1,
+    title: 'Saturday course (demo)',
+    provider: null,
+    kind: 'saturday',
+    formal: true,
+    startsOn: day,
+    endsOn: day,
+    plannedPeople: null,
+    planSentOn: null,
+    planApprovedOn: null,
+    proof: null,
+    askedOn: null,
+    outcome: null,
+    outcomeOn: null,
+    attendance: [
+      { workerId: LEE, date: day, minutes: 480 },
+      { workerId: MIA, date: day, minutes: 240 },
+    ],
+  };
+
+  it('gives the amount per worker, and says Constructiv pays it', async () => {
+    await open(TrainingsPage, '/trainings', { enabled: true, records: [course] });
+    expect(text('[data-premiums]')).toContain('Lee Example (demo): 1 × €55 = €55.00');
+    expect(text('[data-premiums]')).toContain('Mia Example (demo): no day of at least 8 hours');
+    expect(root.textContent).toContain('Your company does not pay it.');
+  });
+
+  it('shows none for a course on a weekday', async () => {
+    await open(TrainingsPage, '/trainings', {
+      enabled: true,
+      records: [{ ...course, kind: 'weekday' }],
+    });
+    expect(root.querySelector('[data-premiums]')).toBeNull();
+  });
+});
+
 describe('TrainingsPage beside the safety qualifications (ADR 0180)', () => {
   const day = shiftDays(today, -10);
   const training = {

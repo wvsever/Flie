@@ -11,6 +11,7 @@ import { SelectField, TextField, type SelectOption } from '../shared/text-field'
 import { PRINT_AREA_STYLES, printArea } from '../shared/print-area';
 import { RegisterActions, RegisterHead, RegisterPage, type Stored } from './people-register-page';
 import { TrainingNeeds, type TrainingIdea } from './training-needs';
+import { TrainingPremiums } from './training-premiums';
 import { TrainingQualifications } from './training-qualifications';
 import {
   claimAmount,
@@ -72,6 +73,7 @@ const BLANK: Draft = {
     SelectField,
     TextField,
     TrainingNeeds,
+    TrainingPremiums,
     TrainingQualifications,
   ],
   encapsulation: ViewEncapsulation.None,
@@ -285,6 +287,12 @@ const BLANK: Draft = {
                       }
                     </ul>
                   }
+                  <flie-training-premiums
+                    [training]="row.record"
+                    [all]="records()"
+                    [today]="today()"
+                    [nameOf]="nameOf"
+                  />
                   @if (row.record.kind !== 'other' && row.record.attendance.length > 0) {
                     <button
                       type="button"

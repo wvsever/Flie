@@ -18,8 +18,20 @@ Status: the owner accepted the ticket on 24 December 2026 ([D-e60bf3b6-1b4f-4ec1
 
 ## Consequences
 
-Flie sends nothing to Constructiv and never says that a refund is due. The premium paid to the worker for winter and Saturday courses is not worked out.
+Flie sends nothing to Constructiv and never says that a refund is due. The premium paid to the worker was added on 29 December 2026 (amendment below).
 
 **Unknown:** until when a refund can be asked, and which proof Constructiv accepts. Neither was found on its site.
 
 **For a specialist:** the training days owed to part-time workers and to those who start or leave during the year.
+
+## Amendment: the premium for the worker (29 December 2026)
+
+Accepted by the agent for [BC74](../belgian-construction/bc74.md). No migration and no new data. Under a finished winter, Saturday or evening course, the page shows what Constructiv could pay each worker who was there.
+
+- **Winter and Saturday:** €55 per day of at least 8 hours, for a course taken at the employer's request (agreement of 26 June 2023 on training, art. 42; premium agreement of the same day, registered as 181720, art. 6).
+- **Evening:** €10 per hour, on evenings of at least 4 hours, "tot maximum 300 EUR per schooljaar" (premium agreement, art. 7). The agreement does not define a school year; Flie counts from 1 September, as art. 43 does for the refund. Earlier evening courses use the maximum up first.
+- **Both agreements** were extended to 31 December 2026 (agreement of 5 February 2026). A course with a later day gets a line saying so.
+- **What Flie does not know, it says:** whether the worker followed it all and passed, whether the centre is recognised, and how the premium is asked. Constructiv's management committee decides on that (art. 8) and can reduce the amount for some courses (art. 9).
+- The company pays none of it, so nothing goes to payroll.
+
+An AI reading; no lawyer checked it. Not built: the premium of €200 for basic training of the unemployed (arts. 2 to 4), which concerns the time before the job.
