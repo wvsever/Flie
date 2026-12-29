@@ -20,6 +20,7 @@ import type {
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { standardOfCode } from '../shared/euro-codes';
 import {
   EURO_STANDARDS,
   FUELS,
@@ -106,7 +107,28 @@ import {
               }
             </select>
           </div>
+          <div class="field grow">
+            <label class="field-label" [for]="'euro-code-' + vehicle().id">{{
+              i18n.t('emissions.code')
+            }}</label>
+            <input
+              [id]="'euro-code-' + vehicle().id"
+              maxlength="4"
+              autocomplete="off"
+              autocapitalize="characters"
+              [value]="code()"
+              [attr.aria-describedby]="'euro-code-hint-' + vehicle().id"
+              (input)="code.set($any($event.target).value)"
+            />
+          </div>
         </div>
+        <p class="muted small" [id]="'euro-code-hint-' + vehicle().id">
+          {{ i18n.t('emissions.codeHint') }}
+        </p>
+        <p class="small" aria-live="polite" data-euro-code>{{ codeResult() }}</p>
+        @if (euro() === 'euro-6e' || euro() === 'euro-6e-bis') {
+          <p class="muted small" data-euro-6e>{{ i18n.t('emissions.euro6e') }}</p>
+        }
         <div class="form-row">
           @if (category() === 'n1') {
             <div class="field grow">
@@ -232,6 +254,21 @@ export class VehicleEmissions {
   protected readonly fuel = signal<Fuel | ''>('');
   protected readonly category = signal<VehicleCategory | ''>('');
   protected readonly euro = signal<EuroStandard | ''>('');
+  /** Typed from the papers to find the standard; never sent or kept. */
+  protected readonly code = signal('');
+  private readonly standard = computed(() =>
+    standardOfCode(
+      this.code(),
+      this.category() === 'n3' || (this.category() === 'n2' && this.n2Mass() === 'heavy'),
+    ),
+  );
+  protected readonly codeResult = computed(() => {
+    if (this.code().trim() === '') return '';
+    const standard = this.standard();
+    return standard === null
+      ? this.i18n.t('emissions.codeUnknown')
+      : this.i18n.t('emissions.codeFound', { euro: euroLabel(standard) });
+  });
   protected readonly n1Class = signal<N1Class | ''>('');
   protected readonly n2Mass = signal<N2Mass | ''>('');
   protected readonly crane = signal(false);
@@ -265,6 +302,12 @@ export class VehicleEmissions {
       this.crane.set(vehicle.mobileCrane ?? false);
       this.co2.set(String(vehicle.hybridCo2 ?? ''));
       this.registered.set(vehicle.firstRegisteredOn ?? '');
+      this.code.set('');
+    });
+    // A known code chooses the standard; an unknown one leaves the choice as it is.
+    effect(() => {
+      const standard = this.standard();
+      if (standard !== null) this.euro.set(standard);
     });
   }
 

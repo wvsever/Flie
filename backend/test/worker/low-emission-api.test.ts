@@ -372,6 +372,35 @@ describe('the amendment of 5 December 2026: region, passes per year and vehicle 
     expect(await json(cleared)).toMatchObject({ n1Class: null, firstRegisteredOn: null });
   });
 
+  // Migration 0312: the light steps after 6d have a column of their own, beside 'euro-6d'.
+  it('records Euro 6e and 6e-bis, and another standard clears the step', async () => {
+    const response = await call('/api/v1/vehicles', {
+      method: 'POST',
+      cookie: admin,
+      body: { label: 'New van (demo)', unit: 'km', euroStandard: 'euro-6e' },
+    });
+    expect(response.status, await response.clone().text()).toBe(201);
+    const { id, version } = await json<{ id: string; version: number }>(response);
+    const standards: unknown[] = [];
+    for (const [index, euroStandard] of [
+      'euro-6e-bis',
+      'euro-vi-d',
+      'euro-6e',
+      'euro-6d',
+      null,
+    ].entries()) {
+      const body = { euroStandard, version: version + index };
+      expect(
+        (await call(`/api/v1/vehicles/${id}`, { method: 'PATCH', cookie: admin, body })).status,
+      ).toBe(200);
+      const { vehicles } = await json<{ vehicles: { id: string; euroStandard: unknown }[] }>(
+        await call('/api/v1/vehicles', { cookie: admin }),
+      );
+      standards.push(vehicles.find((vehicle) => vehicle.id === id)?.euroStandard);
+    }
+    expect(standards).toEqual(['euro-6e-bis', 'euro-vi-d', 'euro-6e', 'euro-6d', null]);
+  });
+
   // Migration 0258: the letter of a heavy Euro VI has its own column.
   it('records a lorry’s mass, a crane, a hybrid’s CO₂ and the letter of its Euro VI', async () => {
     const response = await call('/api/v1/vehicles', {

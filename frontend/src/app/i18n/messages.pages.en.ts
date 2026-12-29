@@ -4187,6 +4187,14 @@ export const pagesEn = {
   'emissions.crane': 'Mobile crane',
   'emissions.craneHint':
     'Only a category N3 vehicle that is not equipped to carry goods and has a crane with a lifting moment of at least 400 kNm. A lorry with a loading crane is not one.',
+  'emissions.code': 'Code beside the Euro number',
+  'emissions.codeHint':
+    'If you have the certificate of conformity: field 47 shows a code beside the Euro number, such as AP for a van or D for a heavy lorry. The same code ends the third part of the type-approval number. Type it and Flie chooses the Euro standard. The code is not saved.',
+  'emissions.codeFound': 'This code means {euro}. It is chosen in the list; save to keep it.',
+  'emissions.codeUnknown':
+    'Flie knows no Euro standard for this code. Codes of Euro 5 and older are not in its tables. For a heavy lorry, choose its category first, and for N2 its mass. Otherwise choose the standard yourself.',
+  'emissions.euro6e':
+    'The zone rules Flie has read do not name Euro 6e. The Plan page counts it as at least Euro 6d. Check the zone’s own page if in doubt.',
   'emissions.lettersHint':
     'On the certificate of conformity, field 47, a lorry’s Euro VI has a letter. Choose Euro VI-D or VI-E when it shows D or E, and Euro 6 for A, B or C.',
   'emissions.parkingDisc':

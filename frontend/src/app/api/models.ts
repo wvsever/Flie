@@ -1063,6 +1063,8 @@ export type EuroStandard =
   | 'euro-6'
   | 'euro-6d-temp'
   | 'euro-6d'
+  | 'euro-6e'
+  | 'euro-6e-bis'
   | 'euro-vi-d'
   | 'euro-vi-e'
   | 'euro-7';
