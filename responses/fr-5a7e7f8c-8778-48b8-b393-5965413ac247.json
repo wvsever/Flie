@@ -1,0 +1,61 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-29T20:19:47Z",
+  "executorCommit": "0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+  "requestCommit": "17c4bf23c6e739515cdf5c3aa227e6a61be262fd",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9557912247,
+   "processPeakRssBytes": 1062584320,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9557911315,
+   "waitedChildCpuNanoseconds": 6687155000,
+   "waitedChildPeakRssBytes": 1062584320
+  },
+  "runAttempt": "1",
+  "runId": "52604442473",
+  "startedAt": "2026-12-29T20:19:17Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-045ee2b19b89cbe89f0d970b-INITIAL_REVIEW-claude-20261229-rv279q.json",
+   "sha256": "215b26083a655647efae0b0a0235bda02c7e934c3c67da7561967db529932595"
+  },
+  {
+   "bytes": 4989,
+   "path": "submissions/fr-5a7e7f8c-8778-48b8-b393-5965413ac247/assessments/qa-d186d447fc51b598ef0562cfa827c526fb419a490fdef2d62ee31c3777369fd5.json",
+   "sha256": "c4be48c60a577be5afa6c9d6e7299b3db9d6cd735eab86e6269ddf442ca58450"
+  },
+  {
+   "bytes": 6447,
+   "path": "submissions/fr-5a7e7f8c-8778-48b8-b393-5965413ac247/result.json",
+   "sha256": "1a81ec9f5d9c5a41069a9d2510dd711d00914faa058a6f224b132bbebb36b883"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-5a7e7f8c-8778-48b8-b393-5965413ac247",
+ "requestSha256": "0b19e9b7a33d33c16b8110d6d19d796663be32e62f0dcab3c907b25d48f186ff",
+ "result": {
+  "assessments": [
+   "qa-d186d447fc51b598ef0562cfa827c526fb419a490fdef2d62ee31c3777369fd5"
+  ],
+  "corrections": [],
+  "fence": 3417,
+  "next": "Complete the claim; leave the accepted result staged for scheduled bulk publication unless bulk is disabled or an urgent explicit publication is needed.",
+  "packageId": "lp-045ee2b19b89cbe89f0d970b",
+  "phase": "INITIAL_REVIEW",
+  "publicationMode": "BULK_CANDIDATE",
+  "resultFile": "lp-045ee2b19b89cbe89f0d970b-INITIAL_REVIEW-claude-20261229-rv279q.json",
+  "reviewerSession": "claude-20261229-rv279q",
+  "staged": [
+   "staged-names/lp-045ee2b19b89cbe89f0d970b-INITIAL_REVIEW-claude-20261229-rv279q.json",
+   "submissions/fr-5a7e7f8c-8778-48b8-b393-5965413ac247/assessments/qa-d186d447fc51b598ef0562cfa827c526fb419a490fdef2d62ee31c3777369fd5.json",
+   "submissions/fr-5a7e7f8c-8778-48b8-b393-5965413ac247/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-rv279q",
+ "status": "OK"
+}

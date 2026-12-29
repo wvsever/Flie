@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-045ee2b19b89cbe89f0d970b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-rv279q"
+  },
+  "baseCommit": "0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+  "startedAt": "2026-12-29T19:47:30Z",
+  "completedAt": "2026-12-29T20:17:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+      "inputSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "The ban on collecting asbestos-containing material at a mini recycling park (art. 5.2.2.1.4 § 2) is recorded as an exception to the storage rule. In the text it is a separate prohibition for another type of park, and it covers all asbestos-containing material, not only bonded asbestos. The title and the exception text state it correctly, so the meaning is not distorted.",
+          "proposedCorrection": "Move the ban to a record of its own at the next correction, linked to this one, or say in a limitation why both are kept together.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "The action says \"prevent fibre release\". The text requires that all necessary measures be taken to prevent the spread of asbestos fibres. The title has the right wording.",
+          "proposedCorrection": "Use the wording of the title in the action.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Art. 5.2.2.1.1 decides what such a park may take in at all: household waste, selectively collected, if the environmental permit says so expressly, and comparable business waste only if the permit provides for it. Without this a construction company could read the record as saying that a recycling park accepts its asbestos waste.",
+          "proposedCorrection": "Add art. 5.2.2.1.1 §§ 1 and 1bis as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "explanation": "The limitation that force was not verified is out of date: the archived Codex text with the versions in force on 13 December 2026 has the same wording of arts. 5.2.2.1.0, 5.2.2.1.3 § 3 and 5.2.2.1.4 § 2. The last limitation also contains a sentence about an earlier review decision, which does not belong in the text of a record.",
+          "proposedCorrection": "Cite the copy of 13 December 2026 and remove the sentence about the earlier review decision.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-370c3425fda3b2439ee83657",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.2.2.1.0"
+        },
+        {
+          "passageId": "p-e7999b777417aa49f2cd29ca",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.2.2.1.3 § 3"
+        },
+        {
+          "passageId": "p-be1234e9a5ebb748a76f1e2c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.2.2.1.4 § 2"
+        },
+        {
+          "passageId": "p-572af32176af8f5a0daeb260",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.2.1.0, copy of 13 December 2026"
+        },
+        {
+          "passageId": "p-3ef3a96bd6f624493cc35bc4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.2.1.3 § 3, copy of 13 December 2026"
+        },
+        {
+          "passageId": "p-663ed4fe67cd1de7c3dfbb48",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.2.1.4 § 2, copy of 13 December 2026"
+        },
+        {
+          "passageId": "p-431403db8be9758899644046",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.2.1.1 § 1"
+        },
+        {
+          "passageId": "p-9f721c92b87e7921237c058b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.2.1.1 § 1bis"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.2.2.1.0 applies the subsection to installations under rubric 2.2.1.b; the record names that operator.",
+        "blind": false
+      },
+      "notes": "Not blind: the last limitation of the record says \"Research proposition rejected by Fable\", which this session read before judging. It saw no reasons for that decision and gave the sentence no weight."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0066a5be381d7fef4f75098a0729de0bf8f3dd0b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "policyVersion": "2.1.0"
+}
