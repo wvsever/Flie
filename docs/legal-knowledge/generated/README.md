@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1433. Passage ranges: 181636.
+Sources: 1434. Passage ranges: 181646.
 
 ## Extraction status
 
-- EXTRACTED: 1402
+- EXTRACTED: 1403
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -338,6 +338,7 @@ Sources: 1433. Passage ranges: 181636.
 | [FOD WASO page on the Codex on well-being at work, with links to the ministry consolidated books and titles (guidance, not law)](sources/fod-waso-codex-well-being-page.md) | VERIFIED | EXTRACTED | 16 |
 | [FOD WASO, eco-cheques (EUR 10 a cheque, EUR 250 a year; amendments up to agreement no. 98/12 of 24 February 2026) (not law)](sources/fod-waso-eco-cheques.md) | VERIFIED | EXTRACTED | 25 |
 | [FOD WASO news: adjustment on 1 January 2026 of the wage amounts set by the Act of 3 July 1978, including the art. 29 threshold (not law)](sources/fod-waso-employment-contracts-amounts-2026-01-01.md) | VERIFIED | EXTRACTED | 10 |
+| [FOD WASO news: adjustment on 1 January 2027 of the wage amounts set by the Act of 3 July 1978, including the art. 29 threshold (not law)](sources/fod-waso-employment-contracts-amounts-2027-01-01.md) | VERIFIED | EXTRACTED | 10 |
 | [FOD WASO, the flexi-job employment contract (not law)](sources/fod-waso-flexi-job-contract.md) | VERIFIED | EXTRACTED | 24 |
 | [FOD WASO, part-time work, additional hours and overtime premium (not law)](sources/fod-waso-part-time-extra-hours-premium.md) | VERIFIED | EXTRACTED | 31 |
 | [FOD WASO, part-time work with fixed schedules (not law)](sources/fod-waso-part-time-fixed-schedules.md) | VERIFIED | EXTRACTED | 20 |

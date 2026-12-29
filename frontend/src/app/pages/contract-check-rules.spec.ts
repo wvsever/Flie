@@ -205,6 +205,16 @@ describe('contractNotes', () => {
     expect(ids(atHome)).not.toContain('info-missing');
   });
 
+  it('moves the end of the year more off a weekend or public holiday', () => {
+    // A year after Friday 20 March 2026 is a Saturday; a year after 6 May 2026 is Ascension Day.
+    expect(longestWithdrawal('2026-03-06')).toBe('2027-03-22');
+    expect(longestWithdrawal('2026-04-22')).toBe('2027-05-07');
+    const uninformed = { ...atHome, signedOn: '2026-03-06', withdrawalInfoOn: null };
+    expect(note('info-missing', uninformed)?.dates).toEqual({ until: '2027-03-22' });
+    expect(ids({ ...uninformed, withdrawnOn: '2027-03-22' })).toContain('withdrawn');
+    expect(ids({ ...uninformed, withdrawnOn: '2027-03-23' })).toContain('withdrawn-late');
+  });
+
   it('says when a withdrawal came after the last day', () => {
     expect(ids({ ...atHome, withdrawnOn: '2027-03-15' })).toContain('withdrawn');
     expect(ids({ ...atHome, withdrawnOn: '2027-03-16' })).toContain('withdrawn-late');
