@@ -4722,6 +4722,8 @@ export const pagesNl: PageMessages = {
   'openSnags.more': 'Deze lijst stopt bij {count} punten. Op de werven zelf staan er meer.',
   'openSnags.searchHint': 'Zoek op werf, plaats, omschrijving of bedrijf.',
   'openSnags.none': 'Er staat geen punt open op een actieve werf.',
+  'openSnags.offline':
+    'Geen signaal. Deze telefoon las de lijst op {date} om {time}. Wat sindsdien is genoteerd, hersteld of aanvaard, staat er niet in.',
   'openSnags.noMatch': 'Geen punt past bij deze keuze.',
   'openSnags.print': 'Deze lijst afdrukken',
   'openSnags.printedSearch': 'Alleen wat past bij de zoekopdracht “{query}”.',

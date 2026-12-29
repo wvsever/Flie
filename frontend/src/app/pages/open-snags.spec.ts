@@ -1,7 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { TestBed } from '@angular/core/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
 import { Session } from '../session/session.service';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
@@ -118,6 +120,68 @@ describe('OpenSnagsPage (BC19)', () => {
     choose('#open-snags-search', 'nothing like it', 'input');
     expect(root.querySelector('button')).toBeNull();
     print.mockRestore();
+  });
+
+  it('shows the list this phone last read without a signal, and the new one after it', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'u', displayName: 'Alex', role: 'admin' });
+    const http = TestBed.inject(HttpTestingController);
+    let shown: ComponentFixture<OpenSnagsPage> | undefined;
+    const read = async (answer: OpenSnags | number) => {
+      shown?.destroy();
+      const fixture = TestBed.createComponent(OpenSnagsPage);
+      shown = fixture;
+      await settle(fixture);
+      reply(answer);
+      await settle(fixture);
+      return { fixture, root: fixture.nativeElement as HTMLElement };
+    };
+    const reply = (answer: OpenSnags | number): void => {
+      const request = http.expectOne('/api/v1/open-snags');
+      if (typeof answer !== 'number') request.flush(answer);
+      else if (answer === 0) request.error(new ProgressEvent('error'));
+      else request.flush(null, { status: answer, statusText: 'Refused' });
+    };
+    const list = (...snags: OpenSnag[]): OpenSnags => ({ ownCompanyId: 'own', more: false, snags });
+
+    // Nothing kept yet: only the reason.
+    expect((await read(0)).root.querySelector('[data-kept]')).toBeNull();
+    await read(list(snag('a', 's1', roof)));
+
+    const { fixture, root } = await read(0);
+    expect(root.querySelector('[data-kept]')?.textContent).toContain('This phone read the list on');
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    expect(root.querySelectorAll('[data-snag]')).toHaveLength(1);
+    const company = must(root.querySelector<HTMLSelectElement>('#open-snags-company'));
+    company.value = 'roof';
+    company.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    // An old list is no base for a letter.
+    expect(root.textContent).not.toContain('E-mail to');
+    // The browser can say it is online before its network answers: the page tries once more.
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    window.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(0);
+    reply(0);
+    await vi.advanceTimersByTimeAsync(2000);
+    vi.useRealTimers();
+    await settle(fixture);
+    reply(list(snag('a', 's1', roof), snag('b', 's2', roof)));
+    await settle(fixture);
+    expect(root.querySelector('[data-kept]')).toBeNull();
+    expect(root.querySelectorAll('[data-snag]')).toHaveLength(2);
+    expect(root.textContent).toContain('E-mail to Roofing');
+
+    // Who may no longer read it keeps no copy.
+    await read(404);
+    expect((await read(0)).root.querySelector('[data-snag]')).toBeNull();
   });
 
   it('starts one letter for all sites of a company, for administrators only', async () => {
