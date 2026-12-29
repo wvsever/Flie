@@ -144,6 +144,7 @@ import {
   markPayrollGiven,
   readPayrollGiven,
   type PayrollGivenDeps,
+  payrollChanges,
 } from '../application/payroll-given';
 import { D1PayrollGivenStore } from './adapters/d1-payroll-given-store';
 import {
@@ -1729,6 +1730,10 @@ const SITE_HANDLERS = {
   ),
   'payrollGiven.read': siteRead(
     (c) => readPayrollGiven(payrollGivenDeps(c), c.actor, c.url.searchParams),
+    (value) => value,
+  ),
+  'payrollGiven.changes': siteRead(
+    (c) => payrollChanges(payrollGivenDeps(c), c.actor),
     (value) => value,
   ),
   // Room for a year of a crew: each approval is about 140 bytes.

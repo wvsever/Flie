@@ -27,6 +27,31 @@ export interface GivenWeek {
   readonly givenBefore: string | null;
 }
 
+export type LaterChange = 'wage-category' | 'travel-day' | 'supplement-hours' | 'leave';
+
+/** A marked week of which something changed after the mark. */
+export interface ChangedWeek extends GivenApproval {
+  readonly givenAt: string;
+  readonly kinds: readonly LaterChange[];
+}
+
+export interface ChangedWorker {
+  readonly workerId: string;
+  /** Oldest first. */
+  readonly weeks: readonly ChangedWeek[];
+  readonly kinds: readonly LaterChange[];
+}
+
+/** The changed weeks per worker, so one retroactive wage category is one line. */
+export function changedByWorker(weeks: readonly ChangedWeek[]): ChangedWorker[] {
+  return [...new Set(weeks.map((week) => week.workerId))].map((workerId) => {
+    const own = weeks
+      .filter((week) => week.workerId === workerId)
+      .sort((a, b) => a.weekStart.localeCompare(b.weekStart));
+    return { workerId, weeks: own, kinds: [...new Set(own.flatMap((week) => week.kinds))].sort() };
+  });
+}
+
 export interface PayrollGiven {
   /** The earliest week marked for anyone; null while the company does not use the mark. */
   readonly since: string | null;

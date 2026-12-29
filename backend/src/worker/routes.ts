@@ -571,6 +571,7 @@ export type RouteId =
   // Weeks given to payroll (BC53, ADR 0199).
   | 'payrollGiven.read'
   | 'payrollGiven.mark'
+  | 'payrollGiven.changes'
   // Wage categories per worker, from a date (BC35, ADR 0077).
   | 'wageCategories.list'
   | 'wageCategories.add'
@@ -2039,6 +2040,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
   // The mark that approved weeks were given to payroll (BC53, ADR 0199).
   { path: '/payroll/given', methods: { GET: 'payrollGiven.read', POST: 'payrollGiven.mark' } },
+  { path: '/payroll/given/changes', methods: { GET: 'payrollGiven.changes' } },
   {
     path: '/payroll/wage-categories',
     methods: { GET: 'wageCategories.list', POST: 'wageCategories.add' },

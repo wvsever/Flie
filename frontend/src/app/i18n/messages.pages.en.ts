@@ -3609,6 +3609,22 @@ export const pagesEn = {
   'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Construction catch-up rest (PC 124)',
   'payroll.kind.weather-stop': 'Bad-weather stop after work started (construction)',
+  'payrollChanges.title': 'Changed after payroll got it',
+  'payrollChanges.intro':
+    'These weeks are marked as given to payroll, and something the file also holds was added or removed afterwards. Tell your payroll office, for example with a new file. Flie sends nothing.',
+  'payrollChanges.category': 'wage category',
+  'payrollChanges.travel': 'daily travel',
+  'payrollChanges.supplement': 'hours with a supplement',
+  'payrollChanges.leave': 'approved leave',
+  'payrollChanges.week': 'Week of {from}',
+  'payrollChanges.weeks': '{count} weeks, from the week of {from} to the week of {to}',
+  'payrollChanges.open': 'Open the week',
+  'payrollChanges.openOne': 'Open the first changed week of {name}',
+  'payrollChanges.told': 'Payroll knows',
+  'payrollChanges.toldOne': 'Payroll knows the changes of {name}',
+  'payrollChanges.saved': 'Noted: payroll knows the changes of {name}.',
+  'payrollChanges.stale':
+    'A week was reopened or approved again in the meantime, so nothing was noted. Reload the page.',
   'payrollGiven.title': 'Given to payroll',
   'payrollGiven.count':
     '{given} of the {total} approved weeks in this file are marked as given to payroll.',

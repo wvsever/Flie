@@ -18353,6 +18353,12 @@ paths:
               required: [given, approvals]
               properties:
                 given: { type: boolean }
+                told:
+                  type: string
+                  format: date-time
+                  description: >-
+                    Only with given true, never later than now: payroll knows the changes up to this moment, so an
+                    earlier mark moves to it. Without it an existing mark keeps its date.
                 approvals:
                   type: array
                   minItems: 1
@@ -18379,6 +18385,39 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /payroll/given/changes:
+    get:
+      operationId: listPayrollChanges
+      summary: Weeks of which something changed after they were given to payroll (administrators, BC35, BC53).
+      description: >-
+        Marked weeks of the last 455 days with a wage category, a day of travel or hours with a supplement added or
+        removed, or leave approved or cancelled, after the mark (ADR 0199). Kinds only, no content. A change whose
+        audit event is past its period is no longer known. Send at back as told to take these changes off the list.
+      responses:
+        '200':
+          description: The weeks, newest first, at most 2,000.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [at, weeks]
+                properties:
+                  at: { type: string, format: date-time }
+                  weeks:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, weekStart, approvedAt, givenAt, kinds]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        weekStart: { type: string, format: date }
+                        approvedAt: { type: string, format: date-time }
+                        givenAt: { type: string, format: date-time }
+                        kinds:
+                          type: array
+                          items: { enum: [wage-category, travel-day, supplement-hours, leave] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /compliance-policy:
     get:
       operationId: getCompliancePolicy

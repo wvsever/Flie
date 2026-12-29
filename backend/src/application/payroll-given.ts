@@ -34,18 +34,33 @@ export interface PayrollGiven {
   readonly weeks: readonly GivenWeek[];
 }
 
+/** What the payroll file also holds and the office can change after the week was approved. */
+export const LATER_CHANGES = ['wage-category', 'travel-day', 'supplement-hours', 'leave'] as const;
+export type LaterChange = (typeof LATER_CHANGES)[number];
+
+/** A marked week of which something changed since the mark, by kind, never by content. */
+export interface ChangedWeek extends GivenApproval {
+  readonly givenAt: string;
+  readonly kinds: readonly LaterChange[];
+}
+
 export interface PayrollGivenStore {
+  /** Marked weeks from a Monday on with a later change, newest first. */
+  changedSince(from: string): Promise<ChangedWeek[]>;
+
   /** Weeks between the Mondays, inclusive, of everyone or of one worker, oldest first. */
   between(from: string, to: string, workerId: string | null): Promise<PayrollGiven>;
   /**
    * Marks or unmarks the approvals with one audit event, all of them or, when one is no longer in
-   * force, none. An approval that already has the mark keeps its date. False when refused.
+   * force, none. An approval that already has the mark keeps its date, unless `told` says until
+   * when payroll knows the changes: then an earlier mark moves to that moment. False when refused.
    */
   mark(
     approvals: readonly GivenApproval[],
     given: boolean,
     actorId: string,
     at: string,
+    told?: string | null,
   ): Promise<boolean>;
 }
 
@@ -85,6 +100,25 @@ export async function readPayrollGiven(
   return ok(await deps.given.between(from, to, worker));
 }
 
+/** How far back a change still matters here: the current year and the quarter before it, roughly. */
+const CHANGES_DAYS = 455;
+
+/**
+ * The marked weeks of which a wage category, daily travel, hours with a supplement or leave changed
+ * after the mark. `at` is the moment of reading: sent back as `told`, it takes these changes off
+ * the list and keeps any that came in between.
+ */
+export async function payrollChanges(
+  deps: PayrollGivenDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly at: string; readonly weeks: readonly ChangedWeek[] }>> {
+  const allowed = adminOnly(actor);
+  if (!allowed.ok) return allowed;
+  const now = new Date(deps.clock.now());
+  const from = new Date(now.getTime() - CHANGES_DAYS * 86_400_000).toISOString().slice(0, 10);
+  return ok({ at: now.toISOString(), weeks: await deps.given.changedSince(from) });
+}
+
 function readApprovals(input: unknown): GivenApproval[] | null {
   if (!Array.isArray(input) || input.length === 0 || input.length > MAX_GIVEN) return null;
   const approvals = new Map<string, GivenApproval>();
@@ -119,7 +153,10 @@ export async function markPayrollGiven(
   const approvals = readApprovals(body['approvals']);
   if (approvals === null) return fail({ kind: 'invalid', field: 'approvals', reason: 'approvals' });
   const at = new Date(deps.clock.now()).toISOString();
-  return (await deps.given.mark(approvals, given, allowed.value.userId, at))
+  const told = body['told'] ?? null;
+  if (told !== null && !(given && typeof told === 'string' && INSTANT.test(told) && told <= at))
+    return fail({ kind: 'invalid', field: 'told', reason: 'instant' });
+  return (await deps.given.mark(approvals, given, allowed.value.userId, at, told))
     ? ok({ given, count: approvals.length })
     : fail({ kind: 'conflict', reason: 'week-changed' });
 }

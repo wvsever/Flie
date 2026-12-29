@@ -143,6 +143,93 @@ describe('weeks given to payroll', () => {
     expect((await mark([again, robin])).status).toBe(200);
   });
 
+  it('lists what changed after the mark, until payroll knows it', async () => {
+    const approvals = [
+      { workerId: SAM, weekStart: NEXT, approvedAt: await approve(SAM, NEXT) },
+      { workerId: SAM, weekStart: WEEK, approvedAt: await approve(SAM) },
+      { workerId: ROBIN, weekStart: WEEK, approvedAt: await approve(ROBIN) },
+    ];
+    const changes = async () =>
+      json<{ at: string; weeks: { workerId: string; weekStart: string; kinds: string[] }[] }>(
+        await call(`${PATH}/changes`, { cookie: admin }),
+      );
+    const lines = async () =>
+      (await changes()).weeks.map((one) => [one.workerId, one.weekStart, one.kinds]);
+    const add = async (path: string, body: object) => {
+      const response = await call(`/api/v1/payroll/${path}`, {
+        method: 'POST',
+        cookie: admin,
+        body: { id: crypto.randomUUID(), ...body },
+      });
+      expect(response.status).toBe(201);
+    };
+    const travel = (workerId: string, date: string) =>
+      add('travel-days', { workerId, date, role: 'own', kilometres: 20 });
+    const category = (startsOn: string) =>
+      add('wage-categories', { workerId: SAM, category: 'I', crewLeader: false, startsOn });
+    // Before the mark, and in a week that is not marked: neither is a later change.
+    await travel(SAM, '2026-06-02');
+    // The mark as of a minute ago, so what follows is later whatever the clock's step.
+    expect((await mark(approvals)).status).toBe(200);
+    await env.DB.prepare(
+      "UPDATE timesheet_approvals SET payroll_given_at = strftime('%Y-%m-%dT%H:%M:%fZ', payroll_given_at, '-1 minute')",
+    ).run();
+    await env.DB.prepare(
+      "UPDATE audit_events SET occurred_at = strftime('%Y-%m-%dT%H:%M:%fZ', occurred_at, '-2 minutes') WHERE action = 'travel-day.add'",
+    ).run();
+    expect(await lines()).toEqual([]);
+    await travel(ROBIN, '2026-06-15');
+    expect(await lines()).toEqual([]);
+    await travel(ROBIN, '2026-06-07');
+    // Two dated values: the first counted until the day before the second week.
+    await category(NEXT);
+    await category('2026-05-01');
+    expect(await lines()).toEqual([
+      [SAM, NEXT, ['wage-category']],
+      [SAM, WEEK, ['wage-category']],
+      [ROBIN, WEEK, ['travel-day']],
+    ]);
+    const leave = async (action: string) =>
+      env.DB.prepare(
+        "INSERT INTO absence_request_changes (id, request_id, action, actor_user_id, version_after, occurred_at) VALUES (?, 'r1', ?, ?, 1, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      )
+        .bind(crypto.randomUUID(), action, DEMO.admin)
+        .run();
+    await env.DB.prepare(
+      "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, requested_by, created_at, updated_at) VALUES ('r1', ?, 'holiday', '2026-06-05', '2026-06-05', 480, 'approved', ?, '2026-06-01T08:00:00Z', '2026-06-01T08:00:00Z')",
+    )
+      .bind(ROBIN, DEMO.admin)
+      .run();
+    // Asked for, or cancelled before a decision, was never in a file.
+    await leave('request');
+    await leave('cancel');
+    expect((await lines()).at(-1)).toEqual([ROBIN, WEEK, ['travel-day']]);
+    await leave('approve');
+    expect((await lines()).at(-1)).toEqual([ROBIN, WEEK, ['leave', 'travel-day']]);
+
+    const { at } = await changes();
+    const told = (value: unknown, list: unknown = approvals) =>
+      call(PATH, {
+        method: 'POST',
+        cookie: admin,
+        body: { given: true, told: value, approvals: list },
+      });
+    for (const value of ['soon', 5, new Date(Date.now() + 3_600_000).toISOString()])
+      expect((await told(value)).status).toBe(422);
+    expect((await told(at, approvals.slice(0, 2))).status).toBe(200);
+    expect(await lines()).toEqual([[ROBIN, WEEK, ['leave', 'travel-day']]]);
+    expect((await read()).weeks[0]).toMatchObject({ workerId: SAM, givenAt: at });
+    // An older moment never moves a mark back, and without `told` a mark keeps its date.
+    expect((await told('2026-06-10T08:00:00.000Z', approvals.slice(0, 2))).status).toBe(200);
+    expect((await mark(approvals)).status).toBe(200);
+    expect((await read()).weeks[0]).toMatchObject({ workerId: SAM, givenAt: at });
+    expect((await lines()).length).toBe(1);
+    expect((await reopen(ROBIN)).status).toBe(200);
+    expect(await lines()).toEqual([]);
+    for (const role of [DEMO.supervisor, DEMO.employee])
+      expect((await call(`${PATH}/changes`, { cookie: await signIn(role) })).status).toBe(403);
+  });
+
   it('is for administrators, and checks what it is sent', async () => {
     const sam = { workerId: SAM, weekStart: WEEK, approvedAt: await approve(SAM) };
     for (const role of [DEMO.supervisor, DEMO.employee]) {

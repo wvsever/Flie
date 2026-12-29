@@ -116,3 +116,5 @@ Accepted by the agent under the owner's words of 28 December 2026 that such choi
 - **A connection is needed**; nothing is kept on the phone. The same content sent again after a lost answer counts once.
 
 Rejected: filling in the kilometres from the vehicle's trips, because a trip does not say who sat in the van. Evidence: [EV-3ef66260-2540-4c9f-b66d-547f5f34148c](../evidence/ev-3ef66260-2540-4c9f-b66d-547f5f34148c.md).
+
+**A change after a week was exported** (left out above): since 29 December 2026 the payroll page lists marked weeks of which the category or daily travel changed afterwards, see the amendment of [ADR 0199](0199-weeks-given-to-payroll.md).
