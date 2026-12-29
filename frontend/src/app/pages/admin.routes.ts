@@ -212,6 +212,10 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/privacy-log',
     loadComponent: () => import('./privacy-log').then((m) => m.PrivacyLogPage),
   },
+  {
+    path: 'settings/privacy-log/:id',
+    loadComponent: () => import('./privacy-incident').then((m) => m.PrivacyIncidentPage),
+  },
   // A public claim's detailed statement (BC25, ADR 0094), linked from the claim.
   {
     path: 'projects/:id/claims/:claimId/statement',

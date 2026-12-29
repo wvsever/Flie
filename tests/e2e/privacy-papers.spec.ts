@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC63, ADR 0119: the drafts from the installation's own settings, and the log of requests and
 // incidents, which is off until an administrator switches it on.
@@ -81,6 +81,34 @@ test('the log shows the last day to answer, and is off again without losing a li
   await card.getByLabel('Yes, keep the log').uncheck();
   await page.getByRole('button', { name: 'Save the choices' }).click();
   await expect(card.getByRole('link')).toHaveCount(0);
+});
+
+// BC63 (ADR 0119 amendment): the drafts about one incident, filled in from the log.
+test.describe('a data incident', () => {
+  test.use({ freshDataPerTest: true });
+
+  test('gives a draft for the authority and one for the people', async ({ page, baseURL }) => {
+    await signInAs(page, /Alex Admin/);
+    await setCompanyChoices(baseURL, { privacyLog: true });
+    await page.goto('/settings/privacy-log');
+    await page.getByLabel('Data was lost, leaked or seen by the wrong person').check();
+    await page.getByLabel('When your company noticed').fill('2026-03-10T09:00');
+    await page.getByLabel('What happened, the consequences').fill('Lost phone (demo)');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.getByRole('link', { name: /^Draft message: Data incident/ }).click();
+    const paper = page.getByTestId('privacy-paper');
+    await expect(paper).toContainText('Lost phone (demo)');
+    await expect(paper).toContainText('13 March 2026');
+    await expect(paper).toContainText('why the notification comes later than 72 hours');
+    await expectNoAxeViolations(page);
+    await page.getByLabel('Paper', { exact: true }).selectOption('people');
+    await expect(paper).not.toContainText('Lost phone (demo)');
+    await page.getByLabel('Language of the paper').selectOption('nl');
+    await expect(paper).toContainText('Bericht over een incident met uw gegevens');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download to edit' }).click();
+    expect((await download).suggestedFilename()).toBe('flie-privacy-incident-people-nl.html');
+  });
 });
 
 test('a supervisor is refused', async ({ page }) => {

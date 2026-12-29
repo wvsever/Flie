@@ -262,6 +262,14 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   }
                 </div>
                 <div class="row-actions">
+                  @if (line.kind === 'incident' && line.authority !== 'not-needed') {
+                    <a
+                      class="btn btn-secondary"
+                      [routerLink]="['/settings/privacy-log', line.id]"
+                      [attr.aria-label]="i18n.t('privacyIncident.openOne', { line: title(line) })"
+                      >{{ i18n.t('privacyIncident.open') }}</a
+                    >
+                  }
                   <button
                     type="button"
                     class="btn btn-secondary"

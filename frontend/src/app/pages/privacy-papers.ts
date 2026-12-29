@@ -4,7 +4,6 @@ import {
   computed,
   inject,
   signal,
-  ViewEncapsulation,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -13,11 +12,11 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { afterPaint, holdFocus } from '../shared/focus';
+import { downloadPaper, printPaper, PrivacyPaperSheet } from '../shared/privacy-paper-sheet';
 import { localToday } from '../shared/today';
 import {
   changesSince,
   kindsKept,
-  paperHtml,
   writePaper,
   type PrivacyAnswers,
   type PrivacyRecipient,
@@ -68,17 +67,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-privacy-papers',
-  imports: [RouterLink],
+  imports: [PrivacyPaperSheet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
-  encapsulation: ViewEncapsulation.None,
   styles: `
-    .privacy-paper {
-      padding: 1rem;
+    .row-actions {
       margin-top: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow-wrap: anywhere;
     }
     .recipient {
       display: grid;
@@ -91,31 +84,6 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     }
     .recipient .btn {
       justify-self: start;
-    }
-    .privacy-paper mark {
-      color: #000;
-      background: #ffe58a;
-    }
-    @media print {
-      body.printing-paper * {
-        visibility: hidden;
-      }
-      /* What only hides keeps its space, and prints as blank pages. */
-      body.printing-paper:has(.privacy-paper)
-        :not(:has(.privacy-paper), .privacy-paper, .privacy-paper *) {
-        display: none;
-      }
-      body.printing-paper .privacy-paper,
-      body.printing-paper .privacy-paper * {
-        visibility: visible;
-      }
-      body.printing-paper .privacy-paper {
-        position: absolute;
-        inset: 0 0 auto 0;
-        border: 0;
-        color: #000;
-        background: #fff;
-      }
     }
   `,
   template: `
@@ -325,49 +293,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           </div>
           <p class="muted small">{{ i18n.t('privacyPapers.keepHint') }}</p>
           @if (paper(); as paper) {
-            <article
-              class="privacy-paper"
-              data-testid="privacy-paper"
-              aria-labelledby="paper-title"
-              [attr.lang]="paper.language"
-            >
-              <p>
-                <strong>{{ paper.draft }}</strong>
-              </p>
-              <h3 id="paper-title">{{ paper.title }}</h3>
-              <p>{{ paper.intro }}</p>
-              @for (block of paper.blocks; track block.heading) {
-                <h4>{{ block.heading }}</h4>
-                @if (block.type === 'lines') {
-                  @for (line of block.lines; track $index) {
-                    <p>
-                      @if (line.todo) {
-                        <mark>[{{ line.text }}]</mark>
-                      } @else {
-                        {{ line.text }}
-                      }
-                    </p>
-                  }
-                } @else {
-                  @for (kind of block.kinds; track kind.name) {
-                    <h5>{{ kind.name }}</h5>
-                    <ul>
-                      @for (row of kind.rows; track row.label) {
-                        <li>
-                          <strong>{{ row.label }}:</strong>&ngsp;
-                          @if (row.value.todo) {
-                            <mark>[{{ row.value.text }}]</mark>
-                          } @else {
-                            {{ row.value.text }}
-                          }
-                        </li>
-                      }
-                    </ul>
-                  }
-                }
-              }
-              <p class="small">{{ paper.foot }}</p>
-            </article>
+            <flie-privacy-paper [paper]="paper" />
           }
         </section>
         <p>
@@ -551,32 +477,11 @@ export class PrivacyPapersPage implements OnInit {
     restore();
   }
 
-  /** Shows only the paper while the browser's print dialog is open. */
-  protected print(): void {
-    document.body.classList.add('printing-paper');
-    const done = (): void => {
-      document.body.classList.remove('printing-paper');
-      window.removeEventListener('afterprint', done);
-    };
-    window.addEventListener('afterprint', done);
-    window.print();
-  }
+  protected readonly print = printPaper;
 
   protected download(): void {
     const paper = this.paper();
-    if (paper === null) return;
-    const url = URL.createObjectURL(
-      new Blob([paperHtml(paper)], { type: 'text/html;charset=utf-8' }),
-    );
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `flie-privacy-${this.paperId()}-${paper.language}.html`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 0);
+    if (paper !== null) downloadPaper(paper, this.paperId());
   }
 
   private async load(): Promise<void> {

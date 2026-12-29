@@ -55,3 +55,14 @@ Not built: other processors than those of data in Flie.
 ## Amendment: a reminder for a missing agreement (29 December 2026)
 
 Accepted by the agent for [BC63](../belgian-construction/bc63.md). No migration. The Overview and the weekly office e-mail count the recipients the company itself marked as handling data on its behalf, while no day of an agreement is typed in ([ADR 0171](0171-open-paperwork-reminders.md)). Only the number, never a name; the link opens **Privacy papers**. A recipient without a role gives no reminder, because Flie does not judge who is a processor, and the line says "without an agreement noted", because one can exist that nobody typed in. No extra database call.
+
+## Amendment: drafts about a data incident (29 December 2026, second)
+
+Accepted by the agent for [BC63](../belgian-construction/bc63.md). No migration and no new API. A line about an incident in the log links to a page with two drafts, in Dutch, French or English, to print or download and complete.
+
+- **For the authority**, what art. 33(3) asks at the least: the nature of the breach with the groups and approximate numbers of people and records, a contact point, the likely consequences and the measures. After the 72 hours it also asks why the notification is late (art. 33(1)). What is not known may follow in steps (art. 33(4)). Flie fills in the moment, the office's note, the contact from the privacy papers and the day the people were told; the rest is a marked blank.
+- **For the people concerned**, what art. 34(2) asks: the nature of the breach in clear and plain language, the contact, the consequences and the measures. The office's note is never copied into it, because it can hold remarks of the office's own.
+- **Flie does not judge** whether a risk is likely or high, stores no draft and sends nothing. The authority's own form was not read, so the draft follows the article and says to use that form when the authority asks for it.
+- An incident the company marked "not informed" has no link.
+
+An AI reading of the regulation; no lawyer checked it. Not built: the authority's own form.

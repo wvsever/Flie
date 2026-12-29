@@ -2,8 +2,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import type { Type } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { settle } from '../testing/settle';
+import { PrivacyIncidentPage } from './privacy-incident';
 import { PrivacyLogPage } from './privacy-log';
 import { PrivacyPapersPage } from './privacy-papers';
 
@@ -27,7 +28,15 @@ let fixture: ComponentFixture<unknown>;
 
 function open(page: Type<unknown>): void {
   TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    providers: [
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      provideRouter([]),
+      {
+        provide: ActivatedRoute,
+        useValue: { snapshot: { paramMap: convertToParamMap({ id: 'i1' }) } },
+      },
+    ],
   });
   http = TestBed.inject(HttpTestingController);
   fixture = TestBed.createComponent(page);
@@ -182,6 +191,40 @@ describe('PrivacyLogPage (BC63)', () => {
     const due = [...root.querySelectorAll('[data-due]')].map((one) => one.textContent);
     expect(due[0]).toContain('10 Apr 2020');
     expect(due[1]).toMatch(/13 Mar 2020.*09:00/);
+  });
+
+  it('leads to the drafts of an incident, unless the authority need not know', async () => {
+    const noRisk = { ...incident, id: 'i2', authority: 'not-needed', note: 'Encrypted (demo)' };
+    await start([request, incident, noRisk]);
+    const links = [...root.querySelectorAll('a')].map((one) => one.getAttribute('href'));
+    expect(links.filter((href) => href?.startsWith('/settings/privacy-log/'))).toEqual([
+      '/settings/privacy-log/i1',
+    ]);
+  });
+
+  it('drafts the message to the authority, then the one to the people', async () => {
+    open(PrivacyIncidentPage);
+    http.expectOne(LOG).flush({ enabled: true, years: 5, entries: [request, incident] });
+    http.expectOne(PAPERS).flush({ settings, answers, draft: null, version: 0 });
+    await settle(fixture);
+    // Noticed in 2020 and still open, so the reason for the delay is asked.
+    expect(text()).toContain('why the notification comes later than 72 hours');
+    set('#incident-paper', 'people');
+    expect(text()).toContain('Message about an incident with your data');
+    set('#incident-language', 'fr');
+    expect(root.querySelector('.privacy-paper')?.getAttribute('lang')).toBe('fr');
+  });
+
+  it.each([
+    [true, 'This incident is not in the log any more.'],
+    [false, 'Your company does not keep this log.'],
+  ])('drafts nothing without the incident (log on: %s)', async (enabled, message) => {
+    open(PrivacyIncidentPage);
+    http.expectOne(LOG).flush({ enabled, years: 5, entries: [request] });
+    http.expectOne(PAPERS).flush({ settings, answers, draft: null, version: 0 });
+    await settle(fixture);
+    expect(text()).toContain(message);
+    expect(root.querySelector('.privacy-paper')).toBeNull();
   });
 
   it('adds a request, and finishes one against its version', async () => {
