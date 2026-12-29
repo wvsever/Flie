@@ -3674,6 +3674,12 @@ export const pagesFr: PageMessages = {
     'Cochez chaque employeur qui est une agence d’intérim. Ses travailleurs sont enregistrés sous Travailleurs avec l’agence comme employeur et l’occupation datée.',
   'agency.noEmployers':
     'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
+  'agency.check.one-day':
+    '{name} n’a été engagé(e) qu’un seul jour, le {date}. Un contrat d’une seule journée n’est pas permis (CCT CP 124, art. 11). Est-ce exact ?',
+  'agency.check.six-months':
+    '{name} travaille ici via une agence depuis le {since} sans interruption. Pour un surcroît temporaire de travail, la limite est de 6 mois : jusqu’au {date} (CCT CP 124, art. 11).',
+  'agency.check.former':
+    '{name} a travaillé pour votre propre entreprise jusqu’au {date}. Si vous l’avez licencié(e) dans les 12 mois avant la demande, cette personne ne peut pas revenir comme intérimaire (CCT CP 124, art. 13).',
   'agency.limits': 'Avant de demander des intérimaires',
   'agency.limits.cases':
     'Dans la construction, l’intérim n’est permis que dans trois cas : remplacer un ouvrier permanent en incapacité de travail, un surcroît temporaire de travail et un poste vacant (CCT CP 124 du 4 décembre 2014, art. 3).',
@@ -7036,7 +7042,10 @@ export const pagesFr: PageMessages = {
   'accidents.future': 'Choisissez aujourd’hui ou un jour antérieur.',
   'accidents.before': 'Ce jour ne peut pas précéder l’accident.',
   'accidents.stale': 'Quelqu’un a modifié cette ligne entre-temps. Rouvrez-la.',
-  'accidentNext.look': 'Chercher les heures de ce jour',
+  'accidentNext.look': 'Chercher les heures de ce jour et les absences',
+  'accidentNext.away': 'Absences au planning dans les {days} jours suivants',
+  'accidentNext.awayHint':
+    'Le planning montre des jours d’absence, sans dire si l’accident en est la cause ni quels autres jours le travailleur était en incapacité. Les congés approuvés ne sont pas repris.',
   'accidentNext.planned': 'Heures prévues ce jour-là',
   'accidentNext.recorded': 'Temps enregistré ce jour-là',
   'accidentNext.committee': 'Commission paritaire',

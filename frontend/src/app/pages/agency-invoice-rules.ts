@@ -6,6 +6,7 @@
  */
 import type { AgencyInvoiceLine, Employer, Engagement, Worker } from '../api/models';
 import type { PayrollWeek, PayrollWorker } from '../shared/payroll';
+import { monthsAfter } from '../shared/privacy-log';
 import { shiftDays } from '../shared/today';
 
 /** A week holds at most 7 × 24 hours, as the server checks. */
@@ -122,6 +123,57 @@ export function agencySections(
         .sort((a, b) => a.worker.displayName.localeCompare(b.worker.displayName)),
     }))
     .sort((a, b) => a.agency.displayName.localeCompare(b.agency.displayName));
+}
+
+export type AgencyNote =
+  | { readonly kind: 'one-day'; readonly date: string }
+  | { readonly kind: 'six-months'; readonly since: string; readonly date: string }
+  | { readonly kind: 'former'; readonly date: string };
+
+/**
+ * What the recorded engagements say about the limits of the PC 124 agreement on agency work of
+ * 4 December 2014, for the time with agencies that runs in this week: a single day (art. 11, first
+ * paragraph), more than six months without a break (second paragraph, only for a temporary
+ * increase in work) and somebody who left the company in the twelve months before (art. 13, only
+ * after a dismissal). Flie knows neither the case nor why someone left, so these are questions.
+ */
+export function agencyNotes(
+  worker: Pick<Worker, 'engagements'>,
+  employers: readonly Employer[],
+  monday: string,
+): AgencyNote[] {
+  const ids = (test: (employer: Employer) => boolean): Set<string> =>
+    new Set(employers.filter(test).map((employer) => employer.id));
+  const agencies = ids((employer) => employer.temporaryAgency && !employer.ownCompany);
+  const own = ids((employer) => employer.ownCompany);
+  // Engagements that follow each other without a day between them are one stay.
+  const stays: { from: string; to: string | null }[] = [];
+  for (const { startsOn, endsOn } of worker.engagements
+    .filter((one) => agencies.has(one.employerId))
+    .sort((a, b) => a.startsOn.localeCompare(b.startsOn))) {
+    const last = stays.at(-1);
+    if (last !== undefined && (last.to === null || startsOn <= shiftDays(last.to, 1))) {
+      if (last.to !== null && (endsOn === null || endsOn > last.to)) last.to = endsOn;
+    } else stays.push({ from: startsOn, to: endsOn });
+  }
+  const sunday = shiftDays(monday, 6);
+  return stays
+    .filter(({ from, to }) => from <= sunday && (to === null || to >= monday))
+    .flatMap(({ from, to }) => {
+      const notes: AgencyNote[] = [];
+      if (to === from) notes.push({ kind: 'one-day', date: from });
+      const limit = monthsAfter(from, 6);
+      if (limit <= (to === null || to > sunday ? sunday : to))
+        notes.push({ kind: 'six-months', since: from, date: shiftDays(limit, -1) });
+      const left = worker.engagements
+        .filter((one) => own.has(one.employerId) && one.endsOn !== null && one.endsOn < from)
+        .map((one) => one.endsOn ?? '')
+        .sort()
+        .at(-1);
+      if (left !== undefined && monthsAfter(left, 12) >= from)
+        notes.push({ kind: 'former', date: left });
+      return notes;
+    });
 }
 
 /** Lines with a difference that nobody has decided on yet. */

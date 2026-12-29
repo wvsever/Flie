@@ -16,6 +16,7 @@ import { hoursAndMinutes, type PayrollWeek } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { AGENCY_SUBCONTRACTOR_SOURCE } from './chain';
 import {
+  agencyNotes,
   agencySections,
   openDifferences,
   parseHours,
@@ -200,6 +201,15 @@ const REFUSALS = [
                   </tbody>
                 </table>
               </div>
+              @if (limitNotes(section); as notes) {
+                @if (notes.length > 0) {
+                  <ul class="notice small" data-agency-notes>
+                    @for (note of notes; track note) {
+                      <li>{{ note }}</li>
+                    }
+                  </ul>
+                }
+              }
               @if (missing(section)) {
                 <p>
                   <button type="submit" class="btn btn-primary" [disabled]="busy()">
@@ -469,6 +479,19 @@ export class AgencyInvoices implements OnInit {
     return line.decidedAt === null
       ? '—'
       : this.i18n.formatDate(line.decidedAt, this.company.timeZone(), 'short');
+  }
+
+  /** What the engagements say about the limits of the agreement (arts. 11 and 13), as questions. */
+  protected limitNotes(section: AgencySection): string[] {
+    return section.rows.flatMap(({ worker }) =>
+      agencyNotes(worker, this.employers(), this.week()).map((note) =>
+        this.i18n.t(`agency.check.${note.kind}`, {
+          name: worker.displayName,
+          date: this.i18n.formatLocalDate(note.date),
+          since: note.kind === 'six-months' ? this.i18n.formatLocalDate(note.since) : '',
+        }),
+      ),
+    );
   }
 
   protected missing(section: AgencySection): boolean {

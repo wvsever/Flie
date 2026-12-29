@@ -9,7 +9,7 @@ import {
   type WorkerCategories,
   categoryOn,
 } from '../shared/joint-committee';
-import { mondayOf, localToday } from '../shared/today';
+import { localToday, mondayOf, shiftDays } from '../shared/today';
 import type { TimeEntry } from '../shared/working-time';
 import {
   EVENTS,
@@ -31,10 +31,23 @@ interface DayShift {
   readonly startsAt: string;
   readonly endsAt: string;
 }
+interface PlanDay {
+  readonly workerId: string;
+  readonly date: string;
+  readonly reason: string;
+  /** Set when the day is approved leave, which says nothing about being unfit. */
+  readonly requestId: string | null;
+  readonly catchUpRest?: boolean;
+}
+
+/** How long after the accident the plan is read for days away. */
+const AWAY_DAYS = 30;
+
 interface DayFacts {
   readonly planned: string;
   readonly recorded: string;
   readonly committee: string;
+  readonly away: string;
 }
 
 /**
@@ -77,6 +90,11 @@ interface DayFacts {
         <dd>{{ facts.recorded }}</dd>
         <dt>51. {{ i18n.t('accidentNext.committee') }}</dt>
         <dd>{{ facts.committee }}</dd>
+        <dt>{{ i18n.t('accidentNext.away', { days: awayDays }) }}</dt>
+        <dd>
+          {{ facts.away }}
+          <p class="muted">{{ i18n.t('accidentNext.awayHint') }}</p>
+        </dd>
       </dl>
     } @else {
       <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="look()">
@@ -158,6 +176,7 @@ export class AccidentFollowUp {
   private readonly company = inject(CompanyProfile);
   readonly accident = input.required<Accident>();
 
+  protected readonly awayDays = AWAY_DAYS;
   protected readonly outcomes = OUTCOMES;
   protected readonly answers: readonly OnList[] = ['unknown', 'yes', 'no'];
   protected readonly events = EVENTS;
@@ -200,14 +219,16 @@ export class AccidentFollowUp {
     });
   }
 
-  /** That day's planned and recorded hours, and the committee the company recorded. */
+  /** That day's planned and recorded hours, the committee and the days away since. */
   protected async look(): Promise<void> {
     const { workerId, happenedOn: day } = this.accident();
     this.busy.set(true);
     this.failed.set(false);
     try {
       const [plan, time, committees, categories] = await Promise.all([
-        this.api.get<{ shifts: DayShift[] }>(`/plan?from=${day}&to=${day}`),
+        this.api.get<{ shifts: DayShift[]; absences: PlanDay[] }>(
+          `/plan?from=${day}&to=${shiftDays(day, AWAY_DAYS)}`,
+        ),
         this.api.get<{ entries: TimeEntry[] }>(
           `/timesheets/entries?workerId=${workerId}&week=${mondayOf(day)}`,
         ),
@@ -223,6 +244,7 @@ export class AccidentFollowUp {
         ),
         recorded: this.or(this.recorded(time.entries, day)),
         committee: this.committee(committees.committees, categories, workerId, day),
+        away: this.away(plan.absences, workerId, day),
       });
     } catch {
       this.failed.set(true);
@@ -233,6 +255,24 @@ export class AccidentFollowUp {
 
   private or(parts: readonly string[]): string {
     return parts.length === 0 ? this.i18n.t('accidents.notRecorded') : parts.join(', ');
+  }
+
+  /** The days after the accident the worker is away on the plan, leave left out, with the reason. */
+  private away(days: readonly PlanDay[], workerId: string, day: string): string {
+    const texts = days
+      .filter(
+        (one) =>
+          one.workerId === workerId &&
+          one.date > day &&
+          one.requestId === null &&
+          one.catchUpRest !== true,
+      )
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((one) => {
+        const date = this.i18n.formatLocalDate(one.date);
+        return one.reason === '' ? date : `${date} (${one.reason})`;
+      });
+    return this.or([...new Set(texts)]);
   }
 
   /** Each step of that day's time record, as a clock time in the company's time zone. */

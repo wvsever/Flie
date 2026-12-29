@@ -3565,6 +3565,12 @@ export const pagesEn = {
   'agency.whichHint':
     'Tick each employer that is a temporary work agency. Its workers are recorded under the agency as employer, with the dated engagement, on Workers.',
   'agency.noEmployers': 'There are no other employers yet. Add the agency on Workers.',
+  'agency.check.one-day':
+    '{name} was engaged for one day only, {date}. A contract for a single day is not allowed (PC 124 agreement, art. 11). Is that right?',
+  'agency.check.six-months':
+    '{name} has been here through an agency since {since} without a break. For a temporary increase in work, 6 months is the limit: until {date} (PC 124 agreement, art. 11).',
+  'agency.check.former':
+    '{name} worked for your own company until {date}. If you dismissed them in the 12 months before the request, they may not come back as an agency worker (PC 124 agreement, art. 13).',
   'agency.limits': 'Before you ask for agency workers',
   'agency.limits.cases':
     'Agency work is allowed in construction in three cases only: to replace a permanent worker who is unfit for work, for a temporary increase in work, and for a vacancy (PC 124 agreement of 4 December 2014, art. 3).',
@@ -6847,7 +6853,10 @@ export const pagesEn = {
   'accidents.future': 'Choose today or an earlier day.',
   'accidents.before': 'This day cannot be before the accident.',
   'accidents.stale': 'Somebody changed this line in the meantime. Open it again.',
-  'accidentNext.look': 'Look up that day’s hours',
+  'accidentNext.look': 'Look up that day’s hours and the days away',
+  'accidentNext.away': 'Away on the plan in the {days} days after',
+  'accidentNext.awayHint':
+    'The plan shows days away, not whether the accident caused them or on which other days the worker was unfit. Approved leave is left out.',
   'accidentNext.planned': 'Planned hours that day',
   'accidentNext.recorded': 'Recorded time that day',
   'accidentNext.committee': 'Joint committee',

@@ -79,6 +79,8 @@ test('an administrator compares an agency invoice with approved hours and disput
   await expect(row).toContainText('8:00');
   await expect(row).toContainText('10:00');
   await expect(row).toContainText('+2:00');
+  // Engaged since January without a break: the six months are over.
+  await expect(section.locator('[data-agency-notes]')).toContainText(`${workerName} has been here`);
   await expect(
     page.getByText(/a construction temporary work agency is, for art\. 30bis/),
   ).toBeVisible();

@@ -30,6 +30,8 @@ Record applicable basic safety training, exemptions, qualifications, toolbox tal
 
 **Built locally, 28 December 2026**, as a company choice that is off by default, after the owner left it to each company ([D-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65](../decisions/d-4c9e1b72-5a3d-4f86-9e20-b7d1c3a84f65.md)): an administrator records the outcome of a health assessment beside an own worker's engagement, encrypted, and the ready-to-start check asks for a look without saying why ([ADR 0210](../adr/0210-fitness-decisions.md), migration 0304). Evidence: [EV-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34](../evidence/ev-6e2f9a41-3c7b-4d58-8a16-0f5b9d2c7e34.md).
 
+**Days away after an accident built locally, 29 December 2026** ([ADR 0112, last amendment](../adr/0112-accident-log.md), no migration, [EV-20832e07-f166-475b-86cb-f073b866e508](../evidence/ev-20832e07-f166-475b-86cb-f073b866e508.md)): looking up the day of an accident also lists the days the worker is away on the plan in the 30 days after it, for the office to judge.
+
 ## Acceptance evidence
 
 Missing or expired qualification raises planning warning; actual hours always recordable; restricted incident details. Third reading (proposed): a synthetic worker slips from a ladder at 10:20 on 11 January 2027 on a site planned 07:30–16:00; the foreman records it offline with helmet and safety shoes ticked and one witness; the office sees "declare to the insurer by 19 January" and a worksheet with the held fields filled and the health fields shown as "fill in on the insurer's form"; on the fourth day of the linked absence the accident-sheet line appears; ticking "fall from height" shows the immediate-report line. A supervisor of another site gets 404.
