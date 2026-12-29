@@ -59,9 +59,7 @@ test('a drawing opened to the crew is on their day and on the site’s page', as
 
   // The office tells the crew, with a message Flie starts and a person sends.
   await documents
-    .getByRole('link', {
-      name: new RegExp(`^Tell the crew of .* about ${title.replace(/[()]/g, '\\$&')} B$`),
-    })
+    .getByRole('link', { name: `about ${title} B` })
     .first()
     .click();
   await expect(page).toHaveURL(new RegExp(`/sites/${HARBOUR}$`));
