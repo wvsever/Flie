@@ -39,6 +39,11 @@ export default [
     path: 'meal-days',
     loadComponent: () => import('./meal-days').then((m) => m.MealDays),
   },
+  // Days on which a worker could not go home (BC35, ADR 0214).
+  {
+    path: 'away-from-home',
+    loadComponent: () => import('./away-stays').then((m) => m.AwayStays),
+  },
   // Who worked as a team on site, confirmed by the office (BC51, ADR 0125).
   {
     path: 'team-work',

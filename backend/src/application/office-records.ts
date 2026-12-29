@@ -2,12 +2,13 @@
  * The office's registers about workers: sick-pay certificates (ADR 0141), yearly leave (BC71,
  * ADR 0142), trainings (BC74, ADR 0143), apprentices (BC75, ADR 0144) and, encrypted (ADR 0153),
  * flexi-jobs, student contracts, written requests (BC89 to BC91, ADRs 0154 to 0156) and the RVA's
- * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202), the answers of the nine-points sheet (ADR 0212),
+ * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202), the answers of the nine-points sheet (ADR 0212), work away from home (ADR 0214),
  * and people at a company (ADR 0203). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
  * changed; a record can still be removed. The browser chooses a record's id, so a repeated request
  * returns the same one, and a change names the version read.
  */
 import type { LocalDate } from '../domain/dates';
+import { readAwayStay, sameStay, type AwayStay } from '../domain/away-stays';
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import { readApprentice, type Apprentice } from '../domain/apprentices';
 import {
@@ -83,6 +84,7 @@ export interface Register<F> {
     | 'permitRenewals'
     | 'ninePointsAnswers'
     | 'fitnessDecisions'
+    | 'awayStays'
     | 'workingPartners'
     | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
@@ -190,6 +192,13 @@ export const FITNESS_REGISTER: Register<FitnessDecision> = {
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   engagement: (fields) => fields,
   audited: true,
+};
+/** Days on which a worker could not go home (BC35, ADR 0214): one line per worker and day. */
+export const AWAY_STAY_REGISTER: Register<AwayStay> = {
+  choice: 'awayStays',
+  read: readAwayStay,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  same: sameStay,
 };
 export const WORKING_PARTNER_REGISTER: Register<WorkingPartner> = {
   choice: 'workingPartners',

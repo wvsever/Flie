@@ -5,6 +5,7 @@ import {
 } from '../../application/office-records';
 import type { EngagementPapers, EngagementPapersReader } from '../../application/ready-check';
 import { MissingRecordKey, openRecord, type RecordSealer } from '../../application/sealed-records';
+import { stayKeptFrom, type AwayStay } from '../../domain/away-stays';
 import type { CompanyContact, WorkingPartner } from '../../domain/employer-people';
 import type { DimonaReference, PermitRenewal } from '../../domain/engagement-papers';
 import { asksForALook, type FitnessDecision } from '../../domain/fitness-decisions';
@@ -26,6 +27,7 @@ export const SEALED_REGISTERS = [
   'permit-renewal',
   'nine-points',
   'fitness-decision',
+  'away-stay',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
@@ -255,6 +257,8 @@ export const ninePointsStore = (db: D1Database, key: Key): OfficeRecordStore<Nin
   new D1SealedRecordStore<NinePointsAnswers>(db, key, 'nine-points');
 export const fitnessStore = (db: D1Database, key: Key): OfficeRecordStore<FitnessDecision> =>
   new D1SealedRecordStore<FitnessDecision>(db, key, 'fitness-decision');
+export const awayStayStore = (db: D1Database, key: Key): OfficeRecordStore<AwayStay> =>
+  new D1SealedRecordStore<AwayStay>(db, key, 'away-stay', stayKeptFrom);
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(
     db,
@@ -339,6 +343,7 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'permit-renewal': 'permitRenewals',
   'nine-points': 'ninePointsAnswers',
   'fitness-decision': 'fitnessDecisions',
+  'away-stay': 'awayStays',
 };
 
 /**

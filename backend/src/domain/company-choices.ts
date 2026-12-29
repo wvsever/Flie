@@ -343,6 +343,7 @@ export interface CompanyChoiceValues {
   readonly ninePointsAnswers: boolean;
   /** Whether the outcome of a worker's health assessment is recorded, encrypted (BC8, BC37, ADR 0210). */
   readonly fitnessDecisions: boolean;
+  readonly awayStays: boolean;
   /** Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211). */
   readonly premiumCertificates: boolean;
   /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
@@ -546,6 +547,7 @@ export type ChoiceCard =
   | 'permitRenewals'
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
+  | 'awayStays'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -621,6 +623,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'permitRenewals',
   'ninePointsAnswers',
   'fitnessDecisions',
+  'awayStays',
   'premiumCertificates',
   'workingPartners',
   'companyContacts',
@@ -765,6 +768,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   permitRenewals: false,
   ninePointsAnswers: false,
   fitnessDecisions: false,
+  awayStays: false,
   premiumCertificates: false,
   workingPartners: false,
   companyContacts: false,
@@ -847,6 +851,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     permitRenewals: null,
     ninePointsAnswers: null,
     fitnessDecisions: null,
+    awayStays: null,
     premiumCertificates: null,
     workingPartners: null,
     companyContacts: null,
@@ -929,6 +934,7 @@ type Added = Pick<
   | 'permitRenewals'
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
+  | 'awayStays'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -1020,7 +1026,9 @@ function readAddedChoices(
   const ninePointsAnswers = sent('ninePointsAnswers');
   if (typeof ninePointsAnswers !== 'boolean') return { field: 'ninePointsAnswers' };
   const fitnessDecisions = sent('fitnessDecisions');
+  const awayStays = sent('awayStays');
   if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
+  if (typeof awayStays !== 'boolean') return { field: 'awayStays' };
   const premiumCertificates = sent('premiumCertificates');
   if (typeof premiumCertificates !== 'boolean') return { field: 'premiumCertificates' };
   const workingPartners = sent('workingPartners');
@@ -1115,6 +1123,7 @@ function readAddedChoices(
       permitRenewals,
       ninePointsAnswers,
       fitnessDecisions,
+      awayStays,
       premiumCertificates,
       workingPartners,
       companyContacts,
@@ -1535,6 +1544,7 @@ export function changedCards(
   if (differs('permitRenewals')) changed.push('permitRenewals');
   if (differs('ninePointsAnswers')) changed.push('ninePointsAnswers');
   if (differs('fitnessDecisions')) changed.push('fitnessDecisions');
+  if (differs('awayStays')) changed.push('awayStays');
   if (differs('premiumCertificates')) changed.push('premiumCertificates');
   if (differs('workingPartners')) changed.push('workingPartners');
   if (differs('companyContacts')) changed.push('companyContacts');

@@ -371,6 +371,10 @@ export type RouteId =
   | 'ninePoints.add'
   | 'ninePoint.update'
   | 'ninePoint.remove'
+  | 'awayStays.list'
+  | 'awayStays.add'
+  | 'awayStay.update'
+  | 'awayStay.remove'
   | 'fitnessDecisions.list'
   | 'fitnessDecisions.add'
   | 'fitnessDecision.update'
@@ -1516,6 +1520,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/nine-points/:id',
     methods: { PUT: 'ninePoint.update', DELETE: 'ninePoint.remove' },
+  },
+  { path: '/away-stays', methods: { GET: 'awayStays.list', POST: 'awayStays.add' } },
+  {
+    path: '/away-stays/:id',
+    methods: { PUT: 'awayStay.update', DELETE: 'awayStay.remove' },
   },
   {
     path: '/fitness-decisions',

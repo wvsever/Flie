@@ -4,7 +4,7 @@ import { Api } from '../api/api';
 import { I18n } from '../i18n/i18n.service';
 
 /**
- * Links from the payroll export to the pay records the company switched on (BC35, ADR 0118).
+ * Links from the payroll export to the pay records the company switched on (BC35, ADRs 0118 and 0214).
  * Nothing shows while all are off, or while the choices cannot be read.
  */
 @Component({
@@ -18,21 +18,29 @@ import { I18n } from '../i18n/i18n.service';
     @if (tools()) {
       · <a routerLink="/payroll/own-tools">{{ i18n.t('payRecords.toolsLink') }}</a>
     }
+    @if (away()) {
+      · <a routerLink="/payroll/away-from-home">{{ i18n.t('awayStays.title') }}</a>
+    }
   `,
 })
 export class PayRecordLinks {
   protected readonly i18n = inject(I18n);
   protected readonly hours = signal(false);
   protected readonly tools = signal(false);
+  protected readonly away = signal(false);
 
   constructor() {
     void inject(Api)
-      .get<{ paySpecialWork?: boolean; payShiftHours?: boolean; payOwnTools?: boolean }>(
-        '/company-choices',
-      )
+      .get<{
+        paySpecialWork?: boolean;
+        payShiftHours?: boolean;
+        payOwnTools?: boolean;
+        awayStays?: boolean;
+      }>('/company-choices')
       .then((choices) => {
         this.hours.set(choices.paySpecialWork === true || choices.payShiftHours === true);
         this.tools.set(choices.payOwnTools === true);
+        this.away.set(choices.awayStays === true);
       })
       .catch(() => undefined);
   }

@@ -10164,6 +10164,40 @@ export const pagesFr: PageMessages = {
   'planPartTime.late':
     '{name}, {date} : le dernier jour pour l’avis était le {last}. Le travailleur peut refuser ce changement.',
   'planPartTime.note': 'Vous pouvez toujours publier. Délais et dérogations :',
+  'awayStays.title': 'Travail loin du domicile',
+  'awayStays.intro':
+    'Notez quand un ouvrier n’a pas pu rentrer chaque jour chez lui, et si vous avez fourni la nourriture et le logement ou si vous payez le montant prévu. Le mois se télécharge pour le bureau de paie.',
+  'awayStays.add': 'Ajouter des jours',
+  'awayStays.change': 'Modifier ces jours',
+  'awayStays.from': 'Premier jour',
+  'awayStays.to': 'Dernier jour',
+  'awayStays.toHint':
+    'Dans le même mois que le premier jour. Ajoutez une deuxième ligne pour le mois suivant.',
+  'awayStays.days': 'Jours de travail',
+  'awayStays.daysHint':
+    'Le montant vaut par jour de travail. Ne comptez donc pas les jours sans travail.',
+  'awayStays.lodging': 'Logement',
+  'awayStays.meals': 'Nourriture',
+  'awayStays.choose': 'Choisissez',
+  'awayStays.form.provided': 'Nous l’avons fourni',
+  'awayStays.form.paid': 'Nous payons le montant par jour de travail',
+  'awayStays.list': 'Jours par mois',
+  'awayStays.period': 'Du {from} au {to}, jours de travail : {days}',
+  'awayStays.lodging.provided': 'Logement : fourni par l’entreprise',
+  'awayStays.lodging.paid': 'Logement : montant par jour de travail',
+  'awayStays.meals.provided': 'Nourriture : fournie par l’entreprise',
+  'awayStays.meals.paid': 'Nourriture : montant par jour de travail',
+  'awayStays.worked':
+    'Jours avec du temps approuvé : {approved}. En attente d’approbation : {waiting}.',
+  'awayStays.otherEmployer':
+    'Au moins un de ces jours, ce travailleur n’était pas enregistré comme votre propre travailleur. Vérifiez qui paie.',
+  'awayStays.empty': 'Rien n’est noté pour ce mois.',
+  'awayStays.download': 'Télécharger le mois (CSV)',
+  'awayStays.know': 'Ce que dit le secteur',
+  'awayStays.decide':
+    'Flie ne décide pas si un chantier est trop loin pour rentrer chaque jour, et ne calcule aucun montant. Si vous n’avez fourni que l’un des deux, choisissez le montant pour l’autre.',
+  'awayStays.source':
+    'CCT de la commission paritaire 124 sur les conditions de travail, chapitre sur la nourriture et le logement. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'mealDays.title': 'Jours pour les chèques-repas',
   'mealDays.intro':
     'Combien de jours chaque travailleur a réellement prestés dans un trimestre, d’après les semaines approuvées : un chèque par jour.',
@@ -11680,6 +11714,10 @@ export const pagesFr: PageMessages = {
     'Il manque une date ou un nom. Complétez d’abord l’étape précédente.',
   'officeRecords.error.past-period':
     'Ce jour est antérieur à la période de conservation choisie par votre entreprise.',
+  'officeRecords.error.same-month':
+    'Le dernier jour tombe dans un autre mois. Ajoutez une ligne par mois.',
+  'officeRecords.error.days':
+    'Indiquez les jours de travail : au moins 1, et pas plus que le nombre de jours du premier au dernier.',
   'officeRecords.error.self': 'Une personne ne peut pas être son propre tuteur.',
   'officeRecords.error.too-late':
     'Ce dix-huitième anniversaire est trop éloigné. Vérifiez l’année.',
@@ -12303,6 +12341,15 @@ export const pagesFr: PageMessages = {
   'choices.ninePointsAnswers.law':
     'Aucun texte lu par Flie n’oblige à conserver cette fiche ni n’indique pour combien de temps. Un inspecteur peut demander ce que vous conservez, et cela peut être retenu contre vous. Demandez conseil avant de l’activer.',
   'choices.ninePointsAnswers.link': 'Ouvrir les travailleurs',
+  'choices.awayStays.title': 'Travail loin du domicile',
+  'choices.awayStays.question':
+    'Voulez-vous noter quand un ouvrier ne peut pas rentrer chaque jour chez lui ?',
+  'choices.awayStays.on': 'Oui, chiffré',
+  'choices.awayStays.what':
+    'Le premier et le dernier jour, le nombre de jours de travail, et si vous avez fourni la nourriture et le logement ou payez le montant. Ni adresse ni montant. Seuls les administrateurs le voient et peuvent toujours le supprimer. Désactiver cache les lignes et n’efface rien.',
+  'choices.awayStays.law':
+    'La CCT de la construction (commission paritaire 124) demande la nourriture et le logement, ou un montant par jour de travail, quand un chantier est trop loin pour rentrer chaque jour. Flie n’a trouvé aucune règle qui vous oblige à tenir cette liste.',
+  'choices.awayStays.link': 'Ouvrir le travail loin du domicile',
   'choices.fitnessDecisions.title': 'Décision après une évaluation de santé',
   'choices.fitnessDecisions.question':
     'Voulez-vous enregistrer si votre propre travailleur est apte au travail selon le médecin du travail ?',

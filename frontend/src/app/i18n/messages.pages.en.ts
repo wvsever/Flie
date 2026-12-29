@@ -9892,6 +9892,37 @@ export const pagesEn = {
   'planPartTime.late':
     '{name}, {date}: the last day for notice was {last}. The worker may refuse this change.',
   'planPartTime.note': 'You can still publish. Notice days and deviations:',
+  'awayStays.title': 'Work away from home',
+  'awayStays.intro':
+    'Record when a worker could not go home every day, and whether you gave board and lodging or pay the amount for it. The month downloads as a file for the payroll office.',
+  'awayStays.add': 'Add days',
+  'awayStays.change': 'Change these days',
+  'awayStays.from': 'First day',
+  'awayStays.to': 'Last day',
+  'awayStays.toHint': 'In the same month as the first day. Add a second line for the next month.',
+  'awayStays.days': 'Working days',
+  'awayStays.daysHint': 'The amount goes per working day, so leave out days without work.',
+  'awayStays.lodging': 'Lodging',
+  'awayStays.meals': 'Meals',
+  'awayStays.choose': 'Choose',
+  'awayStays.form.provided': 'We provided it',
+  'awayStays.form.paid': 'We pay the amount per working day',
+  'awayStays.list': 'Days per month',
+  'awayStays.period': '{from} to {to}, working days: {days}',
+  'awayStays.lodging.provided': 'Lodging: provided by the company',
+  'awayStays.lodging.paid': 'Lodging: amount per working day',
+  'awayStays.meals.provided': 'Meals: provided by the company',
+  'awayStays.meals.paid': 'Meals: amount per working day',
+  'awayStays.worked': 'Days with approved time: {approved}. Waiting for approval: {waiting}.',
+  'awayStays.otherEmployer':
+    'On at least one of these days this worker was not recorded as your own employee. Check who pays.',
+  'awayStays.empty': 'Nothing recorded for this month.',
+  'awayStays.download': 'Download the month (CSV)',
+  'awayStays.know': 'What the sector says',
+  'awayStays.decide':
+    'Flie does not decide whether a site is too far to go home every day, and does not calculate an amount. If you gave only one of the two, choose the amount for the other.',
+  'awayStays.source':
+    'Collective agreement of joint committee 124 on working conditions, chapter on board and lodging. Read by AI; no lawyer checked it.',
   'mealDays.title': 'Days for meal vouchers',
   'mealDays.intro':
     'How many days each worker really worked in a quarter, from the approved weeks: one voucher per day.',
@@ -11372,6 +11403,9 @@ export const pagesEn = {
   'officeRecords.error.outside-training': 'A day of attendance is outside the training.',
   'officeRecords.error.required': 'A date or a name is missing. Fill in the earlier step first.',
   'officeRecords.error.past-period': 'This day is older than your company keeps this list.',
+  'officeRecords.error.same-month': 'The last day is in another month. Add one line per month.',
+  'officeRecords.error.days':
+    'Type the working days: at least 1, and no more than there are days from the first to the last.',
   'officeRecords.error.self': 'Somebody cannot be their own mentor.',
   'officeRecords.error.too-late': 'That eighteenth birthday is too far away. Check the year.',
   'sickList.title': 'Sick notes and refunds per worker',
@@ -11983,6 +12017,14 @@ export const pagesEn = {
   'choices.ninePointsAnswers.law':
     'No text Flie read obliges you to keep this sheet, or says for how long. An inspector may ask for what you keep, and it can count against you. Ask your adviser before you switch it on.',
   'choices.ninePointsAnswers.link': 'Open the workers',
+  'choices.awayStays.title': 'Work away from home',
+  'choices.awayStays.question': 'Do you want to record when a worker cannot go home every day?',
+  'choices.awayStays.on': 'Yes, encrypted',
+  'choices.awayStays.what':
+    'The first and last day, the number of working days, and whether you gave board and lodging or pay the amount. No address and no amount. Only administrators see it, and they can always remove it. Switching off hides the lines and deletes nothing.',
+  'choices.awayStays.law':
+    'The construction agreement (joint committee 124) asks for board and lodging, or an amount per working day, when a site is too far away to go home every day. Flie found no rule that says you must keep this list.',
+  'choices.awayStays.link': 'Open work away from home',
   'choices.fitnessDecisions.title': 'Decision after a health assessment',
   'choices.fitnessDecisions.question':
     'Do you want to record whether your own worker is fit for the work, according to the occupational physician?',
