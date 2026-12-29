@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-755a79d46ca4217f0ee70f3d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "c94cc4c9ce3402f22edc72ba22856d1adb55cfe4",
+  "startedAt": "2026-12-29T11:03:00Z",
+  "completedAt": "2026-12-29T12:24:16Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "association-work-act-2020-12-24",
+      "sourceSha256": "a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8"
+    },
+    {
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ],
+  "assigned": [
+    "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+    "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+    "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+    "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+    "lk-de593022-dac8-4286-97ca-44c8d7b64efb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6e09bd43-bdd9-45c7-ab8e-9228361e0b03",
+      "inputSha256": "68ba7fca82a51bb27778e1f41b1e37360a8a1b2f3a4ce3aea132888720d02383",
+      "outputSha256": "66588b797ed408cf142f579242a0d29e63c1056d652e9b6598ca62001909ae0d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 56 of the same Act (passage p-cf9fc511be76eb0ee0e5b67f) is not stated or linked. For the periods set by, among others, arts. 49, 51 and 52, it gives the manual worker the normal wage only for the days of ordinary activity for which he could have claimed wages had he been able to work, and has that wage calculated under the public-holidays legislation. The seven days' wage therefore reads as seven paid days, while the days of ordinary inactivity in that period carry no wage. This changes the amount owed. No other proposition in the corpus states this rule. The limitation that leaves open whether the seven days are calendar or working days should be read with art. 56: the nature of the period stays unstated, but the days that are paid are settled.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition quoting art. 56, first and third paragraphs: within the period, the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; the King may derogate on the advice of the National Labour Council (second paragraph). Word the title and amount as 'normal wage during a period of seven days', and check the start date of the art. 56 wording (Act of 9 July 2004, in force 25 July 2004).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Art. 56 is added as a condition with quotations: the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; title and amounts now speak of a period of days.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+      "inputSha256": "ff67d83ff2d0eb247dac05a315377556d3bc985fbd6e6c1f41e7a4ae96b58f1a",
+      "outputSha256": "4f18c4de6c823fb609429076b08f322fba404653dc2f8102ffbdb15e2800c3ae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-2b5fd4dc-729d-41df-b29a-333d9b54798d",
+        "lk-7aaea6ad-78d3-4678-88df-405fd7fc3b96",
+        "lk-c6cadcf0-739d-4e01-afed-3fa36b5edf4e",
+        "lk-17c166dd-a6bf-4232-8c42-6e737ce5b625",
+        "lk-8895be53-4699-43b6-9686-02015e813900",
+        "lk-ba24d63a-5242-4074-b806-cb85ac453593"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins rules with different addressees, triggers and consequences, which can be amended separately: the maximum durations and the week of full work (§ 2, first paragraph, and § 3); the notice to the workers (§ 2, second to fourth paragraphs); the same-day notice to the RVA with the economic reasons (§ 2, fifth paragraph); the information of the works council or union delegation (§ 2bis); the monthly first-day communication and its exemption (§ 3quater); and four wage sanctions (§ 7). The related record on art. 49 was split for this reason, and no reason for keeping this one whole is given.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into atomic records for these rules, each limited to the default regime of § 2 where that applies, with the PC 124 derogation (royal decree of 30 July 2010) on the notice and duration records. § 2bis, § 3quater and § 7 also apply under a § 1 regime, so do not limit those successors to § 2.",
+          "evidenceIds": ["e1", "e5", "e7", "e8", "e11"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Split into six records. The monthly communication, its sanction and the scale for a combined failure were already stated in their own records, which the split names.",
+          "resolutionEvidence": [
+            "p-98724888ed0aa3d04568cd3d",
+            "p-6ec5aac7c38660c45f086607",
+            "p-12f1f784d99167a8ef655d55",
+            "p-cf9fc511be76eb0ee0e5b67f"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 56 of the same Act (passage p-cf9fc511be76eb0ee0e5b67f) is not stated or linked. For the periods set by, among others, arts. 49, 51 and 52, it gives the manual worker the normal wage only for the days of ordinary activity for which he could have claimed wages had he been able to work, and has that wage calculated under the public-holidays legislation. The sanction of 'seven days' normal pay' therefore reads as seven paid days, while the days of ordinary inactivity in that period carry no wage. This changes the amount owed. No other proposition in the corpus states this rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition quoting art. 56, first and third paragraphs: within the period, the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; the King may derogate on the advice of the National Labour Council (second paragraph). Word the title and amount as 'normal wage during a period of seven days', and check the start date of the art. 56 wording (Act of 9 July 2004, in force 25 July 2004).",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "The two successors on wages state art. 56 with quotations; the existing records on the other two sanctions refer to it through the royal decree of 3 May 1999.",
+          "resolutionEvidence": [
+            "p-98724888ed0aa3d04568cd3d",
+            "p-6ec5aac7c38660c45f086607",
+            "p-12f1f784d99167a8ef655d55",
+            "p-cf9fc511be76eb0ee0e5b67f"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that it is unclear which provisions the later paragraph of § 7 means and that the decree setting that wage was not read. The royal decree of 3 May 1999 is archived (normal-wage-economic-unemployment-royal-decree-1999-05-03): art. 2 names art. 51, § 7, first and third paragraphs, and sets the scale. Record lk-9e084cd6-adbe-47bd-971f-faa71e0311ae states it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the limitation by a reference to that decree and record in the successor on the sanctions.",
+          "evidenceIds": ["e13"],
+          "rootCause": "STALE_NOTE",
+          "missingSource": "none missing: normal-wage-economic-unemployment-royal-decree-1999-05-03, art. 2",
+          "id": "f3",
+          "resolutionNote": "The outdated limitation is gone; the split names the records that state the royal decree of 3 May 1999.",
+          "resolutionEvidence": [
+            "p-98724888ed0aa3d04568cd3d",
+            "p-6ec5aac7c38660c45f086607",
+            "p-12f1f784d99167a8ef655d55",
+            "p-cf9fc511be76eb0ee0e5b67f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98724888ed0aa3d04568cd3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ec5aac7c38660c45f086607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f1f784d99167a8ef655d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-9f951b8b-0e76-472d-a2ee-a0c01df27704",
+      "inputSha256": "ff78b510be98ace57b755ea6a6b188d4e5f5439900435c991e37ad2a15ba89ed",
+      "outputSha256": "e0ab953a4b517a3ee4239d6ccc392c64e6f4ce70fd4bdebdc0cf0587abf0cb94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 56 of the same Act (passage p-cf9fc511be76eb0ee0e5b67f) is not stated or linked. For the periods set by, among others, arts. 49, 51 and 52, it gives the manual worker the normal wage only for the days of ordinary activity for which he could have claimed wages had he been able to work, and has that wage calculated under the public-holidays legislation. The sanction ('six days' normal wage') therefore reads as six paid days, while the days of ordinary inactivity in that period carry no wage. This changes the amount owed. No other proposition in the corpus states this rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition quoting art. 56, first and third paragraphs: within the period, the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; the King may derogate on the advice of the National Labour Council (second paragraph). Word the title and amount as 'normal wage during a period of six days', and check the start date of the art. 56 wording (Act of 9 July 2004, in force 25 July 2004).",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Art. 56 is added as a condition with quotations: the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; title and sanction now speak of a period of days.",
+          "resolutionEvidence": ["e19", "e20", "e21", "e22", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+      "inputSha256": "a2d8ca0152503b2afd2866dae6382e3d412bba95d912574518bd555756743690",
+      "outputSha256": "03ad1cd3e54ee5c56a07ce266b509bff7a7e6d00408c2f58b7445e0631286250",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 56 of the same Act (passage p-cf9fc511be76eb0ee0e5b67f) is not stated or linked. For the periods set by, among others, arts. 49, 51 and 52, it gives the manual worker the normal wage only for the days of ordinary activity for which he could have claimed wages had he been able to work, and has that wage calculated under the public-holidays legislation. The wage for the first seven days and the 60% for the next seven therefore reads as seven paid days, while the days of ordinary inactivity in that period carry no wage. This changes the amount owed. No other proposition in the corpus states this rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition quoting art. 56, first and third paragraphs: within the period, the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; the King may derogate on the advice of the National Labour Council (second paragraph). Word the title and amount as 'normal wage during a period of seven days', and check the start date of the art. 56 wording (Act of 9 July 2004, in force 25 July 2004).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Art. 56 is added as a condition with quotations: the normal wage is due only for days of ordinary activity, calculated under the public-holidays legislation; title and amounts now speak of a period of days.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25", "e26", "e27"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 53 lets the King change or replace the one-month seniority condition, or add conditions, by decree on the advice of the joint committee. The record does not mention it; whether such a decree exists for PC 124 was not established.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention art. 53 in a limitation.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Art. 53 is added to the seniority condition with a quotation, and a limitation says that a decree for joint committee 124 was not established.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25", "e26", "e27"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf9fc511be76eb0ee0e5b67f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64de2e2abb64cbfdcdd3d87",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+      "inputSha256": "98bdd920038a9543670a5024af10dea32d555269f95a03bea42c1edfef1e64e9",
+      "outputSha256": "31ff75ea553a789cbe1aded5fd5951f812f7f08a8d14fa7f7fc7c76d0ae620e5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-ac6d166f-d453-41fe-9d81-51298c94f6c1",
+        "lk-3da30e99-69ab-4ba0-8671-9585238db164"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The trigger of art. 126, second paragraph, is misstated. The Act names missing particulars on the start and end dates, \"het werkrooster of inzake de verwijzing naar het toepasselijke werkrooster in het arbeidsreglement\". The record says only \"missing start/end dates or working schedule\". Read as written, a student contract that refers to the applicable schedule in the work rules would count as deficient, and the employer would wrongly be held to the conditions of an open-ended contract. The proof that no harm was done also covers that missing reference (e5), which the record leaves out. The trigger is moreover not quoted: e4 and e5 quote only the consequence and the exception.",
+          "proposedCorrection": "Write: no writing under art. 123, or a writing without the start and end dates, or without the work schedule or a reference to the applicable schedule in the work rules; no effect where the employer proves that the missing schedule or reference caused the student no harm. Quote the opening words of the second paragraph.",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The successor on art. 126 names the reference to the schedule in the work rules, quotes the whole trigger and states the proof for that reference too.",
+          "resolutionEvidence": [
+            "p-4ae8aa2a281314333f6f349f",
+            "p-43466fcadae227899e930923",
+            "p-a6120d8e02f04f2b12b849f6",
+            "p-1479940fe2896f923ad29af6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The record joins the duty of art. 125 (sending copies) with the consequences of art. 126 (missing writing), which have a different trigger and can be amended separately. The consequences are not quantities, and lk-d669b23c-e04d-46f2-95a1-aca2c01fd825 states them too.",
+          "proposedCorrection": "Split the consequences of art. 126 into their own record, or explain why they stay here.",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into the duty to send copies and the consequences of a missing or incomplete contract.",
+          "resolutionEvidence": [
+            "p-4ae8aa2a281314333f6f349f",
+            "p-43466fcadae227899e930923",
+            "p-a6120d8e02f04f2b12b849f6",
+            "p-1479940fe2896f923ad29af6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The seven days follow the start of the performance of the contract (\"het begin van de uitvoering van de overeenkomst\"). \"Start of the contract\" can be read as the signing date. The action text has it right.",
+          "proposedCorrection": "Write \"after the start of performance of the contract\".",
+          "evidenceIds": ["e1"],
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The successor on art. 125 counts the seven days from the start of performance.",
+          "resolutionEvidence": [
+            "p-4ae8aa2a281314333f6f349f",
+            "p-43466fcadae227899e930923",
+            "p-a6120d8e02f04f2b12b849f6",
+            "p-1479940fe2896f923ad29af6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The note says that the data set by the King (Dimona) were not read. The royal decree of 5 November 2002 is now archived; its art. 7 (p-43466fcadae227899e930923) lists the extra data for students, and its report says the copy no longer has to be sent. Without this the reader cannot see when the exemption applies.",
+          "proposedCorrection": "Read art. 7 of the Dimona decree, cite it for the exemption and renew the note.",
+          "evidenceIds": ["e2"],
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 7 of the Dimona royal decree is cited for the exemption.",
+          "resolutionEvidence": [
+            "p-4ae8aa2a281314333f6f349f",
+            "p-43466fcadae227899e930923",
+            "p-a6120d8e02f04f2b12b849f6",
+            "p-1479940fe2896f923ad29af6"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 126 applies when the writing lacks the work schedule or the reference to the schedule in the work rules. The record names only a missing schedule, which could suggest that a reference is not enough.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Write: missing start or end date, or neither a work schedule nor a reference to the schedule in the work rules.",
+          "resolutionNote": "The successor on art. 126 names the reference to the schedule in the work rules, quotes the whole trigger and states the proof for that reference too.",
+          "resolutionEvidence": [
+            "p-4ae8aa2a281314333f6f349f",
+            "p-43466fcadae227899e930923",
+            "p-a6120d8e02f04f2b12b849f6",
+            "p-1479940fe2896f923ad29af6"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The record joins the duty to send copies (art. 125) and the consequences of a missing writing (art. 126).",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Consider moving the consequences of art. 126 to a separate record.",
+          "resolutionNote": "Split into the duty to send copies and the consequences of a missing or incomplete contract.",
+          "resolutionEvidence": [
+            "p-4ae8aa2a281314333f6f349f",
+            "p-43466fcadae227899e930923",
+            "p-a6120d8e02f04f2b12b849f6",
+            "p-1479940fe2896f923ad29af6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ae8aa2a281314333f6f349f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6120d8e02f04f2b12b849f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1479940fe2896f923ad29af6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-00c41667-6e42-454a-98a0-b3cab968a474",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-371890c6-218e-45d7-b9c6-fa2bf8b4ba4a",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
