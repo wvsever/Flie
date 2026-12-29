@@ -162,3 +162,15 @@ A reminder before a derogation ends is not built. This is an AI reading; no lawy
 ## Implementation note: a reminder before a derogation ends, 24 December 2026
 
 Accepted by the agent within [BC21](../belgian-construction/bc21.md). The Overview names, for administrators, a derogation or permit of an active vehicle whose last day comes within the company's reminder period, beside the vehicle papers that end soon ([ADR 0049](0049-vehicle-papers.md)). One that another continues without a day between is left out, and so is one that lasts no longer than the reminder period. It is not in the vehicle papers' e-mail. Flie does not ask for a new derogation or say that one is needed.
+
+## Implementation note: the code on the papers and Euro 6e, 29 December 2026
+
+Accepted by the agent within [BC21](../belgian-construction/bc21.md), under the project owner's wish that Flie covers as much as possible. Migration 0312. It builds the two proposals of the fourth and fifth reading above. Evidence: [EV-39c44e10-48e2-49ee-93a2-a1e89a592382](../evidence/ev-39c44e10-48e2-49ee-93a2-a1e89a592382.md).
+
+- **The code chooses the standard.** On a vehicle's emissions an administrator can type the code from field 47 of the certificate of conformity. Flie looks it up in two tables (`frontend/src/app/shared/euro-codes.ts`) and chooses the Euro standard in the list; the administrator still saves it. The code itself is not sent or kept.
+- **Two letters** come from Regulation (EU) 2017/1151, annex I, appendix 6, table 1. **One letter** (A to E, E+) comes from Regulation (EU) No 582/2011, annex I, appendix 9, table 1, and is read only for an N3 lorry or an N2 lorry above 2,610 kg. What one letter means on an older light vehicle is not in the saved texts, so Flie says it does not know it.
+- **No guess.** A code the tables give no standard, such as AX for a battery vehicle, changes nothing.
+- **Euro 6e and 6e-bis** can be recorded. EC and EE (6e-bis-FCM) count as 6e-bis. They are kept as Euro 6d with a step of their own (`euro_6e_step`), so an older Worker shows Euro 6d.
+- **In a zone** they count as at least Euro 6d. No saved zone text says so, and the form tells the administrator. The estimate from the first registration date stays as it was: it never gives 6e.
+
+This is an AI reading of Dutch consolidations that are not legally binding; no lawyer checked it. Still unknown: where the Belgian registration certificate shows the standard.

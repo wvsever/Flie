@@ -52,3 +52,12 @@ An AI reading, not validated by a specialist; no migration.
 ## Note, 24 December 2026: reminders for the dates
 
 The dates of these contracts are now counted on the Overview and in the weekly e-mail ([ADR 0171](0171-open-paperwork-reminders.md)). Taking the works done from invoices stays out: an invoice shows what was asked, not what was done.
+
+## Amendment: the year more also ends on a working day (29 December 2026)
+
+Without the withdrawal information, the period ends twelve months after the first one (Economic Law Code, art. VI.68). Flie moved the end of the first period off a weekend or public holiday, but not the end of those twelve months, so it could show a last day that was too early and call a withdrawal late when it was in time. Rules version 5 moves that day too: a contract signed on 6 March 2026 without the information shows Monday 22 March 2027 instead of Saturday 20 March. The same day is used in the plan and in the ready-to-start check ([ADR 0145](0145-early-start-within-withdrawal-period.md)).
+
+- **Text.** Regulation 1182/71, art. 3 (4), covers a period "anders dan in uren omschreven", so also one in months. That it governs these twelve months follows from the reading above; no text read says so for art. VI.68 by name.
+- **The project owner** chose this fix on 29 December 2026.
+
+An AI reading, not validated by a specialist; no migration.

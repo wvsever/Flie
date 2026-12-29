@@ -192,3 +192,29 @@ test('supervisors and workers see no zones', async ({ page }) => {
   );
   expect(status).toBe(403);
 });
+
+test('the code on a new van’s papers chooses its Euro standard', async ({ page }, testInfo) => {
+  const van = `New van ${testInfo.project.name} ${String(Date.now())} (demo)`;
+  await signInAs(page, /Alex Admin/);
+  const problems = collectProblems(page);
+  await page.evaluate(async (label) => {
+    const response = await fetch('/api/v1/vehicles', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ label, unit: 'km' }),
+    });
+    if (!response.ok) throw new Error(await response.text());
+  }, van);
+  await page.goto('/vehicles');
+  const row = page.getByRole('listitem').filter({ hasText: van }).last();
+  await row.getByText(/^Emissions: /).click();
+  await row.getByLabel('Code beside the Euro number').fill('EA');
+  await expect(row.getByText('This code means Euro 6e.')).toBeVisible();
+  await expect(row.getByLabel('Euro standard')).toHaveValue('euro-6e');
+  await expectNoAxeViolations(page);
+  await row.getByRole('button', { name: `Save the emissions of ${van}` }).click();
+  await expect(row.getByText(/^Emissions: .*Euro 6e$/)).toBeVisible();
+  await page.reload();
+  await expect(row.getByText(/^Emissions: .*Euro 6e$/)).toBeVisible();
+  expect(problems).toEqual([]);
+});

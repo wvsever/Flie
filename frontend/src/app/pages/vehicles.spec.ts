@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { VehicleView, Worker } from '../api/models';
+import { must } from '../testing/must';
 import { settle } from '../testing/settle';
 import type { PaperFiles } from './record-files';
 import type { VehiclePaper } from './vehicle-paper-rules';
@@ -166,6 +167,37 @@ describe('Vehicles', () => {
     request.flush({});
     await settle(fixture);
     expect(root.textContent).toContain('Emissions saved.');
+  });
+
+  it('chooses the Euro standard from the code on the papers, and never sends the code', async () => {
+    await render([VAN]);
+    const code = must(root.querySelector<HTMLInputElement>('#euro-code-v1'));
+    const typeCode = async (text: string): Promise<string> => {
+      code.value = text;
+      code.dispatchEvent(new Event('input'));
+      await settle(fixture);
+      return must(root.querySelector('[data-euro-code]')).textContent;
+    };
+    const euro = (): string => must(root.querySelector<HTMLSelectElement>('#euro-v1')).value;
+    expect(await typeCode('ZA')).toContain('no Euro standard');
+    expect(euro()).toBe('euro-4');
+    // One letter counts for a heavy lorry only, also when the category is chosen afterwards.
+    expect(await typeCode('D')).toContain('no Euro standard');
+    type('#category-v1', 'n3');
+    await settle(fixture);
+    expect(euro()).toBe('euro-vi-d');
+    type('#category-v1', 'n1');
+    expect(await typeCode('eb')).toContain('Euro 6e-bis');
+    expect(euro()).toBe('euro-6e-bis');
+    expect(root.querySelector('[data-euro-6e]')?.textContent).toContain('at least Euro 6d');
+    root
+      .querySelector<HTMLButtonElement>('button[aria-label="Save the emissions of Van 1 (demo)"]')
+      ?.click();
+    const request = http.expectOne({ method: 'PATCH', url: '/api/v1/vehicles/v1' });
+    expect(request.request.body).toMatchObject({ euroStandard: 'euro-6e-bis' });
+    expect(JSON.stringify(request.request.body)).not.toContain('"eb"');
+    request.flush({});
+    await settle(fixture);
   });
 
   it('names the Walloon parking disc for a lorry only (ADR 0021)', async () => {

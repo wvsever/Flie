@@ -17,13 +17,16 @@
  * VI.68); the written request to start early (art. VI.65, § 2); what is due after a withdrawal
  * (arts. VI.70 and VI.71).
  *
+ * Version 5, 29 December 2026: the twelve months more without the information (art. VI.68) also run to
+ * the next working day.
+ *
  * The Law of 22 July 2026, from 1 September 2027, changes none of the articles cited here (its
  * arts. 38 to 42).
  */
-import { lastDayAfter } from '../shared/last-day';
+import { lastDayAfter, workingDay } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 
-export const CONTRACT_RULES_VERSION = 4;
+export const CONTRACT_RULES_VERSION = 5;
 
 export type Answer = 'yes' | 'no' | 'adviser';
 export const ANSWERS: readonly Answer[] = ['yes', 'no', 'adviser'];
@@ -232,9 +235,12 @@ export function withdrawalEnd(days: WithdrawalDays): {
   };
 }
 
-/** Art. VI.68: without the information, twelve months after the end of the first period. */
+/**
+ * Art. VI.68: without the information, twelve months after the end of the first period. An end on a
+ * Saturday, Sunday or public holiday moves to the next working day, as the first period's does.
+ */
 export const longestWithdrawal = (signedOn: string): string =>
-  yearLater(lastDayAfter(signedOn, WITHDRAWAL_DAYS));
+  workingDay(yearLater(lastDayAfter(signedOn, WITHDRAWAL_DAYS)), 1);
 
 /** Why Flie names no amount for the work done before a withdrawal. */
 export type NoAmount = 'request' | 'information' | 'share';

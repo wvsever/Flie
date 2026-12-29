@@ -38,6 +38,7 @@ interface VehicleRow {
   mobile_crane: number;
   hybrid_co2: number | null;
   euro_vi_stage: 'd' | 'e' | null;
+  euro_6e_step: '6e' | '6e-bis' | null;
   first_registered_on: string | null;
 }
 
@@ -85,13 +86,29 @@ interface CorrectionRow {
   corrected_by_name?: string | null;
 }
 
-/** The two columns of a standard: a heavy vehicle's Euro VI keeps its letter apart. */
-const euroColumns = (standard: EuroStandard | null): readonly [string | null, string | null] =>
-  standard === 'euro-vi-d'
-    ? ['euro-6', 'd']
-    : standard === 'euro-vi-e'
-      ? ['euro-6', 'e']
-      : [standard, null];
+/** The three columns of a standard: a heavy Euro VI's letter and a light Euro 6e are kept apart. */
+type EuroColumns = readonly [standard: string | null, letter: string | null, step: string | null];
+const euroColumns = (standard: EuroStandard | null): EuroColumns => {
+  switch (standard) {
+    case 'euro-vi-d':
+      return ['euro-6', 'd', null];
+    case 'euro-vi-e':
+      return ['euro-6', 'e', null];
+    case 'euro-6e':
+      return ['euro-6d', null, '6e'];
+    case 'euro-6e-bis':
+      return ['euro-6d', null, '6e-bis'];
+    default:
+      return [standard, null, null];
+  }
+};
+const euroStandard = (r: VehicleRow): EuroStandard | null => {
+  if (r.euro_vi_stage !== null) return `euro-vi-${r.euro_vi_stage}`;
+  // An older Worker may have changed the standard and left the step behind.
+  return r.euro_6e_step === null || r.euro_standard !== 'euro-6d'
+    ? r.euro_standard
+    : `euro-${r.euro_6e_step}`;
+};
 
 const toVehicle = (r: VehicleRow): Vehicle => ({
   id: r.id,
@@ -102,7 +119,7 @@ const toVehicle = (r: VehicleRow): Vehicle => ({
   version: r.version,
   fuel: r.fuel,
   category: r.vehicle_category,
-  euroStandard: r.euro_vi_stage === null ? r.euro_standard : `euro-vi-${r.euro_vi_stage}`,
+  euroStandard: euroStandard(r),
   n1Class: r.n1_class,
   n2Mass: r.n2_mass,
   mobileCrane: r.mobile_crane === 1,
@@ -217,9 +234,9 @@ export class D1VehicleStore implements VehicleStore {
       this.db
         .prepare(
           `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at,
-             fuel, vehicle_category, euro_standard, euro_vi_stage, n1_class, first_registered_on,
+             fuel, vehicle_category, euro_standard, euro_vi_stage, euro_6e_step, n1_class, first_registered_on,
              n2_mass, mobile_crane, hybrid_co2)
-           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           vehicle.id,
@@ -250,7 +267,8 @@ export class D1VehicleStore implements VehicleStore {
   ): Promise<boolean> {
     const sets: string[] = [];
     const values: (string | number | null)[] = [];
-    const [euro, stage] = patch.euroStandard === undefined ? [] : euroColumns(patch.euroStandard);
+    const [euro, stage, step] =
+      patch.euroStandard === undefined ? [] : euroColumns(patch.euroStandard);
     if (patch.label !== undefined) {
       sets.push('label = ?');
       values.push(patch.label);
@@ -268,6 +286,7 @@ export class D1VehicleStore implements VehicleStore {
       ['vehicle_category', patch.category],
       ['euro_standard', euro],
       ['euro_vi_stage', stage],
+      ['euro_6e_step', step],
       ['n1_class', patch.n1Class],
       ['n2_mass', patch.n2Mass],
       ['mobile_crane', patch.mobileCrane === undefined ? undefined : patch.mobileCrane ? 1 : 0],
