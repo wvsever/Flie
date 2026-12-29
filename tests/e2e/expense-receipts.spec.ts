@@ -1,9 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
-
-// BC14, ADR 0037 and its amendment. Goes offline: the app must come from the service worker.
-test.use({ serviceWorkers: 'allow' });
+import { expectNoAxeViolations, setWorkerScreens, signInAs, installedForOffline } from './support';
 
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
 const PNG = Buffer.from(
@@ -23,9 +20,10 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   // Five sign-ins and two trips offline: about 35 seconds, and more on a busy runner.
   test.setTimeout(120_000);
   const note = `Quay car park ${String(Date.now())} (demo)`;
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   await worker.getByRole('link', { name: 'Add a receipt' }).click();
   await expect(worker.getByRole('heading', { level: 1 })).toHaveText('Expense receipts');
   // With the company's default choice the worker's form stays short: no supplier or invoice

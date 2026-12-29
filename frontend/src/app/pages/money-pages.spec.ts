@@ -737,6 +737,7 @@ describe('OfficeReminder', () => {
         ],
         privacyIncidents: [new Date().toISOString()],
         privacySettingsChanged: true,
+        agreementsMissing: 1,
         termsPassed: 1,
         contractDates: 1,
         productsToComplete: 2,
@@ -765,6 +766,7 @@ describe('OfficeReminder', () => {
       '/settings/privacy-log',
       '/settings/privacy-log',
       '/settings/privacy-papers',
+      '/settings/privacy-papers',
       '/shortcomings',
       '/quotations',
       ...['w1', 'w2', 'w3', 'w4', 'w5'].map((id) => `/work-orders/${id}/asbestos`),
@@ -784,6 +786,7 @@ describe('OfficeReminder', () => {
     expect(text).toContain('the last day to answer was');
     expect(text).toContain('Feb');
     expect(text).toContain('1 term you gave');
+    expect(text).toContain('1 party handles personal data for you without an agreement noted');
     expect(text).toContain(
       '“Boiler” on 31 Jan 2026: no notice recorded, and its last day was 16 Jan',
     );

@@ -2,7 +2,7 @@
  * Paperwork that is still open (ADR 0171), for the Overview and the weekly office e-mail: waste
  * removals without a receipt, or with an empty column of the Flemish register once their month is
  * over (BC52), privacy requests and data incidents to answer and settings
- * that changed since the draft privacy papers (BC63), terms given to another party that passed
+ * that changed since the draft privacy papers, and processors without an agreement noted (BC63), terms given to another party that passed
  * (BC86), last days in a private customer's contract (BC24), hazardous products and diisocyanate trainings to look at (BC49), and the
  * notices and trainings for own asbestos removal (BC48), pollution we caused without a report
  * noted (BC84), invoices a Peppol provider did not take (BC38), and
@@ -95,6 +95,8 @@ export interface PaperworkFound {
   readonly asbestosNotices: readonly OpenNotice[];
   /** Active workers whose last asbestos training or refresher ends within 30 days or has ended. */
   readonly asbestosTrainings: number;
+  /** Those who handle data on the company's behalf without a day of an agreement noted (BC63). */
+  readonly agreementsMissing: number;
   /** The settings of the last draft of the privacy papers, and which kinds of records exist now. */
   readonly draft: PrivacySettings | null;
   readonly holds: Readonly<Record<string, boolean>>;
@@ -131,6 +133,7 @@ export async function openPaperwork(
     lateSnags: open.lateSnags,
     privacyRequests: choices.privacyLog ? open.privacyRequests : [],
     privacyIncidents: choices.privacyLog ? open.privacyIncidents : [],
+    agreementsMissing: open.agreementsMissing,
     termsPassed: open.termsPassed,
     contractDates: open.contractDates,
     productsToComplete: open.productsToComplete,

@@ -1,9 +1,6 @@
 import { expect, test } from './fixtures';
 import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
-import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
-
-// BC13, ADR 0086. Goes offline: the app must come from the service worker.
-test.use({ serviceWorkers: 'allow' });
+import { expectNoAxeViolations, setWorkerScreens, signInAs, installedForOffline } from './support';
 
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
 const PNG = Buffer.from(
@@ -56,9 +53,10 @@ test('ten asked, ten ordered, eight delivered offline with a photographed note: 
     .filter({ hasText: supplier });
   await expect(ordered).toContainText('125.00');
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   await worker.getByRole('link', { name: 'Record a delivery' }).click();
   const expected = worker
     .getByRole('region', { name: 'Expected on your sites' })

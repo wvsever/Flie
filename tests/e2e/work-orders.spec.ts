@@ -1,8 +1,11 @@
 import { expect, test } from './fixtures';
-import { belgianDay, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
-
-// Goes offline: the app must come from the service worker, as on a phone.
-test.use({ serviceWorkers: 'allow' });
+import {
+  belgianDay,
+  expectNoAxeViolations,
+  setWorkerScreens,
+  signInAs,
+  installedForOffline,
+} from './support';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
@@ -122,9 +125,10 @@ test('the worker books material on their order, also offline, and the supervisor
   await expect(row).toContainText('For Robin Worker (demo)');
   await adminContext.close();
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const mine = worker
     .getByRole('region', { name: 'Work orders' })
     .getByRole('listitem')
@@ -271,9 +275,10 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await expect(row).toContainText('For Robin Worker (demo)');
   await adminContext.close();
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const mine = worker
     .getByRole('region', { name: 'Work orders' })
     .getByRole('listitem')
@@ -338,4 +343,48 @@ test('the customer signs completed work on the worker’s phone, also offline, a
   await expect(copy.getByRole('button', { name: 'E-mail from the company' })).toHaveCount(0);
   await expectNoAxeViolations(supervisor);
   await supervisorContext.close();
+});
+
+test('the worker’s button stays under the finger when the server confirms the action before it', async ({
+  browser,
+}) => {
+  const title = `Hang the door ${String(Date.now())} (demo)`;
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto(`/sites/${HARBOUR}`);
+  const orders = admin.getByRole('region', { name: 'Work orders' });
+  await orders.getByLabel('Title').fill(title);
+  await orders.getByRole('button', { name: 'Create' }).click();
+  const row = orders.getByRole('listitem').filter({ hasText: title });
+  await row.getByLabel('Assign to').selectOption({ label: 'Robin Worker (demo)' });
+  await row.getByRole('button', { name: 'Assign' }).click();
+  await expect(row).toContainText('For Robin Worker (demo)');
+  await adminContext.close();
+
+  const workerContext = await browser.newContext();
+  const worker = await workerContext.newPage();
+  await signInAs(worker, /Robin Worker/);
+  let answer: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => (answer = resolve));
+  await workerContext.route('**/api/v1/work-orders/*/actions', async (route) => {
+    await held;
+    await route.continue();
+  });
+  const mine = worker
+    .getByRole('region', { name: 'Work orders' })
+    .getByRole('listitem')
+    .filter({ hasText: title });
+  await mine.getByRole('button', { name: 'Start' }).click();
+  await expect(mine).toContainText('Waiting to be sent');
+  // Pressed before the answer, released after it.
+  await mine.getByRole('button', { name: 'Mark complete' }).hover();
+  await worker.mouse.down();
+  const reloaded = worker.waitForResponse('**/api/v1/me/work-orders');
+  answer();
+  await reloaded;
+  await expect(mine).not.toContainText('Waiting to be sent');
+  await worker.mouse.up();
+  await expect(mine.getByLabel('Note for the supervisor (optional)')).toBeVisible();
+  await workerContext.close();
 });

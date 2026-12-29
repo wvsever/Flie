@@ -97,3 +97,7 @@ Accepted by the agent. No migration, no new record and no new legal reading. Evi
 ### Amendment, 27 December 2026: late snags
 
 Accepted by the agent. The Overview of the office and of a site's supervisor, and the weekly office e-mail, also name open snags whose last day has passed (BC19, [ADR 0040](0040-snag-list.md)). They follow no company choice, so a supervisor's list is now read whatever the company chose about waste and pollution. Evidence: [EV-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35](../evidence/ev-8b5e21d4-7c3a-4f96-a0e8-61d9f24c7b35.md).
+
+## Amendment, 29 December 2026: processors without an agreement noted
+
+Accepted by the agent within [BC63](../belgian-construction/bc63.md). One more count on the Overview and in the weekly e-mail; the rule and its limits are in [ADR 0119](0119-privacy-papers.md#amendment-a-reminder-for-a-missing-agreement-29-december-2026).

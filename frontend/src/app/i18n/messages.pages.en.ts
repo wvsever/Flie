@@ -12944,6 +12944,10 @@ export const pagesEn = {
   'officeReminder.request': 'Privacy request: answer by {day}',
   'officeReminder.requestPassed': 'Privacy request: the last day to answer was {day}',
   'officeReminder.privacyPapers': 'Settings changed since your draft privacy papers',
+  'officeReminder.agreement':
+    '{count} parties handle personal data for you without an agreement noted',
+  'officeReminder.agreement.one':
+    '1 party handles personal data for you without an agreement noted',
   'officeReminder.term': '{count} terms you gave a subcontractor or supplier have passed',
   'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
   'officeReminder.contract': '{count} contracts with private customers have a last day to meet',

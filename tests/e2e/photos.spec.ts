@@ -1,8 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
-
-// Goes offline: the app must come from the service worker, as on a phone.
-test.use({ serviceWorkers: 'allow' });
+import { expectNoAxeViolations, signInAs, installedForOffline } from './support';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
@@ -28,9 +25,10 @@ test('a worker adds a photo offline, it uploads on reconnect and the supervisor 
   await expect(row).toContainText('For Robin Worker (demo)');
   await adminContext.close();
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const mine = worker
     .getByRole('region', { name: 'Work orders' })
     .getByRole('listitem')
@@ -86,9 +84,10 @@ test('a worker starts, photographs and completes a work order offline; all of it
   await expect(row).toContainText('For Robin Worker (demo)');
   await adminContext.close();
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const mine = worker
     .getByRole('region', { name: 'Work orders' })
     .getByRole('listitem')

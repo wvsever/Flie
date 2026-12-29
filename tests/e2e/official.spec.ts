@@ -1,8 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
-
-// Goes offline: the app must come from the service worker, as on a phone.
-test.use({ serviceWorkers: 'allow' });
+import { expectNoAxeViolations, signInAs, installedForOffline } from './support';
 
 // BE2: a declaration of works per site, and an explicit official registration through the
 // mock provider, which the browser-test server enables on its loopback host only. Nothing is
@@ -30,9 +27,10 @@ test('an administrator declares covered cleaning, and the worker registers an ar
   await expect(card).toContainText('The test provider is on in this local installation');
   await expectNoAxeViolations(admin);
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const official = worker.getByRole('region', { name: 'Official registration' });
   await expect(official).toContainText('Test provider: nothing is sent to the government.');
   await expectNoAxeViolations(worker);

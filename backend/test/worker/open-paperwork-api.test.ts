@@ -327,6 +327,29 @@ describe('open paperwork on the Overview', () => {
     expect((await reminders()).privacySettingsChanged).toBe(false);
   });
 
+  it('counts processors without a day of an agreement, whoever else receives data', async () => {
+    expect(await reminders()).toMatchObject({ agreementsMissing: 0 });
+    const office = { name: 'Office (demo)', purpose: 'wages', about: 'workers' };
+    const save = async (recipients: readonly object[]): Promise<void> => {
+      const { answers, version } = await json<Papers>(await send('GET', '/privacy-papers'));
+      await made('PUT', '/privacy-papers', {
+        answers: { ...(answers as object), recipients },
+        version,
+      });
+    };
+    await save([
+      { ...office, role: 'processor' },
+      { ...office, role: 'processor', agreementOn: '2026-01-05' },
+      { ...office, role: 'own' },
+      office,
+    ]);
+    const found = await reminders();
+    expect(found).toMatchObject({ agreementsMissing: 1 });
+    expect(JSON.stringify(found)).not.toContain('Office (demo)');
+    await save([]);
+    expect(await reminders()).toMatchObject({ agreementsMissing: 0 });
+  });
+
   it('counts a term from the day after its last day, once sent and until closed', async () => {
     const file = async (office: Record<string, unknown>): Promise<void> => {
       const id = crypto.randomUUID();

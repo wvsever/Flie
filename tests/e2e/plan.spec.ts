@@ -1,8 +1,5 @@
 import { expect, test } from './fixtures';
-import { belgianDay, expectNoAxeViolations, signInAs } from './support';
-
-// Goes offline: the app must come from the service worker, as on a phone.
-test.use({ serviceWorkers: 'allow' });
+import { belgianDay, expectNoAxeViolations, signInAs, installedForOffline } from './support';
 
 /** A date a few days ahead, different per browser project, since the projects share one database. */
 function plannedDate(project: string): { iso: string } {
@@ -51,9 +48,10 @@ test('an administrator publishes a plan, changes it, and the worker sees what ch
   await publish();
   await expectNoAxeViolations(admin);
 
-  const workerContext = await browser.newContext();
+  const workerContext = await browser.newContext({ serviceWorkers: 'allow' });
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await installedForOffline(worker);
   const plan = worker.getByRole('region', { name: 'Your plan' });
   await expect(plan).toContainText('06:00–07:00 · Harbour Lane 12 (demo)');
 

@@ -64,6 +64,8 @@ interface OfficeReminders {
   readonly privacyRequests?: readonly { readonly receivedOn: string; readonly extended: boolean }[];
   readonly privacyIncidents?: readonly string[];
   readonly privacySettingsChanged?: boolean;
+  /** Absent in an answer from before it (BC63). */
+  readonly agreementsMissing?: number;
   readonly termsPassed?: number;
   /** Absent in an answer from before it (BC24). */
   readonly contractDates?: number;
@@ -244,6 +246,11 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),
       ...this.privacy(found, today),
+      ...counted(
+        'officeReminder.agreement',
+        found.agreementsMissing ?? 0,
+        '/settings/privacy-papers',
+      ),
       ...counted('officeReminder.term', found.termsPassed ?? 0, '/shortcomings'),
       ...counted('officeReminder.contract', found.contractDates ?? 0, '/quotations'),
       ...this.notices(found.asbestosNotices ?? [], today),
