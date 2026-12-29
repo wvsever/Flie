@@ -135,3 +135,15 @@ Status: accepted by the agent on 28 December 2026, within [BC15](../belgian-cons
 - **Limit.** The payroll file spreads its rounding over the days, so its list of agency hours can differ from this page by a minute in a mixed week.
 
 Evidence: [EV-efece7be-fc5a-4278-ac25-7b241dd9aa7b](../evidence/ev-efece7be-fc5a-4278-ac25-7b241dd9aa7b.md).
+
+## Amendment: three limits compared with the engagements, 29 December 2026
+
+Accepted by the agent. Text and a comparison in the browser: no migration, no request. The worker's own engagements are on this page already, so the earlier line that Flie does not link an agency worker to an earlier engagement no longer holds.
+
+Under an agency's workers of the week, **Agency invoices** names:
+
+- **A stay of one day** (agreement of 4 December 2014, art. 11, first paragraph). Engagements that follow each other without a day between them are one stay, whatever the agency.
+- **A stay of more than six months without a break** (art. 11, second paragraph). The limit holds for a temporary increase in work only, and the note says so. Flie does not record the case, and does not add up stays with a break.
+- **Somebody who left the own company less than twelve months before the stay began** (art. 13). It holds after a dismissal only, counted from the request; Flie knows neither, so it asks.
+
+Nothing is refused or stored. Whether the agreement was changed after 2015 stays unknown. An AI read the text; no lawyer checked it. Evidence: [EV-20832e07-f166-475b-86cb-f073b866e508](../evidence/ev-20832e07-f166-475b-86cb-f073b866e508.md).

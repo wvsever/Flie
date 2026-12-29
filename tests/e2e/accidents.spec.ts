@@ -35,6 +35,8 @@ test('an administrator switches the log on, records an accident and removes it',
   await expect(line).toContainText('45. Protective equipment');
   // The steps after an accident (BC8): the answers stay on the screen.
   await line.getByText('What else does the law ask?').click();
+  await line.getByRole('button', { name: /^Look up that day’s hours/ }).click();
+  await expect(line).toContainText('Away on the plan in the 30 days after');
   await line.getByLabel('What the accident led to').selectOption('death');
   await expect(line).toContainText('Report it to the labour inspectorate');
   await expectNoAxeViolations(page);

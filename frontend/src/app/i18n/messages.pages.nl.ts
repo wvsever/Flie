@@ -3637,6 +3637,12 @@ export const pagesNl: PageMessages = {
     'Vink elke werkgever aan die een uitzendkantoor is. Zijn werknemers staan onder Medewerkers met het uitzendkantoor als werkgever en de gedateerde tewerkstelling.',
   'agency.noEmployers':
     'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
+  'agency.check.one-day':
+    '{name} was maar één dag in dienst via het uitzendbureau, op {date}. Een contract voor één dag is niet toegestaan (cao PC 124, art. 11). Klopt dat?',
+  'agency.check.six-months':
+    '{name} werkt hier sinds {since} zonder onderbreking via een uitzendbureau. Bij een tijdelijke vermeerdering van werk is 6 maanden de grens: tot en met {date} (cao PC 124, art. 11).',
+  'agency.check.former':
+    '{name} werkte tot en met {date} voor je eigen onderneming. Heb je die persoon in de 12 maanden voor de aanvraag ontslagen, dan mag die niet als uitzendkracht terugkomen (cao PC 124, art. 13).',
   'agency.limits': 'Voor je uitzendkrachten vraagt',
   'agency.limits.cases':
     'In de bouw mag uitzendarbeid maar in drie gevallen: om een vaste arbeider te vervangen die arbeidsongeschikt is, bij een tijdelijke vermeerdering van werk en voor een vacature (cao PC 124 van 4 december 2014, art. 3).',
@@ -6977,7 +6983,10 @@ export const pagesNl: PageMessages = {
   'accidents.future': 'Kies vandaag of een eerdere dag.',
   'accidents.before': 'Deze dag kan niet voor het ongeval vallen.',
   'accidents.stale': 'Iemand heeft deze regel intussen gewijzigd. Open hem opnieuw.',
-  'accidentNext.look': 'Zoek de uren van die dag op',
+  'accidentNext.look': 'Zoek de uren van die dag en de dagen afwezig op',
+  'accidentNext.away': 'Afwezig op de planning in de {days} dagen erna',
+  'accidentNext.awayHint':
+    'De planning toont dagen afwezigheid, niet of het ongeval de oorzaak is of op welke andere dagen de werknemer arbeidsongeschikt was. Goedgekeurd verlof telt niet mee.',
   'accidentNext.planned': 'Geplande uren die dag',
   'accidentNext.recorded': 'Geregistreerde tijd die dag',
   'accidentNext.committee': 'Paritair comité',

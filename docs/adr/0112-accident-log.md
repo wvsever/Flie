@@ -52,3 +52,13 @@ The facts of a line are sealed, in the table `accident_records` ([ADR 0201](0201
 ## Note, 28 December 2026: the fitness status
 
 Built apart from the log, as its own company choice ([ADR 0210](0210-fitness-decisions.md)). The two are not linked.
+
+## Amendment, 29 December 2026: days away beside the four-day question
+
+Accepted by the agent, for the link with an absence left open above. No migration, nothing stored, and no new question to the server.
+
+- **"Look up that day's hours"** now also reads the plan for the 30 days after the accident and lists the days on which the worker is away, with the reason the office typed. The accident sheet is due for an accident with four or more days of incapacity (Codex, art. I.6-12), and the office otherwise looks this up on the plan.
+- **It ticks nothing.** The plan holds working days on which someone is away, not incapacity: weekends are missing and the cause is unknown. Approved leave and catch-up rest are left out. The person answers.
+- **Read at that moment**, only for administrators and only on request, and not copied into the log.
+
+Evidence: [EV-20832e07-f166-475b-86cb-f073b866e508](../evidence/ev-20832e07-f166-475b-86cb-f073b866e508.md).

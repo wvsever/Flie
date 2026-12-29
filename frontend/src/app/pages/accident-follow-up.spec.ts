@@ -12,6 +12,15 @@ const answers = (over: Partial<Answers>): Answers => ({
   ...over,
 });
 
+const away = (date: string, over: object = {}): object => ({
+  workerId: 'w1',
+  date,
+  reason: '',
+  requestId: null,
+  catchUpRest: false,
+  ...over,
+});
+
 describe('what follows an accident (BC8)', () => {
   it('names the steps of the Code for each answer', () => {
     expect(steps(answers({}), false)).toEqual(['inspection-maybe']);
@@ -62,10 +71,20 @@ describe('what follows an accident (BC8)', () => {
     http.verify();
 
     root.querySelector('button')?.click();
-    http.expectOne('/api/v1/plan?from=2027-01-11&to=2027-01-11').flush({
+    http.expectOne('/api/v1/plan?from=2027-01-11&to=2027-02-10').flush({
+      absences: [
+        away('2027-01-13', { reason: 'Unfit' }),
+        away('2027-01-12'),
+        // The day itself, leave, rest and somebody else say nothing about the days unfit.
+        away('2027-01-11'),
+        away('2027-01-14', { requestId: 'r1' }),
+        away('2027-01-15', { catchUpRest: true }),
+        away('2027-01-12', { workerId: 'w2', reason: 'Other' }),
+      ],
       shifts: [
         { workerId: 'w1', date: '2027-01-11', startsAt: '07:30', endsAt: '16:00' },
         { workerId: 'w2', date: '2027-01-11', startsAt: '06:00', endsAt: '14:00' },
+        { workerId: 'w1', date: '2027-01-12', startsAt: '07:00', endsAt: '15:00' },
       ],
     });
     http.expectOne('/api/v1/timesheets/entries?workerId=w1&week=2027-01-11').flush({
@@ -85,7 +104,9 @@ describe('what follows an accident (BC8)', () => {
     });
     await settle(fixture);
     const facts = [...root.querySelectorAll('[data-day] dd')].map((dd) => dd.textContent.trim());
-    expect(facts).toEqual(['07:30–16:00', 'start 07:28', '124']);
+    expect(facts.slice(0, 3)).toEqual(['07:30–16:00', 'start 07:28', '124']);
+    expect(facts[3]).toMatch(/^12 Jan 2027, 13 Jan 2027 \(Unfit\)\s/);
+    expect(facts[3]).toContain('not whether the accident caused them');
     http.verify();
   });
 });

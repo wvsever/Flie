@@ -1,6 +1,6 @@
 import type { AgencyInvoiceLine, Employer, Worker } from '../api/models';
 import type { PayrollWeek } from '../shared/payroll';
-import { agencySections, openDifferences, parseHours } from './agency-invoice-rules';
+import { agencyNotes, agencySections, openDifferences, parseHours } from './agency-invoice-rules';
 
 const WEEK = '2026-06-08';
 const HOUR = 3_600_000;
@@ -162,5 +162,43 @@ describe('agency invoice rules (BC15)', () => {
     expect(parseHours(' 37:30 ')).toBe(2250);
     for (const wrong of ['', 'forty', '-2', '38,555', '169', '1:75'])
       expect(parseHours(wrong)).toBeNull();
+  });
+});
+
+describe('agencyNotes', () => {
+  const OWN = employer('own', { ownCompany: true });
+  const OTHER = employer('b', { temporaryAgency: true });
+  const notes = (...stays: [string, string, string | null][]) =>
+    agencyNotes(
+      { engagements: stays.flatMap(([id, from, to]) => worker('w', id, from, to).engagements) },
+      [OWN, AGENCY, OTHER, employer('c')],
+      WEEK,
+    );
+
+  it('names a stay of one day, and not two days in a row', () => {
+    expect(notes(['a', '2026-06-09', '2026-06-09'])).toEqual([
+      { kind: 'one-day', date: '2026-06-09' },
+    ]);
+    expect(notes(['a', '2026-06-09', '2026-06-09'], ['b', '2026-06-10', '2026-06-10'])).toEqual([]);
+    // Another week's day is not this week's question.
+    expect(notes(['a', '2026-06-02', '2026-06-02'], ['a', '2026-06-09', null])).toEqual([]);
+  });
+
+  it('names a stay of more than six months without a break, whatever the agency', () => {
+    expect(notes(['a', '2025-12-15', null])).toEqual([]);
+    expect(notes(['a', '2025-12-14', null])).toEqual([
+      { kind: 'six-months', since: '2025-12-14', date: '2026-06-13' },
+    ]);
+    expect(notes(['a', '2025-12-14', '2026-06-13'])).toEqual([]);
+    expect(notes(['b', '2025-11-01', '2026-01-31'], ['a', '2026-02-01', null])).toHaveLength(1);
+    expect(notes(['b', '2025-11-01', '2026-01-30'], ['a', '2026-02-01', null])).toEqual([]);
+  });
+
+  it('names somebody who left the company in the twelve months before', () => {
+    expect(notes(['own', '2020-01-01', '2025-06-01'], ['a', '2026-06-01', null])).toEqual([
+      { kind: 'former', date: '2025-06-01' },
+    ]);
+    expect(notes(['own', '2020-01-01', '2025-05-31'], ['a', '2026-06-01', null])).toEqual([]);
+    expect(notes(['c', '2020-01-01', '2026-05-31'], ['a', '2026-06-01', null])).toEqual([]);
   });
 });
