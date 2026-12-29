@@ -177,6 +177,7 @@ describe('office registers', () => {
     '/worker-items',
     '/damage-files',
     '/vehicle-loads',
+    '/vehicle-costs',
   ])('%s is for administrators only', async (path) => {
     for (const [cookie, status] of [
       [supervisor, 403],
@@ -900,6 +901,76 @@ describe('damage files', () => {
     await nightly();
     expect((await list('/damage-files')).records.map((one) => one.id)).toEqual([open.id]);
     expect(await stored()).toBe(before + 1);
+  });
+});
+
+describe('what a vehicle costs (BC45, ADR 0215)', () => {
+  const COST = { kind: 'fuel', costOn: today, amountCents: 8_450, reading: 41_200, note: 'INV-1' };
+
+  it('keeps each line, newest day first, and audits the vehicle and kind only', async () => {
+    const vehicleId = await van();
+    const old = await add('/vehicle-costs', {
+      ...COST,
+      vehicleId,
+      kind: 'insurance',
+      costOn: addDays(today, -20),
+      reading: null,
+    });
+    const line = await add('/vehicle-costs', { ...COST, vehicleId });
+    expect((await list('/vehicle-costs')).records.map((one) => one.id)).toEqual([line.id, old.id]);
+    const changed = await api('PUT', `/vehicle-costs/${line.id}`, {
+      ...COST,
+      vehicleId,
+      amountCents: 0,
+      version: 1,
+    });
+    expect(changed.status).toBe(200);
+    expect((await api('DELETE', `/vehicle-costs/${line.id}`)).status).toBe(200);
+    const audit = await env.DB.prepare(
+      'SELECT action, metadata FROM audit_events WHERE resource_id = ? ORDER BY rowid',
+    )
+      .bind(line.id)
+      .all<{ action: string; metadata: string }>();
+    expect(audit.results.map((one) => one.action)).toEqual([
+      'vehicle-cost.added',
+      'vehicle-cost.changed',
+      'vehicle-cost.removed',
+    ]);
+    for (const { metadata } of audit.results)
+      expect(JSON.parse(metadata)).toEqual({ vehicleId, kind: 'fuel' });
+  });
+
+  it('refuses a later day, a negative amount, an unknown kind and an unknown vehicle', async () => {
+    const vehicleId = await van();
+    const refused = async (over: Fields) =>
+      reasonOf(
+        await api('POST', '/vehicle-costs', {
+          id: crypto.randomUUID(),
+          ...COST,
+          vehicleId,
+          ...over,
+        }),
+      );
+    expect(await refused({ costOn: addDays(today, 1) })).toEqual([
+      422,
+      'costOn',
+      'not-after-today',
+    ]);
+    expect(await refused({ amountCents: -1 })).toEqual([422, 'amountCents', 'range']);
+    expect(await refused({ kind: 'coffee' })).toEqual([422, 'kind', 'unknown']);
+    expect(await refused({ vehicleId: NOWHERE })).toEqual([422, 'reference', 'unknown']);
+  });
+
+  it('lets old lines go with the period of ended records, and keeps newer ones', async () => {
+    const vehicleId = await van();
+    const cutoff = yearsBefore(today, 1);
+    await add('/vehicle-costs', { ...COST, vehicleId, costOn: addDays(cutoff, -1) });
+    const kept = await add('/vehicle-costs', { ...COST, vehicleId, costOn: cutoff });
+    await nightly();
+    expect((await list('/vehicle-costs')).records).toHaveLength(2);
+    await keepYears(1);
+    await nightly();
+    expect((await list('/vehicle-costs')).records.map((one) => one.id)).toEqual([kept.id]);
   });
 });
 

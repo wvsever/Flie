@@ -276,3 +276,5 @@
 | [EV-1d2545ba-9500-4ffc-8bce-345036c1fa27](evidence/ev-1d2545ba-9500-4ffc-8bce-345036c1fa27.md#ev-1d2545ba-9500-4ffc-8bce-345036c1fa27) | Papers with a damage or theft file (BC73) |
 | [EV-3c561541-f0e0-48f6-8c47-3fb7db0592e0](evidence/ev-3c561541-f0e0-48f6-8c47-3fb7db0592e0.md#ev-3c561541-f0e0-48f6-8c47-3fb7db0592e0) | The signed copy of a quotation (BC69) |
 | [EV-fb98ff4d-e4da-4629-b733-01ee5905b7d5](evidence/ev-fb98ff4d-e4da-4629-b733-01ee5905b7d5.md#ev-fb98ff4d-e4da-4629-b733-01ee5905b7d5) | Work away from home, with board and lodging (BC35) |
+| [EV-eb19b535-2a56-4731-8195-4ac70128fb7a](evidence/ev-eb19b535-2a56-4731-8195-4ac70128fb7a.md#ev-eb19b535-2a56-4731-8195-4ac70128fb7a) | What a vehicle costs per year (BC45) |
+| [EV-ee9ccc5a-06ff-42c6-9075-2e8dc6c19432](evidence/ev-ee9ccc5a-06ff-42c6-9075-2e8dc6c19432.md#ev-ee9ccc5a-06ff-42c6-9075-2e8dc6c19432) | A vehicle's next service (BC45) |

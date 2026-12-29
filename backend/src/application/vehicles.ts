@@ -22,6 +22,7 @@ import { hasPermission } from '../domain/roles';
 import { isEffectiveOn, type Worker } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
 import {
+  MAX_READING,
   TRIP_BACKDATE_DAYS,
   VEHICLE_LABEL_MAX,
   canArchive,
@@ -103,7 +104,12 @@ export type VehiclePatch = {
   readonly mobileCrane?: EmissionFacts['mobileCrane'];
   readonly hybridCo2?: EmissionFacts['hybridCo2'];
   readonly firstRegisteredOn?: EmissionFacts['firstRegisteredOn'];
+  readonly serviceDueOn?: Vehicle['serviceDueOn'];
+  readonly serviceDueReading?: Vehicle['serviceDueReading'];
 };
+
+/** The earliest day accepted for a next service: a typing error is refused, not stored. */
+const SERVICE_DUE_MIN = '2000-01-01';
 
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
@@ -319,6 +325,8 @@ export async function createVehicle(
     mobileCrane: emission.facts.mobileCrane ?? false,
     hybridCo2: emission.facts.hybridCo2 ?? null,
     firstRegisteredOn: emission.facts.firstRegisteredOn ?? null,
+    serviceDueOn: null,
+    serviceDueReading: null,
   };
   await deps.vehicles.createVehicle(vehicle, allowed.value.userId, nowIso(deps));
   return ok(vehicle);
@@ -358,6 +366,24 @@ export async function updateVehicle(
     if (body['state'] !== 'active' && body['state'] !== 'archived')
       return invalid('state', 'unknown-state');
     patch.state = body['state'];
+  }
+  const dueOn = body['serviceDueOn'];
+  if (dueOn !== undefined) {
+    if (dueOn !== null && (!isLocalDate(dueOn) || dueOn < SERVICE_DUE_MIN))
+      return invalid('serviceDueOn', 'date');
+    patch.serviceDueOn = dueOn;
+  }
+  const dueReading = body['serviceDueReading'];
+  if (dueReading !== undefined) {
+    if (
+      dueReading !== null &&
+      (typeof dueReading !== 'number' ||
+        !Number.isSafeInteger(dueReading) ||
+        dueReading < 1 ||
+        dueReading > MAX_READING)
+    )
+      return invalid('serviceDueReading', 'range');
+    patch.serviceDueReading = dueReading;
   }
   const existing = await deps.vehicles.getVehicle(id);
   if (existing === null) return fail({ kind: 'not-found' });

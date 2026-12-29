@@ -2136,13 +2136,25 @@ async function vehicles(): Promise<number> {
   ];
   let trips = 0;
   for (const [key, label, odometer, euroStandard] of drivers) {
-    const { id } = await api<{ id: string }>('admin', 'POST', '/vehicles', {
-      label,
-      unit: 'km',
-      fuel: 'diesel',
-      category: 'n1',
-      euroStandard,
-    });
+    const { id, version } = await api<{ id: string; version: number }>(
+      'admin',
+      'POST',
+      '/vehicles',
+      {
+        label,
+        unit: 'km',
+        fuel: 'diesel',
+        category: 'n1',
+        euroStandard,
+      },
+    );
+    // One van's next service is near: the Overview names it (BC45, ADR 0215).
+    if (key === 'e1')
+      await api('admin', 'PATCH', `/vehicles/${id}`, {
+        serviceDueOn: addDays(today, 9),
+        serviceDueReading: 49_000,
+        version,
+      });
     await api('admin', 'POST', `/vehicles/${id}/assignments`, {
       workerId: workerOf(key),
       startsOn: setupDate,
@@ -5088,6 +5100,21 @@ async function officeRegisters(vehicleId: string): Promise<number> {
       unit: 'l',
       countedOn: addDays(today, -3),
     });
+  // What the van cost (BC45, ADR 0215): invented invoices.
+  for (const [kind, daysAgo, amountCents, reading] of [
+    ['insurance', 150, 78_000, null],
+    ['service', 60, 31_250, 41_180],
+    ['fuel', 30, 9_140, 42_010],
+    ['fuel', 9, 8_875, 42_760],
+  ] as const)
+    await add('/vehicle-costs', {
+      vehicleId,
+      kind,
+      costOn: addDays(today, -daysAgo),
+      amountCents,
+      reading,
+      note: 'SYNTH-INV',
+    });
   const due = await api<Record<'papers' | 'tools' | 'damage', number>>(
     'admin',
     'GET',
@@ -6115,6 +6142,7 @@ const DATE_COLUMNS = new Set([
   'report_by',
   'answer_by',
   'counted_on',
+  'cost_on',
   // Damage files (BC73).
   'happened_on',
   // Pollution notices (BC84).
@@ -6134,6 +6162,7 @@ const DATE_COLUMNS = new Set([
   // A vehicle's first registration (ADR 0035 amendment): moved with the rest, years from any
   // date in the estimate tables.
   'first_registered_on',
+  'service_due_on',
   // Customer visits (BC18) and their history.
   'visit_date',
   // Read-only snag links (BC19): the last day a link works.

@@ -102,6 +102,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'worker-item': 'SELECT 1 FROM worker_items r WHERE r.id = a.resource_id',
   'damage-file': 'SELECT 1 FROM damage_files r WHERE r.id = a.resource_id',
   'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
+  'vehicle-cost': 'SELECT 1 FROM vehicle_costs r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   // The second table holds lines that were not sealed yet (ADR 0201).
@@ -931,6 +932,11 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM equipment_inspections WHERE id IN (
      SELECT e.id FROM equipment_inspections e WHERE COALESCE(e.next_on, e.inspected_on) < ?1
      ORDER BY e.inspected_on, e.id LIMIT ?3)`,
+  },
+  // What a vehicle cost (BC45, ADR 0215) before the cutoff day; the rest goes with its vehicle.
+  {
+    sql: `DELETE FROM vehicle_costs WHERE id IN (
+     SELECT c.id FROM vehicle_costs c WHERE c.cost_on < ?1 ORDER BY c.cost_on, c.id LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
   // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their

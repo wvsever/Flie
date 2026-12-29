@@ -40,6 +40,8 @@ interface VehicleRow {
   euro_vi_stage: 'd' | 'e' | null;
   euro_6e_step: '6e' | '6e-bis' | null;
   first_registered_on: string | null;
+  service_due_on: string | null;
+  service_due_reading: number | null;
 }
 
 interface AssignmentRow {
@@ -125,6 +127,8 @@ const toVehicle = (r: VehicleRow): Vehicle => ({
   mobileCrane: r.mobile_crane === 1,
   hybridCo2: r.hybrid_co2,
   firstRegisteredOn: r.first_registered_on,
+  serviceDueOn: r.service_due_on,
+  serviceDueReading: r.service_due_reading,
 });
 
 const toAssignment = (r: AssignmentRow): VehicleAssignment => ({
@@ -292,6 +296,8 @@ export class D1VehicleStore implements VehicleStore {
       ['mobile_crane', patch.mobileCrane === undefined ? undefined : patch.mobileCrane ? 1 : 0],
       ['hybrid_co2', patch.hybridCo2],
       ['first_registered_on', patch.firstRegisteredOn],
+      ['service_due_on', patch.serviceDueOn],
+      ['service_due_reading', patch.serviceDueReading],
     ] as const) {
       if (value === undefined) continue;
       sets.push(`${column} = ?`);

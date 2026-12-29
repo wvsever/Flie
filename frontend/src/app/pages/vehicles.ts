@@ -17,6 +17,7 @@ import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { LowEmissionZones } from './low-emission-zones';
 import { VehicleEmissions } from './vehicle-emissions';
+import { VehicleService } from './vehicle-service';
 import type { PaperFiles } from './record-files';
 import { VehiclePapers } from './vehicle-papers';
 import type { VehiclePaper, VehiclePaperAnswer } from './vehicle-paper-rules';
@@ -42,7 +43,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-vehicles',
-  imports: [EndDate, LowEmissionZones, RouterLink, VehicleEmissions, VehiclePapers],
+  imports: [EndDate, LowEmissionZones, RouterLink, VehicleEmissions, VehicleService, VehiclePapers],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .vehicle-row {
@@ -82,6 +83,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         <p class="muted">{{ i18n.t('vehicles.hint') }}</p>
         <p>
           <a routerLink="/trips">{{ i18n.t('trips.title') }}</a> ·
+          <a routerLink="/vehicle-costs">{{ i18n.t('vehicleCosts.title') }}</a> ·
           <a routerLink="/vehicle-letters">{{ i18n.t('vehicleLetters.title') }}</a> ·
           <a routerLink="/tools">{{ i18n.t('tools.title') }}</a> ·
           <a routerLink="/vehicle-loads">{{ i18n.t('loads.title') }}</a>
@@ -183,6 +185,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     }
                   </span>
                   <flie-vehicle-emissions [vehicle]="vehicle" (saved)="reload()" />
+                  <flie-vehicle-service [vehicle]="vehicle" (saved)="reload()" />
                   <flie-vehicle-papers
                     [vehicle]="vehicle"
                     [papers]="papersOf(vehicle.id)"

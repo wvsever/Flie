@@ -6032,6 +6032,17 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
   'vehiclePapers.derogation': 'Dérogation ou autorisation pour la zone de basses émissions {zone}',
   'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
+  'vehicleService.summary': 'Prochain entretien : {facts}',
+  'vehicleService.none': 'non indiqué',
+  'vehicleService.hint':
+    'Le jour, le relevé du compteur ou les deux, selon l’avis du garage. L’Aperçu vous le rappelle à temps. Il compare le relevé au dernier trajet enregistré dans Flie, à partir de 1 000 avant. Après l’entretien, indiquez le suivant.',
+  'vehicleService.on': 'Au plus tard le',
+  'vehicleService.at': 'Au relevé du compteur ({unit})',
+  'vehicleService.save': 'Enregistrer le prochain entretien',
+  'vehicleService.saveFor': 'Enregistrer le prochain entretien de {vehicle}',
+  'vehicleService.saved': 'Prochain entretien enregistré.',
+  'vehicleService.reminder': 'Véhicules à faire entretenir : {count}.',
+  'vehicleService.reminderItem': '{vehicle} : {when}.',
   'vehiclePapers.notesTitle':
     'Véhicules planifiés après l’expiration de leur certificat de contrôle',
   'vehiclePapers.note':
@@ -11636,6 +11647,36 @@ export const pagesFr: PageMessages = {
   'damage.doc.askRest':
     'Vous avez payé {amount}. Veuillez nous dire comment vous avez calculé ce montant et si un autre paiement suivra.',
   'damage.doc.sign': 'Pour l’entreprise :',
+  'vehicleCosts.title': 'Coût des véhicules',
+  'vehicleCosts.hint':
+    'Une ligne par facture ou ticket, avec le total par véhicule et par an. Ne notez pas qui conduisait.',
+  'vehicleCosts.add': 'Ajouter un coût',
+  'vehicleCosts.changing': 'Modifier le coût',
+  'vehicleCosts.year': 'Année',
+  'vehicleCosts.totals': 'Par véhicule en {year}',
+  'vehicleCosts.none': 'Aucun coût noté pour cette année.',
+  'vehicleCosts.all': 'Tous les véhicules : {amount}',
+  'vehicleCosts.download': 'Télécharger cette année en fichier (CSV)',
+  'vehicleCosts.list': 'Lignes de cette année',
+  'vehicleCosts.kind': 'Type',
+  'vehicleCosts.costOn': 'Date de la facture ou du ticket',
+  'vehicleCosts.amount': 'Montant (€)',
+  'vehicleCosts.amountHint':
+    'Sans la TVA que vous récupérez. Pour une note de crédit, diminuez le montant de la facture.',
+  'vehicleCosts.reading': 'Relevé du compteur (facultatif)',
+  'vehicleCosts.readingHint':
+    'À partir de deux relevés dans l’année, Flie affiche la distance entre eux.',
+  'vehicleCosts.note': 'Fournisseur ou numéro de facture (facultatif)',
+  'vehicleCosts.noteHint': 'Pas de noms de travailleurs.',
+  'vehicleCosts.distance': 'Entre le relevé le plus bas et le plus élevé : {distance}',
+  'vehicleCosts.kind.fuel': 'Carburant ou recharge',
+  'vehicleCosts.kind.service': 'Entretien et réparations',
+  'vehicleCosts.kind.tyres': 'Pneus',
+  'vehicleCosts.kind.insurance': 'Assurance',
+  'vehicleCosts.kind.tax': 'Taxe et péage',
+  'vehicleCosts.kind.inspection': 'Contrôle technique',
+  'vehicleCosts.kind.lease': 'Leasing ou location',
+  'vehicleCosts.kind.other': 'Autre',
   'loads.title': 'Produits dangereux dans la camionnette',
   'loads.hint': 'Ce qui se trouve dans chaque véhicule, avec une liste à imprimer et à y garder.',
   'loads.never':
@@ -11683,7 +11724,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Et les véhicules à faire entretenir. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
