@@ -26,7 +26,8 @@ type Kind =
   | 'access-notice'
   | 'purchase-order'
   | 'snag-list'
-  | 'company-snags';
+  | 'company-snags'
+  | 'quotation';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -390,6 +391,23 @@ describe('letters by e-mail', () => {
     await run('DELETE FROM invoice_payment_entries');
     await run('DELETE FROM invoice_collections');
     await run('DELETE FROM invoices WHERE id = ?', id);
+    expect(await count('letter_mails')).toBe(0);
+  });
+
+  it('sends the quotation itself while that version waits, and keeps it with that version', async () => {
+    const waiting = await quotation();
+    expect((await send(letter('quotation', waiting))).status).toBe(201);
+    expect((await read('quotation', waiting)).mails).toMatchObject([
+      { kind: 'quotation', subjectId: waiting, state: 'sent' },
+    ]);
+    // The question about the same version keeps a list of its own.
+    expect((await read('quotation-question', waiting)).mails).toEqual([]);
+    expect(await reason(send(letter('quotation', await quotation('rejected'))))).toEqual([
+      409,
+      'not-waiting',
+    ]);
+    expect((await send(letter('quotation', SITE))).status).toBe(404);
+    await run('DELETE FROM quotation_revisions WHERE id = ?', waiting);
     expect(await count('letter_mails')).toBe(0);
   });
 

@@ -192,6 +192,74 @@ test('an administrator e-mails a subcontractor its snags', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+// BC69, ADR 0190: the quotation itself to the customer; the provider is mocked.
+test('the office e-mails a quotation to the customer', async ({ page, baseURL }) => {
+  const problems = collectProblems(page);
+  const id = crypto.randomUUID();
+  const revision = crypto.randomUUID();
+  const title = `Terrace ${id.slice(0, 8)}`;
+  await asAdmin(baseURL, async (api, headers) => {
+    const taxCodeId = crypto.randomUUID();
+    const send = async (method: 'POST' | 'PUT', path: string, data: unknown): Promise<void> => {
+      const response = await api.fetch(`/api/v1${path}`, { method, headers, data });
+      expect(response.ok(), `${path}: ${await response.text()}`).toBe(true);
+    };
+    await send('POST', '/tax-codes', {
+      id: taxCodeId,
+      label: `Mail ${id.slice(0, 8)}`,
+      rateBasisPoints: 2100,
+    });
+    await send('POST', '/quotations', {
+      id,
+      revisionId: revision,
+      projectId: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01',
+      title,
+    });
+    await send('PUT', `/quotation-revisions/${revision}`, {
+      version: 1,
+      title,
+      lines: [
+        {
+          id: crypto.randomUUID(),
+          kind: 'other',
+          description: 'Paving (demo)',
+          quantityThousandths: 4000,
+          unit: 'square-metre',
+          unitPriceCents: 5000,
+          unitCostCents: 3000,
+          taxCodeId,
+        },
+      ],
+    });
+    await send('PUT', `/quotation-revisions/${revision}/state`, { version: 2, state: 'in-review' });
+  });
+  const mails: Record<string, unknown>[] = [];
+  await page.route('**/api/v1/letter-mails**', async (route) => {
+    if (route.request().method() === 'POST') {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      const mail = { ...body, state: 'sent', failure: null, createdAt: new Date().toISOString() };
+      mails.push(mail);
+      return route.fulfill({ status: 201, json: { mail, replayed: false } });
+    }
+    return route.fulfill({
+      json: { enabled: true, from: 'office@example.invalid', suggested: null, mails },
+    });
+  });
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/quotations/${id}`);
+  await page.getByRole('button', { name: 'E-mail to the customer' }).click();
+  await page.getByRole('button', { name: 'Send by e-mail' }).click();
+  const text = page.getByLabel('Text', { exact: true });
+  await expect(text).toHaveValue(/Paving \(demo\): 4 m²/);
+  await page.getByLabel('E-mail address').fill('ann@example.invalid');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Send…' }).click();
+  await page.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(page.locator('[data-letter]')).toContainText('ann@example.invalid');
+  expect(mails).toMatchObject([{ kind: 'quotation', subjectId: revision }]);
+  expect(problems).toEqual([]);
+});
+
 // BC19, ADR 0190: one e-mail with a subcontractor's open snags on every site; the provider is mocked.
 test('the office e-mails a subcontractor its open snags on all sites at once', async ({
   page,

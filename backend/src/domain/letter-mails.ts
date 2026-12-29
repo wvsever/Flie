@@ -16,6 +16,7 @@ export const LETTER_KINDS = [
   'purchase-order',
   'snag-list',
   'company-snags',
+  'quotation',
 ] as const;
 export type LetterKind = (typeof LETTER_KINDS)[number];
 

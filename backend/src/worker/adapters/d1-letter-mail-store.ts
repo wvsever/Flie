@@ -23,9 +23,13 @@ const COLUMN = {
   'purchase-order': 'order_id',
   'snag-list': 'worksite_id',
   'company-snags': 'employer_id',
+  quotation: 'revision_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
+/** Only the version that still waits for the customer's answer. */
+const WAITING_QUOTATION = `SELECT NOT (r.state = 'in-review' AND ${UNANSWERED}) AS closed,
+      ${NO_INVOICE} FROM quotation_revisions r WHERE r.id = ?`;
 const FACTS: Readonly<Record<LetterKind, string>> = {
   'street-invitation': `SELECT s.state <> 'active' AS closed, ${NO_INVOICE}
     FROM worksites s WHERE s.id = ?`,
@@ -55,8 +59,8 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
       ${OPEN_INVOICE_CENTS} - ${HELD_INVOICE_CENTS} AS askableCents,
       (SELECT count(*) FROM invoice_payment_entries n WHERE n.invoice_id = i.id) AS entries
     FROM invoices i WHERE i.id = ? AND i.kind = 'invoice' AND i.state = 'issued'`,
-  'quotation-question': `SELECT NOT (r.state = 'in-review' AND ${UNANSWERED}) AS closed,
-      ${NO_INVOICE} FROM quotation_revisions r WHERE r.id = ?`,
+  'quotation-question': WAITING_QUOTATION,
+  quotation: WAITING_QUOTATION,
   // Only while it renews by itself and the customer can still object.
   'contract-renewal': `SELECT c.renewal_months IS NULL OR c.ended_on IS NOT NULL
       OR COALESCE(c.object_by, c.ends_on) < ?2 AS closed, ${NO_INVOICE}
@@ -74,12 +78,14 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM invoices i WHERE i.id = ?1 AND i.kind = 'invoice' AND i.state = 'issued'`,
 };
 
+const QUOTATION_PROJECT = `SELECT q.project_id FROM quotations q
+    JOIN quotation_revisions r ON r.quotation_id = q.id WHERE r.id = ?1`;
 /** The project of an invoice, a quotation version or a site's notice; only those have one customer. */
 const PROJECT: Partial<Readonly<Record<LetterKind, string>>> = {
   'payment-reminder': 'SELECT project_id FROM invoices WHERE id = ?1',
   'late-claim': 'SELECT project_id FROM invoices WHERE id = ?1',
-  'quotation-question': `SELECT q.project_id FROM quotations q
-    JOIN quotation_revisions r ON r.quotation_id = q.id WHERE r.id = ?1`,
+  'quotation-question': QUOTATION_PROJECT,
+  quotation: QUOTATION_PROJECT,
   'access-notice': `SELECT s.project_id FROM site_access_notices n
     JOIN worksites s ON s.id = n.worksite_id WHERE n.id = ?1`,
 };

@@ -1131,6 +1131,19 @@ export const pagesFr: PageMessages = {
   'quotes.holdsHint': 'Figure sur cet exemplaire. Un jour vide n’est pas imprimé.',
   'quotes.print': 'Imprimer l’exemplaire du client',
   'quotes.saved': 'Brouillon enregistré.',
+  'quotes.mail': 'E-mail au client',
+  'quotes.mailOpening': 'Voici notre devis « {title} ».',
+  'quotes.mailLine': '- {description} : {quantity} × {price} = {amount}, {tax}',
+  'quotes.mailQuestions':
+    'Avez-vous des questions ou souhaitez-vous une adaptation ? Faites-le-nous savoir.',
+  'quotes.mailHint':
+    'L’e-mail contient les lignes, les prix et le dernier jour de validité du prix. Le texte de rétractation et les documents du plan de sécurité n’y figurent pas : remettez-les séparément au client.',
+  'quotes.mailOff':
+    'Pour envoyer un devis d’ici, un administrateur active d’abord « Lettres par e-mail » dans les choix de l’entreprise.',
+  'quotes.mailExpired':
+    'Le dernier jour de validité de ce prix est passé. Modifiez-le d’abord ci-dessus.',
+  'quotes.mailTooLong':
+    'Ce devis est trop long pour un e-mail depuis Flie. Imprimez plutôt l’exemplaire du client.',
   'quotes.moved.in-review': 'Envoyée pour examen.',
   'quotes.moved.accepted': 'Acceptée : cette version est maintenant le budget du projet.',
   'quotes.moved.rejected': 'Notée comme refusée.',
@@ -14090,7 +14103,7 @@ export const pagesFr: PageMessages = {
   'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
   'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
   'choices.letterMails.what':
-    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, la question sur un devis, le rappel qu’un contrat d’entretien sera reconduit, une commande à un fournisseur et les réserves d’un sous-traitant sur un chantier. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+    'L’invitation à regarder la rue, la notification d’accès que votre client signe, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, un devis et la question à son sujet, le rappel qu’un contrat d’entretien sera reconduit, une commande à un fournisseur et les réserves d’un sous-traitant sur un chantier. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures, les invitations et les notifications aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
   'choices.letterMails.law':
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',

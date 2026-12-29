@@ -1113,6 +1113,18 @@ export const pagesNl: PageMessages = {
   'quotes.holdsHint': 'Komt op dit exemplaar. Een lege dag wordt niet afgedrukt.',
   'quotes.print': 'Exemplaar voor de klant afdrukken',
   'quotes.saved': 'Ontwerp bewaard.',
+  'quotes.mail': 'E-mail aan de klant',
+  'quotes.mailOpening': 'Hierbij onze offerte “{title}”.',
+  'quotes.mailLine': '- {description}: {quantity} × {price} = {amount}, {tax}',
+  'quotes.mailQuestions': 'Heb je vragen of wil je iets aanpassen? Laat het ons weten.',
+  'quotes.mailHint':
+    'De e-mail bevat de lijnen, de prijzen en de laatste dag waarop de prijs geldt. De herroepingstekst en de papieren van het veiligheidsplan zitten er niet in: geef die apart aan de klant.',
+  'quotes.mailOff':
+    'Om een offerte van hieruit te mailen, zet een beheerder eerst ‘Brieven per e-mail’ aan bij Keuzes van het bedrijf.',
+  'quotes.mailExpired':
+    'De laatste dag waarop deze prijs geldt, is voorbij. Pas die hierboven eerst aan.',
+  'quotes.mailTooLong':
+    'Deze offerte is te lang voor een e-mail vanuit Flie. Druk het exemplaar voor de klant af.',
   'quotes.moved.in-review': 'Ter beoordeling verstuurd.',
   'quotes.moved.accepted': 'Aanvaard: deze versie is nu het projectbudget.',
   'quotes.moved.rejected': 'Als geweigerd genoteerd.',
@@ -13944,7 +13956,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte, de verwittiging dat een onderhoudscontract verlengt, een bestelling bij een leverancier en de opleverpunten van een onderaannemer op een werf. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de kennisgeving van toegang die je klant tekent, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, een offerte en de vraag erover, de verwittiging dat een onderhoudscontract verlengt, een bestelling bij een leverancier en de opleverpunten van een onderaannemer op een werf. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen, uitnodigingen en kennisgevingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

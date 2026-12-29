@@ -43,7 +43,8 @@ import { parseQuantity } from './materials';
 import type { PremiumLine } from './premium-rules';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { QuotationExtraCard } from './quotation-extra';
-import { QuotationHolds } from './quotation-holds';
+import { QuotationHolds, type HeldPrice } from './quotation-holds';
+import { QuotationMail } from './quotation-mail';
 import {
   QuotationPremium,
   readTypedPremium,
@@ -104,6 +105,7 @@ type Parsed = TotalsLine & {
     TenderCard,
     QuotationExtraCard,
     QuotationHolds,
+    QuotationMail,
     QuotationMeasures,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -580,7 +582,7 @@ type Parsed = TotalsLine & {
               }
             </p>
             <p class="small">{{ versionLabel(shown) }}</p>
-            <flie-quotation-holds [revisionId]="shown.id" />
+            <flie-quotation-holds [revisionId]="shown.id" (kept)="held.set($event)" />
             <!-- A wide table scrolls inside its box, never the page. -->
             <div
               class="table-scroll"
@@ -622,6 +624,13 @@ type Parsed = TotalsLine & {
             <button type="button" class="btn btn-secondary no-print" (click)="print()">
               {{ i18n.t('quotes.print') }}
             </button>
+            <flie-quotation-mail
+              class="no-print"
+              [revision]="shown"
+              [project]="project()?.label ?? null"
+              [held]="held()"
+              [contract]="contract()"
+            />
           </article>
           @if (shown.safetyPlan.requested) {
             <!-- Kept per version, so another version's papers are read afresh. -->
@@ -650,6 +659,8 @@ export class QuotationPage {
   protected readonly taxCodes = signal<TaxCode[]>([]);
   /** The stored contract checks, for the texts the customer copy adds (BC24, ADR 0087). */
   protected readonly contract = signal<ContractRecord | null>(null);
+  /** The last day the price holds, as the customer copy read it. */
+  protected readonly held = signal<HeldPrice | null>(null);
   protected readonly shownId = signal<string | null>(null);
   protected readonly title = signal('');
   protected readonly lines = signal<EditLine[]>([]);

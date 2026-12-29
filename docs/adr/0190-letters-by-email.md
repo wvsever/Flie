@@ -117,3 +117,18 @@ Accepted by the agent for [BC19](../belgian-construction/bc19.md) under [D-5976a
 - **Kept for one year,** or until its company is deleted. It names several sites, so it cannot go with one of them. The year is a choice, not a legal period. The nightly step that deletes old invitations deletes it too, so the night makes no extra call.
 
 Evidence: [EV-ed45abe9-7c71-4993-bbf1-b1d384de88f1](../evidence/ev-ed45abe9-7c71-4993-bbf1-b1d384de88f1.md).
+
+## Amendment: the quotation itself (29 December 2026)
+
+Accepted by the agent for [BC69](../belgian-construction/bc69.md) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Migration `0313_quotation_letters.sql`. An eleventh letter, `quotation`: a sent version of a quotation, from its own page. Until now only the question about it could go by e-mail.
+
+- **It holds what the customer copy shows as text:** each line with quantity, unit price, amount and VAT, the totals, the last day the price holds and the recorded ten-year insurance. Never a cost or a margin.
+- **Only the version that still waits for an answer** goes; otherwise the server refuses with `not-waiting`. The page offers no letter once the last day the price holds has passed.
+- **A quotation that does not fit in 10,000 characters is not cut.** The page says to print the customer copy.
+- **The withdrawal text and the papers of the safety plan are not in it,** and the page says so. The model form has places to fill in by hand. The e-mail has no attachment.
+- An acceptance by e-mail can give a private customer fourteen days to withdraw (Economic Law Code, art. VI.47). The contract checks on the same page already say so. AI reading; no lawyer checked it.
+- The address proposed is found as for the question. The letter goes with its version, is in the customer's export and erasure, and counts towards the 50 letters in 24 hours.
+- Sending it changes nothing on the quotation: marking the version as sent stays a step of its own.
+- An invoice is still not sent as such a letter, because plain text is doubtful as an invoice.
+
+Evidence: [EV-028248d9-d5fc-4919-855c-26e7f2a54bb9](../evidence/ev-028248d9-d5fc-4919-855c-26e7f2a54bb9.md).
