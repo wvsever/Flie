@@ -18273,6 +18273,27 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /payroll/worked-days:
+    get:
+      operationId: readWorkedDays
+      summary: The days each worker worked in a month, for counting meal vouchers (administrators, BC35).
+      description: >-
+        From the time records (ADR 0118 amendment). A session counts on the local day it started, so a day appears once.
+        A day that still runs or whose week is not approved is marked waiting. Nothing is stored and no amount is given.
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' }
+      responses:
+        '200':
+          description: The month.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkedDays' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /payroll/team-work:
     get:
       operationId: readTeamWork
@@ -28464,6 +28485,25 @@ components:
                 type: [string, 'null']
                 format: date-time
                 description: The last mark on an approval that was reopened since.
+    WorkedDays:
+      type: object
+      required: [month, days, people]
+      properties:
+        month: { type: string }
+        days:
+          type: array
+          items:
+            type: object
+            required: [workerId, date, minutes, waiting]
+            properties:
+              workerId: { type: string, format: uuid }
+              date: { type: string, format: date }
+              minutes: { type: integer, description: Minutes in approved weeks. }
+              waiting: { type: boolean, description: A session runs or the week is not approved. }
+        people:
+          type: array
+          description: Who employed each worker over some days, as in TeamWorkMonth.
+          items: { type: object }
     TeamWorkMonth:
       type: object
       required: [month, enabled, timeZone, sessions, people, days, sites, waiting]

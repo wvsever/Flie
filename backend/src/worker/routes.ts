@@ -598,6 +598,7 @@ export type RouteId =
   | 'wageNotice.save'
   | 'wageNotice.remove'
   | 'teamWork.read'
+  | 'workedDays.read'
   | 'teamWork.add'
   | 'teamWork.remove'
   | 'partTime.read'
@@ -2078,6 +2079,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/wage-notices/:id',
     methods: { PUT: 'wageNotice.save', DELETE: 'wageNotice.remove' },
   },
+  { path: '/payroll/worked-days', methods: { GET: 'workedDays.read' } },
   { path: '/payroll/team-work', methods: { GET: 'teamWork.read', POST: 'teamWork.add' } },
   { path: '/payroll/team-work/:id', methods: { DELETE: 'teamWork.remove' } },
   { path: '/part-time', methods: { GET: 'partTime.read' } },

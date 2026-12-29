@@ -5972,6 +5972,20 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.categoryHint':
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.bans.title': 'Quand le transport exceptionnel ne peut pas circuler',
+  'vehiclePapers.bans.permit': 'L’autorisation peut en disposer autrement ; lisez-la donc d’abord.',
+  'vehiclePapers.bans.day':
+    'De 6 h à 21 h : plus de 4,00 m de large, plus de 30,00 m de long, ou plus de 3,50 m de large sur une autoroute de moins de trois bandes dans le sens suivi.',
+  'vehiclePapers.bans.rush':
+    'De 7 h à 9 h et de 16 h à 18 h, en Wallonie seulement les jours ouvrables. Pas pour un véhicule de 60 tonnes, 3,50 m de large et 27 m de long au plus, sauf si l’autorisation impose des manœuvres particulières ou une vitesse réduite.',
+  'vehiclePapers.bans.weekend':
+    'Le week-end, jusqu’au dimanche minuit : dès le samedi 12 h en Flandre et à Bruxelles, dès le samedi 22 h en Wallonie. Certaines grues mobiles sont exemptées.',
+  'vehiclePapers.bans.holidays':
+    'Les jours fériés en Flandre et à Bruxelles, dès 16 h la veille et jusqu’à minuit. Le texte wallon ne cite pas les jours fériés.',
+  'vehiclePapers.bans.weather':
+    'Par mauvais temps. Flandre et Bruxelles : neige ou verglas sur la route, brouillard, ou chute de neige ou pluie avec moins de 200 m de visibilité. Wallonie : une alerte de l’IRM, orange ou rouge pour routes glissantes ou brouillard, rouge pour vent, pluie ou orage.',
+  'vehiclePapers.bans.source':
+    'Arrêté royal du 2 juin 2010, art. 30 (texte au 13 août 2024), pour la Flandre et Bruxelles ; arrêté wallon du 21 mars 2024, art. 35. Flie ne sait pas quel trajet est un transport exceptionnel et ne vérifie rien. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'vehiclePapers.onBoardHint':
     'L’autorisation et ses annexes éventuelles doivent être à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un. En Flandre, ce doit être l’original (arrêté royal du 2 juin 2010, art. 36) ; en Wallonie, le décret du 4 avril 2019 s’applique (art. 8, § 2). Pour Bruxelles, demandez à l’autorité qui a délivré l’autorisation. Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.addFile': 'Ajouter le document lui-même',
@@ -10109,6 +10123,47 @@ export const pagesFr: PageMessages = {
   'planPartTime.late':
     '{name}, {date} : le dernier jour pour l’avis était le {last}. Le travailleur peut refuser ce changement.',
   'planPartTime.note': 'Vous pouvez toujours publier. Délais et dérogations :',
+  'mealDays.title': 'Jours pour les chèques-repas',
+  'mealDays.intro':
+    'Combien de jours chaque travailleur a réellement prestés dans un trimestre, d’après les semaines approuvées : un chèque par jour.',
+  'mealDays.reminder':
+    'Si votre entreprise donne des chèques-repas, rectifiez le nombre du trimestre passé au plus tard le {date} : voir Jours pour les chèques-repas.',
+  'mealDays.quarter': 'Trimestre',
+  'mealDays.previous': 'Trimestre précédent',
+  'mealDays.next': 'Trimestre suivant',
+  'mealDays.quarterName': 'Trimestre {number} de {year}',
+  'mealDays.list': 'Jours par travailleur',
+  'mealDays.early':
+    'La CCT de la construction sur les chèques-repas commence le 1er avril 2026. Pour ce trimestre, seules les règles de votre entreprise comptent.',
+  'mealDays.correction': 'Rectifiez le nombre de chèques de ce trimestre au plus tard le {date}.',
+  'mealDays.days': 'Jours prestés : {days}',
+  'mealDays.month': '{month} : {days}',
+  'mealDays.byHours': 'Chèques selon les heures : {count}',
+  'mealDays.waiting': 'Jours en attente d’approbation, non comptés : {days}',
+  'mealDays.note.student':
+    'Jours sous contrat d’étudiant : {days}. La CCT de la construction n’accorde pas de chèques pour ceux-ci.',
+  'mealDays.note.flexi':
+    'Jours en flexi-job : {days}. La CCT de la construction n’accorde pas de chèques pour ceux-ci.',
+  'mealDays.note.otherStaff':
+    'Jours comme personnel hors CP 124 : {days}. La CCT de la construction ne les concerne pas.',
+  'mealDays.note.unknownStaff':
+    'Jours pour lesquels Flie ne sait pas s’il s’agit d’un ouvrier de la CP 124 : {days}.',
+  'mealDays.empty': 'Aucun jour enregistré ce trimestre.',
+  'mealDays.unknown':
+    'Non compté, car aucune occupation n’est enregistrée pour certains jours : {names}.',
+  'mealDays.download': 'Télécharger la liste (CSV)',
+  'mealDays.hoursTitle': 'Compter plutôt selon les heures',
+  'mealDays.hoursHint':
+    'Uniquement pour une entreprise qui applique plusieurs régimes de travail à la fois et qui a fixé cette méthode dans une CCT ou, là où c’est permis, dans son règlement de travail. Les deux chiffres y figurent. Flie ne les conserve pas.',
+  'mealDays.dailyHours': 'Heures normales par jour d’un travailleur à temps plein',
+  'mealDays.maximumDays':
+    'Nombre maximal de jours qu’un travailleur à temps plein peut prester dans le trimestre',
+  'mealDays.limitsTitle': 'Ce que la liste ignore',
+  'mealDays.limits':
+    'Le travail qui dépasse minuit compte pour le jour où il a commencé. Les intérimaires n’y figurent pas : renseignez-vous auprès de l’agence pour leurs chèques. Les étudiants et flexi-jobbers ne sont signalés que si vous tenez ces listes dans Flie. Un repas payé ou fourni par votre entreprise peut modifier le nombre ; Flie n’en sait rien.',
+  'mealDays.amounts': 'La valeur d’un chèque et les autres suppléments',
+  'mealDays.source':
+    'CCT 199088 de la CP 124 du 19 mars 2026, art. 1 et 11 à 13 ; arrêté royal du 28 novembre 1969, art. 19bis, § 2, 2°. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'teamWork.title': 'Travail en équipe sur chantier',
   'teamWork.intro':
     'Indiquez qui a travaillé ensemble sur un chantier et à quelle tâche. Flie établit alors la liste du mois pour votre service de paie.',

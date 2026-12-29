@@ -53,6 +53,7 @@ const SCREENS: Readonly<
       '/payroll/agency-invoices',
       '/payroll/wage-categories',
       '/payroll/travel-days',
+      '/payroll/meal-days',
       // Hours with a supplement and own tools (BC35, ADR 0118).
       '/payroll/supplement-hours',
       '/payroll/own-tools',

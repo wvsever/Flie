@@ -159,6 +159,8 @@ test('an exceptional-transport authorisation carries the on-board help text', as
   await expect(row.getByText(/must be on board the exceptional vehicle/)).toContainText(
     'decree of 4 April 2019 applies (art. 8, § 2)',
   );
+  await row.getByText('When exceptional transport may not drive').click();
+  await expect(row.getByText(/from Saturday 22:00 in Wallonia/)).toBeVisible();
   await expectNoAxeViolations(page);
   await send(page, 'PATCH', `/api/v1/vehicles/${record(van.body).id}`, {
     state: 'archived',

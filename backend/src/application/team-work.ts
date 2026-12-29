@@ -93,7 +93,12 @@ export async function approvedSessions(
   deps: Pick<TeamWorkDeps, 'time' | 'clock' | 'companyTimeZone' | 'timesheets'>,
   from: LocalDate,
   to: LocalDate,
-): Promise<{ approved: TeamSession[]; waiting: ReadonlyMap<string, number> }> {
+): Promise<{
+  approved: TeamSession[];
+  waiting: ReadonlyMap<string, number>;
+  /** The days those waiting sessions started, one entry per session. */
+  waitingDays: { readonly workerId: string; readonly date: LocalDate }[];
+}> {
   const [timeZone, around] = await Promise.all([
     deps.companyTimeZone(),
     sessionsAround(deps, from, to),
@@ -110,18 +115,22 @@ export async function approvedSessions(
   );
   const approved: TeamSession[] = [];
   const waiting = new Map<string, number>();
+  const waitingDays: { workerId: string; date: LocalDate }[] = [];
   for (const session of inside) {
     const { workerId, worksiteId, startedAt, endedAt } = session;
     const date = localDateIn(new Date(startedAt), timeZone);
     const minutes = minutesOf(session);
     if (endedAt !== null && weeks.has(`${workerId} ${weekStart(date)}`))
       approved.push({ workerId, date, worksiteId, startedAt, endedAt, minutes });
-    else waiting.set(workerId, (waiting.get(workerId) ?? 0) + minutes);
+    else {
+      waiting.set(workerId, (waiting.get(workerId) ?? 0) + minutes);
+      waitingDays.push({ workerId, date });
+    }
   }
   approved.sort(
     (a, b) => a.startedAt.localeCompare(b.startedAt) || a.workerId.localeCompare(b.workerId),
   );
-  return { approved, waiting };
+  return { approved, waiting, waitingDays };
 }
 
 export interface TeamWorkMonth {

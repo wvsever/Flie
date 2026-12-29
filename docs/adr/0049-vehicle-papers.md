@@ -97,3 +97,14 @@ Accepted by the agent under the owner's wish of 24 December 2026 that Flie cover
 - **Removal.** A file goes when an administrator removes it. When its paper goes, by hand, under retention or with the vehicle, the next nightly run deletes row and object. The audit keeps that a file was added or removed, never its name.
 - **A renewal in place keeps the earlier file.** Each file shows the day it was added; the office removes the old one, or records the new certificate as a paper of its own.
 - **Not on the driver's phone.** The driver still reads the last day only. A paper can name someone, and the authorisation that must be on board stays the original.
+
+## Amendment, 29 December 2026: when exceptional transport may not drive
+
+Accepted by the agent on the same grounds as the on-board line of 7 December 2026: help text only. No migration, no request, no data about a person.
+
+- **On an exceptional-transport authorisation's form** on **Vehicles**, a fold-out lists the hours, weekends, public holidays and weather in which such a vehicle may not drive, and says to read the authorisation first, because it can say otherwise.
+- **Two texts.** The royal decree of 2 June 2010, art. 30 (`exceptional-vehicles-royal-decree-2010`, text to 13 August 2024) for Flanders and Brussels, and the Walloon decree of 21 March 2024, art. 35 (`walloon-exceptional-vehicles-decree-2024-03-21`). They differ on the start of the weekend (Saturday 12:00 and 22:00), on public holidays (only the first names them) and on bad weather. The rush-hour ban is on working days in the Walloon text; the first text does not limit it.
+- **Shortened.** The page says that some mobile cranes are exempt at weekends without their limits, and leaves out agricultural vehicles.
+- **Nothing is checked or blocked.** Flie does not know which trip is an exceptional transport.
+
+An AI read the texts; no lawyer checked them. Evidence: [EV-d035877b-98f2-4afc-ad0c-c506d5631a7a](../evidence/ev-d035877b-98f2-4afc-ad0c-c506d5631a7a.md).

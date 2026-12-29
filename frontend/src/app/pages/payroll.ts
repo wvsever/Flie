@@ -35,6 +35,7 @@ import {
   type PayrollWeek,
   type RestDayKept,
 } from '../shared/payroll';
+import { correctionDay, quarterToCorrect } from '../shared/meal-days';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { PayRecordLinks } from './pay-record-links';
 import { PayrollChanges } from './payroll-changes';
@@ -64,9 +65,15 @@ import { PayrollMappingEditor } from './payroll-mapping';
           · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a> ·
           <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a> ·
           <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a> ·
+          <a routerLink="meal-days">{{ i18n.t('mealDays.title') }}</a> ·
           <a routerLink="team-work">{{ i18n.t('teamWork.title') }}</a>
           <flie-pay-record-links />
         </p>
+        @if (mealCorrection; as date) {
+          <p class="small" data-meal-correction>
+            {{ i18n.t('mealDays.reminder', { date: i18n.formatLocalDate(date) }) }}
+          </p>
+        }
       </header>
 
       <nav class="week-nav" [attr.aria-label]="i18n.t('timesheets.week')">
@@ -467,6 +474,10 @@ export class Payroll implements OnInit {
 
   /** A link may name the week (?week=YYYY-MM-DD); any day is moved to its Monday. */
   private readonly linkedWeek = inject(ActivatedRoute).snapshot.queryParamMap.get('week');
+  /** The day by which last quarter's meal vouchers must be right, during that month (BC35). */
+  private readonly mealQuarter = quarterToCorrect(localToday(this.company.timeZone()));
+  protected readonly mealCorrection =
+    this.mealQuarter === null ? null : correctionDay(this.mealQuarter);
   protected readonly week = signal(
     mondayOf(
       this.linkedWeek !== null && /^\d{4}-\d{2}-\d{2}$/.test(this.linkedWeek)
