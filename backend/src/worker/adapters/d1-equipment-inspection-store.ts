@@ -4,6 +4,7 @@ import {
   type EquipmentInspection,
   type EquipmentKind,
   type InspectionResult,
+  type ToolPlacing,
 } from '../../domain/equipment-inspections';
 
 interface Row {
@@ -60,6 +61,16 @@ export class D1EquipmentInspectionStore implements EquipmentInspectionStore {
       .bind(id)
       .first<Row>();
     return row === null ? null : toInspection(row);
+  }
+
+  async toolPlacings(): Promise<ToolPlacing[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT name, identifier, worksite_id AS worksiteId, placed_on AS placedOn, gone_on AS goneOn
+         FROM tools`,
+      )
+      .all<ToolPlacing>();
+    return rows.results;
   }
 
   private audit(action: string, id: string, actorId: string, at: string): D1PreparedStatement {

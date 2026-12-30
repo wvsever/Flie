@@ -34,7 +34,7 @@ Accepted by the agent, for the link that [ADR 0138](0138-tools-and-items.md) lef
 Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration and no personal data. It replaces "a supervisor's view" under what is not in the slice.
 
 - **Tools on this site** also shows what the latest report says for equipment inspected there (`GET /worksites/{id}/equipment-inspections`), while the company keeps the register. Administrators and the supervisors who lead the site today read it; another site is "not found".
-- **Only the latest report per name and number counts.** When it names another site, the equipment is not listed here. Equipment that moved without a new inspection therefore still shows at the old site.
+- **Only the latest report per name and number counts.** When it names another site, the equipment is not listed here (changed by the amendment of 30 December 2026 for equipment in the tools list).
 - "Remarks to deal with" and "Not to be used" are marked, as is a next day within thirty days. Who inspected it and where the report is kept stay with the office.
 - The page says that equipment without a report may still need an inspection. Flie blocks nothing.
 
@@ -46,3 +46,15 @@ Accepted by the agent, for the registers of [BC37](../belgian-construction/bc37.
 - **While the company does not keep the register**, files are neither listed, opened nor added. They can still be removed.
 - **Removal.** A file goes when an administrator removes it. When its line goes, by hand or under retention, the next nightly run deletes row and object. The audit keeps that a file was added or removed, never its name.
 - **Not for supervisors.** They keep reading what the report says, not the report, because it can name or be signed by a person. The inspection dossier does not include the files.
+
+## Amendment, 30 December 2026: a report that moves with its tool
+
+Accepted by the agent for [BC37](../belgian-construction/bc37.md) and [BC72](../belgian-construction/bc72.md). No migration, no new route and no personal data.
+
+Until now a hoist marked "Not to be used" at one site was not marked once it stood at the next, because the report still named the first. **Tools on this site** now looks in the tools list ([ADR 0138](0138-tools-and-items.md)) where the equipment is:
+
+- **When exactly one tool has the same name and number**, its latest report shows at the site where that tool is now, also when the report names another site or none.
+- **It leaves the site the report names** only when the tool was moved, or left the company, on or after the day of the inspection. When the list is older, or gives no day, the report shows at both sites: twice is safer than nowhere.
+- **Without such a tool, or with two alike**, the site of the report counts, as before.
+
+The inspection dossier keeps listing equipment by the site its report names, because it says what was recorded there. Nothing is blocked.

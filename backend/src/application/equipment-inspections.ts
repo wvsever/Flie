@@ -6,9 +6,11 @@
  */
 import {
   EQUIPMENT_INSPECTIONS_MAX,
+  inspectionsAt,
   readEquipmentInspection,
   sameInspectionFields,
   type EquipmentInspection,
+  type ToolPlacing,
 } from '../domain/equipment-inspections';
 import { hasPermission } from '../domain/roles';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
@@ -20,6 +22,8 @@ export interface EquipmentInspectionStore {
   /** Latest inspection first. */
   list(): Promise<EquipmentInspection[]>;
   get(id: string): Promise<EquipmentInspection | null>;
+  /** Every tool of the company, to know where inspected equipment is now. */
+  toolPlacings(): Promise<ToolPlacing[]>;
   add(value: EquipmentInspection, actorId: string): Promise<'added' | 'duplicate'>;
   /** False when there was nothing to remove. */
   remove(id: string, actorId: string, at: string): Promise<boolean>;
@@ -109,7 +113,7 @@ export type SiteInspection = Pick<
 
 /**
  * For administrators and the supervisors who lead the site today; another site is "not found". Per
- * piece of equipment only its latest inspection counts, and only when that one names this site.
+ * piece of equipment only its latest inspection counts, where the tools list says it is now.
  */
 export async function listSiteInspections(
   deps: EquipmentInspectionDeps,
@@ -129,16 +133,11 @@ export async function listSiteInspections(
   }
   if (!(await currentChoices(deps.choices)).equipmentRegister)
     return ok({ enabled: false, inspections: [] });
-  const latest = new Map<string, EquipmentInspection>();
-  for (const one of await deps.equipment.list()) {
-    const key = JSON.stringify([one.equipment, one.identifier]).toLowerCase();
-    if (!latest.has(key)) latest.set(key, one);
-  }
+  const [all, tools] = await Promise.all([deps.equipment.list(), deps.equipment.toolPlacings()]);
   return ok({
     enabled: true,
-    inspections: [...latest.values()]
-      .filter((one) => one.worksiteId === worksiteId)
-      .map(({ id, kind, equipment, identifier, inspectedOn, result, nextOn }) => ({
+    inspections: inspectionsAt(worksiteId, all, tools).map(
+      ({ id, kind, equipment, identifier, inspectedOn, result, nextOn }) => ({
         id,
         kind,
         equipment,
@@ -146,6 +145,7 @@ export async function listSiteInspections(
         inspectedOn,
         result,
         nextOn,
-      })),
+      }),
+    ),
   });
 }
