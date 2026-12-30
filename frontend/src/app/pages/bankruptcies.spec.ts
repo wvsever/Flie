@@ -28,6 +28,19 @@ const INVOICE = {
   projectLabel: 'Shop (demo)',
   grossCents: 1,
 };
+const HELD = {
+  id: 'h1',
+  side: 'ours',
+  form: 'money',
+  party: 'Shop example (synthetic)',
+  projectLabel: 'Shop (demo)',
+  amountCents: 100_000,
+  reference: null,
+  heldOn: null,
+  invoiceId: null,
+  invoiceNumber: null,
+  releases: [{ amountCents: 40_000, releasedOn: '2025-08-01' }],
+};
 const REMARK = {
   id: 'r1',
   state: 'waiting',
@@ -37,7 +50,11 @@ const REMARK = {
   projectLabel: 'Shop (demo)',
 };
 
-async function render(seller: string | null, remarks: object | null = null) {
+async function render(
+  seller: string | null,
+  remarks: object | null = null,
+  amounts: object[] = [],
+) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
@@ -48,11 +65,13 @@ async function render(seller: string | null, remarks: object | null = null) {
             Promise.resolve(
               path === '/bankruptcy-files'
                 ? { enabled: true, years: 7, files: [FILE] }
-                : path === '/after-sales' && remarks !== null
-                  ? remarks
-                  : path === '/customer-payments'
-                    ? { enabled: false, invoices: [] }
-                    : { invoices: [INVOICE], settings: { sellerVatNumber: seller } },
+                : path === '/held-amounts'
+                  ? { amounts }
+                  : path === '/after-sales' && remarks !== null
+                    ? remarks
+                    : path === '/customer-payments'
+                      ? { enabled: false, invoices: [] }
+                      : { invoices: [INVOICE], settings: { sellerVatNumber: seller } },
             ),
         },
       },
@@ -85,6 +104,38 @@ describe('Bankruptcies', () => {
   it('leaves room for the own number when it is not recorded', async () => {
     const paper = (await render(null)).root.querySelector('[data-file] article');
     expect(paper?.textContent).toContain('Company number of the creditor: [to complete]');
+  });
+
+  it('adds the money a customer holds back, once and not twice with its invoice (BC68)', async () => {
+    const { root, fixture } = await render(null, null, [
+      HELD,
+      { ...HELD, id: 'h2', invoiceId: 'i1', invoiceNumber: 'SYNTH-1' },
+      { ...HELD, id: 'h3', form: 'bank-guarantee' },
+      { ...HELD, id: 'h4', side: 'theirs' },
+      { ...HELD, id: 'h5', party: 'Another (synthetic)' },
+      { ...HELD, id: 'h6', releases: [{ amountCents: 100_000, releasedOn: '2025-08-01' }] },
+      { ...HELD, id: 'h7', invoiceId: 'i0', invoiceNumber: 'SYNTH-0', heldOn: '2025-07-01' },
+    ]);
+    expect(root.querySelector('[data-held]')?.textContent).toContain('€1,200.00');
+    const press = (text: string): boolean => {
+      const found = [...root.querySelectorAll('button')].find((one) =>
+        one.textContent.includes(text),
+      );
+      found?.click();
+      fixture.detectChanges();
+      return found !== undefined;
+    };
+    press('Change');
+    expect(press('Add money this party holds back from you (2)')).toBe(true);
+    const values = (id: string): string[] =>
+      [...root.querySelectorAll<HTMLInputElement>(`[id^="${id}"]`)].map(({ value }) => value);
+    expect(values('line-text-')).toEqual([
+      'Scaffold',
+      'Shop (demo): money held back',
+      'Shop (demo): money held back, Invoice SYNTH-0, 1 Jul 2025',
+    ]);
+    expect(values('line-amount-').slice(1)).toEqual(['600.00', '600.00']);
+    expect(press('Add money this party holds back')).toBe(false);
   });
 
   it('names open complaints, and adds a subcontractor’s to the claim (BC64, ADR 0172)', async () => {

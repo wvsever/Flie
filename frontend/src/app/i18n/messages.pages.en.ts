@@ -10574,6 +10574,12 @@ export const pagesEn = {
   'bankruptcy.invoicesFull':
     'With the full amount: Flie does not follow customers’ payments here. Take off what was already paid.',
   'bankruptcy.invoiceLine': 'Invoice {number}',
+  'bankruptcy.addHeld': 'Add money this party holds back from you ({count})',
+  'bankruptcy.addHeldHint':
+    'Also what is not due yet: the judgment makes it fall due against the bankrupt party (art. XX.116). Money held back from an invoice that is still open is not listed, because that invoice already includes it.',
+  'bankruptcy.heldLine': 'money held back',
+  'bankruptcy.heldOpen':
+    'This party still holds back {amount} of yours that is not in the claim. Change the file to add it.',
   'bankruptcy.addRemarks': 'Add open complaints about this subcontractor’s work ({count})',
   'bankruptcy.addRemarksHint':
     'They are added without an amount: fill in what the repair costs you, or leave it out.',

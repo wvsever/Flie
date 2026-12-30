@@ -57,3 +57,19 @@ How the text is read (Economic Law Code, art. XX.110, §§ 1 and 2, `economic-la
 Not built: the warning on the list of supplier invoices to pay and on the bank-file pages.
 
 Evidence: [EV-82bac8ed-f1e6-45ea-8051-bb89e1c428c6](../evidence/ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6.md).
+
+## Amendment: money held back (30 December 2026)
+
+Accepted by the agent. Money a customer or main contractor holds back ([ADR 0131](0131-held-amounts.md)) is owed to the company too, but the file offered only open invoices and complaints, so it was easily left out of the claim.
+
+- **Offered as lines** of the kind *other*, with what is still held, for a party of the same name. The list also says when an open file does not claim it yet.
+- **Not counted twice.** What was held from an invoice that is still open is left out, because that invoice contains it. Bank guarantees, insurance and deposits are left out too: they are not money this party keeps.
+- **Not due yet is offered as well.** The page says why.
+- **The warning of the previous amendment** also stands with an opened amount under **Money held back and guarantees**, for money of the company and for money it holds of a subcontractor.
+- Administrators only. No migration, no new route, no new personal data and no company choice of its own.
+
+How the text is read (Economic Law Code, art. XX.116, first paragraph, `economic-law-code-2013`): the judgment makes debts that are not due yet fall due against the bankrupt party. Whether a condition for the release was met stays a question for a lawyer. This is an AI reading; no lawyer checked it.
+
+Not built: following a line when the amount is released later, and a guarantee that the bankrupt party's bank gave.
+
+Evidence: [EV-9e03eec0-a872-44d4-8e58-5255fa59a5da](../evidence/ev-9e03eec0-a872-44d4-8e58-5255fa59a5da.md).

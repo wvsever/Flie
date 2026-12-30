@@ -264,8 +264,34 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   await columns.getByRole('button', { name: 'The columns are right' }).click();
   await expect(page.locator('[data-payment]')).toContainText('€7.25 · Customer Example');
 
-  await page.goto('/invoices/bankruptcies');
+  // Money this customer holds back (BC68).
   const name = `Shop ${String(Date.now())} (demo)`;
+  const held = await page.evaluate(
+    async (fields) =>
+      (
+        await fetch('/api/v1/held-amounts', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: crypto.randomUUID(), ...fields }),
+        })
+      ).status,
+    {
+      projectId: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01',
+      side: 'ours',
+      party: name,
+      form: 'money',
+      amountCents: 25_000,
+      rule: 'contract',
+      condition: null,
+      reference: null,
+      heldOn: null,
+      endsOn: null,
+      invoiceId: null,
+      supplierInvoiceId: null,
+    },
+  );
+  expect(held).toBeLessThan(300);
+  await page.goto('/invoices/bankruptcies');
   await page.getByLabel('Name', { exact: true }).fill(name);
   await page.getByLabel('Day of the judgment').fill(day(-12));
   await page.getByLabel('Claim to enter by').fill(day(18));
@@ -273,11 +299,16 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   const line = page.getByRole('group', { name: 'Line 1' });
   await line.getByLabel('Description').fill('Floor laid (demo)');
   await line.getByLabel('Amount in euro').fill('1840');
+  await page.getByRole('button', { name: 'Add money this party holds back from you (1)' }).click();
+  await expect(
+    page.getByRole('group', { name: 'Line 2' }).getByLabel('Amount in euro'),
+  ).toHaveValue('250.00');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   const file = page.locator('[data-file]').filter({ hasText: name });
   await expect(file).toContainText('Enter the claim by');
   await file.getByRole('button', { name: /^List for the claim/ }).click();
   await expect(file.getByRole('article')).toContainText('Floor laid (demo), €1,840.00');
+  await expect(file.getByRole('article')).toContainText('money held back, €250.00');
   await expectNoAxeViolations(page);
 
   // The warning before an invoice of this company is paid (ADR 0136 amendment).
@@ -287,6 +318,12 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   await expect(page.locator('[data-bankruptcy-warning]')).toContainText(
     'Ask the trustee which account to pay to',
   );
+  await expectNoAxeViolations(page);
+
+  // And before the customer is asked for the money it holds back.
+  await page.goto('/held-amounts');
+  await page.getByRole('button', { name }).click();
+  await expect(page.locator('[data-bankruptcy-warning]')).toContainText('Write to the trustee');
   await expectNoAxeViolations(page);
 
   // The Overview gives the day, not the name.
