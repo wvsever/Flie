@@ -322,10 +322,7 @@ export default class OwnPremises extends RegisterPage<Premise> {
           ? 'premises.unknownDiesel'
           : `premises.level.${level}`,
       ),
-      limit:
-        steps[0] === undefined
-          ? this.i18n.t('premises.article', { article })
-          : this.i18n.t('premises.limit', { limit: this.amount(name, steps[0].from), article }),
+      limit: this.i18n.t('premises.limit', { limit: this.amount(name, steps[0].from), article }),
     };
   }
   private amount(name: Count, value: number | null): string {

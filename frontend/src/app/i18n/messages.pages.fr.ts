@@ -14631,8 +14631,8 @@ export const pagesFr: PageMessages = {
   'premises.unknown': 'inconnu',
   'premises.count.vehicleCount': 'Camionnettes, camions et remorques',
   'premises.countHint.vehicleCount':
-    'Garés ici, dedans ou dehors. Ne comptez ni voitures, ni cyclomoteurs, ni motos.',
-  'premises.count.dieselKg': 'Diesel (kg)',
+    'Garés ici, dedans ou dehors. Comptez aussi les pelles, chargeuses et chariots élévateurs. Ne comptez ni voitures, ni cyclomoteurs, ni motos.',
+  'premises.count.dieselKg': 'Diesel, gasoil et mazout de chauffage (kg)',
   'premises.countHint.dieselKg':
     'Ce que les citernes et fûts peuvent contenir ensemble, pas ce qu’ils contiennent aujourd’hui. Un litre pèse environ 0,84 kg.',
   'premises.unit.dieselKg': 'kg',
@@ -14646,14 +14646,15 @@ export const pagesFr: PageMessages = {
   'premises.unit.gasLitres': 'l',
   'premises.count.smallPacks': 'Produits dangereux en petits emballages (kg ou litres)',
   'premises.countHint.smallPacks':
-    'Emballages de 30 litres ou 30 kg au plus avec un symbole de danger, comme peinture, colle et mousse.',
+    'Emballages de 30 litres ou 30 kg au plus avec un symbole de danger, comme peinture et colle. Ne comptez pas les aérosols : ils ont leur propre ligne, 17.1.1, à partir de 300 litres.',
   'premises.unit.smallPacks': 'kg ou l',
   'premises.count.compressorWatts': 'Compresseurs et refroidissement ensemble (kW)',
   'premises.countHint.compressorWatts':
-    'Compresseurs, refroidissement, pompes à chaleur et climatisation. La puissance figure sur la plaque. Ne comptez pas ce qui est temporairement sur un chantier.',
+    'Compresseurs fixes, refroidissement, pompes à chaleur et climatisation. La puissance figure sur la plaque. Ne comptez pas ce qui est temporairement sur un chantier.',
   'premises.unit.compressorWatts': 'kW',
   'premises.count.woodWatts': 'Machines à bois ensemble (kW)',
-  'premises.countHint.woodWatts': 'La puissance figure sur la plaque de chaque machine.',
+  'premises.countHint.woodWatts':
+    'Machines fixes seulement. La puissance figure sur la plaque de chaque machine. Le travail du bois lié aux travaux de construction ou de démolition eux-mêmes ne relève pas de cette ligne : demandez si c’est votre cas.',
   'premises.unit.woodWatts': 'kW',
   'premises.level.below': 'Sous la première limite.',
   'premises.level.class3': 'À la limite de la classe 3 ou au-dessus.',
@@ -14664,10 +14665,9 @@ export const pagesFr: PageMessages = {
   'premises.level.other-list':
     'Sans le symbole de la flamme, une autre ligne de la liste compte, 6.4, qui commence à 200 litres.',
   'premises.level.unknown': 'Inconnu. Indiquez la quantité.',
-  'premises.level.not-compared':
-    'Flie ne compare pas encore ceci, car le texte de la liste n’est pas enregistré. Demandez à la commune.',
+  'premises.level.class2-area':
+    'Classe 2, ou encore classe 3 si tout le site se trouve en zone industrielle (jusqu’à 200 kW).',
   'premises.limit': 'La classe 3 commence à {limit} (VLAREM II, annexe 1, {article})',
-  'premises.article': 'VLAREM II, annexe 1, {article}',
   'premises.ask': 'À demander',
   'premises.askWho':
     'Demandez à la commune ou à votre conseiller en environnement ce que cela signifie pour vous. Une déclaration se fait avant de commencer.',
@@ -14691,10 +14691,12 @@ export const pagesFr: PageMessages = {
   'premises.day.lastOn': 'Fait la dernière fois le (facultatif)',
   'premises.day.nextOn': 'Prochaine date (facultatif)',
   'premises.day.nextHint': 'Reprenez-la de l’attestation ou du permis.',
+  'premises.day.nextFlanders':
+    'Reprenez-la de l’attestation ou du permis. Si le permis demande un séparateur d’hydrocarbures et qu’il n’a pas d’alarme, contrôlez-le vous-même au moins tous les trois mois et tenez un registre.',
   'premises.day.nextWallonia':
     'Reprenez-la de l’attestation ou du permis. Pour une déclaration laissée vide, Flie indique dix ans plus tard.',
   'premises.day.nextFire':
-    'Pour des extincteurs, si vous laissez vide, Flie indique un an plus tard. Le fabricant ou l’installateur peut demander plus.',
+    'Pour les extincteurs et autres équipements contre l’incendie, si vous laissez vide, Flie indique un an plus tard. Le fabricant ou l’installateur peut demander plus.',
   'premises.day.note': 'Note (facultatif)',
   'premises.noNames': 'N’indiquez aucun nom de personne.',
   'premises.day.last': 'Fait le {date}',
@@ -14705,8 +14707,8 @@ export const pagesFr: PageMessages = {
   'premises.kind.declaration': 'Déclaration ou permis qui expire',
   'premises.kind.soil': 'Étude du sol',
   'premises.kind.other': 'Autre chose',
-  'premises.kind.extinguishers': 'Extincteurs',
-  'premises.kind.heating': 'Chauffage',
+  'premises.kind.extinguishers': 'Extincteurs et autres équipements contre l’incendie',
+  'premises.kind.heating': 'Chauffage, gaz et climatisation',
   'premises.kind.electricity': 'Installation électrique',
   'premises.kind.exercise': 'Exercice d’évacuation',
   'fireFile.title': 'Dossier incendie',
@@ -14715,7 +14717,7 @@ export const pagesFr: PageMessages = {
   'fireFile.noPlace': 'Ce lieu n’existe plus.',
   'fireFile.checks': 'Contrôles',
   'fireFile.checksHint':
-    'Les extincteurs sont contrôlés au moins une fois par an. Pour le chauffage et l’électricité, reprenez la prochaine date du rapport.',
+    'Les extincteurs et autres équipements contre l’incendie, comme dévidoirs, détecteurs et alarmes, sont contrôlés au moins une fois par an. Pour le chauffage, le gaz, la climatisation et l’électricité, reprenez la prochaine date du rapport.',
   'fireFile.drills': 'Exercices d’évacuation',
   'fireFile.noDrill': 'Dernier exercice : inconnu.',
   'fireFile.nextDrill': 'Prochain exercice pour le {date}.',
@@ -14748,7 +14750,7 @@ export const pagesFr: PageMessages = {
   'fireFile.part.check-days': 'Dates et constatations des contrôles',
   'fireFile.part.derogations': 'Dérogations reçues',
   'fireFile.part.advice': 'Avis reçus',
-  'fireFile.part.information': 'Informations données aux travailleurs',
+  'fireFile.part.information': 'Informations données aux services de secours à leur demande',
   'fireFile.unknown': 'Emplacement : inconnu',
   'fireFile.updated': 'Mis à jour le {date}',
   'fireFile.noUpdate': 'Dernière mise à jour : inconnue',
@@ -14787,10 +14789,11 @@ export const pagesFr: PageMessages = {
   'payDays.kind.balance': 'Déclaration et solde de sécurité sociale',
   'payDays.when.balance': 'Pour le dernier jour du mois qui suit chaque trimestre',
   'payDays.kind.stamps': 'Timbres pour le fonds sectoriel',
-  'payDays.when.stamps': 'Pour le dernier jour du mois qui suit chaque trimestre',
-  'payDays.kind.vat-month': 'Déclaration mensuelle de TVA',
+  'payDays.when.stamps':
+    'Pour le dernier jour du mois qui suit chaque trimestre. L’argent doit être sur le compte du fonds ce jour-là : payez quelques jours plus tôt.',
+  'payDays.kind.vat-month': 'Déclaration mensuelle et paiement de la TVA',
   'payDays.when.vat-month': 'Pour le 20 de chaque mois',
-  'payDays.kind.vat-quarter': 'Déclaration trimestrielle de TVA',
+  'payDays.kind.vat-quarter': 'Déclaration trimestrielle et paiement de la TVA',
   'payDays.when.vat-quarter': 'Pour le 25 du mois qui suit chaque trimestre',
   'payDays.kind.plan': 'Tranche d’un plan de paiement',
   'payDays.kind.other': 'Autre paiement',
@@ -14818,7 +14821,7 @@ export const pagesFr: PageMessages = {
   'payDays.ticked': 'Coché',
   'withheld.title': 'Montants retenus par des clients',
   'withheld.hint':
-    'Si des clients ont retenu une partie d’une facture et l’ont versée à l’ONSS ou au fisc, cette feuille en fait la liste et dit à qui vous adresser.',
+    'Si des clients ont retenu une partie d’une facture pour des dettes sociales ou fiscales, cette feuille en fait la liste et dit à qui vous adresser.',
   'withheld.show': 'Faire la feuille',
   'withheld.off':
     'Flie a besoin pour cela des paiements de vos clients, et ceux-ci sont désactivés.',
@@ -14828,7 +14831,9 @@ export const pagesFr: PageMessages = {
   'withheld.askCustomer':
     'Chaque client : demandez une preuve du paiement, avec la date, le montant et le numéro de facture.',
   'withheld.askRsz':
-    'L’ONSS, pour la partie qui lui a été versée : demandez comment elle a servi à votre dette, et demandez le reste. L’ONSS écrit qu’il rembourse sur demande, dans les trois mois après le trimestre de votre demande.',
+    'L’ONSS, pour la partie pour dettes sociales : demandez comment elle a servi à votre dette, et demandez le reste. Il le rembourse sur demande dans les trois mois après le trimestre de votre demande, dès qu’il a toutes vos déclarations et qu’aucune enquête n’est en cours (arrêté royal du 27 décembre 2007, art. 25).',
+  'withheld.askOthers':
+    'Si 15% seulement ont été retenus pour dettes sociales, adressez-vous à l’INASTI ; si 50%, à l’ONSS et à l’INASTI. Pour une dette de timbres, adressez-vous au fonds.',
   'withheld.askTax':
     'Le SPF Finances, pour la partie qui lui a été versée : demandez la même chose.',
   'headcount.title': 'Combien nous sommes',
@@ -14842,7 +14847,7 @@ export const pagesFr: PageMessages = {
   'headcount.state.near': '{limit} personnes : proche.',
   'headcount.state.reached': '{limit} personnes : atteint ou dépassé, selon cette estimation.',
   'headcount.counting':
-    'C’est une estimation à partir des périodes de service dans Flie. Qui travaille moins de trois quarts d’un temps plein compte pour moitié, mais seulement si ses heures sont dans Flie. Les intérimaires n’y sont pas. Chaque loi compte à sa façon : vérifiez avec votre secrétariat social.',
+    'C’est une estimation à partir des périodes de service dans Flie sur les 365 derniers jours ; le Code du bien-être au travail regarde les quatre trimestres précédents. Qui travaille moins de trois quarts d’un temps plein compte pour moitié, mais seulement si ses heures sont dans Flie. Flie prend 40 heures par semaine comme temps plein. Les intérimaires n’y sont pas. Chaque loi compte à sa façon : vérifiez avec votre secrétariat social.',
   'headcount.lines': 'Ce qui peut changer',
   'headcount.none': 'Rien à vérifier pour l’instant.',
   'headcount.incomplete':

@@ -59,6 +59,7 @@ export class WithheldSheet {
       ...(this.found()?.truncated === true ? [this.i18n.t('withheld.truncated')] : []),
       this.i18n.t('withheld.askCustomer'),
       this.i18n.t('withheld.askRsz'),
+      this.i18n.t('withheld.askOthers'),
       this.i18n.t('withheld.askTax'),
     ];
   });

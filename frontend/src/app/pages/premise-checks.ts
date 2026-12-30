@@ -135,7 +135,9 @@ export class PremiseChecks {
         ? 'premises.day.nextFire'
         : this.premise().region === 'wallonia'
           ? 'premises.day.nextWallonia'
-          : 'premises.day.nextHint',
+          : this.premise().region === 'flanders'
+            ? 'premises.day.nextFlanders'
+            : 'premises.day.nextHint',
       type: 'date',
     },
     {

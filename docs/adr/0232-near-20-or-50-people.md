@@ -1,6 +1,6 @@
 # ADR 0232 — Nearing 20 or 50 people
 
-Status: accepted by the agent on 30 December 2026, within [BC115](../belgian-construction/bc115.md), which the project owner accepted (relayed to the agent on 30 December 2026). Built locally with synthetic data; nothing is deployed. The list rests on an AI reading of the saved texts; no lawyer checked it.
+Status: accepted by the agent on 30 December 2026, within [BC115](../belgian-construction/bc115.md), which the project owner accepted (relayed to the agent on 30 December 2026). Built locally with synthetic data; nothing is deployed. The list rests on an AI reading of the saved texts; a second AI reading on 30 December 2026 corrected it; no lawyer checked it.
 
 ## Context
 
@@ -21,7 +21,7 @@ No new personal data. The server gives counts to administrators and never who is
 
 ## Consequences
 
-- Somebody whose part-time hours Flie does not hold counts in full. Agency workers are not counted.
+- Somebody whose part-time hours Flie does not hold counts in full. Flie takes 40 hours a week as full time, so somebody with 29 of 38 hours counts for half although it is more than three quarters; the page says so. Agency workers are not counted.
 - The nightly run gets the count in the statement that reads the others, so it makes no extra call.
 
 Not built: social elections, the training plan and the union delegation, whose texts are not saved or were not checked.

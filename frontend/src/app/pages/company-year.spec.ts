@@ -138,7 +138,11 @@ describe('the Flemish limits (BC100)', () => {
     expect(level({ smallPacks: 5_001 }, 'smallPacks')).toBe('other');
     expect(level({ compressorWatts: 4_999 }, 'compressorWatts')).toBe('below');
     expect(level({ compressorWatts: 5_000 }, 'compressorWatts')).toBe('class3');
-    expect(level({ woodWatts: 90_000 }, 'woodWatts')).toBe('not-compared');
+    expect(
+      [4_999, 5_000, 100_000, 100_001, 200_000, 200_001].map((woodWatts) =>
+        level({ woodWatts }, 'woodWatts'),
+      ),
+    ).toEqual(['below', 'class3', 'class3', 'class2-area', 'class2-area', 'class2']);
     expect(level({}, 'vehicleCount')).toBe('unknown');
   });
 
@@ -404,7 +408,14 @@ describe('PayDays (BC105)', () => {
     await page.press('Make the sheet');
     await page.answer();
     const sheet = page.text('.office-paper');
-    for (const part of ['2026-14', 'Example Builder (demo)', '€350.00', 'The RSZ', 'FPS Finance'])
+    for (const part of [
+      '2026-14',
+      'Example Builder (demo)',
+      '€350.00',
+      'The RSZ',
+      'RSVZ',
+      'FPS Finance',
+    ])
       expect(sheet).toContain(part);
   });
 });

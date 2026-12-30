@@ -14476,8 +14476,8 @@ export const pagesNl: PageMessages = {
   'premises.unknown': 'niet gekend',
   'premises.count.vehicleCount': 'Bestelwagens, vrachtwagens en aanhangwagens',
   'premises.countHint.vehicleCount':
-    'Die hier staan, binnen of buiten. Tel geen personenwagens, bromfietsen en motorfietsen.',
-  'premises.count.dieselKg': 'Diesel (kg)',
+    'Die hier staan, binnen of buiten. Tel ook graafmachines, laders en heftrucks mee. Tel geen personenwagens, bromfietsen en motorfietsen.',
+  'premises.count.dieselKg': 'Diesel, gasolie en stookolie (kg)',
   'premises.countHint.dieselKg':
     'Wat de tanks en vaten samen kunnen bevatten, niet wat er vandaag in zit. Een liter weegt ongeveer 0,84 kg.',
   'premises.unit.dieselKg': 'kg',
@@ -14491,14 +14491,15 @@ export const pagesNl: PageMessages = {
   'premises.unit.gasLitres': 'l',
   'premises.count.smallPacks': 'Gevaarlijke producten in kleine verpakkingen (kg of liter)',
   'premises.countHint.smallPacks':
-    'Verpakkingen van hoogstens 30 liter of 30 kg met een gevarensymbool, zoals verf, lijm en schuim.',
+    'Verpakkingen van hoogstens 30 liter of 30 kg met een gevarensymbool, zoals verf en lijm. Laat spuitbussen weg: die hebben een eigen regel, 17.1.1, vanaf 300 liter.',
   'premises.unit.smallPacks': 'kg of l',
   'premises.count.compressorWatts': 'Compressoren en koeling samen (kW)',
   'premises.countHint.compressorWatts':
-    'Compressoren, koeling, warmtepompen en airco. Het vermogen staat op het plaatje. Laat weg wat tijdelijk op een werf staat.',
+    'Vast opgestelde compressoren, koeling, warmtepompen en airco. Het vermogen staat op het plaatje. Laat weg wat tijdelijk op een werf staat.',
   'premises.unit.compressorWatts': 'kW',
   'premises.count.woodWatts': 'Houtbewerkingsmachines samen (kW)',
-  'premises.countHint.woodWatts': 'Het vermogen staat op het plaatje van elke machine.',
+  'premises.countHint.woodWatts':
+    'Alleen vast opgestelde machines. Het vermogen staat op het plaatje van elke machine. Houtbewerking gekoppeld aan de bouw- of sloopwerken zelf valt niet onder deze regel: vraag of dat voor jullie geldt.',
   'premises.unit.woodWatts': 'kW',
   'premises.level.below': 'Onder de eerste grens.',
   'premises.level.class3': 'Op of boven de grens van klasse 3.',
@@ -14508,10 +14509,9 @@ export const pagesNl: PageMessages = {
   'premises.level.other-list':
     'Zonder vlamsymbool telt een andere regel van de lijst, 6.4, die begint bij 200 liter.',
   'premises.level.unknown': 'Niet gekend. Vul het in.',
-  'premises.level.not-compared':
-    'Flie vergelijkt dit nog niet, omdat de tekst van de lijst niet bewaard is. Vraag het aan de gemeente.',
+  'premises.level.class2-area':
+    'Klasse 2, of nog klasse 3 als de hele plaats in industriegebied ligt (daar tot 200 kW).',
   'premises.limit': 'Klasse 3 begint bij {limit} (VLAREM II, bijlage 1, {article})',
-  'premises.article': 'VLAREM II, bijlage 1, {article}',
   'premises.ask': 'Vraag na',
   'premises.askWho':
     'Vraag aan de gemeente of je milieuadviseur wat dit voor jou betekent. Een melding komt voor je begint.',
@@ -14535,10 +14535,12 @@ export const pagesNl: PageMessages = {
   'premises.day.lastOn': 'Laatst gedaan op (optioneel)',
   'premises.day.nextOn': 'Volgende dag (optioneel)',
   'premises.day.nextHint': 'Neem ze over van het attest of de vergunning.',
+  'premises.day.nextFlanders':
+    'Neem ze over van het attest of de vergunning. Vraagt de vergunning een olieafscheider en heeft die geen alarm, kijk hem dan zelf minstens om de drie maanden na en hou een logboek bij.',
   'premises.day.nextWallonia':
     'Neem ze over van het attest of de vergunning. Laat je ze leeg bij een aangifte, dan vult Flie tien jaar later in.',
   'premises.day.nextFire':
-    'Laat je ze leeg bij blustoestellen, dan vult Flie een jaar later in. De fabrikant of installateur kan vaker vragen.',
+    'Laat je ze leeg bij blustoestellen en andere brandbeveiliging, dan vult Flie een jaar later in. De fabrikant of installateur kan vaker vragen.',
   'premises.day.note': 'Notitie (optioneel)',
   'premises.noNames': 'Typ geen namen van mensen.',
   'premises.day.last': 'Gedaan op {date}',
@@ -14549,8 +14551,8 @@ export const pagesNl: PageMessages = {
   'premises.kind.declaration': 'Aangifte of vergunning die afloopt',
   'premises.kind.soil': 'Bodemonderzoek',
   'premises.kind.other': 'Iets anders',
-  'premises.kind.extinguishers': 'Blustoestellen',
-  'premises.kind.heating': 'Verwarming',
+  'premises.kind.extinguishers': 'Blustoestellen en andere brandbeveiliging',
+  'premises.kind.heating': 'Verwarming, gas en airco',
   'premises.kind.electricity': 'Elektrische installatie',
   'premises.kind.exercise': 'Evacuatieoefening',
   'fireFile.title': 'Branddossier',
@@ -14559,7 +14561,7 @@ export const pagesNl: PageMessages = {
   'fireFile.noPlace': 'Deze plaats bestaat niet meer.',
   'fireFile.checks': 'Controles',
   'fireFile.checksHint':
-    'Blustoestellen worden minstens één keer per jaar gecontroleerd. Neem voor verwarming en elektriciteit de volgende datum over van het verslag.',
+    'Blustoestellen en andere brandbeveiliging, zoals haspels, melders en alarmen, worden minstens één keer per jaar gecontroleerd. Neem voor verwarming, gas, airco en elektriciteit de volgende datum over van het verslag.',
   'fireFile.drills': 'Evacuatieoefeningen',
   'fireFile.noDrill': 'Laatste oefening: niet gekend.',
   'fireFile.nextDrill': 'Volgende oefening tegen {date}.',
@@ -14591,7 +14593,7 @@ export const pagesNl: PageMessages = {
   'fireFile.part.check-days': 'Data en vaststellingen van de controles',
   'fireFile.part.derogations': 'Afwijkingen die je kreeg',
   'fireFile.part.advice': 'Adviezen die je kreeg',
-  'fireFile.part.information': 'Wat aan werknemers werd verteld',
+  'fireFile.part.information': 'Informatie die de hulpdiensten vroegen',
   'fireFile.unknown': 'Waar het is: niet gekend',
   'fireFile.updated': 'Bijgewerkt op {date}',
   'fireFile.noUpdate': 'Laatst bijgewerkt: niet gekend',
@@ -14630,10 +14632,11 @@ export const pagesNl: PageMessages = {
   'payDays.kind.balance': 'Aangifte en saldo sociale zekerheid',
   'payDays.when.balance': 'Tegen de laatste dag van de maand na elk kwartaal',
   'payDays.kind.stamps': 'Zegels voor het sectorfonds',
-  'payDays.when.stamps': 'Tegen de laatste dag van de maand na elk kwartaal',
-  'payDays.kind.vat-month': 'Maandelijkse btw-aangifte',
+  'payDays.when.stamps':
+    'Tegen de laatste dag van de maand na elk kwartaal. Het geld moet die dag op de rekening van het fonds staan, dus betaal enkele dagen vroeger.',
+  'payDays.kind.vat-month': 'Maandelijkse btw-aangifte en betaling',
   'payDays.when.vat-month': 'Tegen de 20e van elke maand',
-  'payDays.kind.vat-quarter': 'Btw-aangifte per kwartaal',
+  'payDays.kind.vat-quarter': 'Btw-aangifte en betaling per kwartaal',
   'payDays.when.vat-quarter': 'Tegen de 25e van de maand na elk kwartaal',
   'payDays.kind.plan': 'Schijf van een afbetalingsplan',
   'payDays.kind.other': 'Andere betaling',
@@ -14661,7 +14664,7 @@ export const pagesNl: PageMessages = {
   'payDays.ticked': 'Aangevinkt',
   'withheld.title': 'Bedragen die klanten inhielden',
   'withheld.hint':
-    'Hielden klanten een deel van een factuur in en betaalden ze dat aan de RSZ of de belastingdienst, dan zet dit blad alles op een rij en zegt het aan wie je iets vraagt.',
+    'Hielden klanten een deel van een factuur in voor sociale of fiscale schulden, dan zet dit blad alles op een rij en zegt het aan wie je iets vraagt.',
   'withheld.show': 'Blad maken',
   'withheld.off': 'Flie heeft hiervoor de betalingen van je klanten nodig, en die staan uit.',
   'withheld.none': 'Bij de betalingen van je klanten is geen ingehouden bedrag genoteerd.',
@@ -14670,7 +14673,9 @@ export const pagesNl: PageMessages = {
   'withheld.askCustomer':
     'Elke klant: vraag een bewijs van de betaling, met de dag, het bedrag en het factuurnummer.',
   'withheld.askRsz':
-    'De RSZ, voor het deel dat daar werd betaald: vraag hoe het voor je schuld werd gebruikt, en vraag terug wat overblijft. De RSZ schrijft dat ze op aanvraag terugbetaalt, binnen drie maanden na het kwartaal van je aanvraag.',
+    'De RSZ, voor het deel voor sociale schulden: vraag hoe het voor je schuld werd gebruikt, en vraag terug wat overblijft. Ze betaalt dat op aanvraag terug binnen drie maanden na het kwartaal van je aanvraag, zodra ze al je aangiften heeft en er geen onderzoek loopt (koninklijk besluit van 27 december 2007, art. 25).',
+  'withheld.askOthers':
+    'Werd voor sociale schulden maar 15% ingehouden, vraag het dan aan het RSVZ; bij 50% aan de RSZ en het RSVZ. Vraag een schuld voor de zegels na bij het fonds.',
   'withheld.askTax': 'De FOD Financiën, voor het deel dat daar werd betaald: vraag hetzelfde.',
   'headcount.title': 'Met hoeveel mensen we zijn',
   'headcount.hint':
@@ -14683,7 +14688,7 @@ export const pagesNl: PageMessages = {
   'headcount.state.near': '{limit} mensen: dichtbij.',
   'headcount.state.reached': '{limit} mensen: bereikt of erboven, volgens deze schatting.',
   'headcount.counting':
-    'Dit is een schatting uit de periodes van tewerkstelling in Flie. Wie minder dan drie vierde werkt, telt voor de helft, maar alleen als de deeltijdse uren in Flie staan. Uitzendkrachten zitten er niet in. Elke wet telt op haar eigen manier: vraag het na bij je sociaal secretariaat.',
+    'Dit is een schatting uit de periodes van tewerkstelling in Flie over de laatste 365 dagen; de Codex over het welzijn op het werk kijkt naar de vier kwartalen ervoor. Wie minder dan drie vierde werkt, telt voor de helft, maar alleen als de deeltijdse uren in Flie staan. Flie neemt 40 uur per week als voltijds. Uitzendkrachten zitten er niet in. Elke wet telt op haar eigen manier: vraag het na bij je sociaal secretariaat.',
   'headcount.lines': 'Wat kan veranderen',
   'headcount.none': 'Nu niets om na te kijken.',
   'headcount.incomplete':

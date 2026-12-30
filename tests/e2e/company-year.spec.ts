@@ -29,7 +29,7 @@ test('an own yard: counts beside the limits, a day that comes back, the fire fil
 
   await yard.getByRole('button', { name: `Fill in the counts of ${YARD}` }).click();
   await yard.getByLabel('Vans, lorries and trailers').fill('2');
-  await yard.getByLabel('Diesel (kg)').fill('100');
+  await yard.getByLabel('Diesel, gas oil and heating oil (kg)').fill('100');
   await yard.getByLabel('Gas bottles (litres of water content)').fill('300');
   await yard.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(yard.locator('[data-count="vehicleCount"]')).toContainText('Below the first limit.');

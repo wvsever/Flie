@@ -56,10 +56,10 @@ interface Step {
   readonly from: number;
   readonly level: Level;
 }
-export type Level = 'below' | 'class3' | 'class2' | 'class1' | 'other';
-/** The article of annex 1 and where each class starts; no steps: not compared. */
+export type Level = 'below' | 'class3' | 'class2-area' | 'class2' | 'class1' | 'other';
+/** The article of annex 1 and where each class starts. */
 export const LIMITS: Readonly<
-  Record<Count, { readonly article: string; readonly steps: readonly Step[] }>
+  Record<Count, { readonly article: string; readonly steps: readonly [Step, ...Step[]] }>
 > = {
   vehicleCount: {
     article: '15.1',
@@ -98,25 +98,30 @@ export const LIMITS: Readonly<
       { from: 200_001, level: 'class2' },
     ],
   },
-  // Its text (19.3) is not saved yet, so Flie keeps the number and compares nothing.
-  woodWatts: { article: '19.3', steps: [] },
+  // Class 3 ends at 200 kW wholly in an industrial area and at 100 kW elsewhere.
+  woodWatts: {
+    article: '19.3',
+    steps: [
+      { from: 5_000, level: 'class3' },
+      { from: 100_001, level: 'class2-area' },
+      { from: 200_001, level: 'class2' },
+    ],
+  },
 };
 
-/** Where a count stands: not known, not on this list, not compared, or its class. */
+/** Where a count stands: not known, not on this list, or its class. */
 export function countLevel(
   premise: Pick<Premise, Count | 'dieselFlame'>,
   count: Count,
-): Level | 'unknown' | 'other-list' | 'not-compared' {
+): Level | 'unknown' | 'other-list' {
   const value = premise[count];
   if (value === null) return 'unknown';
   if (count === 'dieselKg' && value > 0 && premise.dieselFlame !== 'yes')
     return premise.dieselFlame === null ? 'unknown' : 'other-list';
-  const { steps } = LIMITS[count];
-  if (steps.length === 0) return 'not-compared';
-  return steps.filter(({ from }) => value >= from).at(-1)?.level ?? 'below';
+  return LIMITS[count].steps.filter(({ from }) => value >= from).at(-1)?.level ?? 'below';
 }
 export const atLimit = (level: string): boolean =>
-  ['class3', 'class2', 'class1', 'other', 'other-list'].includes(level);
+  ['class3', 'class2-area', 'class2', 'class1', 'other', 'other-list'].includes(level);
 
 export const YARD_KINDS = ['tank', 'separator', 'declaration', 'soil', 'other'] as const;
 export const FIRE_KINDS = ['extinguishers', 'heating', 'electricity'] as const;
@@ -140,7 +145,7 @@ export function yearsLater(day: string, years: number): string {
     .slice(0, 10);
 }
 /**
- * The next day when the office leaves it open: extinguishers each year (Code on well-being at
+ * The next day when the office leaves it open: extinguishers and other fire equipment each year (Code on well-being at
  * work, art. III.3-22), a Walloon declaration each ten years (decree of 11 March 1999, art. 11).
  * Every other day is typed from the certificate or permit.
  */

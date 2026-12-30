@@ -14225,8 +14225,8 @@ export const pagesEn = {
   'premises.unknown': 'not known',
   'premises.count.vehicleCount': 'Vans, lorries and trailers',
   'premises.countHint.vehicleCount':
-    'Kept here, inside or outside. Do not count passenger cars, mopeds and motorcycles.',
-  'premises.count.dieselKg': 'Diesel (kg)',
+    'Kept here, inside or outside. Count excavators, loaders and forklifts too. Do not count passenger cars, mopeds and motorcycles.',
+  'premises.count.dieselKg': 'Diesel, gas oil and heating oil (kg)',
   'premises.countHint.dieselKg':
     'What the tanks and drums can hold together, not what is in them today. One litre weighs about 0.84 kg.',
   'premises.unit.dieselKg': 'kg',
@@ -14240,14 +14240,15 @@ export const pagesEn = {
   'premises.unit.gasLitres': 'l',
   'premises.count.smallPacks': 'Dangerous products in small packs (kg or litres)',
   'premises.countHint.smallPacks':
-    'Packs of at most 30 litres or 30 kg with a danger symbol, such as paint, glue and foam.',
+    'Packs of at most 30 litres or 30 kg with a danger symbol, such as paint and glue. Leave out spray cans: they have their own line, 17.1.1, from 300 litres.',
   'premises.unit.smallPacks': 'kg or l',
   'premises.count.compressorWatts': 'Compressors and cooling together (kW)',
   'premises.countHint.compressorWatts':
     'Fixed compressors, cooling, heat pumps and air conditioning. The power is on the plate. Leave out what stands on a site for a while.',
   'premises.unit.compressorWatts': 'kW',
   'premises.count.woodWatts': 'Woodworking machines together (kW)',
-  'premises.countHint.woodWatts': 'The power is on the plate of each machine.',
+  'premises.countHint.woodWatts':
+    'Fixed machines only. The power is on the plate of each machine. Wood processing linked to the building or demolition work itself is not on this line: ask if yours is.',
   'premises.unit.woodWatts': 'kW',
   'premises.level.below': 'Below the first limit.',
   'premises.level.class3': 'At or above the limit of class 3.',
@@ -14257,10 +14258,9 @@ export const pagesEn = {
   'premises.level.other-list':
     'Without the flame symbol another line of the list counts, 6.4, which starts at 200 litres.',
   'premises.level.unknown': 'Not known. Fill in the number.',
-  'premises.level.not-compared':
-    'Flie does not compare this yet, because the text of the list is not saved. Ask the municipality.',
+  'premises.level.class2-area':
+    'Class 2, or still class 3 if the whole place lies in an industrial area (there up to 200 kW).',
   'premises.limit': 'Class 3 starts at {limit} (VLAREM II, annex 1, {article})',
-  'premises.article': 'VLAREM II, annex 1, {article}',
   'premises.ask': 'Ask',
   'premises.askWho':
     'Ask the municipality or your environment adviser what this means for you. A notification comes before you start.',
@@ -14284,10 +14284,12 @@ export const pagesEn = {
   'premises.day.lastOn': 'Last done on (optional)',
   'premises.day.nextOn': 'Next day (optional)',
   'premises.day.nextHint': 'Take it from the certificate or permit.',
+  'premises.day.nextFlanders':
+    'Take it from the certificate or permit. If the permit asks for an oil separator and it has no alarm, look at it yourself at least every three months and keep a log.',
   'premises.day.nextWallonia':
     'Take it from the certificate or permit. For a declaration left empty, Flie fills in ten years later.',
   'premises.day.nextFire':
-    'For extinguishers left empty, Flie fills in one year later. The maker or installer may ask for more.',
+    'For extinguishers and other fire equipment left empty, Flie fills in one year later. The maker or installer may ask for more.',
   'premises.day.note': 'Note (optional)',
   'premises.noNames': 'Type no names of people.',
   'premises.day.last': 'Done on {date}',
@@ -14298,8 +14300,8 @@ export const pagesEn = {
   'premises.kind.declaration': 'Declaration or permit that ends',
   'premises.kind.soil': 'Soil survey',
   'premises.kind.other': 'Something else',
-  'premises.kind.extinguishers': 'Extinguishers',
-  'premises.kind.heating': 'Heating',
+  'premises.kind.extinguishers': 'Extinguishers and other fire equipment',
+  'premises.kind.heating': 'Heating, gas and air conditioning',
   'premises.kind.electricity': 'Electrical installation',
   'premises.kind.exercise': 'Evacuation exercise',
   'fireFile.title': 'Fire file',
@@ -14308,7 +14310,7 @@ export const pagesEn = {
   'fireFile.noPlace': 'This place no longer exists.',
   'fireFile.checks': 'Checks',
   'fireFile.checksHint':
-    'Extinguishers are checked at least once a year. For heating and electricity, take the next day from the report.',
+    'Extinguishers and other fire equipment, such as hose reels, detectors and alarms, are checked at least once a year. For heating, gas, air conditioning and electricity, take the next day from the report.',
   'fireFile.drills': 'Evacuation exercises',
   'fireFile.noDrill': 'Last exercise: not known.',
   'fireFile.nextDrill': 'Next exercise by {date}.',
@@ -14340,7 +14342,7 @@ export const pagesEn = {
   'fireFile.part.check-days': 'Days and findings of the checks',
   'fireFile.part.derogations': 'Exceptions you were granted',
   'fireFile.part.advice': 'Advice you received',
-  'fireFile.part.information': 'What workers were told',
+  'fireFile.part.information': 'Information given to the emergency services at their request',
   'fireFile.unknown': 'Where it is: not known',
   'fireFile.updated': 'Updated on {date}',
   'fireFile.noUpdate': 'Last update: not known',
@@ -14377,10 +14379,11 @@ export const pagesEn = {
   'payDays.kind.balance': 'Social security declaration and balance',
   'payDays.when.balance': 'By the last day of the month after each quarter',
   'payDays.kind.stamps': 'Stamps for the sector fund',
-  'payDays.when.stamps': 'By the last day of the month after each quarter',
-  'payDays.kind.vat-month': 'Monthly VAT return',
+  'payDays.when.stamps':
+    'By the last day of the month after each quarter. The money must be on the fund’s account that day, so pay a few days earlier.',
+  'payDays.kind.vat-month': 'Monthly VAT return and payment',
   'payDays.when.vat-month': 'By the 20th of each month',
-  'payDays.kind.vat-quarter': 'Quarterly VAT return',
+  'payDays.kind.vat-quarter': 'Quarterly VAT return and payment',
   'payDays.when.vat-quarter': 'By the 25th of the month after each quarter',
   'payDays.kind.plan': 'Instalment of a payment plan',
   'payDays.kind.other': 'Other payment',
@@ -14407,7 +14410,7 @@ export const pagesEn = {
   'payDays.ticked': 'Ticked',
   'withheld.title': 'Amounts customers kept back',
   'withheld.hint':
-    'If customers kept back part of an invoice and paid it to the RSZ or the tax office, this sheet lists it and says whom to ask.',
+    'If customers kept back part of an invoice for social or tax debts, this sheet lists it and says whom to ask.',
   'withheld.show': 'Make the sheet',
   'withheld.off': 'Flie needs the payments of your customers for this, and that is switched off.',
   'withheld.none': 'No amount kept back is recorded with your customers’ payments.',
@@ -14416,7 +14419,9 @@ export const pagesEn = {
   'withheld.askCustomer':
     'Each customer: ask for proof of the payment, with the day, the amount and the invoice number.',
   'withheld.askRsz':
-    'The RSZ, for the part paid there: ask how it was used for your debt, and ask for what is left. The RSZ writes that it pays back on request, within three months after the quarter of your request.',
+    'The RSZ, for the part for social debts: ask how it was used for your debt, and ask for what is left. It pays that back on request within three months after the quarter of your request, once it has all your declarations and no inquiry is running (royal decree of 27 December 2007, art. 25).',
+  'withheld.askOthers':
+    'If only 15% was kept back for social debts, ask the RSVZ; if 50%, ask the RSZ and the RSVZ. For a debt for the stamps, ask the fund.',
   'withheld.askTax': 'The FPS Finance, for the part paid there: ask the same.',
   'headcount.title': 'How many people we are',
   'headcount.hint':
@@ -14429,7 +14434,7 @@ export const pagesEn = {
   'headcount.state.near': '{limit} people: near.',
   'headcount.state.reached': '{limit} people: at or above, by this estimate.',
   'headcount.counting':
-    'This is an estimate from the periods of service in Flie. Someone who works less than three quarters of full time counts for half, but only if Flie holds their part-time hours. Agency workers are not in it. Each law counts in its own way: check with your payroll office.',
+    'This is an estimate from the periods of service in Flie over the last 365 days; the Code on well-being at work looks at the four quarters before. Someone who works less than three quarters of full time counts for half, but only if Flie holds their part-time hours. Flie takes 40 hours a week as full time. Agency workers are not in it. Each law counts in its own way: check with your payroll office.',
   'headcount.lines': 'What may change',
   'headcount.none': 'Nothing to look at now.',
   'headcount.incomplete':
