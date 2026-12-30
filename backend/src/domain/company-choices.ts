@@ -428,6 +428,10 @@ export interface CompanyChoiceValues {
    * office (BC124, ADR 0226). 0, the default, names none: the law gives no number.
    */
   readonly invoiceAnswerDays: number;
+  /** Whom the company told about a faulty product, encrypted (BC106, ADR 0228); off by default. */
+  readonly productRecalls: boolean;
+  /** Years a solved line is kept: 1 to 10. */
+  readonly productRecallYears: number;
 }
 
 /** Under ten, fifty and two hundred and fifty people, each with its ceilings; else none of them. */
@@ -579,7 +583,8 @@ export type ChoiceCard =
   | 'customerDefectPhotos'
   | 'recoveryYear'
   | 'quotationValidDays'
-  | 'invoiceAnswerDays';
+  | 'invoiceAnswerDays'
+  | 'productRecalls';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -657,6 +662,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'recoveryYear',
   'quotationValidDays',
   'invoiceAnswerDays',
+  'productRecalls',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -806,6 +812,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   recoveryYearJuly: false,
   quotationValidDays: 0,
   invoiceAnswerDays: 0,
+  productRecalls: false,
+  productRecallYears: 10,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -887,6 +895,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     recoveryYear: null,
     quotationValidDays: null,
     invoiceAnswerDays: null,
+    productRecalls: null,
   },
   version: 0,
 };
@@ -971,6 +980,8 @@ type Added = Pick<
   | 'recoveryYearJuly'
   | 'quotationValidDays'
   | 'invoiceAnswerDays'
+  | 'productRecalls'
+  | 'productRecallYears'
 >;
 
 /** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159), with the site's logs (ADRs 0150 to 0152); one a body leaves out keeps its current value. */
@@ -1117,6 +1128,10 @@ function readAddedChoices(
     invoiceAnswerDays > INVOICE_ANSWER_DAYS[1]
   )
     return { field: 'invoiceAnswerDays' };
+  const productRecalls = sent('productRecalls');
+  if (typeof productRecalls !== 'boolean') return { field: 'productRecalls' };
+  const productRecallYears = sent('productRecallYears');
+  if (!isLetterYears(productRecallYears)) return { field: 'productRecallYears' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -1172,6 +1187,8 @@ function readAddedChoices(
       recoveryYearJuly,
       quotationValidDays,
       invoiceAnswerDays,
+      productRecalls,
+      productRecallYears,
     },
   };
 }
@@ -1591,6 +1608,7 @@ export function changedCards(
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   if (differs('quotationValidDays')) changed.push('quotationValidDays');
   if (differs('invoiceAnswerDays')) changed.push('invoiceAnswerDays');
+  if (differs('productRecalls', 'productRecallYears')) changed.push('productRecalls');
   return changed;
 }
 

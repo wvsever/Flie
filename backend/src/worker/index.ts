@@ -377,6 +377,8 @@ import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
+import * as productRecalls from '../application/product-recalls';
+import { D1ProductSearchStore, D1RecallNoticeStore } from './adapters/d1-product-recall-store';
 import { D1PaymentHoldStore } from './adapters/d1-payment-hold-store';
 import * as inspectionVisits from '../application/inspection-visits';
 import { photoSealer } from './adapters/photo-cipher';
@@ -4157,6 +4159,11 @@ function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
   };
 }
 
+async function recallNoticeDeps(c: Context): Promise<productRecalls.RecallNoticeDeps> {
+  const recallNotices = new D1RecallNoticeStore(c.env.DB, await recordSealer(c.env));
+  return { ...c.sites, recallNotices };
+}
+
 async function paymentHoldDeps(c: Context): Promise<paymentHolds.PaymentHoldDeps> {
   const paymentHoldStore = new D1PaymentHoldStore(c.env.DB, await recordSealer(c.env));
   return { ...c.sites, paymentHolds: paymentHoldStore };
@@ -4394,6 +4401,29 @@ const OFFICE_MONEY_HANDLERS = {
   ),
   'supplierPaymentFile.remove': siteRead(
     (c) => supplierSettlements.removePaymentFile(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  productSearch: siteRead(
+    (c) =>
+      productRecalls.searchProduct(
+        { ...c.sites, productSearch: new D1ProductSearchStore(c.env.DB) },
+        c.actor,
+        c.url.searchParams.get('q'),
+      ),
+    (value) => value,
+  ),
+  'recallNotices.list': siteRead(
+    async (c) => productRecalls.listRecallNotices(await recallNoticeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'recallNotices.add': added(async (c, b) =>
+    productRecalls.addRecallNotice(await recallNoticeDeps(c), c.actor, b),
+  ),
+  'recallNotice.update': siteMutation(async (c, b) =>
+    productRecalls.updateRecallNotice(await recallNoticeDeps(c), c.actor, id(c), b),
+  ),
+  'recallNotice.remove': siteRead(
+    async (c) => productRecalls.removeRecallNotice(await recallNoticeDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'paymentHolds.list': siteRead(

@@ -5,6 +5,7 @@ import type {
 } from '../../application/privacy-ports';
 import { RENOVATION_LOAN_SCOPE } from '../../application/renovation-loans';
 import type { RecordSealer } from '../../application/sealed-records';
+import { RECALL_NOTICE_SCOPE } from './d1-product-recall-store';
 import { ERASED_CUSTOMER_PREFIX, ERASED_EMAIL } from '../../domain/customers';
 
 /**
@@ -124,6 +125,10 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
 const THEIR_QUOTATIONS = `SELECT q.id FROM quotations q WHERE q.project_id IN
   (SELECT a.project_id FROM customer_project_access a WHERE a.customer_id = ?1)`;
 
+/** Sites of those projects. */
+const THEIR_SITES = `SELECT s.id FROM worksites s WHERE s.project_id IN
+  (SELECT a.project_id FROM customer_project_access a WHERE a.customer_id = ?1)`;
+
 /** D1 implementation of a customer's export and erasure. */
 export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
   constructor(
@@ -164,8 +169,15 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            ORDER BY l.created_at, l.quotation_id`,
         )
         .bind(customerId),
+      this.db
+        .prepare(
+          `SELECT n.id, n.sealed, n.solved_on AS solvedOn, n.created_at AS createdAt
+           FROM recall_notices n WHERE n.worksite_id IN (${THEIR_SITES}) ORDER BY n.created_at, n.id`,
+        )
+        .bind(customerId),
     ]);
-    const loans = (results.at(-1)?.results ?? []) as {
+    const notices = (results.at(-1)?.results ?? []) as { id: string; sealed: string }[];
+    const loans = (results.at(-2)?.results ?? []) as {
       quotationId: string;
       sealed: string;
       createdAt: string;
@@ -177,6 +189,14 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
           section.name,
           (results[index]?.results ?? []) as Record<string, unknown>[],
         ]),
+      ),
+      recallNotices: await Promise.all(
+        notices.map(async ({ sealed, ...row }) => {
+          const facts = await this.sealer?.open(RECALL_NOTICE_SCOPE, row.id, sealed);
+          return typeof facts === 'object' && facts !== null
+            ? { ...row, ...facts }
+            : { ...row, unreadable: true };
+        }),
       ),
       renovationLoans: await Promise.all(
         loans.map(async ({ sealed, ...row }) => {
@@ -248,6 +268,9 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            AND action LIKE 'quotation.renovation-loan-%'
            AND resource_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
         `DELETE FROM renovation_loans WHERE quotation_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
+        `DELETE FROM audit_events WHERE resource_type = 'recall-notice' AND resource_id IN
+           (SELECT id FROM recall_notices WHERE worksite_id IN (${THEIR_SITES})) AND ${erased}`,
+        `DELETE FROM recall_notices WHERE worksite_id IN (${THEIR_SITES}) AND ${erased}`,
         // Nobody can read a signed copy from here on; the nightly run deletes it (ADR 0067).
         `UPDATE quotation_signed_copies SET revision_id = NULL WHERE revision_id IN
            (SELECT r.id FROM quotation_revisions r WHERE r.quotation_id IN (${THEIR_QUOTATIONS}))

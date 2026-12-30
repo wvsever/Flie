@@ -11856,6 +11856,135 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /product-search:
+    get:
+      operationId: searchProduct
+      summary: On which sites a product, model or serial number was recorded (administrators, BC106, ADR 0228).
+      description: >-
+        Looks in order lines, installed devices, maintained appliances, products listed on a site and material on work
+        orders, on closed sites too, and stores nothing. found holds every word in full; similar holds names that only
+        look like it, as K70 for K7. At most 300 of each kind.
+      parameters:
+        - {
+            name: q,
+            in: query,
+            required: true,
+            schema: { type: string, minLength: 2, maxLength: 80 },
+          }
+      responses:
+        '200':
+          description: The records, and how far back Flie could look.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [purchasesFrom, deviceYears, found, similar, truncated]
+                properties:
+                  purchasesFrom:
+                    {
+                      type: string,
+                      format: date,
+                      description: Finished purchases closed before it are deleted.,
+                    }
+                  deviceYears: { type: integer, minimum: 1 }
+                  found: { type: array, items: { $ref: '#/components/schemas/FoundProductRecord' } }
+                  similar:
+                    { type: array, items: { $ref: '#/components/schemas/FoundProductRecord' } }
+                  truncated: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /recall-notices:
+    get:
+      operationId: listRecallNotices
+      summary: Whom the company told about a faulty product, open lines first (administrators, BC106, ADR 0228).
+      description: >-
+        While the company choice productRecalls is off, enabled is false and what is still there is listed so that it
+        can be removed. 503 without the key the lines are encrypted with.
+      responses:
+        '200':
+          description: The lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, notices]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 10 }
+                  notices: { type: array, items: { $ref: '#/components/schemas/RecallNotice' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addRecallNotice
+      summary: Note a site a faulty product concerns (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/RecallNoticeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201':
+          description: The stored line.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notice: { $ref: '#/components/schemas/RecallNotice' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /recall-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateRecallNotice
+      summary: Change a line against the version read (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/RecallNoticeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored line.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  notice: { $ref: '#/components/schemas/RecallNotice' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeRecallNotice
+      summary: Remove a line, also while the choice is off or the key is missing (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /payment-holds:
     get:
       operationId: listPaymentHolds
@@ -19095,7 +19224,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, productRecalls, productRecallYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -19186,6 +19315,8 @@ paths:
                 paymentHoldYears: { type: integer, minimum: 1, maximum: 10 }
                 inspectionVisits: { type: boolean }
                 inspectionVisitYears: { type: integer, minimum: 1, maximum: 10 }
+                productRecalls: { type: boolean }
+                productRecallYears: { type: integer, minimum: 1, maximum: 10 }
                 pollutionLog: { type: boolean }
                 signRounds: { type: boolean }
                 signRoundYears: { type: integer, minimum: 1, maximum: 10 }
@@ -26311,6 +26442,59 @@ components:
                   defenceBy: { type: [string, 'null'], format: date }
                   payBy: { type: [string, 'null'], format: date }
                   appealBy: { type: [string, 'null'], format: date }
+    FoundProductRecord:
+      type: object
+      required:
+        [
+          kind,
+          id,
+          name,
+          worksiteId,
+          worksiteLabel,
+          worksiteAddress,
+          archived,
+          projectLabel,
+          day,
+          arrived,
+          supplier,
+          customer,
+        ]
+      properties:
+        kind: { type: string, enum: [order, device, appliance, product, material] }
+        id: { type: string }
+        name:
+          {
+            type: string,
+            description: 'As it was typed; of a device its make, model and serial number.',
+          }
+        worksiteId: { type: string, format: uuid }
+        worksiteLabel: { type: string }
+        worksiteAddress: { type: [string, 'null'] }
+        archived: { type: boolean }
+        projectLabel: { type: [string, 'null'] }
+        day: { type: [string, 'null'], format: date }
+        arrived: { type: boolean, description: False for an order nothing was delivered on. }
+        supplier: { type: [string, 'null'] }
+        customer: { type: [string, 'null'] }
+    RecallNoticeFields:
+      type: object
+      required: [worksiteId, product, customer]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        product: { type: string, minLength: 1, maxLength: 160 }
+        supplier: { type: [string, 'null'], maxLength: 120 }
+        customer: { type: string, minLength: 1, maxLength: 160 }
+        toldOn: { type: [string, 'null'], format: date }
+        note: { type: [string, 'null'], maxLength: 500 }
+        solvedOn: { type: [string, 'null'], format: date }
+    RecallNotice:
+      allOf:
+        - $ref: '#/components/schemas/RecallNoticeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     PaymentHoldFields:
       type: object
       required: [partyName, companyNumber, claimantKind, claimant, receivedOn, kind]
@@ -27800,6 +27984,8 @@ components:
           paymentHoldYears,
           inspectionVisits,
           inspectionVisitYears,
+          productRecalls,
+          productRecallYears,
           pollutionLog,
           signRounds,
           signRoundYears,
@@ -28378,6 +28564,14 @@ components:
           minimum: 1
           maximum: 10
           description: Years a closed letter is kept; 5 by default.
+        productRecalls:
+          type: boolean
+          description: Notes whom the company told about a faulty product, encrypted (BC106, ADR 0228); off by default.
+        productRecallYears:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Years a solved line is kept; 10 by default.
         inspectionVisits:
           type: boolean
           description: >-
@@ -28433,6 +28627,7 @@ components:
               companySize,
               paymentHolds,
               inspectionVisits,
+              productRecalls,
               pollutionLog,
               signRounds,
               pumpingLog,
@@ -28549,6 +28744,7 @@ components:
             companySize: { $ref: '#/components/schemas/CompanyChoiceChange' }
             paymentHolds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             inspectionVisits: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            productRecalls: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pollutionLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }

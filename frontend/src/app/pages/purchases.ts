@@ -67,7 +67,8 @@ interface Asking {
           <a routerLink="/">{{ i18n.t('expenseReceipts.back') }}</a> ·
           <a routerLink="/deliveries">{{ i18n.t('deliveries.open') }}</a>
           @if (admin()) {
-            · <a routerLink="/delivery-damages">{{ i18n.t('damages.title') }}</a>
+            · <a routerLink="/delivery-damages">{{ i18n.t('damages.title') }}</a> ·
+            <a routerLink="/product-recalls">{{ i18n.t('recalls.title') }}</a>
           }
         </p>
       </header>

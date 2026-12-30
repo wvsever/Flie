@@ -137,6 +137,11 @@ export type RouteId =
   | 'bankruptcyFiles.add'
   | 'bankruptcyFile.update'
   | 'bankruptcyFile.remove'
+  | 'productSearch'
+  | 'recallNotices.list'
+  | 'recallNotices.add'
+  | 'recallNotice.update'
+  | 'recallNotice.remove'
   | 'paymentHolds.list'
   | 'paymentHolds.add'
   | 'paymentHolds.companies'
@@ -1107,6 +1112,13 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/letter-mails/:id/retry', methods: { POST: 'letterMails.retry' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
   // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
+  // Where a faulty product is, and whom the company told (BC106, ADR 0228).
+  { path: '/product-search', methods: { GET: 'productSearch' } },
+  { path: '/recall-notices', methods: { GET: 'recallNotices.list', POST: 'recallNotices.add' } },
+  {
+    path: '/recall-notices/:id',
+    methods: { PUT: 'recallNotice.update', DELETE: 'recallNotice.remove' },
+  },
   { path: '/payment-holds', methods: { GET: 'paymentHolds.list', POST: 'paymentHolds.add' } },
   { path: '/payment-holds/companies', methods: { GET: 'paymentHolds.companies' } },
   {

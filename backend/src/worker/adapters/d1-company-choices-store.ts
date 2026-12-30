@@ -162,6 +162,7 @@ const ROW_FLAGS = [
   'companyContacts',
   'paymentHolds',
   'inspectionVisits',
+  'productRecalls',
   'pollutionLog',
   'signRounds',
   'pumpingLog',
@@ -191,6 +192,7 @@ const ROW_NUMBERS = [
   'afterSalesYears',
   'sickPayListYears',
   'paymentHoldYears',
+  'productRecallYears',
   'inspectionVisitYears',
   'signRoundYears',
   'quotationValidDays',
@@ -267,6 +269,7 @@ const ROW_CARDS = [
   'recoveryYear',
   'quotationValidDays',
   'invoiceAnswerDays',
+  'productRecalls',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

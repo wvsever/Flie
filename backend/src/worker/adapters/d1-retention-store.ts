@@ -136,6 +136,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
   'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
+  'recall-notice': 'SELECT 1 FROM recall_notices r WHERE r.id = a.resource_id',
   'inspection-visit': 'SELECT 1 FROM inspection_visits r WHERE r.id = a.resource_id',
   'letter-mail': 'SELECT 1 FROM letter_mails r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
@@ -302,6 +303,8 @@ const SITE_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM after_sales_files t WHERE t.worksite_id = s.id)
   -- And a visit by an inspectorate (BC92), which goes after its own years there.
   OR EXISTS (SELECT 1 FROM inspection_visits t WHERE t.worksite_id = s.id)
+  -- And whom the company told about a faulty product there (BC106), solved or not.
+  OR EXISTS (SELECT 1 FROM recall_notices t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -2127,13 +2130,16 @@ export class D1RetentionStore implements RetentionStore {
     beforeDay: LocalDate,
     limit: number,
     holdsBefore: LocalDate,
+    recallsBefore: LocalDate,
   ): Promise<DeletedPrivacyLog> {
     // Only closed lines: an open one still needs an answer, however old it is.
     const old = `SELECT p.id FROM privacy_log p WHERE p.closed_on < ?1
       ORDER BY p.closed_on, p.id LIMIT ?2`;
     const holds = `SELECT h.id FROM payment_holds h WHERE h.closed_on < ?1
       ORDER BY h.closed_on, h.id LIMIT ?2`;
-    const [auditEvents, entries, , paymentHolds] = await this.db.batch([
+    const recalls = `SELECT n.id FROM recall_notices n WHERE n.solved_on < ?1
+      ORDER BY n.solved_on, n.id LIMIT ?2`;
+    const [auditEvents, entries, , paymentHolds, , recallNotices] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'privacy-log' AND resource_id IN (${old})`,
@@ -2146,11 +2152,20 @@ export class D1RetentionStore implements RetentionStore {
         )
         .bind(holdsBefore, limit),
       this.db.prepare(`DELETE FROM payment_holds WHERE id IN (${holds})`).bind(holdsBefore, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'recall-notice' AND resource_id IN (${recalls})`,
+        )
+        .bind(recallsBefore, limit),
+      this.db
+        .prepare(`DELETE FROM recall_notices WHERE id IN (${recalls})`)
+        .bind(recallsBefore, limit),
     ]);
     return {
       entries: changes(entries),
       auditEvents: changes(auditEvents),
       paymentHolds: changes(paymentHolds),
+      recallNotices: changes(recallNotices),
     };
   }
 

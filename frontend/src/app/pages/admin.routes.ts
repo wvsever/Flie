@@ -145,6 +145,8 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
   // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
+  // Where a faulty product is, and whom the company told (BC106, ADR 0228).
+  { path: 'product-recalls', loadComponent: () => import('./product-recalls') },
   {
     path: 'payment-holds',
     loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),

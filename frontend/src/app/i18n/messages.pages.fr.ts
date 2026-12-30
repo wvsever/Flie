@@ -6248,6 +6248,69 @@ export const pagesFr: PageMessages = {
   'ready.a1.link': 'ONSS : travailler à l’étranger',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Achats',
+  'recalls.title': 'Produit défectueux ou rappelé',
+  'recalls.hint':
+    'Trouvez chaque chantier où un produit peut se trouver. Vous décidez quels chantiers sont vraiment concernés et vous avertissez vous-même les clients.',
+  'recalls.search': 'Rechercher',
+  'recalls.query': 'Produit, modèle ou numéro de série',
+  'recalls.queryHint':
+    'Flie trouve ce que quelqu’un a saisi : dans les commandes, les appareils installés, les appareils en entretien, les listes de produits des chantiers et le matériel des bons de travail.',
+  'recalls.find': 'Trouver les chantiers',
+  'recalls.found': 'Chantiers où {product} peut se trouver : {count}',
+  'recalls.howFar':
+    'Les achats terminés clôturés avant le {day} sont supprimés, et les appareils installés {years} ans après l’année de l’installation. Ce qui est plus ancien peut manquer ici.',
+  'recalls.truncated':
+    'Il y a plus de résultats que Flie ne peut en afficher. Cherchez avec plus de mots.',
+  'recalls.none':
+    'Aucun chantier trouvé avec ce nom. Essayez un autre mot, par exemple le modèle seul.',
+  'recalls.closedSite': 'Chantier clôturé',
+  'recalls.customer': 'Client : {name}',
+  'recalls.noCustomer': 'Client inconnu dans Flie',
+  'recalls.kind.order': 'Commande : {name}',
+  'recalls.kind.device': 'Appareil installé : {name}',
+  'recalls.kind.appliance': 'Appareil en entretien : {name}',
+  'recalls.kind.product': 'Sur la liste des produits : {name}',
+  'recalls.kind.material': 'Matériel sur un bon de travail : {name}',
+  'recalls.delivered': 'livré le {day}',
+  'recalls.ordered': 'commandé le {day}, aucune livraison notée',
+  'recalls.suppliedBy': 'fournisseur {name}',
+  'recalls.noSupplier': 'fournisseur inconnu',
+  'recalls.similar': 'Noms qui y ressemblent',
+  'recalls.similarHint': 'Pas comptés ci-dessus. Vérifiez s’il s’agit du même produit.',
+  'recalls.list': 'Liste des chantiers',
+  'recalls.showList': 'Liste à imprimer ou à copier',
+  'recalls.concerned': 'Ce chantier est concerné',
+  'recalls.concernedNamed': 'Ce chantier est concerné : {site}',
+  'recalls.told': 'Qui vous avez averti',
+  'recalls.off': 'Flie ne note pas qui vous avez averti. Un administrateur peut l’activer.',
+  'recalls.toldNone': 'Personne pour l’instant. Cherchez le produit et choisissez un chantier.',
+  'recalls.formFor': 'Chantier {site}',
+  'recalls.customerName': 'Client',
+  'recalls.product': 'Produit',
+  'recalls.supplier': 'Fournisseur',
+  'recalls.note': 'Quel est le problème et ce que le client doit faire',
+  'recalls.noteHint': 'Figure dans la lettre tel que vous l’écrivez.',
+  'recalls.toldOn': 'Client averti le',
+  'recalls.solvedOn': 'Résolu le',
+  'recalls.state.open': 'Pas encore averti',
+  'recalls.state.told': 'Averti le {day}',
+  'recalls.state.solved': 'Résolu le {day}',
+  'recalls.letter': 'Lettre',
+  'recalls.letterNamed': 'Lettre à {customer}',
+  'recalls.edit': 'Modifier',
+  'recalls.editNamed': 'Modifier {customer}',
+  'recalls.removeNamed': 'Supprimer {customer}',
+  'recalls.confirmRemove': 'Supprimer la ligne de {customer} ?',
+  'recalls.kept':
+    'Les lignes résolues sont supprimées {years} ans après l’année de la résolution. Les lignes ouvertes restent.',
+  'recalls.letter.subject': 'Concerne {product}, chantier {site}',
+  'recalls.letter.dear': 'Madame, Monsieur,',
+  'recalls.letter.fact':
+    'Nous avons appris que ce produit présente un défaut : {product}. Selon nos données, nous l’avons fourni ou installé à {site}.',
+  'recalls.letter.supplier': 'Il nous a été fourni par {name}.',
+  'recalls.letter.contact': 'Contactez-nous pour que nous puissions le vérifier avec vous.',
+  'recalls.law':
+    'Celui qui ne peut pas dire qui est le producteur peut être traité comme producteur, sauf s’il nomme son propre fournisseur dans un délai raisonnable (Code civil, article 6.44). Les consommateurs identifiables doivent être avertis directement d’un rappel pour raison de sécurité (Règlement (UE) 2023/988, article 35). Il n’est pas établi ici que ces obligations vous incombent comme installateur : demandez à votre fournisseur ou à un avocat.',
   'purchases.intro':
     'Demandez du matériel, commandez-le et voyez ce qui est arrivé. Flie n’envoie rien au fournisseur.',
   'purchases.askTitle': 'Demander du matériel',
@@ -13277,6 +13340,15 @@ export const pagesFr: PageMessages = {
   'choices.paymentHolds.law':
     'Après une telle lettre, vous ne pouvez plus payer ce que vous devez et devez le déclarer dans les quinze jours (Code judiciaire, art. 1451 et 1452). La durée de conservation est votre choix ; demandez à votre conseiller.',
   'choices.paymentHolds.link': 'Ouvrir les lettres',
+  'choices.productRecalls.title': 'Qui vous avez averti d’un produit défectueux',
+  'choices.productRecalls.question':
+    'Voulez-vous noter par chantier quel client vous avez averti et quand c’était résolu ?',
+  'choices.productRecalls.on': 'Oui, chiffré',
+  'choices.productRecalls.what':
+    'Le nom du client, le produit, le fournisseur, le jour de l’avertissement, le jour de la résolution et votre remarque. La recherche d’un produit fonctionne sans cela et ne conserve rien.',
+  'choices.productRecalls.law':
+    'Aucun texte trouvé ne vous demande de tenir cette liste. Elle aide à montrer plus tard qui vous avez averti.',
+  'choices.productRecalls.link': 'Ouvrir la page',
   'choices.inspectionVisits.title': 'Visites d’un inspecteur',
   'choices.inspectionVisits.question':
     'Voulez-vous suivre ce qu’un inspecteur a demandé, les lettres et un ordre d’arrêt ?',
