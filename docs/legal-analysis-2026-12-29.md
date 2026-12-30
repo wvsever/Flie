@@ -4,6 +4,8 @@
 
 The project owner asked on 29 December 2026 to analyse more propositions for more BC tickets. This page records what was read, the tickets proposed (BC94 to BC108, and BC109 to BC126 the same evening), four points in what is already built, and what was left out. It is an AI reading, not legal advice; nothing in it is validated by a specialist.
 
+The owner accepted all of these tickets on 30 December 2026, and asked for the faults in BC40 and BC21 to be fixed ([D-0c618740-d822-4e87-9ce8-ade309c3c1ae](decisions/d-0c618740-d822-4e87-9ce8-ade309c3c1ae.md#d-0c618740-d822-4e87-9ce8-ade309c3c1ae)).
+
 ## What was read
 
 - **Focus:** the earlier readings went mostly by titles. This time nine agents, each with one theme, read who must do what and by when for 6,650 propositions, 966 of them new since the second reading. Rejected ones, those already cited in this documentation, most duties of authorities, and older definitions and references were left out.
