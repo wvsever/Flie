@@ -29,7 +29,7 @@
     "dev": "npm run build -w frontend && npm run db:migrate:local && npm run dev -w backend",
     "dev:web": "npm start -w frontend",
     "smoke": "node scripts/smoke-local.ts",
-    "e2e": "playwright test",
+    "e2e": "node scripts/local-d1.ts && playwright test",
     "check:docs": "node scripts/check-docs.ts",
     "check:obligations": "node scripts/check-obligations.ts && node --test scripts/check-obligations.spec.ts",
     "check:secrets": "node scripts/check-secrets.ts",
@@ -51,7 +51,7 @@
     "demo:data": "node scripts/demo-data.ts",
     "rehearse:demo": "node scripts/demo-data.ts --rehearse",
     "demo:export": "node scripts/demo-export.ts",
-    "e2e:demo": "playwright test -c playwright.demo.config.ts --trace off",
+    "e2e:demo": "node scripts/local-d1.ts && playwright test -c playwright.demo.config.ts --trace off",
     "demo:snapshot": "npm run build -w frontend && node scripts/demo-data.ts --snapshot database/seed/demo-company.sql"
   },
   "devDependencies": {
