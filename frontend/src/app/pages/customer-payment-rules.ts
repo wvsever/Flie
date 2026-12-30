@@ -4,6 +4,8 @@
  * days as art. I.1, 9° counts them. Interest and costs are in
  * `late-claim-rules.ts` and never part of what is open. Pure functions.
  */
+import { ApiError } from '../api/api';
+import type { MessageKey } from '../i18n/messages';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { shiftDays } from '../shared/today';
 import type { BankInvoice } from './bank-file-rules';
@@ -87,6 +89,26 @@ export function customerBankInvoice(invoice: CollectedInvoice): BankInvoice {
   };
 }
 
+/**
+ * The invoices on which a customer paid too much, or got money back, as money that went out is
+ * compared with them. Null for any other. A supplier can use the same number, so the number alone
+ * is not enough here.
+ */
+export function refundBankInvoice(invoice: CollectedInvoice): BankInvoice | null {
+  const over = Math.max(0, -openCents(invoice));
+  if (over === 0 && !invoice.entries.some(({ kind }) => kind === 'refund')) return null;
+  return {
+    ...customerBankInvoice(invoice),
+    ownNumber: false,
+    openCents: over,
+    askedCents: over,
+    amounts: [over],
+    entries: invoice.entries.flatMap((entry) =>
+      entry.kind === 'refund' ? [{ ...entry, kind: 'payment' }] : [],
+    ),
+  };
+}
+
 /** In the order the page shows them. */
 export const GROUPS = [
   'late-more',
@@ -166,3 +188,20 @@ export function letterTerm(
 /** The reminders of an invoice, oldest first. */
 export const remindersOf = (invoice: CollectedInvoice): readonly PaymentEntry[] =>
   invoice.entries.filter(({ kind }) => kind === 'reminder');
+
+/** What to say when the server did not store an entry on a customer's invoice. */
+export function entryRefusal(error: unknown): MessageKey {
+  const reason = error instanceof ApiError ? error.reason : null;
+  switch (reason) {
+    case 'switched-off':
+    case 'too-many-records':
+    case 'not-after-today':
+    case 'before-invoice':
+      return `customerPayments.error.${reason}`;
+    // Somebody recorded this payment meanwhile, on another invoice or for another amount.
+    case 'mutation-reused':
+      return 'bankFile.reused';
+    default:
+      return 'customerPayments.failed';
+  }
+}

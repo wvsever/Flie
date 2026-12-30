@@ -16952,6 +16952,7 @@ paths:
                 required:
                   [
                     lateInvoices,
+                    overpaidInvoices,
                     quotationsToAsk,
                     supplierInvoicesDue,
                     claimDays,
@@ -16987,6 +16988,7 @@ paths:
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
+                  overpaidInvoices: { type: integer, minimum: 0 }
                   quotationsToAsk: { type: integer, minimum: 0 }
                   supplierInvoicesDue: { type: integer, minimum: 0 }
                   receiptsToRepay: { type: integer, minimum: 0 }

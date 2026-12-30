@@ -10387,6 +10387,8 @@ export const pagesFr: PageMessages = {
   'officePaper.copyFailed': 'La copie a échoué. Sélectionnez le texte vous-même.',
   'officeReminder.late': '{count} factures clients sont en retard',
   'officeReminder.late.one': '1 facture client est en retard',
+  'officeReminder.overpaid': '{count} factures clients ont été payées en trop',
+  'officeReminder.overpaid.one': '1 facture client a été payée en trop',
   'officeReminder.supplier':
     '{count} factures fournisseurs sont à payer cette semaine ou en retard',
   'officeReminder.supplier.one': '1 facture fournisseur est à payer cette semaine ou en retard',
@@ -10758,6 +10760,9 @@ export const pagesFr: PageMessages = {
   'bankPaid.withheld':
     'Une partie d’une facture est allée à l’ONSS ou au fisc ? Choisissez alors vous-même cette facture pour ce paiement. Flie note seulement ce que vous confirmez ; il ne dit pas qu’un paiement était permis.',
   'bankPaid.cameIn': 'Paiements des clients, et argent remboursé par un fournisseur',
+  'bankPaid.ownInvoice': 'votre facture {number}',
+  'bankPaid.refund':
+    'C’est votre propre facture, sur laquelle le client a payé trop. Vous notez que vous l’avez remboursé.',
   'bankPaid.withPayment': 'Ceci correspond au paiement du {day} que vous avez noté dans Flie.',
   'paymentFile.title': 'Fichier de paiement pour la banque',
   'paymentFile.hint':
@@ -11780,7 +11785,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Et les véhicules à faire entretenir. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les réserves ouvertes dont le jour est passé, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Et les factures clients en retard, les clients qui ont payé trop, les factures fournisseurs à payer, les devis à relancer, les créances dans une faillite et les tickets à rembourser. Aussi les saisies avec une déclaration encore à envoyer, les entretiens chez des clients, les dates de catégorie salariale des débutants, les chantiers qui demandent bientôt plus de toilettes, les garanties qui se terminent, les réparations en retard, les retenues, les contrats d’entretien, les appareils installés à signaler et les demandes écrites de travailleurs auxquelles répondre, et les plans de prévention ou le service externe de prévention qui se terminent bientôt ou sont terminés. Aussi les CCT ajoutées par votre entreprise qui se terminent bientôt ou viennent de se terminer. Et les véhicules à faire entretenir. Jamais combien de certificats de travailleurs malades attendent : l’aperçu le montre. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',

@@ -43,6 +43,8 @@ export interface PlannedSite {
 export interface OfficeReminders extends OpenPaperwork {
   /** Customer invoices past their due day, still open and not disputed; 0 while that is off. */
   readonly lateInvoices: number;
+  /** Invoices on which a customer paid too much; 0 while that is off. */
+  readonly overpaidInvoices: number;
   /** Quotations waiting for an answer whose day to ask again has come. */
   readonly quotationsToAsk: number;
   /** Supplier invoices still open and due within a week, or overdue. */
@@ -130,6 +132,7 @@ export async function readOfficeReminders(
     undeclaredHolds: choices.paymentHolds ? await undeclaredSince(deps.paymentHolds) : [],
     maintainedAppliances: choices.maintenanceRegister ? found.maintainedAppliances : 0,
     lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
+    overpaidInvoices: choices.customerPayments ? found.overpaidInvoices : 0,
     claimDays: choices.bankruptcyFiles ? found.claimDays : [],
     pumpingReturns: choices.pumpingLog && pumpingSeason(day) ? found.pumpingReturns : 0,
   });

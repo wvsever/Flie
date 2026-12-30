@@ -10104,6 +10104,8 @@ export const pagesEn = {
   'officePaper.copyFailed': 'Copying did not work. Select the text yourself.',
   'officeReminder.late': '{count} customer invoices are late',
   'officeReminder.late.one': '1 customer invoice is late',
+  'officeReminder.overpaid': '{count} customers’ invoices were paid too much',
+  'officeReminder.overpaid.one': '1 customer’s invoice was paid too much',
   'officeReminder.supplier': '{count} supplier invoices are due this week or overdue',
   'officeReminder.supplier.one': '1 supplier invoice is due this week or overdue',
   'officeReminder.inbox':
@@ -10467,6 +10469,9 @@ export const pagesEn = {
   'bankPaid.withheld':
     'Did part of an invoice go to RSZ or the tax service? Choose that invoice yourself for that payment. Flie only notes what you confirm; it does not say that a payment was allowed.',
   'bankPaid.cameIn': 'Payments by customers, and money a supplier paid back',
+  'bankPaid.ownInvoice': 'your invoice {number}',
+  'bankPaid.refund':
+    'This is your own invoice, on which the customer paid too much. You record that you paid it back.',
   'bankPaid.withPayment': 'This goes with the payment of {day} that you recorded in Flie.',
   'paymentFile.title': 'Payment file for the bank',
   'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
@@ -11469,7 +11474,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, open snags past their day, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. And late customer invoices, customers who paid too much, supplier invoices to pay, quotations to ask about, claims in a bankruptcy and receipts to pay back. Also creditors’ claims with a declaration still to send, maintenance for customers, wage category dates of starting workers, sites that soon need more toilets, guarantees that end, overdue repairs, amounts held back, maintenance contracts, installed devices to notify and written requests from workers to answer, and prevention plans or an external prevention service that end soon or ended. Collective agreements your company added that end soon or just ended too. Vehicles due for a service as well. Never how many certificates of sick workers wait: the Overview shows that. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',

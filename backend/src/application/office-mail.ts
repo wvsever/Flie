@@ -129,6 +129,7 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
     ...found.counts,
     ...paperworkCounts(await openPaperwork(found.paperwork, choices, deps.paperworkSources)),
     lateInvoices: choices.customerPayments ? found.counts.lateInvoices : 0,
+    overpaidInvoices: choices.customerPayments ? found.counts.overpaidInvoices : 0,
     claims: choices.bankruptcyFiles ? found.counts.claims : 0,
     pumping: choices.pumpingLog && pumpingSeason(today) ? found.counts.pumping : 0,
     tenders: found.tenders.reduce((sum, tender) => sum + tenderDatesDue(tender, today), 0),

@@ -317,9 +317,10 @@ describe('SupplierBankFile', () => {
     }),
     codaMovement({ sequence: 2, cents: 2_500, payer: 'Customer Example' }),
   ]);
-  const open = async (list: ToPay) => {
-    const page = await render(SupplierBankFile, [PATH, list]);
-    await chooseFiles(page, '#bank-file', paid);
+  const NONE = { ...listed(), enabled: false };
+  const open = async (list: ToPay, customers: object = NONE, file = paid) => {
+    const page = await render(SupplierBankFile, [PATH, list], ['/customer-payments', customers]);
+    await chooseFiles(page, '#bank-file', file);
     return page;
   };
   const sent = (page: Awaited<ReturnType<typeof open>>) =>
@@ -358,6 +359,7 @@ describe('SupplierBankFile', () => {
       PATH,
       toPay({ documents: [payable({ openCents: 0 })], settlements: [settlement] }),
     );
+    await page.answer('/customer-payments', NONE);
     expect(page.text('[data-recorded]')).toContain('€1,210.00 recorded on SYNTH-UBL-1');
     expect(page.text()).toContain('Fully recorded: 1.');
   });
@@ -379,9 +381,61 @@ describe('SupplierBankFile', () => {
     request.flush({ reason: 'mutation-reused' }, { status: 409, statusText: 'Conflict' });
     await settle(page.fixture);
     await page.answer(PATH, toPay({ payments: [{ ...payment, paidOn: '2026-11-23' }] }));
+    await page.answer('/customer-payments', NONE);
     expect(page.text('[role=alert]')).toContain('Somebody recorded this payment meanwhile');
     // More than a week apart is another payment.
     expect(page.root.querySelector('[data-note]')).toBeNull();
+  });
+
+  it('records money that went back to a customer who paid too much', async () => {
+    const entry = { happenedOn: '2026-11-20', channel: null } as const;
+    const paidInFull = { ...entry, id: 'e1', kind: 'payment', amountCents: 100_000 } as const;
+    const over = invoice({ creditedCents: 30_000, entries: [paidInFull] });
+    const back = codaFile([
+      codaMovement({
+        cents: 30_000,
+        credit: false,
+        payer: 'Customer Example',
+        text: 'back 2026-0001',
+      }),
+    ]);
+    const page = await open(
+      toPay(),
+      listed(over, invoice({ id: 'i2', number: '2026-0002' })),
+      back,
+    );
+    const options = [...page.root.querySelectorAll('#field-invoice-0 option')];
+    // An invoice the customer still has to pay is not among them.
+    expect(options).toHaveLength(3);
+    expect(options[1]?.textContent).toContain('your invoice 2026-0001 · Customer Example');
+    expect(page.root.querySelector<HTMLSelectElement>('#field-invoice-0')?.value).toBe('i1');
+    expect(page.text('[data-note]')).toContain('You record that you paid it back.');
+    page.click('Record the payment');
+    const request = page.http.expectOne({
+      method: 'POST',
+      url: `${API}/invoices/i1/payment-entries`,
+    });
+    const body = request.request.body as { id: string };
+    expect(body).toEqual({
+      id: body.id,
+      kind: 'refund',
+      happenedOn: '2026-12-01',
+      amountCents: 30_000,
+      channel: null,
+    });
+    request.flush({});
+    await settle(page.fixture);
+    await page.answer(PATH, toPay());
+    const refund = {
+      ...body,
+      kind: 'refund',
+      happenedOn: '2026-12-01',
+      amountCents: 30_000,
+      channel: null,
+    } as const;
+    await page.answer('/customer-payments', listed({ ...over, entries: [paidInFull, refund] }));
+    expect(page.text('[data-recorded]')).toContain('€300.00 recorded on your invoice 2026-0001');
+    expect(page.text()).toContain('Fully recorded: 1.');
   });
 
   it('does not count a payment that was cancelled later', () => {

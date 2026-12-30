@@ -70,3 +70,14 @@ Accepted by the agent for tickets [BC66](../belgian-construction/bc66.md) and [B
 - **Administrators only.** No migration, no new route on the server, no new personal data and no company choice.
 
 Evidence: [EV-671a867a-e8da-4cf7-be18-a6ad6e61ac31](../evidence/ev-671a867a-e8da-4cf7-be18-a6ad6e61ac31.md).
+
+## Amendment: money that went back to a customer (30 December 2026)
+
+Accepted by the agent for ticket [BC66](../belgian-construction/bc66.md). The page for money that went out knew only suppliers, so a refund to a customer had to be typed by hand.
+
+- **Next to the suppliers' invoices** the page holds the company's own invoices on which a customer paid too much. The page says so before the office records the refund, which becomes an ordinary refund entry of [ADR 0133](0133-customer-payments-and-reminders.md).
+- **The number alone is not enough here either:** a supplier can use the same number. The customer's name or the exact amount has to be there too.
+- **Only while the company follows customers' payments.** Without that choice the page shows suppliers only, as before.
+- **Administrators only.** No migration, no new route on the server, no new personal data and no company choice.
+
+Evidence: [EV-e2a60d25-c07d-47bb-b07d-4894f47fbeb5](../evidence/ev-e2a60d25-c07d-47bb-b07d-4894f47fbeb5.md).
