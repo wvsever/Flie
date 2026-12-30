@@ -12417,6 +12417,65 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/roof-premium:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getRoofPremium
+      summary: The Flemish premium for an asbestos roof replaced under solar panels (administrators, BC111, ADR 0218).
+      description: >-
+        The facts the office typed, and whether an active site is in Flanders. The amount, the last days and what is missing
+        are advice the browser works out; Flie applies for nothing.
+      responses:
+        '200':
+          description: The premium is null when nothing is recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projectLabel, premium, inFlanders]
+                properties:
+                  projectLabel: { type: string }
+                  premium:
+                    { oneOf: [{ $ref: '#/components/schemas/RoofPremium' }, { type: 'null' }] }
+                  inFlanders: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveRoofPremium
+      summary: Save the facts against the version read (administrators).
+      description: Version 0 records them for the first time; 409 stale-version when somebody saved since.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/RoofPremiumFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  premium: { $ref: '#/components/schemas/RoofPremium' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeRoofPremium
+      summary: Remove the facts of a project (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/acceptance-records:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -27028,6 +27087,52 @@ components:
     EnergyDeclaration:
       allOf:
         - $ref: '#/components/schemas/EnergyDeclarationFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    RoofPremiumFields:
+      type: object
+      description: Areas in square decimetres, prices in cents without VAT; days may lie ahead. Null when not known.
+      properties:
+        home: { type: [boolean, 'null'] }
+        heated: { type: [boolean, 'null'] }
+        before2006: { type: [boolean, 'null'] }
+        rebuilt: { type: [boolean, 'null'] }
+        underlayDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        slatesDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        corrugatedDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        panelCount: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        panelDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        removalCents: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        disposalCents: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        quoteSignedOn: { type: [string, 'null'], format: date }
+        firstInvoiceOn: { type: [string, 'null'], format: date }
+        activationOn: { type: [string, 'null'], format: date }
+        serviceOn: { type: [string, 'null'], format: date }
+        notifiedOn: { type: [string, 'null'], format: date }
+        paymentAskedOn: { type: [string, 'null'], format: date }
+        papers:
+          type: array
+          description: What the office found on the certificate, the invoices and the application.
+          items:
+            type: string
+            enum:
+              - removalPrice
+              - disposalPrice
+              - areaPerKind
+              - worksDeclaration
+              - fullyRemoved
+              - roofRenewed
+              - notHeated
+              - handlingCertificate
+              - goodPractice
+              - ownSite
+              - installerCertificate
+    RoofPremium:
+      allOf:
+        - $ref: '#/components/schemas/RoofPremiumFields'
         - type: object
           required: [projectId, version]
           properties:

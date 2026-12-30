@@ -6196,6 +6196,16 @@ const DATE_COLUMNS = new Set([
   'answer_by',
   'counted_on',
   'cost_on',
+  // The energy declaration of a project built to sell (BC101).
+  'reporter_on',
+  'start_declared_on',
+  'permit_on',
+  'first_use_on',
+  'works_ended_on',
+  'deed_clause_on',
+  'interim_report_on',
+  'data_given_on',
+  'certificate_given_on',
   // Site power, tachographs and equipment abroad (BC112, BC119, BC122).
   'promised_on',
   'connected_on',

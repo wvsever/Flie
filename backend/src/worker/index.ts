@@ -317,8 +317,10 @@ import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
 import * as acceptanceRecords from '../application/acceptance-records';
 import { D1AcceptanceRecordStore } from './adapters/d1-acceptance-record-store';
 import * as energyDeclarations from '../application/energy-declarations';
+import * as roofPremiums from '../application/roof-premiums';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1EnergyDeclarationStore } from './adapters/d1-energy-declaration-store';
+import { D1RoofPremiumStore } from './adapters/d1-roof-premium-store';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as serviceJobs from '../application/service-jobs';
 import { D1ServiceJobStore } from './adapters/d1-service-job-store';
@@ -3233,6 +3235,10 @@ const energyDeclarationDeps = (c: Context): energyDeclarations.EnergyDeclaration
   ...c.sites,
   declarations: new D1EnergyDeclarationStore(c.env.DB),
 });
+const roofPremiumDeps = (c: Context): roofPremiums.RoofPremiumDeps => ({
+  ...c.sites,
+  premiums: new D1RoofPremiumStore(c.env.DB),
+});
 const acceptanceRecordDeps = async (
   c: Context,
 ): Promise<acceptanceRecords.AcceptanceRecordDeps> => ({
@@ -3578,6 +3584,17 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.energyDeclaration.remove': siteRead(
     (c) => energyDeclarations.removeEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.roofPremium.get': siteRead(
+    (c) => roofPremiums.getRoofPremium(roofPremiumDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.roofPremium.save': siteMutation((c, b) =>
+    roofPremiums.saveRoofPremium(roofPremiumDeps(c), c.actor, id(c), b),
+  ),
+  'project.roofPremium.remove': siteRead(
+    (c) => roofPremiums.removeRoofPremium(roofPremiumDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'project.acceptanceRecords.list': siteRead(

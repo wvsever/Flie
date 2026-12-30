@@ -154,6 +154,7 @@ export async function resetDatabase(): Promise<void> {
       'inspection_visits',
       'project_acceptances',
       'project_energy_declarations',
+      'project_roof_premiums',
       'appliance_visits',
       'maintained_appliances',
       'project_energy_links',

@@ -63,6 +63,44 @@ const nightly = (): Promise<void> =>
     workerEnv({ DEV_SIGN_IN: undefined }),
   );
 
+describe('the asbestos roof premium (BC111, ADR 0218)', () => {
+  const PATH = `/projects/${PROJECT}/roof-premium`;
+
+  it('saves against the version read and keeps the facts out of the audit', async () => {
+    expect(await get(PATH)).toMatchObject({ premium: null });
+    const fields = {
+      version: 0,
+      heated: false,
+      corrugatedDm2: 60_000,
+      serviceOn: addDays(today, 30),
+      papers: ['ownSite', 'removalPrice'],
+    };
+    const stored = { version: 1, heated: false, home: null, corrugatedDm2: 60_000 };
+    expect(await json(await put(PATH, fields))).toMatchObject({
+      premium: { ...stored, papers: ['removalPrice', 'ownSite'] },
+    });
+    expect(await json(await put(PATH, fields))).toMatchObject({ premium: { version: 1 } });
+    expect(await get(PATH)).toMatchObject({ premium: stored });
+    const later = { ...fields, removalCents: 600_000 };
+    expect(await reasonOf(put(PATH, later))).toEqual([409, undefined, 'stale-version']);
+    expect((await put(PATH, { ...later, version: 1 })).status).toBe(200);
+    const wrong = (over: object) => reasonOf(put(PATH, { ...later, version: 2, ...over }));
+    expect(await wrong({ panelDm2: 1.5 })).toEqual([422, 'panelDm2', 'range']);
+    expect(await wrong({ papers: ['another'] })).toEqual([422, 'papers', 'unknown']);
+    expect(await wrong({ papers: 'ownSite' })).toEqual([422, 'papers', 'unknown']);
+    expect((await remove(PATH)).status).toBe(200);
+    expect((await remove(PATH)).status).toBe(404);
+    const { results } = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE 'project.roof-premium%' ORDER BY rowid",
+    ).all();
+    expect(results).toEqual([
+      { action: 'project.roof-premium-saved', metadata: '{"version":1}' },
+      { action: 'project.roof-premium-saved', metadata: '{"version":2}' },
+      { action: 'project.roof-premium-removed', metadata: '{}' },
+    ]);
+  });
+});
+
 describe('the Flemish energy declaration (BC101, ADR 0217)', () => {
   const PATH = `/projects/${PROJECT}/energy-declaration`;
 
@@ -639,6 +677,7 @@ it('is for administrators only', async () => {
   const paths: Record<string, string[]> = {
     [`/projects/${PROJECT}/acceptance`]: ['GET', 'PUT', 'DELETE'],
     [`/projects/${PROJECT}/energy-declaration`]: ['GET', 'PUT', 'DELETE'],
+    [`/projects/${PROJECT}/roof-premium`]: ['GET', 'PUT', 'DELETE'],
     '/after-sales': ['GET', 'POST'],
     [`/after-sales/${id}`]: ['PUT', 'DELETE'],
     [`/after-sales/${id}/photos/${id}`]: ['GET', 'DELETE'],

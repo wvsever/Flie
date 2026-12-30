@@ -1651,6 +1651,103 @@ export const pagesFr: PageMessages = {
     'Code bruxellois de l’air, du climat et de la maîtrise de l’énergie (COBRACE), art. 2.2.8, 2.2.9 et 2.2.11',
   'certificates.energy.note':
     'Lu le 23 décembre 2026 et non validé par un spécialiste. Tous les projets n’ont pas besoin d’une déclaration, et des exceptions existent : demandez au rapporteur, responsable ou conseiller. Flie ne calcule et n’envoie rien.',
+  'roofPremium.title': 'Prime pour un toit en amiante avec panneaux solaires (Flandre)',
+  'roofPremium.open': 'Prime pour un toit en amiante avec panneaux solaires',
+  'roofPremium.hint':
+    'Pour un hangar, une étable ou un entrepôt non chauffé dont tout le toit en amiante disparaît et qui reçoit des panneaux solaires. Le client demande la prime au gestionnaire de réseau ; Flie n’envoie rien.',
+  'roofPremium.follows': 'Ce qui en découle',
+  'roofPremium.check': 'Attention :',
+  'roofPremium.law':
+    'Arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 6.4.1/5/2, § 3. Une prime par bâtiment. L’offre signée et une facture d’au moins 10 % de l’enlèvement accompagnent la première demande, et aucune ne peut avoir plus de deux ans. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Demandez au gestionnaire de réseau son formulaire et si une autre prime est cumulable.',
+  'roofPremium.print': 'Imprimer cette fiche',
+  'roofPremium.found': 'Trouvé',
+  'roofPremium.missing': 'Manque',
+  'roofPremium.facts': 'Faits',
+  'roofPremium.yes': 'Oui',
+  'roofPremium.no': 'Non',
+  'roofPremium.areas': 'Surfaces et prix',
+  'roofPremium.days': 'Jours',
+  'roofPremium.daysHint': 'Vous pouvez aussi indiquer un jour prévu.',
+  'roofPremium.papers': 'Trouvé sur les documents',
+  'roofPremium.papersHint':
+    'Cochez ce que l’attestation signée, les factures et la demande mentionnent déjà.',
+  'roofPremium.field.home': 'Est-ce un logement ou un immeuble de logements ?',
+  'roofPremium.field.heated': 'Le bâtiment est-il chauffé ?',
+  'roofPremium.field.before2006':
+    'A-t-il été raccordé au réseau, ou son permis demandé, avant le 1er janvier 2006 ?',
+  'roofPremium.field.rebuilt': 'Est-il démoli et reconstruit ?',
+  'roofPremium.field.corrugatedDm2': 'Plaques ondulées en amiante (m²)',
+  'roofPremium.field.slatesDm2': 'Ardoises en amiante (m²)',
+  'roofPremium.field.underlayDm2': 'Sous-toiture en amiante (m²)',
+  'roofPremium.field.removalCents': 'Prix de l’enlèvement, hors TVA (€)',
+  'roofPremium.field.disposalCents': 'Prix de l’évacuation, hors TVA (€)',
+  'roofPremium.field.panelDm2': 'Surface d’un panneau solaire (m²)',
+  'roofPremium.field.panelCount': 'Nombre de nouveaux panneaux solaires',
+  'roofPremium.field.quoteSignedOn': 'Offre pour l’enlèvement signée',
+  'roofPremium.field.firstInvoiceOn': 'Première facture pour l’enlèvement',
+  'roofPremium.field.activationOn': 'Première demande envoyée (activation)',
+  'roofPremium.field.serviceOn': 'Panneaux solaires mis en service',
+  'roofPremium.field.notifiedOn': 'Panneaux solaires déclarés au gestionnaire de réseau',
+  'roofPremium.field.paymentAskedOn': 'Paiement demandé',
+  'roofPremium.paper.removalPrice': 'Le prix de l’enlèvement',
+  'roofPremium.paper.disposalPrice': 'Le prix de l’évacuation',
+  'roofPremium.paper.areaPerKind': 'Les m² par type d’amiante',
+  'roofPremium.paper.worksDeclaration':
+    'Le numéro de la déclaration de travaux (30bis) qui mentionne l’enlèvement de l’amiante',
+  'roofPremium.paper.fullyRemoved': 'Que tout l’amiante du toit ou de la sous-toiture est enlevé',
+  'roofPremium.paper.roofRenewed': 'Que toute la partie du toit en amiante a été renouvelée',
+  'roofPremium.paper.notHeated': 'Que le bâtiment n’est pas chauffé et n’est pas un logement',
+  'roofPremium.paper.handlingCertificate':
+    'Que la personne qui a enlevé l’amiante avait une attestation valable de traitements simples',
+  'roofPremium.paper.goodPractice':
+    'Que le travail a suivi le code de bonne pratique de l’OVAM, ou que le couvreur est membre de la charte amiante',
+  'roofPremium.paper.ownSite':
+    'Dans la demande : les panneaux sont sur un bâtiment du propre site du client',
+  'roofPremium.paper.installerCertificate':
+    'Dans la demande : le numéro de certificat de la personne qui valide les panneaux',
+  'roofPremium.none.flanders':
+    'Aucun chantier actif de ce projet ne se trouve en Flandre : cette prime ne s’applique pas.',
+  'roofPremium.none.home':
+    'Pas de prime : elle ne vaut pas pour un logement ou un immeuble de logements.',
+  'roofPremium.none.heated': 'Pas de prime : le toit doit être celui d’un bâtiment non chauffé.',
+  'roofPremium.none.before2006':
+    'Pas de prime : le bâtiment doit être raccordé, ou son permis demandé, avant le 1er janvier 2006.',
+  'roofPremium.none.rebuilt': 'Pas de prime : une reconstruction n’entre pas en ligne de compte.',
+  'roofPremium.empty':
+    'Indiquez ce que vous savez. Le montant, les derniers jours et les documents manquants apparaîtront ici.',
+  'roofPremium.confirm': 'Encore à confirmer : {list}',
+  'roofPremium.noArea': 'Indiquez les m² de toit en amiante pour voir le montant.',
+  'roofPremium.amount': '12 € par m² de toit assaini : {amount}.',
+  'roofPremium.capped':
+    'Au maximum {amount}, le prix de l’enlèvement et de l’évacuation hors TVA. À 12 € par m², ce serait {full}.',
+  'roofPremium.uncapped':
+    '12 € par m² de toit assaini : {amount}, mais jamais plus que le coût de l’enlèvement et de l’évacuation hors TVA. Indiquez les deux prix.',
+  'roofPremium.panelsEnough':
+    'Les panneaux couvrent {panels} m² ; il en faut au moins {needed}, un dixième du toit assaini.',
+  'roofPremium.panelsFew':
+    'Les panneaux couvrent {panels} m², mais il en faut au moins {needed}, un dixième du toit assaini.',
+  'roofPremium.date.activateBy':
+    'Le client doit envoyer la première demande au plus tard le {date}.',
+  'roofPremium.date.activatedLate':
+    'La première demande est trop tardive : le dernier jour est le {date}.',
+  'roofPremium.date.quoteOutside':
+    'L’offre n’a pas été signée dans les deux ans qui précèdent la première demande du {date}.',
+  'roofPremium.date.invoiceMissing':
+    'Il n’y avait pas encore de facture pour l’enlèvement lors de la première demande du {date}, et elle doit y être jointe.',
+  'roofPremium.date.serviceEarly':
+    'Les panneaux solaires ont été mis en service avant la première facture de l’enlèvement, du {date}. Cela peut coûter toute la prime.',
+  'roofPremium.date.notifyBy':
+    'Les panneaux solaires doivent être déclarés au gestionnaire de réseau au plus tard le {date}.',
+  'roofPremium.date.notifiedLate':
+    'Les panneaux solaires ont été déclarés après le dernier jour, le {date}.',
+  'roofPremium.date.askBy': 'Le client doit demander le paiement au plus tard le {date}.',
+  'roofPremium.date.askedLate': 'Le paiement a été demandé après le dernier jour, le {date}.',
+  'roofPremium.papersAll': 'Tout ce que les documents doivent mentionner est coché.',
+  'roofPremium.papersMissing':
+    'Pas encore trouvé sur les documents : {count} sur 11. La liste figure ci-dessous.',
+  'roofPremium.wrong':
+    '« {field} » n’est pas un nombre que Flie peut lire. Utilisez au maximum deux décimales.',
+  'roofPremium.confirmRemove': 'Supprimer les données de cette prime pour ce projet ?',
   'energyDeclaration.title': 'Déclaration PEB (Flandre)',
   'energyDeclaration.open': 'Qui doit faire la déclaration, et pour quand',
   'energyDeclaration.hint':

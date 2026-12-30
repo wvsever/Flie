@@ -153,6 +153,9 @@ describe('retention of ended and archived records', () => {
         'INSERT INTO project_energy_declarations (project_id, created_at, updated_at) VALUES (?1, ?2, ?2)',
       ).bind(old.project, on(cutoff())),
       env.DB.prepare(
+        "INSERT INTO project_roof_premiums (project_id, facts, created_at, updated_at) VALUES (?1, '{}', ?2, ?2)",
+      ).bind(old.project, on(cutoff())),
+      env.DB.prepare(
         "INSERT INTO held_amounts (id, project_id, side, party, form, amount_cents, rule, created_at, updated_at) VALUES (?1, ?2, 'ours', 'Bank (synthetic)', 'deposit', 100, 'breyne', ?3, ?3)",
       ).bind(held, old.project, on(cutoff())),
       env.DB.prepare(

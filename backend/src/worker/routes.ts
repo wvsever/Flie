@@ -201,6 +201,9 @@ export type RouteId =
   | 'project.energyDeclaration.get'
   | 'project.energyDeclaration.save'
   | 'project.energyDeclaration.remove'
+  | 'project.roofPremium.get'
+  | 'project.roofPremium.save'
+  | 'project.roofPremium.remove'
   | 'project.acceptanceRecords.list'
   | 'project.acceptanceRecords.add'
   | 'acceptanceRecord.remove'
@@ -1224,6 +1227,15 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'project.energyDeclaration.get',
       PUT: 'project.energyDeclaration.save',
       DELETE: 'project.energyDeclaration.remove',
+    },
+  },
+  // The premium for an asbestos roof replaced under solar panels (BC111).
+  {
+    path: '/projects/:id/roof-premium',
+    methods: {
+      GET: 'project.roofPremium.get',
+      PUT: 'project.roofPremium.save',
+      DELETE: 'project.roofPremium.remove',
     },
   },
   // The records of the whole works or one phase, also signed on the screen (ADR 0194).

@@ -150,7 +150,9 @@ describe('the letter to the neighbours (BC103)', () => {
       enabled: false,
       letters: [],
     });
-    expect((await send('POST', letters, admin, { id: HARBOUR, ...letter, permitId }, {})).status).toBe(503);
+    expect(
+      (await send('POST', letters, admin, { id: HARBOUR, ...letter, permitId }, {})).status,
+    ).toBe(503);
   });
 
   it('is stored encrypted, exported opened, and goes with the contact', async () => {
