@@ -36,7 +36,7 @@ describe('PublicLevyPage (BC118)', () => {
         .flush({ projectLabel: 'Quay (demo)', valueCents, term: null, weather: [], daysOff: [] });
       http
         .expectOne('/api/v1/tenders')
-        .flush({ tenders: [{ projectId: 'p1', closesOn: '2027-03-15' }] });
+        .flush({ tenders: [{ projectId: 'p1', refusedOn: null, closesOn: '2027-03-15' }] });
     }
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;

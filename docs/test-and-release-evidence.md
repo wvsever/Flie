@@ -293,3 +293,7 @@
 | [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
 | [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |
+| [EV-d07632df-e085-45f2-99de-17df4e2d04d3](evidence/ev-d07632df-e085-45f2-99de-17df4e2d04d3.md#ev-d07632df-e085-45f2-99de-17df4e2d04d3) | When the authority is late on public works (BC117) |
+| [EV-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3](evidence/ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3.md#ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3) | Days of the contract term used (BC97) |
+| [EV-8919feab-0e8b-4e9f-abf9-9033f2460d50](evidence/ev-8919feab-0e8b-4e9f-abf9-9033f2460d50.md#ev-8919feab-0e8b-4e9f-abf9-9033f2460d50) | A new levy or a price shock (BC118) |
+| [EV-c7749182-8736-4613-b154-f3fc2323695e](evidence/ev-c7749182-8736-4613-b154-f3fc2323695e.md#ev-c7749182-8736-4613-b154-f3fc2323695e) | Finished works as references (BC114) |

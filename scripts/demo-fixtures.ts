@@ -215,6 +215,8 @@ export interface DemoText {
     readonly record: string;
     readonly school: string;
   };
+  /** Finished works kept as references, from before the company used Flie (BC114). */
+  readonly references: { readonly roof: string; readonly gutters: string; readonly hall: string };
   /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
   readonly trainings: {
     readonly formwork: string;
@@ -643,6 +645,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
       school: 'De toezichter vroeg ter plaatse een extra deur naar de speelplaats (demo)',
     },
+    references: {
+      roof: 'Dakrenovatie bibliotheek (demo)',
+      gutters: 'Zinken goten sporthal (demo)',
+      hall: 'Nieuw dak gemeentelijke loods (demo)',
+    },
     trainings: {
       formwork: 'Veilig bekisten (demo)',
       formworkBy: 'Opleidingscentrum Voorbeeld (demo)',
@@ -985,6 +992,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       record:
         'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
       school: 'Le surveillant a demandé sur place une porte de plus vers la cour (démo)',
+    },
+    references: {
+      roof: 'Rénovation du toit de la bibliothèque (démo)',
+      gutters: 'Gouttières en zinc de la salle de sport (démo)',
+      hall: 'Nouveau toit du hangar communal (démo)',
     },
     trainings: {
       formwork: 'Coffrage en sécurité (démo)',

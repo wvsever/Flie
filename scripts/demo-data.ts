@@ -1577,6 +1577,51 @@ async function publicContract(): Promise<void> {
     receivedOn: addDays(today, -80),
     receivedCents: 3_226_667,
   });
+  // The term of 120 working days, with a stop of two weeks the town ordered (BC97, BC117).
+  await api('admin', 'PUT', `/projects/${project}/public-term`, {
+    version: 0,
+    termCount: 120,
+    termUnit: 'working',
+    saturdays: false,
+    startLetterOn: addDays(today, -105),
+    startOn: addDays(today, -84),
+    largeWorks: false,
+    termCriterion: false,
+    extraDays: 0,
+    acceptedDays: [],
+    stoppages: [{ from: addDays(today, -42), restartedOn: addDays(today, -28) }],
+  });
+  // Finished works kept as references (BC114, ADR 0224): one certificate is still to be asked.
+  for (const reference of [
+    {
+      title: text.references.roof,
+      amountCents: 6_000_000,
+      startedOn: addDays(today, -700),
+      endedOn: addDays(today, -610),
+      certificateAskedOn: addDays(today, -600),
+      certificateReceivedOn: addDays(today, -570),
+    },
+    {
+      title: text.references.gutters,
+      amountCents: 9_200_000,
+      startedOn: addDays(today, -500),
+      endedOn: addDays(today, -400),
+      certificateAskedOn: addDays(today, -40),
+    },
+    {
+      title: text.references.hall,
+      amountCents: 18_000_000,
+      shareBasisPoints: 4_000,
+      startedOn: addDays(today, -380),
+      endedOn: addDays(today, -200),
+    },
+  ])
+    await api('admin', 'POST', '/project-references', {
+      id: randomUUID(),
+      client: text.town,
+      category: 'D8',
+      ...reference,
+    });
   const received = { projectId: project, version: 0, suspendedDays: 0 };
   const [paid, open] = [randomUUID(), randomUUID()];
   await api('admin', 'PUT', `/public-claims/${paid}`, {
@@ -6055,6 +6100,13 @@ const DATE_COLUMNS = new Set([
   'occurred_on',
   'answer_by',
   'figures_sent_on',
+  // The term of a public works contract, a late payment (BC97, BC117) and references (BC114).
+  'start_letter_on',
+  'start_on',
+  'balance_paid_on',
+  'slow_notice_on',
+  'certificate_asked_on',
+  'certificate_received_on',
   // The statement on wages due in the chain (BC36).
   'wage_statement_signed_on',
   // Appliances in service and energy evidence (BC57, BC62).
@@ -6255,7 +6307,10 @@ const DATE_COLUMNS = new Set([
   'counts_from',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
-const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
+const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix' | 'days' | 'stops'> = {
+  // The accepted bad-weather days and the stops of a public works contract (BC97, BC117).
+  'public_terms.accepted_days': 'days',
+  'public_terms.stoppages': 'stops',
   'schedule_revisions.shifts': 'plan',
   'schedule_revision_parts.shifts': 'plan',
   'audit_events.metadata': 'audit',
@@ -6359,6 +6414,14 @@ async function writeSnapshot(file: string): Promise<string> {
       const json = JSON_DATES[`${table}.${column}`];
       if (json === 'plan') {
         return `(SELECT json_group_array(json_set(j.value, '$.date', date(json_extract(j.value, '$.date'), '{{DAYS}} days'))) FROM json_each(${c}) AS j)`;
+      }
+      if (json === 'days') {
+        return `(SELECT json_group_array(date(j.value, '{{DAYS}} days')) FROM json_each(${c}) AS j)`;
+      }
+      if (json === 'stops') {
+        const moved = (field: string): string =>
+          `date(json_extract(j.value, '$.${field}'), '{{DAYS}} days')`;
+        return `(SELECT json_group_array(json_object('from', ${moved('from')}, 'restartedOn', ${moved('restartedOn')})) FROM json_each(${c}) AS j)`;
       }
       if (json === 'audit') {
         const at = `json_extract(${c}, '$.occurredAt')`;
