@@ -14440,4 +14440,91 @@ export const pagesNl: PageMessages = {
   'eInvoice.send.error.look-first': 'Kijk eerst bij je aanbieder en noteer hier wat er gebeurde.',
   'eInvoice.send.error.not-open': 'Iemand noteerde al wat er gebeurde. Laad de pagina opnieuw.',
   'eInvoice.connect': 'Je Peppol-aanbieder verbinden',
+  'preventionService.title': 'De rekening van de preventiedienst',
+  'preventionService.hint':
+    'Controleer wat je externe preventiedienst aanrekent, bekijk wat inbegrepen is en weet wat de laatste dag is om op te zeggen.',
+  'preventionService.add': 'Een jaar toevoegen',
+  'preventionService.changing': 'Het jaar wijzigen',
+  'preventionService.years': 'Jaren',
+  'preventionService.year': 'Jaar',
+  'preventionService.rate': 'Tarief per werknemer voor een volledig jaar (€)',
+  'preventionService.rateHint': 'Zoals op de rekening staat, zonder btw. Het verandert elk jaar.',
+  'preventionService.billed': 'Aangerekend vast bedrag, zonder btw (€)',
+  'preventionService.invoice': 'Factuurnummer',
+  'preventionService.group': 'Tariefgroep (1 tot 5)',
+  'preventionService.groupHint':
+    'Flie kent de groep van de bouw niet: ze staat op je contract of rekening.',
+  'preventionService.adviser': 'Eigen preventieadviseur met niveau I of II',
+  'preventionService.adviserHint': 'Dit bepaalt hoe vaak de dienst langskomt en wat inbegrepen is.',
+  'preventionService.yes': 'Ja',
+  'preventionService.no': 'Nee',
+  'preventionService.visited': 'Laatste bezoek van de dienst',
+  'preventionService.rateShown': '{amount} per werknemer',
+  'preventionService.billedShown': '{amount} aangerekend',
+  'preventionService.groupShown': 'tariefgroep {group}',
+  'preventionService.visitedShown': 'bezocht op {day}',
+  'preventionService.count': 'Wie telt mee',
+  'preventionService.whole': 'In alle twaalf maanden: {count}.',
+  'preventionService.part': 'In een deel van het jaar: {count}.',
+  'preventionService.examined':
+    'Vink aan wie dat jaar een eigen prestatie kreeg, zoals een onderzoek: dan is het volledige bedrag verschuldigd. Flie bewaart en verstuurt de vinkjes niet.',
+  'preventionService.month': '{name}: {count} maand',
+  'preventionService.months': '{name}: {count} maanden',
+  'preventionService.expected':
+    'Verwacht: {amount} ({full} volledige bedragen en {twelfths} twaalfden)',
+  'preventionService.same': 'Op de rekening staat hetzelfde bedrag.',
+  'preventionService.more':
+    'Op de rekening staat {billed}: {amount} meer dan verwacht. Vraag de dienst welke werknemers hij telde.',
+  'preventionService.less': 'Op de rekening staat {billed}: {amount} minder dan verwacht.',
+  'preventionService.noRate': 'Vul het tarief van de rekening in om het verwachte bedrag te zien.',
+  'preventionService.countLaw':
+    'Uit de tewerkstellingen van je eigen werknemers in Flie: een twaalfde van het tarief per kalendermaand met minstens één dag (Codex over het welzijn op het werk, art. II.3-15). Hoe leerlingen, studenten en flexi-jobbers tellen, staat niet vast: vraag het de dienst. Nagekeken door AI, niet door een jurist.',
+  'preventionService.notice': 'Het contract opzeggen',
+  'preventionService.lastDay':
+    'Een opzegging ten laatste op {day} beëindigt het contract op {end}.',
+  'preventionService.noticeDay': 'Dag waarop je opzegt',
+  'preventionService.noticeEnd': 'Opzegging op {day}: het contract eindigt op {end}.',
+  'preventionService.noticeLaw':
+    'Minstens zes maanden vanaf de eerste dag van de volgende maand, altijd eindigend op 31 december (art. II.3-13). Je contract kan meer bepalen: lees het eerst.',
+  'preventionService.included': 'Wat inbegrepen is',
+  'preventionService.ask.group':
+    'Welke tariefgroep gebruikt je dienst voor jou? Vul ze hierboven in om te zien wanneer het volgende bezoek moet komen.',
+  'preventionService.ask.adviser':
+    'Heeft het bedrijf een eigen preventieadviseur met niveau I of II? Het volgende bezoek hangt ervan af.',
+  'preventionService.ask.visit':
+    'Geen bezoek genoteerd, en geen contract bij Preventiedocumenten om het eerste vanaf te tellen.',
+  'preventionService.firstVisit':
+    'Geen bezoek genoteerd. Het eerste moet er ten laatste op {day} zijn.',
+  'preventionService.nextVisit': 'Het volgende bezoek moet er ten laatste op {day} zijn.',
+  'preventionService.includedLaw':
+    'Voor een bedrijf zonder eigen preventieadviseur van niveau I of II (art. II.3-16). Met zo iemand wordt de bijdrage omgezet in preventie-eenheden: vraag de dienst naar het saldo. Bezoeken: art. II.3-54 en II.3-55.',
+  'preventionService.missing':
+    'Vink aan wat je vroeg maar niet kreeg, voor een brief aan de dienst.',
+  'preventionService.service.risks': 'Hulp bij de risicoanalyse',
+  'preventionService.service.measures': 'Voorstellen voor preventiemaatregelen',
+  'preventionService.service.health':
+    'Gezondheidstoezicht: onderzoeken, spontane raadplegingen, bezoeken vóór de werkhervatting',
+  'preventionService.service.health-file':
+    'Inzage van werknemers in hun gezondheidsdossier binnen vijf werkdagen',
+  'preventionService.service.screens': 'Hulp bij beeldschermwerk',
+  'preventionService.service.food': 'Hulp bij voedselhygiëne',
+  'preventionService.service.committee': 'De vergaderingen van het Comité bijwonen',
+  'preventionService.service.accident': 'Bijstand na een ernstig arbeidsongeval, tot vijf uur',
+  'preventionService.service.psychosocial':
+    "Een verzoek van een werknemer over psychosociale risico's",
+  'preventionService.service.visits': 'Het verkennende bezoek en de periodieke bedrijfsbezoeken',
+  'preventionService.service.advice': 'Het beleidsadvies',
+  'preventionService.service.inventory': 'De online inventaris van de prestaties',
+  'preventionService.letter': 'Ingebrekestelling van de preventiedienst',
+  'preventionService.letter.to': 'Aan {service}',
+  'preventionService.letter.date': '{day}',
+  'preventionService.letter.ask':
+    'In ruil voor de forfaitaire minimumbijdrage heeft ons bedrijf recht op de prestaties van artikel II.3-16 van de Codex over het welzijn op het werk. Deze werden niet uitgevoerd. Wij stellen u in gebreke om dat alsnog te doen (artikel II.3-21 van de Codex):',
+  'preventionService.letter.answer':
+    'Laat ons schriftelijk weten op welke dag elk ervan wordt uitgevoerd.',
+  'preventionService.letter.copy':
+    'Een afschrift van deze ingebrekestelling moet aan uw adviescomité worden voorgelegd.',
+  'preventionService.letter.sign': 'Naam en handtekening: …………………………',
+  'preventionService.letterLaw':
+    'Flie verstuurt niets. Of de bijdrage nog verschuldigd is wanneer een dienst in gebreke blijft, is een juridische vraag: win advies in voor je stopt met betalen.',
 };

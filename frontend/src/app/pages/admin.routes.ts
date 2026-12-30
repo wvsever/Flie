@@ -238,6 +238,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/prevention',
     loadComponent: () => import('./prevention-documents').then((m) => m.PreventionDocuments),
   },
+  // The external prevention service's bill (BC107, ADR 0234), linked from the page above.
+  { path: 'settings/prevention-service', loadComponent: () => import('./prevention-service') },
   // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
   // public works contract.
   {

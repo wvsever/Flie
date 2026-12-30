@@ -288,6 +288,10 @@ export type RouteId =
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
   | 'vehicleCost.remove'
+  | 'preventionServiceYears.list'
+  | 'preventionServiceYears.add'
+  | 'preventionServiceYear.update'
+  | 'preventionServiceYear.remove'
   | 'vehicleLoads.list'
   | 'vehicleLoads.add'
   | 'vehicleLoad.update'
@@ -1310,6 +1314,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/vehicle-costs/:id',
     methods: { PUT: 'vehicleCost.update', DELETE: 'vehicleCost.remove' },
+  },
+  {
+    path: '/prevention-service-years',
+    methods: { GET: 'preventionServiceYears.list', POST: 'preventionServiceYears.add' },
+  },
+  {
+    path: '/prevention-service-years/:id',
+    methods: { PUT: 'preventionServiceYear.update', DELETE: 'preventionServiceYear.remove' },
   },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {

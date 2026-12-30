@@ -342,6 +342,23 @@ export const REGISTERS = {
     order: 'cost_on DESC, created_at DESC, id',
     max: 10_000,
   },
+  /** The bill of the external prevention service, one line per year (BC107, ADR 0234). */
+  preventionServiceYears: {
+    table: 'prevention_service_years',
+    resource: 'prevention-service-year',
+    fields: {
+      year: { column: 'year', type: 'number', min: 2020, max: 2100, required: true },
+      tariffGroup: { column: 'tariff_group', type: 'number', min: 1, max: 5 },
+      rateCents: { column: 'rate_cents', type: 'number', min: 1, max: 100_000 },
+      billedCents: { column: 'billed_cents', type: 'number', min: 0, max: 100_000_000 },
+      invoiceNumber: { column: 'invoice_number', type: 'text', max: 60 },
+      ownAdviser: { column: 'own_adviser', type: 'choice', values: ['yes', 'no'] },
+      visitedOn: { column: 'visited_on', type: 'day', past: true },
+    },
+    audit: ['year'],
+    order: 'year DESC, id',
+    max: 100,
+  },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;
 

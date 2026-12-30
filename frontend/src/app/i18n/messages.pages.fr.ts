@@ -14595,4 +14595,90 @@ export const pagesFr: PageMessages = {
     'Vérifiez d’abord chez votre fournisseur, puis notez ici ce qu’il en est.',
   'eInvoice.send.error.not-open': 'Quelqu’un a déjà noté ce qu’il en est. Rechargez la page.',
   'eInvoice.connect': 'Connecter votre fournisseur Peppol',
+  'preventionService.title': 'La facture du service de prévention',
+  'preventionService.hint':
+    'Vérifiez ce que facture votre service externe de prévention, voyez ce qui est compris et sachez quel est le dernier jour pour résilier.',
+  'preventionService.add': 'Ajouter une année',
+  'preventionService.changing': 'Modifier l’année',
+  'preventionService.years': 'Années',
+  'preventionService.year': 'Année',
+  'preventionService.rate': 'Tarif par travailleur pour une année complète (€)',
+  'preventionService.rateHint': 'Tel qu’indiqué sur la facture, hors TVA. Il change chaque année.',
+  'preventionService.billed': 'Montant forfaitaire facturé, hors TVA (€)',
+  'preventionService.invoice': 'Numéro de facture',
+  'preventionService.group': 'Groupe tarifaire (1 à 5)',
+  'preventionService.groupHint':
+    'Flie ne connaît pas le groupe de la construction : il figure sur votre contrat ou facture.',
+  'preventionService.adviser': 'Conseiller en prévention interne de niveau I ou II',
+  'preventionService.adviserHint': 'Cela détermine la fréquence des visites et ce qui est compris.',
+  'preventionService.yes': 'Oui',
+  'preventionService.no': 'Non',
+  'preventionService.visited': 'Dernière visite du service',
+  'preventionService.rateShown': '{amount} par travailleur',
+  'preventionService.billedShown': '{amount} facturés',
+  'preventionService.groupShown': 'groupe tarifaire {group}',
+  'preventionService.visitedShown': 'visite le {day}',
+  'preventionService.count': 'Qui compte',
+  'preventionService.whole': 'Pendant les douze mois : {count}.',
+  'preventionService.part': 'Pendant une partie de l’année : {count}.',
+  'preventionService.examined':
+    'Cochez qui a reçu cette année-là une prestation individuelle, comme un examen : le montant complet est alors dû. Flie ne conserve et n’envoie aucune coche.',
+  'preventionService.month': '{name} : {count} mois',
+  'preventionService.months': '{name} : {count} mois',
+  'preventionService.expected':
+    'Attendu : {amount} ({full} montants complets et {twelfths} douzièmes)',
+  'preventionService.same': 'La facture indique le même montant.',
+  'preventionService.more':
+    'La facture indique {billed} : {amount} de plus que prévu. Demandez au service quels travailleurs il a comptés.',
+  'preventionService.less': 'La facture indique {billed} : {amount} de moins que prévu.',
+  'preventionService.noRate': 'Saisissez le tarif de la facture pour voir le montant attendu.',
+  'preventionService.countLaw':
+    'D’après les occupations de vos propres travailleurs dans Flie : un douzième du tarif par mois civil comptant au moins un jour (Code du bien-être au travail, art. II.3-15). La manière de compter les apprentis, étudiants et flexi-jobs n’est pas établie : demandez au service. Vérifié par une IA, pas par un juriste.',
+  'preventionService.notice': 'Résilier le contrat',
+  'preventionService.lastDay': 'Une résiliation au plus tard le {day} met fin au contrat le {end}.',
+  'preventionService.noticeDay': 'Jour de la résiliation',
+  'preventionService.noticeEnd': 'Résiliation le {day} : le contrat prend fin le {end}.',
+  'preventionService.noticeLaw':
+    'Au moins six mois à partir du premier jour du mois suivant, se terminant toujours le 31 décembre (art. II.3-13). Votre contrat peut prévoir davantage : lisez-le d’abord.',
+  'preventionService.included': 'Ce qui est compris',
+  'preventionService.ask.group':
+    'Quel groupe tarifaire votre service applique-t-il ? Saisissez-le ci-dessus pour voir quand la prochaine visite est prévue.',
+  'preventionService.ask.adviser':
+    'L’entreprise a-t-elle un conseiller en prévention interne de niveau I ou II ? La prochaine visite en dépend.',
+  'preventionService.ask.visit':
+    'Aucune visite notée, et aucun contrat dans Documents de prévention pour calculer la première.',
+  'preventionService.firstVisit':
+    'Aucune visite notée. La première doit avoir lieu au plus tard le {day}.',
+  'preventionService.nextVisit': 'La prochaine visite doit avoir lieu au plus tard le {day}.',
+  'preventionService.includedLaw':
+    'Pour une entreprise sans conseiller en prévention interne de niveau I ou II (art. II.3-16). Sinon, la cotisation est convertie en unités de prévention : demandez le solde au service. Visites : art. II.3-54 et II.3-55.',
+  'preventionService.missing':
+    'Cochez ce que vous avez demandé sans l’obtenir, pour une lettre au service.',
+  'preventionService.service.risks': 'Aide à l’analyse des risques',
+  'preventionService.service.measures': 'Propositions de mesures de prévention',
+  'preventionService.service.health':
+    'Surveillance de la santé : examens, consultations spontanées, visites de pré-reprise',
+  'preventionService.service.health-file':
+    'Accès des travailleurs à leur dossier de santé dans les cinq jours ouvrables',
+  'preventionService.service.screens': 'Aide pour le travail sur écran',
+  'preventionService.service.food': 'Aide pour l’hygiène alimentaire',
+  'preventionService.service.committee': 'Participation aux réunions du Comité',
+  'preventionService.service.accident': 'Assistance après un accident grave, jusqu’à cinq heures',
+  'preventionService.service.psychosocial':
+    'La demande d’un travailleur concernant les risques psychosociaux',
+  'preventionService.service.visits': 'La visite exploratoire et les visites périodiques',
+  'preventionService.service.advice': 'L’avis stratégique',
+  'preventionService.service.inventory': 'L’inventaire en ligne des prestations',
+  'preventionService.letter': 'Mise en demeure du service de prévention',
+  'preventionService.letter.to': 'À {service}',
+  'preventionService.letter.date': '{day}',
+  'preventionService.letter.ask':
+    'En contrepartie de la cotisation forfaitaire minimale, notre entreprise a droit aux prestations de l’article II.3-16 du Code du bien-être au travail. Celles-ci n’ont pas été effectuées. Nous vous mettons en demeure de les exécuter (article II.3-21 du Code) :',
+  'preventionService.letter.answer':
+    'Veuillez nous communiquer par écrit la date d’exécution de chacune d’elles.',
+  'preventionService.letter.copy':
+    'Une copie de cette mise en demeure doit être soumise à votre comité d’avis.',
+  'preventionService.letter.sign': 'Nom et signature : …………………………',
+  'preventionService.letterLaw':
+    'Flie n’envoie rien. Savoir si la cotisation reste due lorsqu’un service demeure en défaut est une question juridique : demandez conseil avant de cesser de payer.',
 };

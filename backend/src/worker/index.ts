@@ -2502,6 +2502,7 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const preventionServiceYearsRoutes = registerRoutes(REGISTERS.preventionServiceYears);
 
 /** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
 const OFFICE_HANDLERS = {
@@ -2552,6 +2553,10 @@ const OFFICE_HANDLERS = {
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
   'vehicleCost.remove': vehicleCostsRoutes.remove,
+  'preventionServiceYears.list': preventionServiceYearsRoutes.list,
+  'preventionServiceYears.add': preventionServiceYearsRoutes.add,
+  'preventionServiceYear.update': preventionServiceYearsRoutes.update,
+  'preventionServiceYear.remove': preventionServiceYearsRoutes.remove,
   // Its photos go first.
   'damageFile.remove': siteRead(
     (c) => damagePhotos.removeDamageFile(damageDeps(c), c.actor, id(c)),

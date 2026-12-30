@@ -11288,6 +11288,104 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /prevention-service-years:
+    get:
+      operationId: listPreventionServiceYears
+      summary: What the external prevention service billed per year, newest first (administrators, BC107, ADR 0234).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionServiceYear' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionServiceYear
+      summary: Add a year of the external prevention service.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 100 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionServiceYearFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionServiceYear' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionServiceYear' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /prevention-service-years/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePreventionServiceYear
+      summary: Change a year of the external prevention service against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionServiceYearFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionServiceYear' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePreventionServiceYear
+      summary: Remove a year of the external prevention service.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /vehicle-loads:
     get:
       operationId: listVehicleLoads
@@ -25804,6 +25902,34 @@ components:
     VehicleCost:
       allOf:
         - $ref: '#/components/schemas/VehicleCostFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PreventionServiceYearFields:
+      type: object
+      description: >-
+        A year of the external prevention service, as its bill says. rateCents is one worker's amount for a full year,
+        without VAT. ownAdviser says whether the company's own adviser completed level I or II. Null is not known.
+      required: [year]
+      properties:
+        year:
+          {
+            type: integer,
+            minimum: 2020,
+            maximum: 2100,
+            description: One line per year; a second is 409 already-recorded.,
+          }
+        tariffGroup: { type: [integer, 'null'], minimum: 1, maximum: 5 }
+        rateCents: { type: [integer, 'null'], minimum: 1, maximum: 100000 }
+        billedCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000 }
+        invoiceNumber: { type: [string, 'null'], maxLength: 60 }
+        ownAdviser: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        visitedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    PreventionServiceYear:
+      allOf:
+        - $ref: '#/components/schemas/PreventionServiceYearFields'
         - type: object
           required: [id, version]
           properties:

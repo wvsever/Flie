@@ -14190,4 +14190,87 @@ export const pagesEn = {
   'eInvoice.send.error.look-first': 'Look at your provider first, and note here what happened.',
   'eInvoice.send.error.not-open': 'Somebody already noted what happened. Reload the page.',
   'eInvoice.connect': 'Connect your Peppol provider',
+  'preventionService.title': "The prevention service's bill",
+  'preventionService.hint':
+    'Check what your external prevention service bills, see what is included, and know the last day to give notice.',
+  'preventionService.add': 'Add a year',
+  'preventionService.changing': 'Change the year',
+  'preventionService.years': 'Years',
+  'preventionService.year': 'Year',
+  'preventionService.rate': 'Rate per worker for a full year (€)',
+  'preventionService.rateHint': 'As printed on the bill, without VAT. It changes each year.',
+  'preventionService.billed': 'Fixed amount billed, without VAT (€)',
+  'preventionService.invoice': 'Invoice number',
+  'preventionService.group': 'Rate group (1 to 5)',
+  'preventionService.groupHint':
+    'Flie does not know the group of construction: it is on your contract or bill.',
+  'preventionService.adviser': 'Own prevention adviser with level I or II',
+  'preventionService.adviserHint': 'It decides how often the service visits and what is included.',
+  'preventionService.yes': 'Yes',
+  'preventionService.no': 'No',
+  'preventionService.visited': 'Last visit of the service',
+  'preventionService.rateShown': '{amount} per worker',
+  'preventionService.billedShown': '{amount} billed',
+  'preventionService.groupShown': 'rate group {group}',
+  'preventionService.visitedShown': 'visited on {day}',
+  'preventionService.count': 'Who counts',
+  'preventionService.whole': 'In all twelve months: {count}.',
+  'preventionService.part': 'In a part of the year: {count}.',
+  'preventionService.examined':
+    'Tick who had a service of their own that year, such as an examination: the full amount is then due. Flie keeps no tick and sends none.',
+  'preventionService.month': '{name}: {count} month',
+  'preventionService.months': '{name}: {count} months',
+  'preventionService.expected': 'Expected: {amount} ({full} full amounts and {twelfths} twelfths)',
+  'preventionService.same': 'The bill shows the same amount.',
+  'preventionService.more':
+    'The bill says {billed}: {amount} more than expected. Ask the service which workers it counted.',
+  'preventionService.less': 'The bill says {billed}: {amount} less than expected.',
+  'preventionService.noRate': 'Type the rate from the bill to see the expected amount.',
+  'preventionService.countLaw':
+    'From the engagements of your own workers in Flie: one twelfth of the rate per calendar month with at least one day (Code on well-being at work, art. II.3-15). How apprentices, students and flexi-job workers count is not settled: ask the service. AI review, no lawyer.',
+  'preventionService.notice': 'Ending the contract',
+  'preventionService.lastDay': 'Notice given by {day} ends the contract on {end}.',
+  'preventionService.noticeDay': 'Day you give notice',
+  'preventionService.noticeEnd': 'Notice on {day}: the contract ends on {end}.',
+  'preventionService.noticeLaw':
+    'At least six months from the first day of the next month, always ending on 31 December (art. II.3-13). Your contract may say more: read it first.',
+  'preventionService.included': 'What is included',
+  'preventionService.ask.group':
+    'Which rate group does your service use for you? Type it above to see when the next visit is due.',
+  'preventionService.ask.adviser':
+    'Does the company have its own prevention adviser with level I or II? The next visit depends on it.',
+  'preventionService.ask.visit':
+    'No visit recorded, and no contract under Prevention documents to count the first one from.',
+  'preventionService.firstVisit': 'No visit recorded. The first one is due by {day}.',
+  'preventionService.nextVisit': 'The next visit is due by {day}.',
+  'preventionService.includedLaw':
+    'For a company without its own prevention adviser of level I or II (art. II.3-16). With one, the contribution becomes prevention units: ask the service for the balance. Visits: arts. II.3-54 and II.3-55.',
+  'preventionService.missing':
+    'Tick what you asked for and did not get, for a letter to the service.',
+  'preventionService.service.risks': 'Help with the risk analysis',
+  'preventionService.service.measures': 'Proposals for prevention measures',
+  'preventionService.service.health':
+    'Health surveillance: examinations, spontaneous consultations, visits before returning to work',
+  'preventionService.service.health-file':
+    'Access of workers to their health file within five working days',
+  'preventionService.service.screens': 'Help with screen work',
+  'preventionService.service.food': 'Help with food hygiene',
+  'preventionService.service.committee': 'Attending the meetings of the Committee',
+  'preventionService.service.accident': 'Help after a serious accident, up to five hours',
+  'preventionService.service.psychosocial': "A worker's request about psychosocial risks",
+  'preventionService.service.visits': 'The first and periodic visits to the company',
+  'preventionService.service.advice': 'The advice on the prevention policy',
+  'preventionService.service.inventory': 'The online inventory of what was done',
+  'preventionService.letter': 'Formal notice to the prevention service',
+  'preventionService.letter.to': 'To {service}',
+  'preventionService.letter.date': '{day}',
+  'preventionService.letter.ask':
+    'In return for the fixed minimum contribution our company is entitled to the services of article II.3-16 of the Code on well-being at work. These were not carried out. We put you formally on notice to do so (article II.3-21 of the Code):',
+  'preventionService.letter.answer':
+    'Please tell us in writing on which day each of them will be carried out.',
+  'preventionService.letter.copy':
+    'A copy of this notice has to be put before your advisory committee.',
+  'preventionService.letter.sign': 'Name and signature: …………………………',
+  'preventionService.letterLaw':
+    'Flie sends nothing. Whether the contribution is still due when a service stays in default is a legal question: ask before you stop paying.',
 } as const;

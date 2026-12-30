@@ -178,6 +178,7 @@ describe('office registers', () => {
     '/damage-files',
     '/vehicle-loads',
     '/vehicle-costs',
+    '/prevention-service-years',
   ])('%s is for administrators only', async (path) => {
     for (const [cookie, status] of [
       [supervisor, 403],
@@ -971,6 +972,65 @@ describe('what a vehicle costs (BC45, ADR 0215)', () => {
     await keepYears(1);
     await nightly();
     expect((await list('/vehicle-costs')).records.map((one) => one.id)).toEqual([kept.id]);
+  });
+});
+
+describe("the prevention service's bill (BC107, ADR 0234)", () => {
+  const BILL = {
+    year: 2026,
+    tariffGroup: null,
+    rateCents: 11_200,
+    billedCents: 149_333,
+    invoiceNumber: 'SYNTH-1',
+    ownAdviser: null,
+    visitedOn: null,
+  };
+
+  it('keeps one line per year, newest first, and audits the year only', async () => {
+    const old = await add('/prevention-service-years', { ...BILL, year: 2025, rateCents: null });
+    const line = await add('/prevention-service-years', BILL);
+    expect((await list('/prevention-service-years')).records.map(({ id }) => id)).toEqual([
+      line.id,
+      old.id,
+    ]);
+    expect(
+      await reasonOf(
+        await api('POST', '/prevention-service-years', { id: crypto.randomUUID(), ...BILL }),
+      ),
+    ).toEqual([409, undefined, 'already-recorded']);
+    const audit = await env.DB.prepare('SELECT metadata FROM audit_events WHERE resource_id = ?')
+      .bind(line.id)
+      .first<string>('metadata');
+    expect(JSON.parse(audit ?? '')).toEqual({ year: 2026 });
+  });
+
+  it('refuses a later visit, a sixth rate group and an unknown answer', async () => {
+    const refused = async (over: Fields) =>
+      reasonOf(
+        await api('POST', '/prevention-service-years', {
+          id: crypto.randomUUID(),
+          ...BILL,
+          ...over,
+        }),
+      );
+    expect(await refused({ visitedOn: addDays(today, 1) })).toEqual([
+      422,
+      'visitedOn',
+      'not-after-today',
+    ]);
+    expect(await refused({ tariffGroup: 6 })).toEqual([422, 'tariffGroup', 'range']);
+    expect(await refused({ ownAdviser: 'maybe' })).toEqual([422, 'ownAdviser', 'unknown']);
+  });
+
+  it('lets an ended year go with the period of ended records', async () => {
+    const year = Number(yearsBefore(today, 1).slice(0, 4));
+    await add('/prevention-service-years', { ...BILL, year: year - 1 });
+    const kept = await add('/prevention-service-years', { ...BILL, year });
+    await keepYears(1);
+    await nightly();
+    expect((await list('/prevention-service-years')).records.map(({ id }) => id)).toEqual([
+      kept.id,
+    ]);
   });
 });
 

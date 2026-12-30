@@ -39,6 +39,9 @@ import {
         </p>
         <h1>{{ i18n.t('prevention.title') }}</h1>
         <p class="muted">{{ i18n.t('prevention.intro') }}</p>
+        <p>
+          <a routerLink="/settings/prevention-service">{{ i18n.t('preventionService.title') }}</a>
+        </p>
       </header>
       @if (notice(); as notice) {
         <p
