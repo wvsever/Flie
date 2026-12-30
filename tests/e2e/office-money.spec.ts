@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { codaFile, codaMovement } from '../../frontend/src/app/testing/synthetic-bank-file';
 import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
 import { expect, test } from './fixtures';
 import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
@@ -7,6 +8,54 @@ import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './
 const today = new Date().toISOString().slice(0, 10);
 const day = (shift: number): string =>
   new Date(Date.parse(today) + shift * 86_400_000).toISOString().slice(0, 10);
+
+test.describe('supplier invoices the bank paid', () => {
+  test.use({ freshDataPerTest: true });
+
+  test('are found in the statement file and recorded once', async ({ page }) => {
+    const problems = collectProblems(page);
+    await signInAs(page, /Alex Admin/);
+    await page.goto('/withholding-checks/supplier-invoices');
+    await page.getByLabel('Invoice file (optional)').setInputFiles({
+      name: 'synthetic.xml',
+      mimeType: 'application/xml',
+      buffer: Buffer.from(syntheticUbl({ number: 'SYNTH-PAID-1' })),
+    });
+    await expect(page.getByLabel('Amount without VAT (€)')).toHaveValue('1000.00');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('SYNTH-PAID-1 saved.');
+
+    await page.goto('/withholding-checks/supplier-invoices/to-pay');
+    await page.getByRole('link', { name: 'Paid supplier invoices from a bank file' }).click();
+    const statement = {
+      name: 'synthetic.cod',
+      mimeType: 'text/plain',
+      buffer: Buffer.from(
+        codaFile([
+          codaMovement({ cents: 121_000, credit: false, text: 'SYNTH-PAID-1' }),
+          codaMovement({ sequence: 2, cents: 9_900, payer: 'Customer Example' }),
+        ]),
+      ),
+    };
+    await page.getByLabel('Statement file of your bank').setInputFiles(statement);
+    const paid = page.locator('[data-payment]');
+    await expect(paid).toHaveCount(1);
+    await expect(paid).toContainText('The message names this invoice.');
+    await expect(paid.getByLabel('Amount for this invoice, in euro')).toHaveValue('1210.00');
+    await expectNoAxeViolations(page);
+    await paid.getByRole('button', { name: 'Record the payment' }).click();
+    await expect(paid).toContainText('€1,210.00 recorded on SYNTH-PAID-1');
+
+    // The same file on another day shows what is recorded and asks nothing more.
+    await page.reload();
+    await page.getByLabel('Statement file of your bank').setInputFiles(statement);
+    await expect(paid).toContainText('€1,210.00 recorded on SYNTH-PAID-1');
+    await expect(paid.getByRole('button')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Supplier invoices to pay' }).click();
+    await expect(page.locator('[data-group=settled]')).toContainText('SYNTH-PAID-1');
+    expect(problems).toEqual([]);
+  });
+});
 
 test.describe('money the company holds back', () => {
   test.use({ freshDataPerTest: true });
@@ -242,6 +291,7 @@ test('a supervisor opens none of the pages about money', async ({ page }) => {
     ['/withholding-checks/supplier-invoices/to-pay', 'Supplier invoices to pay'],
     ['/withholding-checks/supplier-invoices/payment-file', 'Payment file for the bank'],
     ['/invoices/bank-file', 'Payments from a bank file'],
+    ['/withholding-checks/supplier-invoices/bank-file', 'Paid supplier invoices from a bank file'],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading })).toHaveCount(0);

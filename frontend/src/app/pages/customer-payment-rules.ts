@@ -6,6 +6,7 @@
  */
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { shiftDays } from '../shared/today';
+import type { BankInvoice } from './bank-file-rules';
 import { daysBetween } from './payment-advice-rules';
 
 export const ENTRY_KINDS = ['payment', 'withheld', 'refund', 'reminder'] as const;
@@ -66,6 +67,24 @@ export const heldOpenCents = (invoice: CollectedInvoice): number =>
 /** What can be asked now: the open amount without what is held back. */
 export const askableCents = (invoice: CollectedInvoice): number =>
   openCents(invoice) - heldOpenCents(invoice);
+
+/** An invoice as a bank's statement is compared with it (ADR 0178). */
+export function customerBankInvoice(invoice: CollectedInvoice): BankInvoice {
+  const { id, number, billToName, issuedOn, entries } = invoice;
+  const open = openCents(invoice);
+  const asked = askableCents(invoice) || open;
+  return {
+    id,
+    number,
+    name: billToName,
+    issuedOn,
+    openCents: open,
+    askedCents: asked,
+    amounts: [open, asked],
+    files: [],
+    entries,
+  };
+}
 
 /** In the order the page shows them. */
 export const GROUPS = [

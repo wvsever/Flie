@@ -5,7 +5,7 @@
  * Pure functions.
  */
 import { readCsvRows } from '../shared/csv-rows';
-import { isRealDay, nameTwins, tidy, type BankPayment } from './bank-file-rules';
+import { isRealDay, nameTwins, tidy, type BankPayment, type Direction } from './bank-file-rules';
 
 export interface BankTable {
   readonly header: readonly string[];
@@ -29,7 +29,7 @@ export type CsvPayments =
   | {
       readonly payments: readonly BankPayment[];
       readonly skipped: number;
-      /** No amount is negative: the column may hold money that went out as well. */
+      /** No amount is negative: the column may hold money of the other direction as well. */
       readonly unsigned: boolean;
     }
   | { readonly problem: CsvProblem; readonly value?: string };
@@ -53,7 +53,6 @@ const NAMES: Readonly<Record<CsvField, readonly RegExp[]>> = {
   amount: [
     /^(bedrag|montant|amount)$/,
     /^(bedrag|montant|amount) (in |en )?(eur|euro)$/,
-    /^(credit|bij|creditbedrag|montant credit|credit amount)$/,
     /\b(bedrag|montant|amount)\b/,
   ],
   payer: [
@@ -75,14 +74,29 @@ const NAMES: Readonly<Record<CsvField, readonly RegExp[]>> = {
   currency: [/^(munt|munteenheid|devise|monnaie|currency|valuta)( \w+)?$/],
   status: [/^(status|statut)$/],
 };
+/** Columns with only the money of one direction, and who got it. */
+const OWN_AMOUNT: Readonly<Record<Direction, RegExp>> = {
+  in: /^(credit|bij|creditbedrag|montant credit|credit amount)$/,
+  out: /^(debet|debit|af|debetbedrag|montant debit|debit amount)$/,
+};
+const RECEIVER = /^((naam|nom|name)\b.*)?(begunstigde|beneficiaire|beneficiary)$/;
 const ACCOUNT = /rekening|compte|account|iban|bic/;
 
+function patterns(field: CsvField, direction: Direction): readonly RegExp[] {
+  const names = NAMES[field];
+  if (field === 'amount') return [...names.slice(0, 2), OWN_AMOUNT[direction], ...names.slice(2)];
+  return field === 'payer' && direction === 'out' ? [...names, RECEIVER] : names;
+}
+
 /** The columns by their names; what no name tells stays null for the office to choose. */
-export function proposeColumns({ header, rows }: BankTable): CsvColumns {
+export function proposeColumns(
+  { header, rows }: BankTable,
+  direction: Direction = 'in',
+): CsvColumns {
   const names = header.map(plain);
   const taken = new Set<number>();
   const find = (field: CsvField): number | null => {
-    for (const pattern of NAMES[field]) {
+    for (const pattern of patterns(field, direction)) {
       const found = names.findIndex(
         (name, column) =>
           !taken.has(column) &&
@@ -121,7 +135,7 @@ export const withoutAccounts = (text: string): string =>
  * The table in a file, below what a bank may write above it. Null when there is none, or when no
  * column is named as a day or an amount.
  */
-export function readTable(text: string): BankTable | null {
+export function readTable(text: string, direction: Direction = 'in'): BankTable | null {
   let best: { table: BankTable; known: number } | null = null;
   for (const separator of [';', ',', '\t']) {
     const rows = readCsvRows(text, separator);
@@ -136,7 +150,7 @@ export function readTable(text: string): BankTable | null {
       )
       .map(({ row, index }) => {
         const table = { header: row.map(tidy), rows: rows.slice(index + 1).filter(filled) };
-        const { day, amount } = proposeColumns(table);
+        const { day, amount } = proposeColumns(table, direction);
         return { table, known: Number(day !== null) + Number(amount !== null) };
       });
     for (const head of heads)
@@ -194,8 +208,15 @@ function csvCents(value: string, mark: '.' | ','): number | null {
 /** A transfer that the bank refused, called back or has not made yet. */
 const NOT_BOOKED = /geweiger|refus|rejet|reject|wacht|attente|pending|annul|cancel/;
 
-/** The money that came in, by the columns the office confirmed. */
-export function readCsvPayments(table: BankTable, columns: CsvColumns): CsvPayments {
+/**
+ * The money of one direction, by the columns the office confirmed. Money that went out is negative,
+ * or stands in a column of its own without a sign.
+ */
+export function readCsvPayments(
+  table: BankTable,
+  columns: CsvColumns,
+  direction: Direction = 'in',
+): CsvPayments {
   if (columns.day === null || columns.amount === null) return { problem: 'columns' };
   const width = table.header.length;
   // A separator inside a text without quotes moves every column after it.
@@ -209,12 +230,13 @@ export function readCsvPayments(table: BankTable, columns: CsvColumns): CsvPayme
     return { problem: 'csv-amount', value: amounts.find((one) => /[.,]/.test(one)) };
   const payments: BankPayment[] = [];
   let skipped = 0;
-  let unsigned = true;
+  const unsigned = !amounts.some((one) => (csvCents(one, mark) ?? 0) < 0);
+  const sign = direction === 'out' && !unsigned ? -1 : 1;
   for (const [index, row] of rows.entries()) {
-    const cents = csvCents(amounts[index] ?? '', mark);
-    if (cents === null)
+    const signed = csvCents(amounts[index] ?? '', mark);
+    if (signed === null)
       return { problem: 'csv-amount', value: withoutAccounts(cell(row, columns.amount)) };
-    if (cents < 0) unsigned = false;
+    const cents = signed * sign;
     if (cents <= 0) continue;
     if (columns.currency !== null && !/^(EUR|€)?$/i.test(cell(row, columns.currency)))
       return { problem: 'not-euro' };
@@ -232,7 +254,7 @@ export function readCsvPayments(table: BankTable, columns: CsvColumns): CsvPayme
       .join(' · ');
     // A CSV file has no reference of the bank that holds for every bank, so the facts name it.
     payments.push({
-      key: ['csv', day, String(cents), payer, text].join('|'),
+      key: [direction === 'in' ? 'csv' : 'csv-out', day, String(cents), payer, text].join('|'),
       day,
       cents,
       payer,

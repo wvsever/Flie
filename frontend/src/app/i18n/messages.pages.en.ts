@@ -10392,11 +10392,13 @@ export const pagesEn = {
     'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank. A CSV file works too, once you check its columns.',
   'bankFile.private':
     'The file stays on this device and is gone when you leave the page. Flie shows no account numbers and keeps none. Only a payment you record is stored, with its day and amount.',
-  'bankFile.payments': 'Money that came in',
+  'bankFile.in.payments': 'Money that came in',
   'bankFile.found': 'Payments in the file: {count}. Fully recorded: {done}.',
   'bankFile.skipped':
     'Left out, because the bank had not booked them yet or turned a payment back: {count}.',
-  'bankFile.none': 'No money came in according to this file.',
+  'bankFile.in.none': 'No money came in according to this file.',
+  'bankFile.out.payments': 'Money that went out',
+  'bankFile.out.none': 'No money went out according to this file.',
   'bankFile.noName': 'no name',
   'bankFile.noText': 'No message',
   'bankFile.invoice': 'For invoice',
@@ -10404,6 +10406,10 @@ export const pagesEn = {
   'bankFile.option': '{number} · {name} · {amount} open',
   'bankFile.match.number': 'The message names this invoice.',
   'bankFile.match.amount-and-name': 'Same amount and same name. Check it.',
+  'bankFile.match.number-only':
+    'The message holds this number, but the name and the amount are different. Check it.',
+  'bankFile.match.file':
+    'This is the total of a payment file you made with this invoice. Check it.',
   'bankFile.match.amount': 'Only the amount is the same. Check it.',
   'bankFile.match.name': 'Only the name is the same. Check it.',
   'bankFile.amount': 'Amount for this invoice, in euro',
@@ -10423,23 +10429,34 @@ export const pagesEn = {
   'bankCsv.hint':
     'Every bank makes its CSV file in its own way. Flie chose columns by their names. Check them with the payments below.',
   'bankCsv.column.day': 'Day',
-  'bankCsv.column.amount': 'Amount that came in',
-  'bankCsv.column.payer': 'Name of the payer',
+  'bankCsv.in.amount': 'Amount that came in',
+  'bankCsv.in.payer': 'Name of the payer',
   'bankCsv.column.text': 'Message',
   'bankCsv.column.moreText': 'Second message',
   'bankCsv.column.currency': 'Currency',
   'bankCsv.column.status': 'Status',
   'bankCsv.noColumn': 'Not in the file',
   'bankCsv.nameless': 'Column {number}',
-  'bankCsv.preview': 'Payments that came in with these columns: {count}. The first ones:',
-  'bankCsv.unsigned':
+  'bankCsv.in.preview': 'Payments that came in with these columns: {count}. The first ones:',
+  'bankCsv.in.unsigned':
     'This column has no negative amounts. If it also holds money that went out, do not go on: choose the column with only money that came in, or use a CODA or camt.053 file.',
+  'bankCsv.out.amount': 'Amount that went out',
+  'bankCsv.out.payer': 'Name of the receiver',
+  'bankCsv.out.preview': 'Payments that went out with these columns: {count}. The first ones:',
+  'bankCsv.out.unsigned':
+    'This column has no negative amounts. If it also holds money that came in, do not go on: choose the column with only money that went out, or use a CODA or camt.053 file.',
   'bankCsv.noCurrency': 'Without a currency column, Flie reads every amount as euro.',
   'bankCsv.confirm': 'The columns are right',
   'bankCsv.problem.columns': 'Choose the columns with the day and the amount.',
   'bankCsv.problem.csv-day': 'Flie cannot read “{value}” as a day. Choose another column.',
   'bankCsv.problem.csv-amount':
     'Flie cannot tell which amount “{value}” is. Choose another column, or use a CODA or camt.053 file.',
+  'bankPaid.title': 'Paid supplier invoices from a bank file',
+  'bankPaid.hint':
+    'Open the statement file of your bank and see which supplier invoice each payment was for.',
+  'bankPaid.withheld':
+    'Did part of an invoice go to RSZ or the tax service? Choose that invoice yourself for that payment. Flie only notes what you confirm; it does not say that a payment was allowed.',
+  'bankPaid.withPayment': 'This goes with the payment of {day} that you recorded in Flie.',
   'paymentFile.title': 'Payment file for the bank',
   'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
   'paymentFile.never':

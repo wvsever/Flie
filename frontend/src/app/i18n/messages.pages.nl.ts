@@ -10579,11 +10579,13 @@ export const pagesNl: PageMessages = {
     'Een CODA-bestand of een camt.053-bestand (XML). Je maakt het in je online bankieren, of vraag het je bank. Een CSV-bestand kan ook, als je de kolommen controleert.',
   'bankFile.private':
     'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie toont geen rekeningnummers en bewaart er geen. Alleen een betaling die je noteert wordt bewaard, met dag en bedrag.',
-  'bankFile.payments': 'Geld dat binnenkwam',
+  'bankFile.in.payments': 'Geld dat binnenkwam',
   'bankFile.found': 'Betalingen in het bestand: {count}. Volledig genoteerd: {done}.',
   'bankFile.skipped':
     'Weggelaten, omdat de bank ze nog niet boekte of een betaling terugdraaide: {count}.',
-  'bankFile.none': 'Volgens dit bestand kwam er geen geld binnen.',
+  'bankFile.in.none': 'Volgens dit bestand kwam er geen geld binnen.',
+  'bankFile.out.payments': 'Geld dat buitenging',
+  'bankFile.out.none': 'Volgens dit bestand ging er geen geld buiten.',
   'bankFile.noName': 'geen naam',
   'bankFile.noText': 'Geen mededeling',
   'bankFile.invoice': 'Voor factuur',
@@ -10591,6 +10593,10 @@ export const pagesNl: PageMessages = {
   'bankFile.option': '{number} · {name} · {amount} open',
   'bankFile.match.number': 'De mededeling noemt deze factuur.',
   'bankFile.match.amount-and-name': 'Zelfde bedrag en zelfde naam. Kijk het na.',
+  'bankFile.match.number-only':
+    'De mededeling bevat dit nummer, maar de naam en het bedrag zijn anders. Kijk het na.',
+  'bankFile.match.file':
+    'Dit is het totaal van een betaalbestand dat je met deze factuur maakte. Kijk het na.',
   'bankFile.match.amount': 'Alleen het bedrag is hetzelfde. Kijk het na.',
   'bankFile.match.name': 'Alleen de naam is dezelfde. Kijk het na.',
   'bankFile.amount': 'Bedrag voor deze factuur, in euro',
@@ -10610,23 +10616,34 @@ export const pagesNl: PageMessages = {
   'bankCsv.hint':
     'Elke bank maakt haar CSV-bestand op haar eigen manier. Flie koos kolommen op basis van hun naam. Controleer ze met de betalingen hieronder.',
   'bankCsv.column.day': 'Dag',
-  'bankCsv.column.amount': 'Ontvangen bedrag',
-  'bankCsv.column.payer': 'Naam van de betaler',
+  'bankCsv.in.amount': 'Ontvangen bedrag',
+  'bankCsv.in.payer': 'Naam van de betaler',
   'bankCsv.column.text': 'Mededeling',
   'bankCsv.column.moreText': 'Tweede mededeling',
   'bankCsv.column.currency': 'Munt',
   'bankCsv.column.status': 'Status',
   'bankCsv.noColumn': 'Niet in het bestand',
   'bankCsv.nameless': 'Kolom {number}',
-  'bankCsv.preview': 'Ontvangen betalingen met deze kolommen: {count}. De eerste:',
-  'bankCsv.unsigned':
+  'bankCsv.in.preview': 'Ontvangen betalingen met deze kolommen: {count}. De eerste:',
+  'bankCsv.in.unsigned':
     'Deze kolom heeft geen negatieve bedragen. Staat er ook geld in dat buitenging, ga dan niet verder: kies de kolom met alleen ontvangen geld, of gebruik een CODA- of camt.053-bestand.',
+  'bankCsv.out.amount': 'Betaald bedrag',
+  'bankCsv.out.payer': 'Naam van de begunstigde',
+  'bankCsv.out.preview': 'Uitgaande betalingen met deze kolommen: {count}. De eerste:',
+  'bankCsv.out.unsigned':
+    'Deze kolom heeft geen negatieve bedragen. Staat er ook geld in dat binnenkwam, ga dan niet verder: kies de kolom met alleen betaald geld, of gebruik een CODA- of camt.053-bestand.',
   'bankCsv.noCurrency': 'Zonder kolom met de munt leest Flie elk bedrag als euro.',
   'bankCsv.confirm': 'De kolommen kloppen',
   'bankCsv.problem.columns': 'Kies de kolommen met de dag en het bedrag.',
   'bankCsv.problem.csv-day': 'Flie kan “{value}” niet als dag lezen. Kies een andere kolom.',
   'bankCsv.problem.csv-amount':
     'Flie weet niet welk bedrag “{value}” is. Kies een andere kolom, of gebruik een CODA- of camt.053-bestand.',
+  'bankPaid.title': 'Betaalde leveranciersfacturen uit een bankbestand',
+  'bankPaid.hint':
+    'Open het afschriftbestand van je bank en zie voor welke leveranciersfactuur elke betaling was.',
+  'bankPaid.withheld':
+    'Ging een deel van een factuur naar de RSZ of de fiscus? Kies dan zelf die factuur bij die betaling. Flie noteert alleen wat je bevestigt; het zegt niet dat een betaling mocht.',
+  'bankPaid.withPayment': 'Dit hoort bij de betaling van {day} die je in Flie noteerde.',
   'paymentFile.title': 'Betaalbestand voor de bank',
   'paymentFile.hint':
     'Vink de facturen aan die je wilt betalen en maak één bestand met alle overschrijvingen.',

@@ -7,6 +7,8 @@ import { BankFilePage } from './bank-file';
 import { CustomerPaymentsPage } from './customer-payments';
 import type { CollectedInvoice } from './customer-payment-rules';
 import { PaymentFilePage } from './payment-file';
+import { SupplierBankFile } from './supplier-bank-file';
+import { supplierBankInvoices } from './supplier-bank-file-rules';
 import type { PayableDocument, ToPay } from './supplier-to-pay-rules';
 
 // BC66 and BC70 (ADRs 0177 to 0179). Every party, number and amount is invented.
@@ -215,30 +217,137 @@ describe('BankFilePage', () => {
   });
 });
 
+const payable = (over: Partial<PayableDocument> = {}): PayableDocument => ({
+  id: 's1',
+  kind: 'invoice',
+  companyNumber: '0876543270',
+  supplierName: 'Roofing Example (synthetic)',
+  number: 'SYNTH-UBL-1',
+  issuedOn: shiftDays(TODAY, -40),
+  dueOn: shiftDays(TODAY, -1),
+  projectId: null,
+  netCents: 100_000,
+  vatCents: 21_000,
+  openCents: 121_000,
+  approval: null,
+  ...over,
+});
+const toPay = (over: Partial<ToPay> = {}): ToPay => ({
+  documents: [payable()],
+  settlements: [],
+  payments: [],
+  filed: [],
+  truncated: false,
+  ...over,
+});
+
+describe('SupplierBankFile', () => {
+  const PATH = '/supplier-invoices-to-pay';
+  const paid = codaFile([
+    codaMovement({
+      cents: 121_000,
+      credit: false,
+      payer: 'Roofing Example (synthetic)',
+      text: 'SYNTH-UBL-1',
+    }),
+    codaMovement({ sequence: 2, cents: 2_500, payer: 'Customer Example' }),
+  ]);
+  const open = async (list: ToPay) => {
+    const page = await render(SupplierBankFile, [PATH, list]);
+    await chooseFiles(page, '#bank-file', paid);
+    return page;
+  };
+  const sent = (page: Awaited<ReturnType<typeof open>>) =>
+    page.http.expectOne({ method: 'POST', url: `${API}/supplier-invoices/s1/settlements` });
+
+  it('proposes the invoice the bank paid and records its day once confirmed', async () => {
+    const page = await open(toPay());
+    expect(page.text()).toContain('Money that went out');
+    expect(page.root.querySelectorAll('[data-payment]').length).toBe(1);
+    expect(page.text('[data-payment]')).toContain('The message names this invoice.');
+    expect(page.root.querySelector('[data-note]')).toBeNull();
+    page.http.verify();
+    page.click('Record the payment');
+    const request = sent(page);
+    const body = request.request.body as { id: string };
+    expect(body).toEqual({
+      id: body.id,
+      paymentId: null,
+      creditNoteId: null,
+      paidOn: '2026-12-01',
+      amountCents: 121_000,
+    });
+    request.flush({});
+    await settle(page.fixture);
+    const settlement = {
+      id: body.id,
+      invoiceId: 's1',
+      paymentId: null,
+      creditNoteId: null,
+      paidOn: '2026-12-01',
+      amountCents: 121_000,
+      on: '2026-12-01',
+      cancelled: false,
+    };
+    await page.answer(
+      PATH,
+      toPay({ documents: [payable({ openCents: 0 })], settlements: [settlement] }),
+    );
+    expect(page.text('[data-recorded]')).toContain('€1,210.00 recorded on SYNTH-UBL-1');
+    expect(page.text()).toContain('Fully recorded: 1.');
+  });
+
+  it('links the payment that was recorded in Flie already, and says so', async () => {
+    const payment = {
+      paymentId: 'p1',
+      companyNumber: '0876543270',
+      paidOn: '2026-11-29',
+      invoiceReference: null,
+      totalCents: 121_000,
+      leftCents: 121_000,
+    };
+    const page = await open(toPay({ payments: [payment] }));
+    expect(page.text('[data-note]')).toContain('the payment of 29 Nov 2026');
+    page.click('Record the payment');
+    const request = sent(page);
+    expect(request.request.body).toMatchObject({ paymentId: 'p1', paidOn: null });
+    request.flush({ reason: 'mutation-reused' }, { status: 409, statusText: 'Conflict' });
+    await settle(page.fixture);
+    await page.answer(PATH, toPay({ payments: [{ ...payment, paidOn: '2026-11-23' }] }));
+    expect(page.text('[role=alert]')).toContain('Somebody recorded this payment meanwhile');
+    // More than a week apart is another payment.
+    expect(page.root.querySelector('[data-note]')).toBeNull();
+  });
+
+  it('does not count a payment that was cancelled later', () => {
+    const settlement = {
+      id: 'x',
+      invoiceId: 's1',
+      paymentId: 'p1',
+      creditNoteId: null,
+      paidOn: null,
+      amountCents: 5,
+      on: '2026-12-01',
+      cancelled: true,
+    };
+    const filed = (invoiceId: string, amountCents: number) => ({
+      fileId: 'f',
+      invoiceId,
+      amountCents,
+      payOn: '2026-12-01',
+    });
+    const [invoice] = supplierBankInvoices(
+      toPay({ settlements: [settlement], filed: [filed('s1', 400), filed('s2', 600)] }),
+    );
+    expect(invoice).toMatchObject({
+      entries: [],
+      files: [{ totalCents: 1_000, cents: 400 }],
+      amounts: [121_000, 121_000, 400],
+    });
+  });
+});
+
 describe('PaymentFilePage', () => {
-  const payable = (over: Partial<PayableDocument> = {}): PayableDocument => ({
-    id: 's1',
-    kind: 'invoice',
-    companyNumber: '0876543270',
-    supplierName: 'Roofing Example (synthetic)',
-    number: 'SYNTH-UBL-1',
-    issuedOn: shiftDays(TODAY, -40),
-    dueOn: shiftDays(TODAY, -1),
-    projectId: null,
-    netCents: 100_000,
-    vatCents: 21_000,
-    openCents: 121_000,
-    approval: null,
-    ...over,
-  });
-  const toPay = (over: Partial<ToPay> = {}): ToPay => ({
-    documents: [payable()],
-    settlements: [],
-    payments: [],
-    filed: [],
-    truncated: false,
-    ...over,
-  });
   const PATH = '/supplier-invoices-to-pay';
   const open = (list: ToPay, checks: object[] = []) =>
     render(

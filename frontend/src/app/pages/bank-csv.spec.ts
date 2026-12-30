@@ -47,6 +47,27 @@ describe('reading a CSV export of a bank', () => {
     });
   });
 
+  it('keeps the money that went out: negative amounts, or a column of its own', () => {
+    const out = (content: string): unknown => {
+      const table = must(readTable(content, 'out'));
+      const file = readCsvPayments(table, proposeColumns(table, 'out'), 'out');
+      return 'problem' in file
+        ? file.problem
+        : [file.unsigned, file.payments.map(({ key, cents }) => [key, cents])];
+    };
+    expect(
+      out(
+        csvFile([
+          ['01/12/2026', '1.000,05', 'Customer Example', 'BE00', ''],
+          ['02/12/2026', '-20,00', 'Shop Example', 'BE00', 'A-1'],
+        ]),
+      ),
+    ).toEqual([false, [['csv-out|2026-12-02|2000|Shop Example|A-1', 2_000]]]);
+    const own = 'Datum;Debet;Credit;Begunstigde\n01/12/2026;20,00;;Shop Example\n01/12/2026;;9,00;';
+    expect(out(own)).toEqual([true, [['csv-out|2026-12-01|2000|Shop Example|', 2_000]]]);
+    expect(proposeColumns(must(readTable(own)))).toMatchObject({ amount: 2, payer: null });
+  });
+
   it.each([
     ['Date comptable,Montant,Nom contrepartie,Compte contrepartie,Communication', 'French'],
     ['Booking date\tAmount\tCounterparty name\tCounterparty account\tMessage', 'English'],
