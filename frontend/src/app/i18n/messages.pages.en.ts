@@ -6183,6 +6183,7 @@ export const pagesEn = {
   'purchases.refused.too-many-requests': 'You have 50 open requests. Withdraw some first.',
   'purchases.refused.too-many-deliveries': 'This order already has 50 deliveries.',
   'purchases.refused.mutation-reused': 'Something else was already sent in its place. Try again.',
+  'purchases.refused.already-recorded': 'Damage on this delivery was already reported.',
   'purchases.refused.http-404': 'You were not on this site that day, or it no longer exists.',
   'purchases.refused.other': 'It was refused. Check it and try again.',
   'purchases.invoicesOpen': 'Invoices not approved yet',
@@ -6234,6 +6235,66 @@ export const pagesEn = {
   'invoiceOrder.reason': 'Why do you approve it anyway?',
   'invoiceOrder.reasonNeeded': 'Something differs. Say why you approve it anyway.',
   'invoiceOrder.approve': 'Approve',
+  'contest.title': 'Contest an invoice',
+  'contest.hint':
+    'Flie drafts the letter from the order, the deliveries and the invoice. Check it, change it and send it yourself.',
+  'contest.start': 'Contest',
+  'contest.startNamed': 'Contest invoice {number}',
+  'contest.open': 'Open the letter',
+  'contest.openNamed': 'Open the letter about invoice {number}',
+  'contest.amount': 'Amount in dispute, with VAT',
+  'contest.amountHint':
+    'At most the whole invoice. Until this is solved, this part is not in the total to pay.',
+  'contest.letter': 'Letter to the supplier',
+  'contest.letterHint': 'Say which lines you dispute and why. Flie keeps the text as you save it.',
+  'contest.again': 'Draft it again from the figures',
+  'contest.sentOn': 'Sent on',
+  'contest.sentOnHint': 'Leave this empty until you sent it. Keep the proof of sending.',
+  'contest.solvedOn': 'Solved on',
+  'contest.solvedOnHint':
+    'The day you and the supplier agreed. A credit note you set off also lowers the amount in dispute.',
+  'contest.remove': 'Remove this answer',
+  'contest.confirmRemove':
+    'Remove this answer and its letter? The invoice then counts as not answered.',
+  'contest.savedDraft': 'Saved as a draft. Fill in “Sent on” once you sent it.',
+  'contest.law':
+    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). The law gives no number of days. The supplier’s conditions may name a period: read them.',
+  'contest.state.draft': 'This letter is a draft: nothing is recorded as sent.',
+  'contest.state.sent': 'Contested on {day}, for {amount}.',
+  'contest.state.solved': 'Solved on {day}. The letter stays here.',
+  'contest.state.approved':
+    'The invoice was approved since. The letter stays here, and nothing is in dispute.',
+  'contest.state.agreed':
+    'On {day} you noted that there is nothing to object. A letter you save here replaces that.',
+  'contest.listTitle': 'Approve or contest invoices',
+  'contest.listHint': 'Supplier invoices that still wait for an answer, and what you answered.',
+  'contest.days': 'Named here after {days} days without approval or letter.',
+  'contest.daysOff':
+    'Flie does not name waiting invoices, because your company chose no number of days.',
+  'contest.none': 'No invoice waits here.',
+  'contest.part.waiting': 'Waiting for an answer',
+  'contest.part.draft': 'Letters not sent yet',
+  'contest.part.contested': 'In dispute',
+  'contest.part.done': 'Answered',
+  'contest.recorded': 'in Flie since {day}',
+  'contest.inDispute': '{amount} in dispute',
+  'contest.contestedOn': 'contested on {day}',
+  'contest.agreedOn': 'nothing to object, {day}',
+  'contest.solved': 'solved on {day}',
+  'contest.agree': 'Nothing to object',
+  'contest.agreeNamed': 'Nothing to object to invoice {number}',
+  'contest.doc.to': 'To: {name}',
+  'contest.doc.subject': 'Your invoice {number} of {date}, {amount} with VAT',
+  'contest.doc.part': 'We dispute this invoice in part, for {amount} with VAT:',
+  'contest.doc.whole': 'We dispute this whole invoice, {amount} with VAT:',
+  'contest.doc.tooMany': '{item}: {invoiced} invoiced, {received} received. {quantity} too much.',
+  'contest.doc.tooManyPriced':
+    '{item}: {invoiced} invoiced, {received} received. {quantity} too much, {amount} without VAT.',
+  'contest.doc.price': 'The invoice asks {amount} without VAT more than the prices we ordered at.',
+  'contest.doc.rest': 'We accept the rest of the invoice, {amount} with VAT.',
+  'contest.doc.ask':
+    'Please send us a credit note for the disputed part. If you see it differently, send us the documents that show it.',
+  'contest.doc.sign': 'Name and signature',
   'invoiceOrder.reopen': 'Take the approval back',
   'invoiceOrder.clear': 'Take off its orders',
   'invoiceOrder.saved': 'Saved.',
@@ -6268,6 +6329,74 @@ export const pagesEn = {
   'deliveries.withdrawConfirm': 'Withdraw this delivery',
   'deliveries.withdrawn': 'The delivery no longer counts.',
   'deliveries.wasWithdrawn': 'withdrawn: {reason}',
+  'deliveries.damageTick': 'Something is damaged or missing',
+  'deliveries.damageWhat': 'What is damaged or missing? (optional)',
+  'deliveries.damagePhoto': 'Photo of the damage, without people',
+  'deliveries.damageTake': 'Photograph the damage',
+  'deliveries.damageFound': 'Found on',
+  'deliveries.damageReport': 'Report damage',
+  'deliveries.damageSave': 'Send to the office',
+  'deliveries.damageLabel': 'Damage: {supplier}',
+  'deliveries.damageKept': 'Saved on this phone. The office gets it as soon as there is a signal.',
+  'deliveries.damaged': 'damaged or incomplete',
+  'damages.title': 'Damaged deliveries',
+  'damages.open': 'Letter to the carrier',
+  'damages.hint':
+    'Goods that arrived damaged or incomplete. When a carrier brought them, the company loses its claim unless it writes in time.',
+  'damages.none': 'No damage was reported on a delivery.',
+  'damages.found': 'found on {date}',
+  'damages.whoFirst':
+    'Was it the supplier’s own lorry? Then this day does not apply. Choose who brought the goods.',
+  'damages.state.write': 'Write to the carrier by {by}.',
+  'damages.state.passed':
+    'The days to write to the carrier have passed (last day: {by}). Ask the supplier.',
+  'damages.state.own-lorry':
+    'The supplier’s own lorry: the days for a carrier do not apply. Tell the supplier now; its conditions may set a period.',
+  'damages.state.inspected':
+    'The carrier offered to inspect the goods at delivery, so writing later about hidden damage no longer helps. Ask the supplier.',
+  'damages.state.sent': 'Letter sent on {sent}; the last day was {by}.',
+  'damages.state.sent-late':
+    'Letter sent on {sent}, after the last day ({by}). Ask the supplier too.',
+  'damages.broughtBy': 'Who brought the goods?',
+  'damages.broughtByHint': 'Look at the name on the transport document or the lorry.',
+  'damages.by.carrier': 'A carrier',
+  'damages.by.supplier': 'The supplier’s own lorry',
+  'damages.carrier': 'Carrier',
+  'damages.kind': 'What was wrong?',
+  'damages.kind.visible': 'Damage you could see, or goods missing',
+  'damages.kind.hidden': 'Damage or a shortage you could not see at delivery',
+  'damages.kind.delay': 'Arrived too late',
+  'damages.foundOn': 'Found on',
+  'damages.inspection': 'Did the driver offer to inspect the goods together?',
+  'damages.inspectionHint': 'It matters for damage you could not see.',
+  'damages.inspection.no': 'No, or not known',
+  'damages.inspection.yes': 'Yes',
+  'damages.sentOn': 'Letter sent on',
+  'damages.sentOnHint': 'Fill this in after you sent it.',
+  'damages.what': 'What is damaged or missing',
+  'damages.photo': 'Show the photo',
+  'damages.letter': 'Letter to the carrier',
+  'damages.letterHint':
+    'A draft: check it, add the photos and send it yourself, with proof that you sent it. Tell the supplier too.',
+  'damages.law':
+    'Economic Law Code, article X.47: in writing by the second day after receipt for damage you could see and for loss; within seven days, not counting the day of receipt, for delay, and for damage you could not see that was there before delivery. Transport from another country can have other periods. Who may claim when the supplier ordered the transport is not settled here. No lawyer checked this text.',
+  'damages.doc.to': 'To: {name}',
+  'damages.doc.subject':
+    'Reservation about the goods you delivered on {date} at {site}, sent by {supplier}',
+  'damages.doc.note': 'Delivery note: {number}',
+  'damages.doc.order': 'Our order: {reference}',
+  'damages.doc.items': 'Delivered:',
+  'damages.doc.visible':
+    'At delivery the goods were visibly damaged or incomplete. Found on {date}: {text}',
+  'damages.doc.hidden':
+    'On {date} we found damage or a shortage that could not be seen at delivery and that was there before it: {text}',
+  'damages.doc.delay': 'The goods arrived later than agreed: {text}',
+  'damages.doc.reserve':
+    'With this letter we make the special reservation of article X.47 of the Economic Law Code for these points. We hold you liable for the damage and keep all our rights.',
+  'damages.doc.inspect':
+    'You can come and inspect the goods. Please confirm this letter and tell us how you will settle the damage.',
+  'damages.doc.photo': 'Enclosed: photo of the damage.',
+  'damages.doc.sign': 'Name and signature',
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
   'expenseReceipts.cardHint': 'Paid for parking, fuel or a small purchase? Photograph the receipt.',
@@ -10130,8 +10259,13 @@ export const pagesEn = {
   'officeReminder.overpaid.one': '1 customer’s invoice was paid too much',
   'officeReminder.supplier': '{count} supplier invoices are due this week or overdue',
   'officeReminder.supplier.one': '1 supplier invoice is due this week or overdue',
+  'officeReminder.unanswered': '{count} supplier invoices are neither approved nor contested',
+  'officeReminder.unanswered.one': '1 supplier invoice is neither approved nor contested',
   'officeReminder.inbox':
     'Nobody has looked for a week at the invoices waiting at the Peppol provider',
+  'officeReminder.damages.one': 'Damaged goods arrived: see by when to write to the carrier',
+  'officeReminder.damages':
+    'Damaged goods arrived in {count} deliveries: see by when to write to the carriers',
   'officeReminder.ask': '{count} quotations without an answer to ask about today',
   'officeReminder.ask.one': '1 quotation without an answer to ask about today',
   'officeReminder.claim': 'Bankruptcy: enter your claim by {day}',
@@ -10294,6 +10428,7 @@ export const pagesEn = {
   'toPay.group.later': 'Later',
   'toPay.group.no-day': 'Without a due day',
   'toPay.group.held': 'Only money you hold back',
+  'toPay.group.disputed': 'Only money in dispute',
   'toPay.group.credit': 'Credit notes to set off',
   'toPay.group.settled': 'Paid',
   'toPay.noDayHint':
@@ -10304,6 +10439,7 @@ export const pagesEn = {
   'toPay.obligation':
     'The last check reported a duty to withhold. Open “Before you pay” for the amounts.',
   'toPay.heldBack': 'You hold back {amount} of this until its release.',
+  'toPay.disputed': 'You contested {amount} of this; it is not in the total.',
   'toPay.openCredit':
     'Credit note {number} of this supplier still has {amount} to set off. Choose “Paid” under Supplier invoices to pay and link it before you pay the rest. Did the supplier pay it back? Record that there too.',
   'toPay.notApproved': 'Not approved against its order yet.',
@@ -12709,6 +12845,13 @@ export const pagesEn = {
   'choices.quotationValidDays.question': 'Days the price holds after you send a quotation',
   'choices.quotationValidDays.hint':
     'Flie fills in the last day when you send it, and the customer’s copy shows it. You can still change it per quotation. 0 (the default) fills in nothing.',
+  'choices.invoiceAnswerDays.title': 'Supplier invoices nobody answered',
+  'choices.invoiceAnswerDays.question':
+    'Days before Flie names an invoice that is neither approved nor contested',
+  'choices.invoiceAnswerDays.hint':
+    'Counted from the day the invoice was recorded in Flie, 0 to 90. The Overview and the weekly office e-mail then count it. 0 (the default) names none.',
+  'choices.invoiceAnswerDays.law':
+    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). The law gives no number of days, so your company chooses its own.',
   'choices.companySize.title': 'Size of your company',
   'choices.companySize.question': 'How large is your company for public contracts?',
   'choices.companySize.none': 'Not chosen',

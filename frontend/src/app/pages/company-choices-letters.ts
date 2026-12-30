@@ -21,9 +21,11 @@ export interface LetterChoices {
   readonly inspectionVisitYears: number;
   /** Days a price holds after sending, filled in then; 0 fills in nothing (BC69, ADR 0134). */
   readonly quotationValidDays: number;
+  /** Days before a supplier's invoice asks for an answer; 0 names none (BC124, ADR 0226). */
+  readonly invoiceAnswerDays: number;
 }
 export type LetterChoiceCard =
-  'companySize' | 'paymentHolds' | 'inspectionVisits' | 'quotationValidDays';
+  'companySize' | 'paymentHolds' | 'inspectionVisits' | 'quotationValidDays' | 'invoiceAnswerDays';
 
 const CARDS = [
   { card: 'paymentHolds', years: 'paymentHoldYears', link: '/payment-holds' },
@@ -38,8 +40,9 @@ const within = (text: string, low: number, high: number): boolean => {
 };
 
 /**
- * Four cards of Company choices (ADR 0045): the size for public contracts, not chosen by default,
- * how long a quotation's price holds, not filled in by default,
+ * Five cards of Company choices (ADR 0045): the size for public contracts, not chosen by default,
+ * how long a quotation's price holds, not filled in by default, when a supplier's invoice asks for
+ * an answer, never by default,
  * and the registers of creditors' letters and of inspectors' visits, each off until an
  * administrator turns it on. The page reads `values()` when it saves.
  */
@@ -116,6 +119,25 @@ const within = (text: string, low: number, high: number): boolean => {
       />
       <p class="muted small" data-changed>{{ changed()('quotationValidDays') }}</p>
     </section>
+    <section class="card" aria-labelledby="choice-invoiceAnswerDays">
+      <h2 id="choice-invoiceAnswerDays">{{ i18n.t('choices.invoiceAnswerDays.title') }}</h2>
+      <flie-text-field
+        fieldId="invoice-answer-days"
+        type="number"
+        min="0"
+        max="90"
+        [label]="i18n.t('choices.invoiceAnswerDays.question')"
+        [hint]="i18n.t('choices.invoiceAnswerDays.hint')"
+        [required]="true"
+        [value]="answerDays()"
+        (valueChange)="answerDays.set($event)"
+      />
+      <dl>
+        <dt>{{ i18n.t('choices.law') }}</dt>
+        <dd>{{ i18n.t('choices.invoiceAnswerDays.law') }}</dd>
+      </dl>
+      <p class="muted small" data-changed>{{ changed()('invoiceAnswerDays') }}</p>
+    </section>
     @for (one of cards; track one.card) {
       <section class="card" [attr.aria-labelledby]="'choice-' + one.card">
         <h2 [id]="'choice-' + one.card">{{ i18n.t(key(one.card, 'title')) }}</h2>
@@ -177,6 +199,7 @@ export class CompanyChoicesLetters {
   /** What the form shows; it starts again from what is stored whenever that changes. */
   protected readonly size = linkedSignal<string>(() => this.stored().companySize ?? '');
   protected readonly validDays = linkedSignal(() => String(this.stored().quotationValidDays ?? 0));
+  protected readonly answerDays = linkedSignal(() => String(this.stored().invoiceAnswerDays ?? 0));
   protected readonly draft = linkedSignal(() => ({
     paymentHolds: this.stored().paymentHolds ?? false,
     inspectionVisits: this.stored().inspectionVisits ?? false,
@@ -195,10 +218,12 @@ export class CompanyChoicesLetters {
     paymentHoldYears: Number(this.years().paymentHolds),
     inspectionVisitYears: Number(this.years().inspectionVisits),
     quotationValidDays: Number(this.validDays()),
+    invoiceAnswerDays: Number(this.answerDays()),
   }));
   readonly valid = computed(
     () =>
       within(this.validDays(), 0, 365) &&
+      within(this.answerDays(), 0, 90) &&
       Object.values(this.years()).every((text) => within(text, 1, 10)),
   );
 

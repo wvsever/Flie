@@ -183,6 +183,7 @@ export const PRIVACY_CHOICES = {
   customerDefectPhotos: true,
   recoveryYearJuly: false,
   quotationValidDays: false,
+  invoiceAnswerDays: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
 export type SettingValue = boolean | number | string | null;

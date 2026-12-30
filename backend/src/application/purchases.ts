@@ -86,6 +86,8 @@ export interface DeliveryRow {
   readonly withdrawnReason: string | null;
   readonly withdrawnByName: string | null;
   readonly withdrawnAt: string | null;
+  /** Reported as damaged or incomplete (BC116, ADR 0225). */
+  readonly damaged: boolean;
   readonly lines: readonly DeliveredLine[];
 }
 
@@ -375,6 +377,7 @@ export function purchaseOrderView(
           withdrawnReason: office || mine ? delivery.withdrawnReason : null,
           withdrawnByName: office ? delivery.withdrawnByName : null,
           withdrawnAt: delivery.withdrawnAt,
+          damaged: delivery.damaged,
           lines: delivery.lines,
           hasImage: delivery.objectKey !== null && (office || mine),
           mine,
@@ -859,7 +862,7 @@ export async function recordDelivery(
 }
 
 /** The delivery with its order, if the reader recorded it or manages the site's purchases. */
-async function visibleDelivery(
+export async function visibleDelivery(
   deps: PurchaseDeps,
   actor: Actor,
   id: string,

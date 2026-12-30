@@ -120,6 +120,7 @@ export const ADMIN_ROUTES: Routes = [
   },
   { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
   // What each vehicle costs per year (BC45, ADR 0215).
+  { path: 'delivery-damages', loadComponent: () => import('./delivery-damages') },
   { path: 'vehicle-costs', loadComponent: () => import('./vehicle-costs') },
   // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
   {
@@ -182,6 +183,15 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'withholding-checks/supplier-invoices/bank-file',
     loadComponent: () => import('./supplier-bank-file').then((m) => m.SupplierBankFile),
+  },
+  // Which of them to approve or contest, and the letter (BC124, ADR 0226).
+  {
+    path: 'withholding-checks/supplier-invoices/answers',
+    loadComponent: () => import('./invoice-answers'),
+  },
+  {
+    path: 'withholding-checks/supplier-invoices/:id/contest',
+    loadComponent: () => import('./invoice-contest'),
   },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {

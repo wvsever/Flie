@@ -53,6 +53,10 @@ interface OfficeReminders {
   readonly ownAgreements?: number;
   /** Absent in an answer from before it (BC38). */
   readonly inboxUnread?: number;
+  /** Absent in an answer from before it (BC124). */
+  readonly invoicesUnanswered?: number;
+  /** Absent in an answer from before it (BC116). */
+  readonly damagesToReport?: number;
   /** Absent in an answer from before them (BC14, BC35). */
   readonly receiptsToRepay?: number;
   readonly starters?: number;
@@ -236,6 +240,11 @@ export class OfficeReminder implements OnInit {
         found.supplierInvoicesDue,
         '/withholding-checks/supplier-invoices/to-pay',
       ),
+      ...counted(
+        'officeReminder.unanswered',
+        found.invoicesUnanswered ?? 0,
+        '/withholding-checks/supplier-invoices/answers',
+      ),
       ...((found.inboxUnread ?? 0) === 0
         ? []
         : [
@@ -244,6 +253,7 @@ export class OfficeReminder implements OnInit {
               text: this.i18n.t('officeReminder.inbox'),
             },
           ]),
+      ...counted('officeReminder.damages', found.damagesToReport ?? 0, '/delivery-damages'),
       ...counted('officeReminder.repay', found.receiptsToRepay ?? 0, '/expense-receipts'),
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),

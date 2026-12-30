@@ -369,6 +369,10 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO purchase_deliveries (id, order_id, delivered_on, state, recorded_by, recorded_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c83', '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c82', '2026-06-01', 'recorded', ?, ?)",
     ).bind(DEMO.employee, at),
+    // Robin reported that something in it was broken (BC116).
+    env.DB.prepare(
+      "INSERT INTO delivery_damages (delivery_id, found_on, note, kind, reported_by, reported_at, updated_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c83', '2026-06-01', 'Cracked tile (demo)', 'visible', ?1, ?2, ?2)",
+    ).bind(DEMO.employee, at),
     // An agent proposed a paper about Robin that nobody decided yet (ADR 0071).
     env.DB.prepare(
       "INSERT INTO agents (id, display_name, company_papers, worker_papers, key_hash, key_expires_at, key_days, created_by, created_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c71', 'Assistant (demo)', 0, 1, 'none', ?1, 90, ?2, ?1)",
@@ -563,6 +567,7 @@ describe('personal data export', () => {
         'expenseReceiptRejections',
         'purchaseRequests',
         'purchaseDeliveries',
+        'deliveryDamages',
         'siteCoordinatorLinks',
         'welcomeRecords',
         'workstationSheets',

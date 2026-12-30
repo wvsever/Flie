@@ -25,7 +25,7 @@ import { bankText, paymentFileXml, transferProblems, type Transfer } from './pay
 import { INVOICE_FILE_MAX_BYTES, readInvoiceFile } from './supplier-invoice-file';
 import {
   groupOf,
-  proposedCents,
+  payNowCents,
   type FiledInvoice,
   type PayableDocument,
   type ToPay,
@@ -413,7 +413,7 @@ export class PaymentFilePage implements OnInit {
               // With a duty to withhold the supplier gets less; the office types how much.
               amount: this.adviceKinds(item).includes('obligation')
                 ? ''
-                : amountText(proposedCents(item)),
+                : amountText(payNowCents(item) ?? 0),
               message: this.references()[item.id] ?? item.number,
             },
           }

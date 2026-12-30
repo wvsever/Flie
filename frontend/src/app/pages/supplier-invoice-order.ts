@@ -231,6 +231,19 @@ const NONE: Chosen = { orderId: '', quantities: [] };
             }
             <p>{{ amountFinding(view) }}</p>
             @if (match.state === 'open') {
+              @if (view.invoice.kind === 'invoice') {
+                <p>
+                  <a
+                    class="btn btn-secondary"
+                    [routerLink]="[
+                      '/withholding-checks/supplier-invoices',
+                      view.invoice.id,
+                      'contest',
+                    ]"
+                    >{{ i18n.t('contest.start') }}</a
+                  >
+                </p>
+              }
               <form class="form" (submit)="approve($event, match.version)">
                 @if (view.needsReason) {
                   <div class="field">

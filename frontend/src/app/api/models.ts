@@ -1847,6 +1847,8 @@ export interface PurchaseDelivery {
   readonly withdrawnReason: string | null;
   readonly withdrawnByName: string | null;
   readonly withdrawnAt: string | null;
+  /** Reported as damaged or incomplete (BC116); absent in an answer kept from before it. */
+  readonly damaged?: boolean;
   readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
 }
 

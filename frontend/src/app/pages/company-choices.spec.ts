@@ -213,6 +213,7 @@ describe('CompanyChoicesPage', () => {
       'Contact persons at other companies',
       'Size of your company',
       'How long a price in a quotation holds',
+      'Supplier invoices nobody answered',
       'Letters that a creditor claims what you owe',
       'Visits by an inspector',
       'Pollution on site',
@@ -571,6 +572,7 @@ describe('CompanyChoicesPage', () => {
       siteTravelEntry: false,
       recoveryYearJuly: false,
       quotationValidDays: 0,
+      invoiceAnswerDays: 0,
       teamWork: false,
       version: 0,
     });

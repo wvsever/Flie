@@ -194,6 +194,7 @@ const ROW_NUMBERS = [
   'inspectionVisitYears',
   'signRoundYears',
   'quotationValidDays',
+  'invoiceAnswerDays',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -265,6 +266,7 @@ const ROW_CARDS = [
   'customerDefectPhotos',
   'recoveryYear',
   'quotationValidDays',
+  'invoiceAnswerDays',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

@@ -6301,6 +6301,7 @@ export const pagesNl: PageMessages = {
   'purchases.refused.too-many-deliveries': 'Deze bestelling heeft al 50 leveringen.',
   'purchases.refused.mutation-reused':
     'Er werd al iets anders in de plaats verstuurd. Probeer opnieuw.',
+  'purchases.refused.already-recorded': 'De schade bij deze levering is al gemeld.',
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
   'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
@@ -6354,6 +6355,68 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.reason': 'Waarom keur je het toch goed?',
   'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
   'invoiceOrder.approve': 'Goedkeuren',
+  'contest.title': 'Een factuur betwisten',
+  'contest.hint':
+    'Flie stelt de brief op uit de bestelling, de leveringen en de factuur. Kijk hem na, pas hem aan en verstuur hem zelf.',
+  'contest.start': 'Betwisten',
+  'contest.startNamed': 'Factuur {number} betwisten',
+  'contest.open': 'De brief openen',
+  'contest.openNamed': 'De brief over factuur {number} openen',
+  'contest.amount': 'Betwist bedrag, met btw',
+  'contest.amountHint':
+    'Hoogstens de hele factuur. Tot dit opgelost is, zit dit deel niet in het totaal om te betalen.',
+  'contest.letter': 'Brief aan de leverancier',
+  'contest.letterHint':
+    'Zeg welke lijnen u betwist en waarom. Flie bewaart de tekst zoals u hem opslaat.',
+  'contest.again': 'Opnieuw opstellen uit de cijfers',
+  'contest.sentOn': 'Verstuurd op',
+  'contest.sentOnHint': 'Laat dit leeg tot u hem verstuurde. Bewaar het bewijs van verzending.',
+  'contest.solvedOn': 'Opgelost op',
+  'contest.solvedOnHint':
+    'De dag dat u en de leverancier het eens werden. Een creditnota die u verrekent, verlaagt ook het betwiste bedrag.',
+  'contest.remove': 'Dit antwoord verwijderen',
+  'contest.confirmRemove':
+    'Dit antwoord en de brief verwijderen? De factuur telt dan als niet beantwoord.',
+  'contest.savedDraft': 'Opgeslagen als ontwerp. Vul “Verstuurd op” in zodra u hem verstuurde.',
+  'contest.law':
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). De wet noemt geen aantal dagen. De voorwaarden van de leverancier kunnen een termijn noemen: lees ze na.',
+  'contest.state.draft': 'Deze brief is een ontwerp: er is geen verzending genoteerd.',
+  'contest.state.sent': 'Betwist op {day}, voor {amount}.',
+  'contest.state.solved': 'Opgelost op {day}. De brief blijft hier staan.',
+  'contest.state.approved':
+    'De factuur is intussen goedgekeurd. De brief blijft hier staan, en er is niets meer betwist.',
+  'contest.state.agreed':
+    'Op {day} noteerde u dat er niets te betwisten is. Een brief die u hier opslaat, vervangt dat.',
+  'contest.listTitle': 'Facturen goedkeuren of betwisten',
+  'contest.listHint': 'Leveranciersfacturen die nog op een antwoord wachten, en wat u antwoordde.',
+  'contest.days': 'Ze staan hier na {days} dagen zonder goedkeuring of brief.',
+  'contest.daysOff': 'Flie noemt geen wachtende facturen, omdat uw bedrijf geen aantal dagen koos.',
+  'contest.none': 'Hier wacht geen factuur.',
+  'contest.part.waiting': 'Wachten op een antwoord',
+  'contest.part.draft': 'Brieven die nog niet weg zijn',
+  'contest.part.contested': 'Betwist',
+  'contest.part.done': 'Beantwoord',
+  'contest.recorded': 'in Flie sinds {day}',
+  'contest.inDispute': '{amount} betwist',
+  'contest.contestedOn': 'betwist op {day}',
+  'contest.agreedOn': 'niets te betwisten, {day}',
+  'contest.solved': 'opgelost op {day}',
+  'contest.agree': 'Niets te betwisten',
+  'contest.agreeNamed': 'Niets te betwisten aan factuur {number}',
+  'contest.doc.to': 'Aan: {name}',
+  'contest.doc.subject': 'Uw factuur {number} van {date}, {amount} met btw',
+  'contest.doc.part': 'Wij betwisten deze factuur gedeeltelijk, voor {amount} met btw:',
+  'contest.doc.whole': 'Wij betwisten deze hele factuur, {amount} met btw:',
+  'contest.doc.tooMany':
+    '{item}: {invoiced} gefactureerd, {received} ontvangen. {quantity} te veel.',
+  'contest.doc.tooManyPriced':
+    '{item}: {invoiced} gefactureerd, {received} ontvangen. {quantity} te veel, {amount} zonder btw.',
+  'contest.doc.price':
+    'De factuur vraagt {amount} zonder btw meer dan de prijzen waaraan wij bestelden.',
+  'contest.doc.rest': 'De rest van de factuur, {amount} met btw, aanvaarden wij.',
+  'contest.doc.ask':
+    'Bezorg ons een creditnota voor het betwiste deel. Ziet u dit anders, stuur ons dan de stukken waaruit dat blijkt.',
+  'contest.doc.sign': 'Naam en handtekening',
   'invoiceOrder.reopen': 'Goedkeuring intrekken',
   'invoiceOrder.clear': 'Loskoppelen van de bestellingen',
   'invoiceOrder.saved': 'Bewaard.',
@@ -6388,6 +6451,74 @@ export const pagesNl: PageMessages = {
   'deliveries.withdrawConfirm': 'Deze levering intrekken',
   'deliveries.withdrawn': 'De levering telt niet meer mee.',
   'deliveries.wasWithdrawn': 'ingetrokken: {reason}',
+  'deliveries.damageTick': 'Er is iets beschadigd of het ontbreekt',
+  'deliveries.damageWhat': 'Wat is er beschadigd of ontbreekt er? (optioneel)',
+  'deliveries.damagePhoto': 'Foto van de schade, zonder mensen',
+  'deliveries.damageTake': 'De schade fotograferen',
+  'deliveries.damageFound': 'Ontdekt op',
+  'deliveries.damageReport': 'Schade melden',
+  'deliveries.damageSave': 'Naar het kantoor sturen',
+  'deliveries.damageLabel': 'Schade: {supplier}',
+  'deliveries.damageKept': 'Bewaard op deze telefoon. Het kantoor krijgt het zodra er bereik is.',
+  'deliveries.damaged': 'beschadigd of onvolledig',
+  'damages.title': 'Beschadigde leveringen',
+  'damages.open': 'Brief aan de vervoerder',
+  'damages.hint':
+    'Goederen die beschadigd of onvolledig aankwamen. Bracht een vervoerder ze, dan verliest het bedrijf zijn vordering als het niet op tijd schrijft.',
+  'damages.none': 'Er is bij geen enkele levering schade gemeld.',
+  'damages.found': 'ontdekt op {date}',
+  'damages.whoFirst':
+    'Was het de eigen vrachtwagen van de leverancier? Dan geldt deze dag niet. Kies wie de goederen bracht.',
+  'damages.state.write': 'Schrijf de vervoerder uiterlijk op {by}.',
+  'damages.state.passed':
+    'De dagen om de vervoerder te schrijven zijn voorbij (laatste dag: {by}). Vraag het de leverancier.',
+  'damages.state.own-lorry':
+    'De eigen vrachtwagen van de leverancier: de dagen voor een vervoerder gelden niet. Meld het nu aan de leverancier; diens voorwaarden kunnen een termijn bepalen.',
+  'damages.state.inspected':
+    'De vervoerder stelde bij de levering voor de goederen te bekijken. Later schrijven over verborgen schade helpt dan niet meer. Vraag het de leverancier.',
+  'damages.state.sent': 'Brief verstuurd op {sent}; de laatste dag was {by}.',
+  'damages.state.sent-late':
+    'Brief verstuurd op {sent}, na de laatste dag ({by}). Vraag het ook de leverancier.',
+  'damages.broughtBy': 'Wie bracht de goederen?',
+  'damages.broughtByHint': 'Kijk naar de naam op het vervoerdocument of de vrachtwagen.',
+  'damages.by.carrier': 'Een vervoerder',
+  'damages.by.supplier': 'De eigen vrachtwagen van de leverancier',
+  'damages.carrier': 'Vervoerder',
+  'damages.kind': 'Wat was er mis?',
+  'damages.kind.visible': 'Zichtbare schade of ontbrekende goederen',
+  'damages.kind.hidden': 'Schade of een tekort dat bij de levering niet zichtbaar was',
+  'damages.kind.delay': 'Te laat aangekomen',
+  'damages.foundOn': 'Ontdekt op',
+  'damages.inspection': 'Stelde de chauffeur voor de goederen samen te bekijken?',
+  'damages.inspectionHint': 'Dat telt voor schade die niet zichtbaar was.',
+  'damages.inspection.no': 'Nee, of niet geweten',
+  'damages.inspection.yes': 'Ja',
+  'damages.sentOn': 'Brief verstuurd op',
+  'damages.sentOnHint': 'Vul dit in nadat u hem verstuurde.',
+  'damages.what': 'Wat er beschadigd is of ontbreekt',
+  'damages.photo': 'De foto tonen',
+  'damages.letter': 'Brief aan de vervoerder',
+  'damages.letterHint':
+    'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het zelf, met een bewijs van verzending. Meld het ook aan de leverancier.',
+  'damages.law':
+    'Wetboek van economisch recht, artikel X.47: schriftelijk uiterlijk de tweede dag na ontvangst bij zichtbare schade en verlies; binnen zeven dagen, de dag van ontvangst niet meegerekend, bij vertraging en bij niet zichtbare schade die er al vóór de levering was. Voor vervoer uit een ander land kunnen andere termijnen gelden. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Geen jurist keek deze tekst na.',
+  'damages.doc.to': 'Aan: {name}',
+  'damages.doc.subject':
+    'Voorbehoud bij de goederen die u op {date} leverde op {site}, verzonden door {supplier}',
+  'damages.doc.note': 'Leverbon: {number}',
+  'damages.doc.order': 'Onze bestelling: {reference}',
+  'damages.doc.items': 'Geleverd:',
+  'damages.doc.visible':
+    'Bij de levering waren de goederen zichtbaar beschadigd of onvolledig. Vastgesteld op {date}: {text}',
+  'damages.doc.hidden':
+    'Op {date} stelden wij schade of een tekort vast dat bij de levering niet zichtbaar was en er al vóór de levering was: {text}',
+  'damages.doc.delay': 'De goederen kwamen later aan dan afgesproken: {text}',
+  'damages.doc.reserve':
+    'Met deze brief maken wij voor deze punten het bijzonder voorbehoud van artikel X.47 van het Wetboek van economisch recht. Wij stellen u aansprakelijk voor de schade en behouden al onze rechten.',
+  'damages.doc.inspect':
+    'U kunt de goederen komen bekijken. Bevestig deze brief en laat ons weten hoe u de schade regelt.',
+  'damages.doc.photo': 'Bijlage: foto van de schade.',
+  'damages.doc.sign': 'Naam en handtekening',
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
   'expenseReceipts.cardHint':
@@ -10314,8 +10445,14 @@ export const pagesNl: PageMessages = {
   'officeReminder.overpaid.one': 'Op 1 klantfactuur is te veel betaald',
   'officeReminder.supplier': '{count} leveranciersfacturen zijn deze week of eerder te betalen',
   'officeReminder.supplier.one': '1 leveranciersfactuur is deze week of eerder te betalen',
+  'officeReminder.unanswered': '{count} leveranciersfacturen zijn niet goedgekeurd en niet betwist',
+  'officeReminder.unanswered.one': '1 leveranciersfactuur is niet goedgekeurd en niet betwist',
   'officeReminder.inbox':
     'Al een week keek niemand naar de facturen die bij de Peppol-provider wachten',
+  'officeReminder.damages.one':
+    'Er kwamen beschadigde goederen aan: kijk tegen wanneer u de vervoerder moet schrijven',
+  'officeReminder.damages':
+    'Beschadigde goederen bij {count} leveringen: kijk tegen wanneer u de vervoerders moet schrijven',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',
@@ -10480,6 +10617,7 @@ export const pagesNl: PageMessages = {
   'toPay.group.later': 'Later',
   'toPay.group.no-day': 'Zonder vervaldag',
   'toPay.group.held': 'Alleen geld dat je inhoudt',
+  'toPay.group.disputed': 'Alleen geld dat u betwist',
   'toPay.group.credit': 'Creditnota’s om te verrekenen',
   'toPay.group.settled': 'Betaald',
   'toPay.noDayHint':
@@ -10490,6 +10628,7 @@ export const pagesNl: PageMessages = {
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
   'toPay.heldBack': 'Je houdt hiervan {amount} in tot de vrijgave.',
+  'toPay.disputed': 'U betwistte hiervan {amount}; dat zit niet in het totaal.',
   'toPay.openCredit':
     'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor je de rest betaalt. Betaalde de leverancier ze terug? Noteer ook dat daar.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
@@ -12927,6 +13066,13 @@ export const pagesNl: PageMessages = {
     'Aantal dagen dat de prijs geldt nadat u een offerte verstuurt',
   'choices.quotationValidDays.hint':
     'Flie vult de laatste dag in wanneer u ze verstuurt, en het exemplaar van de klant toont die. U kunt de dag per offerte nog wijzigen. 0 (de standaardwaarde) vult niets in.',
+  'choices.invoiceAnswerDays.title': 'Leveranciersfacturen zonder antwoord',
+  'choices.invoiceAnswerDays.question':
+    'Aantal dagen voor Flie een factuur noemt die niet goedgekeurd en niet betwist is',
+  'choices.invoiceAnswerDays.hint':
+    'Geteld vanaf de dag dat de factuur in Flie kwam, 0 tot 90. Het Overzicht en de wekelijkse kantoormail tellen ze dan mee. 0 (de standaardwaarde) noemt er geen.',
+  'choices.invoiceAnswerDays.law':
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). De wet noemt geen aantal dagen, dus kiest uw bedrijf zelf.',
   'choices.companySize.title': 'Grootte van je bedrijf',
   'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
   'choices.companySize.none': 'Niet gekozen',

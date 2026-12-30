@@ -33,6 +33,7 @@ import { addDays } from '../domain/timesheets';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
+import { answerThreshold } from './invoice-answers';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import type { MailSender } from './mail-ports';
 import { CLAIM_WITHIN_DAYS, pumpingSeason, type PlannedSite } from './office-reminders';
@@ -75,9 +76,15 @@ export interface OfficeMailOpen {
 export interface OfficeMailLog extends ReminderMailLog<LocalDate, LoggedReminder> {
   /**
    * The week's e-mail, when there is one, and what asks for a look today, in one read. Customer
-   * invoices issued before `invoicesSince` are no longer followed.
+   * invoices issued before `invoicesSince` are no longer followed; supplier invoices recorded
+   * before `answerBefore` wait for an answer (BC124), none while it is empty.
    */
-  open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen>;
+  open(
+    week: LocalDate,
+    today: LocalDate,
+    invoicesSince: LocalDate,
+    answerBefore?: string,
+  ): Promise<OfficeMailOpen>;
 }
 
 export interface OfficeMailDeps {
@@ -120,9 +127,15 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
   const { mail } = deps;
   if (mail === null) return { run: 'no-mail' };
   const company = await deps.company();
-  const today = localDateIn(new Date(deps.clock.now()), company?.timezone ?? 'Europe/Brussels');
+  const timeZone = company?.timezone ?? 'Europe/Brussels';
+  const today = localDateIn(new Date(deps.clock.now()), timeZone);
   const week = weekStart(today);
-  const found = await deps.log.open(week, today, checkCutoffDay(today, choices.paymentYears));
+  const found = await deps.log.open(
+    week,
+    today,
+    checkCutoffDay(today, choices.paymentYears),
+    answerThreshold(choices.invoiceAnswerDays, today, timeZone),
+  );
   const { before } = found;
   if (before?.state === 'sent') return { run: 'sent-this-week' };
   const counts: OfficeCounts = {

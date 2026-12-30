@@ -8754,6 +8754,125 @@ paths:
             image/png: { schema: { type: string, format: binary } }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /purchase-deliveries/{id}/damage:
+    post:
+      operationId: reportDeliveryDamage
+      summary: Report that goods arrived damaged or incomplete, with a photo or without (BC116, ADR 0225).
+      description: >-
+        JSON without a photo, or one multipart request as for the delivery itself, by whoever recorded the delivery,
+        the site's supervisor of today or an administrator. One report per delivery: the same again answers 200, anything
+        else 409 already-recorded. A withdrawn delivery is 409 already-decided. A photo needs photo storage (503) and is
+        refused on a demo (403 demo-disabled).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DeliveryDamageInput' }
+          multipart/form-data:
+            schema:
+              type: object
+              required: [receipt]
+              properties:
+                receipt: { type: string, description: The DeliveryDamageInput as JSON. }
+                image: { type: string, format: binary }
+      responses:
+        '200': { description: A replay. }
+        '201': { description: Reported. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '415': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDeliveryDamage
+      summary: Take back a report made by mistake, with its photo (whoever made it, or an administrator; BC116).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /purchase-deliveries/{id}/damage-image:
+    get:
+      operationId: getDeliveryDamageImage
+      summary: The photo of the damage, for whoever may see the photo of the delivery note (BC116).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The photo.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /delivery-damages:
+    get:
+      operationId: listDeliveryDamages
+      summary: Damage reported on deliveries, newest delivery first, at most 300 (administrators, BC116).
+      responses:
+        '200':
+          description: The reports, without a price.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean, const: true }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/DeliveryDamage' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /delivery-damages/{id}:
+    put:
+      operationId: updateDeliveryDamage
+      summary: What the office adds for the letter to the carrier (administrators, BC116).
+      description: >-
+        Flie sends nothing. 409 stale-version when another person changed it meanwhile.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, kind, foundOn]
+              properties:
+                version: { type: integer, minimum: 1 }
+                kind: { type: string, enum: [visible, hidden, delay] }
+                foundOn: { type: string, format: date }
+                note: { type: [string, 'null'], maxLength: 300 }
+                broughtBy: { type: [string, 'null'], enum: [carrier, supplier, null] }
+                carrierName: { type: [string, 'null'], maxLength: 120 }
+                inspectionOffered: { type: boolean }
+                sentOn: { type: [string, 'null'], format: date }
+      responses:
+        '200': { description: Changed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeListedDeliveryDamage
+      summary: The same as removing the report of the delivery (BC116).
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /expense-receipts:
     get:
       operationId: reviewExpenseReceipts
@@ -17081,6 +17200,8 @@ paths:
                     preventionDue,
                     ownAgreements,
                     inboxUnread,
+                    damagesToReport,
+                    invoicesUnanswered,
                     wasteReceipts,
                     wasteRegister,
                     lateSnags,
@@ -17153,6 +17274,14 @@ paths:
                     minimum: 0
                     maximum: 1
                     description: 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185).
+                  damagesToReport:
+                    type: integer
+                    minimum: 0
+                    description: Damage on deliveries of the last week without a letter to the carrier (BC116, ADR 0225).
+                  invoicesUnanswered:
+                    type: integer
+                    minimum: 0
+                    description: Supplier invoices neither approved nor contested for the days the company chose, 0 while it chose none (BC124, ADR 0226).
                   ownAgreements:
                     type: integer
                     minimum: 0
@@ -18968,6 +19097,7 @@ paths:
                 customerDefectPhotos: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 quotationValidDays: { type: integer, minimum: 0, maximum: 365 }
+                invoiceAnswerDays: { type: integer, minimum: 0, maximum: 90 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -22257,6 +22387,93 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoice-answers:
+    get:
+      operationId: listSupplierInvoiceAnswers
+      summary: Supplier invoices that wait for an answer, and those with one (administrators, BC124, ADR 0226).
+      description: >-
+        An invoice waits once it was recorded as many days ago as the company chose, while it is neither approved,
+        settled nor answered. At most 500, the waiting ones first.
+      responses:
+        '200':
+          description: The invoices.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [days, invoices]
+                properties:
+                  days: { type: integer, minimum: 0, maximum: 90, description: 0 names none. }
+                  invoices:
+                    type: array
+                    items: { $ref: '#/components/schemas/AnsweredInvoice' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/answer:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSupplierInvoiceAnswer
+      summary: What the company answered to a supplier's invoice (administrators, BC124).
+      responses:
+        '200':
+          description: The invoice and its answer; null without one.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceAnswerView' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: answerSupplierInvoice
+      summary: Contest a supplier's invoice, or note that there is nothing to object (administrators, BC124).
+      description: >-
+        Version 0 for an invoice without an answer. Contested without answeredOn is a draft and answers nothing yet.
+        What is in dispute is not asked now, until solvedOn, an approval or a credit note set off since. An identical
+        resend replays; another version is 409 stale-version. Flie sends nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, answer]
+              properties:
+                version: { type: integer, minimum: 0 }
+                answer: { type: string, enum: [agreed, contested] }
+                answeredOn: { type: [string, 'null'], format: date }
+                disputedCents:
+                  type: [integer, 'null']
+                  minimum: 1
+                  description: With VAT, at most the whole invoice; only when contested.
+                letter: { type: [string, 'null'], maxLength: 6000 }
+                solvedOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: The invoice and its answer.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceAnswerView' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSupplierInvoiceAnswer
+      summary: Take back an answer recorded by mistake (administrators, BC124).
+      parameters:
+        - { name: version, in: query, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: The invoice, without an answer.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceAnswerView' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /withholding-check-retention:
     get:
       operationId: previewWithholdingCheckRetention
@@ -25398,6 +25615,7 @@ components:
           vatCents,
           openCents,
           heldCents,
+          disputedCents,
           approval,
         ]
       properties:
@@ -25415,6 +25633,9 @@ components:
         heldCents:
           type: integer
           description: What the company holds back of it until a release (BC68); not subtracted from openCents.
+        disputedCents:
+          type: integer
+          description: What the company contested and is still in dispute (BC124); not subtracted from openCents.
         approval:
           {
             type: [string, 'null'],
@@ -27462,6 +27683,7 @@ components:
           customerDefectPhotos,
           recoveryYearJuly,
           quotationValidDays,
+          invoiceAnswerDays,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -27785,6 +28007,13 @@ components:
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
+        invoiceAnswerDays:
+          type: integer
+          minimum: 0
+          maximum: 90
+          description: >-
+            Days after which a supplier's invoice that is neither approved nor contested is named to the office
+            (BC124, ADR 0226). 0, the default, names none.
         quotationValidDays:
           type: integer
           minimum: 0
@@ -28085,6 +28314,7 @@ components:
               siteTravelEntry,
               customerDefectPhotos,
               quotationValidDays,
+              invoiceAnswerDays,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -28201,6 +28431,7 @@ components:
             customerDefectPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             quotationValidDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            invoiceAnswerDays: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
@@ -32739,6 +32970,59 @@ components:
         lines:
           type: array
           items: { $ref: '#/components/schemas/InvoicedLine' }
+    InvoiceAnswer:
+      type: object
+      required: [answer, answeredOn, disputedCents, solvedOn, version]
+      properties:
+        answer: { type: string, enum: [agreed, contested] }
+        answeredOn:
+          type: [string, 'null']
+          format: date
+          description: The day it was sent; null while the letter is a draft.
+        disputedCents: { type: [integer, 'null'], minimum: 1 }
+        letter: { type: [string, 'null'], description: As it was sent; absent from a list. }
+        solvedOn: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 1 }
+    InvoiceAnswerView:
+      type: object
+      required: [invoice, answer]
+      properties:
+        invoice: { type: object, description: The document as it was recorded. }
+        answer:
+          oneOf:
+            - $ref: '#/components/schemas/InvoiceAnswer'
+            - type: 'null'
+    AnsweredInvoice:
+      type: object
+      required:
+        [
+          id,
+          supplierName,
+          number,
+          issuedOn,
+          recordedAt,
+          totalCents,
+          openCents,
+          disputedNowCents,
+          approval,
+          waiting,
+          answer,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        supplierName: { type: string }
+        number: { type: string }
+        issuedOn: { type: string, format: date }
+        recordedAt: { type: string, format: date-time }
+        totalCents: { type: integer, minimum: 0 }
+        openCents: { type: integer }
+        disputedNowCents: { type: integer, minimum: 0 }
+        approval: { type: [string, 'null'], enum: [open, approved, null] }
+        waiting: { type: boolean }
+        answer:
+          oneOf:
+            - $ref: '#/components/schemas/InvoiceAnswer'
+            - type: 'null'
     InvoiceMatch:
       type: object
       required: [invoice, match, orders, amount, needsReason]
@@ -32811,6 +33095,7 @@ components:
           withdrawnReason,
           withdrawnByName,
           withdrawnAt,
+          damaged,
           lines,
         ]
       properties:
@@ -32827,9 +33112,67 @@ components:
         withdrawnReason: { type: [string, 'null'] }
         withdrawnByName: { type: [string, 'null'] }
         withdrawnAt: { type: [string, 'null'], format: date-time }
+        damaged: { type: boolean, description: Whether damage was reported (BC116). }
         lines:
           type: array
           items: { $ref: '#/components/schemas/PurchaseDeliveredLine' }
+    DeliveryDamageInput:
+      type: object
+      required: [foundOn]
+      properties:
+        foundOn: { type: string, format: date, description: Between the delivery and today. }
+        note: { type: [string, 'null'], maxLength: 300 }
+    DeliveryDamage:
+      type: object
+      required:
+        [
+          id,
+          kind,
+          foundOn,
+          note,
+          broughtBy,
+          carrierName,
+          inspectionOffered,
+          sentOn,
+          hasImage,
+          version,
+          orderId,
+          supplierName,
+          reference,
+          worksiteLabel,
+          deliveredOn,
+          noteNumber,
+          items,
+        ]
+      properties:
+        id: { type: string, format: uuid, description: The delivery. }
+        kind: { type: string, enum: [visible, hidden, delay] }
+        foundOn: { type: string, format: date }
+        note: { type: [string, 'null'] }
+        broughtBy:
+          type: [string, 'null']
+          enum: [carrier, supplier, null]
+          description: Null until the office said who brought the goods.
+        carrierName: { type: [string, 'null'] }
+        inspectionOffered: { type: boolean }
+        sentOn: { type: [string, 'null'], format: date }
+        hasImage: { type: boolean }
+        version: { type: integer, minimum: 1 }
+        orderId: { type: string, format: uuid }
+        supplierName: { type: string }
+        reference: { type: [string, 'null'] }
+        worksiteLabel: { type: string }
+        deliveredOn: { type: string, format: date }
+        noteNumber: { type: [string, 'null'] }
+        items:
+          type: array
+          items:
+            type: object
+            required: [item, quantityThousandths, unit]
+            properties:
+              item: { type: string }
+              quantityThousandths: { type: integer, minimum: 1 }
+              unit: { $ref: '#/components/schemas/MaterialUnit' }
     PurchaseRequestResult:
       type: object
       required: [request, replayed]

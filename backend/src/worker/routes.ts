@@ -828,6 +828,10 @@ export type RouteId =
   | 'supplierInvoice.match'
   | 'supplierInvoice.unmatch'
   | 'supplierInvoice.decide'
+  | 'supplierInvoice.answer.read'
+  | 'supplierInvoice.answer'
+  | 'supplierInvoice.answer.remove'
+  | 'supplierInvoiceAnswers.list'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -850,6 +854,11 @@ export type RouteId =
   | 'purchaseOrder.deliver'
   | 'purchaseDelivery.withdraw'
   | 'purchaseDelivery.image'
+  | 'purchaseDelivery.damage.report'
+  | 'purchaseDelivery.damage.remove'
+  | 'purchaseDelivery.damageImage'
+  | 'deliveryDamages.list'
+  | 'deliveryDamage.update'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   | 'readyCheck.get'
   // The company's agents (ADR 0071), managed by administrators.
@@ -2241,6 +2250,15 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/supplier-invoices/:id/approval', methods: { POST: 'supplierInvoice.decide' } },
   // What is still to pay, and which payment settled which document (BC70, ADR 0135).
+  {
+    path: '/supplier-invoices/:id/answer',
+    methods: {
+      GET: 'supplierInvoice.answer.read',
+      PUT: 'supplierInvoice.answer',
+      DELETE: 'supplierInvoice.answer.remove',
+    },
+  },
+  { path: '/supplier-invoice-answers', methods: { GET: 'supplierInvoiceAnswers.list' } },
   { path: '/supplier-invoices-to-pay', methods: { GET: 'supplierInvoices.toPay' } },
   { path: '/supplier-invoices/:id/settlements', methods: { POST: 'supplierInvoice.settle' } },
   {
@@ -2280,6 +2298,19 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/purchase-orders/:id/deliveries', methods: { POST: 'purchaseOrder.deliver' } },
   { path: '/purchase-deliveries/:id/withdrawal', methods: { POST: 'purchaseDelivery.withdraw' } },
   { path: '/purchase-deliveries/:id/image', methods: { GET: 'purchaseDelivery.image' } },
+  {
+    path: '/purchase-deliveries/:id/damage',
+    methods: { POST: 'purchaseDelivery.damage.report', DELETE: 'purchaseDelivery.damage.remove' },
+  },
+  {
+    path: '/purchase-deliveries/:id/damage-image',
+    methods: { GET: 'purchaseDelivery.damageImage' },
+  },
+  { path: '/delivery-damages', methods: { GET: 'deliveryDamages.list' } },
+  {
+    path: '/delivery-damages/:id',
+    methods: { PUT: 'deliveryDamage.update', DELETE: 'purchaseDelivery.damage.remove' },
+  },
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];

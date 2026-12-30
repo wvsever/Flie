@@ -115,6 +115,7 @@ export async function resetDatabase(): Promise<void> {
       'quotation_signed_copies',
       'economic_unemployment_notice_workers',
       'economic_unemployment_notices',
+      'delivery_damages',
       'purchase_delivery_lines',
       'purchase_deliveries',
       'purchase_order_lines',

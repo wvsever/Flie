@@ -8,6 +8,7 @@ import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
 import { GUARANTEE_DAYS_AHEAD } from '../../application/handover-reminders';
 import { PLANNED_SITES, STARTERS } from './crew-dates';
+import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { DATED_HELD } from './d1-held-amount-store';
 import { DATED_CONTRACTS } from './d1-maintenance-contract-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
@@ -90,7 +91,8 @@ const PAPERS_DUE = `SELECT
   (SELECT count(*) FROM ${CLAIMS_DUE}) AS claims,
   ${RECEIPTS_TO_REPAY} AS repayments,
   ${INBOX_UNREAD} AS inbox,
-  ${SERVICES_DUE} AS services`;
+  ${SERVICES_DUE} AS services,
+  ${INVOICES_UNANSWERED} AS unanswered`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what
@@ -174,7 +176,12 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return this.select(week).first<Row>();
   }
 
-  async open(week: LocalDate, today: LocalDate, invoicesSince: LocalDate): Promise<OfficeMailOpen> {
+  async open(
+    week: LocalDate,
+    today: LocalDate,
+    invoicesSince: LocalDate,
+    answerBefore = '',
+  ): Promise<OfficeMailOpen> {
     const [
       mail,
       due,
@@ -194,7 +201,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
     ] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
-      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince),
+      this.db.prepare(PAPERS_DUE).bind(today, invoicesSince, answerBefore),
       ...paperworkStatements(this.db, today),
       this.db.prepare(TENDERS),
       this.db.prepare(LETTERS),

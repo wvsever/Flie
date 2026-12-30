@@ -20,7 +20,7 @@ import {
   askedCents,
   groupOf,
   GROUPS,
-  proposedCents,
+  payNowCents,
   SETTLEMENT_REFUSALS,
   sourcesFor,
   type FiledInvoice,
@@ -65,6 +65,10 @@ import type { WithholdingListing } from './withholding-check-rules';
         <p>
           <a routerLink="/withholding-checks/supplier-invoices">{{
             i18n.t('supplierInvoices.title')
+          }}</a>
+          ·
+          <a routerLink="/withholding-checks/supplier-invoices/answers">{{
+            i18n.t('contest.listTitle')
           }}</a>
         </p>
       </header>
@@ -314,9 +318,9 @@ export class SupplierToPay implements OnInit {
       const items = documents
         .filter((item) => groupOf(item, today) === name)
         .sort((a, b) => (name === 'settled' ? 0 : (a.dueOn ?? '').localeCompare(b.dueOn ?? '')));
-      // Held money and credit notes have their own total; elsewhere it is what is asked now.
+      // Held and disputed money and credit notes have their own total; elsewhere it is what is asked now.
       const cents = (item: PayableDocument): number =>
-        name === 'held' || name === 'credit' ? item.openCents : askedCents(item);
+        ['held', 'disputed', 'credit'].includes(name) ? item.openCents : askedCents(item);
       return { name, items, cents: items.reduce((sum, item) => sum + cents(item), 0) };
     }).filter((group) => group.items.length > 0);
   });
@@ -451,7 +455,7 @@ export class SupplierToPay implements OnInit {
 
   /** Opens "Before a payment" with this invoice, where the check and the payment are recorded. */
   protected before(item: PayableDocument): void {
-    this.prefills.put({ ...item, payCents: proposedCents(item) });
+    this.prefills.put({ ...item, payCents: payNowCents(item) });
     void this.router.navigate(['/withholding-checks/before-payment'], {
       queryParams: { number: item.companyNumber },
     });

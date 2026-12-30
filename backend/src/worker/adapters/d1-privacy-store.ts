@@ -835,6 +835,18 @@ const SECTIONS: readonly Section[] = [
             JOIN worksites s ON s.id = o.worksite_id
           WHERE d.recorded_by = ?1 AND d.state <> 'reserved' ORDER BY d.delivered_on, d.recorded_at`,
   },
+  {
+    // Damage on a delivery the person reported (BC116, ADR 0225).
+    name: 'deliveryDamages',
+    by: 'user',
+    sql: `SELECT m.delivery_id AS deliveryId, o.supplier_name AS supplierName, m.found_on AS foundOn,
+            m.note, m.reported_at AS reportedAt,
+            CASE WHEN m.object_key IS NOT NULL
+              THEN '/api/v1/purchase-deliveries/' || m.delivery_id || '/damage-image' END AS download
+          FROM delivery_damages m JOIN purchase_deliveries d ON d.id = m.delivery_id
+            JOIN purchase_orders o ON o.id = d.order_id
+          WHERE m.reported_by = ?1 ORDER BY m.reported_at`,
+  },
 ];
 
 export class D1PrivacyStore implements PrivacyStore, ErasureStore {
@@ -1027,9 +1039,10 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
 
   async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
     // Their expense receipt photos (BC14, ADR 0037) go with their work-order photos.
-    const rows = await this.db
-      .prepare(
-        `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
+    const files = await this.db.batch<{ id: string; object_key: string }>([
+      this.db
+        .prepare(
+          `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM ground_finding_photos WHERE uploader_user_id = ?1
          -- Photos of delivery notes (BC13, ADR 0086).
@@ -1039,10 +1052,19 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1 AND object_key IS NOT NULL
              -- An approved receipt the company's invoice archive keeps stays (ADR 0045).
              AND NOT ${ARCHIVED}`,
-      )
-      .bind(userId ?? NONE)
-      .all<{ id: string; object_key: string }>();
-    return rows.results.map((row) => ({ id: row.id, objectKey: row.object_key }));
+        )
+        .bind(userId ?? NONE),
+      // Damage on a delivery (BC116, ADR 0225): D1 joins at most five tables in one statement.
+      this.db
+        .prepare(
+          `SELECT delivery_id AS id, object_key FROM delivery_damages
+           WHERE reported_by = ?1 AND object_key IS NOT NULL`,
+        )
+        .bind(userId ?? NONE),
+    ]);
+    return files
+      .flatMap(({ results }) => results)
+      .map((row) => ({ id: row.id, objectKey: row.object_key }));
   }
 
   async erase(subject: ErasureSubject, actorId: string, at: string): Promise<ErasureOutcome> {
@@ -1235,6 +1257,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .prepare(
           `UPDATE purchase_deliveries SET note = NULL, request_sha256 = NULL, object_key = NULL,
              content_type = NULL, size_bytes = NULL WHERE recorded_by = ?1`,
+        )
+        .bind(u),
+      this.db
+        .prepare(
+          `UPDATE delivery_damages SET note = NULL, request_sha256 = NULL, object_key = NULL,
+             content_type = NULL, size_bytes = NULL WHERE reported_by = ?1`,
         )
         .bind(u),
       // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;

@@ -1,5 +1,7 @@
 import type { OfficeReminderStore, PlannedSite } from '../../application/office-reminders';
 import { PLANNED_SITES, STARTERS } from './crew-dates';
+import { DAMAGES_TO_REPORT } from './d1-delivery-damage-store';
+import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import {
   CLAIMS_DUE,
@@ -41,9 +43,11 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
            ${PREVENTION_DUE} AS preventionDue,
            ${OWN_AGREEMENTS_DUE} AS ownAgreements,
-           ${INBOX_UNREAD} AS inboxUnread`,
+           ${INBOX_UNREAD} AS inboxUnread,
+           ${DAMAGES_TO_REPORT} AS damagesToReport,
+           ${INVOICES_UNANSWERED} AS invoicesUnanswered`,
         )
-        .bind(days.today, days.invoicesSince),
+        .bind(days.today, days.invoicesSince, days.answerBefore),
       ...paperworkStatements(this.db, days.today),
     ]);
     const row = money?.results[0] as
@@ -64,6 +68,8 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       ownAgreements: row?.['ownAgreements'] ?? 0,
       preventionDue: row?.['preventionDue'] ?? 0,
       inboxUnread: row?.['inboxUnread'] ?? 0,
+      damagesToReport: row?.['damagesToReport'] ?? 0,
+      invoicesUnanswered: row?.['invoicesUnanswered'] ?? 0,
       paperwork: readPaperwork(open, holds),
     };
   }

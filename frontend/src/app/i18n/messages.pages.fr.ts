@@ -6353,6 +6353,7 @@ export const pagesFr: PageMessages = {
   'purchases.refused.too-many-requests': 'Vous avez 50 demandes ouvertes. Retirez-en d’abord.',
   'purchases.refused.too-many-deliveries': 'Cette commande a déjà 50 livraisons.',
   'purchases.refused.mutation-reused': 'Autre chose a déjà été envoyé à sa place. Réessayez.',
+  'purchases.refused.already-recorded': 'Le dégât de cette livraison est déjà signalé.',
   'purchases.refused.http-404': 'Vous n’étiez pas sur ce chantier ce jour-là, ou il n’existe plus.',
   'purchases.refused.other': 'C’est refusé. Vérifiez et réessayez.',
   'purchases.invoicesOpen': 'Factures pas encore approuvées',
@@ -6406,6 +6407,71 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.reason': 'Pourquoi l’approuvez-vous quand même ?',
   'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
   'invoiceOrder.approve': 'Approuver',
+  'contest.title': 'Contester une facture',
+  'contest.hint':
+    'Flie rédige la lettre à partir de la commande, des livraisons et de la facture. Vérifiez-la, adaptez-la et envoyez-la vous-même.',
+  'contest.start': 'Contester',
+  'contest.startNamed': 'Contester la facture {number}',
+  'contest.open': 'Ouvrir la lettre',
+  'contest.openNamed': 'Ouvrir la lettre sur la facture {number}',
+  'contest.amount': 'Montant contesté, TVA comprise',
+  'contest.amountHint':
+    'Au plus la facture entière. Jusqu’à la solution, cette partie n’est pas dans le total à payer.',
+  'contest.letter': 'Lettre au fournisseur',
+  'contest.letterHint':
+    'Indiquez les lignes que vous contestez et pourquoi. Flie garde le texte tel que vous l’enregistrez.',
+  'contest.again': 'La rédiger à nouveau à partir des chiffres',
+  'contest.sentOn': 'Envoyée le',
+  'contest.sentOnHint':
+    'Laissez vide tant que vous ne l’avez pas envoyée. Gardez la preuve de l’envoi.',
+  'contest.solvedOn': 'Réglé le',
+  'contest.solvedOnHint':
+    'Le jour où vous et le fournisseur êtes tombés d’accord. Une note de crédit imputée diminue aussi le montant contesté.',
+  'contest.remove': 'Supprimer cette réponse',
+  'contest.confirmRemove':
+    'Supprimer cette réponse et sa lettre ? La facture compte alors comme sans réponse.',
+  'contest.savedDraft':
+    'Enregistrée comme projet. Remplissez « Envoyée le » dès que vous l’avez envoyée.',
+  'contest.law':
+    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). La loi ne donne pas de nombre de jours. Les conditions du fournisseur peuvent prévoir un délai : lisez-les.',
+  'contest.state.draft': 'Cette lettre est un projet : aucun envoi n’est noté.',
+  'contest.state.sent': 'Contestée le {day}, pour {amount}.',
+  'contest.state.solved': 'Réglé le {day}. La lettre reste ici.',
+  'contest.state.approved':
+    'La facture a été approuvée depuis. La lettre reste ici, et plus rien n’est contesté.',
+  'contest.state.agreed':
+    'Le {day}, vous avez noté qu’il n’y a rien à contester. Une lettre enregistrée ici remplace cela.',
+  'contest.listTitle': 'Approuver ou contester des factures',
+  'contest.listHint':
+    'Les factures de fournisseurs qui attendent encore une réponse, et ce que vous avez répondu.',
+  'contest.days': 'Signalées ici après {days} jours sans approbation ni lettre.',
+  'contest.daysOff':
+    'Flie ne signale pas les factures en attente, car votre entreprise n’a pas choisi de nombre de jours.',
+  'contest.none': 'Aucune facture n’attend ici.',
+  'contest.part.waiting': 'En attente d’une réponse',
+  'contest.part.draft': 'Lettres pas encore envoyées',
+  'contest.part.contested': 'Contestées',
+  'contest.part.done': 'Avec réponse',
+  'contest.recorded': 'dans Flie depuis le {day}',
+  'contest.inDispute': '{amount} contestés',
+  'contest.contestedOn': 'contestée le {day}',
+  'contest.agreedOn': 'rien à contester, {day}',
+  'contest.solved': 'réglé le {day}',
+  'contest.agree': 'Rien à contester',
+  'contest.agreeNamed': 'Rien à contester sur la facture {number}',
+  'contest.doc.to': 'À : {name}',
+  'contest.doc.subject': 'Votre facture {number} du {date}, {amount} TVA comprise',
+  'contest.doc.part': 'Nous contestons cette facture en partie, pour {amount} TVA comprise :',
+  'contest.doc.whole': 'Nous contestons cette facture entière, {amount} TVA comprise :',
+  'contest.doc.tooMany': '{item} : {invoiced} facturés, {received} reçus. {quantity} en trop.',
+  'contest.doc.tooManyPriced':
+    '{item} : {invoiced} facturés, {received} reçus. {quantity} en trop, {amount} hors TVA.',
+  'contest.doc.price':
+    'La facture demande {amount} hors TVA de plus que les prix de notre commande.',
+  'contest.doc.rest': 'Nous acceptons le reste de la facture, {amount} TVA comprise.',
+  'contest.doc.ask':
+    'Merci de nous envoyer une note de crédit pour la partie contestée. Si vous n’êtes pas d’accord, envoyez-nous les documents qui le montrent.',
+  'contest.doc.sign': 'Nom et signature',
   'invoiceOrder.reopen': 'Retirer l’approbation',
   'invoiceOrder.clear': 'Détacher des commandes',
   'invoiceOrder.saved': 'Enregistré.',
@@ -6441,6 +6507,75 @@ export const pagesFr: PageMessages = {
   'deliveries.withdrawConfirm': 'Retirer cette livraison',
   'deliveries.withdrawn': 'La livraison ne compte plus.',
   'deliveries.wasWithdrawn': 'retirée : {reason}',
+  'deliveries.damageTick': 'Quelque chose est endommagé ou manque',
+  'deliveries.damageWhat': 'Qu’est-ce qui est endommagé ou manque ? (facultatif)',
+  'deliveries.damagePhoto': 'Photo du dégât, sans personnes',
+  'deliveries.damageTake': 'Photographier le dégât',
+  'deliveries.damageFound': 'Découvert le',
+  'deliveries.damageReport': 'Signaler un dégât',
+  'deliveries.damageSave': 'Envoyer au bureau',
+  'deliveries.damageLabel': 'Dégât : {supplier}',
+  'deliveries.damageKept':
+    'Enregistré sur ce téléphone. Le bureau le reçoit dès qu’il y a du réseau.',
+  'deliveries.damaged': 'endommagé ou incomplet',
+  'damages.title': 'Livraisons endommagées',
+  'damages.open': 'Lettre au transporteur',
+  'damages.hint':
+    'Marchandises arrivées endommagées ou incomplètes. Si un transporteur les a apportées, l’entreprise perd son recours si elle n’écrit pas à temps.',
+  'damages.none': 'Aucun dégât n’a été signalé sur une livraison.',
+  'damages.found': 'découvert le {date}',
+  'damages.whoFirst':
+    'C’était le camion du fournisseur lui-même ? Alors ce jour ne s’applique pas. Choisissez qui a apporté les marchandises.',
+  'damages.state.write': 'Écrivez au transporteur au plus tard le {by}.',
+  'damages.state.passed':
+    'Les jours pour écrire au transporteur sont passés (dernier jour : {by}). Demandez au fournisseur.',
+  'damages.state.own-lorry':
+    'Le camion du fournisseur lui-même : les jours prévus pour un transporteur ne s’appliquent pas. Prévenez le fournisseur maintenant ; ses conditions peuvent fixer un délai.',
+  'damages.state.inspected':
+    'Le transporteur a proposé d’examiner les marchandises à la livraison : écrire plus tard pour un dégât caché ne sert plus. Demandez au fournisseur.',
+  'damages.state.sent': 'Lettre envoyée le {sent} ; le dernier jour était le {by}.',
+  'damages.state.sent-late':
+    'Lettre envoyée le {sent}, après le dernier jour ({by}). Demandez aussi au fournisseur.',
+  'damages.broughtBy': 'Qui a apporté les marchandises ?',
+  'damages.broughtByHint': 'Regardez le nom sur le document de transport ou le camion.',
+  'damages.by.carrier': 'Un transporteur',
+  'damages.by.supplier': 'Le camion du fournisseur lui-même',
+  'damages.carrier': 'Transporteur',
+  'damages.kind': 'Quel était le problème ?',
+  'damages.kind.visible': 'Dégât visible ou marchandises manquantes',
+  'damages.kind.hidden': 'Dégât ou manque invisible à la livraison',
+  'damages.kind.delay': 'Arrivé en retard',
+  'damages.foundOn': 'Découvert le',
+  'damages.inspection': 'Le chauffeur a-t-il proposé d’examiner ensemble les marchandises ?',
+  'damages.inspectionHint': 'Cela compte pour un dégât invisible.',
+  'damages.inspection.no': 'Non, ou inconnu',
+  'damages.inspection.yes': 'Oui',
+  'damages.sentOn': 'Lettre envoyée le',
+  'damages.sentOnHint': 'À remplir après l’envoi.',
+  'damages.what': 'Ce qui est endommagé ou manque',
+  'damages.photo': 'Afficher la photo',
+  'damages.letter': 'Lettre au transporteur',
+  'damages.letterHint':
+    'Un projet : vérifiez-le, joignez les photos et envoyez-le vous-même, avec une preuve d’envoi. Prévenez aussi le fournisseur.',
+  'damages.law':
+    'Code de droit économique, article X.47 : par écrit au plus tard le deuxième jour après la réception pour un dégât visible et une perte ; dans les sept jours, sans compter le jour de la réception, pour un retard et pour un dégât invisible qui existait avant la livraison. Un transport depuis un autre pays peut avoir d’autres délais. Qui a le recours quand le fournisseur a commandé le transport n’est pas tranché ici. Aucun juriste n’a vérifié ce texte.',
+  'damages.doc.to': 'À : {name}',
+  'damages.doc.subject':
+    'Réserve concernant les marchandises que vous avez livrées le {date} à {site}, expédiées par {supplier}',
+  'damages.doc.note': 'Bon de livraison : {number}',
+  'damages.doc.order': 'Notre commande : {reference}',
+  'damages.doc.items': 'Livré :',
+  'damages.doc.visible':
+    'À la livraison, les marchandises étaient visiblement endommagées ou incomplètes. Constaté le {date} : {text}',
+  'damages.doc.hidden':
+    'Le {date}, nous avons constaté un dégât ou un manque invisible à la livraison et qui existait avant celle-ci : {text}',
+  'damages.doc.delay': 'Les marchandises sont arrivées plus tard que convenu : {text}',
+  'damages.doc.reserve':
+    'Par la présente, nous formulons pour ces points la réserve spéciale de l’article X.47 du Code de droit économique. Nous vous tenons responsable du dommage et réservons tous nos droits.',
+  'damages.doc.inspect':
+    'Vous pouvez venir examiner les marchandises. Veuillez confirmer cette lettre et nous dire comment vous réglerez le dommage.',
+  'damages.doc.photo': 'Annexe : photo du dégât.',
+  'damages.doc.sign': 'Nom et signature',
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
   'expenseReceipts.cardHint':
@@ -10415,8 +10550,15 @@ export const pagesFr: PageMessages = {
   'officeReminder.supplier':
     '{count} factures fournisseurs sont à payer cette semaine ou en retard',
   'officeReminder.supplier.one': '1 facture fournisseur est à payer cette semaine ou en retard',
+  'officeReminder.unanswered':
+    '{count} factures de fournisseurs ne sont ni approuvées ni contestées',
+  'officeReminder.unanswered.one': '1 facture de fournisseur n’est ni approuvée ni contestée',
   'officeReminder.inbox':
     'Personne n’a consulté depuis une semaine les factures en attente chez le prestataire Peppol',
+  'officeReminder.damages.one':
+    'Des marchandises endommagées sont arrivées : voyez jusqu’à quand écrire au transporteur',
+  'officeReminder.damages':
+    'Marchandises endommagées dans {count} livraisons : voyez jusqu’à quand écrire aux transporteurs',
   'officeReminder.ask': '{count} devis sans réponse à relancer aujourd’hui',
   'officeReminder.ask.one': '1 devis sans réponse à relancer aujourd’hui',
   'officeReminder.claim': 'Faillite : déclarez votre créance au plus tard le {day}',
@@ -10581,6 +10723,7 @@ export const pagesFr: PageMessages = {
   'toPay.group.later': 'Plus tard',
   'toPay.group.no-day': 'Sans échéance',
   'toPay.group.held': 'Uniquement de l’argent que vous retenez',
+  'toPay.group.disputed': 'Uniquement de l’argent contesté',
   'toPay.group.credit': 'Notes de crédit à imputer',
   'toPay.group.settled': 'Payées',
   'toPay.noDayHint':
@@ -10591,6 +10734,7 @@ export const pagesFr: PageMessages = {
   'toPay.obligation':
     'Le dernier contrôle signalait une obligation de retenue. Ouvrez « Avant de payer » pour les montants.',
   'toPay.heldBack': 'Vous retenez {amount} de ce montant jusqu’à la libération.',
+  'toPay.disputed': 'Vous avez contesté {amount} de ce montant ; il n’est pas dans le total.',
   'toPay.openCredit':
     'La note de crédit {number} de ce fournisseur a encore {amount} à déduire. Choisissez « Payée » sous Factures fournisseurs à payer et liez-la avant de payer le reste. Le fournisseur l’a remboursée ? Notez-le aussi là.',
   'toPay.notApproved': 'Pas encore approuvée par rapport à la commande.',
@@ -13055,6 +13199,13 @@ export const pagesFr: PageMessages = {
     'Nombre de jours pendant lesquels le prix reste valable après l’envoi d’un devis',
   'choices.quotationValidDays.hint':
     'Flie remplit le dernier jour quand vous envoyez le devis, et l’exemplaire du client l’indique. Vous pouvez encore le modifier pour chaque devis. 0 (la valeur par défaut) ne remplit rien.',
+  'choices.invoiceAnswerDays.title': 'Factures de fournisseurs sans réponse',
+  'choices.invoiceAnswerDays.question':
+    'Nombre de jours avant que Flie signale une facture ni approuvée ni contestée',
+  'choices.invoiceAnswerDays.hint':
+    'Comptés à partir du jour où la facture a été encodée dans Flie, de 0 à 90. L’Aperçu et l’e-mail hebdomadaire du bureau la comptent alors. 0 (la valeur par défaut) n’en signale aucune.',
+  'choices.invoiceAnswerDays.law':
+    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). La loi ne donne pas de nombre de jours ; votre entreprise choisit donc le sien.',
   'choices.companySize.title': 'Taille de votre entreprise',
   'choices.companySize.question':
     'Quelle est la taille de votre entreprise pour les marchés publics ?',
