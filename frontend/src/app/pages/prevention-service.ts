@@ -14,6 +14,7 @@ import {
   nextVisit,
   noticeEnd,
   SERVICES,
+  WITH_ADVISER,
   type CountedWorker,
   type IncludedService,
   type ServiceYear,
@@ -164,7 +165,7 @@ import { RegisterPage } from './register-page';
           <p class="small muted">{{ i18n.t('preventionService.includedLaw') }}</p>
           <p>{{ i18n.t('preventionService.missing') }}</p>
           <ul class="rows">
-            @for (service of services; track service) {
+            @for (service of services(); track service) {
               <li class="row">
                 <label class="choice">
                   <input type="checkbox" [checked]="asked().has(service)" (change)="ask(service)" />
@@ -173,7 +174,7 @@ import { RegisterPage } from './register-page';
               </li>
             }
           </ul>
-          @if (asked().size > 0) {
+          @if (claimed().length > 0) {
             <flie-office-paper
               [label]="i18n.t('preventionService.letter')"
               [paragraphs]="letter()"
@@ -187,7 +188,18 @@ import { RegisterPage } from './register-page';
 })
 export default class PreventionService extends RegisterPage<ServiceYear> {
   protected readonly path = '/prevention-service-years';
-  protected readonly services = SERVICES;
+  /**
+   * What the contribution always covers: with an own adviser of level I or II only health
+   * surveillance, the health file and psychosocial tasks (art. II.3-16, § 2).
+   */
+  protected readonly services = computed(() =>
+    latestFacts(this.records()).ownAdviser === 'yes'
+      ? SERVICES.filter((service) => WITH_ADVISER.has(service))
+      : SERVICES,
+  );
+  protected readonly claimed = computed(() =>
+    this.services().filter((service) => this.asked().has(service)),
+  );
   private readonly workers = signal<readonly Worker[]>([]);
   private readonly employers = signal<readonly Employer[]>([]);
   private readonly documents = signal<readonly PreventionDocument[]>([]);
@@ -261,7 +273,11 @@ export default class PreventionService extends RegisterPage<ServiceYear> {
     );
     if ('ask' in next) return this.i18n.t(`preventionService.ask.${next.ask}`);
     return this.i18n.t(
-      next.first ? 'preventionService.firstVisit' : 'preventionService.nextVisit',
+      next.late
+        ? 'preventionService.lateVisit'
+        : next.first
+          ? 'preventionService.firstVisit'
+          : 'preventionService.nextVisit',
       { day: this.date(next.by) },
     );
   });
@@ -271,7 +287,7 @@ export default class PreventionService extends RegisterPage<ServiceYear> {
     }),
     this.i18n.t('preventionService.letter.date', { day: this.date(this.today()) }),
     this.i18n.t('preventionService.letter.ask'),
-    SERVICES.filter((service) => this.asked().has(service))
+    this.claimed()
       .map((service) => `• ${this.i18n.t(`preventionService.service.${service}`)}`)
       .join('\n'),
     this.i18n.t('preventionService.letter.answer'),

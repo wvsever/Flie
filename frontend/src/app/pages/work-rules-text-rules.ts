@@ -11,30 +11,32 @@ export interface RulesItem {
   readonly law: string;
   readonly since?: string;
   readonly changed?: string;
+  /** The content is only for some companies, such as those with a council. */
+  readonly optional?: true;
 }
 /** In the order of art. 6, § 1. */
 export const RULES_ITEMS = [
   { key: 'hours', law: '1°', changed: '2026-06-01' },
-  { key: 'part-time', law: '1°', changed: '2022-11-20' },
+  { key: 'part-time', law: '1°', changed: '2022-11-20', optional: true },
   { key: 'measuring', law: '2°' },
   { key: 'pay', law: '3°' },
   { key: 'ending', law: '4°, a)', changed: '2022-11-10' },
   { key: 'urgent', law: '4°, b)' },
   { key: 'supervisors', law: '5°' },
-  { key: 'penalties', law: '6°' },
-  { key: 'appeal', law: '7°' },
+  { key: 'penalties', law: '6°', optional: true },
+  { key: 'appeal', law: '7°', optional: true },
   { key: 'first-aider', law: '8°' },
   { key: 'first-aid-box', law: '9°' },
   { key: 'holidays', law: '10°, a)' },
-  { key: 'closure', law: '10°, b)' },
+  { key: 'closure', law: '10°, b)', optional: true },
   { key: 'sick-holiday', law: '10°, c)', since: '2024-01-01' },
-  { key: 'council', law: '11°' },
-  { key: 'committee', law: '12°' },
-  { key: 'delegation', law: '13°' },
-  { key: 'doctors', law: '14°' },
+  { key: 'council', law: '11°', optional: true },
+  { key: 'committee', law: '12°', optional: true },
+  { key: 'delegation', law: '13°', optional: true },
+  { key: 'doctors', law: '14°', optional: true },
   { key: 'inspection', law: '15°' },
   { key: 'agreements', law: '16°', changed: '2022-11-10' },
-  { key: 'archive', law: '17°' },
+  { key: 'archive', law: '17°', optional: true },
   { key: 'training', law: '18°', since: '2022-11-10' },
   { key: 'social-security', law: '19°', since: '2022-11-10' },
   { key: 'sick-contact', law: '20°', since: '2026-01-01' },

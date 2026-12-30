@@ -1162,6 +1162,10 @@ describe('keeping the work rules up to date (BC108, ADR 0236)', () => {
     expect(await refused({ postedOn: null })).toEqual([422, 'postedOn', 'required']);
     expect(await refused({ procedure: 'exempt' })).toEqual([422, 'startsOn', 'required']);
     expect(await refused({ startsOn: addDays(today, -20) })).toEqual([422, 'startsOn', 'order']);
+    // Posted fifteen days ago, it can start today, not yesterday; after a remark another day counts.
+    expect(await refused({ startsOn: addDays(today, -1) })).toEqual([422, 'startsOn', 'order']);
+    await add('/work-rules-changes', { ...CHANGE, startsOn: today });
+    await add('/work-rules-changes', { ...CHANGE, remarks: 'yes', startsOn: addDays(today, -1) });
     expect(await refused({ sentOn: addDays(today, 1) })).toEqual([
       422,
       'sentOn',

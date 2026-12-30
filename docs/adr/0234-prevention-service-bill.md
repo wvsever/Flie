@@ -12,13 +12,14 @@ A company pays its external prevention service a fixed amount per worker per yea
 - **Flie counts, on the device**, from the engagements it already has: who was there in all twelve months, and who in how many. The office can tick who had an examination, which makes the full amount due; that tick stays in the browser and is never stored.
 - **The page puts the expected amount beside the bill** and says how far apart they are. It never says that the bill is wrong.
 - **The last day to give notice** follows from the article: 30 June for the end of the same year.
-- **A formal notice** (art. II.3-21) is written from what the office ticks, to print or copy. It does not say that nothing is owed.
+- **A formal notice** (art. II.3-21) is written from what the office ticks, to print or copy. The page names the Code's rule that nothing is due when the service clearly stays in default, and to ask advice first.
 - **Administrators only.** No company choice: the page stays empty until somebody types a year.
 - **Deleted** by an administrator, and with ended records once the year is before the cutoff.
 
 ## Consequences
 
-- The rate group of construction is only an image in the saved text, so Flie asks for it and knows no rate.
+- Construction is rate group 5 (annex II.3-1), but the group follows the company's main activity, so the office types it. Flie knows no rate; the page says that at most five workers on 30 November of the year before gives a lower one (art. II.3-15, § 2).
+- With an own adviser of level I or II the formal notice offers only what art. II.3-16, § 2 always covers.
 - How apprentices, students and flexi-job workers count is not settled; the page says so.
 
 Not built: a reminder for the service's next visit, and linking the supplier invoice.

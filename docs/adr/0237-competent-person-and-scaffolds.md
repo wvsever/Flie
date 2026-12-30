@@ -20,6 +20,9 @@ Dangerous demolition, formwork, props, and heavy structures may only be done und
 - Without the installation's key nothing is asked or recorded, and existing records can still be deleted.
 - Flie never says that somebody is competent or that a scaffold is safe. "In order" is the words of whoever looked.
 
+- One inspection answers for all scaffolds of a site; the page asks to check each when there are several.
+- For scaffolds the named person must have learned it through training (Code, art. IV.5-7), and a company whose crew uses one names its own person even when somebody else built it (art. IV.5-13). The page says both; Flie checks neither.
+
 **Unknown:** who is competent, whether supervision means the whole day, when demolition is dangerous, and how often "periodically" is. The saved decree is a print of 18 April 2023; later changes were not checked.
 
 Not built: a question after a change or a pause of the scaffold, because Flie knows only the weather stops.

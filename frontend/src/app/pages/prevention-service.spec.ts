@@ -66,6 +66,18 @@ describe('PreventionService (BC107)', () => {
     expect(root.querySelector('[data-visit]')?.textContent).toContain('Which rate group');
   });
 
+  it('claims only what stays guaranteed with an own adviser of level I or II', async () => {
+    const { root } = await open([{ ...YEAR, ownAdviser: 'yes' }]);
+    expect(root.querySelectorAll('[aria-labelledby=service-included] input')).toHaveLength(3);
+  });
+
+  it('says that a visit day has passed', async () => {
+    const { root } = await open([
+      { ...YEAR, tariffGroup: 5, ownAdviser: 'no', visitedOn: '2020-01-10' },
+    ]);
+    expect(root.querySelector('[data-visit]')?.textContent).toContain('a visit was due by');
+  });
+
   it('writes a letter with what was ticked, and nothing before', async () => {
     const { root, fixture } = await open([]);
     expect(root.querySelector('flie-office-paper')).toBeNull();

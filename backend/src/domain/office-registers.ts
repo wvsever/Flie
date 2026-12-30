@@ -6,6 +6,7 @@
  * is the register's `check`. Pure data and functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { addDays } from './timesheets';
 import { textLine } from './site-safety-records';
 
 export type RegisterValue = string | number | null;
@@ -411,10 +412,15 @@ export const REGISTERS = {
     audit: ['procedure', 'postedOn', 'startsOn', 'sentOn'],
     order: 'COALESCE(starts_on, posted_on) DESC, created_at DESC, id',
     max: 500,
-    check: ({ procedure, postedOn, startsOn }) => {
+    check: ({ procedure, postedOn, remarks, startsOn }) => {
       if (procedure === 'posting' && postedOn === null) return ['postedOn', 'required'];
       if (procedure === 'exempt' && startsOn === null) return ['startsOn', 'required'];
-      return typeof postedOn === 'string' && typeof startsOn === 'string' && startsOn < postedOn
+      // Posted, it takes effect on the fifteenth day after (art. 12); after a remark, on the day the
+      // conciliation or the joint committee gives.
+      const wait = procedure === 'posting' && remarks !== 'yes' ? 15 : 0;
+      return typeof postedOn === 'string' &&
+        typeof startsOn === 'string' &&
+        startsOn < addDays(postedOn, wait)
         ? ['startsOn', 'order']
         : null;
     },

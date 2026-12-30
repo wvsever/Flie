@@ -2,7 +2,8 @@
  * The bill of the external prevention service (BC107, ADR 0234): who counts for how many months
  * (Code on well-being at work, art. II.3-15, § 3), the last day to give notice (art. II.3-13) and
  * when the next visit is due (arts. II.3-54 and II.3-55). Pure functions. The rate is what the
- * company typed from its bill: Flie holds none, and does not know the company's rate group.
+ * company typed from its bill: Flie holds none. Construction is group 5 (annex II.3-1), but the group
+ * follows the company's main activity, so the office types it.
  */
 import type { Employer, Worker } from '../api/models';
 import { addMonths } from './public-contract-rules';
@@ -151,3 +152,9 @@ export const SERVICES = [
   'inventory',
 ] as const;
 export type IncludedService = (typeof SERVICES)[number];
+/** What is left for a company with an own adviser of level I or II (art. II.3-16, § 2). */
+export const WITH_ADVISER: ReadonlySet<IncludedService> = new Set([
+  'health',
+  'health-file',
+  'psychosocial',
+]);

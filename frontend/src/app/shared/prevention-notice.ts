@@ -95,9 +95,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   nl: {
     title: 'Je mag zelf naar de arbeidsarts',
     paragraphs: [
-      'Denk je dat een gezondheidsklacht met je werk te maken heeft? Dan mag je zelf een raadpleging vragen aan de preventieadviseur-arbeidsarts. Dat geldt voor iedereen, ook als je geen periodiek onderzoek krijgt. Je eigen arts kan het ook vragen, als jij akkoord gaat.',
+      'Denk je dat een gezondheidsklacht met je werk te maken heeft? Dan mag je zelf een raadpleging vragen aan de preventieadviseur-arbeidsarts. Dat mag ook als je re-integratieplan niet meer past bij je gezondheid. Dat geldt voor iedereen, ook als je geen periodiek onderzoek krijgt. Je eigen arts kan het ook vragen, als jij akkoord gaat.',
       'De arbeidsarts laat je werkgever weten dat je een raadpleging vroeg, tenzij je dat niet wilt.',
-      'Ben je arbeidsongeschikt? Dan mag je de arbeidsarts zelf om een bezoek vragen vóór je weer begint, bijvoorbeeld om te bekijken of je werk of werkpost aangepast kan worden. Je werkgever wordt niet verwittigd als je dat niet toestaat en betaalt je verplaatsing. Nodigt de arbeidsarts jou uit, dan ben je niet verplicht te gaan.',
+      'Ben je arbeidsongeschikt? Dan mag je de arbeidsarts zelf om een bezoek vragen vóór je weer begint, bijvoorbeeld om te bekijken of je werk of werkpost aangepast kan worden. Je werkgever wordt niet verwittigd als je dat niet toestaat en betaalt je verplaatsing. Je werkgever kan de arbeidsarts ook vragen om jou uit te nodigen. Je bent niet verplicht te gaan, maar de arbeidsarts laat je werkgever dan weten dat je niet op de uitnodiging inging.',
     ],
     contacts: 'Bij wie je terechtkunt',
     kinds: {
@@ -111,9 +111,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   fr: {
     title: 'Vous pouvez vous adresser vous-même au médecin du travail',
     paragraphs: [
-      'Vous pensez qu’un problème de santé est lié à votre travail ? Vous pouvez demander vous-même une consultation au conseiller en prévention-médecin du travail. Cela vaut pour tous, même sans examen périodique. Votre propre médecin peut aussi le demander, si vous êtes d’accord.',
+      'Vous pensez qu’un problème de santé est lié à votre travail ? Vous pouvez demander vous-même une consultation au conseiller en prévention-médecin du travail. Vous le pouvez aussi si votre plan de réintégration n’est plus adapté à votre santé. Cela vaut pour tous, même sans examen périodique. Votre propre médecin peut aussi le demander, si vous êtes d’accord.',
       'Le médecin du travail avertit votre employeur que vous avez demandé une consultation, sauf si vous ne le voulez pas.',
-      'Vous êtes en incapacité de travail ? Vous pouvez demander vous-même une visite au médecin du travail avant de reprendre, par exemple pour voir si votre travail ou votre poste peut être adapté. Votre employeur n’est pas averti si vous ne l’autorisez pas, et il paie vos frais de déplacement. Si le médecin du travail vous invite, vous n’êtes pas obligé d’y aller.',
+      'Vous êtes en incapacité de travail ? Vous pouvez demander vous-même une visite au médecin du travail avant de reprendre, par exemple pour voir si votre travail ou votre poste peut être adapté. Votre employeur n’est pas averti si vous ne l’autorisez pas, et il paie vos frais de déplacement. Votre employeur peut aussi demander au médecin du travail de vous inviter. Vous n’êtes pas obligé d’y aller, mais le médecin du travail informe alors votre employeur que vous n’avez pas donné suite.',
     ],
     contacts: 'À qui vous adresser',
     kinds: {
@@ -127,9 +127,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   de: {
     title: 'Sie dürfen sich selbst an den Arbeitsarzt wenden',
     paragraphs: [
-      'Glauben Sie, dass eine Beschwerde mit Ihrer Arbeit zu tun hat? Dann können Sie selbst eine Sprechstunde beim Präventionsberater-Arbeitsarzt verlangen. Das gilt für alle, auch ohne regelmäßige Untersuchung. Mit Ihrem Einverständnis kann auch Ihr eigener Arzt darum bitten.',
+      'Glauben Sie, dass eine Beschwerde mit Ihrer Arbeit zu tun hat? Dann können Sie selbst eine Sprechstunde beim Präventionsberater-Arbeitsarzt verlangen. Das gilt auch, wenn Ihr Wiedereingliederungsplan nicht mehr zu Ihrer Gesundheit passt. Das gilt für alle, auch ohne regelmäßige Untersuchung. Mit Ihrem Einverständnis kann auch Ihr eigener Arzt darum bitten.',
       'Der Arbeitsarzt teilt Ihrem Arbeitgeber mit, dass Sie darum gebeten haben, außer wenn Sie das nicht möchten.',
-      'Sind Sie arbeitsunfähig? Dann können Sie den Arbeitsarzt selbst um einen Besuch bitten, bevor Sie wieder anfangen, zum Beispiel um zu prüfen, ob Ihre Arbeit oder Ihr Arbeitsplatz angepasst werden kann. Ihr Arbeitgeber wird nicht informiert, wenn Sie das nicht erlauben, und zahlt Ihre Fahrtkosten. Lädt der Arbeitsarzt Sie ein, sind Sie nicht verpflichtet hinzugehen.',
+      'Sind Sie arbeitsunfähig? Dann können Sie den Arbeitsarzt selbst um einen Besuch bitten, bevor Sie wieder anfangen, zum Beispiel um zu prüfen, ob Ihre Arbeit oder Ihr Arbeitsplatz angepasst werden kann. Ihr Arbeitgeber wird nicht informiert, wenn Sie das nicht erlauben, und zahlt Ihre Fahrtkosten. Ihr Arbeitgeber kann den Arbeitsarzt auch bitten, Sie einzuladen. Sie sind nicht verpflichtet hinzugehen, aber der Arbeitsarzt teilt Ihrem Arbeitgeber dann mit, dass Sie der Einladung nicht gefolgt sind.',
     ],
     contacts: 'An wen Sie sich wenden können',
     kinds: {
@@ -143,9 +143,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   en: {
     title: 'You can go to the company doctor yourself',
     paragraphs: [
-      'Do you think a health complaint has to do with your work? You can ask the occupational physician for a consultation yourself. This is for everybody, also without a periodic examination. Your own doctor can ask for it too, if you agree.',
+      'Do you think a health complaint has to do with your work? You can ask the occupational physician for a consultation yourself. You can also do so if your re-integration plan no longer suits your health. This is for everybody, also without a periodic examination. Your own doctor can ask for it too, if you agree.',
       'The occupational physician tells your employer that you asked for a consultation, unless you do not want that.',
-      'Are you unfit for work? You can ask the occupational physician yourself for a visit before you start again, for example to see whether your work or workstation can be adapted. Your employer is not told if you do not allow it, and pays your travel. If the occupational physician invites you, you do not have to go.',
+      'Are you unfit for work? You can ask the occupational physician yourself for a visit before you start again, for example to see whether your work or workstation can be adapted. Your employer is not told if you do not allow it, and pays your travel. Your employer can also ask the occupational physician to invite you. You do not have to go, but the physician then tells your employer that you did not accept.',
     ],
     contacts: 'Whom you can turn to',
     kinds: {
@@ -159,9 +159,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   pl: {
     title: 'Możesz sam zgłosić się do lekarza medycyny pracy',
     paragraphs: [
-      'Uważasz, że dolegliwość zdrowotna ma związek z pracą? Możesz sam poprosić o konsultację u lekarza medycyny pracy. Dotyczy to wszystkich, także osób bez badań okresowych. Za Twoją zgodą może o nią poprosić również Twój lekarz.',
+      'Uważasz, że dolegliwość zdrowotna ma związek z pracą? Możesz sam poprosić o konsultację u lekarza medycyny pracy. Możesz to zrobić także wtedy, gdy Twój plan reintegracji nie odpowiada już Twojemu stanowi zdrowia. Dotyczy to wszystkich, także osób bez badań okresowych. Za Twoją zgodą może o nią poprosić również Twój lekarz.',
       'Lekarz medycyny pracy informuje pracodawcę, że poprosiłeś o konsultację, chyba że się na to nie zgadzasz.',
-      'Jesteś niezdolny do pracy? Możesz sam poprosić lekarza medycyny pracy o wizytę przed powrotem, na przykład aby sprawdzić, czy można dostosować pracę lub stanowisko. Pracodawca nie zostanie poinformowany bez Twojej zgody i pokrywa koszty dojazdu. Jeśli lekarz medycyny pracy Cię zaprosi, nie masz obowiązku przyjść.',
+      'Jesteś niezdolny do pracy? Możesz sam poprosić lekarza medycyny pracy o wizytę przed powrotem, na przykład aby sprawdzić, czy można dostosować pracę lub stanowisko. Pracodawca nie zostanie poinformowany bez Twojej zgody i pokrywa koszty dojazdu. Pracodawca może też poprosić lekarza medycyny pracy, aby Cię zaprosił. Nie masz obowiązku przyjść, ale lekarz poinformuje wtedy pracodawcę, że nie skorzystałeś z zaproszenia.',
     ],
     contacts: 'Do kogo możesz się zwrócić',
     kinds: {
@@ -175,9 +175,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   ro: {
     title: 'Poți merge singur la medicul de medicina muncii',
     paragraphs: [
-      'Crezi că o problemă de sănătate are legătură cu munca ta? Poți cere chiar tu o consultație la medicul de medicina muncii. Este valabil pentru toți, chiar și fără control periodic. Și medicul tău o poate cere, dacă ești de acord.',
+      'Crezi că o problemă de sănătate are legătură cu munca ta? Poți cere chiar tu o consultație la medicul de medicina muncii. Poți face asta și dacă planul tău de reintegrare nu se mai potrivește cu starea ta de sănătate. Este valabil pentru toți, chiar și fără control periodic. Și medicul tău o poate cere, dacă ești de acord.',
       'Medicul de medicina muncii îi spune angajatorului că ai cerut o consultație, în afară de cazul în care nu dorești acest lucru.',
-      'Ești în incapacitate de muncă? Poți cere chiar tu medicului de medicina muncii o vizită înainte de a reîncepe lucrul, de exemplu pentru a vedea dacă munca sau postul tău poate fi adaptat. Angajatorul nu este anunțat dacă nu ești de acord și îți plătește deplasarea. Dacă medicul de medicina muncii te invită, nu ești obligat să mergi.',
+      'Ești în incapacitate de muncă? Poți cere chiar tu medicului de medicina muncii o vizită înainte de a reîncepe lucrul, de exemplu pentru a vedea dacă munca sau postul tău poate fi adaptat. Angajatorul nu este anunțat dacă nu ești de acord și îți plătește deplasarea. Angajatorul îi poate cere și el medicului de medicina muncii să te invite. Nu ești obligat să mergi, dar medicul îi spune atunci angajatorului că nu ai dat curs invitației.',
     ],
     contacts: 'Cui te poți adresa',
     kinds: {
@@ -191,9 +191,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   pt: {
     title: 'Pode ir por sua iniciativa ao médico do trabalho',
     paragraphs: [
-      'Acha que um problema de saúde tem a ver com o seu trabalho? Pode pedir você mesmo uma consulta ao médico do trabalho. Isto é para todos, mesmo sem exame periódico. O seu próprio médico também a pode pedir, se concordar.',
+      'Acha que um problema de saúde tem a ver com o seu trabalho? Pode pedir você mesmo uma consulta ao médico do trabalho. Também o pode fazer se o seu plano de reintegração já não for adequado à sua saúde. Isto é para todos, mesmo sem exame periódico. O seu próprio médico também a pode pedir, se concordar.',
       'O médico do trabalho informa o empregador de que pediu uma consulta, exceto se não quiser.',
-      'Está incapacitado para o trabalho? Pode pedir você mesmo uma visita ao médico do trabalho antes de recomeçar, por exemplo para ver se o trabalho ou o posto pode ser adaptado. O empregador não é informado se não autorizar, e paga a sua deslocação. Se o médico do trabalho o convidar, não é obrigado a ir.',
+      'Está incapacitado para o trabalho? Pode pedir você mesmo uma visita ao médico do trabalho antes de recomeçar, por exemplo para ver se o trabalho ou o posto pode ser adaptado. O empregador não é informado se não autorizar, e paga a sua deslocação. O empregador também pode pedir ao médico do trabalho que o convide. Não é obrigado a ir, mas o médico informa então o empregador de que não aceitou o convite.',
     ],
     contacts: 'A quem se pode dirigir',
     kinds: {
@@ -207,9 +207,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   es: {
     title: 'Puedes acudir por tu cuenta al médico del trabajo',
     paragraphs: [
-      '¿Crees que un problema de salud tiene que ver con tu trabajo? Puedes pedir tú mismo una consulta al médico del trabajo. Vale para todos, también sin examen periódico. Tu propio médico también puede pedirla, si estás de acuerdo.',
+      '¿Crees que un problema de salud tiene que ver con tu trabajo? Puedes pedir tú mismo una consulta al médico del trabajo. También puedes hacerlo si tu plan de reintegración ya no se ajusta a tu salud. Vale para todos, también sin examen periódico. Tu propio médico también puede pedirla, si estás de acuerdo.',
       'El médico del trabajo comunica a tu empresa que has pedido una consulta, salvo que no quieras.',
-      '¿Estás de baja? Puedes pedir tú mismo una visita al médico del trabajo antes de volver, por ejemplo para ver si se puede adaptar tu trabajo o tu puesto. No se informa a tu empresa si no lo permites, y ella paga tu desplazamiento. Si el médico del trabajo te invita, no estás obligado a ir.',
+      '¿Estás de baja? Puedes pedir tú mismo una visita al médico del trabajo antes de volver, por ejemplo para ver si se puede adaptar tu trabajo o tu puesto. No se informa a tu empresa si no lo permites, y ella paga tu desplazamiento. Tu empresa también puede pedir al médico del trabajo que te invite. No estás obligado a ir, pero el médico comunica entonces a tu empresa que no aceptaste la invitación.',
     ],
     contacts: 'A quién puedes acudir',
     kinds: {
@@ -223,9 +223,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   it: {
     title: 'Puoi rivolgerti direttamente al medico del lavoro',
     paragraphs: [
-      'Pensi che un disturbo di salute dipenda dal tuo lavoro? Puoi chiedere tu stesso una visita al medico del lavoro. Vale per tutti, anche senza visita periodica. Può chiederla anche il tuo medico, se sei d’accordo.',
+      'Pensi che un disturbo di salute dipenda dal tuo lavoro? Puoi chiedere tu stesso una visita al medico del lavoro. Puoi farlo anche se il tuo piano di reinserimento non è più adatto alla tua salute. Vale per tutti, anche senza visita periodica. Può chiederla anche il tuo medico, se sei d’accordo.',
       'Il medico del lavoro informa il datore di lavoro che hai chiesto una visita, a meno che tu non voglia.',
-      'Sei inabile al lavoro? Puoi chiedere tu stesso al medico del lavoro una visita prima di riprendere, per esempio per vedere se il tuo lavoro o il tuo posto può essere adattato. Il datore di lavoro non viene informato se non lo permetti, e paga il tuo viaggio. Se il medico del lavoro ti invita, non sei obbligato ad andare.',
+      'Sei inabile al lavoro? Puoi chiedere tu stesso al medico del lavoro una visita prima di riprendere, per esempio per vedere se il tuo lavoro o il tuo posto può essere adattato. Il datore di lavoro non viene informato se non lo permetti, e paga il tuo viaggio. Anche il datore di lavoro può chiedere al medico del lavoro di invitarti. Non sei obbligato ad andare, ma il medico informa allora il datore di lavoro che non hai accettato l’invito.',
     ],
     contacts: 'A chi puoi rivolgerti',
     kinds: {
@@ -239,9 +239,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   bg: {
     title: 'Можете сами да се обърнете към лекаря по трудова медицина',
     paragraphs: [
-      'Мислите, че здравословен проблем е свързан с работата Ви? Можете сами да поискате консултация с лекаря по трудова медицина. Това важи за всички, дори без периодичен преглед. Вашият лекар също може да я поиска, ако сте съгласни.',
+      'Мислите, че здравословен проблем е свързан с работата Ви? Можете сами да поискате консултация с лекаря по трудова медицина. Можете да го направите и ако планът Ви за реинтеграция вече не отговаря на здравето Ви. Това важи за всички, дори без периодичен преглед. Вашият лекар също може да я поиска, ако сте съгласни.',
       'Лекарят по трудова медицина уведомява работодателя, че сте поискали консултация, освен ако не желаете това.',
-      'В болничен сте? Можете сами да поискате от лекаря по трудова медицина посещение, преди да започнете отново, например за да се види дали работата или работното Ви място може да се приспособи. Работодателят не се уведомява, ако не разрешите, и плаща пътуването Ви. Ако лекарят по трудова медицина Ви покани, не сте длъжни да отидете.',
+      'В болничен сте? Можете сами да поискате от лекаря по трудова медицина посещение, преди да започнете отново, например за да се види дали работата или работното Ви място може да се приспособи. Работодателят не се уведомява, ако не разрешите, и плаща пътуването Ви. Работодателят също може да поиска от лекаря по трудова медицина да Ви покани. Не сте длъжни да отидете, но тогава лекарят съобщава на работодателя, че не сте приели поканата.',
     ],
     contacts: 'Към кого можете да се обърнете',
     kinds: {
@@ -255,9 +255,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   tr: {
     title: 'İşyeri hekimine kendiniz başvurabilirsiniz',
     paragraphs: [
-      'Bir sağlık şikâyetinizin işinizle ilgili olduğunu mu düşünüyorsunuz? İşyeri hekiminden kendiniz bir görüşme isteyebilirsiniz. Bu, düzenli muayenesi olmayanlar dahil herkes için geçerlidir. Kabul ederseniz kendi doktorunuz da isteyebilir.',
+      'Bir sağlık şikâyetinizin işinizle ilgili olduğunu mu düşünüyorsunuz? İşyeri hekiminden kendiniz bir görüşme isteyebilirsiniz. Yeniden işe uyum planınız artık sağlığınıza uygun değilse de bunu isteyebilirsiniz. Bu, düzenli muayenesi olmayanlar dahil herkes için geçerlidir. Kabul ederseniz kendi doktorunuz da isteyebilir.',
       'İşyeri hekimi, görüşme istediğinizi işvereninize bildirir; istemezseniz bildirmez.',
-      'İş göremez durumda mısınız? Yeniden başlamadan önce işyeri hekiminden kendiniz bir görüşme isteyebilirsiniz; örneğin işinizin ya da iş yerinizin uyarlanıp uyarlanamayacağına bakmak için. İzin vermezseniz işvereninize haber verilmez; yol giderinizi işveren öder. İşyeri hekimi sizi davet ederse gitmek zorunda değilsiniz.',
+      'İş göremez durumda mısınız? Yeniden başlamadan önce işyeri hekiminden kendiniz bir görüşme isteyebilirsiniz; örneğin işinizin ya da iş yerinizin uyarlanıp uyarlanamayacağına bakmak için. İzin vermezseniz işvereninize haber verilmez; yol giderinizi işveren öder. İşvereniniz de işyeri hekiminden sizi davet etmesini isteyebilir. Gitmek zorunda değilsiniz, ancak hekim o zaman daveti kabul etmediğinizi işvereninize bildirir.',
     ],
     contacts: 'Kime başvurabilirsiniz',
     kinds: {
@@ -271,9 +271,9 @@ export const NOTICE_TEXT: Readonly<Record<MessageLanguage, NoticeText>> = {
   uk: {
     title: 'Ви можете самі звернутися до лікаря з медицини праці',
     paragraphs: [
-      'Вважаєте, що скарга на здоров’я пов’язана з роботою? Ви можете самі попросити про консультацію в лікаря з медицини праці. Це стосується всіх, навіть без періодичного огляду. За вашою згодою про неї може попросити й ваш лікар.',
+      'Вважаєте, що скарга на здоров’я пов’язана з роботою? Ви можете самі попросити про консультацію в лікаря з медицини праці. Це можна зробити й тоді, коли ваш план реінтеграції більше не відповідає стану вашого здоров’я. Це стосується всіх, навіть без періодичного огляду. За вашою згодою про неї може попросити й ваш лікар.',
       'Лікар з медицини праці повідомляє роботодавцю, що ви просили про консультацію, якщо ви не проти.',
-      'Ви непрацездатні? Ви можете самі попросити лікаря з медицини праці про візит, перш ніж повернутися, наприклад, щоб з’ясувати, чи можна пристосувати вашу роботу або робоче місце. Роботодавця не повідомляють, якщо ви цього не дозволяєте, і він оплачує вашу дорогу. Якщо лікар з медицини праці вас запрошує, ви не зобов’язані йти.',
+      'Ви непрацездатні? Ви можете самі попросити лікаря з медицини праці про візит, перш ніж повернутися, наприклад, щоб з’ясувати, чи можна пристосувати вашу роботу або робоче місце. Роботодавця не повідомляють, якщо ви цього не дозволяєте, і він оплачує вашу дорогу. Роботодавець також може попросити лікаря з медицини праці запросити вас. Ви не зобов’язані йти, але тоді лікар повідомить роботодавцю, що ви не прийняли запрошення.',
     ],
     contacts: 'До кого можна звернутися',
     kinds: {

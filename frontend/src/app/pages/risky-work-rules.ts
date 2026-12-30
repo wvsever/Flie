@@ -66,7 +66,7 @@ export function scaffoldState(
 ): ScaffoldState | null {
   if (newest === undefined) return 'never';
   if (newest.result === 'do-not-use') return 'do-not-use';
-  return stoppedOn !== null && stoppedOn > newest.inspectedOn ? 'weather' : null;
+  return stoppedOn !== null && stoppedOn >= newest.inspectedOn ? 'weather' : null;
 }
 
 /** One question of the ready-to-start check about risky work; it names no person. */

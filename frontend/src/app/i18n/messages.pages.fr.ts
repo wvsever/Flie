@@ -14603,12 +14603,13 @@ export const pagesFr: PageMessages = {
   'preventionService.years': 'Années',
   'preventionService.year': 'Année',
   'preventionService.rate': 'Tarif par travailleur pour une année complète (€)',
-  'preventionService.rateHint': 'Tel qu’indiqué sur la facture, hors TVA. Il change chaque année.',
+  'preventionService.rateHint':
+    'Tel qu’indiqué sur la facture, hors TVA. Il change chaque année. Avec cinq travailleurs au plus au 30 novembre de l’année précédente, un tarif minimal réduit s’applique (art. II.3-15, § 2) : vérifiez lequel le service a utilisé.',
   'preventionService.billed': 'Montant forfaitaire facturé, hors TVA (€)',
   'preventionService.invoice': 'Numéro de facture',
   'preventionService.group': 'Groupe tarifaire (1 à 5)',
   'preventionService.groupHint':
-    'Flie ne connaît pas le groupe de la construction : il figure sur votre contrat ou facture.',
+    'La construction comme activité principale (NACE 41, 42, 43) relève du groupe 5 (Code, annexe II.3-1). Une autre activité principale peut relever d’un autre groupe : vérifiez votre contrat ou facture.',
   'preventionService.adviser': 'Conseiller en prévention interne de niveau I ou II',
   'preventionService.adviserHint': 'Cela détermine la fréquence des visites et ce qui est compris.',
   'preventionService.yes': 'Oui',
@@ -14650,6 +14651,8 @@ export const pagesFr: PageMessages = {
   'preventionService.firstVisit':
     'Aucune visite notée. La première doit avoir lieu au plus tard le {day}.',
   'preventionService.nextVisit': 'La prochaine visite doit avoir lieu au plus tard le {day}.',
+  'preventionService.lateVisit':
+    'Selon le Code, une visite devait avoir lieu au plus tard le {day}, et aucune n’est notée depuis : demandez au service.',
   'preventionService.includedLaw':
     'Pour une entreprise sans conseiller en prévention interne de niveau I ou II (art. II.3-16). Sinon, la cotisation est convertie en unités de prévention : demandez le solde au service. Visites : art. II.3-54 et II.3-55.',
   'preventionService.missing':
@@ -14665,8 +14668,9 @@ export const pagesFr: PageMessages = {
   'preventionService.service.committee': 'Participation aux réunions du Comité',
   'preventionService.service.accident': 'Assistance après un accident grave, jusqu’à cinq heures',
   'preventionService.service.psychosocial':
-    'La demande d’un travailleur concernant les risques psychosociaux',
-  'preventionService.service.visits': 'La visite exploratoire et les visites périodiques',
+    'La demande d’un travailleur concernant les risques psychosociaux (demande formelle : jusqu’à ce que l’employeur sache qui l’a faite)',
+  'preventionService.service.visits':
+    'La visite de reconnaissance et les visites périodiques de l’entreprise',
   'preventionService.service.advice': 'L’avis stratégique',
   'preventionService.service.inventory': 'L’inventaire en ligne des prestations',
   'preventionService.letter': 'Mise en demeure du service de prévention',
@@ -14680,7 +14684,7 @@ export const pagesFr: PageMessages = {
     'Une copie de cette mise en demeure doit être soumise à votre comité d’avis.',
   'preventionService.letter.sign': 'Nom et signature : …………………………',
   'preventionService.letterLaw':
-    'Flie n’envoie rien. Savoir si la cotisation reste due lorsqu’un service demeure en défaut est une question juridique : demandez conseil avant de cesser de payer.',
+    'Flie n’envoie rien. Si le service reste manifestement en défaut après cette mise en demeure, la cotisation forfaitaire minimale n’est pas due selon le Code (art. II.3-21). Cela peut être contesté : demandez conseil avant de cesser de payer.',
   'preventionNotice.title': 'Avis annuel sur le médecin du travail',
   'preventionNotice.intro':
     'Une fois par an, vous rappelez à tous les travailleurs qu’ils peuvent s’adresser eux-mêmes au médecin du travail, et vous affichez à qui ils peuvent s’adresser. Flie imprime la feuille ; vous la vérifiez et l’affichez.',
@@ -14716,7 +14720,7 @@ export const pagesFr: PageMessages = {
   'preventionNotice.printed': 'Imprimée le {day}',
   'preventionNotice.tell': 'À dire en personne',
   'preventionNotice.tellHint':
-    'Vos propres travailleurs sans accès à Flie. Pour les autres, la feuille ou un message à l’équipe suffit.',
+    'Vos propres travailleurs sans accès à Flie. La loi demande de rappeler ce droit à tous les travailleurs sans dire comment : veillez à ce que les autres voient aussi la feuille ou reçoivent un message.',
   'preventionNotice.tellNone': 'Tout le monde a un accès.',
   'preventionNotice.law':
     'Code du bien-être au travail, art. I.2-17, I.4-9 et I.4-71/4. La loi demande le rappel une fois par an et ne donne pas de fréquence pour la visite de pré-reprise. Il n’est pas établi qu’un écran soit un endroit facilement accessible : imprimez donc la feuille. Vérifié par une IA, pas par un juriste.',
@@ -14743,7 +14747,7 @@ export const pagesFr: PageMessages = {
   'workRulesText.lastReviewed': 'Tout le texte a été relu pour la dernière fois le {day}.',
   'workRulesText.reviewed': 'J’ai relu tout le texte aujourd’hui',
   'workRulesText.contentsLaw':
-    'Loi du 8 avril 1965, art. 6, § 1er. D’autres lois ajoutent des mentions, comme les personnes à contacter pour les risques psychosociaux et la politique en matière d’alcool et de drogues. Vérifié par une IA, pas par un juriste.',
+    'Loi du 8 avril 1965, art. 6, § 1er. Les équipes et les horaires flexibles, flottants ou alternés demandent davantage (art. 6, § 1er, 1°, 6/1 et 6/2). D’autres lois ajoutent des mentions, comme les personnes à contacter pour les risques psychosociaux et la politique en matière d’alcool et de drogues. Vérifié par une IA, pas par un juriste.',
   'workRulesText.law': 'Art. 6, § 1er, {law}',
   'workRulesText.since': 'demandé depuis le {day}',
   'workRulesText.changed': 'cette règle a changé le {day}',
@@ -14795,7 +14799,7 @@ export const pagesFr: PageMessages = {
   'workRulesText.changes': 'Un nouveau texte ou une modification',
   'workRulesText.council': 'L’entreprise a un conseil d’entreprise',
   'workRulesText.councilNote':
-    'Avec un conseil d’entreprise, une autre procédure s’applique : le conseil établit lui-même le règlement (loi du 8 avril 1965, art. 11). Flie ne la suit pas.',
+    'Avec un conseil d’entreprise, une autre procédure s’applique : le conseil établit lui-même le règlement (loi du 8 avril 1965, art. 11). Flie ne la suit pas. Les copies pour l’inspection, les travailleurs et les chantiers restent nécessaires.',
   'workRulesText.what': 'Ce qui change',
   'workRulesText.procedure': 'Mode de modification',
   'workRulesText.procedureHint':
@@ -14813,24 +14817,25 @@ export const pagesFr: PageMessages = {
   'workRulesText.sentOn': 'Copie envoyée à l’inspection le',
   'workRulesText.handedOn': 'Chaque travailleur a reçu une copie le',
   'workRulesText.exemptLaw':
-    'Sans les quinze jours (art. 14) : entre autres les dates des vacances collectives et des jours de remplacement, la durée des vacances, les noms et adresses, le lieu des premiers soins, la fin des contrats, les conventions collectives et la maladie pendant les vacances. Une copie est tout de même envoyée à l’inspection.',
+    'Sans les quinze jours (art. 14), entre autres : les dates des vacances collectives et des jours de remplacement ; la durée des vacances ; les noms des membres du conseil, du comité et de la délégation ; les adresses des services d’inspection ; le lieu des premiers soins ; les délais de préavis et les formalités de fin de contrat ; les conventions collectives ; et la maladie pendant les vacances. Pas les motifs graves, la formation, l’institution de sécurité sociale ni le contact en cas de maladie : affichez-les. Une copie est tout de même envoyée à l’inspection.',
   'workRulesText.step.posted':
     'Affiché le {day}. Chaque travailleur peut demander une copie du projet.',
   'workRulesText.step.remarks':
     'Les travailleurs peuvent noter leurs remarques jusqu’au {day} inclus. Envoyez ensuite le registre à l’inspection.',
   'workRulesText.step.conciliation':
-    'Il y a eu des remarques : l’inspection tente d’abord une conciliation. Indiquez la date d’entrée en vigueur dès que vous la connaissez.',
+    'Il y a eu des remarques. L’inspection vous les communique dans les quatre jours : affichez-les. Elle a ensuite trente jours pour concilier. En cas d’accord, la modification entre en vigueur le huitième jour qui suit ; sinon, la commission paritaire tranche. Indiquez la date dès que vous la connaissez.',
   'workRulesText.step.ifNone':
     'Les jours suivants ne valent que si personne n’a fait de remarque, à vous ou à l’inspection.',
   'workRulesText.step.exempt': 'Modifié sans les quinze jours.',
-  'workRulesText.step.effective': 'Entre en vigueur le {day}. Datez et signez le texte.',
+  'workRulesText.step.effective':
+    'Entre en vigueur le {day}. Datez et signez le texte. S’il a été affiché, attestez-y aussi que les travailleurs ont été régulièrement consultés.',
   'workRulesText.step.send': 'Envoyez une copie à l’inspection au plus tard le {day}.',
   'workRulesText.step.sent': 'Copie envoyée à l’inspection le {day}.',
   'workRulesText.step.hand':
     'Remettez une copie à chaque travailleur et placez-en une sur chaque chantier.',
   'workRulesText.step.handed': 'Chaque travailleur a reçu une copie le {day}.',
   'workRulesText.stepsLaw':
-    'Loi du 8 avril 1965, art. 12 à 15. Flie ne sait pas quel bureau de l’inspection reçoit la copie, ni comment : renseignez-vous. Vérifié par une IA, pas par un juriste.',
+    'Loi du 8 avril 1965, art. 12 à 15. Selon le SPF Emploi, la copie va au bureau régional du Contrôle des lois sociales, aussi en ligne : www.reglementdetravail.belgique.be. Vérifié par une IA, pas par un juriste.',
   'workRulesText.sites': 'Une copie sur chaque chantier',
   'workRulesText.sitesOpen': 'Aucune copie du dernier texte notée pour : {sites}',
   'workRulesText.siteMissing': 'Aucune copie notée',
@@ -14842,6 +14847,8 @@ export const pagesFr: PageMessages = {
   'workRulesText.sitesLaw':
     'Une copie se trouve à chaque endroit où l’entreprise occupe des travailleurs (art. 15). On ne sait pas si une copie électronique suffit.',
   'workRulesText.notice': 'Où consulter le règlement de travail',
+  'workRulesText.noticeWhere':
+    'Affichez ceci à un endroit visible et accessible ; affichez les projets au même endroit.',
   'workRulesText.noticeText':
     'Vous pouvez consulter le règlement de travail et ses modifications ici : {place}',
   'workRulesText.noticeRight':
@@ -14852,7 +14859,7 @@ export const pagesFr: PageMessages = {
   'workRulesText.remarksBlank':
     'Projet : ………………………………… Affiché le : ……………… Remarques possibles pendant quinze jours à partir de ce jour.',
   'workRulesText.remarksRight':
-    'Vous pouvez aussi envoyer vos remarques, signées, à l’inspection, qui ne peut pas divulguer votre nom.',
+    'Dans les mêmes quinze jours, vous pouvez aussi envoyer vos remarques, signées, à l’inspection, qui ne peut pas divulguer votre nom. Vos délégués du personnel ou votre délégation syndicale peuvent faire les deux pour vous.',
   'workRulesText.signSheet': 'Copie du règlement de travail reçue',
   'workRulesText.signText':
     'J’ai reçu une copie du règlement de travail ou de la modification du : ………………………………',
@@ -14864,7 +14871,7 @@ export const pagesFr: PageMessages = {
   'workRulesText.signature': 'Signature',
   'competent.title': 'Personnes compétentes pour les travaux à risque',
   'competent.intro':
-    'Notez qui votre entreprise considère comme compétent pour la démolition, les coffrages et étais, les structures lourdes et les échafaudages. Le contrôle avant démarrage demande alors qui surveille quand personne de cette liste n’est planifié.',
+    'Notez qui votre entreprise considère comme compétent pour la démolition, les coffrages et étais, les structures lourdes et les échafaudages. Le contrôle avant démarrage demande alors qui surveille quand personne de cette liste n’est planifié ; pour un échafaudage, il demande l’inspection.',
   'competent.add': 'Ajouter une personne',
   'competent.change': 'Modifier la personne',
   'competent.worker': 'Travailleur',
@@ -14879,14 +14886,14 @@ export const pagesFr: PageMessages = {
   'competent.decide':
     'La loi ne dit pas quel diplôme ou quelle expérience rend quelqu’un compétent. Votre entreprise décide, avec votre conseiller en prévention. Cette liste ne prouve aucune compétence.',
   'competent.scaffold':
-    'Pour les échafaudages, le Code du bien-être au travail (art. IV.5-7 et suivants) demande aussi une personne compétente et une formation pour ceux qui les montent, modifient ou utilisent. Conservez ces formations dans le dossier.',
+    'Pour les échafaudages, c’est différent : la personne désignée doit l’avoir appris par une formation (Code du bien-être au travail, art. IV.5-7) ; l’expérience seule ne suffit pas. Ceux qui les montent, modifient, démontent ou y travaillent doivent aussi être formés (art. IV.5-14 et IV.5-15). Conservez ces formations dans le dossier.',
   'risk.title': 'Travaux à risque de cette commande',
   'risk.intro':
     'Flie ne le déduit pas du texte de la commande : quelqu’un au bureau le coche. Une coche ne bloque rien ; le contrôle avant démarrage pose alors une question.',
   'risk.link': 'Travaux à risque',
   'risk.kind.demolition': 'Démolition dangereuse',
   'risk.kind.formwork': 'Coffrages, étais et étançons temporaires',
-  'risk.kind.structure': 'Charpentes métalliques ou en béton et éléments préfabriqués lourds',
+  'risk.kind.structure': 'Constructions métalliques ou en béton et éléments préfabriqués',
   'risk.kind.scaffold': 'Échafaudage',
   'risk.hint.demolition':
     'Prévue et exécutée uniquement sous la surveillance d’une personne compétente, lorsque les travaux peuvent être dangereux. La loi n’énumère pas quand ; votre entreprise en juge.',
@@ -14895,7 +14902,7 @@ export const pagesFr: PageMessages = {
   'risk.hint.structure':
     'Montés et démontés uniquement sous la surveillance d’une personne compétente.',
   'risk.hint.scaffold':
-    'Inspecté par une personne compétente avant utilisation, périodiquement, et après une modification, une période sans utilisation ou des intempéries.',
+    'Inspecté par une personne compétente avant utilisation, périodiquement, et après une modification, une période sans utilisation ou des intempéries. Votre propre équipe l’utilise, même si un autre l’a monté ? Votre entreprise désigne alors sa propre personne compétente (Code, art. IV.5-7 et IV.5-13) : ne cochez pas « sous-traitant ».',
   'risk.marked': 'Cette commande contient ce travail',
   'risk.bySubcontractor': 'Un sous-traitant s’en charge et sa propre personne y veille',
   'risk.lastOn': 'Dernier jour de ce travail (facultatif)',
@@ -14929,7 +14936,7 @@ export const pagesFr: PageMessages = {
   'scaffold.state.weather':
     'Le travail a été arrêté par les intempéries le {day}, et aucune inspection n’est notée depuis.',
   'scaffold.law':
-    'Arrêté royal du 25 janvier 2001, annexe III, partie B, section II, point 6 : inspecté par une personne compétente avant utilisation, périodiquement, et après une modification, une période sans utilisation, des intempéries, une secousse sismique ou tout autre élément pouvant avoir nui à sa solidité. Flie ne connaît que les arrêts pour intempéries notés ici. Vérifié par une IA, pas par un juriste.',
+    'Arrêté royal du 25 janvier 2001, annexe III, partie B, section II, point 6 : inspecté par une personne compétente avant utilisation, périodiquement, et après une modification, une période sans utilisation, des intempéries, une secousse sismique ou tout autre élément pouvant avoir nui à sa solidité ou à sa stabilité. Flie ne connaît que les arrêts pour intempéries notés ici. Flie regarde la dernière inspection de tout le chantier : s’il y a plusieurs échafaudages, ou un nouveau, vérifiez chacun vous-même. Vérifié par une IA, pas par un juriste.',
   'ready.openRisks': 'Ouvrir les travaux à risque',
   'ready.code.risk-supervisor':
     '{site} : ce travail figure dans la commande ({kind}), et personne de votre liste de personnes compétentes n’y est planifié. Qui surveille ?',
@@ -14944,7 +14951,7 @@ export const pagesFr: PageMessages = {
   'ready.scaffold.nobody': 'Personne de votre liste pour les échafaudages n’y est planifié.',
   'choices.competentPersons.title': 'Personne compétente pour les travaux à risque',
   'choices.competentPersons.question':
-    'Voulez-vous que Flie demande qui surveille la démolition, les étais, les structures lourdes et les échafaudages ?',
+    'Voulez-vous que Flie demande qui surveille la démolition, les étais et les structures lourdes, et si un échafaudage a été inspecté ?',
   'choices.competentPersons.on': 'Oui, chiffré',
   'choices.competentPersons.what':
     'Une liste des personnes que votre entreprise considère comme compétentes, réservée aux administrateurs ; une coche sur les commandes ; et les inspections d’échafaudage qu’un responsable note sur place. Vous pouvez toujours les supprimer.',
@@ -14981,7 +14988,7 @@ export const pagesFr: PageMessages = {
   'dust.analysisNone': 'Aucune date notée pour l’analyse des risques.',
   'dust.analysisLast':
     'Dernière analyse des risques : {day}. Refaites-la avant le {until}, et plus tôt si le travail change.',
-  'dust.analysisPast': 'Dernière analyse des risques : {day}, il y a plus d’un an.',
+  'dust.analysisPast': 'Dernière analyse des risques : {day}, il y a un an ou plus.',
   'dust.analysisLaw':
     'Le Code demande cette analyse des risques au moins une fois par an et à chaque changement qui peut influencer l’exposition (art. VI.2-3).',
   'dust.note': 'La note pour chaque travailleur',
@@ -14996,11 +15003,11 @@ export const pagesFr: PageMessages = {
   'dust.last': 'dernière instruction sur les poussières notée le {day}',
   'dust.record': 'Noter l’instruction',
   'dust.young':
-    'Jeune travailleur, apprenti ou étudiant : des règles particulières s’appliquent. Demandez d’abord à votre conseiller en prévention.',
+    'Jeune travailleur, apprenti ou étudiant : ce travail est interdit, sauf si les conditions du Code sont remplies (art. X.3-8 à X.3-11). Demandez d’abord à votre conseiller en prévention.',
   'dust.nameList':
-    'L’employeur établit aussi une liste nominative des travailleurs avec l’exposition subie, que le service médical conserve, et les envoie chez le médecin du travail avant et pendant ce travail (art. VI.2-12, § 3, et VI.2-14). Flie n’établit pas cette liste ; demandez à votre service de prévention.',
+    'L’employeur établit aussi une liste nominative des travailleurs avec l’exposition subie, que le service médical conserve, et les envoie chez le médecin du travail avant et pendant ce travail (art. VI.2-12, § 3, et VI.2-14). Flie n’établit pas cette liste ; demandez à votre service de prévention. Le Code demande aussi deux armoires-vestiaires par travailleur, une douche par trois travailleurs qui terminent en même temps (art. VI.2-9), et la formation des membres du Comité.',
   'dust.law':
-    'Les travaux exposant à la poussière de quartz alvéolaire, à la poussière de bois dur ou aux gaz d’échappement diesel figurent sur la liste du Code du bien-être au travail (annexe VI.2-2). Non établi : quand un très petit travail compte, et si des panneaux comme le MDF comptent comme bois dur. Votre service de prévention détermine si quelqu’un a été exposé. Vérifié par une IA, pas par un juriste.',
+    'Les travaux exposant à la poussière de quartz alvéolaire, à la poussière de bois dur ou aux gaz d’échappement diesel figurent sur la liste du Code du bien-être au travail (annexe VI.2-2). Non établi : quand un très petit travail compte, et si des panneaux comme le MDF comptent comme bois dur. C’est à vous de déterminer, dans votre analyse des risques et avec votre service de prévention, qui est exposé, à quel degré et combien de temps (art. VI.2-3) ; Flie ne le fait pas. Vérifié par une IA, pas par un juriste.',
   'risk.kind.dust': 'Poussière de pierre ou de bois dur, ou gaz d’échappement diesel',
   'risk.hint.dust':
     'Le contrôle avant démarrage cite alors les travailleurs planifiés sans instruction sur les poussières dans l’année écoulée.',
@@ -15010,6 +15017,6 @@ export const pagesFr: PageMessages = {
   'ready.dust.never':
     'un travail poussiéreux est coché sur une commande à {site}, et aucune instruction sur les poussières n’est notée. Si cette personne fait ce travail ou se trouve à côté, donnez d’abord l’instruction et la note.',
   'ready.dust.last':
-    'un travail poussiéreux est coché sur une commande à {site}. Dernière instruction sur les poussières notée : {day}, il y a plus d’un an. Le Code demande de la répéter chaque année.',
+    'un travail poussiéreux est coché sur une commande à {site}. Dernière instruction sur les poussières notée : {day}, il y a un an ou plus. Le Code demande de la répéter chaque année.',
   'office.due.dust': 'Analyse des risques annuelle pour les poussières à refaire : {count}',
 };

@@ -18,6 +18,8 @@ describe('scaffold inspections', () => {
     expect(scaffoldState(last, null)).toBeNull();
     expect(scaffoldState(last, '2027-01-20')).toBeNull();
     expect(scaffoldState(last, '2027-02-04')).toBe('weather');
+    // On the day itself nobody knows which came first.
+    expect(scaffoldState(last, last.inspectedOn)).toBe('weather');
     expect(scaffoldState({ ...last, result: 'do-not-use' }, null)).toBe('do-not-use');
   });
 });

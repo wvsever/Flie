@@ -78,7 +78,7 @@ export const DUST_NOTE: Readonly<Record<NoteLanguage, NoteText>> = {
     blank: 'Maatregelen: …………………………………………………………',
     hygiene: 'Hygiëne',
     hygieneRules: [
-      'Eet, drink en rook niet waar het stof is.',
+      'Eet, drink en rook niet in de zone waar dit werk gebeurt, ook als je geen stof ziet.',
       'Was handen en gezicht voor je eet en voor je vertrekt.',
       'Neem stoffige werkkleding niet mee naar huis en klop ze niet uit.',
     ],
@@ -89,7 +89,7 @@ export const DUST_NOTE: Readonly<Record<NoteLanguage, NoteText>> = {
     ],
     incident: 'Als er iets misgaat',
     incidentRules: [
-      'Afzuiging of water stuk, of plots veel stof: stop, ga uit het stof, waarschuw de anderen en je leidinggevende.',
+      'Afzuiging of water stuk, of plots veel stof of uitlaatgas: stop, verlaat de zone, waarschuw de anderen en je leidinggevende.',
       'Hoest je lang of krijg je moeilijk adem: je mag zelf naar de arbeidsarts gaan.',
     ],
     received: 'Naam, datum en handtekening voor ontvangst:',
@@ -127,7 +127,7 @@ export const DUST_NOTE: Readonly<Record<NoteLanguage, NoteText>> = {
     blank: 'Mesures : …………………………………………………………',
     hygiene: 'Hygiène',
     hygieneRules: [
-      'Ne mangez pas, ne buvez pas et ne fumez pas là où il y a de la poussière.',
+      'Ne mangez pas, ne buvez pas et ne fumez pas dans la zone où ce travail se fait, même si vous ne voyez pas de poussière.',
       'Lavez-vous les mains et le visage avant de manger et avant de partir.',
       'N’emportez pas les vêtements de travail poussiéreux chez vous et ne les secouez pas.',
     ],
@@ -138,7 +138,7 @@ export const DUST_NOTE: Readonly<Record<NoteLanguage, NoteText>> = {
     ],
     incident: 'Si quelque chose se passe mal',
     incidentRules: [
-      'Aspiration ou eau en panne, ou soudain beaucoup de poussière : arrêtez, sortez de la poussière, prévenez les autres et votre responsable.',
+      'Aspiration ou eau en panne, ou soudain beaucoup de poussière ou de gaz d’échappement : arrêtez, quittez la zone, prévenez les autres et votre responsable.',
       'Si vous toussez longtemps ou respirez mal, vous pouvez vous adresser vous-même au médecin du travail.',
     ],
     received: 'Nom, date et signature pour réception :',
@@ -174,7 +174,7 @@ export const DUST_NOTE: Readonly<Record<NoteLanguage, NoteText>> = {
     blank: 'Measures: …………………………………………………………',
     hygiene: 'Hygiene',
     hygieneRules: [
-      'Do not eat, drink or smoke where the dust is.',
+      'Do not eat, drink or smoke in the zone where this work is done, even if you see no dust.',
       'Wash your hands and face before you eat and before you leave.',
       'Do not take dusty work clothes home and do not shake them out.',
     ],
@@ -185,7 +185,7 @@ export const DUST_NOTE: Readonly<Record<NoteLanguage, NoteText>> = {
     ],
     incident: 'When something goes wrong',
     incidentRules: [
-      'Extraction or water broken, or suddenly a lot of dust: stop, leave the dust, warn the others and your supervisor.',
+      'Extraction or water broken, or suddenly a lot of dust or exhaust: stop, leave the area, warn the others and your supervisor.',
       'If you cough for long or breathe with difficulty, you may go to the occupational physician yourself.',
     ],
     received: 'Name, date and signature for receipt:',

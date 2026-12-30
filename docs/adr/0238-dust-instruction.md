@@ -13,7 +13,7 @@ Work that exposes people to respirable crystalline silica from a work process, h
 - **The instruction is a kind of safety qualification** (`dust-instruction`, [ADR 0039](0039-safety-qualifications.md)), recorded for several people at once, for one year. It stands beside the asbestos refresher and holds the day only, so it is kept, exported and erased like that one and is not encrypted. No exemption can be recorded.
 - **A tick on a work order** (kind `dust` of `work_order_risks`, [ADR 0237](0237-competent-person-and-scaffolds.md)) makes the ready-to-start check note, per planned worker, that no instruction of the last year is recorded. It blocks nothing.
 - **A reminder** on the Overview and in the weekly office e-mail (count `dust`) from eleven months after a risk analysis. A missing day is shown as not recorded, never as late.
-- **Young, apprentice and student workers**: one line that special rules apply and to ask the prevention adviser. "Under 18" would be wrong, since a student worker needs to be 18 and an older apprentice still falls under the conditions (arts. X.3-8, X.3-10 and X.3-11).
+- **Young, apprentice and student workers**: one line that the work is forbidden unless the Code's conditions are met, and to ask the prevention adviser. "Under 18" would be wrong, since a student worker needs to be 18 and an older apprentice still falls under the conditions (arts. X.3-8, X.3-10 and X.3-11).
 
 ## Consequences
 

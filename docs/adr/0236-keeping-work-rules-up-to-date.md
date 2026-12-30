@@ -10,7 +10,7 @@ The Act of 8 April 1965 lists what work rules must hold (art. 6, § 1), and part
 
 - **Three plain registers** ([ADR 0137](0137-office-registers.md), migration 0340): `work_rules_items` (what the office ticked), `work_rules_changes` (the days of a change) and `work_rules_copies` (the site and the day a copy was placed).
 - **A checklist** with the point of the article and the day it was added or changed. Beside it stands what Flie already holds: hours ([BC41](../belgian-construction/bc41.md)), the building holiday ([BC12](../belgian-construction/bc12.md)) and first aid ([BC44](../belgian-construction/bc44.md)).
-- **The steps of a change with their days.** A remark by a worker stops the count: the inspectorate then mediates and the office types the day once it is settled.
+- **The steps of a change with their days.** A posted change cannot start before the fifteenth day. A remark by a worker stops the count: the inspectorate then mediates and the office types the day once it is settled.
 - **Three papers**: the notice, the sheet for remarks and the list to sign for a copy.
 - **Sites without a copy**, or with one older than the last change, are named.
 - **A reminder** on the Overview and in the weekly office e-mail (count `workRules`): a change in force without a copy sent, and a year since somebody looked at the whole text. The year is Flie's own choice.
@@ -21,7 +21,9 @@ The Act of 8 April 1965 lists what work rules must hold (art. 6, § 1), and part
 
 - Flie does not read the rules and never says that they are in order.
 
-**Unknown:** which office of the inspectorate receives the copy and how, and whether an electronic copy on site is enough.
+The copy goes to the regional office of the labour inspectorate for social laws, also online; that is guidance of FPS Employment, not the text of the Act.
+
+**Unknown:** whether an electronic copy on site is enough, and changes to the Act after 1 June 2026.
 
 Not built: writing the work rules, the procedure with a works council, and the mediation after a remark.
 

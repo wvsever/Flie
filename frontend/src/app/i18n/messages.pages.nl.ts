@@ -14448,12 +14448,13 @@ export const pagesNl: PageMessages = {
   'preventionService.years': 'Jaren',
   'preventionService.year': 'Jaar',
   'preventionService.rate': 'Tarief per werknemer voor een volledig jaar (€)',
-  'preventionService.rateHint': 'Zoals op de rekening staat, zonder btw. Het verandert elk jaar.',
+  'preventionService.rateHint':
+    'Zoals op de rekening staat, zonder btw. Het verandert elk jaar. Met hoogstens vijf werknemers op 30 november van het jaar ervoor geldt een lager minimumtarief (art. II.3-15, § 2): kijk na welk tarief de dienst gebruikte.',
   'preventionService.billed': 'Aangerekend vast bedrag, zonder btw (€)',
   'preventionService.invoice': 'Factuurnummer',
   'preventionService.group': 'Tariefgroep (1 tot 5)',
   'preventionService.groupHint':
-    'Flie kent de groep van de bouw niet: ze staat op je contract of rekening.',
+    'Bouwnijverheid als hoofdactiviteit (NACE 41, 42, 43) is groep 5 (Codex, bijlage II.3-1). Een andere hoofdactiviteit kan een andere groep hebben: kijk op je contract of rekening.',
   'preventionService.adviser': 'Eigen preventieadviseur met niveau I of II',
   'preventionService.adviserHint': 'Dit bepaalt hoe vaak de dienst langskomt en wat inbegrepen is.',
   'preventionService.yes': 'Ja',
@@ -14496,6 +14497,8 @@ export const pagesNl: PageMessages = {
   'preventionService.firstVisit':
     'Geen bezoek genoteerd. Het eerste moet er ten laatste op {day} zijn.',
   'preventionService.nextVisit': 'Het volgende bezoek moet er ten laatste op {day} zijn.',
+  'preventionService.lateVisit':
+    'Volgens de Codex moest er ten laatste op {day} een bezoek zijn, en er is er sindsdien geen genoteerd: vraag het aan de dienst.',
   'preventionService.includedLaw':
     'Voor een bedrijf zonder eigen preventieadviseur van niveau I of II (art. II.3-16). Met zo iemand wordt de bijdrage omgezet in preventie-eenheden: vraag de dienst naar het saldo. Bezoeken: art. II.3-54 en II.3-55.',
   'preventionService.missing':
@@ -14511,7 +14514,7 @@ export const pagesNl: PageMessages = {
   'preventionService.service.committee': 'De vergaderingen van het Comité bijwonen',
   'preventionService.service.accident': 'Bijstand na een ernstig arbeidsongeval, tot vijf uur',
   'preventionService.service.psychosocial':
-    "Een verzoek van een werknemer over psychosociale risico's",
+    "Een verzoek van een werknemer over psychosociale risico's (een formeel verzoek: tot de werkgever verneemt wie het vroeg)",
   'preventionService.service.visits': 'Het verkennende bezoek en de periodieke bedrijfsbezoeken',
   'preventionService.service.advice': 'Het beleidsadvies',
   'preventionService.service.inventory': 'De online inventaris van de prestaties',
@@ -14526,7 +14529,7 @@ export const pagesNl: PageMessages = {
     'Een afschrift van deze ingebrekestelling moet aan uw adviescomité worden voorgelegd.',
   'preventionService.letter.sign': 'Naam en handtekening: …………………………',
   'preventionService.letterLaw':
-    'Flie verstuurt niets. Of de bijdrage nog verschuldigd is wanneer een dienst in gebreke blijft, is een juridische vraag: win advies in voor je stopt met betalen.',
+    'Flie verstuurt niets. Blijft de dienst na deze ingebrekestelling kennelijk in gebreke, dan is de forfaitaire minimumbijdrage volgens de Codex niet verschuldigd (art. II.3-21). Of dat zo is, kan betwist worden: win advies in voor je stopt met betalen.',
   'preventionNotice.title': 'Jaarlijks bericht over de arbeidsarts',
   'preventionNotice.intro':
     'Eén keer per jaar herinner je alle werknemers eraan dat ze zelf naar de arbeidsarts mogen, en je hangt op bij wie ze terechtkunnen. Flie drukt het blad af; jij controleert het en hangt het op.',
@@ -14562,7 +14565,7 @@ export const pagesNl: PageMessages = {
   'preventionNotice.printed': 'Afgedrukt op {day}',
   'preventionNotice.tell': 'Persoonlijk vertellen',
   'preventionNotice.tellHint':
-    'Je eigen werknemers zonder login in Flie. Voor de anderen volstaat het blad of een ploegbericht.',
+    'Je eigen werknemers zonder login in Flie. De wet vraagt om alle werknemers te herinneren en zegt niet hoe: zorg dat ook de anderen het blad zien of een bericht krijgen.',
   'preventionNotice.tellNone': 'Iedereen heeft een login.',
   'preventionNotice.law':
     'Codex over het welzijn op het werk, art. I.2-17, I.4-9 en I.4-71/4. De wet vraagt de herinnering één keer per jaar en noemt geen aantal voor het bezoek vóór de werkhervatting. Of een scherm een gemakkelijk toegankelijke plaats is, staat niet vast: druk het blad dus af. Nagekeken door AI, niet door een jurist.',
@@ -14589,7 +14592,7 @@ export const pagesNl: PageMessages = {
   'workRulesText.lastReviewed': 'De hele tekst is laatst nagekeken op {day}.',
   'workRulesText.reviewed': 'Ik heb vandaag de hele tekst nagekeken',
   'workRulesText.contentsLaw':
-    'Wet van 8 april 1965, art. 6, § 1. Andere wetten voegen inhoud toe, zoals bij wie men terechtkan voor psychosociale risico’s en het alcohol- en drugsbeleid. Nagekeken door AI, niet door een jurist.',
+    'Wet van 8 april 1965, art. 6, § 1. Ploegen, flexibele, glijdende of wisselende uurroosters vragen meer (art. 6, § 1, 1°, 6/1 en 6/2). Andere wetten voegen inhoud toe, zoals bij wie men terechtkan voor psychosociale risico’s en het alcohol- en drugsbeleid. Nagekeken door AI, niet door een jurist.',
   'workRulesText.law': 'Art. 6, § 1, {law}',
   'workRulesText.since': 'gevraagd sinds {day}',
   'workRulesText.changed': 'deze regel is gewijzigd op {day}',
@@ -14640,7 +14643,7 @@ export const pagesNl: PageMessages = {
   'workRulesText.changes': 'Een nieuwe tekst of een wijziging',
   'workRulesText.council': 'Het bedrijf heeft een ondernemingsraad',
   'workRulesText.councilNote':
-    'Met een ondernemingsraad geldt een andere procedure: de raad stelt het reglement zelf op (wet van 8 april 1965, art. 11). Flie volgt die niet op.',
+    'Met een ondernemingsraad geldt een andere procedure: de raad stelt het reglement zelf op (wet van 8 april 1965, art. 11). Flie volgt die niet op. De afschriften voor de inspectie, de werknemers en de werven blijven nodig.',
   'workRulesText.what': 'Wat wijzigt',
   'workRulesText.procedure': 'Hoe het wijzigt',
   'workRulesText.procedureHint':
@@ -14658,23 +14661,24 @@ export const pagesNl: PageMessages = {
   'workRulesText.sentOn': 'Afschrift verzonden aan de inspectie op',
   'workRulesText.handedOn': 'Elke werknemer kreeg een afschrift op',
   'workRulesText.exemptLaw':
-    'Zonder de vijftien dagen (art. 14): onder meer de data van de collectieve vakantie en vervangingsdagen, de duur van de vakantie, namen en adressen, de plaats van de eerste hulp, hoe overeenkomsten eindigen, de collectieve arbeidsovereenkomsten en ziekte tijdens de vakantie. Er gaat wel een afschrift naar de inspectie.',
+    'Zonder de vijftien dagen (art. 14), onder meer: de data van de collectieve vakantie en vervangingsdagen; de duur van de vakantie; de namen van de leden van raad, comité en afvaardiging; de adressen van de inspectiediensten; de plaats van de eerste hulp; opzegtermijnen en vormvereisten bij het einde van een overeenkomst; de collectieve arbeidsovereenkomsten; en ziekte tijdens de vakantie. Niet de dringende redenen, de opleiding, de socialezekerheidsinstelling of het contact bij ziekte: plak die aan. Er gaat wel een afschrift naar de inspectie.',
   'workRulesText.step.posted':
     'Aangeplakt op {day}. Elke werknemer kan een afschrift van het ontwerp vragen.',
   'workRulesText.step.remarks':
     'Werknemers kunnen opmerkingen noteren tot en met {day}. Stuur daarna het register naar de inspectie.',
   'workRulesText.step.conciliation':
-    'Er waren opmerkingen: de inspectie probeert eerst te verzoenen. Vul de dag van inwerkingtreding in zodra u die kent.',
+    'Er waren opmerkingen. De inspectie deelt ze binnen vier dagen mee: plak ze aan. Daarna heeft zij dertig dagen om te verzoenen. Lukt dat, dan treedt de wijziging in werking op de achtste dag erna; anders beslist het paritair comité. Vul de dag in zodra u die kent.',
   'workRulesText.step.ifNone':
     'De volgende dagen gelden alleen als niemand een opmerking maakte, bij u of bij de inspectie.',
   'workRulesText.step.exempt': 'Gewijzigd zonder de vijftien dagen.',
-  'workRulesText.step.effective': 'Treedt in werking op {day}. Dateer en onderteken de tekst.',
+  'workRulesText.step.effective':
+    'Treedt in werking op {day}. Dateer en onderteken de tekst. Werd hij aangeplakt, vermeld er dan ook in dat de werknemers regelmatig zijn geraadpleegd.',
   'workRulesText.step.send': 'Stuur een afschrift naar de inspectie, uiterlijk op {day}.',
   'workRulesText.step.sent': 'Afschrift verzonden aan de inspectie op {day}.',
   'workRulesText.step.hand': 'Geef elke werknemer een afschrift, en leg er een op elke werf.',
   'workRulesText.step.handed': 'Elke werknemer kreeg een afschrift op {day}.',
   'workRulesText.stepsLaw':
-    'Wet van 8 april 1965, art. 12 tot 15. Flie weet niet welk kantoor van de inspectie het afschrift ontvangt, of hoe: vraag het na. Nagekeken door AI, niet door een jurist.',
+    'Wet van 8 april 1965, art. 12 tot 15. Volgens de FOD Werkgelegenheid gaat het afschrift naar de regionale directie van Toezicht op de Sociale Wetten, ook online: www.arbeidsreglement.belgie.be. Nagekeken door AI, niet door een jurist.',
   'workRulesText.sites': 'Een afschrift op elke werf',
   'workRulesText.sitesOpen': 'Geen afschrift van de laatste tekst genoteerd voor: {sites}',
   'workRulesText.siteMissing': 'Geen afschrift genoteerd',
@@ -14686,6 +14690,8 @@ export const pagesNl: PageMessages = {
   'workRulesText.sitesLaw':
     'Op elke plaats waar het bedrijf werknemers tewerkstelt ligt een afschrift (art. 15). Of een elektronisch afschrift volstaat, is niet bekend.',
   'workRulesText.notice': 'Waar het arbeidsreglement te lezen is',
+  'workRulesText.noticeWhere':
+    'Hang dit op een zichtbare en toegankelijke plaats; plak ontwerpen op dezelfde plaats aan.',
   'workRulesText.noticeText': 'U kunt het arbeidsreglement en de wijzigingen hier lezen: {place}',
   'workRulesText.noticeRight':
     'U kunt het op elk moment lezen, zonder iemand iets te vragen. De werkgever geeft u ook een afschrift.',
@@ -14695,7 +14701,7 @@ export const pagesNl: PageMessages = {
   'workRulesText.remarksBlank':
     'Ontwerp: ………………………………… Aangeplakt op: ……………… Opmerkingen kunnen gedurende vijftien dagen vanaf die dag.',
   'workRulesText.remarksRight':
-    'U kunt uw opmerkingen ook ondertekend naar de inspectie sturen, die uw naam niet mag bekendmaken.',
+    'Binnen dezelfde vijftien dagen kunt u uw opmerkingen ook ondertekend naar de inspectie sturen, die uw naam niet mag bekendmaken. Uw personeels- of vakbondsafvaardiging kan beide voor u doen.',
   'workRulesText.signSheet': 'Afschrift van het arbeidsreglement ontvangen',
   'workRulesText.signText':
     'Ik heb een afschrift ontvangen van het arbeidsreglement of van de wijziging van: ………………………………',
@@ -14707,7 +14713,7 @@ export const pagesNl: PageMessages = {
   'workRulesText.signature': 'Handtekening',
   'competent.title': 'Bevoegde personen voor risicowerk',
   'competent.intro':
-    'Noteer wie je bedrijf bevoegd vindt voor afbraak, bekisting en stutten, zware constructies en steigers. De startklaar-controle vraagt dan wie toezicht houdt wanneer niemand van deze lijst gepland is.',
+    'Noteer wie je bedrijf bevoegd vindt voor afbraak, bekisting en stutten, zware constructies en steigers. De startklaar-controle vraagt dan wie toezicht houdt wanneer niemand van deze lijst gepland is; voor een steiger vraagt zij naar de controle.',
   'competent.add': 'Een persoon toevoegen',
   'competent.change': 'De persoon wijzigen',
   'competent.worker': 'Werknemer',
@@ -14720,14 +14726,14 @@ export const pagesNl: PageMessages = {
   'competent.decide':
     'De wet zegt niet welk diploma of welke ervaring iemand bevoegd maakt. Je bedrijf beslist, samen met je preventieadviseur. Deze lijst bewijst geen bevoegdheid.',
   'competent.scaffold':
-    'Voor steigers vraagt de Codex over het welzijn op het werk (art. IV.5-7 en volgende) ook een bevoegde persoon en een opleiding voor wie ze opbouwt, wijzigt of gebruikt. Bewaar die opleidingen in het dossier.',
+    'Voor steigers ligt dat anders: wie je aanwijst, moet het via een opleiding geleerd hebben (Codex over het welzijn op het werk, art. IV.5-7); ervaring alleen volstaat niet. Ook wie ze opbouwt, wijzigt, afbreekt of erop werkt, heeft een opleiding nodig (art. IV.5-14 en IV.5-15). Bewaar die opleidingen in het dossier.',
   'risk.title': 'Risicowerk op deze opdracht',
   'risk.intro':
     'Flie leest dit niet uit de tekst van de opdracht: iemand op kantoor vinkt het aan. Een vinkje blokkeert niets; de startklaar-controle stelt dan een vraag.',
   'risk.link': 'Risicowerk',
   'risk.kind.demolition': 'Gevaarlijke afbraak',
   'risk.kind.formwork': 'Bekisting, tijdelijke stutten en schoren',
-  'risk.kind.structure': 'Metalen of betonnen geraamten en zware prefabdelen',
+  'risk.kind.structure': 'Metaal- en betonconstructies en prefabelementen',
   'risk.kind.scaffold': 'Steiger',
   'risk.hint.demolition':
     'Alleen gepland en uitgevoerd onder toezicht van een bevoegde persoon, wanneer het werk gevaar kan opleveren. De wet somt niet op wanneer dat is; je bedrijf oordeelt.',
@@ -14735,7 +14741,7 @@ export const pagesNl: PageMessages = {
   'risk.hint.structure':
     'Alleen gemonteerd en gedemonteerd onder toezicht van een bevoegde persoon.',
   'risk.hint.scaffold':
-    'Nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik of slecht weer.',
+    'Nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik of slecht weer. Gebruikt je eigen ploeg hem, ook als iemand anders hem bouwde? Dan wijst je bedrijf zelf een bevoegde persoon aan (Codex, art. IV.5-7 en IV.5-13): vink “onderaannemer” niet aan.',
   'risk.marked': 'Deze opdracht bevat dit werk',
   'risk.bySubcontractor': 'Een onderaannemer doet het en hun eigen persoon let erop',
   'risk.lastOn': 'Laatste dag van dit werk (optioneel)',
@@ -14770,7 +14776,7 @@ export const pagesNl: PageMessages = {
   'scaffold.state.weather':
     'Het werk lag stil door het weer op {day}, en sindsdien is er geen controle genoteerd.',
   'scaffold.law':
-    'Koninklijk besluit van 25 januari 2001, bijlage III, deel B, afdeling II, punt 6: nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik, slecht weer, een aardschok of iets anders dat de sterkte kan hebben aangetast. Flie kent alleen de weerstops die hier genoteerd zijn. Nagekeken door AI, niet door een jurist.',
+    'Koninklijk besluit van 25 januari 2001, bijlage III, deel B, afdeling II, punt 6: nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik, slecht weer, een aardschok of iets anders dat de sterkte of stabiliteit kan hebben aangetast. Flie kent alleen de weerstops die hier genoteerd zijn. Flie kijkt naar de laatste controle van de hele werf: ga bij meer steigers, of een nieuwe, elke steiger zelf na. Nagekeken door AI, niet door een jurist.',
   'ready.openRisks': 'Risicowerk openen',
   'ready.code.risk-supervisor':
     '{site}: dit werk staat op de opdracht ({kind}), en niemand van je lijst met bevoegde personen is daar gepland. Wie houdt toezicht?',
@@ -14785,7 +14791,7 @@ export const pagesNl: PageMessages = {
   'ready.scaffold.nobody': 'Niemand van je lijst voor steigers is daar gepland.',
   'choices.competentPersons.title': 'Bevoegde persoon voor risicowerk',
   'choices.competentPersons.question':
-    'Wil je dat Flie vraagt wie toezicht houdt op afbraak, stutten, zware constructies en steigers?',
+    'Wil je dat Flie vraagt wie toezicht houdt op afbraak, stutten en zware constructies, en of een steiger is nagekeken?',
   'choices.competentPersons.on': 'Ja, versleuteld',
   'choices.competentPersons.what':
     'Een lijst van de mensen die je bedrijf bevoegd vindt, alleen voor beheerders; een vinkje op opdrachten; en steigercontroles die een werfleider ter plaatse noteert. Je kunt het altijd verwijderen.',
@@ -14820,7 +14826,7 @@ export const pagesNl: PageMessages = {
   'dust.analysisNone': 'Geen datum genoteerd voor de risicoanalyse.',
   'dust.analysisLast':
     'Laatste risicoanalyse: {day}. Herhaal ze tegen {until}, en vroeger als het werk verandert.',
-  'dust.analysisPast': 'Laatste risicoanalyse: {day}, meer dan een jaar geleden.',
+  'dust.analysisPast': 'Laatste risicoanalyse: {day}, een jaar geleden of langer.',
   'dust.analysisLaw':
     'De Codex vraagt deze risicoanalyse minstens één keer per jaar en bij elke wijziging die de blootstelling kan beïnvloeden (art. VI.2-3).',
   'dust.note': 'De nota voor elke werknemer',
@@ -14835,11 +14841,11 @@ export const pagesNl: PageMessages = {
   'dust.last': 'laatste stofinstructie genoteerd op {day}',
   'dust.record': 'De instructie noteren',
   'dust.young':
-    'Jongere, leerling of jobstudent: er gelden bijzondere regels. Vraag het eerst aan je preventieadviseur.',
+    'Jongere, leerling of jobstudent: dit werk is verboden, tenzij aan de voorwaarden van de Codex is voldaan (art. X.3-8 tot X.3-11). Vraag het eerst aan je preventieadviseur.',
   'dust.nameList':
-    'De werkgever maakt ook een naamlijst van de werknemers met de blootstelling die ze hadden, die de medische dienst bewaart, en laat hen vóór en tijdens dit werk bij de arbeidsarts gaan (art. VI.2-12, § 3, en VI.2-14). Flie maakt die lijst niet; vraag het aan je preventiedienst.',
+    'De werkgever maakt ook een naamlijst van de werknemers met de blootstelling die ze hadden, die de medische dienst bewaart, en laat hen vóór en tijdens dit werk bij de arbeidsarts gaan (art. VI.2-12, § 3, en VI.2-14). Flie maakt die lijst niet; vraag het aan je preventiedienst. De Codex vraagt ook twee kleerkasten per werknemer, één douche per drie werknemers die samen stoppen (art. VI.2-9), en opleiding voor de leden van het Comité.',
   'dust.law':
-    'Werk waarbij mensen worden blootgesteld aan inadembaar kwartsstof, stof van hardhout of uitlaatgassen van diesel staat op de lijst van de Codex over het welzijn op het werk (bijlage VI.2-2). Niet duidelijk: wanneer een heel klein werk meetelt, en of platen zoals MDF als hardhout tellen. Of iemand werd blootgesteld, bepaalt je preventiedienst. Nagekeken door AI, niet door een jurist.',
+    'Werk waarbij mensen worden blootgesteld aan inadembaar kwartsstof, stof van hardhout of uitlaatgassen van diesel staat op de lijst van de Codex over het welzijn op het werk (bijlage VI.2-2). Niet duidelijk: wanneer een heel klein werk meetelt, en of platen zoals MDF als hardhout tellen. Wie wordt blootgesteld, hoeveel en hoe lang, bepaal je zelf in je risicoanalyse, met je preventiedienst (art. VI.2-3); Flie doet dat niet. Nagekeken door AI, niet door een jurist.',
   'risk.kind.dust': 'Stof van steen of hardhout, of uitlaatgassen van diesel',
   'risk.hint.dust':
     'De startklaar-controle noemt dan de geplande werknemers zonder stofinstructie in het laatste jaar.',
@@ -14849,6 +14855,6 @@ export const pagesNl: PageMessages = {
   'ready.dust.never':
     'er is stofwerk aangevinkt op een opdracht op {site}, en er is geen stofinstructie genoteerd. Doet deze persoon dat werk of staat die erbij, geef dan eerst de instructie en de nota.',
   'ready.dust.last':
-    'er is stofwerk aangevinkt op een opdracht op {site}. Laatste stofinstructie genoteerd: {day}, meer dan een jaar geleden. De Codex vraagt om dit elk jaar te herhalen.',
+    'er is stofwerk aangevinkt op een opdracht op {site}. Laatste stofinstructie genoteerd: {day}, een jaar geleden of langer. De Codex vraagt om dit elk jaar te herhalen.',
   'office.due.dust': 'Jaarlijkse risicoanalyse voor stof te herhalen: {count}',
 };

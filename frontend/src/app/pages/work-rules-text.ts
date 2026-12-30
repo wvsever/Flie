@@ -99,7 +99,7 @@ const EMPTY_ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
                   }
                 </div>
                 <fieldset class="choices" [attr.aria-labelledby]="'item-' + item.key">
-                  @for (answer of answers; track answer) {
+                  @for (answer of answersFor(item); track answer) {
                     <label class="choice">
                       <input
                         type="radio"
@@ -225,6 +225,7 @@ const EMPTY_ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
         </section>
         <section class="card" aria-labelledby="rules-notice">
           <h2 id="rules-notice">{{ i18n.t('workRulesText.notice') }}</h2>
+          <p class="small">{{ i18n.t('workRulesText.noticeWhere') }}</p>
           <flie-print-paper />
           <article class="paper-doc" [attr.aria-label]="i18n.t('workRulesText.notice')">
             <h3>{{ i18n.t('workRulesText.notice') }}</h3>
@@ -296,7 +297,6 @@ const EMPTY_ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export default class WorkRulesText extends RegisterPage<RulesChange> {
   protected readonly path = '/work-rules-changes';
   protected readonly items: readonly (RulesItem & { readonly key: RulesItemKey })[] = RULES_ITEMS;
-  protected readonly answers = ANSWERS;
   protected readonly councilItem = COUNCIL;
   protected readonly emptyRows = EMPTY_ROWS;
   private readonly ticked = signal<readonly TickedItem[]>([]);
@@ -472,6 +472,12 @@ export default class WorkRulesText extends RegisterPage<RulesChange> {
   }
   protected itemKey(key: RulesItemKey): MessageKey {
     return `workRulesText.item.${key}`;
+  }
+  /** "Not for us" only where the article itself leaves a company out; a stored one stays visible. */
+  protected answersFor(item: RulesItem): readonly RulesAnswer[] {
+    return item.optional === true || this.answerOf(item.key) === 'not-needed'
+      ? ANSWERS
+      : ANSWERS.filter((answer) => answer !== 'not-needed');
   }
   protected answerKey(answer: RulesAnswer): MessageKey {
     return `workRulesText.answer.${answer}`;
