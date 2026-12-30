@@ -76,7 +76,11 @@ export const KIND_IDS = [
   'accidents',
   'sick-pay',
   'fitness',
+  'prevention-contacts',
+  'competent-persons',
   'signs',
+  'street',
+  'driver-cards',
   'dossier',
   'attendance',
   'customers',
@@ -89,6 +93,7 @@ export const KIND_IDS = [
   'bankruptcies',
   'renovation-loans',
   'payment-holds',
+  'recall-notices',
   'inspection-visits',
   'messages',
   'agents',
@@ -178,6 +183,22 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'studenten: dag van het contract, aangegeven uren per kwartaal, dag van de brief en van het risicogesprek (versleuteld)',
           fr: 'étudiants : jour du contrat, heures déclarées par trimestre, jour de la lettre et de l’analyse des risques (chiffré)',
           en: 'students: day of the contract, declared hours per quarter, day of the letter and of the risk talk (encrypted)',
+        },
+      },
+      {
+        when: 'choice.temporaryContracts',
+        data: {
+          nl: 'soort contract, laatste dag en dag van ondertekening, zonder naam of reden bij een vervanging (versleuteld)',
+          fr: 'type de contrat, dernier jour et jour de signature, sans nom ni motif en cas de remplacement (chiffré)',
+          en: 'kind of contract, last day and signing day, without a name or reason for a replacement (encrypted)',
+        },
+      },
+      {
+        when: 'choice.longService',
+        data: {
+          nl: 'eerste dag die telt voor de anciënniteit, en voor welke jaren extra verlof is toegevoegd (versleuteld)',
+          fr: 'premier jour qui compte pour l’ancienneté, et années pour lesquelles le congé supplémentaire a été ajouté (chiffré)',
+          en: 'first day that counts for seniority, and the years for which extra leave was added (encrypted)',
         },
       },
       {
@@ -744,6 +765,51 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     when: ['choice.fitnessDecisions', 'holds.fitness'],
     periods: [ENDED],
   },
+  'prevention-contacts': {
+    name: {
+      nl: 'Contacten voor preventie en gezondheid',
+      fr: 'Contacts pour la prévention et la santé',
+      en: 'Contacts for prevention and health',
+    },
+    data: {
+      nl: 'Naam, telefoon en e-mail van preventieadviseurs, de externe dienst en een vertrouwenspersoon; versleuteld bewaard, niets over iemands gezondheid',
+      fr: 'Nom, téléphone et e-mail des conseillers en prévention, du service externe et d’une personne de confiance ; conservés chiffrés, rien sur la santé de quiconque',
+      en: 'Name, phone and e-mail of prevention advisers, the external service and a confidential person; stored encrypted, nothing about anybody’s health',
+    },
+    purpose: {
+      nl: 'Werknemers elk jaar tonen bij wie ze terechtkunnen',
+      fr: 'Montrer chaque année aux travailleurs à qui ils peuvent s’adresser',
+      en: 'Showing workers each year whom they can turn to',
+    },
+    groups: ['own', 'office'],
+    when: ['choice.preventionContacts', 'holds.preventionContacts'],
+    periods: [ENDED],
+    fixed: {
+      nl: 'Een adviseur die geen eigen werknemer is: tot een beheerder het contact verwijdert',
+      fr: 'Un conseiller qui n’est pas un propre travailleur : jusqu’à ce qu’un administrateur supprime le contact',
+      en: 'An adviser who is no own worker: until an administrator removes the contact',
+    },
+  },
+  'competent-persons': {
+    name: {
+      nl: 'Bevoegde personen en nagekeken steigers',
+      fr: 'Personnes compétentes et échafaudages inspectés',
+      en: 'Competent people and inspected scaffolds',
+    },
+    data: {
+      nl: 'Voor welk werk een werknemer bevoegd is volgens het bedrijf, met de reden; wie een steiger nakeek, wanneer en met welk resultaat; reden en resultaat versleuteld bewaard',
+      fr: 'Pour quels travaux un travailleur est compétent selon l’entreprise, avec la raison ; qui a inspecté un échafaudage, quand et avec quel résultat ; raison et résultat conservés chiffrés',
+      en: 'For which work a worker is competent according to the company, with the reason; who inspected a scaffold, when and with what result; reason and result stored encrypted',
+    },
+    purpose: {
+      nl: 'Nagaan of er toezicht gepland is bij gevaarlijk werk en of een steiger is nagekeken',
+      fr: 'Vérifier qu’une surveillance est prévue pour les travaux dangereux et qu’un échafaudage a été inspecté',
+      en: 'Checking that supervision is planned for risky work and that a scaffold was inspected',
+    },
+    groups: ['own', 'office'],
+    when: ['choice.competentPersons', 'holds.competent'],
+    periods: [ENDED],
+  },
   signs: {
     name: {
       nl: 'Controlerondes van de signalisatie',
@@ -773,6 +839,56 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
     ],
+  },
+  street: {
+    name: {
+      nl: 'Buurtbrieven en borden voor parkeerplaatsen',
+      fr: 'Lettres aux voisins et panneaux de stationnement',
+      en: 'Letters to the neighbours and signs for parking places',
+    },
+    data: {
+      nl: 'Naam en telefoonnummer op de buurtbrief, wie de brief of de borden noteerde, en foto’s van borden waarop nummerplaten kunnen staan; versleuteld bewaard, geen namen van buren',
+      fr: 'Nom et numéro de téléphone sur la lettre aux voisins, qui a noté la lettre ou les panneaux, et photos de panneaux pouvant montrer des plaques ; conservés chiffrés, aucun nom de voisin',
+      en: 'Name and telephone number on the letter to the neighbours, who recorded the letter or the signs, and photos of signs that can show number plates; stored encrypted, no names of neighbours',
+    },
+    purpose: {
+      nl: 'De buren op tijd verwittigen en kunnen tonen wanneer de borden er stonden',
+      fr: 'Prévenir les voisins à temps et pouvoir montrer quand les panneaux étaient en place',
+      en: 'Telling the neighbours in time and being able to show when the signs stood there',
+    },
+    groups: ['own', 'others'],
+    when: ['choice.neighbourLetters', 'choice.parkingSigns', 'holds.street'],
+    periods: [
+      {
+        setting: 'choice.streetRecordDays',
+        unit: 'days',
+        from: {
+          nl: 'na de laatste dag van de vergunning',
+          fr: 'après le dernier jour de l’autorisation',
+          en: 'after the permit’s last day',
+        },
+      },
+    ],
+  },
+  'driver-cards': {
+    name: {
+      nl: 'Bestuurderskaarten voor de tachograaf',
+      fr: 'Cartes de conducteur du tachygraphe',
+      en: 'Drivers’ tachograph cards',
+    },
+    data: {
+      nl: 'Welke arbeider een kaart heeft, wanneer ze vervalt en wanneer ze laatst uitgelezen is; versleuteld bewaard, geen kaartnummer en geen rijtijden',
+      fr: 'Quel ouvrier a une carte, quand elle expire et quand elle a été téléchargée ; conservé chiffré, ni numéro de carte ni temps de conduite',
+      en: 'Which worker has a card, when it ends and when it was last downloaded; stored encrypted, no card number and no driving time',
+    },
+    purpose: {
+      nl: 'De kaarten op tijd uitlezen',
+      fr: 'Télécharger les cartes à temps',
+      en: 'Downloading the cards in time',
+    },
+    groups: ['own'],
+    when: ['choice.driverCards', 'holds.driverCards'],
+    periods: [ENDED],
   },
   dossier: {
     name: {
@@ -1077,6 +1193,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       fr: 'Trois années civiles complètes après la dernière modification',
       en: 'Three whole calendar years after the last change',
     },
+  },
+  'recall-notices': {
+    name: {
+      nl: 'Wie u verwittigde over een product met een gebrek',
+      fr: 'Qui a été averti d’un produit défectueux',
+      en: 'Who was told about a faulty product',
+    },
+    data: {
+      nl: 'Per werf de naam van de klant, het product, de leverancier, de dag waarop de klant verwittigd werd en wanneer het opgelost was; versleuteld bewaard',
+      fr: 'Par chantier, le nom du client, le produit, le fournisseur, le jour où le client a été averti et celui où c’était résolu ; conservés chiffrés',
+      en: 'Per site the customer’s name, the product, the supplier, the day the customer was told and when it was solved; stored encrypted',
+    },
+    purpose: {
+      nl: 'Klanten verwittigen over een product met een gebrek en het oplossen',
+      fr: 'Avertir les clients d’un produit défectueux et y remédier',
+      en: 'Telling customers about a faulty product and solving it',
+    },
+    groups: ['customers'],
+    when: ['choice.productRecalls'],
+    periods: [
+      {
+        setting: 'choice.productRecallYears',
+        unit: 'years',
+        from: {
+          nl: 'nadat het opgelost was',
+          fr: 'après la résolution',
+          en: 'after it was solved',
+        },
+      },
+    ],
   },
   'payment-holds': {
     name: {
@@ -1487,6 +1633,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Contrats d’étudiant',
     en: 'Student contracts',
   },
+  'choice.temporaryContracts': {
+    nl: 'Tijdelijke contracten',
+    fr: 'Contrats temporaires',
+    en: 'Temporary contracts',
+  },
+  'choice.longService': {
+    nl: 'Lange dienst: extra verlof en premie',
+    fr: 'Longue ancienneté : congé supplémentaire et prime',
+    en: 'Long service: extra leave and bonus',
+  },
   'choice.workerRequests': {
     nl: 'Schriftelijke vragen van werknemers',
     fr: 'Demandes écrites des travailleurs',
@@ -1537,6 +1693,27 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Conservation des tournées de signalisation',
     en: 'How long rounds of road signs are kept',
   },
+  'choice.neighbourLetters': {
+    nl: 'Brieven aan de buren',
+    fr: 'Lettres aux voisins',
+    en: 'Letters to the neighbours',
+  },
+  'choice.parkingSigns': {
+    nl: 'Borden die parkeerplaatsen vrijhouden',
+    fr: 'Panneaux qui libèrent des places de stationnement',
+    en: 'Signs that keep parking places free',
+  },
+  'choice.streetRecordDays': {
+    nl: 'Bewaartermijn van buurtbrieven en parkeerborden',
+    fr: 'Conservation des lettres aux voisins et panneaux de stationnement',
+    en: 'How long letters to the neighbours and parking signs are kept',
+  },
+  'choice.sitePower': { nl: 'Werfstroom', fr: 'Électricité du chantier', en: 'Site power' },
+  'choice.driverCards': {
+    nl: 'Bestuurderskaarten voor de tachograaf',
+    fr: 'Cartes de conducteur du tachygraphe',
+    en: 'Drivers’ tachograph cards',
+  },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',
     fr: 'Jour où l’accusé Limosa a été vu',
@@ -1556,6 +1733,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Uren in ploegen, ’s nachts of volgens het getij',
     fr: 'Heures en équipes, de nuit ou selon la marée',
     en: 'Hours in shifts, at night or with the tide',
+  },
+  'choice.preventionContacts': {
+    nl: 'Jaarlijks bericht over de arbeidsarts',
+    fr: 'Avis annuel sur le médecin du travail',
+    en: 'Yearly notice about the company doctor',
+  },
+  'choice.competentPersons': {
+    nl: 'Bevoegde persoon voor gevaarlijk werk',
+    fr: 'Personne compétente pour les travaux dangereux',
+    en: 'Competent person for risky work',
   },
   'choice.awayStays': {
     nl: 'Werk ver van huis',
@@ -1647,6 +1834,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Verbouwleningen van klanten op offertes',
     fr: 'Prêts à la rénovation des clients sur les devis',
     en: 'Customers’ renovation loans on quotations',
+  },
+  'choice.productRecalls': {
+    nl: 'Wie u verwittigde over een product met een gebrek',
+    fr: 'Qui a été averti d’un produit défectueux',
+    en: 'Who was told about a faulty product',
+  },
+  'choice.productRecallYears': {
+    nl: 'Bewaartermijn van verwittigingen over een product',
+    fr: 'Conservation des avertissements sur un produit',
+    en: 'How long notes on a faulty product are kept',
   },
   'choice.paymentHolds': {
     nl: 'Brieven dat een schuldeiser beslag legt',

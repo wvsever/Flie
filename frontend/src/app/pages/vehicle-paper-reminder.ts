@@ -11,8 +11,12 @@ import { Api } from '../api/api';
 import type { Derogation, LowEmissionZone, VehicleView } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import { derogationsEndingSoon } from '../shared/derogations-ending';
-import { localToday, shiftDays } from '../shared/today';
+import {
+  derogationsEndingSoon,
+  extensionHorizon,
+  extensionsToAsk,
+} from '../shared/derogations-ending';
+import { localToday } from '../shared/today';
 import { papersEndingSoon, type VehiclePaperAnswer } from './vehicle-paper-rules';
 import { paperName } from './vehicle-papers';
 import { servicesDue } from './vehicle-service-rules';
@@ -23,8 +27,8 @@ const LISTED = 5;
 /**
  * The Overview's reminder about vehicle papers (BC45, ADR 0049), for administrators: papers of
  * active vehicles whose last day is within the company's reminder period, with no later paper
- * of the same kind recorded, their derogations for a low-emission zone (BC21), and the next service
- * the office typed (ADR 0215). Shown only when there is something to say; a failure leaves it
+ * of the same kind recorded, their derogations for a low-emission zone and, in Brussels, the day by
+ * which an extension must be asked (BC21), and the next service the office typed (ADR 0215). Shown only when there is something to say; a failure leaves it
  * out. Nothing is sent by e-mail, and nothing blocks a trip.
  */
 @Component({
@@ -42,6 +46,20 @@ const LISTED = 5;
         </ul>
         <p>
           <a routerLink="/vehicles">{{ i18n.t('vehiclePapers.openVehicles') }}</a>
+        </p>
+      </div>
+    }
+    @if (extensions(); as extensions) {
+      <div class="notice" role="status" data-extension-reminder>
+        <p>{{ i18n.t('vehiclePapers.extension', { count: extensions.length }) }}</p>
+        <ul>
+          @for (item of extensions.slice(0, listed); track item.id) {
+            <li>{{ item.text }}</li>
+          }
+        </ul>
+        <p class="muted small">{{ i18n.t('vehiclePapers.extensionSource') }}</p>
+        <p>
+          <a routerLink="/plan">{{ i18n.t('vehiclePapers.openPlan') }}</a>
         </p>
       </div>
     }
@@ -80,6 +98,34 @@ export class VehiclePaperReminder implements OnInit {
     derogations: readonly Derogation[];
     zones: readonly LowEmissionZone[];
   } | null>(null);
+  /** Extensions to ask in the Brussels zone; the ordinary reminder leaves these out. */
+  private readonly toAsk = computed(() => {
+    const answer = this.answer();
+    if (answer === null) return [];
+    return extensionsToAsk(
+      answer.derogations,
+      localToday(this.company.timeZone()),
+      answer.papers.reminderDays,
+      new Set(answer.vehicles.filter(({ state }) => state === 'active').map(({ id }) => id)),
+      new Set(answer.zones.filter(({ region }) => region === 'brussels').map(({ id }) => id)),
+    );
+  });
+  protected readonly extensions = computed(() => {
+    const today = localToday(this.company.timeZone());
+    const labels = new Map(this.answer()?.vehicles.map(({ id, label }) => [id, label]));
+    const items = this.toAsk().map(({ derogation, askBy }) => ({
+      id: derogation.id,
+      text: this.i18n.t(
+        askBy < today ? 'vehiclePapers.extensionPast' : 'vehiclePapers.extensionItem',
+        {
+          vehicle: labels.get(derogation.vehicleId) ?? '—',
+          date: this.i18n.formatLocalDate(derogation.lastDay),
+          askBy: this.i18n.formatLocalDate(askBy),
+        },
+      ),
+    }));
+    return items.length === 0 ? null : items;
+  });
   protected readonly reminder = computed(() => {
     const answer = this.answer();
     if (answer === null) return null;
@@ -100,8 +146,10 @@ export class VehiclePaperReminder implements OnInit {
       day: paper.validUntil,
       text: text(paperName(this.i18n, paper), paper.vehicleId, paper.validUntil),
     }));
-    const derogations = derogationsEndingSoon(answer.derogations, today, reminderDays, ids).map(
-      (one) => ({
+    const asked = new Set(this.toAsk().map(({ derogation }) => derogation.id));
+    const derogations = derogationsEndingSoon(answer.derogations, today, reminderDays, ids)
+      .filter((one) => !asked.has(one.id))
+      .map((one) => ({
         id: one.id,
         day: one.lastDay,
         text: text(
@@ -109,8 +157,7 @@ export class VehiclePaperReminder implements OnInit {
           one.vehicleId,
           one.lastDay,
         ),
-      }),
-    );
+      }));
     const items = [...ending, ...derogations].sort((a, b) => a.day.localeCompare(b.day));
     return { days: reminderDays, items };
   });
@@ -146,8 +193,7 @@ export class VehiclePaperReminder implements OnInit {
     try {
       const papers = await this.api.get<VehiclePaperAnswer>('/vehicle-papers');
       const today = localToday(this.company.timeZone());
-      // One day further, to see a derogation that continues another without a day between.
-      const to = shiftDays(today, papers.reminderDays + 1);
+      const to = extensionHorizon(today, papers.reminderDays);
       const { derogations } = await this.api.get<{ derogations: Derogation[] }>(
         `/low-emission-derogations?from=${today}&to=${to}`,
       );

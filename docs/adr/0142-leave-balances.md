@@ -21,3 +21,7 @@ Status: the owner accepted the ticket on 24 December 2026 ([D-e60bf3b6-1b4f-4ec1
 Flie counts for a five-day week, so the office corrects part-time work by hand. Below zero shows as days taken too many. Nothing refuses a time-off request, and workers do not see the balance.
 
 **For a specialist:** which cases may move holiday to a later year, and how a payroll office wants part-time days counted.
+
+## Amendment, 30 December 2026: the closure and long service
+
+The figures also show whose days do not cover the building holiday ([ADR 0239](0239-closure-days-not-covered.md)); `GET /leave-allowances` names agency workers, students and flexi-jobs in `apart` for it. One press adds the extra days for long service to a figure ([ADR 0241](0241-long-service.md)).

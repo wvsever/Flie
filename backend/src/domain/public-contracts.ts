@@ -78,6 +78,8 @@ export interface PublicClaimFields {
   /** Days suspended for another reason than a late invoice (art. 95, § 4, 2°). */
   readonly suspendedDays: number;
   readonly paidOn: LocalDate | null;
+  /** The day the notice of slower or stopped works was sent (art. 70; BC117); null for none. */
+  readonly slowNoticeOn: LocalDate | null;
 }
 export interface PublicClaim extends PublicClaimFields {
   readonly id: string;
@@ -180,7 +182,7 @@ export function readPublicClaim(body: Body): Read<PublicClaimFields> {
   if (!whole(amountCents, 1, MAX_CENTS)) return bad('amountCents', 'range');
   const suspendedDays = body['suspendedDays'] ?? 0;
   if (!whole(suspendedDays, 0, 3650)) return bad('suspendedDays', 'range');
-  const read = days(body, ['receivedOn', 'recordOn', 'invoiceOn', 'paidOn']);
+  const read = days(body, ['receivedOn', 'recordOn', 'invoiceOn', 'paidOn', 'slowNoticeOn']);
   if ('wrong' in read) return bad(read.wrong, 'date');
   const { receivedOn, ...later } = read.days;
   if (receivedOn === null) return bad('receivedOn', 'required');
@@ -200,6 +202,7 @@ export function sameClaim(a: PublicClaim, b: PublicClaim): boolean {
       'invoiceOn',
       'suspendedDays',
       'paidOn',
+      'slowNoticeOn',
     ] as const
   ).every((key) => a[key] === b[key]);
 }

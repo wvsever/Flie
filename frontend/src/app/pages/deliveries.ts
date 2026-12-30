@@ -5,6 +5,7 @@ import {
   inject,
   input,
   signal,
+  viewChild,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -16,8 +17,18 @@ import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox } from '../offline/outbox';
 import { resizeForUpload } from '../shared/photo-resize';
-import { amountText, deliveryPath, lineText, ORDERS_PATH, receivedOf } from '../shared/purchases';
+import {
+  amountText,
+  damagedDelivery,
+  damagePath,
+  deliveryPath,
+  lineText,
+  ORDERS_PATH,
+  receivedOf,
+} from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
+import { DeliveryDamageFields } from './delivery-damage-fields';
+import { DeliveryDamageForm } from './delivery-damage-form';
 import { parseQuantity } from './materials';
 import { PurchaseOutbox } from './purchase-outbox';
 
@@ -32,7 +43,7 @@ export const DELIVERIES_WAITING_MAX = 10;
  */
 @Component({
   selector: 'flie-deliveries',
-  imports: [PurchaseOutbox, RouterLink],
+  imports: [DeliveryDamageFields, DeliveryDamageForm, PurchaseOutbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .file-button input {
@@ -149,6 +160,18 @@ export const DELIVERIES_WAITING_MAX = 10;
                 (input)="note.set(value($event))"
               />
             </div>
+            <label class="check">
+              <input
+                id="delivery-damaged"
+                type="checkbox"
+                [checked]="damaged()"
+                (change)="damaged.set($any($event.target).checked)"
+              />
+              {{ i18n.t('deliveries.damageTick') }}
+            </label>
+            @if (damaged()) {
+              <flie-delivery-damage-fields fieldId="delivery-damage" />
+            }
             <div class="row-actions">
               <button type="submit" class="btn btn-primary" [disabled]="busy()">
                 {{ i18n.t('deliveries.save') }}
@@ -179,6 +202,23 @@ export const DELIVERIES_WAITING_MAX = 10;
                 }
                 @for (delivery of order.deliveries; track delivery.id) {
                   <span class="row-meta">{{ history(order, delivery) }}</span>
+                  @if (delivery.mine && delivery.state === 'recorded' && !delivery.damaged) {
+                    @if (reporting() === delivery.id) {
+                      <flie-delivery-damage-form
+                        [delivery]="delivery"
+                        [supplier]="order.supplierName"
+                        (done)="reported($event)"
+                      />
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        (click)="reporting.set(delivery.id)"
+                      >
+                        {{ i18n.t('deliveries.damageReport') }}
+                      </button>
+                    }
+                  }
                   @if (delivery.mine && delivery.state === 'recorded') {
                     @if (withdrawing() === delivery.id) {
                       <form class="form" (submit)="withdraw($event, delivery)">
@@ -252,6 +292,10 @@ export default class Deliveries implements OnInit {
   protected readonly noteNumber = signal('');
   protected readonly note = signal('');
   protected readonly deliveredOn = signal(localToday(this.company.timeZone()));
+  /** Damaged or incomplete (BC116, ADR 0225): sent as a report of its own after the delivery. */
+  protected readonly damaged = signal(false);
+  private readonly damage = viewChild(DeliveryDamageFields);
+  protected readonly reporting = signal<string | null>(null);
   protected readonly withdrawing = signal<string | null>(null);
   protected readonly reason = signal('');
   protected readonly busy = signal(false);
@@ -317,6 +361,7 @@ export default class Deliveries implements OnInit {
     this.photo.set(null);
     this.noteNumber.set('');
     this.note.set('');
+    this.damaged.set(false);
     this.deliveredOn.set(this.today());
     this.message.set(null);
     if (id !== null) setTimeout(() => document.getElementById('delivery-line-0')?.focus(), 0);
@@ -382,18 +427,22 @@ export default class Deliveries implements OnInit {
       this.say('deliveries.dateInvalid', true);
       return;
     }
-    const held = this.outbox.actions().filter((action) => action.path.endsWith('/deliveries'));
+    const held = this.outbox
+      .actions()
+      .filter(({ path }) => path.endsWith('/deliveries') || damagedDelivery(path) !== null);
     if (held.length >= DELIVERIES_WAITING_MAX) {
       this.say('deliveries.phoneFull', true);
       return;
     }
     const photo = this.photo();
+    const damage = this.damaged() ? this.damage() : undefined;
+    const id = crypto.randomUUID();
     this.busy.set(true);
     try {
       await this.outbox.add(
         deliveryPath(order.id),
         {
-          id: crypto.randomUUID(),
+          id,
           deliveredOn: day,
           noteNumber: this.noteNumber().trim() || null,
           note: this.note().trim() || null,
@@ -402,6 +451,19 @@ export default class Deliveries implements OnInit {
         },
         { label: `${order.supplierName} · ${this.i18n.formatLocalDate(day)}` },
       );
+      if (damage !== undefined) {
+        const picture = damage.photo();
+        await this.outbox.add(
+          damagePath(id),
+          {
+            id: crypto.randomUUID(),
+            foundOn: day,
+            note: damage.note().trim() || null,
+            ...(picture === null ? {} : { image: picture }),
+          },
+          { label: this.i18n.t('deliveries.damageLabel', { supplier: order.supplierName }) },
+        );
+      }
       this.choose(null);
       this.say('deliveries.saved', false);
       void this.outbox.sync();
@@ -410,6 +472,11 @@ export default class Deliveries implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  protected reported(kept: boolean): void {
+    this.reporting.set(null);
+    if (kept) this.say('deliveries.damageKept', false);
   }
 
   protected startWithdrawing(delivery: PurchaseDelivery): void {
@@ -450,6 +517,7 @@ export function deliveryLine(i18n: I18n, order: PurchaseOrder, delivery: Purchas
     items.join(', '),
     delivery.recordedByName,
     delivery.note,
+    delivery.damaged === true ? i18n.t('deliveries.damaged') : null,
     delivery.state === 'withdrawn'
       ? i18n.t('deliveries.wasWithdrawn', { reason: delivery.withdrawnReason ?? '' })
       : null,

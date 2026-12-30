@@ -93,6 +93,11 @@ const LINKS = { visit: 'visitId', order: 'workOrderId', snag: 'snagId' } as cons
             }
           </ul>
           <p class="muted small">{{ i18n.t('afterSales.guaranteeHint') }}</p>
+          <p>
+            <a [routerLink]="['/after-sales', file.id, 'product']">{{
+              i18n.t('suppliedProduct.link')
+            }}</a>
+          </p>
           @if (repeats().length > 0) {
             <h3>{{ i18n.t('afterSales.repeats') }}</h3>
             <ul>

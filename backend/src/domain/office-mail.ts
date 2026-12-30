@@ -12,6 +12,12 @@ export interface OfficeCounts {
   readonly tasks: number;
   readonly tools: number;
   readonly damage: number;
+  /** 1 when the yearly notice about the company doctor is due (BC110). */
+  readonly doctorNotice: number;
+  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
+  readonly workRules: number;
+  /** Kinds of dust whose last risk analysis is almost a year old, or older (BC94). */
+  readonly dust: number;
   /** Documents of a worker or a subcontractor in the dossier that end soon or have ended. */
   readonly dossier: number;
   /** Equipment whose latest report names a next inspection day that is near or past. */
@@ -100,6 +106,18 @@ export interface OfficeCounts {
   readonly requests: number;
   /** Active vehicles whose next service is near or passed (BC45). */
   readonly services: number;
+  /** Days that come back at the company's own buildings (BC100, BC120). */
+  readonly premises: number;
+  /** The company's own pay days, near or late (BC105). */
+  readonly payDays: number;
+  /** What to look at now the company nears 20 or 50 people (BC115). */
+  readonly headcount: number;
+  /** Supplier invoices neither approved nor contested for the days the company chose (BC124). */
+  readonly unanswered: number;
+  /** Projects with finished work of an earlier month that no invoice bills (BC96). */
+  readonly uninvoiced: number;
+  /** Temporary layers of recycled material to take away before the acceptance (BC104). */
+  readonly layers: number;
 }
 
 const KINDS = [
@@ -107,6 +125,9 @@ const KINDS = [
   'tasks',
   'tools',
   'damage',
+  'doctorNotice',
+  'workRules',
+  'dust',
   'dossier',
   'inspections',
   'recognitions',
@@ -151,6 +172,12 @@ const KINDS = [
   'notices',
   'requests',
   'services',
+  'premises',
+  'payDays',
+  'headcount',
+  'unanswered',
+  'uninvoiced',
+  'layers',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -158,6 +185,9 @@ export const NOTHING_DUE: OfficeCounts = {
   tasks: 0,
   tools: 0,
   damage: 0,
+  doctorNotice: 0,
+  workRules: 0,
+  dust: 0,
   dossier: 0,
   inspections: 0,
   recognitions: 0,
@@ -202,6 +232,12 @@ export const NOTHING_DUE: OfficeCounts = {
   notices: 0,
   requests: 0,
   services: 0,
+  premises: 0,
+  payDays: 0,
+  headcount: 0,
+  unanswered: 0,
+  uninvoiced: 0,
+  layers: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -281,6 +317,9 @@ const WORDS: Readonly<
       tasks: 'Yearly tasks not ticked',
       tools: 'Tools and hired machines',
       damage: 'Damage and theft files',
+      doctorNotice: 'Yearly notice about the company doctor to print',
+      workRules: 'Work rules to send or to look at again',
+      dust: 'Yearly risk analysis for dust to repeat',
       dossier: 'Papers of workers and subcontractors that end or have ended',
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
@@ -325,6 +364,12 @@ const WORDS: Readonly<
       notices: 'Installed devices to notify to the grid operator or energy agency',
       requests: 'Written requests from workers still to answer',
       services: 'Vehicles due for a service',
+      premises: 'Checks and exercises for our own buildings',
+      payDays: 'Our own pay days for social security, stamps, VAT or a payment plan',
+      headcount: 'What may change now the company nears 20 or 50 people',
+      unanswered: 'Supplier invoices still to approve or contest',
+      uninvoiced: 'Projects with finished work not invoiced yet',
+      layers: 'Temporary layers of recycled material that must go soon',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -337,6 +382,9 @@ const WORDS: Readonly<
       tasks: 'Jaarlijkse taken die niet afgevinkt zijn',
       tools: 'Gereedschap en gehuurde machines',
       damage: 'Schade- en diefstaldossiers',
+      doctorNotice: 'Jaarlijks bericht over de arbeidsarts, nog af te drukken',
+      workRules: 'Arbeidsreglement te verzenden of opnieuw na te kijken',
+      dust: 'Jaarlijkse risicoanalyse voor stof te herhalen',
       dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
@@ -384,6 +432,12 @@ const WORDS: Readonly<
       notices: 'Geplaatste toestellen om te melden aan de netbeheerder of het energieagentschap',
       requests: 'Schriftelijke vragen van werknemers om te beantwoorden',
       services: 'Voertuigen die onderhoud nodig hebben',
+      premises: 'Controles en oefeningen voor onze eigen gebouwen',
+      payDays: 'Onze eigen betaaldagen voor RSZ, zegels, btw of een afbetalingsplan',
+      headcount: 'Wat kan veranderen nu het bedrijf 20 of 50 mensen nadert',
+      unanswered: 'Leveranciersfacturen om goed te keuren of te betwisten',
+      uninvoiced: 'Projecten met afgewerkt werk dat nog niet gefactureerd is',
+      layers: 'Tijdelijke lagen van gerecycleerd materiaal die binnenkort weg moeten',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -396,6 +450,9 @@ const WORDS: Readonly<
       tasks: 'Tâches annuelles non cochées',
       tools: 'Outils et machines louées',
       damage: 'Dossiers de dommage et de vol',
+      doctorNotice: 'Avis annuel sur le médecin du travail à imprimer',
+      workRules: 'Règlement de travail à envoyer ou à relire',
+      dust: 'Analyse des risques annuelle pour les poussières à refaire',
       dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
@@ -444,6 +501,12 @@ const WORDS: Readonly<
         'Appareils installés à signaler au gestionnaire de réseau ou à l’agence de l’énergie',
       requests: 'Demandes écrites de travailleurs auxquelles répondre',
       services: 'Véhicules à faire entretenir',
+      premises: 'Contrôles et exercices pour nos propres bâtiments',
+      payDays: 'Nos échéances ONSS, timbres, TVA ou plan de paiement',
+      headcount: 'Ce qui peut changer quand l’entreprise approche de 20 ou 50 personnes',
+      unanswered: 'Factures de fournisseurs à approuver ou à contester',
+      uninvoiced: 'Projets avec du travail terminé pas encore facturé',
+      layers: 'Couches temporaires de matériaux recyclés à enlever bientôt',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

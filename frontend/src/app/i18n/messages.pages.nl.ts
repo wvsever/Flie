@@ -1619,9 +1619,9 @@ export const pagesNl: PageMessages = {
     'AREI, Boek 1, versie 07 van 15 september 2026. Een selectie: buiten woningen bestaan er uitzonderingen voor dwingende bedrijfsvereisten. Niet gevalideerd door een specialist. Flie controleert en verstuurt niets.',
   'certificates.energy.title': 'EPB-aangifte (energieprestatie)',
   'certificates.energy.flanders':
-    'Vlaanderen: de werken starten pas nadat de verslaggever de startverklaring heeft ingediend. Vraagt de aangifteplichtige, uw klant, gegevens over de materialen en installaties die echt gebruikt zijn, geef ze dan meteen. Voor een nieuw gebouw moet de aangifte er zijn binnen twaalf maanden na de ingebruikname of het einde van de werken, en ten laatste zes jaar na de vergunning; voor andere werken binnen zes jaar na de vergunning.',
+    'Vlaanderen: de werken starten pas nadat de verslaggever de startverklaring heeft ingediend. Meestal is uw klant de aangifteplichtige. Bouwt uw bedrijf om te verkopen, of valt het contract onder de Woningbouwwet (wet-Breyne), dan is uw bedrijf het normaal zelf, tenzij de plicht onder drie voorwaarden is overgedragen (art. 11.1.9, § 2): vraag het uw verslaggever. Vraagt de aangifteplichtige gegevens over de materialen en installaties die echt gebruikt zijn, geef ze dan meteen. Voor een nieuw gebouw moet de aangifte er zijn binnen twaalf maanden na de ingebruikname of het einde van de werken, en ten laatste zes jaar na de vergunning; voor andere werken binnen zes jaar na de vergunning.',
   'certificates.energy.flanders.source':
-    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8 en 11.1.11',
+    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8, 11.1.9 en 11.1.11',
   'certificates.energy.wallonia':
     'Wallonië: u moet de EPB-verantwoordelijke elk document of gegeven geven dat nodig is, en toegang tot de werf. Voor een nieuw gebouw of een ingrijpende renovatie moet de definitieve aangifte er zijn binnen twaalf maanden na het einde van de werken; bij een nieuw gebouw kan die termijn ook starten bij de bewoning.',
   'certificates.energy.wallonia.source': 'Decreet van 28 november 2013, art. 20, 24 en 26',
@@ -1631,6 +1631,161 @@ export const pagesNl: PageMessages = {
     'Brussels Wetboek van Lucht, Klimaat en Energiebeheersing (BWLKE), art. 2.2.8, 2.2.9 en 2.2.11',
   'certificates.energy.note':
     'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Niet elk project heeft een aangifte nodig, en er zijn uitzonderingen: vraag het aan de verslaggever, verantwoordelijke of adviseur. Flie berekent en verstuurt niets.',
+  'roofPremium.title': 'Premie voor een asbestdak met zonnepanelen (Vlaanderen)',
+  'roofPremium.open': 'Premie voor een asbestdak met zonnepanelen',
+  'roofPremium.hint':
+    'Voor een onverwarmde loods, stal of een magazijn waar het hele asbestdak verdwijnt en zonnepanelen komen. De klant vraagt de premie aan bij de netbeheerder; Flie verstuurt niets.',
+  'roofPremium.follows': 'Wat daaruit volgt',
+  'roofPremium.check': 'Let op:',
+  'roofPremium.law':
+    'Energiebesluit van 19 november 2010, art. 6.4.1/5/2, § 3. Voor een gebouw op het elektriciteitsdistributienet, één premie per gebouw. Bij de eerste aanvraag horen de ondertekende offerte en een factuur van minstens 10% van de verwijdering, allebei hoogstens twee jaar oud. Een AI las deze tekst; geen jurist keek het na. Vraag de netbeheerder naar het formulier, of een andere premie samen kan, en of een energiebeleidsovereenkomst deze klant uitsluit.',
+  'roofPremium.print': 'Dit blad afdrukken',
+  'roofPremium.found': 'Gevonden',
+  'roofPremium.missing': 'Ontbreekt',
+  'roofPremium.facts': 'Feiten',
+  'roofPremium.yes': 'Ja',
+  'roofPremium.no': 'Nee',
+  'roofPremium.areas': 'Oppervlaktes en prijzen',
+  'roofPremium.areasHint':
+    'Het bedrag volgt uit de dakoppervlakte. Tel een dak met asbest in de bedekking en in het onderdak één keer; de m² per soort dienen voor de papieren.',
+  'roofPremium.days': 'Dagen',
+  'roofPremium.daysHint': 'Je kunt ook een geplande dag invullen.',
+  'roofPremium.papers': 'Gevonden op de papieren',
+  'roofPremium.papersHint':
+    'Vink aan wat al op het ondertekende attest, de facturen en de aanvraag staat.',
+  'roofPremium.field.home': 'Is het een woning of een gebouw met woningen?',
+  'roofPremium.field.heated': 'Is het gebouw verwarmd?',
+  'roofPremium.field.before2006':
+    'Is het aangesloten op het net, of is de vergunning aangevraagd, voor 1 januari 2006?',
+  'roofPremium.field.rebuilt': 'Wordt het afgebroken en herbouwd?',
+  'roofPremium.field.clearedDm2': 'Van asbest gesaneerde dakoppervlakte (m²)',
+  'roofPremium.field.corrugatedDm2': 'Asbestgolfplaten (m²)',
+  'roofPremium.field.slatesDm2': 'Asbestleien (m²)',
+  'roofPremium.field.underlayDm2': 'Asbesthoudend onderdak (m²)',
+  'roofPremium.field.removalCents': 'Prijs van de verwijdering, zonder btw (€)',
+  'roofPremium.field.disposalCents': 'Prijs van de afvoer, zonder btw (€)',
+  'roofPremium.field.panelDm2': 'Oppervlakte van één zonnepaneel (m²)',
+  'roofPremium.field.panelCount': 'Aantal nieuwe zonnepanelen',
+  'roofPremium.field.quoteSignedOn': 'Offerte voor de verwijdering ondertekend',
+  'roofPremium.field.firstInvoiceOn': 'Eerste factuur voor de verwijdering',
+  'roofPremium.field.activationOn': 'Eerste aanvraag verstuurd (activatie)',
+  'roofPremium.field.serviceOn': 'Zonnepanelen in dienst genomen',
+  'roofPremium.field.notifiedOn': 'Zonnepanelen aangemeld bij de netbeheerder',
+  'roofPremium.field.paymentAskedOn': 'Uitbetaling aangevraagd',
+  'roofPremium.paper.removalPrice': 'De prijs van de verwijdering',
+  'roofPremium.paper.disposalPrice': 'De prijs van de afvoer',
+  'roofPremium.paper.areaPerKind': 'De m² per soort asbest',
+  'roofPremium.paper.worksDeclaration':
+    'Het nummer van de aangifte van werken (30bis) waarin de asbestverwijdering gemeld is',
+  'roofPremium.paper.fullyRemoved': 'Dat al het asbest van het dak of onderdak weg is',
+  'roofPremium.paper.roofRenewed': 'Dat het volledige asbesthoudende dakdeel vernieuwd is',
+  'roofPremium.paper.notHeated': 'Dat het gebouw niet verwarmd is en geen woning is',
+  'roofPremium.paper.handlingCertificate':
+    'Dat wie het asbest verwijderde een geldig attest eenvoudige handelingen had',
+  'roofPremium.paper.goodPractice':
+    'Dat gewerkt is volgens de code van goede praktijk van OVAM, of dat de dakwerker lid is van het Asbestcharter',
+  'roofPremium.paper.ownSite': 'In de aanvraag: de panelen liggen op een gebouw op de eigen site',
+  'roofPremium.paper.installerCertificate':
+    'In de aanvraag: het certificaatnummer van wie de zonnepanelen valideert',
+  'roofPremium.none.flanders':
+    'Geen actieve werf van dit project staat in Vlaanderen, dus deze premie geldt niet.',
+  'roofPremium.none.home': 'Geen premie: ze geldt niet voor een woning of een gebouw met woningen.',
+  'roofPremium.none.heated': 'Geen premie: het dak moet op een niet-verwarmd gebouw liggen.',
+  'roofPremium.none.before2006':
+    'Geen premie: het gebouw moet aangesloten zijn, of de vergunning aangevraagd, voor 1 januari 2006.',
+  'roofPremium.none.rebuilt': 'Geen premie: een herbouw komt niet in aanmerking.',
+  'roofPremium.empty':
+    'Vul in wat je weet. Het bedrag, de laatste dagen en de ontbrekende papieren verschijnen dan hier.',
+  'roofPremium.confirm': 'Nog te bevestigen: {list}',
+  'roofPremium.noArea': 'Vul de gesaneerde dakoppervlakte in om het bedrag te zien.',
+  'roofPremium.amount': '€ 12 per m² gesaneerd dak: {amount}.',
+  'roofPremium.capped':
+    'Hoogstens {amount}, de prijs van verwijdering en afvoer zonder btw. Aan € 12 per m² zou het {full} zijn.',
+  'roofPremium.uncapped':
+    '€ 12 per m² gesaneerd dak: {amount}, maar nooit meer dan de verwijdering en de afvoer kosten zonder btw. Vul beide prijzen in.',
+  'roofPremium.panelsEnough':
+    'De panelen beslaan {panels} m²; minstens {needed} m² is nodig, een tiende van het gesaneerde dak.',
+  'roofPremium.panelsFew':
+    'De panelen beslaan {panels} m², maar minstens {needed} m² is nodig, een tiende van het gesaneerde dak.',
+  'roofPremium.date.activateBy':
+    'De klant moet de eerste aanvraag ten laatste op {date} versturen.',
+  'roofPremium.date.activatedLate': 'De eerste aanvraag is te laat: {date} is de laatste dag.',
+  'roofPremium.date.quoteOutside':
+    'De offerte is niet ondertekend in de twee jaar voor de eerste aanvraag van {date}.',
+  'roofPremium.date.invoiceMissing':
+    'Bij de eerste aanvraag van {date} was er nog geen factuur voor de verwijdering, en die hoort erbij.',
+  'roofPremium.date.invoiceOld':
+    'De eerste factuur is meer dan twee jaar ouder dan de eerste aanvraag van {date}. Stuur er een die dat niet is.',
+  'roofPremium.date.serviceEarly':
+    'De zonnepanelen zijn in dienst genomen voor de eerste factuur van de verwijdering, van {date}. Dat kan de hele premie kosten.',
+  'roofPremium.date.notifyBy':
+    'De zonnepanelen moeten ten laatste op {date} aangemeld zijn bij de netbeheerder.',
+  'roofPremium.date.notifiedLate': 'De zonnepanelen zijn aangemeld na de laatste dag, {date}.',
+  'roofPremium.date.notifiedEarly':
+    'De zonnepanelen zijn aangemeld voor de eerste aanvraag van {date}, maar de regel telt twee jaar erna. Vraag het de netbeheerder.',
+  'roofPremium.date.askBy': 'De klant moet de uitbetaling ten laatste op {date} aanvragen.',
+  'roofPremium.date.askedLate': 'De uitbetaling is aangevraagd na de laatste dag, {date}.',
+  'roofPremium.papersAll':
+    'Alles wat Flie opsomt, is aangevinkt. De aanvraag tot uitbetaling vermeldt ook het aantal panelen, de oppervlakte per paneel en het g-nummer van de netbeheerder.',
+  'roofPremium.papersMissing':
+    'Nog niet gevonden op de papieren: {count} van 11. Ze staan hieronder.',
+  'roofPremium.wrong':
+    '“{field}” is geen getal dat Flie kan lezen. Gebruik hoogstens twee decimalen.',
+  'roofPremium.confirmRemove': 'De feiten van deze premie voor dit project verwijderen?',
+  'energyDeclaration.title': 'EPB-aangifte (Vlaanderen)',
+  'energyDeclaration.open': 'Wie de aangifte moet doen, en tegen wanneer',
+  'energyDeclaration.hint':
+    'Voor woningen en andere gebouwen die je bedrijf bouwt om te verkopen, of onder de wet-Breyne. Vul de dagen in die je kent; Flie dient niets in.',
+  'energyDeclaration.notFlanders':
+    'Geen actieve werf van dit project staat in Vlaanderen. Deze regels gelden alleen in Vlaanderen.',
+  'energyDeclaration.follows': 'Wat daaruit volgt',
+  'energyDeclaration.law':
+    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8 en 11.1.9, § 2. Bij een project in fasen tellen de zes jaar per fase. Een AI las deze teksten; geen jurist keek het na. Vraag het je verslaggever.',
+  'energyDeclaration.days': 'Dagen en feiten',
+  'energyDeclaration.breyne':
+    'Bij een offerte van dit project staat dat ze onder de wet-Breyne valt.',
+  'energyDeclaration.toSell': 'Bouwt je bedrijf dit om te verkopen?',
+  'energyDeclaration.toSellHint': 'Ja als je bedrijf geregeld bouwt of verbouwt om te verkopen.',
+  'energyDeclaration.newBuilding': 'Is het een nieuw gebouw?',
+  'energyDeclaration.yes': 'Ja',
+  'energyDeclaration.no': 'Nee',
+  'energyDeclaration.day.permitOn': 'Vergunning verleend, of melding gedaan',
+  'energyDeclaration.day.reporterOn': 'Verslaggever aangesteld',
+  'energyDeclaration.day.startDeclaredOn': 'Startverklaring ingediend',
+  'energyDeclaration.day.firstUseOn': 'Gebouw in gebruik genomen',
+  'energyDeclaration.day.worksEndedOn': 'Werken beëindigd',
+  'energyDeclaration.day.declaredOn': 'Aangifte ingediend',
+  'energyDeclaration.day.certificateGivenOn': 'Certificaat aan de eigenaar gegeven',
+  'energyDeclaration.transfer': 'De aangifteplicht overdragen aan de nieuwe eigenaar',
+  'energyDeclaration.transferHint':
+    'De plicht gaat pas over als alle drie de voorwaarden vervuld zijn.',
+  'energyDeclaration.day.deedClauseOn': 'De akte vermeldt dat de plicht overgaat, en aan wie',
+  'energyDeclaration.day.interimReportOn':
+    'Tussentijds verslag, door alle drie ondertekend, bij de akte overgedragen',
+  'energyDeclaration.day.dataGivenOn':
+    'Gegevens van de werken na de werken aan de nieuwe eigenaar gegeven',
+  'energyDeclaration.who.company': 'Normaal is je bedrijf de aangifteplichtige.',
+  'energyDeclaration.who.newOwner':
+    'De drie voorwaarden staan genoteerd: de nieuwe eigenaar is de aangifteplichtige, door de akte van {date}.',
+  'energyDeclaration.who.client':
+    'Wie de vergunning heeft of de melding deed, is de aangifteplichtige. Meestal is dat de klant; is het je eigen bedrijf, dan is je bedrijf het.',
+  'energyDeclaration.who.unknown':
+    'Zeg of je bedrijf dit bouwt om te verkopen; tot dan weet Flie niet wie de aangifteplichtige is.',
+  'energyDeclaration.missing': 'Nog niet genoteerd, dus de plicht is niet overgegaan: {list}.',
+  'energyDeclaration.startFirst':
+    'Er staat geen startverklaring genoteerd. De verslaggever dient ze in voor de werken starten.',
+  'energyDeclaration.filed': 'Aangifte ingediend op {date}.',
+  'energyDeclaration.filedLate': 'Aangifte ingediend op {date}, na de laatste dag, {by}.',
+  'energyDeclaration.noLastDay':
+    'De laatste dag van de aangifte is niet bekend. Zeg of het een nieuw gebouw is, en vul de dag van de vergunning en de ingebruikname of het einde van de werken in.',
+  'energyDeclaration.lastDay': 'De aangifte moet er ten laatste op {date} zijn.',
+  'energyDeclaration.lastDayOpen':
+    'De aangifte moet er ten laatste op {date} zijn, en misschien vroeger: twaalf maanden na de ingebruikname of het einde van de werken, en nooit later dan zes jaar na de vergunning. Vul de ontbrekende dag in.',
+  'energyDeclaration.lastDayPast':
+    'De laatste dag van de aangifte was {date}. Bel je verslaggever.',
+  'energyDeclaration.keep': 'De aangifteplichtige houdt tien jaar een ondertekend exemplaar bij.',
+  'energyDeclaration.confirmRemove':
+    'De genoteerde dagen van de EPB-aangifte van dit project verwijderen?',
   'certificates.gas.title': 'Nieuwe gasinstallatie',
   'certificates.gas.flanders':
     'Vlaanderen: voor een geheel of gedeeltelijk nieuwe binneninstallatie in gebruik gaat, geeft de netgebruiker de netbeheerder een conformiteitsattest. Daaruit blijkt dat de installatie aan de geldende NBN-normen voldoet. Het besluit zegt niet wie het attest opstelt.',
@@ -2294,7 +2449,7 @@ export const pagesNl: PageMessages = {
   'publicEvents.removed': 'De gebeurtenis is verwijderd.',
   'publicEvents.badOrder': 'Een dag ligt voor de dag waarop het gebeurde.',
   'publicEvents.keepsMarking':
-    'Verwijder eerst de schuldvorderingen, de gebeurtenissen en het voorschot.',
+    'Verwijder eerst de schuldvorderingen, de gebeurtenissen, het voorschot en de termijn.',
   'publicEvents.fromSite': 'Genoteerd op de werf: {site}',
   'publicEvents.site.title': 'Noteer wat tijd of geld kan kosten',
   'publicEvents.site.hint':
@@ -5552,6 +5707,80 @@ export const pagesNl: PageMessages = {
   'asbestos.notice.law': 'Codex over het welzijn op het werk, art. VI.3-10, § 2.',
   'asbestos.source':
     'Codex over het welzijn op het werk, art. VI.3-10, zoals van kracht sinds 22 december 2025. Of dit op dezelfde manier geldt voor een zelfstandige zonder personeel, is niet bekend. De gewesten hebben eigen regels, die hier niet in staan. Niet gevalideerd door een specialist. Flie verstuurt niets en legt geen werk stil.',
+  'quoteHeating.title': 'Ketel, warmtepomp of airco: welke regels hebben een datum?',
+  'quoteHeating.intro':
+    'Dit staat hier omdat een regel van deze offerte er een vermeldt. Uw antwoorden worden niet bewaard, en u kunt de offerte altijd versturen.',
+  'quoteHeating.check': 'Let op:',
+  'quoteHeating.choose': 'Kies',
+  'quoteHeating.device': 'Wat stelt u voor te plaatsen?',
+  'quoteHeating.device.oil': 'Stookolieketel',
+  'quoteHeating.device.gas': 'Gasketel',
+  'quoteHeating.device.air-water': 'Lucht-waterwarmtepomp, split',
+  'quoteHeating.device.air-air': 'Lucht-luchtwarmtepomp of airco, split',
+  'quoteHeating.device.other-pump': 'Andere warmtepomp of airco, zoals een monobloc',
+  'quoteHeating.region': 'Gewest van het gebouw',
+  'quoteHeating.works': 'Welk gebouw?',
+  'quoteHeating.works.existing': 'Bestaand gebouw',
+  'quoteHeating.works.new': 'Nieuwbouw',
+  'quoteHeating.works.major': 'Ingrijpende energetische renovatie',
+  'quoteHeating.permit': 'Dag waarop de vergunning is of wordt aangevraagd',
+  'quoteHeating.placed': 'Geplande dag van plaatsing (leeg is vandaag)',
+  'quoteHeating.power': 'Nominaal vermogen op het etiket (kW)',
+  'quoteHeating.gwp': 'GWP van het koelmiddel, van het etiket',
+  'quoteHeating.gwpHint':
+    'Voor R-32 is dat 675. Vul 0 in als het geen gefluoreerd gas is, zoals R-290 (propaan).',
+  'quoteHeating.confirmBoiler':
+    'Laat de klant schriftelijk bevestigen welk gebouw het is, wanneer de vergunning is aangevraagd en welke brandstof er is.',
+  'quoteHeating.confirmPump':
+    'Vraag de leverancier een document dat toont wanneer het toestel in de handel is gebracht, en geef de klant een kopie.',
+  'quoteHeating.sourceBoiler':
+    'Vlaanderen: Energiedecreet, art. 4.1.16/2 en 11.1/1.3. Brussel: energiewetboek, art. 2.2.28, kopie van 28 maart 2025. Wallonië: decreet van 28 november 2013, art. 71/1. Een AI las deze teksten; geen jurist keek ze na. Andere regels, zoals die van de gemeente, staan hier niet.',
+  'quoteHeating.sourcePump':
+    'Verordening (EU) 2024/573, art. 13, leden 19 en 20, en bijlage IV, punt 9. De tekst zegt niet of het verwarmings- of het koelvermogen telt; vraag het de leverancier als maar één van beide boven 12 kW ligt. Een AI las deze tekst; geen jurist keek hem na.',
+  'quoteHeating.note.flanders.oilNew':
+    'Hier mag geen stookolieketel komen: de vergunning voor de nieuwbouw of ingrijpende energetische renovatie is aangevraagd op of na 1 januari 2022.',
+  'quoteHeating.note.flanders.oilNewDay':
+    'Een stookolieketel is verboden als de vergunning is aangevraagd op of na 1 januari 2022. Vul die dag in.',
+  'quoteHeating.note.flanders.oilReplace':
+    'Een stookolieketel in de plaats van een andere ketel of verwarming kan alleen als er ter hoogte van het gebouw geen aardgasnet in de straat is, of als het gebouw niet met een onderboring op de leiding aan de overkant kan worden aangesloten. Vraag het de netbeheerder.',
+  'quoteHeating.note.flanders.gasNew':
+    'Het gebouw krijgt geen aansluiting op het aardgasnet: de vergunning voor de nieuwbouw is aangevraagd op of na 1 januari 2025.',
+  'quoteHeating.note.flanders.gasNewDay':
+    'Nieuwbouw krijgt geen aansluiting op het aardgasnet als de vergunning is aangevraagd op of na 1 januari 2025. Vul die dag in.',
+  'quoteHeating.note.brussels.oil':
+    'Een ketel op vloeibare brandstof die na 1 juni 2025 wordt geplaatst, moet uitsluitend op hernieuwbare vloeibare brandstof werken, met het rendement en de deeltjesuitstoot van een gascondensatieketel. Leefmilieu Brussel beslist over afwijkingen.',
+  'quoteHeating.note.brussels.new':
+    'In een project met alleen nieuwe of daarmee gelijkgestelde eenheden mag warmte sinds 1 januari 2025 alleen komen van elektriciteit of hernieuwbare bronnen, of van een efficiënt warmtenet. Vraag het Leefmilieu Brussel als u twijfelt of deze vergunning eronder valt.',
+  'quoteHeating.note.brussels.newDay':
+    'Sinds 1 januari 2025 mag nieuwbouw alleen verwarmd worden met elektriciteit of hernieuwbare bronnen, of door een efficiënt warmtenet. Vul de dag van de vergunningsaanvraag in.',
+  'quoteHeating.note.brussels.unclear':
+    'Niet duidelijk: de vergunning is aangevraagd voor de regel over elektriciteit, hernieuwbare bronnen of een warmtenet begon, maar de ketel wordt erna geplaatst. Vraag het eerst aan Leefmilieu Brussel.',
+  'quoteHeating.note.brussels.major':
+    'Vanaf 1 januari 2030 mag warmte bij een zware renovatie alleen komen van elektriciteit of hernieuwbare bronnen, of van een efficiënt warmtenet.',
+  'quoteHeating.note.brussels.majorDay':
+    'Vanaf 1 januari 2030 mag een zware renovatie alleen verwarmd worden met elektriciteit of hernieuwbare bronnen, of door een efficiënt warmtenet. Vul de dag van de vergunningsaanvraag in.',
+  'quoteHeating.note.wallonia.oil':
+    'Vanaf 1 januari 2031 is het verboden een ketel op stookolie of steenkool te plaatsen in een bestaand gebouw. De Waalse Regering kan afwijkingen toestaan.',
+  'quoteHeating.note.wallonia.oilLater':
+    'Vanaf 1 januari 2031 mag er geen stookolieketel meer komen in een bestaand gebouw. Zeg het de klant: een nieuwe brander kan nog tot en met 31 december 2034.',
+  'quoteHeating.note.wallonia.unknown':
+    'Niet bekend: Flie heeft geen Waalse regel voor nieuwbouw. Vraag het de EPB-verantwoordelijke.',
+  'quoteHeating.note.europe.since2025':
+    'Een afzonderlijk splitsysteem met minder dan 3 kg van dit koelmiddel mag sinds 1 januari 2025 niet meer in de handel worden gebracht.',
+  'quoteHeating.note.europe.from':
+    'Vanaf {date} mag dit type niet meer in de handel worden gebracht. Schuift de plaatsing op tot die dag of later, dan is er bewijs nodig dat het toestel al eerder in de handel was, tenzij veiligheidsregels op die plek geen andere keuze laten.',
+  'quoteHeating.note.europe.passed':
+    'Vanaf {date} mag dit type niet meer in de handel worden gebracht. In dienst nemen mag alleen met bewijs dat het voor die dag in de handel was, of dat veiligheidseisen op die plek niets anders toelaten. De exploitant, meestal de klant, bewaart dat bewijs vijf jaar.',
+  'quoteHeating.note.europe.none':
+    'Geen Europese einddatum gevonden voor dit vermogen en dit koelmiddel.',
+  'quoteHeating.note.europe.labelMissing':
+    'Niet bekend: vul het vermogen en de GWP van het etiket in.',
+  'quoteHeating.note.europe.other':
+    'Niet bekend: Europa heeft ook voor deze toestellen einddatums, maar Flie heeft een nieuwere verordening die ze kan wijzigen niet gelezen. Vraag het de leverancier.',
+  'quoteHeating.note.askWorks': 'Zeg welk gebouw het is.',
+  'quoteHeating.note.askRegion': 'Zeg in welk gewest het gebouw staat.',
+  'quoteHeating.note.nothingFound':
+    'Flie vond voor dit antwoord geen regel met een datum in de teksten die het heeft. Dat betekent niet dat het mag.',
   'quoteAsbestos.title': 'Asbest op het dak of de gevel?',
   'quoteAsbestos.question':
     'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding of een laag eronder asbest bevat.',
@@ -6000,6 +6229,15 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.reminder': 'Voertuigdocumenten die binnen {days} dagen verlopen: {count}.',
   'vehiclePapers.reminderItem': '{name} van {vehicle} verloopt op {date}.',
   'vehiclePapers.derogation': 'Afwijking of vergunning voor de lage-emissiezone {zone}',
+  'vehiclePapers.extension':
+    'Verlengingen aan te vragen voor de Brusselse lage-emissiezone: {count}.',
+  'vehiclePapers.extensionItem':
+    '{vehicle}: de afwijking of vergunning verloopt op {date}. Vraag de verlenging ten laatste op {askBy}.',
+  'vehiclePapers.extensionPast':
+    '{vehicle}: de afwijking of vergunning verloopt op {date}. Een verlenging moest ten laatste op {askBy} gevraagd zijn. Vraag Brussel Fiscaliteit wat nog kan.',
+  'vehiclePapers.extensionSource':
+    'Een verlenging van een afwijking vraag je minstens drie maanden voor ze verloopt (besluit van 25 januari 2018, art. 8). Sommige afwijkingen worden zonder aanvraag gegeven. Een AI las dit; geen jurist keek het na.',
+  'vehiclePapers.openPlan': 'Planning openen',
   'vehiclePapers.openVehicles': 'Voertuigen openen',
   'vehicleService.summary': 'Volgend onderhoud: {facts}',
   'vehicleService.none': 'niet ingevuld',
@@ -6197,6 +6435,68 @@ export const pagesNl: PageMessages = {
   'ready.a1.link': 'RSZ: werken in het buitenland',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Aankopen',
+  'recalls.title': 'Product met een gebrek of teruggeroepen',
+  'recalls.hint':
+    'Vind elke werf waar een product kan zitten. U beslist welke werven er echt mee te maken hebben, en u verwittigt de klanten zelf.',
+  'recalls.search': 'Zoeken',
+  'recalls.query': 'Product, model of serienummer',
+  'recalls.queryHint':
+    'Flie vindt wat iemand getypt heeft: in bestellingen, geplaatste toestellen, toestellen in onderhoud, productlijsten van werven en materiaal op werkbonnen.',
+  'recalls.find': 'Werven zoeken',
+  'recalls.found': 'Werven waar {product} kan zitten: {count}',
+  'recalls.howFar':
+    'Afgewerkte aankopen die voor {day} afgesloten zijn, zijn verwijderd, en geplaatste toestellen {years} jaar na het jaar van plaatsing. Wat ouder is, kan hier ontbreken.',
+  'recalls.truncated': 'Er zijn meer resultaten dan Flie kan tonen. Zoek op meer woorden.',
+  'recalls.none':
+    'Geen werf gevonden met deze naam. Probeer een ander woord, zoals alleen het model.',
+  'recalls.closedSite': 'Afgesloten werf',
+  'recalls.customer': 'Klant: {name}',
+  'recalls.noCustomer': 'Klant niet gekend in Flie',
+  'recalls.kind.order': 'Bestelling: {name}',
+  'recalls.kind.device': 'Geplaatst toestel: {name}',
+  'recalls.kind.appliance': 'Toestel in onderhoud: {name}',
+  'recalls.kind.product': 'Op de productlijst: {name}',
+  'recalls.kind.material': 'Materiaal op een werkbon: {name}',
+  'recalls.delivered': 'geleverd {day}',
+  'recalls.ordered': 'besteld {day}, geen levering genoteerd',
+  'recalls.suppliedBy': 'leverancier {name}',
+  'recalls.noSupplier': 'leverancier niet gekend',
+  'recalls.similar': 'Namen die erop lijken',
+  'recalls.similarHint': 'Hierboven niet meegeteld. Kijk na of het om hetzelfde product gaat.',
+  'recalls.list': 'Lijst van werven',
+  'recalls.showList': 'Lijst om af te drukken of te kopiëren',
+  'recalls.concerned': 'Deze werf is betrokken',
+  'recalls.concernedNamed': 'Deze werf is betrokken: {site}',
+  'recalls.told': 'Wie u verwittigde',
+  'recalls.off': 'Flie houdt niet bij wie u verwittigde. Een beheerder kan dit aanzetten.',
+  'recalls.toldNone': 'Nog niemand genoteerd. Zoek het product en kies een werf.',
+  'recalls.formFor': 'Werf {site}',
+  'recalls.customerName': 'Klant',
+  'recalls.product': 'Product',
+  'recalls.supplier': 'Leverancier',
+  'recalls.note': 'Wat er mis is en wat de klant moet doen',
+  'recalls.noteHint': 'Komt in de brief zoals u het typt.',
+  'recalls.toldOn': 'Klant verwittigd op',
+  'recalls.solvedOn': 'Opgelost op',
+  'recalls.state.open': 'Nog niet verwittigd',
+  'recalls.state.told': 'Verwittigd {day}',
+  'recalls.state.solved': 'Opgelost {day}',
+  'recalls.letter': 'Brief',
+  'recalls.letterNamed': 'Brief aan {customer}',
+  'recalls.edit': 'Wijzigen',
+  'recalls.editNamed': '{customer} wijzigen',
+  'recalls.removeNamed': '{customer} verwijderen',
+  'recalls.confirmRemove': 'De lijn van {customer} verwijderen?',
+  'recalls.kept':
+    'Opgeloste lijnen worden {years} jaar na het jaar van de oplossing verwijderd. Open lijnen blijven.',
+  'recalls.letter.subject': 'Over {product}, werf {site}',
+  'recalls.letter.dear': 'Geachte klant,',
+  'recalls.letter.fact':
+    'Wij vernamen dat dit product een gebrek heeft: {product}. Volgens onze gegevens leverden of plaatsten wij het op {site}.',
+  'recalls.letter.supplier': 'Het werd ons geleverd door {name}.',
+  'recalls.letter.contact': 'Neem contact met ons op, zodat wij het samen met u kunnen nakijken.',
+  'recalls.law':
+    'Wie een gebrekkig product leverde en de producent (of de invoerder, bij een product van buiten de EU) niet kan noemen, kan in diens plaats aansprakelijk zijn, tenzij die op tijd de eigen leverancier noemt: binnen een redelijke termijn voor producten die vóór 9 december 2026 in de handel kwamen (Burgerlijk Wetboek, artikel 6.44), binnen één maand na de vraag voor latere producten (Richtlijn (EU) 2024/2853, artikel 8; de Kamer nam de Belgische wet aan op 15 december 2026). Consumenten die geïdentificeerd kunnen worden, moeten rechtstreeks verwittigd worden bij een terugroeping om veiligheidsredenen (Verordening (EU) 2023/988, artikel 35). Een schriftelijke terugroeping aan consumenten heeft een vaste vorm (artikel 36): de kop “Terugroeping in verband met de productveiligheid”, het product met foto en nummers, het gevaar, meteen stoppen met gebruiken, de oplossingen en een gratis contactpunt. Deze brief is dat bericht niet: vraag het aan uw leverancier en voeg het bij. Een distributeur verwittigt ook meteen de fabrikant of invoerder en de overheid (artikel 12). Of deze plichten ook voor u als plaatser gelden, staat hier niet vast: vraag het aan uw leverancier of een advocaat.',
   'purchases.intro':
     'Vraag materiaal aan, bestel het en zie wat er geleverd is. Flie stuurt niets naar een leverancier.',
   'purchases.askTitle': 'Materiaal aanvragen',
@@ -6301,6 +6601,7 @@ export const pagesNl: PageMessages = {
   'purchases.refused.too-many-deliveries': 'Deze bestelling heeft al 50 leveringen.',
   'purchases.refused.mutation-reused':
     'Er werd al iets anders in de plaats verstuurd. Probeer opnieuw.',
+  'purchases.refused.already-recorded': 'De schade bij deze levering is al gemeld.',
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
   'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
@@ -6354,6 +6655,68 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.reason': 'Waarom keur je het toch goed?',
   'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
   'invoiceOrder.approve': 'Goedkeuren',
+  'contest.title': 'Een factuur betwisten',
+  'contest.hint':
+    'Flie stelt de brief op uit de bestelling, de leveringen en de factuur. Kijk hem na, pas hem aan en verstuur hem zelf.',
+  'contest.start': 'Betwisten',
+  'contest.startNamed': 'Factuur {number} betwisten',
+  'contest.open': 'De brief openen',
+  'contest.openNamed': 'De brief over factuur {number} openen',
+  'contest.amount': 'Betwist bedrag, met btw',
+  'contest.amountHint':
+    'Hoogstens de hele factuur. Tot dit opgelost is, zit dit deel niet in het totaal om te betalen.',
+  'contest.letter': 'Brief aan de leverancier',
+  'contest.letterHint':
+    'Zeg welke lijnen u betwist en waarom. Flie bewaart de tekst zoals u hem opslaat.',
+  'contest.again': 'Opnieuw opstellen uit de cijfers',
+  'contest.sentOn': 'Verstuurd op',
+  'contest.sentOnHint': 'Laat dit leeg tot u hem verstuurde. Bewaar het bewijs van verzending.',
+  'contest.solvedOn': 'Opgelost op',
+  'contest.solvedOnHint':
+    'De dag dat u en de leverancier het eens werden. Een creditnota die u verrekent, verlaagt ook het betwiste bedrag.',
+  'contest.remove': 'Dit antwoord verwijderen',
+  'contest.confirmRemove':
+    'Dit antwoord en de brief verwijderen? De factuur telt dan als niet beantwoord.',
+  'contest.savedDraft': 'Opgeslagen als ontwerp. Vul “Verstuurd op” in zodra u hem verstuurde.',
+  'contest.law':
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). Dit artikel noemt geen aantal dagen. Eén andere regel wel: klopt een factuur met verlegging van heffing niet omdat u geen periodieke btw-aangiften indient, betwist dat dan schriftelijk binnen één maand na ontvangst (koninklijk besluit nr. 1, artikel 20). De voorwaarden van de leverancier kunnen een termijn noemen: lees ze na.',
+  'contest.state.draft': 'Deze brief is een ontwerp: er is geen verzending genoteerd.',
+  'contest.state.sent': 'Betwist op {day}, voor {amount}.',
+  'contest.state.solved': 'Opgelost op {day}. De brief blijft hier staan.',
+  'contest.state.approved':
+    'De factuur is intussen goedgekeurd. De brief blijft hier staan, en er is niets meer betwist.',
+  'contest.state.agreed':
+    'Op {day} noteerde u dat er niets te betwisten is. Een brief die u hier opslaat, vervangt dat.',
+  'contest.listTitle': 'Facturen goedkeuren of betwisten',
+  'contest.listHint': 'Leveranciersfacturen die nog op een antwoord wachten, en wat u antwoordde.',
+  'contest.days': 'Ze staan hier na {days} dagen zonder goedkeuring of brief.',
+  'contest.daysOff': 'Flie noemt geen wachtende facturen, omdat uw bedrijf geen aantal dagen koos.',
+  'contest.none': 'Hier wacht geen factuur.',
+  'contest.part.waiting': 'Wachten op een antwoord',
+  'contest.part.draft': 'Brieven die nog niet weg zijn',
+  'contest.part.contested': 'Betwist',
+  'contest.part.done': 'Beantwoord',
+  'contest.recorded': 'in Flie sinds {day}',
+  'contest.inDispute': '{amount} betwist',
+  'contest.contestedOn': 'betwist op {day}',
+  'contest.agreedOn': 'niets te betwisten, {day}',
+  'contest.solved': 'opgelost op {day}',
+  'contest.agree': 'Niets te betwisten',
+  'contest.agreeNamed': 'Niets te betwisten aan factuur {number}',
+  'contest.doc.to': 'Aan: {name}',
+  'contest.doc.subject': 'Uw factuur {number} van {date}, {amount} met btw',
+  'contest.doc.part': 'Wij betwisten deze factuur gedeeltelijk, voor {amount} met btw:',
+  'contest.doc.whole': 'Wij betwisten deze hele factuur, {amount} met btw:',
+  'contest.doc.tooMany':
+    '{item}: {invoiced} gefactureerd, {received} ontvangen. {quantity} te veel.',
+  'contest.doc.tooManyPriced':
+    '{item}: {invoiced} gefactureerd, {received} ontvangen. {quantity} te veel, {amount} zonder btw.',
+  'contest.doc.price':
+    'De factuur vraagt {amount} zonder btw meer dan de prijzen waaraan wij bestelden.',
+  'contest.doc.rest': 'De rest van de factuur, {amount} met btw, aanvaarden wij.',
+  'contest.doc.ask':
+    'Bezorg ons een creditnota voor het betwiste deel. Ziet u dit anders, stuur ons dan de stukken waaruit dat blijkt.',
+  'contest.doc.sign': 'Naam en handtekening',
   'invoiceOrder.reopen': 'Goedkeuring intrekken',
   'invoiceOrder.clear': 'Loskoppelen van de bestellingen',
   'invoiceOrder.saved': 'Bewaard.',
@@ -6388,6 +6751,134 @@ export const pagesNl: PageMessages = {
   'deliveries.withdrawConfirm': 'Deze levering intrekken',
   'deliveries.withdrawn': 'De levering telt niet meer mee.',
   'deliveries.wasWithdrawn': 'ingetrokken: {reason}',
+  'deliveries.damageTick': 'Er is iets beschadigd of het ontbreekt',
+  'deliveries.damageWhat': 'Wat is er beschadigd of ontbreekt er? (optioneel)',
+  'deliveries.damageOnPaper':
+    'Schrijf zichtbare schade ook op het papier van de chauffeur, voor je tekent.',
+  'deliveries.damagePhoto': 'Foto van de schade, zonder mensen',
+  'deliveries.damageTake': 'De schade fotograferen',
+  'deliveries.damageFound': 'Ontdekt op',
+  'deliveries.damageReport': 'Schade melden',
+  'deliveries.damageSave': 'Naar het kantoor sturen',
+  'deliveries.damageLabel': 'Schade: {supplier}',
+  'deliveries.damageKept': 'Bewaard op deze telefoon. Het kantoor krijgt het zodra er bereik is.',
+  'deliveries.damaged': 'beschadigd of onvolledig',
+  'damages.title': 'Beschadigde leveringen',
+  'damages.open': 'Brief aan de vervoerder',
+  'damages.hint':
+    'Goederen die beschadigd of onvolledig aankwamen. Bracht een vervoerder ze, noteer zichtbare schade dan bij de levering op het vervoerdocument en schrijf de vervoerder meteen: anders kan het bedrijf zijn vordering misschien niet bewijzen, of ze verliezen.',
+  'damages.none': 'Er is bij geen enkele levering schade gemeld.',
+  'damages.found': 'ontdekt op {date}',
+  'damages.whoFirst':
+    'Was het de eigen vrachtwagen van de leverancier? Dan geldt deze dag niet. Kies wie de goederen bracht.',
+  'damages.state.write': 'Schrijf de vervoerder meteen, en voor de zekerheid ten laatste op {by}.',
+  'damages.state.passed':
+    'De voorzichtige laatste dag ({by}) is voorbij. De vordering kan nog bestaan: schrijf de vervoerder nu, verwittig de leverancier en vraag advies.',
+  'damages.state.own-lorry':
+    'De eigen vrachtwagen van de leverancier: de dagen voor een vervoerder gelden niet. Meld het nu aan de leverancier; diens voorwaarden kunnen een termijn bepalen.',
+  'damages.state.inspected':
+    'De vervoerder stelde bij de levering voor de goederen te bekijken. Dat kan een vordering voor verborgen schade verzwakken: schrijf dus meteen en vraag advies.',
+  'damages.state.sent': 'Brief verstuurd op {sent}; de voorzichtige laatste dag was {by}.',
+  'damages.state.sent-late':
+    'Brief verstuurd op {sent}, na de voorzichtige laatste dag ({by}). Hij kan nog tellen. Verwittig ook de leverancier.',
+  'damages.broughtBy': 'Wie bracht de goederen?',
+  'damages.broughtByHint': 'Kijk naar de naam op het vervoerdocument of de vrachtwagen.',
+  'damages.by.carrier': 'Een vervoerder',
+  'damages.by.supplier': 'De eigen vrachtwagen van de leverancier',
+  'damages.carrier': 'Vervoerder',
+  'damages.kind': 'Wat was er mis?',
+  'damages.kind.visible': 'Zichtbare schade of ontbrekende goederen',
+  'damages.kind.hidden': 'Schade of een tekort dat bij de levering niet zichtbaar was',
+  'damages.kind.delay': 'Te laat aangekomen',
+  'damages.foundOn': 'Ontdekt op',
+  'damages.inspection': 'Stelde de chauffeur voor de goederen samen te bekijken?',
+  'damages.inspectionHint': 'Dat telt voor schade die niet zichtbaar was.',
+  'damages.inspection.no': 'Nee, of niet geweten',
+  'damages.inspection.yes': 'Ja',
+  'damages.sentOn': 'Brief verstuurd op',
+  'damages.sentOnHint': 'Vul dit in nadat u hem verstuurde.',
+  'damages.what': 'Wat er beschadigd is of ontbreekt',
+  'damages.photo': 'De foto tonen',
+  'damages.letter': 'Brief aan de vervoerder',
+  'damages.letterHint':
+    'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het zelf, met een bewijs van verzending. Meld het ook aan de leverancier.',
+  'damages.law':
+    'Vervoer over de weg, ook binnen België, volgt het CMR-verdrag (wet van 15 juli 2013, artikel 51): voorbehoud bij de levering voor zichtbare schade; schriftelijk binnen zeven dagen, zonder zon- en feestdagen, voor niet zichtbare schade; schriftelijk binnen 21 dagen voor vertraging. Voor ander vervoer, en uit voorzichtigheid, telt Flie de kortere dagen van het Wetboek van economisch recht, artikel X.47: twee dagen voor zichtbare schade en verlies, zeven voor de rest, weekends inbegrepen. Een vordering verjaart na één jaar, of na zes maanden voor ander vervoer binnen België. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Een AI-review keek deze tekst na, geen jurist.',
+  'recycled.title': 'Gerecycleerd materiaal op de werf',
+  'recycled.hint':
+    'Het bewijsstuk van elke gerecycleerde vracht die u aanduidde, en de tijdelijke lagen die er nog liggen. Wilt u er een toevoegen, open dan Aankopen en kies "Gerecycleerd materiaal" naast de levering.',
+  'recycled.open': 'Gerecycleerd materiaal',
+  'recycled.mark': 'Gerecycleerd of hergebruikt materiaal',
+  'recycled.unmark': 'Geen gerecycleerd materiaal',
+  'recycled.none': 'Geen enkele levering is aangeduid als gerecycleerd materiaal.',
+  'recycled.summary':
+    'Vrachten zonder bewijsstuk: {papers}. Tijdelijke lagen die er nog liggen: {layers}.',
+  'recycled.paper': 'Bewijsstuk bij de vracht',
+  'recycled.paperHint':
+    'In Vlaanderen: een grondstofverklaring, of voor gecertificeerde gerecycleerde granulaten een afleveringsbon met de vermelding "met certificaat volgens het eenheidsreglement" of "In toelatingsperiode certificatie". Bij een grondstofverklaring tekent elke gebruiker ook een schriftelijke overeenkomst met de voorwaarden (VLAREMA, artikel 2.4.2.6).',
+  'recycled.paper.delivery-note': 'Afleveringsbon met certificaat',
+  'recycled.paper.declaration': 'Grondstofverklaring',
+  'recycled.reference': 'Nummer op het bewijsstuk',
+  'recycled.usedFor': 'Waarvoor het dient',
+  'recycled.use.access': 'Werfweg of werkplatform',
+  'recycled.use.foundation': 'Fundering of onderfundering',
+  'recycled.use.fill': 'Een bouwput aanvullen',
+  'recycled.use.raise': 'Het terrein ophogen',
+  'recycled.use.other': 'Iets anders',
+  'recycled.temporary': 'Is dit een tijdelijke laag?',
+  'recycled.temporaryHint': 'Bijvoorbeeld een weg die er alleen tijdens de werken ligt.',
+  'recycled.temporary.no': 'Nee',
+  'recycled.temporary.yes': 'Ja',
+  'recycled.isTemporary': 'Tijdelijke laag',
+  'recycled.place': 'Waar het ligt',
+  'recycled.laidOn': 'Gelegd op',
+  'recycled.acceptanceOn': 'Geplande oplevering of einde van de werf',
+  'recycled.acceptanceHint': 'Het overzicht herinnert u eraan vanaf 30 dagen ervoor.',
+  'recycled.outcome': 'Wat er met de tijdelijke laag gebeurde',
+  'recycled.outcomeHint':
+    'Laat leeg zolang ze er nog ligt. In Brussel moet een tijdelijke laag volledig weg; hergebruik op de werf is geen uitzondering.',
+  'recycled.outcome.removed': 'Weggehaald',
+  'recycled.outcome.reused': 'Opnieuw gebruikt op deze werf',
+  'recycled.outcomeOn': 'Sinds',
+  'recycled.done.removed': 'Weggehaald op {date}',
+  'recycled.done.reused': 'Opnieuw gebruikt op deze werf op {date}',
+  'recycled.note.noPaper':
+    'Voor deze vracht is geen bewijsstuk genoteerd. Vraag het aan de leverancier.',
+  'recycled.note.noPaperBrussels':
+    'Voor deze vracht is geen bewijsstuk genoteerd. Flie kent geen Brussels bewijsstuk dat vóór 13 augustus 2027 verplicht is; bewaar de leverbon.',
+  'recycled.note.checkUse':
+    'Een terrein ophogen of een bouwput aanvullen mag alleen als dat in de grondstofverklaring staat. Kijk na of de verklaring dit toelaat.',
+  'recycled.note.lying':
+    'Tijdelijke laag die er volgens Flie nog ligt. Vul de geplande oplevering in om een herinnering te krijgen.',
+  'recycled.note.lyingBy':
+    'Tijdelijke laag die er volgens Flie nog ligt. Haal ze weg voor de oplevering die gepland is op {date}, of noteer dat ze op deze werf gebruikt wordt.',
+  'recycled.note.lyingUntil':
+    'Tijdelijke laag die er volgens Flie nog ligt. Haal ze weg tegen {date}: het einde van de werf of drie jaar na het leggen, wat het eerst komt.',
+  'recycled.note.lyingPassed':
+    'Tijdelijke laag die er volgens Flie nog ligt, en {date} is voorbij. Noteer wanneer ze weggehaald is, of pas de geplande dag aan.',
+  'recycled.note.noText':
+    'Flie las de Waalse regels hierover nog niet, zoals het besluit van 14 juni 2001 over het gebruik van bepaalde afvalstoffen, en noemt hier dus geen regel. Vraag het uw leverancier of het gewest.',
+  'recycled.note.noRegion':
+    'Noteer eerst het gewest van deze werf: de regels verschillen per gewest.',
+  'recycled.law':
+    'Gebaseerd op VLAREMA, art. 5.3.3.5 (Vlaanderen) en Brudalex, art. 4.8.1, § 5 (Brussel, waar het tijdelijke gebruik ook beschreven moet zijn in de vergunningsaanvraag). Nagekeken door een AI-review, niet door een jurist. Zand en grind uit een groeve vallen buiten deze regels. In Vlaanderen moet het materiaal ook een bouwtechnische functie hebben, duidelijk te onderscheiden blijven van de bodem en alleen dienen voor de toepassingen van VLAREBO, artikel 171, tenzij het bewijsstuk anders bepaalt.',
+  'damages.doc.to': 'Aan: {name}',
+  'damages.doc.subject':
+    'Voorbehoud bij de goederen die u op {date} leverde op {site}, verzonden door {supplier}',
+  'damages.doc.note': 'Leverbon: {number}',
+  'damages.doc.order': 'Onze bestelling: {reference}',
+  'damages.doc.items': 'Geleverd:',
+  'damages.doc.visible':
+    'Bij de levering waren de goederen zichtbaar beschadigd of onvolledig. Vastgesteld op {date}: {text}',
+  'damages.doc.hidden':
+    'Op {date} stelden wij schade of een tekort vast dat bij de levering niet zichtbaar was en er al vóór de levering was: {text}',
+  'damages.doc.delay': 'De goederen kwamen later aan dan afgesproken: {text}',
+  'damages.doc.reserve':
+    'Met deze brief maken wij voor deze punten schriftelijk voorbehoud (CMR-verdrag, artikel 30, en Wetboek van economisch recht, artikel X.47). Wij stellen u aansprakelijk voor de schade en behouden al onze rechten.',
+  'damages.doc.inspect':
+    'U kunt de goederen komen bekijken. Bevestig deze brief en laat ons weten hoe u de schade regelt.',
+  'damages.doc.photo': 'Bijlage: foto van de schade.',
+  'damages.doc.sign': 'Naam en handtekening',
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
   'expenseReceipts.cardHint':
@@ -8240,6 +8731,56 @@ export const pagesNl: PageMessages = {
     'Koninklijk besluit van 14 november 2011, art. 1bis. Als je zeker weet dat het werk stilvalt, mag het ook op de werkdag ervoor. De volgende werkdag slaat zondagen, feestdagen en de rustdagen in je kalender over, zoals RVA-infoblad E21 telt voor economische redenen; op de eerste dag zelf ben je in elk geval op tijd. Er is geen mededeling nodig voor een arbeider die die maand al gemeld is wegens technische stoornis of economische redenen (wet van 3 juli 1978, art. 50). De eigen werkgever van de arbeider doet de mededeling. Ander personeel en dagen met geregistreerde tijd staan er niet bij. Niet gevalideerd door een specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
+  'uninvoiced.title': 'Nog niet gefactureerd werk',
+  'uninvoiced.hint':
+    'Afgewerkt werk van alle projecten dat op geen uitgereikte factuur staat. Een ontwerp telt niet als factuur.',
+  'uninvoiced.rule':
+    'Een factuur vertrekt ten laatste op de 15e van de maand na de maand van het werk of de levering (koninklijk besluit nr. 1 over de btw, artikel 4). Flie telt vanaf de dag die het kent, de werkdatum. Wanneer de btw op dat werk verschuldigd is, beoordeelt u of uw boekhouder. Een koninklijk besluit van 18 december 2026 wijzigt dit besluit; Flie houdt daar nog geen rekening mee. Een andere dag kan gelden als de btw op een ander moment verschuldigd wordt, of als u per afrekening factureert: dan de 15e na die periode. Uren tellen vanaf de maandag van hun week, dus de getoonde dag kan een maand te vroeg zijn.',
+  'uninvoiced.from': 'Flie kijkt terug tot {day}.',
+  'uninvoiced.none': 'Flie vond geen afgewerkt werk zonder factuur.',
+  'uninvoiced.archived': 'Afgesloten project',
+  'uninvoiced.make': 'Factuur maken',
+  'uninvoiced.makeNamed': 'Factuur maken voor {project}',
+  'uninvoiced.kind.hours': 'Goedgekeurde uren: {hours} u',
+  'uninvoiced.kind.work-orders': 'Aanvaarde werkbonnen: {count}',
+  'uninvoiced.kind.material': 'Geboekt materiaal: {count} regels',
+  'uninvoiced.kind.maintenance': 'Afgelopen periodes van onderhoudscontracten: {count}',
+  'uninvoiced.kind.extras': 'Meerwerk dat de klant goedkeurde: {count} regels',
+  'uninvoiced.kind.contract': 'Rest van de contractwaarde',
+  'uninvoiced.contractNote': 'Flie weet niet hoeveel daarvan afgewerkt is.',
+  'uninvoiced.extrasNote':
+    'Geteld vanaf de dag van goedkeuring. Flie weet niet wanneer het werk uitgevoerd is.',
+  'uninvoiced.amount': '{amount} zonder btw',
+  'uninvoiced.day': 'Werkdatum {day}',
+  'uninvoiced.days': 'Werkdata {from} tot {to}',
+  'uninvoiced.week': 'Week van {day}',
+  'uninvoiced.weeks': 'Weken van {from} tot {to}',
+  'uninvoiced.by': 'Factureer ten laatste op {day}',
+  'uninvoiced.late': 'Geteld vanaf de werkdatum was {day} de uiterste dag om te factureren',
+  'uninvoiced.onDraft': 'Op een ontwerpfactuur: {count}',
+  'uninvoiced.shared':
+    'Sommige weken hebben ook tijd op een ander project. Flie kan de goedgekeurde uren niet verdelen en toont ze dus bij elk van die projecten.',
+  'uninvoiced.dismiss': 'Wordt niet gefactureerd',
+  'uninvoiced.dismissNamed': 'Wordt niet gefactureerd: {line}, {project}',
+  'uninvoiced.reason': 'Reden',
+  'uninvoiced.reasonHint': 'Bijvoorbeeld: in de prijs inbegrepen, of onze eigen fout.',
+  'uninvoiced.through': 'Voor werk tot en met',
+  'uninvoiced.throughHint':
+    'Laat leeg als dit ook voor later werk van deze soort op dit project geldt.',
+  'uninvoiced.save': 'Reden opslaan',
+  'uninvoiced.dismissed': 'Wordt niet gefactureerd: {reason}',
+  'uninvoiced.restore': 'Toch factureren',
+  'uninvoiced.restoreNamed': 'Toch factureren: {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Aanvaarde werkbonnen op een werf zonder project: {count}. Flie kan die pas factureren als de werf een project heeft.',
+  'uninvoiced.orders': 'Geleverd, geen factuur van de leverancier',
+  'uninvoiced.ordersHint':
+    'Bestellingen met een levering waaraan in Flie geen leveranciersfactuur gekoppeld is. Uw leverancier heeft dezelfde uiterste dag om te factureren. Bent u zelf de btw verschuldigd (verlegging, zoals bij werk aan gebouwen) en is de factuur er die dag nog niet, dan moet u uiterlijk op diezelfde dag zelf een stuk opmaken (koninklijk besluit nr. 1, artikel 9). Vraag het uw boekhouder.',
+  'uninvoiced.delivered': 'Laatste levering {day}',
+  'officeReminder.uninvoiced':
+    '{count} projecten hebben afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
+  'officeReminder.uninvoiced.one':
+    '1 project heeft afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en offertelijnen, en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',
   'invoices.list': 'Facturen en creditnota’s',
@@ -10178,6 +10719,257 @@ export const pagesNl: PageMessages = {
   'mealDays.amounts': 'Hoeveel een cheque waard is, en andere toeslagen',
   'mealDays.source':
     'Cao 199088 van PC 124 van 19 maart 2026, art. 1 en 11 tot 13; koninklijk besluit van 28 november 1969, art. 19bis, § 2, 2°. Gelezen door een AI; geen jurist keek het na.',
+  'hoursStatement.title': 'Urenoverzicht bij het loon',
+  'hoursStatement.intro':
+    'Eén blad per arbeider voor een loonperiode: de uren per dag, en hoeveel die aan het begin en aan het einde boven of onder normaal liggen. Geef het mee met de loonbrief.',
+  'hoursStatement.ownTitle': 'Mijn urenoverzicht',
+  'hoursStatement.ownIntro':
+    'Uw uren per dag in een loonperiode, en hoeveel die boven of onder normaal liggen. Alleen u en het kantoor lezen dit.',
+  'hoursStatement.ownOpen': 'Bekijk of druk uw uren van een loonperiode af',
+  'hoursStatement.isOff': 'Uw bedrijf maakt geen urenoverzichten in Flie.',
+  'hoursStatement.ownOff': 'Uw bedrijf toont hier geen urenoverzichten. Vraag het aan het kantoor.',
+  'hoursStatement.choices': 'Open de bedrijfskeuzes',
+  'hoursStatement.choose': 'Loonperiode',
+  'hoursStatement.from': 'Eerste dag',
+  'hoursStatement.to': 'Laatste dag',
+  'hoursStatement.everybody': 'Alle eigen arbeiders',
+  'hoursStatement.show': 'Maak het overzicht',
+  'hoursStatement.nobody': 'Niemand werkte in deze periode voor het bedrijf zelf.',
+  'hoursStatement.refused.date': 'Kies een eerste dag en een laatste dag die erna komt.',
+  'hoursStatement.refused.tooLong': 'Kies hoogstens 35 dagen: één loonperiode.',
+  'hoursStatement.refused.otherYear':
+    'In deze periode begint een nieuw jaar voor inhaalrust, en dan begint de telling opnieuw. Maak één overzicht tot die dag en één vanaf die dag.',
+  'hoursStatement.paper': 'Urenoverzicht',
+  'hoursStatement.period': 'Loonperiode {from} tot {to}',
+  'hoursStatement.noBalance': 'Nog geen saldo.',
+  'hoursStatement.why.noEmployment':
+    'Deze persoon werkte in deze periode niet voor het bedrijf zelf.',
+  'hoursStatement.why.partTime':
+    'Deze persoon staat als deeltijds vastgelegd, en Flie kent de normale uren per dag niet.',
+  'hoursStatement.why.notOver': 'De loonperiode is niet voorbij.',
+  'hoursStatement.why.waiting': 'Er wachten nog uren op goedkeuring.',
+  'hoursStatement.why.noTime':
+    'Flie heeft geen uren van deze persoon sinds het begin van de telling.',
+  'hoursStatement.weeks': 'Weken van {weeks}.',
+  'hoursStatement.before': 'Aan het begin van de periode: {hours}',
+  'hoursStatement.after': 'Aan het einde van de periode: {hours}',
+  'hoursStatement.highest': 'Hoogste stand aan het einde van een week: {hours}, op {date}',
+  'hoursStatement.neverAbove':
+    'Aan het einde van geen enkele week in deze periode lagen de uren boven normaal.',
+  'hoursStatement.day': 'Dag',
+  'hoursStatement.worked': 'Gewerkt',
+  'hoursStatement.normal': 'Normaal',
+  'hoursStatement.remark': 'Opmerking',
+  'hoursStatement.total': 'Totaal',
+  'hoursStatement.credit': '{hours} telt als gewerkt',
+  'hoursStatement.check': 'Geen uren en geen reden: nakijken',
+  'hoursStatement.checkBefore':
+    'Voor deze periode hebben {count} werkdagen geen uren en geen reden. Ze tellen als niet gewerkt. Kijk ze eerst na: {days}.',
+  'hoursStatement.countedFrom':
+    'Geteld vanaf {date}, de eerste dag in deze telling. Uren van voor die dag zitten er niet in.',
+  'hoursStatement.restDue':
+    'Uren inhaalrust nog toe te kennen op het einde van deze periode (het kantoor vult dit in):',
+  'hoursStatement.restBefore':
+    'Uren inhaalrust nog toe te kennen op het einde van de vorige periode (het kantoor vult dit in):',
+  'hoursStatement.restNote':
+    '{hours} inhaalrust in deze telling geldt als niet gewerkt. Volgens de wet telt inhaalrust voor werk op een feestdag en voor sommige overuren wel als gewerkt. Het saldo ligt dan hoger: vraag het aan het loonkantoor.',
+  'hoursStatement.overtimeNote':
+    'Vrijwillige overuren en uren waarvoor de arbeider geen inhaalrust koos, zitten ook in dit saldo. Volgens de wet tellen ze niet mee voor het gemiddelde.',
+  'hoursStatement.restHours': 'Inhaalrust: {hours}',
+  'hoursStatement.restGiven':
+    'Uren inhaalrust gegeven in deze periode, vastgelegd in Flie: {hours}',
+  'hoursStatement.keep':
+    'Het bedrijf bewaart een kopie van dit blad vijf jaar lang bij de sociale documenten.',
+  'hoursStatement.off.publicHoliday': 'Feestdag',
+  'hoursStatement.off.restDay': 'Rustdag van de sector',
+  'hoursStatement.off.buildingHoliday': 'Bouwverlof',
+  'hoursStatement.off.rest': 'Inhaalrust',
+  'hoursStatement.off.economic': 'Economische werkloosheid',
+  'hoursStatement.off.leave': 'Verlof of afwezigheid',
+  'hoursStatement.off.other': 'Vrije dag',
+  'hoursStatement.off.weather': 'Geen werk door het weer',
+  'hoursStatement.off.weatherStopped': 'Werk gestopt door het weer',
+  'hoursStatement.howTitle': 'Hoe Flie telt',
+  'hoursStatement.how':
+    'Flie neemt alleen goedgekeurde uren, sinds het begin van het jaar voor inhaalrust. De normale uren komen uit uw werkuren in Flie, of zijn 40 per week, gelijk verdeeld over de werkdagen. Een feestdag, economische werkloosheid of een dag zonder werk door het weer telt voor de normale uren. Elke andere vrije dag in Flie telt ook, ook onbetaald verlof: kijk na of dat klopt. Uren verloren op een dag die gestopt werd, tellen niet. Inhaalrust telt hier als niet gewerkt. Volgens de wet telt inhaalrust voor werk op een feestdag wel als gewerkt, en die voor sommige overuren ook. Vrijwillige overuren zitten in het saldo, hoewel ze volgens de wet niet meetellen voor het gemiddelde.',
+  'hoursStatement.who':
+    'De wet vraagt dit overzicht bij overuren met inhaalrust, bij langere en kortere weken, en bij dagen van 10 uur voor arbeiders die niet elke dag naar huis kunnen. Ook voor deeltijdse arbeiders met een variabel rooster, maar daarvoor maakt Flie het niet. Bij overuren moeten de uren en de inhaalrust ook elke dag genoteerd worden, waar de arbeider ze kan inzien, tenzij u een register hebt met het juiste begin- en einduur dat de arbeiders kunnen inzien. Past u de flexibele arbeidsweek van de sector toe, dan vraagt de cao van 22 december 2005 (art. 51 en 52) een maandelijkse prestatiestaat met meer gegevens, zoals de data van de rustdagen en waarom ze gegeven zijn. Dit blad is die staat niet. Vraag eerst aan uw loonkantoor of het dit al maakt.',
+  'hoursStatement.source':
+    'Loonbeschermingswet van 12 april 1965, art. 9quater; koninklijk besluit van 18 januari 1984, art. 1 tot 4; arbeidswet van 16 maart 1971, art. 26bis; feestdagenwet van 4 januari 1974, art. 11. Gelezen door een AI; geen jurist keek het na.',
+  'wageDeduction.title': 'Iets van een loon afhouden',
+  'wageDeduction.intro':
+    'Kijk of een bedrag van het loon van een arbeider af mag, hoeveel per keer, en druk het blad ervoor af.',
+  'wageDeduction.what': 'Waarover gaat het?',
+  'wageDeduction.reason': 'Reden',
+  'wageDeduction.reason.advance': 'Voorschot dat al in geld betaald is',
+  'wageDeduction.reason.damage': 'Schade',
+  'wageDeduction.reason.lost': 'Verloren gereedschap of ander materiaal',
+  'wageDeduction.reason.fine': 'Boete volgens het arbeidsreglement',
+  'wageDeduction.reason.traffic': 'Verkeersboete',
+  'wageDeduction.chooseWorker': 'Kies een arbeider',
+  'wageDeduction.sum': 'Bedrag in euro',
+  'wageDeduction.net': 'Nettoloon van de betaling in euro',
+  'wageDeduction.netHint':
+    'Het loon in geld van één betaling, na belasting, sociale zekerheid en de eigen bijdrage voor een groeps- of hospitalisatieverzekering. Het loonkantoor kent het.',
+  'wageDeduction.happenedOn': 'Dag waarop het gebeurde',
+  'wageDeduction.cause': 'Hoe is het gebeurd?',
+  'wageDeduction.causeHint':
+    'U oordeelt hierover, zo nodig met het loonkantoor of een jurist. Flie toont alleen wat eruit volgt.',
+  'wageDeduction.cause.unknown': 'Nog niet beoordeeld',
+  'wageDeduction.cause.fraud': 'Met opzet (bedrog)',
+  'wageDeduction.cause.serious': 'Zware fout',
+  'wageDeduction.cause.habitual': 'Lichte fout die telkens terugkomt',
+  'wageDeduction.cause.single': 'Lichte fout, één keer',
+  'wageDeduction.cause.wear': 'Normale slijtage of schade door gewoon gebruik',
+  'wageDeduction.cause.accident': 'Toevallig verloren of stuk',
+  'wageDeduction.agreedOn': 'Dag van het akkoord',
+  'wageDeduction.agreedHint':
+    'Laat dit leeg als er nog geen is. Het blad laat dan plaats voor de dag.',
+  'wageDeduction.leftFreely': 'De arbeider vertrok uit eigen beweging voor dit geregeld was',
+  'wageDeduction.lastDay': 'Laatste vastgelegde dag bij het bedrijf: {date}.',
+  'wageDeduction.dayWage': 'Loon van één dag in euro',
+  'wageDeduction.foundOn': 'Dag waarop het bedrijf de overtreding vaststelde',
+  'wageDeduction.about': 'Omschrijving voor het blad',
+  'wageDeduction.notKept': 'Flie bewaart of verstuurt niet wat u hier typt.',
+  'wageDeduction.answer': 'Wat de wet zegt',
+  'wageDeduction.listed.advance':
+    'Een voorschot in geld staat op de lijst van wat van een loon af mag.',
+  'wageDeduction.listed.damage':
+    'Een schadevergoeding staat op de lijst van wat van een loon af mag, maar alleen bij bedrog, een zware fout of een lichte fout die telkens terugkomt. Het moet gebeurd zijn bij het uitvoeren van het werk. De arbeider moet na de feiten akkoord gaan, of een rechter moet het bedrag bepalen.',
+  'wageDeduction.listed.fine':
+    'Een boete staat op de lijst van wat van een loon af mag, maar alleen een boete die uw arbeidsreglement noemt.',
+  'wageDeduction.listed.traffic': 'De lijst van wat van een loon af mag, noemt geen verkeersboete.',
+  'wageDeduction.unreadable': 'Typ een bedrag zoals 450 of 450,50.',
+  'wageDeduction.refused.notListed':
+    'Of ze als schade af mag, is een open vraag. Houd ze nog niet af: stuur de vraag naar het loonkantoor.',
+  'wageDeduction.refused.causeUnknown':
+    'Beoordeel eerst hoe het gebeurde. Zonder dat toont Flie geen plan en geen blad.',
+  'wageDeduction.refused.singleFault':
+    'Voor een lichte fout die één keer gebeurt, is de arbeider niet aansprakelijk (art. 18). Er gaat niets van het loon af.',
+  'wageDeduction.refused.wear':
+    'De arbeider is niet aansprakelijk voor normale slijtage (art. 19). Er gaat niets van het loon af.',
+  'wageDeduction.refused.accident':
+    'De arbeider is niet aansprakelijk voor toevallig verlies of toevallige schade, zonder fout (art. 18 en 19). Er gaat niets van het loon af.',
+  'wageDeduction.refused.agreedTooEarly':
+    'Het akkoord dateert van voor de schade. Het moet na de feiten komen.',
+  'wageDeduction.refused.aboveDayLimit': 'Deze boete ligt boven die grens.',
+  'wageDeduction.refused.netTooLow': 'Met dit nettoloon kan er niets af.',
+  'wageDeduction.cause.accepted': 'Slecht werk dat al aanvaard is',
+  'wageDeduction.refused.accepted':
+    'Is het werk in ontvangst genomen, dan is de arbeider niet meer aansprakelijk voor gebrekkig werk (art. 19). Er gaat niets van het loon af.',
+  'wageDeduction.toldOn': 'Dag waarop de arbeider de boete vernam',
+  'wageDeduction.refused.toldTooLate':
+    'De arbeider vernam het te laat. De boete is nietig en er mag niets af (wet op de arbeidsreglementen, art. 17).',
+  'wageDeduction.toldLate':
+    'De arbeider vernam het na die dag. Telt zaterdag als werkdag, dan is de boete nietig: vraag het loonkantoor voor u verdergaat.',
+  'wageDeduction.dayLimit':
+    'Alle boetes van één dag samen: hoogstens {amount}, één vijfde van het dagloon.',
+  'wageDeduction.tellBy':
+    'Zeg het de arbeider uiterlijk op {date}, de eerste werkdag erna. Zaterdag telt hier als werkdag, voor de zekerheid. Zegt u het te laat, dan is de boete nietig en mag er niets af.',
+  'wageDeduction.fineRules':
+    'Schrijf de boete in het register van de straffen voor de volgende loonbetaling. Gebruik het geld ten voordele van de werknemers, zoals het arbeidsreglement zegt. Is er een ondernemingsraad, overleg daar dan eerst over.',
+  'wageDeduction.noLimit':
+    'Eén vijfde staat hier niet als grens: de wet heft die op voor schade als de arbeider uit eigen beweging vertrok voor de regeling. Vraag het loonkantoor wat er van de laatste betaling af gaat.',
+  'wageDeduction.limit': 'Hoogstens {amount} per betaling, één vijfde van het nettoloon.',
+  'wageDeduction.onePayment': 'Het bedrag past in één betaling.',
+  'wageDeduction.manyPayments': 'Het bedrag vraagt {count} betalingen, de laatste van {last}.',
+  'wageDeduction.together':
+    'Alles wat van dezelfde betaling af gaat, zoals een ander voorschot, moet samen in dat vijfde passen. Is het volgende nettoloon lager, dan mag er minder af.',
+  'wageDeduction.fraud':
+    'De wet heft deze grens op als de arbeider bedrog pleegde. Het plan houdt één vijfde aan; vraag het loonkantoor voor u erboven gaat.',
+  'wageDeduction.paper.agreement': 'Akkoord over schade',
+  'wageDeduction.paper.note': 'Nota voor het loonkantoor',
+  'wageDeduction.paper.question': 'Vraag aan het loonkantoor',
+  'wageDeduction.paper.questionText':
+    'Wij kregen een verkeersboete voor deze arbeider. De lijst van wat van een loon af mag (loonbeschermingswet van 12 april 1965, art. 23) noemt ze niet. Mag ze van het loon af, op welke grond, en wat moet de arbeider tekenen?',
+  'wageDeduction.paper.facts': 'Wat er gebeurde op {date}:',
+  'wageDeduction.paper.agreed':
+    'De arbeider en het bedrijf spreken na de feiten af dat hiervoor {amount} van het loon af gaat.',
+  'wageDeduction.paper.please': 'Gelieve dit na te kijken en {amount} van het loon af te houden.',
+  'wageDeduction.paper.payment': 'Betaling',
+  'wageDeduction.paper.amount': 'Hoogstens',
+  'wageDeduction.paper.long':
+    'In {count} betalingen van hoogstens {amount}, de laatste van {last}.',
+  'wageDeduction.paper.fifth':
+    'Van geen enkele betaling gaat meer dan één vijfde van het nettoloon af. Is een nettoloon lager, dan gaat er minder af en duurt het langer.',
+  'wageDeduction.paper.signedOn': 'Afgesproken en getekend op {date}, in twee exemplaren.',
+  'wageDeduction.paper.worker': 'Handtekening van de arbeider:',
+  'wageDeduction.paper.company': 'Handtekening voor het bedrijf:',
+  'wageDeduction.ask': 'Vraag dit aan het loonkantoor',
+  'wageDeduction.askText':
+    'Of geld dat in de loop van de maand betaald is, een voorschot is of een deel van het loon zelf. Hoe één vijfde telt als er meerdere bedragen af gaan, of als een schuldeiser al beslag legt op een deel van het loon. Opleidingskosten staan niet op deze pagina. Flie zegt niet dat een arbeider een bedrag schuldig is.',
+  'wageDeduction.source':
+    'Loonbeschermingswet van 12 april 1965, art. 23; arbeidsovereenkomstenwet van 3 juli 1978, art. 18 en 19; wet op de arbeidsreglementen van 8 april 1965, art. 16 tot 19. Gelezen door een AI; geen jurist keek het na.',
+  'noWork.title': 'De ploeg kan niet werken',
+  'noWork.intro':
+    'Bij een technische stoornis of een staking elders: wie wordt betaald voor de dag, en wat u tegen wanneer meldt.',
+  'noWork.what': 'Wat is er gebeurd?',
+  'noWork.cause': 'Waarom kan de ploeg niet werken?',
+  'noWork.cause.breakdown': 'Technische stoornis in de onderneming, zoals de eigen kraan',
+  'noWork.cause.strike': 'Staking elders',
+  'noWork.cause.weather': 'Het weer',
+  'noWork.weather': 'Voor slecht weer heeft Flie een eigen pagina:',
+  'noWork.day': 'Eerste dag',
+  'noWork.site': 'Werf',
+  'noWork.chooseSite': 'Kies een werf',
+  'noWork.aboutBreakdown': 'Wat viel uit, en hoe laat?',
+  'noWork.aboutStrike': 'Welke staking, en hoe houdt die het werk tegen?',
+  'noWork.notKept':
+    'Flie bewaart of verstuurt niet wat u hier typt. Schrijf niet wie staakt of wie bij een vakbond is.',
+  'noWork.sheetBreakdown': 'Technische stoornis: loon en meldingen',
+  'noWork.sheetStrike': 'Staking elders: loon en melding',
+  'noWork.pay': 'Loon',
+  'noWork.report': 'Meldingen',
+  'noWork.crew': 'Gepland op deze werf op de eerste dag',
+  'noWork.breakdown.first':
+    '{date} is dag 1. Een arbeider die begonnen was of klaarstond om te beginnen, wordt voor die hele dag betaald.',
+  'noWork.breakdown.seven': 'Het normale loon loopt zeven dagen door, tot en met {date}.',
+  'noWork.breakdown.other':
+    'U mag in die dagen ander werk geven dat past bij wat de arbeider kan en bij het vak. Wie dat weigert, verliest het loon voor die tijd. Weigeren is op zichzelf geen dringende reden voor ontslag.',
+  'noWork.breakdown.notice':
+    'Uiterlijk op {date}: kan het langer dan zeven dagen duren, meld het dan elektronisch aan de RVA. Geef de datum en de aard van de technische stoornis, de begindatum van de schorsing (ten vroegste {from}) en de voorziene einddatum. {date} is de eerste werkdag erna. Zaterdag telt hier mee, voor de zekerheid.',
+  'noWork.breakdown.council':
+    'Uiterlijk op {date}: meld de ondernemingsraad of, als die er niet is, de vakbondsafvaardiging de aard van de technische stoornis. Is er geen van beide, dan valt deze stap weg.',
+  'noWork.breakdown.list':
+    'Uiterlijk op {date}: stuur de RVA elektronisch de namen, voornamen en INSZ-nummers van de arbeiders die u werkloos stelt, met het begin en de werkplaats.',
+  'noWork.breakdown.suspension':
+    'Vanaf {date}: de eerste dag waarop de overeenkomst geschorst kan worden. Volle dagen inhaalrust die nog open staan, komen eerst. Meld de RVA elke maand opnieuw de eerste dag zonder werk.',
+  'noWork.breakdown.late':
+    'Is een melding te laat of ontbreekt ze, dan betaalt het bedrijf nog zes dagen normaal loon, vanaf de eerste dag van werkloosheid. Zonder enige melding, of als de RVA de technische stoornis niet erkent, betaalt het bedrijf het loon voor de hele schorsing.',
+  'noWork.breakdown.ask':
+    'De stoornis moet binnen de onderneming gebeuren. Een stroomonderbreking op het net telt niet: dat kan overmacht zijn, met andere regels. Voor een gehuurde kraan of een werf bij een klant: vraag het eerst aan de RVA. Ontbrekend materiaal is op deze pagina geen technische stoornis.',
+  'noWork.strike.onTheWay':
+    'Gewoon naar het werk vertrokken en geschikt om te werken, maar te laat of niet aangekomen door een onverwachte staking onderweg: het gewaarborgd dagloon is verschuldigd. Was de staking aangekondigd, dan is het loon misschien niet verschuldigd, omdat de arbeider een andere weg kon zoeken: vraag het loonkantoor.',
+  'noWork.strike.atWork':
+    'Op het werk, maar door een staking niet kunnen beginnen of verder werken: de wet maakt hier een uitzondering, dus het loon voor de niet gewerkte uren is niet gewaarborgd. Vraag het loonkantoor voor u beslist.',
+  'noWork.strike.report':
+    'Vraagt het bedrijf tijdelijke werkloosheid, meld het dan meteen elektronisch aan de RVA, en elke maand opnieuw. Er is geen vaste termijn. Haar infoblad vraagt:',
+  'noWork.strike.report.company': 'de naam, het adres en het ondernemingsnummer van het bedrijf',
+  'noWork.strike.report.workers':
+    'de arbeiders die niet kunnen werken: naam, voornaam en INSZ-nummer',
+  'noWork.strike.report.day': 'de eerste dag zonder werk',
+  'noWork.strike.report.place': 'het volledige adres van de werkplaats',
+  'noWork.strike.report.strike': 'welke staking het is en waarom die dit werk tegenhoudt',
+  'noWork.strike.report.unit':
+    'of deze arbeiders tot de stakende arbeidseenheid behoren (de groep, nooit wie meedeed)',
+  'noWork.strike.notFor':
+    'Niet voor dagen met gewaarborgd dagloon, een deel van een dag, feestdagen in de eerste 30 dagen of dagen waarop niemand zou werken.',
+  'noWork.strike.ask':
+    'Of de RVA tijdelijke werkloosheid voor deze staking aanvaardt. Ze vergoedt alleen arbeiders buiten de stakende arbeidseenheid die geen belang hebben bij de eisen van de stakers. De RVA beslist, niet Flie.',
+  'noWork.nobody': 'Er was die dag geen eigen arbeider op deze werf gepland.',
+  'noWork.numbers': 'Voeg de INSZ-nummers zelf toe; ze staan niet op dit blad.',
+  'noWork.others': 'Geen eigen arbeiders: verwittig hun werkgever, die meldt en betaalt.',
+  'noWork.employerUnknown': 'werkgever niet vastgelegd',
+  'noWork.rest': 'Geef eerst de inhaalrust die nog open staat: {count}, voor werk op {days}.',
+  'noWork.restFirst':
+    'Flie zocht volle dagen inhaalrust voor zondagen en feestdagen waarop in de laatste zes weken gewerkt is. Rust voor overuren zit er niet in: kijk ook die na.',
+  'noWork.restUnread':
+    'Flie kon de inhaalrust niet lezen. Kijk zelf na wie nog een volle dag te goed heeft.',
+  'noWork.planFailed': 'De planning kon niet gelezen worden. Schrijf de namen zelf.',
+  'noWork.source':
+    'Arbeidsovereenkomstenwet van 3 juli 1978, art. 27, 49 en 51bis; infobladen E25 (staking) en E27 (technische stoornis) van de RVA. Gelezen door een AI; geen jurist keek het na.',
+  'wageDeduction.openLost': 'Verloren: mag het van het loon af?',
+  'wageDeduction.openDamage': 'Mag het van het loon van een arbeider af?',
   'teamWork.title': 'Ploegwerk op de werf',
   'teamWork.intro':
     'Geef aan wie op een werf samenwerkte en aan welke taak. Flie maakt dan de maandlijst voor uw loonadministratie.',
@@ -10314,8 +11106,18 @@ export const pagesNl: PageMessages = {
   'officeReminder.overpaid.one': 'Op 1 klantfactuur is te veel betaald',
   'officeReminder.supplier': '{count} leveranciersfacturen zijn deze week of eerder te betalen',
   'officeReminder.supplier.one': '1 leveranciersfactuur is deze week of eerder te betalen',
+  'officeReminder.unanswered': '{count} leveranciersfacturen zijn niet goedgekeurd en niet betwist',
+  'officeReminder.unanswered.one': '1 leveranciersfactuur is niet goedgekeurd en niet betwist',
   'officeReminder.inbox':
     'Al een week keek niemand naar de facturen die bij de Peppol-provider wachten',
+  'officeReminder.damages.one':
+    'Er kwamen beschadigde goederen aan: kijk tegen wanneer u de vervoerder moet schrijven',
+  'officeReminder.damages':
+    'Beschadigde goederen bij {count} leveringen: kijk tegen wanneer u de vervoerders moet schrijven',
+  'officeReminder.layers.one':
+    'Een tijdelijke laag gerecycleerd materiaal: kijk tegen wanneer ze weg moet',
+  'officeReminder.layers':
+    '{count} tijdelijke lagen gerecycleerd materiaal: kijk tegen wanneer ze weg moeten',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',
@@ -10480,6 +11282,7 @@ export const pagesNl: PageMessages = {
   'toPay.group.later': 'Later',
   'toPay.group.no-day': 'Zonder vervaldag',
   'toPay.group.held': 'Alleen geld dat je inhoudt',
+  'toPay.group.disputed': 'Alleen geld dat u betwist',
   'toPay.group.credit': 'Creditnota’s om te verrekenen',
   'toPay.group.settled': 'Betaald',
   'toPay.noDayHint':
@@ -10490,6 +11293,7 @@ export const pagesNl: PageMessages = {
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
   'toPay.heldBack': 'Je houdt hiervan {amount} in tot de vrijgave.',
+  'toPay.disputed': 'U betwistte hiervan {amount}; dat zit niet in het totaal.',
   'toPay.openCredit':
     'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor je de rest betaalt. Betaalde de leverancier ze terug? Noteer ook dat daar.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',
@@ -11068,6 +11872,120 @@ export const pagesNl: PageMessages = {
   'afterSales.doc.signCompany': 'Handtekening van het bedrijf',
   'afterSales.doc.passOn':
     'De klant heeft ons dit gebrek gemeld. Het gaat over jouw werk of product. Bekijk het en laat ons tegen {date} weten wat je zult doen. We behouden al onze rechten voor.',
+  'suppliedProduct.link': 'Over een product dat wij leverden',
+  'suppliedProduct.back': 'Terug naar de klacht',
+  'suppliedProduct.title': 'Een product dat wij leverden',
+  'suppliedProduct.hint':
+    'Voor een ketel, raam of kraan die je verkocht en die stukgaat. Jij beslist of het een gebrek of slijtage is, en wat je aanbiedt. Flie verstuurt niets.',
+  'suppliedProduct.off':
+    'Je bedrijf houdt nu geen klachten bij. Je kunt wel verwijderen wat er staat.',
+  'suppliedProduct.follows': 'Wat eruit volgt',
+  'suppliedProduct.check': 'Kijk na:',
+  'suppliedProduct.empty': 'Nog niets genoteerd. Vul de gegevens hieronder in.',
+  'suppliedProduct.law':
+    'Alleen als dit telt als een verkoop aan een consument. Oud Burgerlijk Wetboek, art. 1649quater tot 1649sexies, gewijzigd door de wet van 22 juli 2026. Gelezen door AI; geen jurist keek het na.',
+  'suppliedProduct.facts': 'De gegevens',
+  'suppliedProduct.fromOrder': 'Overnemen van een bestelling voor deze werf',
+  'suppliedProduct.fromDevice': 'Overnemen van een toestel op deze werf',
+  'suppliedProduct.pick': 'Kies',
+  'suppliedProduct.deliveredHint':
+    'De levering is de dag waarop de klant het kreeg, niet de dag van de bestelling of de factuur.',
+  'suppliedProduct.costs': 'Je eigen kosten, voor de leverancier',
+  'suppliedProduct.wrong': 'Kijk dit veld na: {field}',
+  'suppliedProduct.papers': 'Papieren',
+  'suppliedProduct.choiceNot':
+    'Dit papier is voor een verkoop aan een consument. Je noteerde een zakelijke klant of aanneming.',
+  'suppliedProduct.removeTitle': 'Verwijderen wat genoteerd is',
+  'suppliedProduct.confirmRemove':
+    'Verwijderen wat over dit product genoteerd is? De klacht blijft staan.',
+  'suppliedProduct.buyer.private': 'Een particuliere klant',
+  'suppliedProduct.buyer.business': 'Een bedrijf',
+  'suppliedProduct.job.sale': 'Een verkoop, met of zonder plaatsing',
+  'suppliedProduct.job.contracting': 'Aanneming van werk',
+  'suppliedProduct.remedy.repair': 'Herstelling',
+  'suppliedProduct.remedy.replacement': 'Vervanging',
+  'suppliedProduct.paper.choice': 'Herstelling of vervanging: uw keuze',
+  'suppliedProduct.paper.letter': 'Brief aan de leverancier',
+  'suppliedProduct.field.buyer': 'Wie kocht het?',
+  'suppliedProduct.field.job': 'Wat was de opdracht?',
+  'suppliedProduct.field.product': 'Product',
+  'suppliedProduct.field.serial': 'Serienummer',
+  'suppliedProduct.field.supplier': 'Leverancier',
+  'suppliedProduct.field.orderReference': 'Bestelnummer',
+  'suppliedProduct.field.deliveryNote': 'Leveringsbon',
+  'suppliedProduct.field.deliveredOn': 'Geleverd aan de klant op',
+  'suppliedProduct.field.foundOn': 'Gebrek vastgesteld op',
+  'suppliedProduct.field.toldOn': 'Klant ingelicht over de keuze op',
+  'suppliedProduct.field.remedy': 'De klant koos',
+  'suppliedProduct.field.remedyOn': 'Gekozen op',
+  'suppliedProduct.field.earlierRepairOn':
+    'Een eerdere herstelling van dit product werd gekozen op',
+  'suppliedProduct.field.ownHours': 'Je eigen uren',
+  'suppliedProduct.field.ownWorkCents': 'Prijs van die uren (€, zonder btw)',
+  'suppliedProduct.field.materialsCents': 'Materiaal (€, zonder btw)',
+  'suppliedProduct.note.business':
+    'De klant is een bedrijf: deze regels voor consumenten geven geen datums. Kijk naar je contract.',
+  'suppliedProduct.note.contracting':
+    'Je noteerde aanneming van werk: de regels voor een verkoop geven hier geen datums. Kijk naar je contract en de oplevering.',
+  'suppliedProduct.note.askBuyer':
+    'Vul in wie het kocht. De datums gelden alleen voor een particuliere klant.',
+  'suppliedProduct.note.askJob':
+    'Vul in wat de opdracht was. De teksten zeggen niet duidelijk of een product dat je ook plaatst als een verkoop telt; vraag het bij twijfel aan je adviseur.',
+  'suppliedProduct.note.noDelivery':
+    'Dag van levering ontbreekt: er kan geen einddatum getoond worden.',
+  'suppliedProduct.note.twoYears':
+    'De twee jaar eindigen op {date}, of later als de termijn stilstond tijdens een herstelling, een vervanging of onderhandelingen.',
+  'suppliedProduct.note.reported': 'Gemeld {count} dagen nadat het vastgesteld werd.',
+  'suppliedProduct.note.reportedOne': 'Gemeld één dag nadat het vastgesteld werd.',
+  'suppliedProduct.note.reportedSame': 'Gemeld op de dag dat het vastgesteld werd.',
+  'suppliedProduct.note.reportBy':
+    'Dat is binnen de twee maanden die de klant heeft om het te melden, tot {date}.',
+  'suppliedProduct.note.reportLate':
+    'De klant had twee maanden om het te melden, tot {date}, tenzij jullie een langere termijn afspraken.',
+  'suppliedProduct.note.claimBy':
+    'De klant kan tot één jaar na de vaststelling naar de rechter: {date}.',
+  'suppliedProduct.note.noFound': 'De dag waarop het gebrek vastgesteld werd, ontbreekt.',
+  'suppliedProduct.note.foundWithin':
+    'Het gebrek werd vastgesteld op of voor {date}, het einde van de termijn.',
+  'suppliedProduct.note.foundAfter':
+    'Het gebrek werd vastgesteld na {date}. De regels over verborgen gebreken kunnen nog tellen.',
+  'suppliedProduct.note.tell':
+    'Sinds 3 oktober 2026 zeg je de klant, voor je herstelt of vervangt, dat die tussen beide mag kiezen. Er staat geen dag genoteerd.',
+  'suppliedProduct.note.told': 'De klant werd op {date} ingelicht over de keuze.',
+  'suppliedProduct.note.noRemedyDay':
+    'Vul de dag in waarop de klant herstelling koos: sinds 3 oktober 2026 komt er door die keuze een jaar bij.',
+  'suppliedProduct.note.extended':
+    'Er komt eenmaal een jaar bij: {date}, of later als de termijn stilstond.',
+  'suppliedProduct.note.extendedIf':
+    'Het gebrek werd vastgesteld na de twee jaar. Het extra jaar, tot {date} of later, telt alleen als de twee jaar lang genoeg stilstonden.',
+  'suppliedProduct.note.extendedBefore':
+    'Het extra jaar kwam er al bij door de eerdere herstelling: {date}, of later als de termijn stilstond. Een tweede herstelling voegt niets toe.',
+  'suppliedProduct.note.repairBefore':
+    'De herstelling werd gekozen voor 3 oktober 2026, toen de regel over het extra jaar begon.',
+  'suppliedProduct.note.replacement': 'Een vervanging voegt geen extra jaar toe.',
+  'suppliedProduct.note.soldBefore':
+    'Niet bekend: of het extra jaar ook telt voor een product dat voor 3 oktober 2026 geleverd werd. Vraag het aan je adviseur.',
+  'suppliedProduct.doc.defect': 'Wat er mis is: {text}',
+  'suppliedProduct.doc.choose':
+    'U mag kiezen tussen een kosteloze herstelling en een kosteloze vervanging. Kruis uw keuze aan.',
+  'suppliedProduct.doc.repair': 'Ik kies voor herstelling.',
+  'suppliedProduct.doc.replacement': 'Ik kies voor vervanging.',
+  'suppliedProduct.doc.year':
+    'Kiest u voor herstelling, dan wordt de wettelijke garantie van twee jaar een jaar langer. Dat gebeurt één keer.',
+  'suppliedProduct.doc.limits':
+    'Is uw keuze onmogelijk, of kost ze veel meer dan de andere, dan zeggen we u waarom en wat we wel kunnen doen.',
+  'suppliedProduct.doc.sign': 'Naam, datum en handtekening van de klant',
+  'suppliedProduct.doc.passOn':
+    'Je leverde ons dit product. Onze klant, een consument, meldde het gebrek hierboven, en wij lossen het op. Dit zijn onze kosten, zonder btw:',
+  'suppliedProduct.doc.passOnPlain':
+    'Je leverde ons dit product. Onze klant meldde het gebrek hierboven, en wij lossen het op. Dit zijn onze kosten, zonder btw:',
+  'suppliedProduct.doc.work': 'Ons eigen werk: {hours} uur, {amount}',
+  'suppliedProduct.doc.materials': 'Materiaal: {amount}',
+  'suppliedProduct.doc.total': 'Totaal: {amount}',
+  'suppliedProduct.doc.ask':
+    'Betaal deze kosten terug, of laat ons tegen {date} weten wat je voorstelt. We behouden al onze rechten voor.',
+  'suppliedProduct.doc.law':
+    'Komt het gebrek van jou, dan mogen wij op jou verhalen wat we de consument verschuldigd zijn, en een beding dat je aansprakelijkheid beperkt of uitsluit telt niet (oud Burgerlijk Wetboek, art. 1649sexies).',
   'held.title': 'Ingehouden geld en waarborgen',
   'held.hint':
     'Wat anderen van je bedrijf inhouden, wat jij van onderaannemers inhoudt, en wanneer je het kunt terugvragen.',
@@ -11726,7 +12644,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, open opleverpunten over hun dag, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, klanten die te veel betaalden, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden, en preventieplannen of een externe preventiedienst die binnenkort aflopen of voorbij zijn. Ook cao’s die je bedrijf toevoegde en die binnenkort aflopen of net voorbij zijn. En voertuigen die onderhoud nodig hebben. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, open opleverpunten over hun dag, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, data in contracten met particuliere klanten, brieven over verkeersboetes en inspectiebezoeken. En late klantenfacturen, klanten die te veel betaalden, leveranciersfacturen om te betalen, offertes om na te vragen, schuldvorderingen in een faillissement en bonnetjes om terug te betalen. Ook beslagen met een verklaring die nog weg moet, onderhoud bij klanten, data voor de looncategorie van starters, werven die binnenkort meer toiletten vragen, waarborgen die aflopen, herstellingen die te laat zijn, ingehouden bedragen, onderhoudscontracten, geplaatste toestellen om te melden en schriftelijke vragen van werknemers om te beantwoorden, en preventieplannen of een externe preventiedienst die binnenkort aflopen of voorbij zijn. Ook cao’s die je bedrijf toevoegde en die binnenkort aflopen of net voorbij zijn. En voertuigen die onderhoud nodig hebben. Ook data bij je eigen gebouwen, je eigen betaaldagen en wat na te kijken is dicht bij 20 of 50 mensen. Nooit hoeveel attesten van zieke werknemers wachten: dat toont het Overzicht. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -12800,6 +13718,259 @@ export const pagesNl: PageMessages = {
     'Deze installatie heeft geen sleutel om persoonsgegevens te versleutelen, dus over een verbouwlening kan niets genoteerd of gelezen worden. Wie de installatie beheert, kan de sleutel instellen.',
   'loan.personal-data-unreadable':
     'Wat hier genoteerd is, kan niet geopend worden met de sleutel van deze installatie. U kunt het verwijderen en opnieuw noteren.',
+  'publicTerm.title': 'Uitvoeringstermijn en laattijdig bestuur',
+  'publicTerm.open': 'Termijn: gebruikte dagen, vertraging en rechten',
+  'publicTerm.hint':
+    'Flie telt de dagen van de termijn en toont wat je kunt doen als het bestuur geen aanvangsdatum bepaalt, de werken stillegt of te laat betaalt. Kijk je opdrachtdocumenten na: ze kunnen afwijken. Jij beslist en verstuurt. Flie telt de vrije dagen in je bedrijfskalender niet mee: voor deze telling horen daar alleen de vakantie- en rustdagen van de sector in, bepaald bij koninklijk besluit of bindende cao.',
+  'publicTerm.status': 'Stand van de termijn',
+  'publicTerm.none': 'Vul de aanvangsdatum en de duur van de termijn in.',
+  'publicTerm.starts': 'De termijn begint op {day}.',
+  'publicTerm.day.working': 'Dag {used} van {total} werkdagen.',
+  'publicTerm.day.calendar': 'Dag {used} van {total} kalenderdagen.',
+  'publicTerm.ends': 'De termijn eindigt op {day}.',
+  'publicTerm.ended': 'De termijn eindigde op {day}.',
+  'publicTerm.endsLater':
+    'Hij eindigt op {day} als het bestuur ook het slechte weer van {days} aanvaardt.',
+  'publicTerm.moreTime': 'Vraag meer tijd schriftelijk en met je cijfers, voor {day} voorbij is.',
+  'publicTerm.shortCalendar':
+    'In een termijn van hoogstens {count} kalenderdagen telt de verplichte vakantieperiode vermoedelijk niet mee als ze binnen de termijn valt. Het einde en de boete hier houden daar nog geen rekening mee: vul die dagen in als extra dagen.',
+  'publicTerm.stopsNotAdded':
+    'De schorsingen hieronder verschuiven dit einde niet vanzelf. Vul de extra dagen in zodra het bestuur ermee akkoord gaat.',
+  'publicTerm.delay': 'Vertraging tot nu: {working} werkdagen, of {calendar} kalenderdagen.',
+  'publicTerm.delayDone': 'Te laat voltooid: {working} werkdagen, of {calendar} kalenderdagen.',
+  'publicTerm.fine':
+    'Geschatte boete: {working} als werkdagen tellen, {calendar} als kalenderdagen tellen. Het besluit zegt niet welke. Ze is nooit meer dan 5% van de opdracht. Het bestuur bepaalt het bedrag.',
+  'publicTerm.fineNone':
+    'Volgens de formule is de boete minder dan € 75, en dan wordt er geen aangerekend.',
+  'publicTerm.fineDocuments':
+    'De termijn was een gunningscriterium: je documenten bepalen de boete.',
+  'publicTerm.fineValue': 'Vul de waarde van het project in voor een schatting van de boete.',
+  'publicTerm.shortNotice':
+    'Tussen de brief en de aanvangsdatum lagen maar {count} dagen. Het besluit vraagt er {asked}, op enkele uitzonderingen na.',
+  'publicTerm.fineBack':
+    'Vraag een boete schriftelijk terug uiterlijk op {day}. De vertraging moet aan het bestuur liggen of aan onvoorzienbare omstandigheden die je op tijd meldde, of de boete moet in wanverhouding staan.',
+  'publicTerm.fineBackPast': 'De laatste dag om een boete terug te vragen was {day}.',
+  'publicTerm.decree.no':
+    'Voor deze opdracht gelden deze regels alleen als je documenten dat zeggen.',
+  'publicTerm.decree.unknown':
+    'Onder een raming van € 30.000 gelden deze regels alleen als je documenten dat zeggen. De raming is niet ingevuld.',
+  'publicTerm.law':
+    'Koninklijk besluit van 14 januari 2013, art. 38/16, 46, 50, 76 en 86. Alleen advies: een AI las het, geen jurist keek het na.',
+  'publicTerm.facts': 'Uit de opdrachtdocumenten',
+  'publicTerm.count': 'Duur van de termijn, in dagen',
+  'publicTerm.unit': 'Geteld in',
+  'publicTerm.unit.working': 'Werkdagen',
+  'publicTerm.unit.calendar': 'Kalenderdagen',
+  'publicTerm.letterOn': 'Dag van de brief die de aanvang beveelt',
+  'publicTerm.startOn': 'Aanvangsdatum van de werken',
+  'publicTerm.startHint': 'Flie telt die als dag 1.',
+  'publicTerm.saturdays': 'Werk je op zaterdag aan deze opdracht?',
+  'publicTerm.extraDays': 'Extra dagen die het bestuur toestond',
+  'publicTerm.extraHint': 'In dezelfde soort dagen als de termijn.',
+  'publicTerm.criterion': 'Was de termijn een gunningscriterium?',
+  'publicTerm.large': 'Zeggen je documenten dat bijzondere technieken of materialen nodig zijn?',
+  'publicTerm.largeHint':
+    'Dan mag de aanvangsdatum tot dag 75 na de sluiting liggen, zoals voor elke opdracht vanaf klasse 6. Anders tot dag 60.',
+  'publicTerm.balanceOn': 'Dag van de laatste betaling',
+  'publicTerm.badValue': 'Vul hele dagen in, hoogstens 3650.',
+  'publicTerm.badLength': 'Vul de duur en de soort dagen samen in.',
+  'publicTerm.confirmRemove':
+    'De termijn, de aanvaarde dagen en de schorsingen van deze opdracht verwijderen?',
+  'publicTerm.weather': 'Dagen slecht weer',
+  'publicTerm.weatherHint':
+    'Vink een dag aan zodra het bestuur hem aanvaard heeft. Dit zijn de weerstops van de werf; het bestuur kan er een van vier uur of meer aanvaarden. Pauzes zitten in de uren.',
+  'publicTerm.weatherCalendar': 'Slecht weer verandert alleen een termijn in werkdagen.',
+  'publicTerm.weatherNone': 'Geen weerstop genoteerd sinds de aanvangsdatum.',
+  'publicTerm.accepted': '{day} aanvaard',
+  'publicTerm.weather.hours': '{hours} uur',
+  'publicTerm.weather.whole': 'hele dag',
+  'publicTerm.weather.unknown': 'uren niet gekend',
+  'publicTerm.weather.short': 'minder dan vier uur',
+  'publicTerm.weather.manual': 'toegevoegd door kantoor',
+  'publicTerm.weatherOther': 'Een andere aanvaarde dag',
+  'publicTerm.weatherAdd': 'Deze dag toevoegen',
+  'publicTerm.stops': 'Schorsingen door het bestuur',
+  'publicTerm.stopsHint':
+    'Alleen als het bestuur de stop beval of veroorzaakte, niet voor slecht weer.',
+  'publicTerm.stopFrom': 'Eerste dag zonder werk',
+  'publicTerm.stopUntil': 'Eerste dag dat er weer gewerkt wordt',
+  'publicTerm.stopUntilHint': 'Laat leeg zolang de werken stilliggen.',
+  'publicTerm.stopSave': 'Schorsing bewaren',
+  'publicTerm.stopLine': 'Stil vanaf {from}, weer gewerkt op {day}',
+  'publicTerm.stopLasts': 'Stil sinds {from}',
+  'publicTerm.stopChange': 'Schorsing van {day} wijzigen',
+  'publicTerm.stopRemove': 'Schorsing van {day} verwijderen',
+  'publicTerm.letters': 'Brieven',
+  'publicTerm.lettersHint':
+    'Vul de brief zelf aan, onderteken en verstuur hem. Flie bewaart en verstuurt niets.',
+  'publicTerm.letter': 'Brief',
+  'publicTerm.letter.weather': 'Dagen slecht weer aanvaarden',
+  'publicTerm.letter.more-time': 'Meer tijd',
+  'publicTerm.letter.fine-back': 'Een boete terug',
+  'publicTerm.letter.slow': 'Kennisgeving: werken vertragen of stoppen',
+  'publicTerm.letter.late-time': 'Extra tijd wegens late betaling',
+  'publicTerm.letter.stop': 'Schadevergoeding voor een schorsing',
+  'publicTerm.letter.part-payment': 'Betaling in mindering na een schorsing',
+  'publicTerm.letter.end': 'Verbreking van de opdracht',
+  'publicRights.title': 'Als het bestuur te laat is',
+  'publicRights.late':
+    'Schuldvordering {label} moest betaald zijn op {payBy}. De dertig dagen daarna eindigen op {thirty}.',
+  'publicRights.noticeFrom':
+    'Dan nog niet betaald: met een kennisgeving op {notice} mogen de werken vertragen of stoppen vanaf {slow}. De kennisgeving moet minstens {count} dagen vooraf vertrekken.',
+  'publicRights.noticeSent':
+    'Je kennisgeving is verstuurd: de werken mogen vertragen of stoppen vanaf {slow}, zolang de schuldvordering niet betaald is.',
+  'publicRights.extra':
+    'Extra tijd te vragen voor late betaling: {count} kalenderdagen tot nu. Vraag het schriftelijk voor de termijn eindigt, ook als de werken doorgingen.',
+  'publicRights.extraPast':
+    'Late betaling gaf {count} kalenderdagen extra tijd, te vragen voor de termijn eindigde.',
+  'publicRights.stopped.working':
+    'Stilgelegd door het bestuur: {days} werkdagen binnen een termijn van {total}.',
+  'publicRights.stopped.calendar':
+    'Stilgelegd door het bestuur: {days} kalenderdagen binnen een termijn van {total}.',
+  'publicRights.damages':
+    'Dat is lang genoeg om schadevergoeding te vragen, tenzij het weer of een andere oorzaak buiten het bestuur erachter zat.',
+  'publicRights.report':
+    'Meld de schorsing van {from} schriftelijk aan het bestuur uiterlijk op {day}.',
+  'publicRights.partPayment':
+    'Een schorsing duurde dertig dagen of langer: je kunt een betaling in mindering vragen voor het uitgevoerde werk.',
+  'publicRights.noStart':
+    'Het bestuur bepaalde geen aanvangsdatum tegen dag {limit}, {day}. Sinds {from} kun je de verbreking van de opdracht vragen.',
+  'publicRights.noStartUntil':
+    'Het bevel om te beginnen kwam na dag {limit}, {day}. Je kunt de verbreking van de opdracht nog vragen tot {until}.',
+  'publicRights.figures':
+    'Bezorg je cijfers schriftelijk binnen negentig dagen na de kennisgeving van het proces-verbaal van voorlopige oplevering, anders vervalt je recht. Voor meer tijd moet dat voor de termijn eindigt.',
+  'publicRights.lateDamages':
+    'Als je de werken echt vertraagde of stillegde, kun je ook schadevergoeding vragen, met cijfers, binnen dezelfde termijnen als na een schorsing (art. 38/16).',
+  'publicRights.noStart.class':
+    'Door zijn waarde valt deze opdracht in klasse 6 of hoger, dus geldt de langere termijn.',
+  'publicRights.noStart.no-value':
+    'De waarde van het project is niet ingevuld, dus telde Flie 120 dagen. Vanaf klasse 6 zijn het er 150.',
+  'publicRights.noStart.winter':
+    'Dit geldt misschien niet als de opdracht in de winter gegund is en de werken moesten wachten op het gunstige seizoen.',
+  'publicRights.lawyer':
+    'De werken vertragen of stoppen, of de opdracht verbreken, is een zware stap. Spreek eerst met een advocaat. Bij late betaling moeten de onbetaalde bedragen groot genoeg zijn om dat te rechtvaardigen. De late betaling moet ook de schuld van het bestuur zijn.',
+  'publicRights.law':
+    'Koninklijk besluit van 14 januari 2013, art. 38/12 tot 38/16, 66, 70 en 76, § 3. Alleen advies: een AI las het, geen jurist keek het na.',
+  'publicRights.noticeOn': 'Dag van je kennisgeving voor schuldvordering {label}',
+  'publicRights.noticeHint': 'Aangetekend, of elektronisch met bewijs van de dag.',
+  'publicRights.noticeSave': 'Kennisgeving voor schuldvordering {label} bewaren',
+  'publicLevy.title': 'Nieuwe heffing of prijsschok',
+  'publicLevy.open': 'Nieuwe heffing of prijsschok: de grenzen nakijken',
+  'publicLevy.hint':
+    'Een overheidsopdracht geeft een recht voor sommige nieuwe heffingen en onvoorzienbare kosten. Dit blad kijkt de eerste voorwaarde van elk na. Flie bewaart niet wat je hier typt.',
+  'publicLevy.private':
+    'Alleen voor een overheidsopdracht voor werken. Markeer het project eerst als zo een.',
+  'publicLevy.facts': 'Wat er veranderde',
+  'publicLevy.kind': 'Welk geval is het?',
+  'publicLevy.kind.levy': 'Een heffing of belasting veranderde',
+  'publicLevy.kind.cost': 'Een kost schoot omhoog',
+  'publicLevy.item': 'Waarvoor is het?',
+  'publicLevy.itemHint': 'Bijvoorbeeld: diesel, of staal in ton.',
+  'publicLevy.oldCost': 'Oude kost per eenheid, zonder btw',
+  'publicLevy.newCost': 'Nieuwe kost per eenheid, zonder btw',
+  'publicLevy.quantity': 'Hoeveelheid voor deze opdracht',
+  'publicLevy.levyOn': 'Dag waarop de heffing veranderde',
+  'publicLevy.tendersOn': 'Laatste dag voor offertes',
+  'publicLevy.inFormula': 'Zit de heffing in de herzieningsformule?',
+  'publicLevy.inFormulaHint': 'Rechtstreeks, of via een index.',
+  'publicLevy.mainlyPrice': 'Woog prijs of kost minstens de helft mee in de gunning?',
+  'publicLevy.answer': 'De eerste voorwaarde',
+  'publicLevy.waiting': 'Vul de oude en nieuwe kost en de hoeveelheid in.',
+  'publicLevy.sum': 'Van {before} naar {after} per eenheid, voor {quantity}: {extra} extra.',
+  'publicLevy.levy.days':
+    'Vul de dag in waarop de heffing veranderde en de laatste dag voor offertes.',
+  'publicLevy.levy.after':
+    'De wijziging van {levy} kwam na {day}, de tiende dag voor de laatste dag voor offertes. Aan deze voorwaarde is voldaan.',
+  'publicLevy.levy.before':
+    'De wijziging van {levy} kwam niet na {day}, de tiende dag voor de laatste dag voor offertes. Aan deze voorwaarde is niet voldaan.',
+  'publicLevy.levy.formula':
+    'De heffing zit al in de herzieningsformule, dus dit recht komt er niet bovenop.',
+  'publicLevy.levy.noFormula':
+    'De heffing zit niet in de herzieningsformule. Aan deze voorwaarde is voldaan.',
+  'publicLevy.levy.checkFormula':
+    'Kijk na dat de heffing niet in de herzieningsformule van de opdracht zit, ook niet via een index.',
+  'publicLevy.levy.proof':
+    'Je moet aantonen dat je de extra heffing echt droeg, en voor deze opdracht. Het moet een heffing in België zijn.',
+  'publicLevy.levy.lower':
+    'De heffing daalde: het bestuur kan een lagere prijs vragen, tenzij je bewijst dat je het oude tarief betaalde.',
+  'publicLevy.cost.lower': 'De kost steeg niet, dus is er hier niets te vragen.',
+  'publicLevy.cost.noValue':
+    'Vul de waarde van het project in om de extra kost met de grens te vergelijken.',
+  'publicLevy.cost.limit':
+    'De grens is {limit}: 2,5% van het oorspronkelijke opdrachtbedrag van {value}.',
+  'publicLevy.cost.fixed':
+    'De grens is {limit}: een vast bedrag voor een opdracht van {value} die vooral op prijs gegund is.',
+  'publicLevy.cost.reached': 'Grens bereikt; de andere voorwaarden tellen nog.',
+  'publicLevy.cost.below':
+    'De extra kost ligt onder de grens. Tel alle extra kosten van dezelfde gebeurtenis op deze opdracht samen: de grens gaat over het hele nadeel.',
+  'publicLevy.cost.checkPrice':
+    'Een lagere vaste grens kan gelden als prijs of kost minstens de helft meewoog in de gunning.',
+  'publicLevy.cost.conditions':
+    'Je moet aantonen dat je het bij je offerte redelijkerwijze niet kon voorzien, en ook niet kon vermijden, en dat je al het nodige deed om de gevolgen te verhelpen. Een prijsherziening die je al krijgt, kan het nadeel verkleinen. Voor minder dan een zeer belangrijk nadeel spreekt het besluit alleen van meer tijd.',
+  'publicLevy.law':
+    'Koninklijk besluit van 14 januari 2013, art. 38/8, 38/9, 38/14 en 38/16. Je documenten kunnen een eigen clausule hebben. Alleen advies: een AI las het, geen jurist keek het na.',
+  'publicLevy.report': 'Meld het aan het bestuur',
+  'publicLevy.reportHint':
+    'Een onvoorzienbare kost moet je binnen dertig dagen schriftelijk melden. Voor een heffing noemt het besluit die termijn niet, maar meteen melden is veilig. Noteer het hier voor de dag en een ontwerpbrief. Bezorg je cijfers schriftelijk binnen negentig dagen na de kennisgeving van het proces-verbaal van voorlopige oplevering, anders vervalt je recht. Voor meer tijd moet dat voor de termijn eindigt.',
+  'references.title': 'Werken als referentie',
+  'references.hint':
+    'Hou afgewerkte werken bij voor een erkenning of een offerte, en vraag het attest terwijl de opdrachtgever je nog kent. Jij kiest de werken en dient de aanvraag in.',
+  'references.question': 'Dit project als referentie bijhouden?',
+  'references.questionHint':
+    'Het is definitief opgeleverd. Een referentie helpt in de komende jaren voor een erkenning of een offerte.',
+  'references.waiting': 'Afgewerkte projecten om over te beslissen',
+  'references.keep': 'Als referentie bijhouden',
+  'references.keepOne': '{name} als referentie bijhouden',
+  'references.refuse': 'Nee',
+  'references.refuseOne': '{name} niet bijhouden',
+  'references.refused': 'Genoteerd. Flie vraagt het niet opnieuw.',
+  'references.refusedList': 'Projecten die je niet bijhield',
+  'references.again': 'Opnieuw beslissen',
+  'references.againOne': 'Opnieuw beslissen over {name}',
+  'references.asksAgain': 'Het project staat weer bij de projecten om over te beslissen.',
+  'references.add': 'Referentie toevoegen',
+  'references.changing': 'Referentie wijzigen',
+  'references.workTitle': 'Werk',
+  'references.client': 'Opdrachtgever',
+  'references.clientHint': 'Een bedrijf of bestuur. Noem geen privépersoon.',
+  'references.amount': 'Bedrag van het hele werk, zonder btw',
+  'references.amountHint':
+    'Flie vult in wat gefactureerd is, of de opdrachtwaarde bij een samenwerking.',
+  'references.share': 'Jouw aandeel in een samenwerking, in %',
+  'references.shareHint': 'Laat leeg als je het hele werk deed.',
+  'references.startedOn': 'Eerste dag van de werken',
+  'references.lastDay': 'Laatste dag van de werken',
+  'references.askedOn': 'Attest gevraagd op',
+  'references.receivedOn': 'Attest ontvangen op',
+  'references.list': 'Je referenties',
+  'references.none': 'Nog geen referenties.',
+  'references.endedOn': 'beëindigd op {day}',
+  'references.shareOf': '{own} ({share} van {amount})',
+  'references.certificate.received': 'Attest ontvangen',
+  'references.certificate.asked': 'Attest gevraagd',
+  'references.certificate.not-asked': 'Attest niet gevraagd',
+  'references.letterShort': 'Brief',
+  'references.letterOne': 'Brief voor {name}',
+  'references.letter': 'Vraag om een attest',
+  'references.letterHint':
+    'Druk de brief af of kopieer hem en verstuur hem zelf. Vul daarna de dag in bij Wijzigen.',
+  'references.contact': 'Contactpersoon bij de opdrachtgever',
+  'references.contactHint': 'Alleen voor deze brief; Flie bewaart de naam niet.',
+  'references.five': 'Werken van de laatste vijf jaar',
+  'references.fiveHint':
+    'Voor een offerte die deze lijst vraagt. Laat weg wat niet bij de opdracht past en voeg de attesten van de belangrijkste werken toe. Een bestuur kan ook oudere werken aanvaarden.',
+  'references.fiveOn': 'Werken van de laatste vijf jaar, op {day}',
+  'references.fiveNone': 'Geen referentie eindigde in de laatste vijf jaar.',
+  'references.fiveShow': 'De lijst tonen in plaats van de brief',
+  'references.class': 'Naast wat een klasse vraagt',
+  'references.classWorks': 'Werken in {category} van de laatste acht jaar: {count}.',
+  'references.classWay': '{needed} werken van minstens {amount}: {count} gevonden.',
+  'references.classHint':
+    'Eén van deze manieren volstaat voor de referenties; een klasse vraagt meer dan dat. De commissie beslist welke werken en papieren tellen. Flie neemt de laatste dag van het werk, je eigen aandeel, en alleen werken met precies deze categorie.',
+  'references.classD23':
+    'Voor D23 verlaagt het besluit de werken met 30%; de bedragen hierboven houden alleen rekening met de 30% voor een ondercategorie.',
+  'references.law':
+    'Koninklijk besluit van 26 september 1991, art. 11; koninklijk besluit van 18 april 2017, art. 68. Alleen advies: een AI las het, geen jurist keek het na.',
   'publicAdvance.title': 'Voorschot',
   'publicAdvance.open': 'Voorschot: gegevens, bedrag en verzoek',
   'publicAdvance.hint':
@@ -12927,6 +14098,13 @@ export const pagesNl: PageMessages = {
     'Aantal dagen dat de prijs geldt nadat u een offerte verstuurt',
   'choices.quotationValidDays.hint':
     'Flie vult de laatste dag in wanneer u ze verstuurt, en het exemplaar van de klant toont die. U kunt de dag per offerte nog wijzigen. 0 (de standaardwaarde) vult niets in.',
+  'choices.invoiceAnswerDays.title': 'Leveranciersfacturen zonder antwoord',
+  'choices.invoiceAnswerDays.question':
+    'Aantal dagen voor Flie een factuur noemt die niet goedgekeurd en niet betwist is',
+  'choices.invoiceAnswerDays.hint':
+    'Geteld vanaf de dag dat de factuur in Flie kwam, 0 tot 90. Het Overzicht en de wekelijkse kantoormail tellen ze dan mee. 0 (de standaardwaarde) noemt er geen.',
+  'choices.invoiceAnswerDays.law':
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). Dit artikel noemt geen aantal dagen, dus kiest uw bedrijf zelf.',
   'choices.companySize.title': 'Grootte van je bedrijf',
   'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
   'choices.companySize.none': 'Niet gekozen',
@@ -12948,6 +14126,15 @@ export const pagesNl: PageMessages = {
   'choices.paymentHolds.law':
     'Na zo’n brief mag je niet meer betalen wat je schuldt en moet je binnen vijftien dagen aangifte doen (Gerechtelijk Wetboek, art. 1451 en 1452). Hoe lang je het bewaart, kies je zelf; vraag het aan je adviseur.',
   'choices.paymentHolds.link': 'Open de brieven',
+  'choices.productRecalls.title': 'Wie u verwittigde over een product met een gebrek',
+  'choices.productRecalls.question':
+    'Wilt u per werf noteren welke klant u verwittigde, en wanneer het opgelost was?',
+  'choices.productRecalls.on': 'Ja, versleuteld',
+  'choices.productRecalls.what':
+    'De naam van de klant, het product, de leverancier, de dag van verwittiging, de dag van oplossing en uw opmerking. Een product zoeken werkt ook zonder dit en bewaart niets.',
+  'choices.productRecalls.law':
+    'Geen gevonden tekst vraagt u deze lijst bij te houden. Ze helpt om later te tonen wie u verwittigde.',
+  'choices.productRecalls.link': 'Open de pagina',
   'choices.inspectionVisits.title': 'Bezoeken van een inspecteur',
   'choices.inspectionVisits.question':
     'Wil je bijhouden wat een inspecteur vroeg, de brieven en een stakingsbevel?',
@@ -14240,6 +15427,15 @@ export const pagesNl: PageMessages = {
   'choices.siteTravelEntry.law':
     'Geen wet vraagt dit. De vergoeding volgt uit hoe en hoe ver een arbeider zich verplaatste (cao nr. 156421/CO/124, art. 5 en 6), en de werfleider weet vaak wie in de bestelwagen zat. Zeg uw arbeiders wie het vastlegt. Een AI-lezing; geen jurist keek ze na.',
   'choices.siteTravelEntry.link': 'Open het dagelijks vervoer',
+  'choices.hoursStatement.title': 'Urenoverzicht bij de loonbrief',
+  'choices.hoursStatement.question':
+    'Maakt u in Flie een urenoverzicht per arbeider en loonperiode?',
+  'choices.hoursStatement.on': 'Ja, en elke arbeider leest het eigen overzicht',
+  'choices.hoursStatement.what':
+    'Beheerders drukken per arbeider een blad af uit de goedgekeurde uren: de uren per dag, de normale uren en het saldo aan het begin en het einde. Een arbeider opent alleen het eigen blad, vanaf Vandaag. Flie bewaart niets nieuws. Kiest u later Nee, dan sluiten beide pagina’s.',
+  'choices.hoursStatement.law':
+    'De wet vraagt het bij elke definitieve betaling, bijvoorbeeld bij overuren met inhaalrust of bij langere en kortere weken (koninklijk besluit van 18 januari 1984). Veel loonkantoren maken het al: vraag dat eerst. Een AI-lezing; geen jurist keek ze na.',
+  'choices.hoursStatement.link': 'Open het urenoverzicht',
   'choices.siteAccidentEntry.title': 'Ongevallen gemeld op de werf',
   'choices.siteAccidentEntry.question':
     'Mogen werfleiders een ongeval op hun eigen werven in het logboek zetten?',
@@ -14440,4 +15636,1148 @@ export const pagesNl: PageMessages = {
   'eInvoice.send.error.look-first': 'Kijk eerst bij je aanbieder en noteer hier wat er gebeurde.',
   'eInvoice.send.error.not-open': 'Iemand noteerde al wat er gebeurde. Laad de pagina opnieuw.',
   'eInvoice.connect': 'Je Peppol-aanbieder verbinden',
+  // Own buildings, pay days, number of people and the fire file (ADRs 0230 to 0233).
+  'office.due.premises': 'Data bij je eigen gebouwen: {count}',
+  'office.due.payDays': 'Je eigen betaaldagen, dichtbij of voorbij: {count}',
+  'office.due.headcount': 'Wat kan veranderen bij 20 of 50 mensen: {count}',
+  'companyDays.title': 'Gebouwen en betaaldagen in {year}',
+  'companyDays.none': 'Geen data in dit jaar.',
+  'companyDays.near':
+    'Je bedrijf zit dicht bij of boven {limit} mensen. Bekijk wat kan veranderen.',
+  'companyDays.late': 'Dag voorbij',
+  'companyDays.soon': 'Binnenkort',
+  'premises.title': 'Onze eigen terreinen en gebouwen',
+  'premises.hint':
+    'Wat op je eigen terrein, in je werkplaats of kantoor staat, en welke data terugkomen. Alleen beheerders zien dit.',
+  'premises.add': 'Plaats toevoegen',
+  'premises.changing': 'Deze plaats wijzigen',
+  'premises.none': 'Nog geen plaats genoteerd.',
+  'premises.name': 'Naam van de plaats',
+  'premises.nameHint': 'Bijvoorbeeld het terrein in je gemeente. Typ geen namen van mensen.',
+  'premises.region': 'Gewest',
+  'premises.region.flanders': 'Vlaanderen',
+  'premises.region.brussels': 'Brussel',
+  'premises.region.wallonia': 'Wallonië',
+  'premises.paper': 'Melding of vergunning (optioneel)',
+  'premises.paperHint': 'Kies ze uit je bedrijfspapieren.',
+  'premises.closedOn': 'We verlieten deze plaats op (optioneel)',
+  'premises.closedHint':
+    'Flie herinnert je hier dan aan niets meer. Vraag voor je een werkplaats sluit of een bodemonderzoek nodig is.',
+  'premises.closed': 'Verlaten op {date}',
+  'premises.counts': 'Wat er staat',
+  'premises.count': 'Aantallen invullen',
+  'premises.countOne': 'Aantallen invullen van {name}',
+  'premises.vehicles':
+    'Actieve voertuigen in Flie: {count}. Ze staan niet noodzakelijk allemaal hier, en aanhangwagens kunnen ontbreken.',
+  'premises.unknown': 'niet gekend',
+  'premises.count.vehicleCount': 'Bestelwagens, vrachtwagens en aanhangwagens',
+  'premises.countHint.vehicleCount':
+    'Die hier staan, binnen of buiten. Tel ook graafmachines, laders en heftrucks mee. Tel geen personenwagens, bromfietsen en motorfietsen.',
+  'premises.count.dieselKg': 'Diesel, gasolie en stookolie (kg)',
+  'premises.countHint.dieselKg':
+    'Wat de tanks en vaten samen kunnen bevatten, niet wat er vandaag in zit. Een liter weegt ongeveer 0,84 kg.',
+  'premises.unit.dieselKg': 'kg',
+  'premises.flame': 'Vlamsymbool op de diesel',
+  'premises.flameHint': 'Kijk op het veiligheidsinformatieblad van het product.',
+  'premises.flame.yes': 'Ja',
+  'premises.flame.no': 'Nee',
+  'premises.count.gasLitres': 'Gasflessen (liter waterinhoud)',
+  'premises.countHint.gasLitres':
+    'Tel de inhoud van alle flessen hier op, ook van de lege. Laat een fles weg die op een verplaatsbaar toestel is aangesloten.',
+  'premises.unit.gasLitres': 'l',
+  'premises.count.smallPacks': 'Gevaarlijke producten in kleine verpakkingen (kg of liter)',
+  'premises.countHint.smallPacks':
+    'Verpakkingen van hoogstens 30 liter of 30 kg met een gevarensymbool, zoals verf en lijm. Laat spuitbussen weg: die hebben een eigen regel, 17.1.1, vanaf 300 liter.',
+  'premises.unit.smallPacks': 'kg of l',
+  'premises.count.compressorWatts': 'Compressoren en koeling samen (kW)',
+  'premises.countHint.compressorWatts':
+    'Vast opgestelde compressoren, koeling, warmtepompen en airco. Het vermogen staat op het plaatje. Laat weg wat tijdelijk op een werf staat.',
+  'premises.unit.compressorWatts': 'kW',
+  'premises.count.woodWatts': 'Houtbewerkingsmachines samen (kW)',
+  'premises.countHint.woodWatts':
+    'Alleen vast opgestelde machines. Het vermogen staat op het plaatje van elke machine. Houtbewerking gekoppeld aan de bouw- of sloopwerken zelf valt niet onder deze regel: vraag of dat voor jullie geldt.',
+  'premises.unit.woodWatts': 'kW',
+  'premises.level.below': 'Onder de eerste grens.',
+  'premises.level.class3': 'Op of boven de grens van klasse 3.',
+  'premises.level.class2': 'In de aantallen van klasse 2.',
+  'premises.level.class1': 'In de aantallen van klasse 1.',
+  'premises.level.other': 'Meer dan deze regel van de lijst omvat. Vraag welke andere regel past.',
+  'premises.level.other-list':
+    'Zonder vlamsymbool telt een andere regel van de lijst, 6.4, die begint bij 200 liter.',
+  'premises.level.unknown': 'Niet gekend. Vul het in.',
+  'premises.level.class2-area':
+    'Klasse 2, of nog klasse 3 als de hele plaats in industriegebied ligt (daar tot 200 kW).',
+  'premises.limit': 'Klasse 3 begint bij {limit} (VLAREM II, bijlage 1, {article})',
+  'premises.ask': 'Vraag na',
+  'premises.askWho':
+    'Vraag aan de gemeente of je milieuadviseur wat dit voor jou betekent. Een melding komt voor je begint.',
+  'premises.paperShown': 'Je papier: {paper}. Kijk na of het de aantallen hierboven dekt.',
+  'premises.noPaper': 'Aan deze plaats is geen melding of vergunning gekoppeld.',
+  'premises.also':
+    'Vraag ook na, hoe klein ook: een werkplaats voor voertuigen, voertuigen wassen en een brandstofpomp.',
+  'premises.source':
+    'Grenzen uit de Vlaamse lijst van 3 november 2026. De lijst is langer dan deze regels. Niet nagekeken door een specialist.',
+  'premises.noLimits':
+    'Flie heeft geen grenzen voor dit gewest: de lijst is niet bewaard. Vraag het aan de gemeente of je milieuadviseur, en typ hieronder de data van je papieren.',
+  'premises.fireDue': 'In het branddossier is er een datum om na te kijken.',
+  'premises.days': 'Data die terugkomen',
+  'premises.noDays': 'Geen data genoteerd.',
+  'premises.addDay': 'Datum toevoegen',
+  'premises.addDayTo': 'Datum toevoegen voor {name}',
+  'premises.day.kind': 'Wat terugkomt',
+  'premises.day.name': 'Welke (optioneel)',
+  'premises.day.nameHint':
+    'Alleen als er meerdere zijn, zoals twee tanks. Gebruik telkens dezelfde naam.',
+  'premises.day.lastOn': 'Laatst gedaan op (optioneel)',
+  'premises.day.nextOn': 'Volgende dag (optioneel)',
+  'premises.day.nextHint': 'Neem ze over van het attest of de vergunning.',
+  'premises.day.nextFlanders':
+    'Neem ze over van het attest of de vergunning. Vraagt de vergunning een olieafscheider en heeft die geen alarm, kijk hem dan zelf minstens om de drie maanden na en hou een logboek bij.',
+  'premises.day.nextWallonia':
+    'Neem ze over van het attest of de vergunning. Laat je ze leeg bij een aangifte, dan vult Flie tien jaar later in.',
+  'premises.day.nextFire':
+    'Laat je ze leeg bij blustoestellen en andere brandbeveiliging, dan vult Flie een jaar later in. De fabrikant of installateur kan vaker vragen.',
+  'premises.day.note': 'Notitie (optioneel)',
+  'premises.noNames': 'Typ geen namen van mensen.',
+  'premises.day.last': 'Gedaan op {date}',
+  'premises.day.by': 'Nakijken tegen {date}',
+  'premises.day.earlier': 'Vroegere regel',
+  'premises.kind.tank': 'Keuring van een brandstoftank',
+  'premises.kind.separator': 'Nazicht van de olieafscheider',
+  'premises.kind.declaration': 'Aangifte of vergunning die afloopt',
+  'premises.kind.soil': 'Bodemonderzoek',
+  'premises.kind.other': 'Iets anders',
+  'premises.kind.extinguishers': 'Blustoestellen en andere brandbeveiliging',
+  'premises.kind.heating': 'Verwarming, gas en airco',
+  'premises.kind.electricity': 'Elektrische installatie',
+  'premises.kind.exercise': 'Evacuatieoefening',
+  'fireFile.title': 'Branddossier',
+  'fireFile.hint':
+    'Waar elk deel van het brandpreventiedossier is, de jaarlijkse controles en de oefening. Je preventieadviseur zegt wat in elk deel hoort.',
+  'fireFile.noPlace': 'Deze plaats bestaat niet meer.',
+  'fireFile.checks': 'Controles',
+  'fireFile.checksHint':
+    'Blustoestellen en andere brandbeveiliging, zoals haspels, melders en alarmen, worden minstens één keer per jaar gecontroleerd. Neem voor verwarming, gas, airco en elektriciteit de volgende datum over van het verslag.',
+  'fireFile.drills': 'Evacuatieoefeningen',
+  'fireFile.noDrill': 'Laatste oefening: niet gekend.',
+  'fireFile.nextDrill': 'Volgende oefening tegen {date}.',
+  'fireFile.addDrill': 'Oefening toevoegen',
+  'fireFile.changeDrill': 'Deze oefening wijzigen',
+  'fireFile.heldOn': 'Gehouden op',
+  'fireFile.minutes': 'Minuten tot iedereen buiten was (optioneel)',
+  'fireFile.people': 'Hoeveel mensen deden mee (optioneel)',
+  'fireFile.findings': 'Wat misliep',
+  'fireFile.findingsHint': 'Optioneel. Typ geen namen van mensen.',
+  'fireFile.noFindings': 'niets genoteerd',
+  'fireFile.minutesShown': 'Buiten in {count} minuten',
+  'fireFile.minutesUnknown': 'Minuten: niet gekend',
+  'fireFile.peopleShown': '{count} mensen deden mee',
+  'fireFile.peopleUnknown': 'Aantal mensen: niet gekend',
+  'fireFile.report': 'Verslag van de evacuatieoefening',
+  'fireFile.reportOf': 'Verslag van de evacuatieoefening van {date}',
+  'fireFile.reportNext': 'Volgende oefening tegen {date}. Bewaar dit verslag in het branddossier.',
+  'fireFile.parts': 'Delen van het dossier',
+  'fireFile.partsHint':
+    'Per deel: waar het is en wanneer het laatst werd bijgewerkt. Een deel dat voor jou niet geldt, verdwijnt uit de lijst zodra je de reden geeft.',
+  'fireFile.part.risk-analysis': 'Risicoanalyse brand en de maatregelen',
+  'fireFile.part.fire-service': 'Hoe je eigen brandbestrijding georganiseerd is',
+  'fireFile.part.procedures': 'Wat te doen bij brand',
+  'fireFile.part.evacuation-plan': 'Evacuatieplan',
+  'fireFile.part.intervention-file': 'Map voor de brandweer',
+  'fireFile.part.exercise-findings': 'Vaststellingen bij de oefeningen',
+  'fireFile.part.equipment-list': 'Lijst en plan van de brandbeveiliging',
+  'fireFile.part.check-days': 'Data en vaststellingen van de controles',
+  'fireFile.part.derogations': 'Afwijkingen die je kreeg',
+  'fireFile.part.advice': 'Adviezen die je kreeg',
+  'fireFile.part.information': 'Informatie die de hulpdiensten vroegen',
+  'fireFile.unknown': 'Waar het is: niet gekend',
+  'fireFile.updated': 'Bijgewerkt op {date}',
+  'fireFile.noUpdate': 'Laatst bijgewerkt: niet gekend',
+  'fireFile.fill': 'Invullen',
+  'fireFile.fillOne': '{name} invullen',
+  'fireFile.keptAt': 'Waar het is',
+  'fireFile.keptHint': 'Een map of plaats. Vul dit in, of de reden hieronder.',
+  'fireFile.updatedOn': 'Bijgewerkt op (optioneel)',
+  'fireFile.notForUs': 'Waarom het niet voor ons is',
+  'fireFile.notForUsHint':
+    'Alleen als dit deel niet voor jou geldt. Laat de andere velden dan leeg.',
+  'fireFile.left': 'Niet voor ons',
+  'fireFile.back': 'Terug in de lijst',
+  'fireFile.backOne': '{name} terug in de lijst',
+  'fireFile.newWorker':
+    'Vertel een nieuwe werknemer ten laatste op de eerste dag wat te doen bij brand.',
+  'fireFile.source':
+    'Codex over het welzijn op het werk, art. III.3-22 tot III.3-26. Je verzekeraar of brandweer kan meer vragen. Niet nagekeken door een specialist.',
+  'payDays.title': 'Onze betaaldagen',
+  'payDays.hint':
+    'De dagen waarop je bedrijf zelf betaalt of aangeeft, zodat je er geen vergeet. Flie betaalt niets en berekent geen bedrag.',
+  'payDays.open': 'Nog te doen',
+  'payDays.none':
+    'Niets in de komende maanden. Zet hieronder een regel aan om herinnerd te worden.',
+  'payDays.lines': 'Aan welke dagen herinneren',
+  'payDays.linesHint':
+    'Alle regels staan eerst uit. Laat een regel uit als je sociaal secretariaat of boekhouder dit voor je betaalt.',
+  'payDays.since': 'Aan sinds {date}',
+  'payDays.switchOn': 'Herinner mij',
+  'payDays.switchOff': 'Niet meer herinneren',
+  'payDays.remindOf': 'Herinner mij aan {name}',
+  'payDays.isOn': 'Flie herinnert je nu aan deze dagen.',
+  'payDays.isOff': 'Flie herinnert je niet meer aan deze dagen. Wat je aanvinkte, blijft.',
+  'payDays.kind.advance': 'Voorschot sociale zekerheid',
+  'payDays.when.advance': 'Tegen de 5e van elke maand',
+  'payDays.kind.balance': 'Aangifte en saldo sociale zekerheid',
+  'payDays.when.balance': 'Tegen de laatste dag van de maand na elk kwartaal',
+  'payDays.kind.stamps': 'Zegels voor het sectorfonds',
+  'payDays.when.stamps':
+    'Tegen de laatste dag van de maand na elk kwartaal. Het geld moet die dag op de rekening van het fonds staan, dus betaal enkele dagen vroeger.',
+  'payDays.kind.vat-month': 'Maandelijkse btw-aangifte en betaling',
+  'payDays.when.vat-month': 'Tegen de 20e van elke maand',
+  'payDays.kind.vat-quarter': 'Btw-aangifte en betaling per kwartaal',
+  'payDays.when.vat-quarter': 'Tegen de 25e van de maand na elk kwartaal',
+  'payDays.kind.plan': 'Schijf van een afbetalingsplan',
+  'payDays.kind.other': 'Andere betaling',
+  'payDays.source':
+    'KB van 28 november 1969, art. 33 tot 34bis; zegel-cao van 12 september 2013, art. 7; KB nr. 1 btw, art. 17. Voor een erkend sociaal secretariaat kunnen andere dagen gelden. Niet nagekeken door een specialist.',
+  'payDays.dayOff': 'Een weekenddag of feestdag. Betaal ervoor om zeker te zijn.',
+  'payDays.ask.rsz': 'Vraag aan de RSZ of je sociaal secretariaat wat je moet doen.',
+  'payDays.ask.stamps': 'Vraag aan het fonds of je sociaal secretariaat wat je moet doen.',
+  'payDays.ask.vat': 'Vraag aan je boekhouder of de belastingdienst wat je moet doen.',
+  'payDays.ask.plan':
+    'Vraag aan wie het plan toestond wat je moet doen. Een gemiste schijf kan het plan beëindigen.',
+  'payDays.amount': 'Bedrag',
+  'payDays.amountOne': 'Bedrag van {name}',
+  'payDays.noAmount': 'Geen bedrag ingevuld',
+  'payDays.cents': 'Bedrag in euro (optioneel)',
+  'payDays.centsHint': 'Neem het over van het bericht dat je kreeg.',
+  'payDays.note': 'Notitie (optioneel)',
+  'payDays.add': 'Afbetalingsplan of andere dag toevoegen',
+  'payDays.addHint': 'De schijven volgen elke maand op dezelfde dag.',
+  'payDays.kind': 'Soort',
+  'payDays.firstDay': 'Eerste dag',
+  'payDays.count': 'Hoeveel maanden',
+  'payDays.countHint': 'Van 1 tot 60. Vul 1 in voor één betaling.',
+  'payDays.countWrong': 'Er is niets bewaard. Vul 1 tot 60 maanden in.',
+  'payDays.ticked': 'Aangevinkt',
+  'withheld.title': 'Bedragen die klanten inhielden',
+  'withheld.hint':
+    'Hielden klanten een deel van een factuur in voor sociale of fiscale schulden, dan zet dit blad alles op een rij en zegt het aan wie je iets vraagt.',
+  'withheld.show': 'Blad maken',
+  'withheld.off': 'Flie heeft hiervoor de betalingen van je klanten nodig, en die staan uit.',
+  'withheld.none': 'Bij de betalingen van je klanten is geen ingehouden bedrag genoteerd.',
+  'withheld.total': 'Samen: {amount}',
+  'withheld.truncated': 'Niet elke factuur staat op dit blad: het zijn er te veel.',
+  'withheld.askCustomer':
+    'Elke klant: vraag een bewijs van de betaling, met de dag, het bedrag en het factuurnummer.',
+  'withheld.askRsz':
+    'De RSZ, voor het deel voor sociale schulden: vraag hoe het voor je schuld werd gebruikt, en vraag terug wat overblijft. Ze betaalt dat op aanvraag terug binnen drie maanden na het kwartaal van je aanvraag, zodra ze al je aangiften heeft en er geen onderzoek loopt (koninklijk besluit van 27 december 2007, art. 25).',
+  'withheld.askOthers':
+    'Werd voor sociale schulden maar 15% ingehouden, vraag het dan aan het RSVZ; bij 50% aan de RSZ en het RSVZ. Vraag een schuld voor de zegels na bij het fonds.',
+  'withheld.askTax': 'De FOD Financiën, voor het deel dat daar werd betaald: vraag hetzelfde.',
+  'headcount.title': 'Met hoeveel mensen we zijn',
+  'headcount.hint':
+    'Sommige plichten beginnen bij 20 of 50 mensen. Flie schat met hoeveel jullie zijn, zodat je op tijd kunt navragen.',
+  'headcount.off': 'Deze schatting staat uit.',
+  'headcount.estimate': 'Schatting',
+  'headcount.average': 'Gemiddeld over het voorbije jaar: ongeveer {count} mensen',
+  'headcount.today': 'Vandaag in dienst: {count}',
+  'headcount.state.below': '{limit} mensen: nog niet dichtbij.',
+  'headcount.state.near': '{limit} mensen: dichtbij.',
+  'headcount.state.reached': '{limit} mensen: bereikt of erboven, volgens deze schatting.',
+  'headcount.counting':
+    'Dit is een schatting uit de periodes van tewerkstelling in Flie over de laatste 365 dagen; de Codex over het welzijn op het werk kijkt naar de vier kwartalen ervoor. Wie minder dan drie vierde werkt, telt voor de helft, maar alleen als de deeltijdse uren in Flie staan. Flie neemt 40 uur per week als voltijds. Uitzendkrachten zitten er niet in. Elke wet telt op haar eigen manier: vraag het na bij je sociaal secretariaat.',
+  'headcount.lines': 'Wat kan veranderen',
+  'headcount.none': 'Nu niets om na te kijken.',
+  'headcount.incomplete':
+    'Deze lijst is niet volledig. Sociale verkiezingen en het opleidingsplan staan er bijvoorbeeld niet in. Niet nagekeken door een specialist.',
+  'headcount.note': 'Wat geregeld werd (optioneel)',
+  'headcount.line.own-adviser': 'Preventieadviseur',
+  'headcount.what.own-adviser':
+    'Onder 20 werknemers mag de werkgever zelf preventieadviseur zijn. Vanaf 20 kan iemand anders nodig zijn. Vraag het aan je externe preventiedienst. Welzijnswet, art. 33.',
+  'headcount.line.disconnection': 'Niet bereikbaar zijn na het werk',
+  'headcount.what.disconnection':
+    'Vanaf 20 werknemers moeten hierover afspraken bestaan. Vraag aan je sociaal secretariaat of de sector dat al regelde. Wet van 26 maart 2018, art. 16.',
+  'headcount.line.committee': 'Comité voor preventie en bescherming',
+  'headcount.what.committee':
+    'Opgericht waar gewoonlijk gemiddeld minstens 50 werknemers werken. Vraag het aan je sociaal secretariaat. Welzijnswet, art. 49.',
+  'headcount.line.adviser-course': 'Opleiding van de preventieadviseur',
+  'headcount.what.adviser-course':
+    'In de bouw kan vanaf 50 werknemers een erkende cursus van minstens niveau II gevraagd worden. Vraag het aan je externe preventiedienst. Codex over het welzijn op het werk, art. II.1-21.',
+  'choices.headcount.title': 'Dicht bij 20 of 50 mensen',
+  'choices.headcount.question':
+    'Schat Flie hoeveel mensen voor je werken, en zegt het wanneer 20 of 50 dichtbij is?',
+  'choices.headcount.off': 'Nee: Flie telt niets',
+  'choices.headcount.on': 'Ja: beheerders zien de schatting en een korte lijst',
+  'choices.headcount.what':
+    'Alleen een aantal, berekend uit de periodes van tewerkstelling die al in Flie staan. Geen namen en geen nieuwe gegevens over mensen. Vanaf ongeveer 18 en 45 mensen zegt een korte lijst wat kan veranderen en aan wie je het vraagt. Zet je het uit, dan wordt de lijst verborgen en niets gewist.',
+  'choices.headcount.law':
+    'Het telt de dagen in dienst zoals art. II.1-2 van de codex over het welzijn op het werk. Andere wetten tellen anders, dus het blijft een schatting. Een specialist heeft dit niet nagekeken.',
+  'choices.headcount.link': 'Schatting openen',
+  'premises.unknownDiesel': 'Niet gekend. Vul het gewicht in en of het vlamsymbool erop staat.',
+  'preventionService.title': 'De rekening van de preventiedienst',
+  'preventionService.hint':
+    'Controleer wat je externe preventiedienst aanrekent, bekijk wat inbegrepen is en weet wat de laatste dag is om op te zeggen.',
+  'preventionService.add': 'Een jaar toevoegen',
+  'preventionService.changing': 'Het jaar wijzigen',
+  'preventionService.years': 'Jaren',
+  'preventionService.year': 'Jaar',
+  'preventionService.rate': 'Tarief per werknemer voor een volledig jaar (€)',
+  'preventionService.rateHint':
+    'Zoals op de rekening staat, zonder btw. Het verandert elk jaar. Met hoogstens vijf werknemers op 30 november van het jaar ervoor geldt een lager minimumtarief (art. II.3-15, § 2): kijk na welk tarief de dienst gebruikte.',
+  'preventionService.billed': 'Aangerekend vast bedrag, zonder btw (€)',
+  'preventionService.invoice': 'Factuurnummer',
+  'preventionService.group': 'Tariefgroep (1 tot 5)',
+  'preventionService.groupHint':
+    'Bouwnijverheid als hoofdactiviteit (NACE 41, 42, 43) is groep 5 (Codex, bijlage II.3-1). Een andere hoofdactiviteit kan een andere groep hebben: kijk op je contract of rekening.',
+  'preventionService.adviser': 'Eigen preventieadviseur met niveau I of II',
+  'preventionService.adviserHint': 'Dit bepaalt hoe vaak de dienst langskomt en wat inbegrepen is.',
+  'preventionService.yes': 'Ja',
+  'preventionService.no': 'Nee',
+  'preventionService.visited': 'Laatste bezoek van de dienst',
+  'preventionService.rateShown': '{amount} per werknemer',
+  'preventionService.billedShown': '{amount} aangerekend',
+  'preventionService.groupShown': 'tariefgroep {group}',
+  'preventionService.visitedShown': 'bezocht op {day}',
+  'preventionService.count': 'Wie telt mee',
+  'preventionService.whole': 'In alle twaalf maanden: {count}.',
+  'preventionService.part': 'In een deel van het jaar: {count}.',
+  'preventionService.examined':
+    'Vink aan wie dat jaar een eigen prestatie kreeg, zoals een onderzoek: dan is het volledige bedrag verschuldigd. Flie bewaart en verstuurt de vinkjes niet.',
+  'preventionService.month': '{name}: {count} maand',
+  'preventionService.months': '{name}: {count} maanden',
+  'preventionService.expected':
+    'Verwacht: {amount} ({full} volledige bedragen en {twelfths} twaalfden)',
+  'preventionService.same': 'Op de rekening staat hetzelfde bedrag.',
+  'preventionService.more':
+    'Op de rekening staat {billed}: {amount} meer dan verwacht. Vraag de dienst welke werknemers hij telde.',
+  'preventionService.less': 'Op de rekening staat {billed}: {amount} minder dan verwacht.',
+  'preventionService.noRate': 'Vul het tarief van de rekening in om het verwachte bedrag te zien.',
+  'preventionService.countLaw':
+    'Uit de tewerkstellingen van je eigen werknemers in Flie: een twaalfde van het tarief per kalendermaand met minstens één dag (Codex over het welzijn op het werk, art. II.3-15). Hoe leerlingen, studenten en flexi-jobbers tellen, staat niet vast: vraag het de dienst. Nagekeken door AI, niet door een jurist.',
+  'preventionService.notice': 'Het contract opzeggen',
+  'preventionService.lastDay':
+    'Een opzegging ten laatste op {day} beëindigt het contract op {end}.',
+  'preventionService.noticeDay': 'Dag waarop je opzegt',
+  'preventionService.noticeEnd': 'Opzegging op {day}: het contract eindigt op {end}.',
+  'preventionService.noticeLaw':
+    'Minstens zes maanden vanaf de eerste dag van de volgende maand, altijd eindigend op 31 december (art. II.3-13). Je contract kan meer bepalen: lees het eerst.',
+  'preventionService.included': 'Wat inbegrepen is',
+  'preventionService.ask.group':
+    'Welke tariefgroep gebruikt je dienst voor jou? Vul ze hierboven in om te zien wanneer het volgende bezoek moet komen.',
+  'preventionService.ask.adviser':
+    'Heeft het bedrijf een eigen preventieadviseur met niveau I of II? Het volgende bezoek hangt ervan af.',
+  'preventionService.ask.visit':
+    'Geen bezoek genoteerd, en geen contract bij Preventiedocumenten om het eerste vanaf te tellen.',
+  'preventionService.firstVisit':
+    'Geen bezoek genoteerd. Het eerste moet er ten laatste op {day} zijn.',
+  'preventionService.nextVisit': 'Het volgende bezoek moet er ten laatste op {day} zijn.',
+  'preventionService.lateVisit':
+    'Volgens de Codex moest er ten laatste op {day} een bezoek zijn, en er is er sindsdien geen genoteerd: vraag het aan de dienst.',
+  'preventionService.includedLaw':
+    'Voor een bedrijf zonder eigen preventieadviseur van niveau I of II (art. II.3-16). Met zo iemand wordt de bijdrage omgezet in preventie-eenheden: vraag de dienst naar het saldo. Bezoeken: art. II.3-54 en II.3-55.',
+  'preventionService.missing':
+    'Vink aan wat je vroeg maar niet kreeg, voor een brief aan de dienst.',
+  'preventionService.service.risks': 'Hulp bij de risicoanalyse',
+  'preventionService.service.measures': 'Voorstellen voor preventiemaatregelen',
+  'preventionService.service.health':
+    'Gezondheidstoezicht: onderzoeken, spontane raadplegingen, bezoeken vóór de werkhervatting',
+  'preventionService.service.health-file':
+    'Inzage van werknemers in hun gezondheidsdossier binnen vijf werkdagen',
+  'preventionService.service.screens': 'Hulp bij beeldschermwerk',
+  'preventionService.service.food': 'Hulp bij voedselhygiëne',
+  'preventionService.service.committee': 'De vergaderingen van het Comité bijwonen',
+  'preventionService.service.accident': 'Bijstand na een ernstig arbeidsongeval, tot vijf uur',
+  'preventionService.service.psychosocial':
+    "Een verzoek van een werknemer over psychosociale risico's (een formeel verzoek: tot de werkgever verneemt wie het vroeg)",
+  'preventionService.service.visits': 'Het verkennende bezoek en de periodieke bedrijfsbezoeken',
+  'preventionService.service.advice': 'Het beleidsadvies',
+  'preventionService.service.inventory': 'De online inventaris van de prestaties',
+  'preventionService.letter': 'Ingebrekestelling van de preventiedienst',
+  'preventionService.letter.to': 'Aan {service}',
+  'preventionService.letter.date': '{day}',
+  'preventionService.letter.ask':
+    'In ruil voor de forfaitaire minimumbijdrage heeft ons bedrijf recht op de prestaties van artikel II.3-16 van de Codex over het welzijn op het werk. Deze werden niet uitgevoerd. Wij stellen u in gebreke om dat alsnog te doen (artikel II.3-21 van de Codex):',
+  'preventionService.letter.answer':
+    'Laat ons schriftelijk weten op welke dag elk ervan wordt uitgevoerd.',
+  'preventionService.letter.copy':
+    'Een afschrift van deze ingebrekestelling moet aan uw adviescomité worden voorgelegd.',
+  'preventionService.letter.sign': 'Naam en handtekening: …………………………',
+  'preventionService.letterLaw':
+    'Flie verstuurt niets. Blijft de dienst na deze ingebrekestelling kennelijk in gebreke, dan is de forfaitaire minimumbijdrage volgens de Codex niet verschuldigd (art. II.3-21). Of dat zo is, kan betwist worden: win advies in voor je stopt met betalen.',
+  'preventionNotice.title': 'Jaarlijks bericht over de arbeidsarts',
+  'preventionNotice.intro':
+    'Eén keer per jaar herinner je alle werknemers eraan dat ze zelf naar de arbeidsarts mogen, en je hangt op bij wie ze terechtkunnen. Flie drukt het blad af; jij controleert het en hangt het op.',
+  'preventionNotice.add': 'Een contact toevoegen',
+  'preventionNotice.change': 'Het contact wijzigen',
+  'preventionNotice.kind': 'Wie is het',
+  'preventionNotice.kind.adviser': 'Preventieadviseur arbeidsveiligheid',
+  'preventionNotice.kind.physician': 'Arbeidsarts',
+  'preventionNotice.kind.psychosocial': 'Preventieadviseur psychosociale aspecten',
+  'preventionNotice.kind.confidential': 'Vertrouwenspersoon',
+  'preventionNotice.kind.service': 'Externe preventiedienst',
+  'preventionNotice.name': 'Naam',
+  'preventionNotice.phone': 'Telefoon',
+  'preventionNotice.email': 'E-mail',
+  'preventionNotice.reach': 'Vul een telefoonnummer, een e-mailadres of allebei in.',
+  'preventionNotice.worker': 'Eigen werknemer (optioneel)',
+  'preventionNotice.workerHint':
+    'Dan verdwijnt het contact wanneer de gegevens van deze persoon worden gewist.',
+  'preventionNotice.noWorker': 'Geen eigen werknemer',
+  'preventionNotice.list': 'Bij wie werknemers terechtkunnen',
+  'preventionNotice.none': 'Nog geen contacten.',
+  'preventionNotice.missing': 'Nog niet genoteerd: {kinds}.',
+  'preventionNotice.sheet': 'Het blad om op te hangen',
+  'preventionNotice.never': 'Nog niet afgedrukt.',
+  'preventionNotice.again':
+    'Een contact veranderde nadat je het blad op {day} afdrukte. Druk het opnieuw af.',
+  'preventionNotice.next': 'Afgedrukt op {day}. Opnieuw nodig tegen {next}.',
+  'preventionNotice.languages': 'Talen op het blad',
+  'preventionNotice.translated':
+    'Geschreven en vertaald door AI: laat iemand die de taal spreekt het eerst lezen.',
+  'preventionNotice.hang': 'Hang het blad waar iedereen langskomt, zoals het depot en de werfkeet.',
+  'preventionNotice.printedToday': 'Ik heb het vandaag afgedrukt',
+  'preventionNotice.printed': 'Afgedrukt op {day}',
+  'preventionNotice.tell': 'Persoonlijk vertellen',
+  'preventionNotice.tellHint':
+    'Je eigen werknemers zonder login in Flie. De wet vraagt om alle werknemers te herinneren en zegt niet hoe: zorg dat ook de anderen het blad zien of een bericht krijgen.',
+  'preventionNotice.tellNone': 'Iedereen heeft een login.',
+  'preventionNotice.law':
+    'Codex over het welzijn op het werk, art. I.2-17, I.4-9 en I.4-71/4. De wet vraagt de herinnering één keer per jaar en noemt geen aantal voor het bezoek vóór de werkhervatting. Of een scherm een gemakkelijk toegankelijke plaats is, staat niet vast: druk het blad dus af. Nagekeken door AI, niet door een jurist.',
+  'office.due.doctorNotice': 'Jaarlijks bericht over de arbeidsarts af te drukken: {count}',
+  'choices.preventionContacts.title': 'Jaarlijks bericht over de arbeidsarts',
+  'choices.preventionContacts.question':
+    'Wil je dat Flie je preventiecontacten bewaart, het bericht afdrukt en je elk jaar herinnert?',
+  'choices.preventionContacts.on': 'Ja, versleuteld',
+  'choices.preventionContacts.what':
+    'Naam, telefoon en e-mail van je preventieadviseurs, de externe dienst en een vertrouwenspersoon als je die hebt. Niets over iemands gezondheid. Alleen beheerders zien het hier, en ze kunnen het altijd verwijderen.',
+  'choices.preventionContacts.law':
+    'Een werkgever herinnert alle werknemers er elk jaar aan dat ze een raadpleging mogen vragen, en toont de namen op een gemakkelijke plaats (Codex over het welzijn op het werk, art. I.4-9 en I.2-17). Flie blokkeert niets.',
+  'choices.preventionContacts.link': 'Het bericht openen',
+  'office.due.workRules': 'Arbeidsreglement te verzenden of opnieuw na te kijken: {count}',
+  'workRulesText.title': 'Arbeidsreglement bijhouden',
+  'workRulesText.intro':
+    'Wat het arbeidsreglement moet bevatten, de stappen van een wijziging en waar een afschrift ligt. U schrijft de tekst en verzendt het afschrift zelf: Flie leest het reglement niet en zegt niet of het in orde is.',
+  'workRulesText.contents': 'Wat erin moet staan',
+  'workRulesText.allTicked': 'Elke regel heeft een antwoord.',
+  'workRulesText.open': 'Regels die ontbreken of nog niet aangevinkt zijn: {count}',
+  'workRulesText.neverReviewed': 'Nog niet genoteerd wanneer de hele tekst laatst is nagekeken.',
+  'workRulesText.reviewDue':
+    'De hele tekst is laatst nagekeken op {day}, meer dan een jaar geleden.',
+  'workRulesText.lastReviewed': 'De hele tekst is laatst nagekeken op {day}.',
+  'workRulesText.reviewed': 'Ik heb vandaag de hele tekst nagekeken',
+  'workRulesText.contentsLaw':
+    'Wet van 8 april 1965, art. 6, § 1. Ploegen, flexibele, glijdende of wisselende uurroosters vragen meer (art. 6, § 1, 1°, 6/1 en 6/2). Andere wetten voegen inhoud toe, zoals bij wie men terechtkan voor psychosociale risico’s en het alcohol- en drugsbeleid. Nagekeken door AI, niet door een jurist.',
+  'workRulesText.law': 'Art. 6, § 1, {law}',
+  'workRulesText.since': 'gevraagd sinds {day}',
+  'workRulesText.changed': 'deze regel is gewijzigd op {day}',
+  'workRulesText.notTicked': 'staat er niet in, of nog niet nagekeken',
+  'workRulesText.answer.yes': 'Staat erin',
+  'workRulesText.answer.no': 'Ontbreekt',
+  'workRulesText.answer.not-needed': 'Niet voor ons',
+  'workRulesText.item.hours':
+    'Begin en einde van de arbeidsdag, rusttijden en vrije dagen, of het kader van de gewone arbeidstijd',
+  'workRulesText.item.part-time':
+    'Deeltijdse werknemers met een variabel uurrooster: wanneer zij kunnen werken, en hoe en hoe vroeg zij hun uurrooster krijgen',
+  'workRulesText.item.measuring':
+    'Hoe het werk wordt gemeten en gecontroleerd om het loon te bepalen',
+  'workRulesText.item.pay': 'Hoe, wanneer en waar het loon wordt betaald',
+  'workRulesText.item.ending':
+    'Hoe de overeenkomst eindigt: vormvereisten, opzegtermijnen en de termijn om in beroep te gaan, of een verwijzing naar de wet',
+  'workRulesText.item.urgent':
+    'Dringende redenen die de overeenkomst zonder opzegging kunnen beëindigen',
+  'workRulesText.item.supervisors': 'Rechten en plichten van het toezichthoudend personeel',
+  'workRulesText.item.penalties':
+    'Straffen, het bedrag en de bestemming van geldboeten, en wat zij bestraffen',
+  'workRulesText.item.appeal': 'Hoe een werknemer een straf kan betwisten',
+  'workRulesText.item.first-aider': 'Waar de persoon die eerste hulp verleent te bereiken is',
+  'workRulesText.item.first-aid-box': 'Waar de verbandkist staat',
+  'workRulesText.item.holidays':
+    'Duur van de jaarlijkse vakantie en hoe zij wordt toegekend, of een verwijzing naar de wet',
+  'workRulesText.item.closure': 'Data van de collectieve vakantie',
+  'workRulesText.item.sick-holiday': 'Wat een werknemer doet die ziek wordt tijdens de vakantie',
+  'workRulesText.item.council': 'Namen van de leden van de ondernemingsraad',
+  'workRulesText.item.committee': 'Namen van de leden van het comité voor preventie en bescherming',
+  'workRulesText.item.delegation': 'Namen van de leden van de vakbondsafvaardiging',
+  'workRulesText.item.doctors':
+    'Artsen bij wie een werknemer na een ongeval terechtkan als die ver van de medische dienst van het bedrijf woont',
+  'workRulesText.item.inspection': 'Adres van de inspectiediensten',
+  'workRulesText.item.agreements':
+    'Collectieve arbeidsovereenkomsten die gelden, en het paritair orgaan waar zij gesloten zijn',
+  'workRulesText.item.archive':
+    'Wie elektronische overeenkomsten en documenten bewaart, en hoe een werknemer erbij kan',
+  'workRulesText.item.training':
+    'Het recht op opleiding, of een verwijzing naar de regels daarover',
+  'workRulesText.item.social-security': 'De socialezekerheidsinstelling die de bijdragen ontvangt',
+  'workRulesText.item.sick-contact':
+    'Hoe contact wordt gehouden met arbeidsongeschikte werknemers: wie dat doet en hoe vaak',
+  'workRulesText.flieHours': 'In Flie: {days}, tussen {from} en {to}{week}',
+  'workRulesText.weekly': 'per week',
+  'workRulesText.flieClosure': 'In Flie: {days}',
+  'workRulesText.flieHolds': 'In Flie: {text}',
+  'workRulesText.changes': 'Een nieuwe tekst of een wijziging',
+  'workRulesText.council': 'Het bedrijf heeft een ondernemingsraad',
+  'workRulesText.councilNote':
+    'Met een ondernemingsraad geldt een andere procedure: de raad stelt het reglement zelf op (wet van 8 april 1965, art. 11). Flie volgt die niet op. De afschriften voor de inspectie, de werknemers en de werven blijven nodig.',
+  'workRulesText.what': 'Wat wijzigt',
+  'workRulesText.procedure': 'Hoe het wijzigt',
+  'workRulesText.procedureHint':
+    'Kies “zonder” alleen voor de wijzigingen die onder het formulier staan.',
+  'workRulesText.posting': 'Aangeplakt, met vijftien dagen voor opmerkingen',
+  'workRulesText.exempt': 'Zonder de vijftien dagen',
+  'workRulesText.postedOn': 'Aangeplakt op',
+  'workRulesText.postedHint': 'Nodig als het wordt aangeplakt.',
+  'workRulesText.remarks': 'Opmerkingen van werknemers',
+  'workRulesText.remarksNo': 'Geen',
+  'workRulesText.remarksYes': 'Ja',
+  'workRulesText.startsOn': 'Treedt in werking op',
+  'workRulesText.startsHint':
+    'Nodig zonder de vijftien dagen, en nadat opmerkingen geregeld zijn. Laat het anders leeg: Flie telt het.',
+  'workRulesText.sentOn': 'Afschrift verzonden aan de inspectie op',
+  'workRulesText.handedOn': 'Elke werknemer kreeg een afschrift op',
+  'workRulesText.exemptLaw':
+    'Zonder de vijftien dagen (art. 14), onder meer: de data van de collectieve vakantie en vervangingsdagen; de duur van de vakantie; de namen van de leden van raad, comité en afvaardiging; de adressen van de inspectiediensten; de plaats van de eerste hulp; opzegtermijnen en vormvereisten bij het einde van een overeenkomst; de collectieve arbeidsovereenkomsten; en ziekte tijdens de vakantie. Niet de dringende redenen, de opleiding, de socialezekerheidsinstelling of het contact bij ziekte: plak die aan. Er gaat wel een afschrift naar de inspectie.',
+  'workRulesText.step.posted':
+    'Aangeplakt op {day}. Elke werknemer kan een afschrift van het ontwerp vragen.',
+  'workRulesText.step.remarks':
+    'Werknemers kunnen opmerkingen noteren tot en met {day}. Stuur daarna het register naar de inspectie.',
+  'workRulesText.step.conciliation':
+    'Er waren opmerkingen. De inspectie deelt ze binnen vier dagen mee: plak ze aan. Daarna heeft zij dertig dagen om te verzoenen. Lukt dat, dan treedt de wijziging in werking op de achtste dag erna; anders beslist het paritair comité. Vul de dag in zodra u die kent.',
+  'workRulesText.step.ifNone':
+    'De volgende dagen gelden alleen als niemand een opmerking maakte, bij u of bij de inspectie.',
+  'workRulesText.step.exempt': 'Gewijzigd zonder de vijftien dagen.',
+  'workRulesText.step.effective':
+    'Treedt in werking op {day}. Dateer en onderteken de tekst. Werd hij aangeplakt, vermeld er dan ook in dat de werknemers regelmatig zijn geraadpleegd.',
+  'workRulesText.step.send': 'Stuur een afschrift naar de inspectie, uiterlijk op {day}.',
+  'workRulesText.step.sent': 'Afschrift verzonden aan de inspectie op {day}.',
+  'workRulesText.step.hand': 'Geef elke werknemer een afschrift, en leg er een op elke werf.',
+  'workRulesText.step.handed': 'Elke werknemer kreeg een afschrift op {day}.',
+  'workRulesText.stepsLaw':
+    'Wet van 8 april 1965, art. 12 tot 15. Volgens de FOD Werkgelegenheid gaat het afschrift naar de regionale directie van Toezicht op de Sociale Wetten, ook online: www.arbeidsreglement.belgie.be. Nagekeken door AI, niet door een jurist.',
+  'workRulesText.sites': 'Een afschrift op elke werf',
+  'workRulesText.sitesOpen': 'Geen afschrift van de laatste tekst genoteerd voor: {sites}',
+  'workRulesText.siteMissing': 'Geen afschrift genoteerd',
+  'workRulesText.siteOld': 'Afschrift gelegd op {day}, vóór de laatste tekst',
+  'workRulesText.siteThere': 'Afschrift gelegd op {day}',
+  'workRulesText.place': 'Vandaag ligt er een afschrift',
+  'workRulesText.placeOne': 'Vandaag ligt er een afschrift op {site}',
+  'workRulesText.noSites': 'Geen actieve werven.',
+  'workRulesText.sitesLaw':
+    'Op elke plaats waar het bedrijf werknemers tewerkstelt ligt een afschrift (art. 15). Of een elektronisch afschrift volstaat, is niet bekend.',
+  'workRulesText.notice': 'Waar het arbeidsreglement te lezen is',
+  'workRulesText.noticeWhere':
+    'Hang dit op een zichtbare en toegankelijke plaats; plak ontwerpen op dezelfde plaats aan.',
+  'workRulesText.noticeText': 'U kunt het arbeidsreglement en de wijzigingen hier lezen: {place}',
+  'workRulesText.noticeRight':
+    'U kunt het op elk moment lezen, zonder iemand iets te vragen. De werkgever geeft u ook een afschrift.',
+  'workRulesText.dated': 'Datum en handtekening van de werkgever:',
+  'workRulesText.remarksSheet': 'Opmerkingen bij het ontwerp van arbeidsreglement',
+  'workRulesText.remarksFor': 'Ontwerp: {name}. Opmerkingen kunnen van {from} tot en met {to}.',
+  'workRulesText.remarksBlank':
+    'Ontwerp: ………………………………… Aangeplakt op: ……………… Opmerkingen kunnen gedurende vijftien dagen vanaf die dag.',
+  'workRulesText.remarksRight':
+    'Binnen dezelfde vijftien dagen kunt u uw opmerkingen ook ondertekend naar de inspectie sturen, die uw naam niet mag bekendmaken. Uw personeels- of vakbondsafvaardiging kan beide voor u doen.',
+  'workRulesText.signSheet': 'Afschrift van het arbeidsreglement ontvangen',
+  'workRulesText.signText':
+    'Ik heb een afschrift ontvangen van het arbeidsreglement of van de wijziging van: ………………………………',
+  'workRulesText.signLaw':
+    'Zonder afschrift kan het reglement niet tegen die werknemer worden ingeroepen (art. 4). De wet vraagt alleen van studenten een handtekening; voor de anderen is het uw bewijs.',
+  'workRulesText.day': 'Datum',
+  'workRulesText.name': 'Naam',
+  'workRulesText.remark': 'Opmerking',
+  'workRulesText.signature': 'Handtekening',
+  'competent.title': 'Bevoegde personen voor risicowerk',
+  'competent.intro':
+    'Noteer wie je bedrijf bevoegd vindt voor afbraak, bekisting en stutten, zware constructies en steigers. De startklaar-controle vraagt dan wie toezicht houdt wanneer niemand van deze lijst gepland is; voor een steiger vraagt zij naar de controle.',
+  'competent.add': 'Een persoon toevoegen',
+  'competent.change': 'De persoon wijzigen',
+  'competent.worker': 'Werknemer',
+  'competent.workerHint': 'Alleen mensen die vandaag bij jou werken en nog niet op de lijst staan.',
+  'competent.kinds': 'Bevoegd voor',
+  'competent.reason': 'Waarom (optioneel)',
+  'competent.reasonHint': 'Bijvoorbeeld een opleiding of jaren ervaring. Niets over gezondheid.',
+  'competent.list': 'Op de lijst',
+  'competent.none': 'Nog niemand.',
+  'competent.decide':
+    'De wet zegt niet welk diploma of welke ervaring iemand bevoegd maakt. Je bedrijf beslist, samen met je preventieadviseur. Deze lijst bewijst geen bevoegdheid.',
+  'competent.scaffold':
+    'Voor steigers ligt dat anders: wie je aanwijst, moet het via een opleiding geleerd hebben (Codex over het welzijn op het werk, art. IV.5-7); ervaring alleen volstaat niet. Ook wie ze opbouwt, wijzigt, afbreekt of erop werkt, heeft een opleiding nodig (art. IV.5-14 en IV.5-15). Bewaar die opleidingen in het dossier.',
+  'risk.title': 'Risicowerk op deze opdracht',
+  'risk.intro':
+    'Flie leest dit niet uit de tekst van de opdracht: iemand op kantoor vinkt het aan. Een vinkje blokkeert niets; de startklaar-controle stelt dan een vraag.',
+  'risk.link': 'Risicowerk',
+  'risk.kind.demolition': 'Gevaarlijke afbraak',
+  'risk.kind.formwork': 'Bekisting, tijdelijke stutten en schoren',
+  'risk.kind.structure': 'Metaal- en betonconstructies en prefabelementen',
+  'risk.kind.scaffold': 'Steiger',
+  'risk.hint.demolition':
+    'Alleen gepland en uitgevoerd onder toezicht van een bevoegde persoon, wanneer het werk gevaar kan opleveren. De wet somt niet op wanneer dat is; je bedrijf oordeelt.',
+  'risk.hint.formwork': 'Alleen opgebouwd en afgebroken onder toezicht van een bevoegde persoon.',
+  'risk.hint.structure':
+    'Alleen gemonteerd en gedemonteerd onder toezicht van een bevoegde persoon.',
+  'risk.hint.scaffold':
+    'Nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik of slecht weer. Gebruikt je eigen ploeg hem, ook als iemand anders hem bouwde? Dan wijst je bedrijf zelf een bevoegde persoon aan (Codex, art. IV.5-7 en IV.5-13): vink “onderaannemer” niet aan.',
+  'risk.marked': 'Deze opdracht bevat dit werk',
+  'risk.bySubcontractor': 'Een onderaannemer doet het en hun eigen persoon let erop',
+  'risk.lastOn': 'Laatste dag van dit werk (optioneel)',
+  'risk.lastOnHint': 'Laat leeg wanneer het alleen de geplande dag is.',
+  'risk.repeatDays': 'Nieuwe controle na hoeveel dagen (optioneel)',
+  'risk.repeatHint':
+    'De wet vraagt geregelde controles en noemt geen aantal. Je bedrijf kiest het.',
+  'risk.notMarked': 'Niet aangevinkt voor deze opdracht.',
+  'risk.saidOwn': 'Aangevinkt door het kantoor.',
+  'risk.saidSubcontractor':
+    'Aangevinkt door het kantoor: de eigen persoon van de onderaannemer let erop.',
+  'risk.until': 'Tot en met {day}.',
+  'risk.law':
+    'Koninklijk besluit van 25 januari 2001 over de tijdelijke of mobiele bouwplaatsen, bijlage III, deel B, afdeling II, punten 6, 11 en 12. Niet duidelijk: wie bevoegd is, of toezicht de hele dag betekent, en wanneer afbraak gevaarlijk is. Nagekeken door AI, niet door een jurist.',
+  'scaffold.title': 'Steigercontroles',
+  'scaffold.hint':
+    'Noteer telkens wanneer iemand die bevoegd is de steiger hier nakijkt. Het werkt ook zonder signaal.',
+  'scaffold.add': 'Een controle noteren',
+  'scaffold.day': 'Dag van de controle',
+  'scaffold.remark': 'Wat je zag',
+  'scaffold.remarkHint':
+    'Nodig bij een opmerking of bij “Niet gebruiken”. Noem de steiger als er meer dan één staat, en geen mensen.',
+  'scaffold.result': 'Wat heb je vastgesteld?',
+  'scaffold.result.in-order': 'In orde',
+  'scaffold.result.remark': 'Opmerking',
+  'scaffold.result.do-not-use': 'Niet gebruiken',
+  'scaffold.list': 'Controles op deze werf',
+  'scaffold.none': 'Nog geen controles.',
+  'scaffold.state.never': 'Nog geen controle genoteerd op deze werf.',
+  'scaffold.state.do-not-use':
+    'De laatste controle zegt: niet gebruiken. Noteer een nieuwe zodra het hersteld is.',
+  'scaffold.state.weather':
+    'Het werk lag stil door het weer op {day}, en sindsdien is er geen controle genoteerd.',
+  'scaffold.law':
+    'Koninklijk besluit van 25 januari 2001, bijlage III, deel B, afdeling II, punt 6: nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik, slecht weer, een aardschok of iets anders dat de sterkte of stabiliteit kan hebben aangetast. Flie kent alleen de weerstops die hier genoteerd zijn. Flie kijkt naar de laatste controle van de hele werf: ga bij meer steigers, of een nieuwe, elke steiger zelf na. Nagekeken door AI, niet door een jurist.',
+  'ready.openRisks': 'Risicowerk openen',
+  'ready.code.risk-supervisor':
+    '{site}: dit werk staat op de opdracht ({kind}), en niemand van je lijst met bevoegde personen is daar gepland. Wie houdt toezicht?',
+  'ready.scaffold.never':
+    '{site}: er is geen steigercontrole genoteerd. Wie kijkt de steiger na vóór gebruik?',
+  'ready.scaffold.do-not-use':
+    '{site}: de steigercontrole van {day} zegt “niet gebruiken”, en er is geen latere genoteerd.',
+  'ready.scaffold.weather':
+    '{site}: het werk lag stil door het weer op {day}, en sindsdien is er geen steigercontrole genoteerd.',
+  'ready.scaffold.interval':
+    '{site}: de laatste steigercontrole was op {day}, langer geleden dan je bedrijf koos.',
+  'ready.scaffold.nobody': 'Niemand van je lijst voor steigers is daar gepland.',
+  'choices.competentPersons.title': 'Bevoegde persoon voor risicowerk',
+  'choices.competentPersons.question':
+    'Wil je dat Flie vraagt wie toezicht houdt op afbraak, stutten en zware constructies, en of een steiger is nagekeken?',
+  'choices.competentPersons.on': 'Ja, versleuteld',
+  'choices.competentPersons.what':
+    'Een lijst van de mensen die je bedrijf bevoegd vindt, alleen voor beheerders; een vinkje op opdrachten; en steigercontroles die een werfleider ter plaatse noteert. Je kunt het altijd verwijderen.',
+  'choices.competentPersons.law':
+    'Sommige werken op bouwplaatsen mogen alleen onder toezicht van een bevoegde persoon, en steigers worden door zo iemand nagekeken (koninklijk besluit van 25 januari 2001, bijlage III). De wet zegt niet wie bevoegd is. Flie blokkeert niets.',
+  'choices.competentPersons.link': 'De lijst openen',
+  'dust.title': 'Stof van steen, hout en diesel',
+  'dust.intro':
+    'Kies welke hiervan bij jullie werk vrijkomen. Flie drukt dan de nota voor de werknemers af, herinnert je voor er een jaar voorbij is, en laat je het aanvinken op een opdracht. Zolang hier niets staat, verandert er nergens iets.',
+  'dust.kinds': 'Wat bij ons werk vrijkomt',
+  'dust.none': 'Nog niets gekozen.',
+  'dust.kind': 'Soort stof',
+  'dust.kind.quartz': 'Kwartsstof (zagen, slijpen of boren in beton, steen, baksteen, tegels)',
+  'dust.kind.hardwood': 'Stof van hardhout',
+  'dust.kind.diesel': 'Uitlaatgassen van dieselmotoren',
+  'dust.changeOne': 'Wijzigen: {kind}',
+  'dust.removeOne': 'Verwijderen: {kind}',
+  'dust.work': 'Bij welk werk (optioneel)',
+  'dust.workHint': 'Komt op de nota. Geen namen van mensen.',
+  'dust.water': 'Nat werken',
+  'dust.extraction': 'Afzuiging',
+  'dust.vacuum': 'Bouwstofzuiger',
+  'dust.mask': 'Masker',
+  'dust.maskHint': 'Welk masker volstaat, volgt uit je risicoanalyse.',
+  'dust.mask.ffp2': 'FFP2',
+  'dust.mask.ffp3': 'FFP3',
+  'dust.mask.half-mask': 'Halfgelaatsmasker met P3-filter',
+  'dust.mask.powered': 'Masker of kap met aangedreven lucht',
+  'dust.mask.other': 'Een ander',
+  'dust.analysisOn': 'Dag van de laatste risicoanalyse',
+  'dust.analysisHint': 'Je maakt ze met je preventiedienst; Flie bewaart alleen de dag.',
+  'dust.analysisNone': 'Geen datum genoteerd voor de risicoanalyse.',
+  'dust.analysisLast':
+    'Laatste risicoanalyse: {day}. Herhaal ze tegen {until}, en vroeger als het werk verandert.',
+  'dust.analysisPast': 'Laatste risicoanalyse: {day}, een jaar geleden of langer.',
+  'dust.analysisLaw':
+    'De Codex vraagt deze risicoanalyse minstens één keer per jaar en bij elke wijziging die de blootstelling kan beïnvloeden (art. VI.2-3).',
+  'dust.note': 'De nota voor elke werknemer',
+  'dust.noteHint':
+    'Geschreven door AI op basis van de maatregelen hierboven. Laat je preventieadviseur ze nalezen en aanvullen: de wet vraagt dat ze alle inlichtingen en instructies voor het werk bevat.',
+  'dust.people': 'Wie de instructie kreeg',
+  'dust.peopleHint':
+    'De Codex vraagt om werknemers op te leiden en hun de nota te geven, en dat te herhalen met tussenpozen van hoogstens één jaar zolang ze in de risicozones werken, en vroeger als de risico’s veranderen. Alleen de dag wordt bewaard, bij de veiligheidsgegevens van de werknemer.',
+  'dust.day': 'Dag van de instructie',
+  'dust.who': 'Wie erbij was',
+  'dust.never': 'geen stofinstructie genoteerd',
+  'dust.last': 'laatste stofinstructie genoteerd op {day}',
+  'dust.record': 'De instructie noteren',
+  'dust.young':
+    'Jongere, leerling of jobstudent: dit werk is verboden, tenzij aan de voorwaarden van de Codex is voldaan (art. X.3-8 tot X.3-11). Vraag het eerst aan je preventieadviseur.',
+  'dust.nameList':
+    'De werkgever maakt ook een naamlijst van de werknemers met de blootstelling die ze hadden, die de medische dienst bewaart, en laat hen vóór en tijdens dit werk bij de arbeidsarts gaan (art. VI.2-12, § 3, en VI.2-14). Flie maakt die lijst niet; vraag het aan je preventiedienst. De Codex vraagt ook twee kleerkasten per werknemer, één douche per drie werknemers die samen stoppen (art. VI.2-9), en opleiding voor de leden van het Comité.',
+  'dust.law':
+    'Werk waarbij mensen worden blootgesteld aan inadembaar kwartsstof, stof van hardhout of uitlaatgassen van diesel staat op de lijst van de Codex over het welzijn op het werk (bijlage VI.2-2). Niet duidelijk: wanneer een heel klein werk meetelt, en of platen zoals MDF als hardhout tellen. Wie wordt blootgesteld, hoeveel en hoe lang, bepaal je zelf in je risicoanalyse, met je preventiedienst (art. VI.2-3); Flie doet dat niet. Nagekeken door AI, niet door een jurist.',
+  'risk.kind.dust': 'Stof van steen of hardhout, of uitlaatgassen van diesel',
+  'risk.hint.dust':
+    'De startklaar-controle noemt dan de geplande werknemers zonder stofinstructie in het laatste jaar.',
+  'safety.kind.dust-instruction': 'Stofinstructie (kwarts, hardhout, diesel)',
+  'safety.dustYear':
+    'De Codex vraagt om dit te herhalen met tussenpozen van hoogstens één jaar, dus Flie vult één jaar in (art. VI.2-12, § 1). Vroeger als de risico’s veranderen.',
+  'ready.dust.never':
+    'er is stofwerk aangevinkt op een opdracht op {site}, en er is geen stofinstructie genoteerd. Doet deze persoon dat werk of staat die erbij, geef dan eerst de instructie en de nota.',
+  'ready.dust.last':
+    'er is stofwerk aangevinkt op een opdracht op {site}. Laatste stofinstructie genoteerd: {day}, een jaar geleden of langer. De Codex vraagt om dit elk jaar te herhalen.',
+  'office.due.dust': 'Jaarlijkse risicoanalyse voor stof te herhalen: {count}',
+  'choices.temporaryContracts.title': 'Tijdelijke contracten',
+  'choices.temporaryContracts.question':
+    'Wil je dat Flie let op de soort, het einde en de ondertekening van je contracten?',
+  'choices.temporaryContracts.on': 'Ja, per contract, versleuteld',
+  'choices.temporaryContracts.what':
+    'De soort contract, de laatste dag en de dag van ondertekening. Bij een vervanging vraagt Flie geen naam en geen reden. Alleen beheerders zien dit en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijnen en wist niets.',
+  'choices.temporaryContracts.law':
+    'Een tijdelijk contract staat ten laatste op papier wanneer de werknemer begint, en voor meerdere na elkaar zijn er grenzen (wet van 3 juli 1978, art. 9 tot 11quater). Flie vond geen regel die deze lijst verplicht. Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.temporaryContracts.link': 'Open de tijdelijke contracten',
+  'choices.longService.title': 'Lange dienst: extra verlof en premie',
+  'choices.longService.question': 'Wil je dat Flie toont wie 15, 25, 30 of 35 jaar dienst bereikt?',
+  'choices.longService.on': 'Ja, voor arbeiders',
+  'choices.longService.what':
+    'De dag vanaf wanneer de jaren tellen, zoals jij die bevestigt, en de jaren waarvoor je de extra dagen bij de verlofdagen telde. Versleuteld bewaard. Alleen beheerders zien dit en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijst en wist niets.',
+  'choices.longService.law':
+    'Bouw-cao’s (paritair comité 124) van 26 juni 2023 en 14 mei 2009. Je bedrijf is het extra verlof en de premie verschuldigd en betaalt ze; laat je sociaal secretariaat ze berekenen.',
+  'choices.longService.link': 'Open lange dienst',
+  'officeRecords.error.range': 'Deze datum of dit getal is te hoog of te laag. Kijk het na.',
+  'tempContracts.title': 'Tijdelijke contracten',
+  'tempContracts.intro':
+    'Zie op tijd welk contract niet getekend is, welk binnenkort stopt, en wanneer er te veel of te lange contracten na elkaar komen.',
+  'tempContracts.add': 'Contract toevoegen',
+  'tempContracts.change': 'Contract wijzigen',
+  'tempContracts.kind': 'Soort contract',
+  'tempContracts.kindChoose': 'Kies de soort',
+  'tempContracts.kind.fixed-term': 'Bepaalde tijd',
+  'tempContracts.kind.defined-work': 'Duidelijk omschreven werk',
+  'tempContracts.kind.replacement': 'Vervanging',
+  'tempContracts.kind.no-end': 'Onbepaalde tijd',
+  'tempContracts.replacementHint':
+    'Het geschreven contract noemt zelf wie wordt vervangen, waarom en onder welke voorwaarden. Vul dat hier niet in. Een vervangingscontract kan niet voor wie afwezig is door gebrek aan werk, slecht weer, staking of lock-out.',
+  'tempContracts.endsOn': 'Laatste dag in het contract',
+  'tempContracts.endsHint': 'Nodig bij bepaalde tijd. Laat leeg als het contract geen dag noemt.',
+  'tempContracts.signedOn': 'Getekend op',
+  'tempContracts.signedHint': 'De dag waarop beiden getekend hadden.',
+  'tempContracts.list': 'Contracten',
+  'tempContracts.empty': 'Er staan nog geen contracten in.',
+  'tempContracts.ends': 'laatste dag {date}',
+  'tempContracts.signed': 'getekend op {date}',
+  'tempContracts.note.unsigned':
+    'Niet getekend. Het werk begint op {date}: laat het voor dan tekenen.',
+  'tempContracts.note.unsigned-late':
+    'Niet getekend, en het werk is begonnen. Vraag je sociaal secretariaat wat je moet doen.',
+  'tempContracts.note.signed-late':
+    'Na het begin getekend. Vraag je sociaal secretariaat wat dat betekent.',
+  'tempContracts.note.ends-soon': 'Stopt op {date}. Beslis nu wat erna komt.',
+  'tempContracts.note.runs-on':
+    'De laatste dag was {date}, en de tewerkstelling in Flie loopt door. Loopt het werk ook door, dan kan de wet de regels voor onbepaalde tijd toepassen. Vraag je sociaal secretariaat.',
+  'tempContracts.note.other-end':
+    'De tewerkstelling in Flie heeft een andere laatste dag, of geen. Kijk na welke juist is.',
+  'tempContracts.chain': '{count} contracten, {length}.',
+  'tempContracts.alone': 'Eén contract, {length}.',
+  'tempContracts.gap': 'Er liggen dagen tussen. Flie telt ze toch na elkaar.',
+  'tempContracts.ask': 'Vraag raad voor het volgende.',
+  'tempContracts.limit.four-contracts': 'De gewone grens is vier contracten van bepaalde tijd.',
+  'tempContracts.limit.two-years': 'De gewone grens is samen twee jaar.',
+  'tempContracts.limit.defined-work':
+    'Voor contracten voor omschreven werk na elkaar heb je een goede reden nodig.',
+  'tempContracts.counted':
+    'Flie telt alleen de contracten in deze lijst. Voeg ook de vroegere tijdelijke contracten van een werknemer toe, anders is het aantal te laag. Na een contract van onbepaalde tijd begint de telling opnieuw.',
+  'tempContracts.know.signed':
+    'Een tijdelijk contract wordt per werknemer getekend, ten laatste wanneer het werk begint. Voor bepaalde tijd of omschreven werk kan een bindende cao een uitzondering maken, nooit voor een vervanging.',
+  'tempContracts.know.chain':
+    'Meerdere contracten van bepaalde tijd na elkaar mogen gewoonlijk als het er hoogstens vier zijn, elk minstens drie maanden, en samen hoogstens twee jaar. Met toestemming vooraf: elk minstens zes maanden en samen hoogstens drie jaar. Een goede reden, zoals de aard van het werk, kan ook volstaan.',
+  'tempContracts.know.replacement':
+    'Vervangingscontracten, alleen of samen met contracten van bepaalde tijd, duren hoogstens twee jaar. Er zijn uitzonderingen: vraag je sociaal secretariaat.',
+  'tempContracts.know.sector':
+    'In de bouw telt de tijd in contracten van bepaalde tijd en vervangingscontracten bij jou mee voor de loonschaal en de opzegtermijn van een contract van onbepaalde tijd dat erop volgt.',
+  'tempContracts.know.others':
+    'Uitzendkrachten, studenten en flexi-jobbers volgen andere regels. Zet ze hier niet in.',
+  'tempContracts.source':
+    'Wet van 3 juli 1978, art. 9 tot 11quater; cao PC 124 van 13 september 2007, art. 2. Nagekeken door AI, niet door een jurist. Dit is een hulp: niets wordt tegengehouden.',
+  'tempContracts.reminder': 'Tijdelijke contracten om na te kijken: {count}.',
+  'tempContracts.open': 'Open de contracten',
+  'closureDays.title': 'Bouwverlof: wie heeft te weinig dagen',
+  'closureDays.intro':
+    'Per sluiting in de kalender zie je wiens verlofdagen niet volstaan, om af te drukken voor je sociaal secretariaat. Flie gebruikt de verlofdagen die je invulde.',
+  'closureDays.heading': '{name}, {from} tot en met {to}',
+  'closureDays.fund':
+    'Voor arbeiders kent het vakantiefonds de eerste dag van de hoofdvakantie uit de DmfA-aangifte van het vierde kwartaal. Het koninklijk besluit vraagt die zes weken vooraf: {date}. Is je sluiting verschoven? Vraag je sociaal secretariaat of het fonds dat moet weten.',
+  'closureDays.month':
+    'Na het einde van elke maand ({months}): de elektronische aangifte “ASR scenario 5” voor wie een uitkering vraagt. Bij het begin ook “ASR scenario 2” voor wie bij je bedrijf voor het eerst tijdelijk werkloos is, en in enkele andere gevallen. De sluiting vooraf melden aan de RVA hoeft niet.',
+  'closureDays.open': 'Dagen niet gedekt: {days}',
+  'closureDays.unknown': 'Niet bekend: geen verlofdagen ingevuld',
+  'closureDays.needed': 'Werkdagen in de sluiting: {days}',
+  'closureDays.ownChoice':
+    'Daarvan {days} omdat er op andere dagen verlof is genomen. Daarvoor betaalt de RVA normaal niets.',
+  'closureDays.nobody': 'Niemand was tijdens deze sluiting bij je bedrijf in dienst.',
+  'closureDays.apart': 'Andere regels gelden voor',
+  'closureDays.apartHint': 'Vraag het voor hen aan het uitzendkantoor of je sociaal secretariaat.',
+  'closureDays.kind.agency': 'uitzendkracht',
+  'closureDays.kind.student-contract': 'student',
+  'closureDays.kind.flexi-job': 'flexi-job',
+  'closureDays.none':
+    'Er staat geen bouwverlof in de kalender voor {year}. Voeg het daar eerst toe.',
+  'closureDays.know.count':
+    'Flie neemt de dagen die je invulde, min de correctie, min goedgekeurd verlof op andere dagen, min een vroegere sluiting. Weekends, feestdagen en rustdagen tellen niet mee.',
+  'closureDays.know.first':
+    'Betaald verlof, jeugdvakantie en seniorvakantie worden tijdens de sluiting eerst opgebruikt. Pas daarna kan er een uitkering zijn. Aanvullende vakantie moet niet eerst op: tel die niet mee in het aantal dat je invult.',
+  'closureDays.know.decide':
+    'Flie kent het wettelijke aantal dagen niet. De RVA beslist wie een uitkering krijgt. Een sluiting voor rustdagen volgt andere regels.',
+  'closureDays.source':
+    'Uitleg van de RVA over sluiting wegens jaarlijkse vakantie, en van de RJV over vakantiedata; wet van 3 juli 1978, art. 28; koninklijk besluit van 30 maart 1967, art. 23. Nagekeken door AI, niet door een jurist.',
+  'absenceReview.closure':
+    'Als je dit goedkeurt, zijn er dagen te weinig voor het bouwverlof: {days}.',
+  'longService.title': 'Lange dienst: extra verlof en premie',
+  'longService.intro':
+    'Zie welke arbeiders dit jaar extra verlof krijgen of een premie bereiken, om af te drukken voor je sociaal secretariaat.',
+  'longService.otherCommittee':
+    'Je legde paritair comité {committee} vast voor je arbeiders. Deze regels gelden alleen voor paritair comité 124, dus er is geen lijst.',
+  'longService.noCommittee':
+    'Alleen als je arbeiders onder paritair comité 124 vallen. Dat heb je in Flie nog niet vastgelegd.',
+  'longService.list': 'Lange dienst in {year}',
+  'longService.empty':
+    'Met de contracten en dagen in Flie heeft niemand in {year} 15 jaar dienst of meer.',
+  'longService.reach15': '15 jaar op {date}: recht op een extra verlofdag, te nemen vanaf die dag.',
+  'longService.reach25':
+    '25 jaar op {date}: recht op een tweede extra verlofdag, te nemen vanaf die dag, en een premie van € 500 bruto ten laatste op de volgende betaaldag.',
+  'longService.reach25leave':
+    '25 jaar op {date}: recht op een tweede extra verlofdag, te nemen vanaf die dag.',
+  'longService.reach30':
+    '30 jaar op {date}: recht op een derde extra verlofdag, te nemen vanaf die dag.',
+  'longService.reach35':
+    '35 jaar op {date}: premie van € 700 bruto ten laatste op de volgende betaaldag. De drie verlofdagen blijven.',
+  'longService.reach35leave': '35 jaar op {date}. De drie verlofdagen blijven.',
+  'longService.stays': '{years} jaar dienst. Extra verlofdagen dit jaar: {days}.',
+  'longService.noWork':
+    'Vraag je sociaal secretariaat over de premie: Flie ziet geen gewerkte dag in het jaar ervoor.',
+  'longService.categoryUnknown':
+    'Alleen als dit een arbeider is. Dat heb je bij de tewerkstelling nog niet vastgelegd.',
+  'longService.earlier':
+    'Er is een vroeger contract vanaf {date}. Of dat meetelt, weet je sociaal secretariaat.',
+  'longService.toConfirm': 'Geteld vanaf {date}, de eerste dag in Flie. Bevestig die dag.',
+  'longService.counts': 'Telt vanaf {date}, bevestigd.',
+  'longService.confirm': 'Bevestig de eerste dag',
+  'longService.confirmOne': 'Bevestig de eerste dag van {name}',
+  'longService.addDays': 'Tel {days} bij de verlofdagen',
+  'longService.addDaysOne': 'Tel de extra dagen bij de verlofdagen van {name}',
+  'longService.added': 'Bij de verlofdagen van {year} geteld.',
+  'longService.noFigure':
+    'Nog geen verlofdagen ingevuld voor {year}. Vul die eerst in als je deze wilt bijtellen.',
+  'longService.form': 'Een eerste dag bevestigen',
+  'longService.from': 'Dienst telt vanaf',
+  'longService.fromHint':
+    'Vroegere contracten bij je bedrijf kunnen meetellen. Voor de premie moet de dienst ononderbroken zijn; de cao over het verlof zegt dat niet. Vraag je sociaal secretariaat.',
+  'longService.confirmed': 'Bevestigde eerste dagen',
+  'longService.noneConfirmed': 'Nog geen eerste dag bevestigd.',
+  'longService.know.leave':
+    'Extra verlof per jaar: één dag vanaf 15 jaar, twee vanaf 25 en drie vanaf 30. Je bedrijf betaalt voor die dagen het normale loon, niet het vakantiefonds. Je neemt ze binnen het jaar; niet genomen dagen worden niet uitbetaald of verschoven.',
+  'longService.know.bonus':
+    'Je bedrijf betaalt de premie één keer bij 25 en één keer bij 35 jaar, als de arbeider in het jaar ervoor minstens één dag werkte. De bedragen dateren van 2009; het officiële register van 24 december 2026 toont geen latere cao.',
+  'longService.know.better':
+    'Voor het verlof: heeft je bedrijf al een betere regeling, dan blijft die gelden, en de twee worden niet opgeteld. Voor de premie: heeft je bedrijf zelf iets geregeld, vraag je sociaal secretariaat dan wat geldt.',
+  'longService.source':
+    'Cao’s PC 124 van 26 juni 2023 (181714) en 14 mei 2009 (93291). Nagekeken door AI, niet door een jurist.',
+  'longService.inYear': 'Lange dienst om na te kijken in {year}: {count}.',
+  'longService.reminder':
+    'Lange dienst om na te kijken in de komende weken: {count}. De eerste dag is {date}.',
+  'longService.open': 'Open lange dienst',
+  'tempContracts.note.two-years':
+    'Een vervanging mag hoogstens twee jaar duren, met weinig uitzonderingen: tot en met {date}. Vraag nu je sociaal secretariaat.',
+  'tempContracts.askNow': 'Boven de gewone grens. Vraag nu je sociaal secretariaat.',
+  'tempContracts.limit.short':
+    'Eén ervan is korter dan drie maanden. De gewone uitzondering geldt dan niet: je hebt een goede reden nodig.',
+  'closureDays.know.claim':
+    'De werknemer vult de elektronische kaart eC3.2 in en vraagt de uitkering aan bij de eigen uitbetalingsinstelling. Een eerste aanvraag moet bij de RVA zijn ten laatste op het einde van de tweede maand na de maand waarin de werkloosheid begint.',
+  'longService.maybe':
+    'Met een vroeger contract kan deze werknemer in {year} 15 jaar dienst of meer hebben. Bevestig eerst vanaf welke dag het telt.',
+  'longService.tooEarly':
+    'De extra dag kan vanaf {date}. Vanaf dan kan je hem bij de verlofdagen tellen.',
+  'longService.tooEarlyMore':
+    'De nieuwe dag kan vanaf {date}, de andere al eerder dit jaar. Vanaf dan kan je ze samen bij de verlofdagen tellen.',
+  'street.title': 'Buurtbrieven en parkeerborden',
+  'street.hint':
+    'Bij de vergunningen op de openbare weg van deze werf. Flie stuurt niets naar buren of de stad.',
+  'street.ghentRead':
+    'Flie leest uit het adres dat deze werf in Gent ligt. Klopt dat niet, verbeter dan het adres.',
+  'street.letters': 'Brief aan de buren',
+  'street.noLetter': 'Nog geen brief.',
+  'street.addLetter': 'Nieuwe brief',
+  'street.changeLetter': 'Brief wijzigen',
+  'street.newLetter': 'Nieuwe brief met deze start',
+  'street.letterFor': 'Brief: werken vanaf {start}',
+  'street.permit': 'Vergunning op de openbare weg',
+  'street.choosePermit': 'Kies de vergunning',
+  'street.startsOn': 'Start die in de brief staat',
+  'street.endsOn': 'Verwacht einde, als je dat weet',
+  'street.work': 'Wat jullie doen',
+  'street.hindrance': 'Wat de buren ervan merken',
+  'street.hindranceHint': 'Bijvoorbeeld lawaai, stof of niet parkeren. Geen namen van bewoners.',
+  'street.fullClosure':
+    'Is de rijbaan volledig afgesloten, zodat verkeer niet meer door kan? Antwoord ja als alleen voetgangers nog door kunnen.',
+  'street.closure.no': 'Nee',
+  'street.closure.yes': 'Ja',
+  'street.executionPermit': 'Is voor de werken een uitvoeringsvergunning vereist?',
+  'street.execution.needed': 'Ja',
+  'street.execution.exempt': 'Nee, vrijgesteld',
+  'street.notCrew': 'Geen werknemer van ons, of een algemeen nummer',
+  'street.contact': 'Wie de buren bellen',
+  'street.phoneHint': 'Een werknummer: het staat op de brief.',
+  'street.deliveredOn': 'Bezorgd op',
+  'street.deliveredHint': 'De dag waarop de brieven in de bus staken.',
+  'street.deliveredToday': 'Vandaag bezorgd',
+  'street.deliveredText': 'Bezorgd op {day}.',
+  'street.deliveredLate': 'Bezorgd op {day}, na de laatste dag.',
+  'street.notDelivered': 'Nog niet bezorgd.',
+  'street.notDeliveredLate': 'Niet bezorgd, en de laatste dag is voorbij.',
+  'street.moved': 'De buren kregen {told} te lezen, de planning zegt {planned}.',
+  'street.rule.ghent':
+    'Bezorg ten laatste op {day}: de Gentse vergunningsvoorwaarden vragen minstens 5 dagen voor de start.',
+  'street.rule.ghent-closure':
+    'Bezorg ten laatste op {day}: de Gentse vergunningsvoorwaarden vragen 10 dagen voor een volledige afsluiting.',
+  'street.rule.brussels':
+    'Informeer ten laatste op {day}: Brussel vraagt drie werkdagen voor werken met een uitvoeringsvergunning. De informatieborden moeten er dan staan; een brief moet als je vergunning die vraagt, in de zone die ze noemt. Voor werken met programmatie zijn het tien dagen.',
+  'street.rule.brussels-exempt':
+    'Informeer ten laatste op {day}: Brussel vraagt de dag ervoor als er geen uitvoeringsvergunning nodig is. Heel kleine werken kunnen hiervan vrijgesteld zijn, en voor dringende werken geldt een latere dag.',
+  'street.rule.brussels-ask':
+    'Brussel: drie werkdagen ervoor met een uitvoeringsvergunning, de dag ervoor zonder. Vul in welke het is.',
+  'street.rule.wallonia':
+    'Wallonië: voor de start, en altijd met een affiche die tijdens de werken blijft hangen. De gelezen regel noemt geen aantal dagen; de plicht ligt bij de opdrachtgever, of bij de coördinator voor gecoördineerde werken.',
+  'street.rule.none': 'Flie las geen regel voor deze plaats: kijk in je vergunning.',
+  'street.letterLaw':
+    'Gelezen door een AI, niet door een jurist: de Gentse voorwaarden voor inname van openbaar domein (2.6) en het reglement van 2021 over infrastructuurwerken (art. 26), de Brusselse ordonnantie van 3 mei 2018 (art. 57) en het besluit van 4 april 2019 (art. 27 en 28), en het Waalse decreet van 30 april 2009 (art. 30). Je vergunning kan meer vragen.',
+  'street.showLetter': 'Brief om af te drukken',
+  'street.language': 'Taal van de brief',
+  'street.language.nl': 'Nederlands',
+  'street.language.fr': 'Frans',
+  'street.keepText':
+    'Wat hier staat en de foto’s worden versleuteld bewaard. Flie wist ze {days} dagen na de laatste dag van de vergunning, of vroeger als iemand ze verwijdert.',
+  'street.removeAll': 'Alle brieven en borden van deze werf verwijderen',
+  'street.open.moved': '{site}: de buren kregen {told} te lezen, de planning zegt {planned}.',
+  'street.open.deliver': '{site}: brief aan de buren niet bezorgd; laatste dag {day}.',
+  'street.open.deliverSoon': '{site}: brief aan de buren niet bezorgd; het werk start op {day}.',
+  'street.open.putUp': '{site}: zet de parkeerverbodsborden tegen {moment}.',
+  'street.open.takeAway': '{site}: de vergunning is voorbij, haal de parkeerverbodsborden weg.',
+  'street.openMore': 'En nog {count}.',
+  'parking.title': 'Borden die parkeerplaatsen vrijhouden',
+  'parking.hint':
+    'Noteer ze alleen als je vergunning parkeerplaatsen reserveert en je de borden zelf plaatst.',
+  'parking.cityPlaces':
+    'Voor vergunningen die starten vanaf 1 januari 2027 plaatst de Stad Gent de parkeerverbodsborden (E1 en E3) zelf, behalve bij nuts- en infrastructuurwerken. Noteer hier alleen borden als je vergunning zegt dat jij ze plaatst.',
+  'parking.plates': 'Geef aan Gent door welke wagens er al stonden',
+  'parking.none': 'Geen borden genoteerd.',
+  'parking.add': 'Borden toevoegen',
+  'parking.change': 'Borden wijzigen',
+  'parking.from': 'Plaatsen vrij vanaf {start}',
+  'parking.by': 'Borden ten laatste op {moment}',
+  'parking.noHours': 'Vul in hoeveel uur vooraf je vergunning de borden vraagt.',
+  'parking.notUp': 'Staan er nog niet.',
+  'parking.up': 'Staan er sinds {moment}',
+  'parking.gone': 'weggehaald op {day}',
+  'parking.late': 'Later dan {hours} uur voor de start: vraag de stad of het verbod geldt.',
+  'parking.upNow': 'Ze staan er nu',
+  'parking.goneToday': 'Vandaag weggehaald',
+  'parking.startsOn': 'Plaatsen vrij vanaf',
+  'parking.startsTime': 'Uur',
+  'parking.hoursBefore': 'Aantal uren voor de start, zoals in je vergunning',
+  'parking.hoursHint': 'Flie las geen regel voor deze gemeente.',
+  'parking.hoursGhent': 'Laat leeg voor de 48 uur van Gent.',
+  'parking.upOn': 'Borden geplaatst op',
+  'parking.upTime': 'Om hoe laat',
+  'parking.removedOn': 'Borden weggehaald op',
+  'parking.law':
+    'Gelezen door een AI, niet door een jurist: de Gentse voorwaarden voor inname van openbaar domein (2.1 en 2.5), het reglement van 2021 over infrastructuurwerken (art. 34) en de pagina van de stad van 16 december 2026. Op een foto kunnen nummerplaten staan: neem de borden, Flie houdt geen lijst van platen bij. Niets hier blokkeert de planning.',
+  'power.title': 'Werfstroom',
+  'power.hint':
+    'De tijdelijke elektriciteitsaansluiting: wanneer ze gevraagd, beloofd, geplaatst, gekeurd en stopgezet is.',
+  'power.customerSocket':
+    'Alleen toestellen op het stopcontact van de klant? Dan heb je hier geen kaart nodig. Een werfkast, werfkabels of een generator moeten voor gebruik gekeurd worden, wie de stroom ook levert.',
+  'power.none': 'Geen aansluiting genoteerd.',
+  'power.numbered': 'Aansluiting {number}',
+  'power.add': 'Aansluiting toevoegen',
+  'power.change': 'Aansluiting wijzigen',
+  'power.kind': 'Soort aansluiting',
+  'power.kind.temporary': 'Tijdelijke aansluiting voor een werf, minder dan 25 kVA',
+  'power.kind.other': 'Andere eenvoudige aansluiting, geen woning',
+  'power.kind.study': 'Aansluiting met detailstudie, gewoonlijk vanaf 25 kVA',
+  'power.kind.dwelling': 'Eenvoudige of tijdelijke aansluiting van een woning',
+  'power.reference': 'Nummer van de offerte of factuur',
+  'power.referenceHint': 'Een vergoeding vraag je met dit nummer.',
+  'power.askedOn': 'Aangevraagd op',
+  'power.promisedOn': 'Afgesproken dag',
+  'power.promisedHint': 'De dag die je met de netbeheerder afsprak.',
+  'power.connectedOn': 'Aangesloten op',
+  'power.checkedOn': 'Installatie gekeurd op',
+  'power.claimedOn': 'Vergoeding gevraagd op',
+  'power.endAskedOn': 'Stopzetting gevraagd op',
+  'power.endedOn': 'Stopgezet op',
+  'power.report': 'Waar het verslag ligt',
+  'power.late': '{days} dagen te laat: vraag de vergoeding ten laatste op {day}.',
+  'power.lateOver': '{days} dagen te laat. De laatste dag om een vergoeding te vragen was {day}.',
+  'power.stillLate':
+    '{days} dagen na de afgesproken dag en nog niet aangesloten. Een vergoeding vraag je binnen 30 dagen na de aansluiting.',
+  'power.perDay':
+    'Het basisbedrag in het Vlaamse decreet is voor deze soort € {amount} per dag te laat. Het wordt sinds 2015 elk jaar geïndexeerd, dus je krijgt meer. Je contract kan iets anders bepalen, en er is niets verschuldigd als de netbeheerder aantoont dat hij de vertraging niet kon voorkomen.',
+  'power.kindMissing': 'Vul de soort aansluiting in om het bedrag per dag te zien.',
+  'power.noCheck': 'Geen keuring van de installatie genoteerd.',
+  'power.checkNext': 'Gekeurd op {day}, volgende keuring ten laatste op {next}',
+  'power.checkPast': 'Gekeurd op {day}; de jaarlijkse keuring moest ten laatste op {next}',
+  'power.ended': 'Stopgezet op {day}',
+  'power.law':
+    'Gelezen door een AI, niet door een jurist: het Vlaamse Energiedecreet (art. 4.1.11/2 en 4.1.11/3) en Energiebesluit (art. 3.1.43), en het AREI, Boek 1 (6.4.7.2, 6.4.7.3 en 6.5.2: voor gebruik, opnieuw als de installatie verbouwd of uitgebreid wordt, en elk jaar). Flie stuurt geen aanvraag en houdt geen werk tegen.',
+  'power.otherRegion':
+    'De vergoeding die Flie toont is Vlaams. De regels van de andere gewesten zijn niet gelezen.',
+  'power.regionUnknown': 'Vul het gewest van de werf in om te zien of de Vlaamse vergoeding geldt.',
+  'tacho.title': 'Tachografen',
+  'tacho.hint':
+    'Wanneer de tachograaf van een voertuig is uitgelezen en geïnspecteerd, en wanneer het weer moet.',
+  'tacho.vehicles': 'Voertuigen',
+  'tacho.none': 'Geen voertuig met een tachograaf.',
+  'tacho.unanswered': 'Nog niet ingevuld: moet er een tachograaf gebruikt worden?',
+  'tacho.needed': 'Moet de tachograaf gebruikt worden?',
+  'tacho.neededHint':
+    'Nodig boven 3,5 ton, aanhangwagen inbegrepen, en sinds juli 2026 boven 2,5 ton voor vervoer naar het buitenland. Kan vrijgesteld zijn: tot 7,5 ton met aanhangwagen, binnen 100 km van je bedrijf, met materiaal, uitrusting of machines die de bestuurder voor het werk nodig heeft, als rijden niet de hoofdtaak is en je niet voor anderen vervoert. Naar het buitenland tot 3,5 ton: eigen vervoer, als rijden niet de hoofdtaak is. Vraag het na als je twijfelt.',
+  'tacho.choose': 'Kies',
+  'tacho.isNeeded': 'Ja, tachograaf nodig',
+  'tacho.notNeeded': 'Geen tachograaf nodig',
+  'tacho.downloadedOn': 'Laatst uitgelezen op',
+  'tacho.inspectedOn': 'Tachograaf laatst geïnspecteerd op',
+  'tacho.inspectedHint':
+    'Niet de jaarlijkse autokeuring. Ook na een herstelling, met een andere bandenmaat, of als een oude vrachtwagen weer de weg op gaat.',
+  'tacho.downloadedToday': 'Vandaag uitgelezen',
+  'tacho.no-download': 'Nog geen uitlezing genoteerd.',
+  'tacho.no-inspection': 'Nog geen inspectie van de tachograaf genoteerd.',
+  'tacho.download-next': 'Uitgelezen op {last}, opnieuw ten laatste op {next}',
+  'tacho.download-past': 'Uitgelezen op {last}; het moest ten laatste op {next}',
+  'tacho.inspection-next': 'Tachograaf geïnspecteerd op {last}, opnieuw ten laatste op {next}',
+  'tacho.inspection-past': 'Tachograaf geïnspecteerd op {last}; het moest ten laatste op {next}',
+  'tacho.archiveFirst':
+    'De tachograaf van {vehicle} is vandaag niet uitgelezen. De regels vragen dat bij een voertuig dat buiten dienst gaat of naar een ander bedrijf gaat. Toch archiveren?',
+  'tacho.open.vehicles': 'Tachografen uit te lezen of te inspecteren: {vehicles} ({count}).',
+  'tacho.open.cards': 'Bestuurderskaarten uit te lezen, of die bijna vervallen: {count}.',
+  'tacho.law':
+    'Gelezen door een AI, niet door een jurist: koninklijk besluit van 17 oktober 2016, art. 27 (inspectie om de twee jaar), art. 34 (voertuig om de twee maanden, kaart om de 21 dagen), art. 35 (bestanden vijf jaar bewaren) en art. 40 (vrijgestelde voertuigen, zoals sommige voor wegenonderhoud), en Verordening (EG) nr. 561/2006, art. 2 en 3. Flie bewaart geen rijgegevens en blokkeert geen rit.',
+  'driverCards.title': 'Bestuurderskaarten',
+  'driverCards.none': 'Geen kaart genoteerd.',
+  'driverCards.add': 'Kaart toevoegen',
+  'driverCards.change': 'Kaart wijzigen',
+  'driverCards.endsOn': 'Kaart vervalt op',
+  'driverCards.ends': 'Kaart vervalt op {day}. Lees ze uit voor ze teruggaat voor vernieuwing.',
+  'driverCards.ended': 'Kaart verviel op {day}. Lees ze uit voor ze teruggaat.',
+  'leaving.driverCard':
+    'De bestuurderskaart is niet uitgelezen sinds de laatste dag. Lees ze uit en verwijder dan de lijn.',
+  'abroadTools.title': 'Eigen gereedschap in een ander EU-land',
+  'abroadTools.hint':
+    'Een genummerde lijst voor je boekhouder van wat je naar een werf in het buitenland meeneemt en terugbrengt, voor de btw. Ook voor gereedschap dat je daar laat herstellen.',
+  'abroadTools.ask': 'Op een werf in het buitenland, nog zonder lijn',
+  'abroadTools.customs':
+    'Buiten de EU: dit is voor de douane, niet voor deze lijst. Noord-Ierland is de uitzondering: voeg daarvoor onderaan een lijn toe.',
+  'abroadTools.start': 'Lijn starten',
+  'abroadTools.add': 'Lijn toevoegen',
+  'abroadTools.changing': 'Lijn wijzigen',
+  'abroadTools.list': 'De lijst',
+  'abroadTools.none': 'Nog geen lijn.',
+  'abroadTools.number': 'Nummer',
+  'abroadTools.tool': 'Gereedschap in Flie',
+  'abroadTools.name': 'Wat het is',
+  'abroadTools.identifier': 'Serie- of eigen nummer',
+  'abroadTools.quantity': 'Aantal',
+  'abroadTools.value': 'Waarde',
+  'abroadTools.valueHint':
+    'Wat dezelfde goederen zouden kosten als je ze bij het vertrek kocht, voor alle stukken samen, in euro. Vraag je boekhouder hoe het zit met gebruikte machines. Werfleiders zien dit niet.',
+  'abroadTools.noValue': 'geen waarde ingevuld',
+  'abroadTools.leftOn': 'Vertrokken op',
+  'abroadTools.left': 'vertrokken op {day}',
+  'abroadTools.country': 'Land',
+  'abroadTools.site': 'Werf',
+  'abroadTools.recipient': 'Naam en adres waar het naartoe gaat',
+  'abroadTools.vatNumber': 'Btw-nummer daar van wie het ontvangt',
+  'abroadTools.vatNumberHint': 'Meestal dat van jezelf, als je er een hebt in dat land.',
+  'abroadTools.document': 'Vervoerdocument',
+  'abroadTools.returnedOn': 'Terug op',
+  'abroadTools.returnedQuantity': 'Hoeveel er terugkwamen',
+  'abroadTools.notReturned': 'Waarom de rest niet terugkomt',
+  'abroadTools.notReturnedHint':
+    'Alleen als het wegblijft: dit sluit de lijn af. Bijvoorbeeld verkocht, verloren of gestolen. Vertel het je boekhouder: dit kan btw kosten.',
+  'abroadTools.back': 'Het is terug',
+  'abroadTools.stillThere': 'Nog daar',
+  'abroadTools.stays': 'Komt niet terug',
+  'abroadTools.cameBack': '{count} terug op {day}',
+  'abroadTools.moved': 'Sinds {day} ergens anders geplaatst: is het terug? Zo niet, zeg waarom.',
+  'abroadTools.limit':
+    'Bijna 24 maanden in het buitenland: vraag je boekhouder, soms telt het dan niet meer als tijdelijk.',
+  'abroadTools.download': 'Lijst downloaden',
+  'abroadTools.law':
+    'Gelezen door een AI, niet door een jurist: koninklijk besluit nr. 1 over de btw, art. 23 tot 29. Sinds 10 januari 2026 horen deze gegevens in de boekhouding (art. 27): deze lijst helpt je boekhouder en is niet het register zelf, want een gewijzigde of verwijderde lijn laat er geen spoor na. Flie geeft niets aan en berekent geen btw. Afgesloten lijnen blijven minstens tien jaar. Niet voor gehuurde goederen: de eigenaar zet die op zijn lijst. Vraag je boekhouder naar materialen die je daar verwerkt, je eigen voertuigen, en gebieden met eigen regels, zoals de Canarische Eilanden.',
+  'siteTools.abroad': 'Op de lijst voor de btw',
+  'siteTools.abroadHint':
+    'Eigen materiaal van het bedrijf dat naar deze werf vertrok. Alles moet terugkomen of verklaard worden: meld het aan kantoor als er iets ontbreekt.',
+  'siteTools.abroadBack': 'terug op {day}',
+  'archiveCheck.site-power': 'Werfstroom nog niet stopgezet: {count}.',
+  'ready.code.power-unchecked': '{site}: geen keuring van de werfstroom genoteerd.',
+  'ready.code.power-check-past':
+    '{site}: de laatste keuring van de werfstroom is meer dan een jaar oud.',
+  'choices.neighbourLetters.title': 'Brieven aan de buren',
+  'choices.neighbourLetters.question': 'Maak je de brief aan de buren in Flie?',
+  'choices.neighbourLetters.on': 'Ja, op werven met een vergunning op de openbare weg.',
+  'choices.neighbourLetters.what':
+    'Wat er gebeurt, de start, de naam en het nummer om te bellen, en de dag van bezorging. Versleuteld bewaard, alleen voor beheerders. Geen namen van buren.',
+  'choices.neighbourLetters.law':
+    'Voor Gent, Brussel en Wallonië zijn regels gelezen. Elders beslist je vergunning. In Brussel moet een brief alleen als de vergunning die vraagt.',
+  'choices.parkingSigns.title': 'Borden die parkeerplaatsen vrijhouden',
+  'choices.parkingSigns.question': 'Noteer je in Flie wanneer deze borden geplaatst zijn?',
+  'choices.parkingSigns.on': 'Ja, op werven met een vergunning op de openbare weg.',
+  'choices.parkingSigns.days': 'Aantal dagen dat brieven en borden na de vergunning blijven',
+  'choices.parkingSigns.daysHint':
+    'Van 7 tot 730, ook voor brieven aan de buren. Flie wist oudere ’s nachts, ook als deze keuzes uit staan.',
+  'choices.parkingSigns.what':
+    'De start, de uren, wanneer de borden kwamen en weggingen, en foto’s waarop nummerplaten kunnen staan. Versleuteld bewaard.',
+  'choices.parkingSigns.law':
+    'Alleen de regel van Gent is gelezen: 48 uur vooraf. Vanaf 1 januari 2027 plaatst Gent nieuwe parkeerverbodsborden zelf, behalve bij nuts- en infrastructuurwerken.',
+  'choices.sitePower.title': 'Werfstroom',
+  'choices.sitePower.question':
+    'Volg je de tijdelijke elektriciteitsaansluiting van een werf op in Flie?',
+  'choices.sitePower.on': 'Ja, per werf.',
+  'choices.sitePower.what':
+    'De dagen van aanvraag, belofte, aansluiting, keuring en stopzetting, en het offertenummer. Geen gegevens over personen.',
+  'choices.sitePower.law':
+    'In Vlaanderen kun je binnen 30 dagen een vergoeding vragen als de netbeheerder te laat is. De installatie wordt gekeurd voor gebruik, na een verbouwing en elk jaar. Er is geen regel gevonden die een register vraagt.',
+  'choices.driverCards.title': 'Bestuurderskaarten voor de tachograaf',
+  'choices.driverCards.question':
+    'Wil je dat Flie herinnert wanneer een bestuurderskaart uitgelezen wordt?',
+  'choices.driverCards.on': 'Ja, versleuteld',
+  'choices.driverCards.what':
+    'Welke arbeider een kaart heeft, de dag waarop ze vervalt en de dag waarop ze laatst uitgelezen is. Geen kaartnummer en geen rijtijden. Alleen beheerders zien het, en ze kunnen het altijd verwijderen. Uitzetten verbergt de lijnen en verwijdert niets.',
+  'choices.driverCards.law':
+    'Het koninklijk besluit van 17 oktober 2016 vraagt een kaart om de 21 dagen uit te lezen, als de bestuurder vertrekt, en voor de kaart teruggaat voor vernieuwing of vervanging. Het vraagt geen lijst van die dagen.',
+  'choices.driverCards.link': 'Open tachografen',
+  'street.streetWorks': 'Zijn het nuts- of infrastructuurwerken in de straat zelf?',
+  'street.rule.ghent-works':
+    'Bezorg ten laatste op {day}: voor nuts- en infrastructuurwerken met gevolgen voor het verkeer of de toegang vraagt Gent 7 kalenderdagen voor de start.',
+  'street.missing.ghent':
+    'Gent vraagt dat de brief de duur vermeldt: vul het verwachte einde in. Ook handelaars moeten hem krijgen.',
+  'street.missing.brussels':
+    'Brussel vraagt meer dan deze brief zegt: een voorlopig tijdschema, de maatregelen die je neemt, de contactgegevens van de aanvrager en van de aannemer, en hoe men klachten en opmerkingen stuurt.',
+  'parking.platesWhen':
+    'Doe dit als je de borden plaatst. Voor nuts- en infrastructuurwerken is 48 uur voor de start het laatste moment.',
+  'parking.placeBy':
+    'In Gent mag je borden alleen tussen 9 en 16 uur plaatsen, tenzij je vergunning iets anders zegt. Plaats ze ten laatste op {moment}, met het onderbord dat dag en uur vermeldt.',
+  'power.noAgreedDay':
+    'Vul de afgesproken dag in om te zien of de aansluiting te laat kwam. Een vergoeding vragen kan tot en met {day}.',
+  'tacho.also':
+    'Lees het voertuig ook uit voor je het uitleent, verhuurt of verkoopt aan een ander bedrijf, en als een controleur het vraagt. Een oude tachograaf met papieren schijven kun je niet uitlezen. Spreek voor een uitzendkracht met het uitzendkantoor af wie de kaart uitleest.',
+  'abroadTools.northernIreland': 'Noord-Ierland',
+  'abroadTools.returnedQuantityHint':
+    'Minder dan er vertrokken? De lijn blijft open. Komt de rest op een andere dag terug, maak daar dan een eigen lijn voor.',
+  'abroadTools.rest': 'Nog {count} daar. Komt het niet terug, zeg dan waarom.',
+  'abroadTools.invoices': 'Facturen hierover',
+  'abroadTools.invoicesHint':
+    'Dag en nummer in je factuurboek. Kwamen er andere goederen terug dan er vertrokken, beschrijf ze dan ook hier.',
 };

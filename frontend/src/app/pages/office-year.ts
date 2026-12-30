@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { OfficeService } from './office-service';
 import {
   OFFICE_LINES,
   PAPER_DAYS,
@@ -11,6 +12,7 @@ import {
   type OfficeTask,
   type OfficeTick,
 } from './office-rules';
+import { OfficeYearDays } from './office-year-days';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
 import { shiftDays } from '../shared/today';
@@ -38,7 +40,7 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
  */
 @Component({
   selector: 'flie-office-year',
-  imports: [RouterLink, RegisterForm],
+  imports: [OfficeService, RouterLink, OfficeYearDays, RegisterForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -79,6 +81,7 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
               }}
             </p>
           }
+          <flie-office-service [year]="year()" />
           <ul class="rows">
             @for (line of lines(); track line.key) {
               <li class="row">
@@ -199,6 +202,7 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
           </ul>
           <p class="small muted">{{ i18n.t('officeYear.source') }}</p>
         </section>
+        <flie-office-year-days [year]="year()" [today]="today()" />
         <section class="card" aria-labelledby="year-own">
           <h2 id="year-own">
             {{ i18n.t(task() === null ? 'officeYear.add' : 'officeYear.changing') }}

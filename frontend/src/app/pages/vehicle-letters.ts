@@ -362,6 +362,13 @@ const REFUSALS: ReadonlySet<string> = new Set([
                         </p>
                       }
                       <p class="small">{{ i18n.t('vehicleLetters.payingForWorker') }}</p>
+                      <p class="small">
+                        <a
+                          routerLink="/payroll/wage-deduction"
+                          [queryParams]="{ reason: 'traffic', worker: letter.workerId }"
+                          >{{ i18n.t('wageDeduction.openDamage') }}</a
+                        >
+                      </p>
                       <flie-vehicle-letter-print
                         [letter]="letter"
                         [vehicle]="vehicleName(letter.vehicleId)"

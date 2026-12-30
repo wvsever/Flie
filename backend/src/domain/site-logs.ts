@@ -28,7 +28,7 @@ export const LOG_PHOTOS_PER_RECORD = 5;
 export const SIGN_ROUND_YEARS = [1, 10] as const;
 
 /** An hour of the company's own day, 'HH:MM'. */
-function clockTime(body: Body, field: string): string | null {
+export function clockTime(body: Body, field: string): string | null {
   const value = body[field] ?? null;
   if (value === null || value === '') return null;
   return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)

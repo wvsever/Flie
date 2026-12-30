@@ -19,7 +19,9 @@ const COUNTS = `SELECT
     AS "draft-invoices",
   (SELECT count(*) FROM held_amounts h WHERE h.project_id = ?1 AND h.amount_cents >
     (SELECT coalesce(sum(r.amount_cents), 0) FROM held_releases r
-      WHERE r.held_id = h.id AND r.released_on IS NOT NULL)) AS "held-amounts"`;
+      WHERE r.held_id = h.id AND r.released_on IS NOT NULL)) AS "held-amounts",
+  (SELECT count(*) FROM site_power_cards c JOIN s ON s.id = c.worksite_id
+    WHERE c.connected_on IS NOT NULL AND c.ended_on IS NULL) AS "site-power"`;
 
 /** Reads what is still open on a project or a site (BC40, ADR 0216). */
 export class D1OpenEnds {

@@ -109,6 +109,14 @@ const answers = (request: TestRequest): void => {
         },
       ],
     });
+  else if (url === '/api/v1/driver-cards')
+    request.flush({
+      enabled: true,
+      records: [
+        { workerId: 'w1', engagementId: 'e1', endsOn: null, downloadedOn: '2027-01-20' },
+        { workerId: 'w2', engagementId: 'e9', endsOn: null, downloadedOn: null },
+      ],
+    });
   else if (url === '/api/v1/worker-items')
     request.flush({
       enabled: true,
@@ -172,6 +180,7 @@ describe('WorkerLeaving', () => {
     expect(text()).not.toContain('Van 4');
     expect(text()).toContain('sign-in is still active');
     expect(text()).toContain('Not returned yet: Harness.');
+    expect(text()).toContain('card was not downloaded since the last day');
     expect(text()).toContain('Still supervisor of Quay:');
     expect(text()).toContain('Still in the crew of Yard:');
     expect(text()).not.toContain('Depot');

@@ -56,6 +56,9 @@ import { D1OfficialContexts, D1OfficialIdStore } from './adapters/d1-official-id
 import { OfficialIdCipher } from './adapters/official-id-cipher';
 import * as siteFacilities from '../application/site-facilities';
 import * as siteLogs from '../application/site-logs';
+import * as sitePower from '../application/site-power';
+import * as streetRecords from '../application/street-records';
+import * as tachographs from '../application/tachographs';
 import { MissingRecordKey, UnreadableRecord } from '../application/sealed-records';
 import * as workerContracts from '../application/worker-contracts';
 import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
@@ -65,6 +68,10 @@ import {
   dimonaStore,
   flexiJobStore,
   awayStayStore,
+  competentPersonStore,
+  preventionContactStore,
+  contractKindStore,
+  driverCardStore,
   ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
@@ -93,6 +100,8 @@ import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
+import { D1RiskyWorkStore, D1ScaffoldLog } from './adapters/d1-risky-work-store';
+import * as riskyWork from '../application/risky-work';
 import * as weatherStops from '../application/weather-stops';
 import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
@@ -170,8 +179,12 @@ import type { PhotoDeps } from '../application/photos';
 import { bookMaterial, listMaterials, type MaterialDeps } from '../application/materials';
 import { D1MaterialStore } from './adapters/d1-material-store';
 import * as expenseReceipts from '../application/expense-receipts';
+import * as deliveryDamages from '../application/delivery-damages';
 import * as purchases from '../application/purchases';
 import { D1PurchaseInvoiceStore } from './adapters/d1-purchase-invoice-store';
+import * as recycledLoads from '../application/recycled-loads';
+import { D1RecycledLoadStore } from './adapters/d1-recycled-load-store';
+import { D1DeliveryDamageStore } from './adapters/d1-delivery-damage-store';
 import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
 import {
@@ -232,18 +245,25 @@ import * as invoices from '../application/invoices';
 import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { PERMIT_FILE_MAX_BYTES } from '../domain/site-permits';
+import type { SitePowerCard } from '../domain/site-power';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SiteFacilitiesStore } from './adapters/d1-site-facilities-store';
+import { D1TachographStore } from './adapters/d1-tachograph-store';
 import {
   D1LogPhotoStore,
   d1PollutionStores,
   d1PumpingStores,
+  d1ReadyPower,
   d1SignStores,
+  d1SitePowerStore,
+  d1StreetStores,
 } from './adapters/d1-site-log-store';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { REMINDERS_PER_NIGHT } from '../application/reminder-mail';
 import { sendPermitReminders } from '../application/site-permit-reminders';
 import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminders';
+import * as longService from '../application/long-service';
+import { D1LongServiceStore, serviceEngagements } from './adapters/d1-long-service-store';
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
@@ -282,13 +302,16 @@ import * as officeRegisters from '../application/office-registers';
 import { REGISTERS, type RegisterSpec } from '../domain/office-registers';
 import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
 import { sealOlderPermits } from './adapters/d1-work-permits';
+import { D1InvoiceAnswerStore } from './adapters/d1-invoice-answer-store';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
+import * as uninvoicedWork from '../application/uninvoiced-work';
 import { getProjectCosts, listProjectCosts } from '../application/project-costs';
+import { D1UninvoicedStore } from './adapters/d1-uninvoiced-store';
 import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -296,24 +319,37 @@ import * as shortcomings from '../application/shortcomings';
 import { D1ShortcomingStore } from './adapters/d1-shortcoming-store';
 import * as afterSales from '../application/after-sales';
 import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
+import * as suppliedProducts from '../application/supplied-products';
+import { D1SuppliedProductStore } from './adapters/d1-supplied-product-store';
 import * as customerDefects from '../application/customer-defects';
 import { D1CustomerDefectStore } from './adapters/d1-customer-defect-store';
 import { handoverReminders } from '../application/handover-reminders';
+import * as hoursStatement from '../application/hours-statement';
+import { D1HoursStatementStore } from './adapters/d1-hours-statement-store';
 import * as heldAmounts from '../application/held-amounts';
 import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
 import * as maintenanceContracts from '../application/maintenance-contracts';
 import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
 import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
+import * as publicTerms from '../application/public-terms';
+import { D1PublicTermStore } from './adapters/d1-public-term-store';
+import * as projectReferences from '../application/project-references';
+import { D1ProjectReferenceStore } from './adapters/d1-project-reference-store';
 import * as acceptanceRecords from '../application/acceptance-records';
 import { D1AcceptanceRecordStore } from './adapters/d1-acceptance-record-store';
+import * as energyDeclarations from '../application/energy-declarations';
+import * as roofPremiums from '../application/roof-premiums';
 import * as projectAcceptances from '../application/project-acceptances';
+import { D1EnergyDeclarationStore } from './adapters/d1-energy-declaration-store';
+import { D1RoofPremiumStore } from './adapters/d1-roof-premium-store';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as serviceJobs from '../application/service-jobs';
 import { D1ServiceJobStore } from './adapters/d1-service-job-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
+import type { ContractKind } from '../domain/contract-kinds';
 import type { SickPayClaim } from '../domain/sick-pay-claims';
 import type { WeatherNoticeNumber } from '../domain/weather-notice-numbers';
 import type { WorkerRequest } from '../domain/worker-requests';
@@ -350,6 +386,7 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { consultRetainment } from '../application/bill-retainment';
 import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as invoiceAnswers from '../application/invoice-answers';
 import * as purchaseInvoices from '../application/purchase-invoices';
 import * as supplierInvoices from '../application/supplier-invoices';
 import * as supplierSettlements from '../application/supplier-settlements';
@@ -371,6 +408,8 @@ import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
+import * as productRecalls from '../application/product-recalls';
+import { D1ProductSearchStore, D1RecallNoticeStore } from './adapters/d1-product-recall-store';
 import { D1PaymentHoldStore } from './adapters/d1-payment-hold-store';
 import * as inspectionVisits from '../application/inspection-visits';
 import { photoSealer } from './adapters/photo-cipher';
@@ -2121,9 +2160,11 @@ const SITE_PERMIT_HANDLERS = {
           condition: new D1SiteConditionStore(c.env.DB),
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
+          power: d1ReadyPower(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
           apprentices: apprenticeStore(c.env.DB),
           papers: new D1EngagementPapers(c.env.DB, () => recordSealer(c.env)),
+          risks: riskStore(c),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2411,7 +2452,21 @@ function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
   };
 }
 
+const tachographDeps = (c: Context): tachographs.TachographDeps => ({
+  ...c.sites,
+  vehicles: new D1VehicleStore(c.env.DB),
+  tachographs: new D1TachographStore(c.env.DB),
+});
+
 const VEHICLE_PAPER_HANDLERS = {
+  // Tachographs (BC119, ADR 0248); drivers' cards are an encrypted register of their own.
+  'tachographs.list': siteRead(
+    (c) => tachographs.listTachographs(tachographDeps(c), c.actor),
+    (value) => value,
+  ),
+  'vehicle.tachograph.save': siteMutation((c, b) =>
+    tachographs.saveTachograph(tachographDeps(c), c.actor, id(c), b),
+  ),
   'vehiclePapers.list': siteRead(
     (c) => vehiclePapers.listVehiclePapers(vehiclePaperDeps(c), c.actor),
     (value) => value,
@@ -2502,6 +2557,25 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const ownPremisesRoutes = registerRoutes(REGISTERS.ownPremises);
+const premiseChecksRoutes = registerRoutes(REGISTERS.premiseChecks);
+const payLinesRoutes = registerRoutes(REGISTERS.payLines);
+const payDaysRoutes = registerRoutes(REGISTERS.payDays);
+const headcountTicksRoutes = registerRoutes(REGISTERS.headcountTicks);
+const firePartsRoutes = registerRoutes(REGISTERS.fireParts);
+const fireDrillsRoutes = registerRoutes(REGISTERS.fireDrills);
+const projectReferencesRoutes = registerRoutes(REGISTERS.projectReferences);
+const referenceDeps = (c: Context): projectReferences.ProjectReferenceDeps => ({
+  clock: c.sites.clock,
+  references: new D1ProjectReferenceStore(c.env.DB),
+});
+const dustKindsRoutes = registerRoutes(REGISTERS.dustKinds);
+const workRulesCopiesRoutes = registerRoutes(REGISTERS.workRulesCopies);
+const workRulesChangesRoutes = registerRoutes(REGISTERS.workRulesChanges);
+const workRulesItemsRoutes = registerRoutes(REGISTERS.workRulesItems);
+const preventionNoticesRoutes = registerRoutes(REGISTERS.preventionNotices);
+const preventionServiceYearsRoutes = registerRoutes(REGISTERS.preventionServiceYears);
+const equipmentAbroadRoutes = registerRoutes(REGISTERS.equipmentAbroad);
 
 /** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
 const OFFICE_HANDLERS = {
@@ -2548,10 +2622,77 @@ const OFFICE_HANDLERS = {
   'vehicleLoads.add': vehicleLoadsRoutes.add,
   'vehicleLoad.update': vehicleLoadsRoutes.update,
   'vehicleLoad.remove': vehicleLoadsRoutes.remove,
+  'equipmentAbroad.list': equipmentAbroadRoutes.list,
+  'equipmentAbroad.add': equipmentAbroadRoutes.add,
+  'equipmentAbroad.update': equipmentAbroadRoutes.update,
+  'equipmentAbroad.remove': equipmentAbroadRoutes.remove,
   'vehicleCosts.list': vehicleCostsRoutes.list,
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
   'vehicleCost.remove': vehicleCostsRoutes.remove,
+  'ownPremises.list': ownPremisesRoutes.list,
+  'ownPremises.add': ownPremisesRoutes.add,
+  'ownPremise.update': ownPremisesRoutes.update,
+  'ownPremise.remove': ownPremisesRoutes.remove,
+  'premiseChecks.list': premiseChecksRoutes.list,
+  'premiseChecks.add': premiseChecksRoutes.add,
+  'premiseCheck.update': premiseChecksRoutes.update,
+  'premiseCheck.remove': premiseChecksRoutes.remove,
+  'payLines.list': payLinesRoutes.list,
+  'payLines.add': payLinesRoutes.add,
+  'payLine.update': payLinesRoutes.update,
+  'payLine.remove': payLinesRoutes.remove,
+  'payDays.list': payDaysRoutes.list,
+  'payDays.add': payDaysRoutes.add,
+  'payDay.update': payDaysRoutes.update,
+  'payDay.remove': payDaysRoutes.remove,
+  'headcountTicks.list': headcountTicksRoutes.list,
+  'headcountTicks.add': headcountTicksRoutes.add,
+  'headcountTick.update': headcountTicksRoutes.update,
+  'headcountTick.remove': headcountTicksRoutes.remove,
+  'fireParts.list': firePartsRoutes.list,
+  'fireParts.add': firePartsRoutes.add,
+  'firePart.update': firePartsRoutes.update,
+  'firePart.remove': firePartsRoutes.remove,
+  'fireDrills.list': fireDrillsRoutes.list,
+  'fireDrills.add': fireDrillsRoutes.add,
+  'fireDrill.update': fireDrillsRoutes.update,
+  'fireDrill.remove': fireDrillsRoutes.remove,
+  'projectReferences.list': projectReferencesRoutes.list,
+  'projectReferences.add': projectReferencesRoutes.add,
+  'projectReference.update': projectReferencesRoutes.update,
+  'projectReference.remove': projectReferencesRoutes.remove,
+  'projectReferences.finished': siteRead(
+    (c) => projectReferences.listFinishedProjects(referenceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'project.referenceAnswer.save': siteMutation((c, b) =>
+    projectReferences.answerReference(referenceDeps(c), c.actor, id(c), b),
+  ),
+  'dustKinds.list': dustKindsRoutes.list,
+  'dustKinds.add': dustKindsRoutes.add,
+  'dustKind.update': dustKindsRoutes.update,
+  'dustKind.remove': dustKindsRoutes.remove,
+  'workRulesCopies.list': workRulesCopiesRoutes.list,
+  'workRulesCopies.add': workRulesCopiesRoutes.add,
+  'workRulesCopy.update': workRulesCopiesRoutes.update,
+  'workRulesCopy.remove': workRulesCopiesRoutes.remove,
+  'workRulesChanges.list': workRulesChangesRoutes.list,
+  'workRulesChanges.add': workRulesChangesRoutes.add,
+  'workRulesChange.update': workRulesChangesRoutes.update,
+  'workRulesChange.remove': workRulesChangesRoutes.remove,
+  'workRulesItems.list': workRulesItemsRoutes.list,
+  'workRulesItems.add': workRulesItemsRoutes.add,
+  'workRulesItem.update': workRulesItemsRoutes.update,
+  'workRulesItem.remove': workRulesItemsRoutes.remove,
+  'preventionNotices.list': preventionNoticesRoutes.list,
+  'preventionNotices.add': preventionNoticesRoutes.add,
+  'preventionNotice.update': preventionNoticesRoutes.update,
+  'preventionNotice.remove': preventionNoticesRoutes.remove,
+  'preventionServiceYears.list': preventionServiceYearsRoutes.list,
+  'preventionServiceYears.add': preventionServiceYearsRoutes.add,
+  'preventionServiceYear.update': preventionServiceYearsRoutes.update,
+  'preventionServiceYear.remove': preventionServiceYearsRoutes.remove,
   // Its photos go first.
   'damageFile.remove': siteRead(
     (c) => damagePhotos.removeDamageFile(damageDeps(c), c.actor, id(c)),
@@ -2590,6 +2731,10 @@ const OFFICE_HANDLERS = {
   },
   'damageFile.photo.remove': siteRead(
     (c) => damagePhotos.removeDamagePhoto(damageDeps(c), c.actor, id(c), c.params['photoId'] ?? ''),
+    (value) => value,
+  ),
+  'headcount.get': siteRead(
+    (c) => officeRegisters.headcount(officeDeps(c), c.actor),
     (value) => value,
   ),
   'officeDue.get': siteRead(
@@ -2829,6 +2974,23 @@ const sealedRegister = <F extends object, P extends string, S extends string>(
   } as Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler>;
 };
 
+const contractKindDeps = (c: Context): workerContracts.ContractDeps<ContractKind> => ({
+  ...c.sites,
+  records: contractKindStore(c.env.DB, () => recordSealer(c.env)),
+  contracts: contractEngagementStore(c.env.DB),
+});
+const longServiceDeps = (c: Context): longService.LongServiceDeps => ({
+  ...c.sites,
+  records: new D1LongServiceStore(c.env.DB, () => recordSealer(c.env)),
+  service: serviceEngagements(c.env.DB),
+  committees: new D1JointCommitteeStore(c.env.DB),
+  allowances: leaveAllowanceStore(c.env.DB),
+});
+const contractDateDeps = (c: Context): longService.ContractDateDeps => ({
+  ...longServiceDeps(c),
+  contractKinds: contractKindDeps(c).records,
+});
+
 /** Papers beside an engagement (ADRs 0202 and 0212) and people at a company (ADR 0203), all encrypted. */
 const PEOPLE_PAPER_HANDLERS = {
   ...sealedRegister(
@@ -2843,7 +3005,53 @@ const PEOPLE_PAPER_HANDLERS = {
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
   ),
+  ...sealedRegister(
+    'competentPersons',
+    'competentPerson',
+    officeRecords.COMPETENT_PERSON_REGISTER,
+    competentPersonStore,
+  ),
+  ...sealedRegister(
+    'driverCards',
+    'driverCard',
+    officeRecords.DRIVER_CARD_REGISTER,
+    driverCardStore,
+  ),
   ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
+  ...sealedRegister(
+    'preventionContacts',
+    'preventionContact',
+    officeRecords.PREVENTION_CONTACT_REGISTER,
+    preventionContactStore,
+  ),
+  ...sealedRegister(
+    'contractKinds',
+    'contractKind',
+    officeRecords.CONTRACT_KIND_REGISTER,
+    contractKindStore,
+  ),
+  'contractKinds.list': siteRead(
+    (c) => workerContracts.listContracts('temporaryContracts', contractKindDeps(c), c.actor),
+    (value) => value,
+  ),
+  ...sealedRegister(
+    'longService',
+    'longServiceOne',
+    officeRecords.LONG_SERVICE_REGISTER,
+    (db, key) => new D1LongServiceStore(db, key),
+  ),
+  'longService.list': siteRead(
+    (c) =>
+      longService.readLongServiceYear(longServiceDeps(c), c.actor, c.url.searchParams.get('year')),
+    (value) => value,
+  ),
+  'longServiceOne.addLeave': siteMutation((c, b) =>
+    longService.addServiceLeave(longServiceDeps(c), c.actor, id(c), b),
+  ),
+  'contractDates.due': siteRead(
+    (c) => longService.dueContractDates(contractDateDeps(c), c.actor),
+    (value) => value,
+  ),
   ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
   ...sealedRegister(
     'fitnessDecisions',
@@ -3192,6 +3400,14 @@ const acceptanceDeps = (c: Context): projectAcceptances.ProjectAcceptanceDeps =>
   ...c.sites,
   acceptances: new D1ProjectAcceptanceStore(c.env.DB),
 });
+const energyDeclarationDeps = (c: Context): energyDeclarations.EnergyDeclarationDeps => ({
+  ...c.sites,
+  declarations: new D1EnergyDeclarationStore(c.env.DB),
+});
+const roofPremiumDeps = (c: Context): roofPremiums.RoofPremiumDeps => ({
+  ...c.sites,
+  premiums: new D1RoofPremiumStore(c.env.DB),
+});
 const acceptanceRecordDeps = async (
   c: Context,
 ): Promise<acceptanceRecords.AcceptanceRecordDeps> => ({
@@ -3205,6 +3421,13 @@ const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
   ...c.sites,
   afterSales: new D1AfterSalesStore(c.env.DB),
   fileSealer: () => recordSealer(c.env),
+});
+/** What a customer got and chose, stored encrypted (BC95, ADR 0220); administrators only. */
+const suppliedProductDeps = async (c: Context): Promise<suppliedProducts.SuppliedProductDeps> => ({
+  ...c.sites,
+  products: new D1SuppliedProductStore(c.env.DB),
+  files: new D1AfterSalesStore(c.env.DB),
+  sealer: await recordSealer(c.env),
 });
 const stopDeps = (c: Context): projectStops.ProjectStopDeps => ({
   ...c.sites,
@@ -3253,6 +3476,10 @@ const facilitiesDeps = (c: Context): siteFacilities.SiteFacilitiesDeps => ({
   facilities: new D1SiteFacilitiesStore(c.env.DB),
   committees: new D1JointCommitteeStore(c.env.DB),
 });
+const riskStore = (c: Context): D1RiskyWorkStore =>
+  new D1RiskyWorkStore(c.env.DB, () => recordSealer(c.env));
+const scaffolds = async (c: Context): Promise<D1ScaffoldLog> =>
+  new D1ScaffoldLog(c.env.DB, await recordSealer(c.env));
 const logDeps = (c: Context): siteLogs.SiteLogDeps => ({
   ...c.sites,
   logPhotos: new D1LogPhotoStore(c.env.DB),
@@ -3262,6 +3489,14 @@ const signDeps = async (c: Context): Promise<siteLogs.SignDeps> => ({
   signs: d1SignStores(c.env.DB, await recordSealer(c.env)),
   permits: new D1SitePermitStore(c.env.DB),
 });
+const streetDeps = async (c: Context): Promise<streetRecords.StreetDeps> => ({
+  ...logDeps(c),
+  street: d1StreetStores(c.env.DB, await recordSealer(c.env)),
+  permits: new D1SitePermitStore(c.env.DB),
+  planning: c.sites.planning,
+});
+const powerLog = (c: Context): siteLogs.SiteLog<SitePowerCard> =>
+  sitePower.sitePowerLog(d1SitePowerStore(c.env.DB));
 const pollutionStores = (c: Context): siteLogs.PollutionStores => d1PollutionStores(c.env.DB);
 const pumpingStores = (c: Context): siteLogs.PumpingStores => d1PumpingStores(c.env.DB);
 
@@ -3323,6 +3558,10 @@ const signPhotos = logPhotoHandlers(async (c) => {
   const deps = await signDeps(c);
   return { deps, log: siteLogs.signLogs(deps).round };
 });
+const streetPhotos = logPhotoHandlers(async (c) => {
+  const deps = await streetDeps(c);
+  return { deps, log: streetRecords.streetLogs(deps).parking };
+});
 
 /** What stands on a site (BC80) and its logs: pollution, signs and pumping (BC84, BC87, BC88). */
 const SITE_LOG_HANDLERS = {
@@ -3363,6 +3602,34 @@ const SITE_LOG_HANDLERS = {
   'pollutionPhoto.get': pollutionPhotos.get,
   'pollutionPhoto.put': pollutionPhotos.put,
   'pollutionPhoto.remove': pollutionPhotos.remove,
+  // Risky work on an order and the scaffold inspections of a site (BC102, ADR 0237).
+  'workOrder.risks.get': siteRead(
+    (c) => riskyWork.readOrderRisks({ ...c.sites, risks: riskStore(c) }, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.risks.put': siteMutation((c, b) =>
+    riskyWork.saveOrderRisk({ ...c.sites, risks: riskStore(c) }, c.actor, id(c), b),
+  ),
+  'worksite.scaffolds.get': siteRead(
+    async (c) =>
+      riskyWork.readScaffoldLog(
+        { ...logDeps(c), risks: riskStore(c) },
+        await scaffolds(c),
+        c.actor,
+        id(c),
+      ),
+    (value) => value,
+  ),
+  'worksite.scaffolds.add': added(async (c, b) =>
+    siteLogs.addToLog(logDeps(c), riskyWork.scaffoldLog(await scaffolds(c)), c.actor, id(c), b),
+  ),
+  'scaffoldInspection.update': siteMutation(async (c, b) =>
+    siteLogs.changeInLog(logDeps(c), riskyWork.scaffoldLog(await scaffolds(c)), c.actor, id(c), b),
+  ),
+  'scaffoldInspection.remove': siteRead(
+    async (c) => siteLogs.removeFromLog(logDeps(c), { store: await scaffolds(c) }, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.signs.get': siteRead(
     async (c) => siteLogs.readSignLog(await signDeps(c), c.actor, id(c)),
     (value) => value,
@@ -3413,6 +3680,58 @@ const SITE_LOG_HANDLERS = {
   'signPhoto.get': signPhotos.get,
   'signPhoto.put': signPhotos.put,
   'signPhoto.remove': signPhotos.remove,
+  'worksite.street.get': siteRead(
+    async (c) => streetRecords.readStreetPage(await streetDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.street.remove': siteRead(
+    async (c) => streetRecords.removeStreetRecords(await streetDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.street.addLetter': added(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.addToLog(deps, streetRecords.streetLogs(deps).letter, c.actor, id(c), b);
+  }),
+  'worksite.street.addParking': added(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.addToLog(deps, streetRecords.streetLogs(deps).parking, c.actor, id(c), b);
+  }),
+  'neighbourLetter.update': siteMutation(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.changeInLog(deps, streetRecords.streetLogs(deps).letter, c.actor, id(c), b);
+  }),
+  'parkingSigns.update': siteMutation(async (c, b) => {
+    const deps = await streetDeps(c);
+    return siteLogs.changeInLog(deps, streetRecords.streetLogs(deps).parking, c.actor, id(c), b);
+  }),
+  'streetRecord.remove': siteRead(
+    async (c) => {
+      const deps = await streetDeps(c);
+      return siteLogs.removeFromLog(deps, streetRecords.anyStreet(deps), c.actor, id(c));
+    },
+    (value) => value,
+  ),
+  'streetPhoto.get': streetPhotos.get,
+  'streetPhoto.put': streetPhotos.put,
+  'streetPhoto.remove': streetPhotos.remove,
+  'streetReminders.get': siteRead(
+    async (c) => streetRecords.streetReminders(await streetDeps(c), c.actor),
+    (value) => value,
+  ),
+  'worksite.power.get': siteRead(
+    (c) => sitePower.readSitePowerPage(logDeps(c), d1SitePowerStore(c.env.DB), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.power.add': added((c, b) =>
+    siteLogs.addToLog(logDeps(c), powerLog(c), c.actor, id(c), b),
+  ),
+  'sitePower.update': siteMutation((c, b) =>
+    siteLogs.changeInLog(logDeps(c), powerLog(c), c.actor, id(c), b),
+  ),
+  'sitePower.remove': siteRead(
+    (c) => siteLogs.removeFromLog(logDeps(c), powerLog(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.pumping.get': siteRead(
     (c) => siteLogs.readPumpingLog(logDeps(c), pumpingStores(c), c.actor, id(c)),
     (value) => value,
@@ -3462,6 +3781,28 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.acceptance.remove': siteRead(
     (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.energyDeclaration.get': siteRead(
+    (c) => energyDeclarations.getEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.energyDeclaration.save': siteMutation((c, b) =>
+    energyDeclarations.saveEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c), b),
+  ),
+  'project.energyDeclaration.remove': siteRead(
+    (c) => energyDeclarations.removeEnergyDeclaration(energyDeclarationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.roofPremium.get': siteRead(
+    (c) => roofPremiums.getRoofPremium(roofPremiumDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.roofPremium.save': siteMutation((c, b) =>
+    roofPremiums.saveRoofPremium(roofPremiumDeps(c), c.actor, id(c), b),
+  ),
+  'project.roofPremium.remove': siteRead(
+    (c) => roofPremiums.removeRoofPremium(roofPremiumDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'project.acceptanceRecords.list': siteRead(
@@ -3539,6 +3880,18 @@ const HANDED_OVER_HANDLERS = {
   ),
   'afterSalesFile.remove': siteRead(
     (c) => afterSales.removeAfterSales(afterSalesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'suppliedProduct.get': siteRead(
+    async (c) => suppliedProducts.getSuppliedProduct(await suppliedProductDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'suppliedProduct.save': siteMutation(async (c, b) =>
+    suppliedProducts.saveSuppliedProduct(await suppliedProductDeps(c), c.actor, id(c), b),
+  ),
+  'suppliedProduct.remove': siteRead(
+    async (c) =>
+      suppliedProducts.removeSuppliedProduct(await suppliedProductDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'afterSalesPhoto.get': async (c) => {
@@ -4004,6 +4357,21 @@ async function supplierInvoiceDeps(c: Context): Promise<supplierInvoices.Supplie
 }
 
 /** Matching a received invoice to its purchase order (BC13, ADR 0086 amendment). */
+const uninvoicedDeps = (c: Context): uninvoicedWork.UninvoicedDeps => ({
+  ...c.sites,
+  uninvoiced: new D1UninvoicedStore(c.env.DB),
+});
+
+/** What the company answers to a supplier's invoice (BC124, ADR 0226). */
+function invoiceAnswerDeps(c: Context): invoiceAnswers.InvoiceAnswerDeps {
+  return {
+    ...c.sites,
+    invoiceAnswers: new D1InvoiceAnswerStore(c.env.DB),
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+  };
+}
+
 function purchaseInvoiceDeps(c: Context): purchaseInvoices.PurchaseInvoiceDeps {
   return {
     purchaseInvoices: new D1PurchaseInvoiceStore(c.env.DB),
@@ -4014,6 +4382,40 @@ function purchaseInvoiceDeps(c: Context): purchaseInvoices.PurchaseInvoiceDeps {
 }
 
 const SUPPLIER_INVOICE_HANDLERS = {
+  /** Finished work without an invoice (BC96, ADR 0227). */
+  'uninvoicedWork.list': siteRead(
+    (c) => uninvoicedWork.listUninvoiced(uninvoicedDeps(c), c.actor),
+    (value) => value,
+  ),
+  'uninvoicedWork.dismiss': siteMutation((c, b) =>
+    uninvoicedWork.dismissWork(uninvoicedDeps(c), c.actor, id(c), b),
+  ),
+  'uninvoicedWork.restore': siteRead(
+    (c) =>
+      uninvoicedWork.restoreWork(uninvoicedDeps(c), c.actor, id(c), c.url.searchParams.get('kind')),
+    (value) => value,
+  ),
+  'supplierInvoiceAnswers.list': siteRead(
+    (c) => invoiceAnswers.listInvoiceAnswers(invoiceAnswerDeps(c), c.actor),
+    (value) => value,
+  ),
+  'supplierInvoice.answer.read': siteRead(
+    (c) => invoiceAnswers.readInvoiceAnswer(invoiceAnswerDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'supplierInvoice.answer': siteMutation((c, b) =>
+    invoiceAnswers.answerInvoice(invoiceAnswerDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoice.answer.remove': siteRead(
+    (c) =>
+      invoiceAnswers.removeInvoiceAnswer(
+        invoiceAnswerDeps(c),
+        c.actor,
+        id(c),
+        Number(c.url.searchParams.get('version')),
+      ),
+    (value) => value,
+  ),
   'supplierInvoice.order': siteRead(
     (c) => purchaseInvoices.readInvoiceOrder(purchaseInvoiceDeps(c), c.actor, id(c)),
     (value) => value,
@@ -4100,6 +4502,11 @@ function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
     quotations: new D1QuotationStore(c.env.DB),
     clock: c.sites.clock,
   };
+}
+
+async function recallNoticeDeps(c: Context): Promise<productRecalls.RecallNoticeDeps> {
+  const recallNotices = new D1RecallNoticeStore(c.env.DB, await recordSealer(c.env));
+  return { ...c.sites, recallNotices };
 }
 
 async function paymentHoldDeps(c: Context): Promise<paymentHolds.PaymentHoldDeps> {
@@ -4341,6 +4748,29 @@ const OFFICE_MONEY_HANDLERS = {
     (c) => supplierSettlements.removePaymentFile(settlementDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  productSearch: siteRead(
+    (c) =>
+      productRecalls.searchProduct(
+        { ...c.sites, productSearch: new D1ProductSearchStore(c.env.DB) },
+        c.actor,
+        c.url.searchParams.get('q'),
+      ),
+    (value) => value,
+  ),
+  'recallNotices.list': siteRead(
+    async (c) => productRecalls.listRecallNotices(await recallNoticeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'recallNotices.add': added(async (c, b) =>
+    productRecalls.addRecallNotice(await recallNoticeDeps(c), c.actor, b),
+  ),
+  'recallNotice.update': siteMutation(async (c, b) =>
+    productRecalls.updateRecallNotice(await recallNoticeDeps(c), c.actor, id(c), b),
+  ),
+  'recallNotice.remove': siteRead(
+    async (c) => productRecalls.removeRecallNotice(await recallNoticeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'paymentHolds.list': siteRead(
     async (c) => paymentHolds.listPaymentHolds(await paymentHoldDeps(c), c.actor),
     (value) => value,
@@ -4495,6 +4925,7 @@ const WAGE_CATEGORY_HANDLERS = {
 function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
   return {
     contracts: new D1PublicContractStore(c.env.DB),
+    terms: new D1PublicTermStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     recognitions: new D1RecognitionStore(c.env.DB),
     choices: c.sites.choices,
@@ -4844,7 +5275,23 @@ const publicAdvanceDeps = (c: Context): publicAdvances.PublicAdvanceDeps => ({
   companySize: async () => (await new D1CompanyChoicesStore(c.env.DB).get())?.companySize ?? null,
 });
 
+const publicTermDeps = (c: Context): publicTerms.PublicTermDeps => ({
+  ...c.sites,
+  terms: new D1PublicTermStore(c.env.DB),
+});
+
 const PUBLIC_CONTRACT_HANDLERS = {
+  'project.publicTerm.get': siteRead(
+    (c) => publicTerms.getPublicTerm(publicTermDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.publicTerm.save': siteMutation((c, b) =>
+    publicTerms.savePublicTerm(publicTermDeps(c), c.actor, id(c), b),
+  ),
+  'project.publicTerm.remove': siteRead(
+    (c) => publicTerms.removePublicTerm(publicTermDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'project.publicAdvance.get': siteRead(
     (c) => publicAdvances.getPublicAdvance(publicAdvanceDeps(c), c.actor, id(c)),
     (value) => value,
@@ -5241,7 +5688,35 @@ function teamWorkDeps(c: Context): teamWork.TeamWorkDeps {
   };
 }
 
+function hoursStatementDeps(c: Context): hoursStatement.HoursStatementDeps {
+  return {
+    ...c.sites,
+    statements: new D1HoursStatementStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    arrangements: new D1WorkingTimeArrangementStore(c.env.DB),
+    workRules: new D1WorkRulesHoursStore(c.env.DB),
+  };
+}
+
+const statementPeriod = (c: Context): hoursStatement.PeriodQuery => ({
+  from: c.url.searchParams.get('from'),
+  to: c.url.searchParams.get('to'),
+});
+
 const TEAM_WORK_HANDLERS = {
+  // A statement of hours with each pay slip (BC125, ADR 0244).
+  'hoursStatement.read': siteRead(
+    (c) =>
+      hoursStatement.readHoursStatement(hoursStatementDeps(c), c.actor, {
+        workerId: c.url.searchParams.get('workerId'),
+        ...statementPeriod(c),
+      }),
+    (value) => value,
+  ),
+  'me.hoursStatement': siteRead(
+    (c) => hoursStatement.myHoursStatement(hoursStatementDeps(c), c.actor, statementPeriod(c)),
+    (value) => value,
+  ),
   // Days worked, for counting meal vouchers (BC35, ADR 0118 amendment).
   'workedDays.read': siteRead(
     (c) => readWorkedDays(teamWorkDeps(c), c.actor, c.url.searchParams.get('month')),
@@ -5646,6 +6121,16 @@ const EXPENSE_RECEIPT_HANDLERS = {
   ),
 };
 
+const recycledDeps = (c: Context): recycledLoads.RecycledLoadDeps => ({
+  ...c.sites,
+  recycledLoads: new D1RecycledLoadStore(c.env.DB),
+});
+
+const deliveryDamageDeps = (c: Context): deliveryDamages.DeliveryDamageDeps => ({
+  ...c.sites,
+  damages: new D1DeliveryDamageStore(c.env.DB),
+});
+
 /** Purchase requests, orders and deliveries (BC13, ADR 0086). */
 const PURCHASE_HANDLERS = {
   'purchases.list': siteRead(
@@ -5696,6 +6181,57 @@ const PURCHASE_HANDLERS = {
   },
   'purchaseDelivery.withdraw': siteMutation((c, b) =>
     purchases.withdrawDelivery(c.sites, c.actor, id(c), b),
+  ),
+  /** Damage on a delivery (BC116, ADR 0225), with a photo or without, like the delivery itself. */
+  'recycledLoads.list': siteRead(
+    (c) =>
+      recycledLoads.listRecycledLoads(recycledDeps(c), c.actor, c.url.searchParams.get('delivery')),
+    (value) => value,
+  ),
+  'recycledLoad.save': siteMutation((c, b) =>
+    recycledLoads.saveRecycledLoad(recycledDeps(c), c.actor, id(c), b),
+  ),
+  'recycledLoad.remove': siteRead(
+    (c) => recycledLoads.removeRecycledLoad(recycledDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'purchaseDelivery.damage.report': async (c: Context): Promise<Response> => {
+    if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
+    const read = await readReceiptForm(c, true);
+    if (read instanceof Response) return read;
+    if (read.image !== null) {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+    }
+    const result = await deliveryDamages.reportDamage(
+      deliveryDamageDeps(c),
+      c.actor,
+      id(c),
+      read.fields,
+      read.image,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'purchaseDelivery.damage.remove': siteRead(
+    (c) => deliveryDamages.removeDamage(deliveryDamageDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'purchaseDelivery.damageImage': async (c: Context): Promise<Response> => {
+    const result = await deliveryDamages.readDamageImage(deliveryDamageDeps(c), c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.contentType,
+      result.value.sizeBytes,
+      result.value.object.body,
+    );
+  },
+  'deliveryDamages.list': siteRead(
+    (c) => deliveryDamages.listDamages(deliveryDamageDeps(c), c.actor),
+    (records) => ({ enabled: true, records }),
+  ),
+  'deliveryDamage.update': siteMutation((c, b) =>
+    deliveryDamages.decideDamage(deliveryDamageDeps(c), c.actor, id(c), b),
   ),
   'purchaseDelivery.image': async (c: Context): Promise<Response> => {
     const result = await purchases.readDeliveryImage(c.sites, c.actor, id(c));

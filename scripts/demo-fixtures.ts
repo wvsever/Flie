@@ -215,6 +215,8 @@ export interface DemoText {
     readonly record: string;
     readonly school: string;
   };
+  /** Finished works kept as references, from before the company used Flie (BC114). */
+  readonly references: { readonly roof: string; readonly gutters: string; readonly hall: string };
   /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
   readonly trainings: {
     readonly formwork: string;
@@ -448,6 +450,11 @@ export interface DemoText {
     readonly insurer: string;
     readonly lease: string;
     readonly lessor: string;
+    /** An own yard with its fire file (BC100, BC120). */
+    readonly yard: string;
+    readonly notification: string;
+    readonly drillFindings: string;
+    readonly noDerogation: string;
     readonly binder: string;
     readonly task: string;
     readonly digger: string;
@@ -458,6 +465,9 @@ export interface DemoText {
     readonly place: string;
     readonly theft: string;
     readonly transportLine: string;
+    /** Which work makes quartz dust (BC94), and a change of the work rules (BC108). */
+    readonly dustWork: string;
+    readonly rulesChange: string;
   };
   /** Two invented hazardous products (BC49, ADR 0114). */
   readonly products: {
@@ -643,6 +653,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
       school: 'De toezichter vroeg ter plaatse een extra deur naar de speelplaats (demo)',
     },
+    references: {
+      roof: 'Dakrenovatie bibliotheek (demo)',
+      gutters: 'Zinken goten sporthal (demo)',
+      hall: 'Nieuw dak gemeentelijke loods (demo)',
+    },
     trainings: {
       formwork: 'Veilig bekisten (demo)',
       formworkBy: 'Opleidingscentrum Voorbeeld (demo)',
@@ -805,6 +820,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       insurer: 'Voorbeeld Verzekeringen (demo)',
       lease: 'Huur van de loods (demo)',
       lessor: 'Voorbeeld Vastgoed (demo)',
+      yard: 'Magazijn Aalst (demo)',
+      notification: 'Melding van het magazijn (demo)',
+      drillFindings: 'De achterdeur ging moeilijk open.',
+      noDerogation: 'We hebben nooit een afwijking gevraagd.',
       binder: 'Groene map op kantoor',
       task: 'Jaarrekening klaarmaken',
       digger: 'Minigraver (demo)',
@@ -815,6 +834,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       place: 'Werfkeet in Mechelen (demo)',
       theft: 'Twee boormachines weg uit de werfkeet. Het slot was geforceerd.',
       transportLine: 'UN 1950, spuitbussen, klasse 2.1 (demo)',
+      dustWork: 'Beton zagen en tegels slijpen (demo)',
+      rulesChange: 'Uurroosters van de zomer (demo)',
     },
     products: {
       foam: 'PU-schuim Voorbeeld (demo)',
@@ -986,6 +1007,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
       school: 'Le surveillant a demandé sur place une porte de plus vers la cour (démo)',
     },
+    references: {
+      roof: 'Rénovation du toit de la bibliothèque (démo)',
+      gutters: 'Gouttières en zinc de la salle de sport (démo)',
+      hall: 'Nouveau toit du hangar communal (démo)',
+    },
     trainings: {
       formwork: 'Coffrage en sécurité (démo)',
       formworkBy: 'Centre de formation Exemple (démo)',
@@ -1150,6 +1176,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       insurer: 'Exemple Assurances (demo)',
       lease: 'Bail du hangar (demo)',
       lessor: 'Exemple Immobilier (demo)',
+      yard: 'Dépôt d’Alost (démo)',
+      notification: 'Déclaration du dépôt (démo)',
+      drillFindings: 'La porte arrière s’ouvrait difficilement.',
+      noDerogation: 'Nous n’avons jamais demandé de dérogation.',
       binder: 'Classeur vert au bureau',
       task: 'Préparer les comptes annuels',
       digger: 'Mini-pelle (demo)',
@@ -1160,6 +1190,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       place: 'Baraque de chantier à Malines (demo)',
       theft: 'Deux foreuses disparues de la baraque. La serrure était forcée.',
       transportLine: 'UN 1950, aérosols, classe 2.1 (demo)',
+      dustWork: 'Scier du béton et meuler des carreaux (demo)',
+      rulesChange: 'Horaires d’été (demo)',
     },
     products: {
       foam: 'Mousse PU Exemple (démo)',
@@ -1238,6 +1270,10 @@ export const PURCHASES: Record<
     readonly insulation: string;
     readonly boardSupplier: string;
     readonly pipeSupplier: string;
+    readonly granulate: string;
+    readonly crusher: string;
+    readonly track: string;
+    readonly contest: string;
     readonly damaged: string;
     readonly needed: string;
   }
@@ -1249,6 +1285,11 @@ export const PURCHASES: Record<
     insulation: 'Isolatieplaat 10 cm (demo)',
     boardSupplier: 'Bouwmaterialen Voorbeeld (demo)',
     pipeSupplier: 'Sanitair Voorbeeld (demo)',
+    granulate: 'Gerecycleerd menggranulaat 0/40 (demo)',
+    crusher: 'Breekwerf Voorbeeld (demo)',
+    track: 'Werfweg aan de noordkant (demo)',
+    contest:
+      'Wij betwisten uw factuur gedeeltelijk: twee van de tien platen kwamen gebroken aan en gingen terug mee. Wij vragen een creditnota voor die twee platen. (demo)',
     damaged: 'Twee platen gebroken, teruggegeven aan de chauffeur (demo)',
     needed: 'Voor de wanden op de tweede verdieping (demo)',
   },
@@ -1259,6 +1300,11 @@ export const PURCHASES: Record<
     insulation: 'Panneau isolant 10 cm (démo)',
     boardSupplier: 'Matériaux Exemple (démo)',
     pipeSupplier: 'Sanitaire Exemple (démo)',
+    granulate: 'Granulat mixte recyclé 0/40 (démo)',
+    crusher: 'Concassage Exemple (démo)',
+    track: 'Voie de chantier côté nord (démo)',
+    contest:
+      'Nous contestons votre facture en partie : deux des dix plaques sont arrivées cassées et sont reparties. Nous demandons une note de crédit pour ces deux plaques. (démo)',
     damaged: 'Deux plaques cassées, rendues au chauffeur (démo)',
     needed: 'Pour les cloisons du deuxième étage (démo)',
   },

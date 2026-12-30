@@ -265,6 +265,35 @@ describe('Vehicles', () => {
     expect(root.textContent).toContain('Paper saved.');
   });
 
+  it('asks to download a tachograph before a vehicle leaves, without blocking (BC119)', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValue(true);
+    await render([VAN]);
+    const archive = async (): Promise<void> => {
+      root.querySelector<HTMLButtonElement>(`button[aria-label="Archive: ${VAN.label}"]`)?.click();
+      await settle(fixture);
+      const tachograph = {
+        needed: true,
+        downloadedOn: '2027-01-04',
+        inspectedOn: null,
+        version: 1,
+      };
+      http.expectOne('/api/v1/vehicle-tachographs').flush({
+        today: '2027-02-10',
+        vehicles: [{ vehicleId: VAN.id, label: VAN.label, plate: null, tachograph }],
+      });
+      await settle(fixture);
+    };
+    await archive();
+    expect(confirm.mock.calls[0]?.[0]).toContain('was not downloaded today');
+    http.expectNone({ method: 'PUT', url: `/api/v1/vehicles/${VAN.id}/state` });
+    await archive();
+    http.expectOne((request) => request.method !== 'GET').flush({});
+    await settle(fixture);
+    flushLoad([]);
+    await settle(fixture);
+    confirm.mockRestore();
+  });
+
   it('adds a vehicle with a fixed unit', async () => {
     await render([]);
     type('#vehicle-label', 'Truck (demo)');

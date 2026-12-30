@@ -14,6 +14,8 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import type { PublicContract } from './public-contract-rules';
+import { countTerm, type TermDays, type TermFacts } from './public-term-rules';
+import { countLines, lateLines, stopLines } from './public-term-text';
 import { maxLevels } from './recognition-rules';
 import {
   acceptanceLines,
@@ -41,6 +43,8 @@ export interface SitePublicContract {
         })
     | null;
   readonly claims: readonly ClaimDays[];
+  /** The contract's term in days (BC97 and BC117); null while the office typed none. */
+  readonly term: TermFacts<TermDays> | null;
   readonly subcontractors: readonly SiteSubcontractor[];
   /** Whether the company lets the site record what may cost time or money (BC43). */
   readonly recordsEvents: boolean;
@@ -76,6 +80,14 @@ export interface SitePublicContract {
         @if (acceptances().length > 0) {
           <ul>
             @for (line of acceptances(); track line) {
+              <li>{{ line }}</li>
+            }
+          </ul>
+        }
+        @if (term().length > 0) {
+          <h3>{{ i18n.t('publicTerm.status') }}</h3>
+          <ul data-term>
+            @for (line of term(); track line) {
               <li>{{ line }}</li>
             }
           </ul>
@@ -157,6 +169,18 @@ export class SitePublicContractCard {
     }));
   });
 
+  /** The count, the stops and what a late payment gives, in days only. */
+  protected readonly term = computed(() => {
+    const found = this.found();
+    if (found === null || found.contract === null || found.term === null) return [];
+    const { contract, term, claims } = found;
+    const today = localToday(this.company.timeZone());
+    const late =
+      contract.decree === 'no' || contract.buyer === 'undertaking'
+        ? []
+        : lateLines(claims, contract, countTerm(term, today), today, this.i18n);
+    return [...countLines(term, today, this.i18n), ...stopLines(term, today, this.i18n), ...late];
+  });
   protected readonly subcontractors = computed(() => {
     const found = this.found();
     if (found === null || found.contract === null) return [];

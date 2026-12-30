@@ -18,8 +18,19 @@ import type {
   SiteJob,
   SweptLogs,
 } from '../../application/site-logs';
+import type { ReadyPowerReader } from '../../application/ready-check';
+import type { StreetStores } from '../../application/street-records';
 import type { PhotoType } from '../../domain/photos';
-import { LOG_RECORDS_PER_SITE, type PollutionEvent, type PumpingJob } from '../../domain/site-logs';
+import {
+  LOG_RECORDS_PER_SITE,
+  type PollutionEvent,
+  type PumpingJob,
+  type SignCall,
+  type SignContact,
+  type SignRound,
+} from '../../domain/site-logs';
+import type { ReadyPower, SitePowerCard } from '../../domain/site-power';
+import type { NeighbourLetter, ParkingSigns } from '../../domain/street-records';
 import { D1Records, isDuplicate, type RecordTable, type Row } from './d1-records';
 
 /** Who recorded a row, as named now. */
@@ -212,7 +223,27 @@ export function d1PumpingStores(db: D1Database): PumpingStores {
 // ---- Signs: what a record says is sealed (ADR 0153) ---------------------------
 
 export const SIGN_SCOPE = 'sign_records.sealed';
-type SignKind = 'contact' | 'round' | 'call';
+export const STREET_SCOPE = 'street_records.sealed';
+
+/** A table whose records are encrypted, with the audit type and the photos' column. */
+interface SealedTable {
+  readonly table: 'sign_records' | 'street_records';
+  readonly scope: string;
+  readonly type: string;
+  readonly photos: string;
+}
+const SIGNS: SealedTable = {
+  table: 'sign_records',
+  scope: SIGN_SCOPE,
+  type: 'sign-record',
+  photos: 'sign_record_id',
+};
+const STREET: SealedTable = {
+  table: 'street_records',
+  scope: STREET_SCOPE,
+  type: 'street-record',
+  photos: 'street_record_id',
+};
 
 interface SealedRow {
   readonly id: string;
@@ -224,16 +255,16 @@ interface SealedRow {
   readonly created_at: string;
 }
 
-/** What each kind leaves readable: the crew member it names and the day its period counts from. */
-interface SignShape<F> {
-  readonly kind: SignKind;
-  readonly workerId: (fields: F) => string | null;
-  readonly countsFrom: (fields: F, at: string) => string;
+/** What each kind leaves readable in columns of its own, to find and delete a record by. */
+interface SealedShape<F> {
+  readonly kind: 'contact' | 'round' | 'call' | 'letter' | 'parking';
+  readonly columns: Readonly<Record<string, (fields: F, at: string) => string | null>>;
 }
 
 /** Written only when the statement before it changed a row; it never says what a record holds. */
-const signAudit = (
+const sealedAudit = (
   db: D1Database,
+  { type }: SealedTable,
   action: 'added' | 'changed' | 'removed',
   id: string,
   actorId: string,
@@ -242,31 +273,51 @@ const signAudit = (
   db
     .prepare(
       `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
-       SELECT ?, ?, ?, 'sign-record', ?, ?, '{}' WHERE changes() = 1`,
+       SELECT ?, ?, ?, '${type}', ?, ?, '{}' WHERE changes() >= 1`,
     )
-    .bind(crypto.randomUUID(), actorId, `sign-record.${action}`, id, at);
+    .bind(crypto.randomUUID(), actorId, `${type}.${action}`, id, at);
 
-/** Removes a record of any kind with its photos' rows; never needs the key. */
-async function removeSign(
+/** A record of any kind, to remove it with its photos' rows; never needs the key. */
+const anySealed = (
   db: D1Database,
-  id: string,
-  actorId: string,
-  at: string,
-): Promise<boolean> {
-  const [, result] = await db.batch([
-    db.prepare('DELETE FROM site_log_photos WHERE sign_record_id = ?').bind(id),
-    db.prepare('DELETE FROM sign_records WHERE id = ?').bind(id),
-    signAudit(db, 'removed', id, actorId, at),
-  ]);
-  return (result?.meta.changes ?? 0) >= 1;
-}
+  of: SealedTable,
+): Pick<LogStore<object>, 'links' | 'remove'> => ({
+  links: (id) =>
+    db
+      .prepare(
+        `SELECT worksite_id AS worksiteId, recorded_by AS recordedBy FROM ${of.table} WHERE id = ?`,
+      )
+      .bind(id)
+      .first<LogLinks>(),
+  async remove(id, actorId, at) {
+    const [, result] = await db.batch([
+      db.prepare(`DELETE FROM site_log_photos WHERE ${of.photos} = ?`).bind(id),
+      db.prepare(`DELETE FROM ${of.table} WHERE id = ?`).bind(id),
+      sealedAudit(db, of, 'removed', id, actorId, at),
+    ]);
+    return (result?.meta.changes ?? 0) >= 1;
+  },
+});
+
+const sealedIds = async (
+  db: D1Database,
+  { table }: SealedTable,
+  worksiteId: string,
+): Promise<string[]> => {
+  const rows = await db
+    .prepare(`SELECT id FROM ${table} WHERE worksite_id = ?`)
+    .bind(worksiteId)
+    .all<{ id: string }>();
+  return rows.results.map(({ id }) => id);
+};
 
 class D1SealedLog<F extends object> implements LogStore<F> {
   constructor(
     private readonly db: D1Database,
     /** Null without a key; the use cases then stop before a record is read or written. */
     private readonly sealer: RecordSealer | null,
-    private readonly shape: SignShape<F>,
+    private readonly of: SealedTable,
+    private readonly shape: SealedShape<F>,
   ) {}
 
   private key(): RecordSealer {
@@ -276,7 +327,7 @@ class D1SealedLog<F extends object> implements LogStore<F> {
 
   private async toRecord(row: SealedRow): Promise<LogRecord<F>> {
     return {
-      ...(await openRecord<F>(this.key(), SIGN_SCOPE, row.id, row.sealed)),
+      ...(await openRecord<F>(this.key(), this.of.scope, row.id, row.sealed)),
       id: row.id,
       worksiteId: row.worksite_id,
       recordedBy: row.recorded_by,
@@ -284,16 +335,9 @@ class D1SealedLog<F extends object> implements LogStore<F> {
     };
   }
 
-  async list(worksiteId: string): Promise<ShownRecord<F>[]> {
-    const rows = await this.db
-      .prepare(
-        `SELECT r.*, ${BY_NAME} FROM sign_records r WHERE r.worksite_id = ? AND r.kind = ?
-         ORDER BY r.created_at, r.id LIMIT ${LOG_RECORDS_PER_SITE}`,
-      )
-      .bind(worksiteId, this.shape.kind)
-      .all<SealedRow>();
+  private async shown(rows: readonly SealedRow[]): Promise<ShownRecord<F>[]> {
     return Promise.all(
-      rows.results.map(async (row) => ({
+      rows.map(async (row) => ({
         ...(await this.toRecord(row)),
         recordedByName: row.recorded_by_name ?? '',
         recordedAt: row.created_at,
@@ -301,9 +345,26 @@ class D1SealedLog<F extends object> implements LogStore<F> {
     );
   }
 
+  /** The records of this kind on several sites. */
+  async listFor(worksiteIds: readonly string[]): Promise<ShownRecord<F>[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT r.*, ${BY_NAME} FROM ${this.of.table} r
+         WHERE r.kind = ? AND r.worksite_id IN (SELECT value FROM json_each(?))
+         ORDER BY r.created_at, r.id LIMIT ${LOG_RECORDS_PER_SITE}`,
+      )
+      .bind(this.shape.kind, JSON.stringify(worksiteIds))
+      .all<SealedRow>();
+    return this.shown(rows.results);
+  }
+
+  list(worksiteId: string): Promise<ShownRecord<F>[]> {
+    return this.listFor([worksiteId]);
+  }
+
   async get(id: string): Promise<LogRecord<F> | null> {
     const row = await this.db
-      .prepare('SELECT * FROM sign_records WHERE id = ? AND kind = ?')
+      .prepare(`SELECT * FROM ${this.of.table} WHERE id = ? AND kind = ?`)
       .bind(id, this.shape.kind)
       .first<SealedRow>();
     return row === null ? null : this.toRecord(row);
@@ -312,7 +373,7 @@ class D1SealedLog<F extends object> implements LogStore<F> {
   async links(id: string): Promise<LogLinks | null> {
     return this.db
       .prepare(
-        `SELECT worksite_id AS worksiteId, recorded_by AS recordedBy FROM sign_records
+        `SELECT worksite_id AS worksiteId, recorded_by AS recordedBy FROM ${this.of.table}
          WHERE id = ? AND kind = ?`,
       )
       .bind(id, this.shape.kind)
@@ -323,29 +384,30 @@ class D1SealedLog<F extends object> implements LogStore<F> {
   private async sealed(record: LogRecord<F>): Promise<string> {
     const beside: readonly string[] = ['id', 'worksiteId', 'recordedBy', 'version'];
     const fields = Object.entries(record).filter(([name]) => !beside.includes(name));
-    return this.key().seal(SIGN_SCOPE, record.id, Object.fromEntries(fields));
+    return this.key().seal(this.of.scope, record.id, Object.fromEntries(fields));
   }
 
   async add(record: LogRecord<F>, at: string): Promise<'added' | 'duplicate'> {
+    const beside = Object.entries(this.shape.columns);
     try {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO sign_records (id, worksite_id, kind, worker_id, recorded_by, counts_from,
-               sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            `INSERT INTO ${this.of.table} (id, worksite_id, kind, recorded_by, sealed, created_at,
+               updated_at, ${beside.map(([column]) => column).join(', ')})
+             VALUES (?, ?, ?, ?, ?, ?, ?, ${beside.map(() => '?').join(', ')})`,
           )
           .bind(
             record.id,
             record.worksiteId,
             this.shape.kind,
-            this.shape.workerId(record),
             record.recordedBy,
-            this.shape.countsFrom(record, at),
             await this.sealed(record),
             at,
             at,
+            ...beside.map(([, value]) => value(record, at)),
           ),
-        signAudit(this.db, 'added', record.id, record.recordedBy, at),
+        sealedAudit(this.db, this.of, 'added', record.id, record.recordedBy, at),
       ]);
       return 'added';
     } catch (error: unknown) {
@@ -355,27 +417,27 @@ class D1SealedLog<F extends object> implements LogStore<F> {
   }
 
   async update(record: LogRecord<F>, actorId: string, at: string): Promise<boolean> {
+    const beside = Object.entries(this.shape.columns);
     const [result] = await this.db.batch([
       this.db
         .prepare(
-          `UPDATE sign_records SET worker_id = ?, counts_from = ?, sealed = ?,
-             version = version + 1, updated_at = ? WHERE id = ? AND version = ?`,
+          `UPDATE ${this.of.table} SET ${beside.map(([column]) => `${column} = ?`).join(', ')},
+             sealed = ?, version = version + 1, updated_at = ? WHERE id = ? AND version = ?`,
         )
         .bind(
-          this.shape.workerId(record),
-          this.shape.countsFrom(record, at),
+          ...beside.map(([, value]) => value(record, at)),
           await this.sealed(record),
           at,
           record.id,
           record.version,
         ),
-      signAudit(this.db, 'changed', record.id, actorId, at),
+      sealedAudit(this.db, this.of, 'changed', record.id, actorId, at),
     ]);
     return (result?.meta.changes ?? 0) >= 1;
   }
 
   remove(id: string, actorId: string, at: string): Promise<boolean> {
-    return removeSign(this.db, id, actorId, at);
+    return anySealed(this.db, this.of).remove(id, actorId, at);
   }
 }
 
@@ -384,32 +446,23 @@ export const d1SignStores = (
   sealer: (RecordSealer & FileSealer) | null,
 ): SignStores => ({
   files: sealer,
-  contacts: new D1SealedLog(db, sealer, {
+  contacts: new D1SealedLog<SignContact>(db, sealer, SIGNS, {
     kind: 'contact',
-    workerId: ({ workerId }) => workerId,
-    // Somebody who is no longer looked at goes after the same years as a round.
-    countsFrom: (_, at) => at.slice(0, 10),
+    columns: {
+      worker_id: ({ workerId }) => workerId,
+      // Somebody who is no longer looked at goes after the same years as a round.
+      counts_from: (_, at) => at.slice(0, 10),
+    },
   }),
-  rounds: new D1SealedLog(db, sealer, {
+  rounds: new D1SealedLog<SignRound>(db, sealer, SIGNS, {
     kind: 'round',
-    workerId: () => null,
-    countsFrom: ({ madeOn }) => madeOn,
+    columns: { counts_from: ({ madeOn }) => madeOn },
   }),
-  calls: new D1SealedLog(db, sealer, {
+  calls: new D1SealedLog<SignCall>(db, sealer, SIGNS, {
     kind: 'call',
-    workerId: () => null,
-    countsFrom: ({ receivedOn }) => receivedOn,
+    columns: { counts_from: ({ receivedOn }) => receivedOn },
   }),
-  any: {
-    links: (id) =>
-      db
-        .prepare(
-          'SELECT worksite_id AS worksiteId, recorded_by AS recordedBy FROM sign_records WHERE id = ?',
-        )
-        .bind(id)
-        .first<LogLinks>(),
-    remove: (id, actorId, at) => removeSign(db, id, actorId, at),
-  },
+  any: anySealed(db, SIGNS),
   async lastRounds(worksiteIds) {
     // A round's period counts from the day it was made.
     const rows = await db
@@ -422,14 +475,62 @@ export const d1SignStores = (
       .all<{ site: string; day: string }>();
     return new Map(rows.results.map(({ site, day }) => [site, day]));
   },
-  async ids(worksiteId) {
+  ids: (worksiteId) => sealedIds(db, SIGNS, worksiteId),
+});
+
+/** The letter to the neighbours and the signs for parking places (BC103, BC123). */
+export const d1StreetStores = (
+  db: D1Database,
+  sealer: (RecordSealer & FileSealer) | null,
+): StreetStores => ({
+  files: sealer,
+  letters: new D1SealedLog<NeighbourLetter>(db, sealer, STREET, {
+    kind: 'letter',
+    columns: { permit_id: ({ permitId }) => permitId, worker_id: ({ workerId }) => workerId },
+  }),
+  parking: new D1SealedLog<ParkingSigns>(db, sealer, STREET, {
+    kind: 'parking',
+    columns: { permit_id: ({ permitId }) => permitId },
+  }),
+  any: anySealed(db, STREET),
+  ids: (worksiteId) => sealedIds(db, STREET, worksiteId),
+});
+
+/** The planned sites' connections not ended yet without a check in the year before the day (BC112). */
+export const d1ReadyPower = (db: D1Database): ReadyPowerReader => ({
+  async unchecked(worksiteIds, date) {
     const rows = await db
-      .prepare('SELECT id FROM sign_records WHERE worksite_id = ?')
-      .bind(worksiteId)
-      .all<{ id: string }>();
-    return rows.results.map(({ id }) => id);
+      .prepare(
+        `SELECT worksite_id AS worksiteId, checked_on AS checkedOn FROM site_power_cards
+         WHERE ended_on IS NULL AND worksite_id IN (SELECT value FROM json_each(?1))
+           AND (checked_on IS NULL OR date(checked_on, '+1 year') < ?2)
+         ORDER BY worksite_id, created_at, id`,
+      )
+      .bind(JSON.stringify(worksiteIds), date)
+      .all<ReadyPower>();
+    return rows.results;
   },
 });
+
+/** A site's temporary electricity connections (BC112). */
+export const d1SitePowerStore = (db: D1Database): LogStore<SitePowerCard> =>
+  new D1SiteLog<SitePowerCard>(db, {
+    table: 'site_power_cards',
+    type: 'site-power',
+    order: 'created_at',
+    columns: {
+      kind: 'kind',
+      reference: 'reference',
+      askedOn: 'asked_on',
+      promisedOn: 'promised_on',
+      connectedOn: 'connected_on',
+      claimedOn: 'claimed_on',
+      checkedOn: 'checked_on',
+      report: 'report',
+      endAskedOn: 'end_asked_on',
+      endedOn: 'ended_on',
+    },
+  });
 
 // ---- Photos --------------------------------------------------------------------
 
@@ -442,6 +543,7 @@ const OWNERS: Readonly<
     type: 'pollution-event',
   },
   sign: { column: 'sign_record_id', table: 'sign_records', type: 'sign-record' },
+  street: { column: 'street_record_id', table: 'street_records', type: 'street-record' },
 };
 
 const toPhoto = (row: Row): LogPhoto => ({
@@ -567,7 +669,7 @@ const SWEPT_PER_NIGHT = 20;
  * fewer than 50 calls to the database. `readSweptLogs` reads their results.
  */
 export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1PreparedStatement[] {
-  const { reservedBefore, signsBefore, archivedBefore, permitFilesBefore } = limits;
+  const { reservedBefore, signsBefore, streetBefore, archivedBefore, permitFilesBefore } = limits;
   const archived = (site: string): string =>
     `EXISTS (SELECT 1 FROM worksites s WHERE s.id = ${site} AND s.state = 'archived' AND s.updated_at < ?1)`;
   const pollution = `SELECT e.id FROM pollution_events e WHERE ${archived('e.worksite_id')}
@@ -575,16 +677,24 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
   const signs = `SELECT r.id FROM sign_records r
     WHERE r.counts_from < ?2 OR ${archived('r.worksite_id')}
     ORDER BY r.counts_from, r.id LIMIT ${SWEPT_PER_NIGHT * 5}`;
+  const street = `SELECT t.id FROM street_records t JOIN site_permits m ON m.id = t.permit_id
+    WHERE m.valid_until < ?4 OR ${archived('t.worksite_id')}
+    ORDER BY m.valid_until, t.id LIMIT ${SWEPT_PER_NIGHT * 5}`;
   return [
     db
       .prepare(
         `SELECT p.id, p.object_key AS objectKey FROM site_log_photos p
          WHERE (p.state = 'reserved' AND p.created_at < ?3)
-           OR p.pollution_event_id IN (${pollution}) OR p.sign_record_id IN (${signs})`,
+           OR p.pollution_event_id IN (${pollution}) OR p.sign_record_id IN (${signs})
+           OR p.street_record_id IN (${street})
+           -- Its street record went with the permit.
+           OR (p.pollution_event_id IS NULL AND p.sign_record_id IS NULL
+             AND p.street_record_id IS NULL)`,
       )
-      .bind(archivedBefore, signsBefore, reservedBefore),
+      .bind(archivedBefore, signsBefore, reservedBefore, streetBefore),
     db.prepare(pollution).bind(archivedBefore),
     db.prepare(signs).bind(archivedBefore, signsBefore),
+    db.prepare(street.replace('?4', '?2')).bind(archivedBefore, streetBefore),
     // The PDF of an ended permit (BC16, ADR 0167).
     db
       .prepare(
@@ -644,8 +754,9 @@ export function readSweptLogs(results: readonly D1Result<Record<string, string>>
     photos: files(0),
     pollution: ids(1),
     signs: ids(2),
-    permitFiles: files(3),
-    attached: [...files(4), ...files(5)],
+    street: ids(3),
+    permitFiles: files(4),
+    attached: [...files(5), ...files(6)],
   };
 }
 
@@ -670,6 +781,11 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
       swept.signs,
     ),
     run(`DELETE FROM sign_records WHERE id ${listed}`, swept.signs),
+    run(
+      `DELETE FROM audit_events WHERE resource_type = 'street-record' AND resource_id ${listed}`,
+      swept.street,
+    ),
+    run(`DELETE FROM street_records WHERE id ${listed}`, swept.street),
     run(
       `UPDATE site_permits SET object_key = NULL, size_bytes = NULL, file_stored_at = NULL
        WHERE object_key ${listed}`,

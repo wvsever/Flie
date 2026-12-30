@@ -20,4 +20,10 @@ export const MEMBER_ROUTES: Routes = [
   { path: 'expense-receipts', loadComponent: () => import('./expense-receipts') },
   // Recording a delivery (BC13, ADR 0086): from Today's card and the purchases page.
   { path: 'deliveries', loadComponent: () => import('./deliveries') },
+  // The worker's own statement of hours (BC125, ADR 0244): from Today, as a company choice.
+  {
+    path: 'my-hours',
+    data: { own: true },
+    loadComponent: () => import('./hours-statement').then((m) => m.HoursStatementPage),
+  },
 ];

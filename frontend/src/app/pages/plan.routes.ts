@@ -35,6 +35,11 @@ export const PLAN_ROUTES: Routes = [
     path: 'leave-balances',
     loadComponent: () => import('./leave-balances').then((m) => m.LeaveBalances),
   },
+  // Who has too few paid days for the building holiday (BC109, ADR 0239): nothing stored.
+  {
+    path: 'closure-days',
+    loadComponent: () => import('./closure-days').then((m) => m.ClosureDaysPage),
+  },
   {
     path: 'trainings',
     loadComponent: () => import('./trainings').then((m) => m.TrainingsPage),
@@ -50,6 +55,15 @@ export const PLAN_ROUTES: Routes = [
   {
     path: 'student-contracts',
     loadComponent: () => import('./student-contracts').then((m) => m.StudentContractsPage),
+  },
+  // Kinds of contract and years of service, each a company choice (ADRs 0240 and 0241).
+  {
+    path: 'temporary-contracts',
+    loadComponent: () => import('./temporary-contracts').then((m) => m.TemporaryContractsPage),
+  },
+  {
+    path: 'long-service',
+    loadComponent: () => import('./long-service').then((m) => m.LongServicePage),
   },
   {
     path: 'worker-requests',

@@ -157,6 +157,8 @@ export interface DeletedPrivacyLog {
   readonly auditEvents: number;
   /** Letters of a creditor closed before their own years (BC82, ADR 0158). */
   readonly paymentHolds: number;
+  /** Lines on a faulty product solved before their own years (BC106, ADR 0228). */
+  readonly recallNotices: number;
 }
 
 /** Installed devices past the company's years (BC56, ADR 0122); their audit goes with the order. */
@@ -209,6 +211,7 @@ export interface ChoiceYears {
   readonly sickPayListYears: number;
   readonly privacyLogYears: number;
   readonly paymentHoldYears: number;
+  readonly productRecallYears: number;
   readonly installedDeviceYears: number;
 }
 
@@ -358,12 +361,14 @@ export interface RetentionStore {
   ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }>;
   /**
    * Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off, and
-   * in the same call creditors' letters closed before `holdsBefore` (BC82, ADR 0158).
+   * in the same call creditors' letters closed before `holdsBefore` (BC82, ADR 0158) and lines on
+   * a faulty product solved before `recallsBefore` (BC106, ADR 0228).
    */
   deleteOldPrivacyLog(
     beforeDay: LocalDate,
     limit: number,
     holdsBefore: LocalDate,
+    recallsBefore: LocalDate,
   ): Promise<DeletedPrivacyLog>;
   /** Deletes devices installed, or without a day recorded, before `beforeDay`, oldest first. */
   deleteOldInstalledDevices(

@@ -24,6 +24,8 @@ import { HandoverReminder } from './handover-reminder';
 import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { PumpingReminder } from './pumping-reminder';
+import { StreetReminder } from './street-reminder';
+import { TachographReminder } from './tachograph-reminder';
 import { SignRoundReminder } from './sign-round-reminder';
 import { SitePaperworkReminder } from './site-paperwork-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
@@ -43,6 +45,8 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     ProposalsReminder,
     ReadyReminder,
     PumpingReminder,
+    StreetReminder,
+    TachographReminder,
     SignRoundReminder,
     SitePaperworkReminder,
     InstallerNoticesReminder,
@@ -208,6 +212,8 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
       }
       <flie-sign-round-reminder />
       <flie-pumping-reminder />
+      <flie-street-reminder />
+      <flie-tachograph-reminder />
       @if (refusals(); as alerts) {
         <div class="notice" role="status" aria-labelledby="rate-limit-heading">
           <h3 id="rate-limit-heading">{{ i18n.t('overview.rateLimits') }}</h3>

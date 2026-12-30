@@ -72,6 +72,7 @@ export type ChoiceCard =
   | 'afterSales'
   | 'workerItems'
   | 'officeMail'
+  | 'headcountNotice'
   | 'letterMails'
   | 'customerDefects'
   | 'customerDefectPhotos'
@@ -261,6 +262,7 @@ export interface CompanyChoices
   readonly afterSalesYears?: number;
   readonly workerItems?: boolean;
   readonly officeMail?: boolean;
+  readonly headcountNotice?: boolean;
   readonly letterMails?: boolean;
   readonly customerDefects?: boolean;
   readonly customerDefectPhotos?: boolean;
@@ -352,6 +354,7 @@ const REGISTERS = [
   { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
   { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
   { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
+  { field: 'headcountNotice', key: 'headcount', link: '/headcount' },
   { field: 'letterMails', key: 'letterMails', link: '/quotations/follow-up' },
   { field: 'customerDefects', key: 'customerDefects', link: '/after-sales' },
   { field: 'customerDefectPhotos', key: 'customerDefectPhotos', link: '/after-sales' },
@@ -1750,6 +1753,7 @@ export class CompanyChoicesPage implements OnInit {
     afterSales: false,
     workerItems: false,
     officeMail: false,
+    headcountNotice: false,
     letterMails: false,
     customerDefects: false,
     customerDefectPhotos: false,
@@ -1959,6 +1963,7 @@ export class CompanyChoicesPage implements OnInit {
       afterSales: choices.afterSales ?? false,
       workerItems: choices.workerItems ?? false,
       officeMail: choices.officeMail ?? false,
+      headcountNotice: choices.headcountNotice ?? false,
       letterMails: choices.letterMails ?? false,
       customerDefects: choices.customerDefects ?? false,
       customerDefectPhotos: choices.customerDefectPhotos ?? false,

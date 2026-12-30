@@ -668,11 +668,14 @@ export async function siteConditionMaintenance(
   logPhotos: number;
   pollution: number;
   signs: number;
+  street: number;
   permitFiles: number;
   attachedFiles: number;
 }> {
   const before = new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
-  const { neighbourPhotoYears, signRoundYears } = await currentChoices(deps.choices);
+  const { neighbourPhotoYears, signRoundYears, streetRecordDays } = await currentChoices(
+    deps.choices,
+  );
   const day = localDateIn(new Date(now), await deps.companyTimeZone());
   const { endedRecordYears } = await deps.retention.getPolicy();
   const { reservations, rounds, photos, accessNotices, logs } = await deps.condition.sweep(
@@ -682,7 +685,7 @@ export async function siteConditionMaintenance(
     logSweepLimits(
       now,
       day,
-      signRoundYears,
+      { signRoundYears, streetRecordDays },
       recordCutoff(day, endedRecordYears),
       yearsBefore(day, endedRecordYears ?? PERMIT_FILE_YEARS),
     ),
@@ -701,6 +704,7 @@ export async function siteConditionMaintenance(
     logs.photos,
     logs.pollution,
     logs.signs,
+    logs.street,
     logs.permitFiles,
     logs.attached,
   ];
@@ -718,6 +722,7 @@ export async function siteConditionMaintenance(
     logPhotos: logs.photos.length,
     pollution: logs.pollution.length,
     signs: logs.signs.length,
+    street: logs.street.length,
     permitFiles: logs.permitFiles.length,
     attachedFiles: logs.attached.length,
   };

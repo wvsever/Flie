@@ -18,6 +18,7 @@ import { PrintPaper } from '../shared/print-paper';
 import type { Snag } from '../shared/snags';
 import { localToday } from '../shared/today';
 import { AcceptanceRecords } from './acceptance-records';
+import { ReferenceQuestion } from './reference-question';
 import {
   acceptanceDays,
   breyneFinalFrom,
@@ -52,7 +53,7 @@ const shown = (value: boolean | null): string => (value === null ? '' : value ? 
  */
 @Component({
   selector: 'flie-project-acceptance',
-  imports: [AcceptanceRecords, FormField, PrintPaper, RouterLink, RunMessage],
+  imports: [AcceptanceRecords, FormField, PrintPaper, ReferenceQuestion, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -161,6 +162,8 @@ const shown = (value: boolean | null): string => (value === null ? '' : value ? 
           </form>
         </section>
 
+        <flie-reference-question [projectId]="id()" [finalOn]="finalOn()" />
+
         <section class="card" aria-labelledby="acceptance-follows">
           <h2 id="acceptance-follows">{{ i18n.t('acceptance.follows') }}</h2>
           <ul class="rows">
@@ -253,6 +256,11 @@ export class ProjectAcceptance implements OnInit {
   protected readonly openSnags = computed(() =>
     this.snags().filter((snag) => snag.state !== 'accepted'),
   );
+  /** The stored day, never one still being typed. */
+  protected readonly finalOn = computed(() => {
+    const page = this.page();
+    return page === null ? null : acceptanceDays(page).finalOn;
+  });
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly canTakeOver = computed(() => {
     const page = this.page();

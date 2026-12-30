@@ -103,6 +103,22 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'damage-file': 'SELECT 1 FROM damage_files r WHERE r.id = a.resource_id',
   'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
   'vehicle-cost': 'SELECT 1 FROM vehicle_costs r WHERE r.id = a.resource_id',
+  'own-premise': 'SELECT 1 FROM own_premises r WHERE r.id = a.resource_id',
+  'premise-check': 'SELECT 1 FROM premise_checks r WHERE r.id = a.resource_id',
+  'pay-line': 'SELECT 1 FROM pay_lines r WHERE r.id = a.resource_id',
+  'pay-day': 'SELECT 1 FROM pay_days r WHERE r.id = a.resource_id',
+  'headcount-tick': 'SELECT 1 FROM headcount_ticks r WHERE r.id = a.resource_id',
+  'fire-part': 'SELECT 1 FROM fire_parts r WHERE r.id = a.resource_id',
+  'fire-drill': 'SELECT 1 FROM fire_drills r WHERE r.id = a.resource_id',
+  'project-reference': 'SELECT 1 FROM project_references r WHERE r.id = a.resource_id',
+  'prevention-service-year': 'SELECT 1 FROM prevention_service_years r WHERE r.id = a.resource_id',
+  'prevention-notice': 'SELECT 1 FROM prevention_notices r WHERE r.id = a.resource_id',
+  'work-rules-item': 'SELECT 1 FROM work_rules_items r WHERE r.id = a.resource_id',
+  'work-rules-change': 'SELECT 1 FROM work_rules_changes r WHERE r.id = a.resource_id',
+  'work-rules-copy': 'SELECT 1 FROM work_rules_copies r WHERE r.id = a.resource_id',
+  'dust-kind': 'SELECT 1 FROM dust_kinds r WHERE r.id = a.resource_id',
+  'vehicle-tachograph': 'SELECT 1 FROM vehicle_tachographs r WHERE r.vehicle_id = a.resource_id',
+  'equipment-abroad': 'SELECT 1 FROM equipment_abroad r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   // The second table holds lines that were not sealed yet (ADR 0201).
@@ -114,6 +130,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'pollution-event': 'SELECT 1 FROM pollution_events r WHERE r.id = a.resource_id',
   'pollution-notice': 'SELECT 1 FROM pollution_notices r WHERE r.id = a.resource_id',
   'sign-record': 'SELECT 1 FROM sign_records r WHERE r.id = a.resource_id',
+  'street-record': 'SELECT 1 FROM street_records r WHERE r.id = a.resource_id',
+  'site-power': 'SELECT 1 FROM site_power_cards r WHERE r.id = a.resource_id',
   'pumping-job': 'SELECT 1 FROM pumping_jobs r WHERE r.id = a.resource_id',
   'pumping-reading': 'SELECT 1 FROM pumping_readings r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
@@ -130,12 +148,19 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'nine-points': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'fitness-decision': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'away-stay': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'competent-person': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'scaffold-inspection': 'SELECT 1 FROM scaffold_inspections r WHERE r.id = a.resource_id',
+  'prevention-contact': 'SELECT 1 FROM sealed_company_records r WHERE r.id = a.resource_id',
+  'contract-kind': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'long-service': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'driver-card': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'working-partner': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'company-contact': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   shortcoming: 'SELECT 1 FROM shortcomings r WHERE r.id = a.resource_id',
   'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
+  'recall-notice': 'SELECT 1 FROM recall_notices r WHERE r.id = a.resource_id',
   'inspection-visit': 'SELECT 1 FROM inspection_visits r WHERE r.id = a.resource_id',
   'letter-mail': 'SELECT 1 FROM letter_mails r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
@@ -219,6 +244,7 @@ const WORKER_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM sick_pay_claims t WHERE t.worker_id = w.id)
   -- Encrypted records (ADR 0153) go with their engagement or by the year of the request.
   OR EXISTS (SELECT 1 FROM sealed_worker_records t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM sealed_company_records t WHERE t.worker_id = w.id)
   -- A training goes whole, with everybody who followed it (BC74).
   OR EXISTS (SELECT 1 FROM training_attendance t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
@@ -302,6 +328,8 @@ const SITE_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM after_sales_files t WHERE t.worksite_id = s.id)
   -- And a visit by an inspectorate (BC92), which goes after its own years there.
   OR EXISTS (SELECT 1 FROM inspection_visits t WHERE t.worksite_id = s.id)
+  -- And whom the company told about a faulty product there (BC106), solved or not.
+  OR EXISTS (SELECT 1 FROM recall_notices t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -383,6 +411,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM sealed_worker_records WHERE id IN (
      SELECT r.id FROM sealed_worker_records r WHERE r.kept_from < ?1 AND ?2 IS NOT NULL
      ORDER BY r.kept_from, r.id LIMIT ?3)`,
+  },
+  // An own worker on the notice about the company doctor (ADR 0235), once their work here ended
+  // before the cutoff day.
+  {
+    sql: `DELETE FROM sealed_company_records WHERE id IN (
+     SELECT r.id FROM sealed_company_records r JOIN engagements e ON e.worker_id = r.worker_id
+     GROUP BY r.id HAVING MAX(COALESCE(e.ends_on, '9999')) < ?1 LIMIT ?3)`,
   },
   // People at a company (ADR 0203): a working partner whose activity ended before the cutoff, and
   // everybody at a company archived before it.
@@ -808,6 +843,10 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     'held_releases WHERE held_id IN (SELECT id FROM held_amounts WHERE project_id IN',
     'held_amounts WHERE (project_id IN',
     'project_acceptances WHERE (project_id IN',
+    // Who owes the energy declaration (BC101, ADR 0217).
+    'project_energy_declarations WHERE (project_id IN',
+    // The asbestos roof premium (BC111, ADR 0218).
+    'project_roof_premiums WHERE (project_id IN',
     // The acceptance records, signatures included (ADR 0194).
     'acceptance_records WHERE (project_id IN',
     // How a job stopped (BC93, ADR 0147).
@@ -877,6 +916,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_energy_declarations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_roof_premiums t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM acceptance_records t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_stops t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM handover_shares t WHERE t.project_id = p.id)
@@ -933,10 +974,63 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT e.id FROM equipment_inspections e WHERE COALESCE(e.next_on, e.inspected_on) < ?1
      ORDER BY e.inspected_on, e.id LIMIT ?3)`,
   },
+  // A year of the prevention service's bill (BC107, ADR 0234) that ended before the cutoff day.
+  {
+    sql: `DELETE FROM prevention_service_years WHERE id IN (
+     SELECT y.id FROM prevention_service_years y WHERE y.year < CAST(substr(?1, 1, 4) AS INTEGER)
+     ORDER BY y.year, y.id LIMIT ?3)`,
+  },
+  // A printed notice about the company doctor (BC110, ADR 0235) before the cutoff day.
+  {
+    sql: `DELETE FROM prevention_notices WHERE id IN (
+     SELECT n.id FROM prevention_notices n WHERE n.printed_on < ?1
+     ORDER BY n.printed_on, n.id LIMIT ?3)`,
+  },
+  // A scaffold inspected (BC102, ADR 0237) before the cutoff day; the rest goes with its site.
+  {
+    sql: `DELETE FROM scaffold_inspections WHERE id IN (
+     SELECT i.id FROM scaffold_inspections i WHERE i.inspected_on < ?1
+     ORDER BY i.inspected_on, i.id LIMIT ?3)`,
+  },
+  // Own equipment sent abroad (BC122, ADR 0249) that is back, or will not come back: a VAT record,
+  // so never before ten years. With a reason but no day of return, the last change closed the line.
+  {
+    sql: `DELETE FROM equipment_abroad WHERE id IN (
+     SELECT e.id FROM equipment_abroad e
+     WHERE CASE
+         WHEN e.not_returned IS NOT NULL THEN COALESCE(e.returned_on, substr(e.updated_at, 1, 10))
+         WHEN COALESCE(e.returned_quantity, e.quantity) >= e.quantity THEN e.returned_on
+       END < MIN(?1, date('now', '-10 years'))
+     ORDER BY e.left_on, e.id LIMIT ?3)`,
+  },
   // What a vehicle cost (BC45, ADR 0215) before the cutoff day; the rest goes with its vehicle.
   {
     sql: `DELETE FROM vehicle_costs WHERE id IN (
      SELECT c.id FROM vehicle_costs c WHERE c.cost_on < ?1 ORDER BY c.cost_on, c.id LIMIT ?3)`,
+  },
+  // Own buildings the company left before the cutoff day, with all their lines (BC100, BC120); of
+  // the others, checks and exercises that a later one followed; and old pay days (BC105).
+  {
+    sql: `DELETE FROM own_premises WHERE id IN (
+     SELECT p.id FROM own_premises p WHERE p.closed_on < ?1 ORDER BY p.closed_on, p.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM premise_checks WHERE id IN (
+     SELECT c.id FROM premise_checks c WHERE c.last_on < ?1
+       AND EXISTS (SELECT 1 FROM premise_checks n WHERE n.premise_id = c.premise_id AND n.kind = c.kind
+         AND lower(COALESCE(n.name, '')) = lower(COALESCE(c.name, '')) AND n.last_on > c.last_on)
+     ORDER BY c.last_on, c.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM fire_drills WHERE id IN (
+     SELECT d.id FROM fire_drills d WHERE d.held_on < ?1
+       AND EXISTS (SELECT 1 FROM fire_drills n WHERE n.premise_id = d.premise_id AND n.held_on > d.held_on)
+     ORDER BY d.held_on, d.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM pay_days WHERE id IN (
+     SELECT d.id FROM pay_days d WHERE d.due_on < ?1 AND d.outcome IS NOT NULL
+     ORDER BY d.due_on, d.id LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
   // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their
@@ -2127,13 +2221,16 @@ export class D1RetentionStore implements RetentionStore {
     beforeDay: LocalDate,
     limit: number,
     holdsBefore: LocalDate,
+    recallsBefore: LocalDate,
   ): Promise<DeletedPrivacyLog> {
     // Only closed lines: an open one still needs an answer, however old it is.
     const old = `SELECT p.id FROM privacy_log p WHERE p.closed_on < ?1
       ORDER BY p.closed_on, p.id LIMIT ?2`;
     const holds = `SELECT h.id FROM payment_holds h WHERE h.closed_on < ?1
       ORDER BY h.closed_on, h.id LIMIT ?2`;
-    const [auditEvents, entries, , paymentHolds] = await this.db.batch([
+    const recalls = `SELECT n.id FROM recall_notices n WHERE n.solved_on < ?1
+      ORDER BY n.solved_on, n.id LIMIT ?2`;
+    const [auditEvents, entries, , paymentHolds, , recallNotices] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'privacy-log' AND resource_id IN (${old})`,
@@ -2146,11 +2243,20 @@ export class D1RetentionStore implements RetentionStore {
         )
         .bind(holdsBefore, limit),
       this.db.prepare(`DELETE FROM payment_holds WHERE id IN (${holds})`).bind(holdsBefore, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'recall-notice' AND resource_id IN (${recalls})`,
+        )
+        .bind(recallsBefore, limit),
+      this.db
+        .prepare(`DELETE FROM recall_notices WHERE id IN (${recalls})`)
+        .bind(recallsBefore, limit),
     ]);
     return {
       entries: changes(entries),
       auditEvents: changes(auditEvents),
       paymentHolds: changes(paymentHolds),
+      recallNotices: changes(recallNotices),
     };
   }
 

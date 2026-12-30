@@ -32,6 +32,9 @@ import { CATEGORY_CODES, renewBy, renewSoon, type CompanyRecognition } from './r
         </p>
         <h1>{{ i18n.t('recognitions.title') }}</h1>
         <p class="muted">{{ i18n.t('recognitions.intro') }}</p>
+        <p>
+          <a routerLink="/references">{{ i18n.t('references.title') }}</a>
+        </p>
       </header>
       @if (notice(); as notice) {
         <p

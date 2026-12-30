@@ -229,6 +229,15 @@ interface TermEnd {
                       }
                       <p class="small">{{ i18n.t('damage.summaryHint') }}</p>
                     </article>
+                    @if (file.kind === 'damage') {
+                      <p class="small">
+                        <a
+                          routerLink="/payroll/wage-deduction"
+                          [queryParams]="{ damage: file.id }"
+                          >{{ i18n.t('wageDeduction.openDamage') }}</a
+                        >
+                      </p>
+                    }
                     @if (file.closedOn === null) {
                       <flie-damage-letter
                         [file]="file"

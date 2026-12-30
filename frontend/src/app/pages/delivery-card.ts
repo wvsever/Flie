@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
 import { Outbox } from '../offline/outbox';
-import { deliveredOrder } from '../shared/purchases';
+import { damagedDelivery, deliveredOrder } from '../shared/purchases';
 
 /**
  * Today's deliveries card (BC13, ADR 0086): a way to the page that records what arrived, and how
@@ -31,6 +31,10 @@ export class DeliveryCard {
   private readonly outbox = inject(Outbox);
   readonly shown = input(true);
   protected readonly waiting = computed(
-    () => this.outbox.actions().filter((action) => deliveredOrder(action.path) !== null).length,
+    () =>
+      this.outbox
+        .actions()
+        .filter(({ path }) => deliveredOrder(path) !== null || damagedDelivery(path) !== null)
+        .length,
   );
 }

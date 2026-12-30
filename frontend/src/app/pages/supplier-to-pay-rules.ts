@@ -18,6 +18,8 @@ export interface PayableDocument {
   readonly openCents: number;
   /** Held back by the company until a release (BC68). Absent in an answer from before it. */
   readonly heldCents?: number;
+  /** Contested and still in dispute (BC124). Absent in an answer from before it. */
+  readonly disputedCents?: number;
   readonly approval: 'open' | 'approved' | null;
 }
 export interface ListedSettlement {
@@ -73,26 +75,45 @@ export interface ToPay {
 }
 
 /** In the order the page shows them. */
-export const GROUPS = ['overdue', 'week', 'later', 'no-day', 'held', 'credit', 'settled'] as const;
+export const GROUPS = [
+  'overdue',
+  'week',
+  'later',
+  'no-day',
+  'held',
+  'disputed',
+  'credit',
+  'settled',
+] as const;
 export type Group = (typeof GROUPS)[number];
 
 /** What of the open amount the company holds back; never more than what is open. */
 export const heldBackOf = ({ kind, openCents, heldCents = 0 }: PayableDocument): number =>
   kind === 'invoice' ? Math.max(0, Math.min(openCents, heldCents)) : 0;
 
-/** What the supplier can ask now: what is open without what the company holds back. */
-export const askedCents = (document: PayableDocument): number =>
-  document.openCents - heldBackOf(document);
+/** What of the rest is contested and in dispute. */
+export const disputedOf = (document: PayableDocument): number =>
+  document.kind === 'invoice'
+    ? Math.max(0, Math.min(document.openCents - heldBackOf(document), document.disputedCents ?? 0))
+    : 0;
 
-/** What to propose for a payment: once only held money is left, that. */
+/** What the supplier can ask now: what is open without what is held back or in dispute. */
+export const askedCents = (document: PayableDocument): number =>
+  document.openCents - heldBackOf(document) - disputedOf(document);
+
+/** What to propose for a payment: once only held or disputed money is left, that. */
 export const proposedCents = (document: PayableDocument): number =>
   askedCents(document) || document.openCents;
+
+/** What to fill in for a payment to make now: never what is in dispute; null when only that is left. */
+export const payNowCents = (document: PayableDocument): number | null =>
+  document.openCents <= 0 ? 0 : askedCents(document) || heldBackOf(document) || null;
 
 /** Due today is not overdue; "this week" is today and the seven days after it. */
 export function groupOf(document: PayableDocument, today: string): Group {
   if (document.openCents <= 0) return 'settled';
   if (document.kind === 'credit-note') return 'credit';
-  if (askedCents(document) === 0) return 'held';
+  if (askedCents(document) === 0) return disputedOf(document) > 0 ? 'disputed' : 'held';
   if (document.dueOn === null) return 'no-day';
   if (document.dueOn < today) return 'overdue';
   return document.dueOn <= shiftDays(today, 7) ? 'week' : 'later';

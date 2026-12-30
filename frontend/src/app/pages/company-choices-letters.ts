@@ -19,15 +19,26 @@ export interface LetterChoices {
   readonly paymentHoldYears: number;
   readonly inspectionVisits: boolean;
   readonly inspectionVisitYears: number;
+  /** Whom the company told about a faulty product (BC106, ADR 0228). */
+  readonly productRecalls: boolean;
+  readonly productRecallYears: number;
   /** Days a price holds after sending, filled in then; 0 fills in nothing (BC69, ADR 0134). */
   readonly quotationValidDays: number;
+  /** Days before a supplier's invoice asks for an answer; 0 names none (BC124, ADR 0226). */
+  readonly invoiceAnswerDays: number;
 }
 export type LetterChoiceCard =
-  'companySize' | 'paymentHolds' | 'inspectionVisits' | 'quotationValidDays';
+  | 'companySize'
+  | 'paymentHolds'
+  | 'inspectionVisits'
+  | 'productRecalls'
+  | 'quotationValidDays'
+  | 'invoiceAnswerDays';
 
 const CARDS = [
   { card: 'paymentHolds', years: 'paymentHoldYears', link: '/payment-holds' },
   { card: 'inspectionVisits', years: 'inspectionVisitYears', link: '/inspection-visits' },
+  { card: 'productRecalls', years: 'productRecallYears', link: '/product-recalls' },
 ] as const;
 type Register = (typeof CARDS)[number]['card'];
 const SIZES: readonly CompanySize[] = ['micro', 'small', 'medium', 'large'];
@@ -38,9 +49,11 @@ const within = (text: string, low: number, high: number): boolean => {
 };
 
 /**
- * Four cards of Company choices (ADR 0045): the size for public contracts, not chosen by default,
- * how long a quotation's price holds, not filled in by default,
- * and the registers of creditors' letters and of inspectors' visits, each off until an
+ * Six cards of Company choices (ADR 0045): the size for public contracts, not chosen by default,
+ * how long a quotation's price holds, not filled in by default, when a supplier's invoice asks for
+ * an answer, never by default,
+ * and the registers of creditors' letters, of inspectors' visits and of customers told about a
+ * faulty product, each off until an
  * administrator turns it on. The page reads `values()` when it saves.
  */
 @Component({
@@ -116,6 +129,25 @@ const within = (text: string, low: number, high: number): boolean => {
       />
       <p class="muted small" data-changed>{{ changed()('quotationValidDays') }}</p>
     </section>
+    <section class="card" aria-labelledby="choice-invoiceAnswerDays">
+      <h2 id="choice-invoiceAnswerDays">{{ i18n.t('choices.invoiceAnswerDays.title') }}</h2>
+      <flie-text-field
+        fieldId="invoice-answer-days"
+        type="number"
+        min="0"
+        max="90"
+        [label]="i18n.t('choices.invoiceAnswerDays.question')"
+        [hint]="i18n.t('choices.invoiceAnswerDays.hint')"
+        [required]="true"
+        [value]="answerDays()"
+        (valueChange)="answerDays.set($event)"
+      />
+      <dl>
+        <dt>{{ i18n.t('choices.law') }}</dt>
+        <dd>{{ i18n.t('choices.invoiceAnswerDays.law') }}</dd>
+      </dl>
+      <p class="muted small" data-changed>{{ changed()('invoiceAnswerDays') }}</p>
+    </section>
     @for (one of cards; track one.card) {
       <section class="card" [attr.aria-labelledby]="'choice-' + one.card">
         <h2 [id]="'choice-' + one.card">{{ i18n.t(key(one.card, 'title')) }}</h2>
@@ -177,13 +209,16 @@ export class CompanyChoicesLetters {
   /** What the form shows; it starts again from what is stored whenever that changes. */
   protected readonly size = linkedSignal<string>(() => this.stored().companySize ?? '');
   protected readonly validDays = linkedSignal(() => String(this.stored().quotationValidDays ?? 0));
+  protected readonly answerDays = linkedSignal(() => String(this.stored().invoiceAnswerDays ?? 0));
   protected readonly draft = linkedSignal(() => ({
     paymentHolds: this.stored().paymentHolds ?? false,
     inspectionVisits: this.stored().inspectionVisits ?? false,
+    productRecalls: this.stored().productRecalls ?? false,
   }));
   protected readonly years = linkedSignal(() => ({
     paymentHolds: String(this.stored().paymentHoldYears ?? 5),
     inspectionVisits: String(this.stored().inspectionVisitYears ?? 5),
+    productRecalls: String(this.stored().productRecallYears ?? 10),
   }));
   protected readonly sizes = computed((): SelectOption[] => [
     { value: '', label: this.i18n.t('choices.companySize.none') },
@@ -194,11 +229,14 @@ export class CompanyChoicesLetters {
     ...this.draft(),
     paymentHoldYears: Number(this.years().paymentHolds),
     inspectionVisitYears: Number(this.years().inspectionVisits),
+    productRecallYears: Number(this.years().productRecalls),
     quotationValidDays: Number(this.validDays()),
+    invoiceAnswerDays: Number(this.answerDays()),
   }));
   readonly valid = computed(
     () =>
       within(this.validDays(), 0, 365) &&
+      within(this.answerDays(), 0, 90) &&
       Object.values(this.years()).every((text) => within(text, 1, 10)),
   );
 

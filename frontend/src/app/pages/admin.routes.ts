@@ -37,10 +37,23 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/acceptance',
     loadComponent: () => import('./project-acceptance').then((m) => m.ProjectAcceptance),
   },
+  // Who owes the Flemish energy declaration (BC101, ADR 0217).
+  { path: 'projects/:id/energy-declaration', loadComponent: () => import('./energy-declaration') },
+  { path: 'projects/:id/roof-premium', loadComponent: () => import('./roof-premium') },
   // The advance on a public works contract (BC81, ADR 0157).
   {
     path: 'projects/:id/public-advance',
     loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
+  },
+  // The term of a public contract, and when the authority is late (BC97 and BC117).
+  {
+    path: 'projects/:id/public-term',
+    loadComponent: () => import('./public-term').then((m) => m.PublicTermPage),
+  },
+  // A changed levy or a cost that jumped on a public contract (BC118, ADR 0223).
+  {
+    path: 'projects/:id/public-levy',
+    loadComponent: () => import('./public-levy').then((m) => m.PublicLevyPage),
   },
   // Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149).
   // Pumped groundwater of a calendar year (BC88, ADR 0152).
@@ -54,6 +67,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'after-sales/:id',
     loadComponent: () => import('./after-sales-file').then((m) => m.AfterSalesFilePage),
   },
+  // A product the company supplied, inside a complaint file (BC95, ADR 0220).
+  { path: 'after-sales/:id/product', loadComponent: () => import('./supplied-product') },
   // Money held back and guarantees (BC68, ADR 0131).
   {
     path: 'held-amounts',
@@ -71,6 +86,12 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./company-papers').then((m) => m.CompanyPapers),
   },
   { path: 'office-year', loadComponent: () => import('./office-year').then((m) => m.OfficeYear) },
+  // The company's own buildings with their fire file, its pay days, and what may change at 20 and
+  // 50 people (BC100, BC120, BC105, BC115; ADRs 0230 to 0233).
+  { path: 'own-premises', loadComponent: () => import('./own-premises') },
+  { path: 'own-premises/:id/fire', loadComponent: () => import('./premise-fire') },
+  { path: 'pay-days', loadComponent: () => import('./pay-days') },
+  { path: 'headcount', loadComponent: () => import('./headcount') },
   { path: 'tools', loadComponent: () => import('./tools').then((m) => m.Tools) },
   {
     path: 'worker-items',
@@ -120,7 +141,12 @@ export const ADMIN_ROUTES: Routes = [
   },
   { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
   // What each vehicle costs per year (BC45, ADR 0215).
+  // Finished works kept as references (BC114, ADR 0224).
+  { path: 'references', loadComponent: () => import('./project-references') },
+  { path: 'delivery-damages', loadComponent: () => import('./delivery-damages') },
   { path: 'vehicle-costs', loadComponent: () => import('./vehicle-costs') },
+  // Own equipment sent to a site in another EU country (BC122, ADR 0249).
+  { path: 'equipment-abroad', loadComponent: () => import('./equipment-abroad') },
   // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
   {
     path: 'vehicle-letters',
@@ -144,6 +170,9 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
   // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
+  // Where a faulty product is, and whom the company told (BC106, ADR 0228).
+  { path: 'recycled-loads', loadComponent: () => import('./recycled-loads') },
+  { path: 'product-recalls', loadComponent: () => import('./product-recalls') },
   {
     path: 'payment-holds',
     loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),
@@ -182,6 +211,15 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'withholding-checks/supplier-invoices/bank-file',
     loadComponent: () => import('./supplier-bank-file').then((m) => m.SupplierBankFile),
+  },
+  // Which of them to approve or contest, and the letter (BC124, ADR 0226).
+  {
+    path: 'withholding-checks/supplier-invoices/answers',
+    loadComponent: () => import('./invoice-answers'),
+  },
+  {
+    path: 'withholding-checks/supplier-invoices/:id/contest',
+    loadComponent: () => import('./invoice-contest'),
   },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {
@@ -238,6 +276,12 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/prevention',
     loadComponent: () => import('./prevention-documents').then((m) => m.PreventionDocuments),
   },
+  // The external prevention service's bill (BC107, ADR 0234), linked from the page above.
+  { path: 'settings/prevention-service', loadComponent: () => import('./prevention-service') },
+  // The yearly notice about the company doctor, a company choice (BC110, ADR 0235).
+  { path: 'settings/dust', loadComponent: () => import('./dust-work') },
+  { path: 'settings/competent-persons', loadComponent: () => import('./competent-persons') },
+  { path: 'settings/prevention-notice', loadComponent: () => import('./prevention-notice') },
   // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
   // public works contract.
   {
@@ -261,6 +305,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/work-rules',
     loadComponent: () => import('./work-rules-hours').then((m) => m.WorkRulesHoursPage),
   },
+  // What the work rules must hold, and the steps of a change (BC108, ADR 0236).
+  { path: 'settings/work-rules-text', loadComponent: () => import('./work-rules-text') },
   // The joint committee per staff group, from a date (BC29, ADR 0050), linked from Settings.
   {
     path: 'settings/joint-committee',

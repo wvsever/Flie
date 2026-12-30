@@ -120,6 +120,12 @@ describe('company choices', () => {
       ninePointsAnswers: false,
       fitnessDecisions: false,
       awayStays: false,
+      headcountNotice: false,
+      competentPersons: false,
+      preventionContacts: false,
+      temporaryContracts: false,
+      longService: false,
+      driverCards: false,
       premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,
@@ -132,6 +138,10 @@ describe('company choices', () => {
       signRounds: false,
       signRoundYears: 5,
       pumpingLog: false,
+      neighbourLetters: false,
+      parkingSigns: false,
+      streetRecordDays: 90,
+      sitePower: false,
       signalChecklist: false,
       signedPaperPhotos: false,
       asbestosRemoval: false,
@@ -145,9 +155,13 @@ describe('company choices', () => {
       keepSiteDocuments: false,
       siteSupplementEntry: false,
       siteTravelEntry: false,
+      hoursStatement: false,
       customerDefectPhotos: false,
       recoveryYearJuly: false,
       quotationValidDays: 0,
+      invoiceAnswerDays: 0,
+      productRecalls: false,
+      productRecallYears: 10,
     });
   });
 
@@ -195,6 +209,7 @@ describe('company choices', () => {
       'keepSiteDocuments',
       'siteSupplementEntry',
       'siteTravelEntry',
+      'hoursStatement',
       'customerDefectPhotos',
       'recoveryYearJuly',
     ];
@@ -214,6 +229,7 @@ describe('company choices', () => {
       keepSiteDocuments: true,
       siteSupplementEntry: true,
       siteTravelEntry: true,
+      hoursStatement: true,
       customerDefectPhotos: true,
       recoveryYearJuly: true,
     };
@@ -235,6 +251,7 @@ describe('company choices', () => {
       'keepSiteDocuments',
       'siteSupplementEntry',
       'siteTravelEntry',
+      'hoursStatement',
       'customerDefectPhotos',
       'recoveryYear',
     ]);

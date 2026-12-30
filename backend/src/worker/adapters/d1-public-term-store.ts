@@ -1,0 +1,181 @@
+import type {
+  PublicTerm,
+  PublicTermFacts,
+  PublicTermStore,
+  TermWeather,
+} from '../../application/public-terms';
+import type { TimeRange } from '../../domain/planning';
+import type { Stoppage } from '../../domain/public-terms';
+
+interface TermRow {
+  label: string;
+  value_cents: number | null;
+  term_count: number | null;
+  term_unit: PublicTerm['termUnit'];
+  saturdays: number;
+  start_letter_on: string | null;
+  start_on: string | null;
+  large_works: number | null;
+  term_criterion: number;
+  extra_days: number;
+  balance_paid_on: string | null;
+  accepted_days: string;
+  stoppages: string;
+  /** Null when no term is recorded. */
+  version: number | null;
+}
+interface WeatherRow {
+  day: string;
+  site_label: string;
+  kind: TermWeather['kind'];
+  stopped_at: string;
+  resumed_at: string | null;
+  planned: string;
+}
+
+const ranges = (json: string): TimeRange[] => {
+  const each = (JSON.parse(json) as string[]).flatMap((one) => JSON.parse(one) as TimeRange[]);
+  return [...new Map(each.map((one) => [`${one.startsAt}-${one.endsAt}`, one])).values()];
+};
+
+/**
+ * The term of a public works contract (BC97 and BC117, ADRs 0221 and 0222). Each change is written
+ * with an audit event on the project, which holds the version and never a day.
+ */
+export class D1PublicTermStore implements PublicTermStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  async facts(projectId: string): Promise<PublicTermFacts | null> {
+    const [terms, weather, daysOff] = await this.db.batch([
+      this.db
+        .prepare(
+          `SELECT p.label, p.contract_value_excl_vat_cents AS value_cents, t.*
+           FROM public_contracts c JOIN projects p ON p.id = c.project_id
+           LEFT JOIN public_terms t ON t.project_id = c.project_id WHERE c.project_id = ?`,
+        )
+        .bind(projectId),
+      this.db
+        .prepare(
+          `SELECT w.stop_date AS day, s.label AS site_label, w.kind, w.stopped_at, w.resumed_at,
+             (SELECT json_group_array(DISTINCT m.planned) FROM weather_stop_workers m
+              WHERE m.stop_id = w.id) AS planned
+           FROM public_terms t JOIN worksites s ON s.project_id = t.project_id
+           JOIN weather_stops w ON w.worksite_id = s.id
+           WHERE t.project_id = ? AND w.withdrawn = 0 AND w.stop_date >= t.start_on
+           ORDER BY w.stop_date, s.label, w.id LIMIT 1000`,
+        )
+        .bind(projectId),
+      // One site's own day off is no day off of the sector, so it does not stop the count.
+      this.db
+        .prepare(
+          `SELECT DISTINCT e.starts_on AS "from", e.ends_on AS "to" FROM calendar_entries e
+           WHERE e.worksite_id IS NULL AND (e.region IS NULL OR e.region IN
+             (SELECT region FROM worksites WHERE project_id = ?1))
+             AND e.ends_on >= (SELECT start_on FROM public_terms WHERE project_id = ?1)
+           ORDER BY e.starts_on, e.ends_on LIMIT 1000`,
+        )
+        .bind(projectId),
+    ]);
+    const row = terms?.results[0] as TermRow | undefined;
+    if (row === undefined) return null;
+    return {
+      projectLabel: row.label,
+      valueCents: row.value_cents,
+      term:
+        row.version === null
+          ? null
+          : {
+              projectId,
+              termCount: row.term_count,
+              termUnit: row.term_unit,
+              saturdays: row.saturdays === 1,
+              startLetterOn: row.start_letter_on,
+              startOn: row.start_on,
+              largeWorks: row.large_works === null ? null : row.large_works === 1,
+              termCriterion: row.term_criterion === 1,
+              extraDays: row.extra_days,
+              balancePaidOn: row.balance_paid_on,
+              acceptedDays: JSON.parse(row.accepted_days) as string[],
+              stoppages: JSON.parse(row.stoppages) as Stoppage[],
+              version: row.version,
+            },
+      weather: ((weather?.results ?? []) as WeatherRow[]).map((one) => ({
+        day: one.day,
+        siteLabel: one.site_label,
+        kind: one.kind,
+        stoppedAt: one.stopped_at,
+        resumedAt: one.resumed_at,
+        planned: ranges(one.planned),
+      })),
+      daysOff: (daysOff?.results ?? []) as PublicTermFacts['daysOff'],
+    };
+  }
+
+  /** Written only when the statement before it changed a row. */
+  private audit(
+    action: string,
+    projectId: string,
+    metadata: object,
+    actorId: string,
+    at: string,
+  ): D1PreparedStatement {
+    return this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         SELECT ?, ?, ?, 'project', ?, ?, ? WHERE changes() = 1`,
+      )
+      .bind(this.newId(), actorId, action, projectId, at, JSON.stringify(metadata));
+  }
+
+  async save(value: PublicTerm, actorId: string, at: string): Promise<boolean> {
+    const { projectId, version } = value;
+    const [result] = await this.db.batch([
+      // A new row only for version 1; a change only over the version before it.
+      this.db
+        .prepare(
+          `INSERT INTO public_terms (project_id, term_count, term_unit, saturdays, start_letter_on,
+             start_on, large_works, term_criterion, extra_days, balance_paid_on, accepted_days,
+             stoppages, version, updated_at)
+           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14
+           WHERE ?13 = 1 OR EXISTS (SELECT 1 FROM public_terms WHERE project_id = ?1)
+           ON CONFLICT (project_id) DO UPDATE SET term_count = excluded.term_count,
+             term_unit = excluded.term_unit, saturdays = excluded.saturdays,
+             start_letter_on = excluded.start_letter_on, start_on = excluded.start_on,
+             large_works = excluded.large_works, term_criterion = excluded.term_criterion,
+             extra_days = excluded.extra_days, balance_paid_on = excluded.balance_paid_on,
+             accepted_days = excluded.accepted_days, stoppages = excluded.stoppages,
+             version = excluded.version, updated_at = excluded.updated_at
+           WHERE public_terms.version = excluded.version - 1`,
+        )
+        .bind(
+          projectId,
+          value.termCount,
+          value.termUnit,
+          value.saturdays ? 1 : 0,
+          value.startLetterOn,
+          value.startOn,
+          value.largeWorks === null ? null : value.largeWorks ? 1 : 0,
+          value.termCriterion ? 1 : 0,
+          value.extraDays,
+          value.balancePaidOn,
+          JSON.stringify(value.acceptedDays),
+          JSON.stringify(value.stoppages),
+          version,
+          at,
+        ),
+      this.audit('project.public-term-saved', projectId, { version }, actorId, at),
+    ]);
+    return (result?.meta.changes ?? 0) >= 1;
+  }
+
+  async remove(projectId: string, actorId: string, at: string): Promise<boolean> {
+    const [result] = await this.db.batch([
+      this.db.prepare('DELETE FROM public_terms WHERE project_id = ?').bind(projectId),
+      this.audit('project.public-term-removed', projectId, {}, actorId, at),
+    ]);
+    return (result?.meta.changes ?? 0) >= 1;
+  }
+}

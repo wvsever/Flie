@@ -244,6 +244,23 @@ export const AUDIT_RECORD_TYPES = [
   'damage-file',
   'vehicle-load',
   'vehicle-cost',
+  'own-premise',
+  'premise-check',
+  'pay-line',
+  'pay-day',
+  'headcount-tick',
+  'fire-part',
+  'fire-drill',
+  'project-reference',
+  'dust-kind',
+  'work-rules-copy',
+  'work-rules-change',
+  'work-rules-item',
+  'prevention-notice',
+  'prevention-service-year',
+  // Tachographs (BC119) and own equipment in another EU country (BC122), ADRs 0248 and 0249.
+  'vehicle-tachograph',
+  'equipment-abroad',
   // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.
   'hazardous-product',
   'waste-removal',
@@ -257,6 +274,9 @@ export const AUDIT_RECORD_TYPES = [
   'pollution-event',
   'pollution-notice',
   'sign-record',
+  // Letters to the neighbours and signs for parking places (BC103, BC123), and site power (BC112).
+  'street-record',
+  'site-power',
   'pumping-job',
   'pumping-reading',
   // Letters about a vehicle's fines (BC60, ADR 0128).
@@ -267,6 +287,8 @@ export const AUDIT_RECORD_TYPES = [
   'shortcoming',
   // Letters that a creditor claims what the company owes (BC82, ADR 0158).
   'payment-hold',
+  // Whom the company told about a faulty product (BC106, ADR 0228).
+  'recall-notice',
   // Visits by an inspectorate (BC92, ADR 0159).
   'inspection-visit',
   // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
@@ -291,6 +313,12 @@ export const AUDIT_RECORD_TYPES = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'competent-person',
+  'scaffold-inspection',
+  'prevention-contact',
+  'contract-kind',
+  'long-service',
+  'driver-card',
   'working-partner',
   'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

@@ -1,4 +1,4 @@
-import { SIGN_SCOPE } from './d1-site-log-store';
+import { SIGN_SCOPE, STREET_SCOPE } from './d1-site-log-store';
 import type {
   ErasureOutcome,
   ErasureStore,
@@ -9,6 +9,7 @@ import type {
 import type { RecordSealer } from '../../application/sealed-records';
 import { ACCIDENT_SCOPE, UNSEALED_FACTS } from './d1-accident-store';
 import type { ErasureFacts } from '../../domain/erasure';
+import { SCAFFOLD_SCOPE } from './d1-risky-work-store';
 import { exportSealedRecords } from './d1-sealed-record-store';
 
 /**
@@ -348,13 +349,57 @@ const SECTIONS: readonly Section[] = [
           WHERE r.recorded_by = ?1 AND r.kind <> 'contact' ORDER BY r.created_at`,
   },
   {
+    // Scaffolds they inspected (BC102, ADR 0237); these go when they are erased.
+    name: 'scaffoldInspections',
+    by: 'user',
+    opens: SCAFFOLD_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.inspected_on AS inspectedOn, r.sealed,
+            r.created_at AS recordedAt
+          FROM scaffold_inspections r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 ORDER BY r.created_at`,
+  },
+  {
+    // The person as the contact in a letter to the neighbours (BC103, ADR 0245); goes when erased.
+    name: 'neighbourLetterContact',
+    by: 'worker',
+    opens: STREET_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.sealed, r.updated_at AS updatedAt
+          FROM street_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.worker_id = ?1 ORDER BY r.updated_at`,
+  },
+  {
+    // Signs for parking places they recorded (BC123, ADR 0246); a letter names somebody else.
+    name: 'parkingSigns',
+    by: 'user',
+    opens: STREET_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.sealed, r.created_at AS recordedAt
+          FROM street_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 AND r.kind = 'parking' ORDER BY r.created_at`,
+  },
+  {
+    name: 'neighbourLettersRecorded',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.created_at AS recordedAt
+          FROM street_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 AND r.kind = 'letter' ORDER BY r.created_at`,
+  },
+  {
+    // Temporary connections they recorded (BC112, ADR 0247).
+    name: 'sitePowerCards',
+    by: 'user',
+    sql: `SELECT c.id, s.label AS worksite, c.created_at AS recordedAt
+          FROM site_power_cards c JOIN worksites s ON s.id = c.worksite_id
+          WHERE c.recorded_by = ?1 ORDER BY c.created_at`,
+  },
+  {
     name: 'siteLogPhotos',
     by: 'user',
     sql: `SELECT id, content_type AS contentType, size_bytes AS sizeBytes, sha256, state,
             created_at AS createdAt,
-            CASE WHEN sign_record_id IS NULL
-              THEN '/api/v1/pollution-events/' || pollution_event_id
-              ELSE '/api/v1/sign-records/' || sign_record_id END || '/photos/' || id AS download
+            CASE WHEN pollution_event_id IS NOT NULL
+                THEN '/api/v1/pollution-events/' || pollution_event_id
+              WHEN sign_record_id IS NOT NULL THEN '/api/v1/sign-records/' || sign_record_id
+              ELSE '/api/v1/street-records/' || street_record_id END || '/photos/' || id AS download
           FROM site_log_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
@@ -835,6 +880,18 @@ const SECTIONS: readonly Section[] = [
             JOIN worksites s ON s.id = o.worksite_id
           WHERE d.recorded_by = ?1 AND d.state <> 'reserved' ORDER BY d.delivered_on, d.recorded_at`,
   },
+  {
+    // Damage on a delivery the person reported (BC116, ADR 0225).
+    name: 'deliveryDamages',
+    by: 'user',
+    sql: `SELECT m.delivery_id AS deliveryId, o.supplier_name AS supplierName, m.found_on AS foundOn,
+            m.note, m.reported_at AS reportedAt,
+            CASE WHEN m.object_key IS NOT NULL
+              THEN '/api/v1/purchase-deliveries/' || m.delivery_id || '/damage-image' END AS download
+          FROM delivery_damages m JOIN purchase_deliveries d ON d.id = m.delivery_id
+            JOIN purchase_orders o ON o.id = d.order_id
+          WHERE m.reported_by = ?1 ORDER BY m.reported_at`,
+  },
 ];
 
 export class D1PrivacyStore implements PrivacyStore, ErasureStore {
@@ -1027,9 +1084,10 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
 
   async uploadedPhotos(userId: string | null): Promise<{ id: string; objectKey: string }[]> {
     // Their expense receipt photos (BC14, ADR 0037) go with their work-order photos.
-    const rows = await this.db
-      .prepare(
-        `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
+    const files = await this.db.batch<{ id: string; object_key: string }>([
+      this.db
+        .prepare(
+          `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM ground_finding_photos WHERE uploader_user_id = ?1
          -- Photos of delivery notes (BC13, ADR 0086).
@@ -1039,10 +1097,19 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1 AND object_key IS NOT NULL
              -- An approved receipt the company's invoice archive keeps stays (ADR 0045).
              AND NOT ${ARCHIVED}`,
-      )
-      .bind(userId ?? NONE)
-      .all<{ id: string; object_key: string }>();
-    return rows.results.map((row) => ({ id: row.id, objectKey: row.object_key }));
+        )
+        .bind(userId ?? NONE),
+      // Damage on a delivery (BC116, ADR 0225): D1 joins at most five tables in one statement.
+      this.db
+        .prepare(
+          `SELECT delivery_id AS id, object_key FROM delivery_damages
+           WHERE reported_by = ?1 AND object_key IS NOT NULL`,
+        )
+        .bind(userId ?? NONE),
+    ]);
+    return files
+      .flatMap(({ results }) => results)
+      .map((row) => ({ id: row.id, objectKey: row.object_key }));
   }
 
   async erase(subject: ErasureSubject, actorId: string, at: string): Promise<ErasureOutcome> {
@@ -1141,6 +1208,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM own_tools WHERE worker_id = ?1').bind(w),
       // Who answers for the signs of a site (BC87, ADR 0151).
       this.db.prepare('DELETE FROM sign_records WHERE worker_id = ?1').bind(w),
+      // Scaffolds they inspected (BC102, ADR 0237), and the events about those.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'scaffold-inspection'
+             AND resource_id IN (SELECT id FROM scaffold_inspections WHERE recorded_by = ?1)`,
+        )
+        .bind(u),
+      this.db.prepare('DELETE FROM scaffold_inspections WHERE recorded_by = ?1').bind(u),
+      this.db.prepare('DELETE FROM street_records WHERE worker_id = ?1').bind(w),
       // Things handed to them (BC72, ADR 0138).
       this.db.prepare('DELETE FROM worker_items WHERE worker_id = ?1').bind(w),
       // Their privacy requests stay as proof of the answer, by dates and type only (ADR 0119).
@@ -1237,6 +1313,12 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
              content_type = NULL, size_bytes = NULL WHERE recorded_by = ?1`,
         )
         .bind(u),
+      this.db
+        .prepare(
+          `UPDATE delivery_damages SET note = NULL, request_sha256 = NULL, object_key = NULL,
+             content_type = NULL, size_bytes = NULL WHERE reported_by = ?1`,
+        )
+        .bind(u),
       // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;
       // the coordinator's company and the dates stay with the site.
       this.db
@@ -1310,11 +1392,20 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .prepare(
           `DELETE FROM audit_events
            WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number',
-             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay')
+             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay',
+             'competent-person', 'driver-card', 'contract-kind', 'long-service')
              AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
         )
         .bind(w),
       this.db.prepare('DELETE FROM sealed_worker_records WHERE worker_id = ?1').bind(w),
+      // An own worker on the notice about the company doctor (BC110, ADR 0235).
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'prevention-contact'
+             AND resource_id IN (SELECT id FROM sealed_company_records WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM sealed_company_records WHERE worker_id = ?1').bind(w),
       // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
       // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.

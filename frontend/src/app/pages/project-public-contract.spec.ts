@@ -53,6 +53,7 @@ const CLAIM: PublicClaim = {
   recordOn: shiftDays(today, -15),
   invoiceOn: shiftDays(today, -8),
   suspendedDays: 0,
+  slowNoticeOn: null,
   paidOn: null,
   version: 2,
 };
