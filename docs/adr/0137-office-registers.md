@@ -89,6 +89,10 @@ Accepted by the agent. The Overview already counted what waits about money; the 
 
 **Counts only**: no customer, supplier, worker or amount. No new choice: whoever turned the e-mail on gets the extra lines, and a week may now bring an e-mail where it brought none before. The counts join the statement that already reads the others, so the nightly run makes no extra call. Maintenance to plan (BC57) is counted since 27 December 2026 ([ADR 0116](0116-maintenance-register.md)). Declarations a creditor asked (BC82) are counted since 27 December 2026 ([ADR 0158](0158-claims-on-a-payment.md)).
 
+## Amendment, 30 December 2026: prevention, work rules and dust
+
+The Overview and the weekly office e-mail count three more things, each a number only: the yearly notice about the company doctor when it is due and the company keeps the contacts (`doctorNotice`, [ADR 0235](0235-yearly-notice-company-doctor.md)); a change of the work rules in force without a copy sent, or a year since somebody looked at the text (`workRules`, [ADR 0236](0236-keeping-work-rules-up-to-date.md)); and a risk analysis of dust that is almost a year old (`dust`, [ADR 0238](0238-dust-instruction.md)). They join the statement that reads the other counts, so the nightly run makes no extra call.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.

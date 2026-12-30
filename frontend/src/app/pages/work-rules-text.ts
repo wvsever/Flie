@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { RouterLink } from '@angular/router';
 import type { Employer, Worker, Worksite } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
+import { shiftDays } from '../shared/today';
 import type { CalendarList, DayOff } from '../shared/calendar';
 import { PrintPaper } from '../shared/print-paper';
 import { hoursLabel, hoursOn, weekdayName, type WorkRulesHours } from '../shared/work-rules';
@@ -99,7 +100,7 @@ const EMPTY_ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
                 </div>
                 <fieldset class="choices" [attr.aria-labelledby]="'item-' + item.key">
                   @for (answer of answers; track answer) {
-                    <label>
+                    <label class="choice">
                       <input
                         type="radio"
                         [name]="'answer-' + item.key"
@@ -119,7 +120,7 @@ const EMPTY_ROWS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
         </section>
         <section class="card" aria-labelledby="rules-change">
           <h2 id="rules-change">{{ i18n.t('workRulesText.changes') }}</h2>
-          <label>
+          <label class="choice">
             <input
               type="checkbox"
               id="rules-council"
@@ -441,7 +442,9 @@ export default class WorkRulesText extends RegisterPage<RulesChange> {
       this.api.get<{ workers: Worker[] }>('/workers'),
       this.api.get<{ employers: Employer[] }>('/employers'),
       this.api.get<{ workRules: WorkRulesHours[] }>('/working-time/work-rules'),
-      this.api.get<CalendarList>('/calendar'),
+      this.api.get<CalendarList>(
+        `/calendar?from=${this.today()}&to=${shiftDays(this.today(), 365)}`,
+      ),
       this.api.get<FirstAidCardSettings>('/first-aid-card'),
     ]);
     this.worksites.set(sites.worksites);

@@ -299,3 +299,7 @@ Accepted by the agent on 29 December 2026 with the [amendment of ADR 0193](0193-
 ## Amendment, 29 December 2026: work away from home
 
 One more choice, off by default, a row of `company_choice_values`: `awayStays` ([ADR 0214](0214-work-away-from-home.md)). A body without the field keeps the stored value.
+
+## Amendment, 30 December 2026: prevention contacts and competent people
+
+Two more choices, off by default, each a row of `company_choice_values`: `preventionContacts` ([ADR 0235](0235-yearly-notice-company-doctor.md)) and `competentPersons` ([ADR 0237](0237-competent-person-and-scaffolds.md)). A body without the fields keeps the stored values.

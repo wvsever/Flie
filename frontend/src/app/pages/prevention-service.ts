@@ -118,7 +118,7 @@ import { RegisterPage } from './register-page';
               <ul class="rows">
                 @for (one of part(); track one.id) {
                   <li class="row">
-                    <label>
+                    <label class="choice">
                       <input
                         type="checkbox"
                         [checked]="examined().has(one.id)"
@@ -166,7 +166,7 @@ import { RegisterPage } from './register-page';
           <ul class="rows">
             @for (service of services; track service) {
               <li class="row">
-                <label>
+                <label class="choice">
                   <input type="checkbox" [checked]="asked().has(service)" (change)="ask(service)" />
                   {{ i18n.t(serviceKey(service)) }}
                 </label>

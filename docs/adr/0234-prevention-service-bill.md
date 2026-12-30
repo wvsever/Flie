@@ -1,0 +1,31 @@
+# ADR 0234 — The external prevention service's bill
+
+Status: accepted by the agent on 30 December 2026. The owner accepted [BC107](../belgian-construction/bc107.md) on 30 December 2026. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review; no lawyer checked it.
+
+## Context
+
+A company pays its external prevention service a fixed amount per worker per year, one twelfth per calendar month for people who came or left (Code on well-being at work, art. II.3-15, § 3). In return it has a right to visits and advice (art. II.3-16). Nobody in a small office checks the head count, and notice counts only from the month after it is given, ending on 31 December (art. II.3-13).
+
+## Decision
+
+- **One line per year** in the office's plain registers ([ADR 0137](0137-office-registers.md); table `prevention_service_years`, migration 0338): the rate group and rate printed on the bill, the amount billed, the invoice number, whether the company has its own adviser of level I or II, and the service's last visit.
+- **Flie counts, on the device**, from the engagements it already has: who was there in all twelve months, and who in how many. The office can tick who had an examination, which makes the full amount due; that tick stays in the browser and is never stored.
+- **The page puts the expected amount beside the bill** and says how far apart they are. It never says that the bill is wrong.
+- **The last day to give notice** follows from the article: 30 June for the end of the same year.
+- **A formal notice** (art. II.3-21) is written from what the office ticks, to print or copy. It does not say that nothing is owed.
+- **Administrators only.** No company choice: the page stays empty until somebody types a year.
+- **Deleted** by an administrator, and with ended records once the year is before the cutoff.
+
+## Consequences
+
+- The rate group of construction is only an image in the saved text, so Flie asks for it and knows no rate.
+- How apprentices, students and flexi-job workers count is not settled; the page says so.
+
+Not built: a reminder for the service's next visit, and linking the supplier invoice.
+
+## Alternatives considered
+
+- **Storing who had an examination.** It would say something about a named worker's health.
+- **Filling in the yearly rates.** They change each year and depend on the group, which Flie does not know.
+
+Evidence: [EV-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4](../evidence/ev-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4.md).

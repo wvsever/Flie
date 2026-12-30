@@ -293,3 +293,8 @@
 | [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
 | [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |
+| [EV-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4](evidence/ev-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4.md#ev-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4) | The bill of the prevention service (BC107) |
+| [EV-f715b86f-eb8d-4c28-bcb9-0d037dc2a01d](evidence/ev-f715b86f-eb8d-4c28-bcb9-0d037dc2a01d.md#ev-f715b86f-eb8d-4c28-bcb9-0d037dc2a01d) | The yearly notice about the company doctor (BC110) |
+| [EV-eaaae6c4-a0f2-494b-bc63-69b838d5cdc7](evidence/ev-eaaae6c4-a0f2-494b-bc63-69b838d5cdc7.md#ev-eaaae6c4-a0f2-494b-bc63-69b838d5cdc7) | Keeping the work rules up to date (BC108) |
+| [EV-42dd9983-37b5-438a-894b-c471bd6a5f5e](evidence/ev-42dd9983-37b5-438a-894b-c471bd6a5f5e.md#ev-42dd9983-37b5-438a-894b-c471bd6a5f5e) | Risky work, competent people and scaffold inspections (BC102) |
+| [EV-c5aad34d-9aa0-4900-b94b-ae943aef4ea9](evidence/ev-c5aad34d-9aa0-4900-b94b-ae943aef4ea9.md#ev-c5aad34d-9aa0-4900-b94b-ae943aef4ea9) | Quartz, hardwood and diesel dust (BC94) |

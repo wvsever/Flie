@@ -67,7 +67,7 @@ describe('WorkRulesText', () => {
       '/workers': { workers: [] },
       '/employers': { employers: [] },
       '/working-time/work-rules': { workRules: [] },
-      '/calendar': { entries: [] },
+      [`/calendar?from=${today}&to=${shiftDays(today, 365)}`]: { entries: [] },
       '/first-aid-card': {
         reach: 'Phone in the yard hut',
         boxPlace: '',
@@ -107,19 +107,19 @@ describe('WorkRulesText', () => {
 
   it('shows since when a content is asked, and what Flie holds', async () => {
     const { page, sent, settle } = await show({});
-    const row = page.querySelector('[data-item="sick-contact"]')!;
-    expect(row.textContent).toContain('asked since');
-    expect(row.textContent).toContain('2026');
+    const row = page.querySelector('[data-item="sick-contact"]');
+    expect(row?.textContent).toContain('asked since');
+    expect(row?.textContent).toContain('2026');
     expect(page.querySelector('[data-item="first-aider"] [data-fact]')?.textContent).toContain(
       'Phone in the yard hut',
     );
     expect(page.textContent).toContain('Canteen');
-    row.querySelector<HTMLInputElement>('input[value="yes"]')!.click();
+    row?.querySelector<HTMLInputElement>('input[value="yes"]')?.click();
     await settle();
     expect(sent[0]).toEqual([
       'POST',
       '/work-rules-items',
-      { id: expect.any(String), item: 'sick-contact', answer: 'yes', checkedOn: today },
+      { id: expect.any(String) as string, item: 'sick-contact', answer: 'yes', checkedOn: today },
     ]);
   });
 

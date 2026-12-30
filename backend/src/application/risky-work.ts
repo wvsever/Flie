@@ -234,8 +234,9 @@ export async function readyRisks(
           : store.scaffoldFacts([...new Set(scaffolds.map((one) => one.worksiteId))], date),
       ])
     : [[], new Map<string, Omit<ScaffoldFacts, 'repeatDays'>>()];
-  return risks.flatMap(({ plannedOn: _, repeatDays, ...order }): ReadyRisk[] => {
-    const { kind, worksiteId } = order;
+  return risks.flatMap((risk): ReadyRisk[] => {
+    const { workOrderId, title, worksiteId, worksiteLabel, kind, repeatDays } = risk;
+    const order = { workOrderId, title, worksiteId, worksiteLabel, kind };
     if (kind === 'dust') return [order];
     if (!open) return [];
     const nobodyPlanned = !shifts.some(
