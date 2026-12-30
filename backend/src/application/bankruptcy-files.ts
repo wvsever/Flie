@@ -77,6 +77,34 @@ export async function listBankruptcyFiles(
   return ok({ enabled, years, files });
 }
 
+/** What the warning beside a payment or a reminder needs of an open file, and nothing else. */
+export interface BankruptParty {
+  readonly companyNumber: string | null;
+  readonly partyName: string;
+  readonly judgmentOn: string;
+}
+
+/**
+ * The parties with an open file. Audited as any reading of the files, because a name can be a
+ * sole trader's. Empty while the choice is off.
+ */
+export async function bankruptParties(
+  deps: BankruptcyDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly parties: readonly BankruptParty[] }>> {
+  const listed = await listBankruptcyFiles(deps, actor);
+  if (!listed.ok) return listed;
+  return ok({
+    parties: listed.value.files
+      .filter(({ closedOn }) => closedOn === null)
+      .map(({ companyNumber, partyName, judgmentOn }) => ({
+        companyNumber,
+        partyName,
+        judgmentOn,
+      })),
+  });
+}
+
 async function readFields(deps: BankruptcyDeps, body: Body): Promise<Result<BankruptcyFields>> {
   const read = readBankruptcyFile(body, await today(deps));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });

@@ -10516,6 +10516,12 @@ export const pagesEn = {
     'Already in an earlier file: {numbers}. If the bank has that file, you pay twice. Make a new file anyway?',
   'bankruptcy.title': 'Bankruptcy of a customer or subcontractor',
   'bankruptcy.hint': 'What is still owed and the last day to enter your claim.',
+  'bankruptcy.warningPay':
+    'You keep an open bankruptcy file for this company, with a judgment of {day}. From that day the trustee manages its affairs, and a payment to the company itself does not count towards the estate (art. XX.110). Ask the trustee which account to pay to. Does the company owe you money too? Ask your lawyer about set-off first.',
+  'bankruptcy.warningCollect':
+    'You keep an open bankruptcy file for this company, with a judgment of {day}. From that day the trustee manages its affairs (art. XX.110). Write to the trustee and enter your claim: a reminder to the company does neither.',
+  'bankruptcy.warningFailed':
+    'Flie could not check whether you keep a bankruptcy file for this company.',
   'bankruptcy.off':
     'This company keeps no files about bankruptcies in Flie. An administrator can switch it on under',
   'bankruptcy.never':

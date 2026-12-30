@@ -39,7 +39,7 @@ describe('CustomerPaymentsPage', () => {
               Promise.resolve(
                 path === '/customer-payments'
                   ? { enabled: true, years: 7, truncated: false, invoices }
-                  : { enabled: false, from: null, suggested: null, mails: [] },
+                  : { enabled: false, from: null, suggested: null, mails: [], parties: [] },
               ),
           },
         },

@@ -1,10 +1,20 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { localToday, shiftDays } from '../shared/today';
 import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
 import { Bankruptcies } from './bankruptcies';
-import { claimState, claimTotal, lateUntil, type BankruptcyFile } from './bankruptcy-rules';
+import { BankruptcyWarning } from './bankruptcy-warning';
+import {
+  bankruptcyOf,
+  claimState,
+  claimTotal,
+  lateUntil,
+  type BankruptcyFile,
+} from './bankruptcy-rules';
 import { CustomerPaymentsPage } from './customer-payments';
 import type { CollectedInvoice } from './customer-payment-rules';
 import { OfficeReminder } from './office-reminder';
@@ -516,6 +526,53 @@ describe('Bankruptcies', () => {
   });
   const listed = (...files: BankruptcyFile[]) => ({ enabled: true, years: 7, files });
   const off = { enabled: false, years: 7, invoices: [], truncated: false };
+
+  it('finds the file by number, and by name when one of both has none', () => {
+    const open = { companyNumber: '0876543270', partyName: 'Shop Example', judgmentOn: TODAY };
+    const nameOnly = { ...open, companyNumber: null, partyName: 'Baker  Example' };
+    const files = [open, nameOnly];
+    const find = (companyNumber: string | null, name: string) =>
+      bankruptcyOf({ companyNumber, name }, files);
+    expect(find('BE 0876.543.270', 'Another name')).toBe(open);
+    // The same name under another number is another company.
+    expect(find('0102030439', 'Shop Example')).toBeNull();
+    expect(find(null, 'shop example')).toBe(open);
+    expect(find('0102030439', 'baker example ')).toBe(nameOnly);
+    expect(find('NL000000000B00', 'Baker Example')).toBe(nameOnly);
+    expect(find(null, '')).toBeNull();
+  });
+
+  it.each([
+    ['pay', 'Ask the trustee which account to pay to'],
+    ['collect', 'Write to the trustee and enter your claim'],
+  ])('warns before a payment or a reminder: %s', async (side, expected) => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const url = `${API}/bankruptcy-files/parties`;
+    const fixture = TestBed.createComponent(BankruptcyWarning);
+    const words = (): string => (fixture.nativeElement as HTMLElement).textContent;
+    fixture.componentRef.setInput('side', side);
+    fixture.componentRef.setInput('companyNumber', null);
+    fixture.detectChanges();
+    http.expectNone(url);
+    const party = { companyNumber: '0876543270', partyName: 'Shop Example', judgmentOn: TODAY };
+    fixture.componentRef.setInput('companyNumber', '0876543270');
+    await settle(fixture);
+    http.expectOne(url).flush({ parties: [party] });
+    await settle(fixture);
+    expect(words()).toContain(expected);
+    // A name typed beside the number asks nothing again; another company does.
+    fixture.componentRef.setInput('name', 'Shop');
+    await settle(fixture);
+    http.expectNone(url);
+    fixture.componentRef.setInput('companyNumber', '0102030439');
+    await settle(fixture);
+    http.expectOne(url).flush({}, { status: 503, statusText: 'Unavailable' });
+    await settle(fixture);
+    expect(words()).toContain('could not check');
+  });
 
   it('knows where a claim stands and when a late one ends', () => {
     const on = (days: number) => claimState(file({ claimBy: shiftDays(TODAY, days) }), TODAY);

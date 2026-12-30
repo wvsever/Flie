@@ -113,6 +113,28 @@ describe('files for a claim in a bankruptcy', () => {
     expect(audit.results.some((row) => /Example|SYNTH/.test(row.metadata))).toBe(false);
   });
 
+  it('names the parties with an open file for the warning, and nothing else of it', async () => {
+    const parties = async (): Promise<unknown> =>
+      json(await call(`${PATH}/parties`, { cookie: admin }));
+    expect(await parties()).toEqual({ parties: [] });
+    await choose(true);
+    expect(await parties()).toEqual({ parties: [] });
+    const one = file();
+    await post(one);
+    await post(file({ partyName: 'Closed Example (synthetic)', closedOn: today }));
+    expect(await parties()).toEqual({
+      parties: [{ companyNumber: '0876543270', partyName: one.partyName, judgmentOn: judgment }],
+    });
+    const viewed = await env.DB.prepare(
+      "SELECT count(*) AS n FROM audit_events WHERE action = 'bankruptcy-files.viewed'",
+    ).first<{ n: number }>();
+    expect(viewed?.n).toBe(1);
+    for (const cookie of [await signIn(DEMO.supervisor), await signIn(DEMO.employee)])
+      expect((await call(`${PATH}/parties`, { cookie })).status).toBe(403);
+    await choose(false);
+    expect(await parties()).toEqual({ parties: [] });
+  });
+
   it('announces the last day while no claim was entered, also once it has passed', async () => {
     await choose(true);
     const passed = file({ claimBy: addDays(today, -1) });

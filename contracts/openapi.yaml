@@ -16854,6 +16854,33 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /bankruptcy-files/parties:
+    get:
+      operationId: listBankruptParties
+      summary: The parties with an open bankruptcy file, for the warning beside a payment or a reminder (administrators).
+      description: >-
+        Company number, name and the day of the judgment, nothing else of a file. Audited as a reading of the files
+        (bankruptcy-files.viewed). Empty while the company choice bankruptcyFiles is off.
+      responses:
+        '200':
+          description: The parties.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [parties]
+                properties:
+                  parties:
+                    type: array
+                    items:
+                      type: object
+                      required: [companyNumber, partyName, judgmentOn]
+                      properties:
+                        companyNumber: { type: [string, 'null'] }
+                        partyName: { type: string }
+                        judgmentOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /bankruptcy-files/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'

@@ -10809,6 +10809,12 @@ export const pagesFr: PageMessages = {
     'Déjà dans un fichier précédent : {numbers}. Si la banque a ce fichier, vous payez deux fois. Créer quand même un nouveau fichier ?',
   'bankruptcy.title': 'Faillite d’un client ou d’un sous-traitant',
   'bankruptcy.hint': 'Ce qui reste dû et le dernier jour pour déclarer votre créance.',
+  'bankruptcy.warningPay':
+    'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}. Depuis ce jour, le curateur gère ses affaires, et un paiement à l’entreprise elle-même n’est pas opposable à la masse (art. XX.110). Demandez au curateur sur quel compte payer. L’entreprise vous doit aussi de l’argent ? Interrogez d’abord votre avocat sur la compensation.',
+  'bankruptcy.warningCollect':
+    'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}. Depuis ce jour, le curateur gère ses affaires (art. XX.110). Écrivez au curateur et déclarez votre créance : un rappel à l’entreprise ne fait ni l’un ni l’autre.',
+  'bankruptcy.warningFailed':
+    'Flie n’a pas pu vérifier si vous tenez un dossier de faillite sur cette entreprise.',
   'bankruptcy.off':
     'Cette entreprise ne tient pas de dossiers de faillite dans Flie. Un administrateur peut l’activer dans',
   'bankruptcy.never':

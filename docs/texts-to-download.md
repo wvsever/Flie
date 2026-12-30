@@ -755,7 +755,7 @@ The texts below are listed for download in `legal-acquisition-2026-12-24.json`. 
 
 Not in the manifest yet:
 
-- [ ] Flemish Government decree of 11 December 2026 amending the Energiebesluit on energy efficiency and the renovation loan (Codex document 1042611, NUMAC 2026009742). On 24 December 2026 the Codex shows no Gazette date or start date. Fetch it after publication. `lk-3c6d9e12`, `lk-3d9c82d5`, `lk-a548ce3b`.
+- [ ] Flemish Government decree of 11 December 2026 amending the Energiebesluit on energy efficiency and the renovation loan, Gazette of 28 December 2026, Codex document 1042611, NUMAC 2026009742 ([source](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042611)). `flemish-energy-efficiency-renovation-loan-amendment-2026-12-11`, in the manifest of 30 December 2026. `lk-3c6d9e12`, `lk-3d9c82d5`, `lk-a548ce3b`.
 - [ ] EU regulation changing GDPR art. 30(5) (procedure 2025/0130(COD)). Approved on 11 December 2026; no Official Journal number found on 24 December 2026. `lk-f4231580`.
 - [ ] Royal decree of 9 January 1975 (lock-out, public holidays), number unknown. `lk-c0fe1091`.
 - [ ] Any royal decree that brings art. 49 of the Programme Act of 26 December 2022 into force. `lk-a6906751`, `lk-b916c4ee`.

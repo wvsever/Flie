@@ -280,6 +280,15 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   await expect(file.getByRole('article')).toContainText('Floor laid (demo), €1,840.00');
   await expectNoAxeViolations(page);
 
+  // The warning before an invoice of this company is paid (ADR 0136 amendment).
+  await page.goto('/withholding-checks/supplier-invoices');
+  await page.getByLabel('Supplier', { exact: true }).fill(name);
+  await page.getByLabel('Belgian company number').fill('0876.543.270');
+  await expect(page.locator('[data-bankruptcy-warning]')).toContainText(
+    'Ask the trustee which account to pay to',
+  );
+  await expectNoAxeViolations(page);
+
   // The Overview gives the day, not the name.
   await page.goto('/');
   const reminder = page.locator('[data-office-reminder]');
