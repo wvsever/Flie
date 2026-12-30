@@ -416,6 +416,8 @@ import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
 import * as jointCommittees from '../application/joint-committees';
 import * as workerCategories from '../application/worker-categories';
+import { getWorkerOpenWork } from '../application/worker-open-work';
+import { D1WorkerOpenWork } from './adapters/d1-worker-open-work';
 import * as economicUnemployment from '../application/economic-unemployment';
 import { D1EconomicNoticeStore } from './adapters/d1-economic-notice-store';
 import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
@@ -1014,6 +1016,11 @@ const SITE_HANDLERS = {
   ),
   'workers.create': siteMutation((c, b) => sites.createWorker(c.sites, c.actor, b), 201),
   'worker.update': siteMutation((c, b) => sites.updateWorker(c.sites, c.actor, id(c), b)),
+  'worker.openWork.get': siteRead(
+    (c) =>
+      getWorkerOpenWork({ ...c.sites, openWork: new D1WorkerOpenWork(c.env.DB) }, c.actor, id(c)),
+    (value) => value,
+  ),
   'worker.engagements.create': siteMutation(
     (c, b) => sites.addEngagement(c.sites, c.actor, id(c), b),
     201,

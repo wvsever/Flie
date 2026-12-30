@@ -1278,6 +1278,48 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Worker' }
         '409': { $ref: '#/components/responses/Problem' }
+  /workers/{id}/open-work:
+    get:
+      operationId: getWorkerOpenWork
+      summary: What a worker still has on the sites (administrators; BC53, ADR 0095 amendment).
+      description: >-
+        Assignments at active sites that did not end before today, and work orders assigned or started and not
+        finished, for the page of a worker who leaves. Ending an engagement changes neither.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The assignments and the work orders, at most 200 of each.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [assignments, workOrders]
+                properties:
+                  assignments:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, siteLabel, siteRole, startsOn, endsOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        siteRole: { $ref: '#/components/schemas/SiteRole' }
+                        startsOn: { type: string, format: date }
+                        endsOn: { type: [string, 'null'], format: date }
+                  workOrders:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, worksiteId, siteLabel, title, plannedOn]
+                      properties:
+                        id: { type: string, format: uuid }
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        title: { type: string }
+                        plannedOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /workers/{id}/engagements:
     post:
       operationId: addEngagement

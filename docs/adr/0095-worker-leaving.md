@@ -28,3 +28,15 @@ The page repeats the limits of what it reads: rest is worked out from about six 
 ## Amendment: weeks not given to payroll (25 December 2026)
 
 The loose ends now include approved weeks that nobody marked as given to payroll ([ADR 0199](0199-weeks-given-to-payroll.md)), from the first week the company marked for anyone.
+
+## Amendment: sites, work orders and receipts (30 December 2026)
+
+Accepted by the agent. Ending an engagement leaves the worker's assignments and work orders as they were, so a site could keep a supervisor who had left, and work could stay with nobody. Receipts the company still owes were not named either.
+
+- **Sites:** each active site where the worker is still supervisor or in the crew after the last day, with a link to end the assignment.
+- **Work orders** assigned or started and not finished. Before the last day only those planned after it are named, because the others can still be done.
+- **Expense receipts** ([ADR 0037](0037-expense-receipts.md)) of the engagement that wait for a decision, and the sum approved and not paid back yet. They show also when the worker has a new contract, because the money is still owed.
+- **One new route,** `GET /workers/{id}/open-work`, for administrators only: the assignments and work orders of one worker across the sites. It holds nothing an administrator could not open per site. No migration, no new personal data and no company choice.
+- **Nothing is changed.** The office ends the assignment and gives the work to someone else itself.
+
+Evidence: [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](../evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md).

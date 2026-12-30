@@ -3213,6 +3213,13 @@ export const pagesEn = {
   'leaving.givenPart': 'weeks given to payroll',
   'leaving.restPart': 'catch-up rest',
   'leaving.vehicle': 'Vehicle still assigned: {vehicle}.',
+  'leaving.sitesPart': 'sites and work orders',
+  'leaving.leads': 'Still supervisor of {site}: name someone else there and end this assignment.',
+  'leaving.crew': 'Still in the crew of {site}: end this assignment.',
+  'leaving.workOrder':
+    'Work order not finished: {title}, {site}, planned on {day}. Give it to someone else.',
+  'leaving.receiptsWaiting': 'Expense receipts waiting for a decision, of: {days}.',
+  'leaving.receiptsRepay': 'Approved expense receipts not paid back yet: {amount}.',
   'leaving.login': 'The worker’s sign-in is still active.',
   'leaving.unread': 'Could not be read: {parts}.',
   'leaving.openHint':

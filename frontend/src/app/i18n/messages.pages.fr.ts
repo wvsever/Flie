@@ -3314,6 +3314,14 @@ export const pagesFr: PageMessages = {
   'leaving.givenPart': 'semaines transmises au service de paie',
   'leaving.restPart': 'repos compensatoire',
   'leaving.vehicle': 'Véhicule encore attribué : {vehicle}.',
+  'leaving.sitesPart': 'chantiers et bons de travail',
+  'leaving.leads':
+    'Encore responsable de {site} : désignez quelqu’un d’autre et mettez fin à cette affectation.',
+  'leaving.crew': 'Encore dans l’équipe de {site} : mettez fin à cette affectation.',
+  'leaving.workOrder':
+    'Bon de travail non terminé : {title}, {site}, prévu le {day}. Confiez-le à quelqu’un d’autre.',
+  'leaving.receiptsWaiting': 'Notes de frais en attente d’une décision, du : {days}.',
+  'leaving.receiptsRepay': 'Notes de frais approuvées pas encore remboursées : {amount}.',
   'leaving.login': 'Le travailleur peut encore se connecter.',
   'leaving.unread': 'N’a pas pu être lu : {parts}.',
   'leaving.openHint':
