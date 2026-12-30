@@ -14576,4 +14576,133 @@ export const pagesNl: PageMessages = {
   'choices.preventionContacts.law':
     'Een werkgever herinnert alle werknemers er elk jaar aan dat ze een raadpleging mogen vragen, en toont de namen op een gemakkelijke plaats (Codex over het welzijn op het werk, art. I.4-9 en I.2-17). Flie blokkeert niets.',
   'choices.preventionContacts.link': 'Het bericht openen',
+  'office.due.workRules': 'Arbeidsreglement te verzenden of opnieuw na te kijken: {count}',
+  'workRulesText.title': 'Arbeidsreglement bijhouden',
+  'workRulesText.intro':
+    'Wat het arbeidsreglement moet bevatten, de stappen van een wijziging en waar een afschrift ligt. U schrijft de tekst en verzendt het afschrift zelf: Flie leest het reglement niet en zegt niet of het in orde is.',
+  'workRulesText.contents': 'Wat erin moet staan',
+  'workRulesText.allTicked': 'Elke regel heeft een antwoord.',
+  'workRulesText.open': 'Regels die ontbreken of nog niet aangevinkt zijn: {count}',
+  'workRulesText.neverReviewed': 'Nog niet genoteerd wanneer de hele tekst laatst is nagekeken.',
+  'workRulesText.reviewDue':
+    'De hele tekst is laatst nagekeken op {day}, meer dan een jaar geleden.',
+  'workRulesText.lastReviewed': 'De hele tekst is laatst nagekeken op {day}.',
+  'workRulesText.reviewed': 'Ik heb vandaag de hele tekst nagekeken',
+  'workRulesText.contentsLaw':
+    'Wet van 8 april 1965, art. 6, § 1. Andere wetten voegen inhoud toe, zoals bij wie men terechtkan voor psychosociale risico’s en het alcohol- en drugsbeleid. Nagekeken door AI, niet door een jurist.',
+  'workRulesText.law': 'Art. 6, § 1, {law}',
+  'workRulesText.since': 'gevraagd sinds {day}',
+  'workRulesText.changed': 'deze regel is gewijzigd op {day}',
+  'workRulesText.notTicked': 'staat er niet in, of nog niet nagekeken',
+  'workRulesText.answer.yes': 'Staat erin',
+  'workRulesText.answer.no': 'Ontbreekt',
+  'workRulesText.answer.not-needed': 'Niet voor ons',
+  'workRulesText.item.hours':
+    'Begin en einde van de arbeidsdag, rusttijden en vrije dagen, of het kader van de gewone arbeidstijd',
+  'workRulesText.item.part-time':
+    'Deeltijdse werknemers met een variabel uurrooster: wanneer zij kunnen werken, en hoe en hoe vroeg zij hun uurrooster krijgen',
+  'workRulesText.item.measuring':
+    'Hoe het werk wordt gemeten en gecontroleerd om het loon te bepalen',
+  'workRulesText.item.pay': 'Hoe, wanneer en waar het loon wordt betaald',
+  'workRulesText.item.ending':
+    'Hoe de overeenkomst eindigt: vormvereisten, opzegtermijnen en de termijn om in beroep te gaan, of een verwijzing naar de wet',
+  'workRulesText.item.urgent':
+    'Dringende redenen die de overeenkomst zonder opzegging kunnen beëindigen',
+  'workRulesText.item.supervisors': 'Rechten en plichten van het toezichthoudend personeel',
+  'workRulesText.item.penalties':
+    'Straffen, het bedrag en de bestemming van geldboeten, en wat zij bestraffen',
+  'workRulesText.item.appeal': 'Hoe een werknemer een straf kan betwisten',
+  'workRulesText.item.first-aider': 'Waar de persoon die eerste hulp verleent te bereiken is',
+  'workRulesText.item.first-aid-box': 'Waar de verbandkist staat',
+  'workRulesText.item.holidays':
+    'Duur van de jaarlijkse vakantie en hoe zij wordt toegekend, of een verwijzing naar de wet',
+  'workRulesText.item.closure': 'Data van de collectieve vakantie',
+  'workRulesText.item.sick-holiday': 'Wat een werknemer doet die ziek wordt tijdens de vakantie',
+  'workRulesText.item.council': 'Namen van de leden van de ondernemingsraad',
+  'workRulesText.item.committee': 'Namen van de leden van het comité voor preventie en bescherming',
+  'workRulesText.item.delegation': 'Namen van de leden van de vakbondsafvaardiging',
+  'workRulesText.item.doctors':
+    'Artsen bij wie een werknemer na een ongeval terechtkan als die ver van de medische dienst van het bedrijf woont',
+  'workRulesText.item.inspection': 'Adres van de inspectiediensten',
+  'workRulesText.item.agreements':
+    'Collectieve arbeidsovereenkomsten die gelden, en het paritair orgaan waar zij gesloten zijn',
+  'workRulesText.item.archive':
+    'Wie elektronische overeenkomsten en documenten bewaart, en hoe een werknemer erbij kan',
+  'workRulesText.item.training':
+    'Het recht op opleiding, of een verwijzing naar de regels daarover',
+  'workRulesText.item.social-security': 'De socialezekerheidsinstelling die de bijdragen ontvangt',
+  'workRulesText.item.sick-contact':
+    'Hoe contact wordt gehouden met arbeidsongeschikte werknemers: wie dat doet en hoe vaak',
+  'workRulesText.flieHours': 'In Flie: {days}, tussen {from} en {to}{week}',
+  'workRulesText.weekly': 'per week',
+  'workRulesText.flieClosure': 'In Flie: {days}',
+  'workRulesText.flieHolds': 'In Flie: {text}',
+  'workRulesText.changes': 'Een nieuwe tekst of een wijziging',
+  'workRulesText.council': 'Het bedrijf heeft een ondernemingsraad',
+  'workRulesText.councilNote':
+    'Met een ondernemingsraad geldt een andere procedure: de raad stelt het reglement zelf op (wet van 8 april 1965, art. 11). Flie volgt die niet op.',
+  'workRulesText.what': 'Wat wijzigt',
+  'workRulesText.procedure': 'Hoe het wijzigt',
+  'workRulesText.procedureHint':
+    'Kies “zonder” alleen voor de wijzigingen die onder het formulier staan.',
+  'workRulesText.posting': 'Aangeplakt, met vijftien dagen voor opmerkingen',
+  'workRulesText.exempt': 'Zonder de vijftien dagen',
+  'workRulesText.postedOn': 'Aangeplakt op',
+  'workRulesText.postedHint': 'Nodig als het wordt aangeplakt.',
+  'workRulesText.remarks': 'Opmerkingen van werknemers',
+  'workRulesText.remarksNo': 'Geen',
+  'workRulesText.remarksYes': 'Ja',
+  'workRulesText.startsOn': 'Treedt in werking op',
+  'workRulesText.startsHint':
+    'Nodig zonder de vijftien dagen, en nadat opmerkingen geregeld zijn. Laat het anders leeg: Flie telt het.',
+  'workRulesText.sentOn': 'Afschrift verzonden aan de inspectie op',
+  'workRulesText.handedOn': 'Elke werknemer kreeg een afschrift op',
+  'workRulesText.exemptLaw':
+    'Zonder de vijftien dagen (art. 14): onder meer de data van de collectieve vakantie en vervangingsdagen, de duur van de vakantie, namen en adressen, de plaats van de eerste hulp, hoe overeenkomsten eindigen, de collectieve arbeidsovereenkomsten en ziekte tijdens de vakantie. Er gaat wel een afschrift naar de inspectie.',
+  'workRulesText.step.posted':
+    'Aangeplakt op {day}. Elke werknemer kan een afschrift van het ontwerp vragen.',
+  'workRulesText.step.remarks':
+    'Werknemers kunnen opmerkingen noteren tot en met {day}. Stuur daarna het register naar de inspectie.',
+  'workRulesText.step.conciliation':
+    'Er waren opmerkingen: de inspectie probeert eerst te verzoenen. Vul de dag van inwerkingtreding in zodra u die kent.',
+  'workRulesText.step.ifNone':
+    'De volgende dagen gelden alleen als niemand een opmerking maakte, bij u of bij de inspectie.',
+  'workRulesText.step.exempt': 'Gewijzigd zonder de vijftien dagen.',
+  'workRulesText.step.effective': 'Treedt in werking op {day}. Dateer en onderteken de tekst.',
+  'workRulesText.step.send': 'Stuur een afschrift naar de inspectie, uiterlijk op {day}.',
+  'workRulesText.step.sent': 'Afschrift verzonden aan de inspectie op {day}.',
+  'workRulesText.step.hand': 'Geef elke werknemer een afschrift, en leg er een op elke werf.',
+  'workRulesText.step.handed': 'Elke werknemer kreeg een afschrift op {day}.',
+  'workRulesText.stepsLaw':
+    'Wet van 8 april 1965, art. 12 tot 15. Flie weet niet welk kantoor van de inspectie het afschrift ontvangt, of hoe: vraag het na. Nagekeken door AI, niet door een jurist.',
+  'workRulesText.sites': 'Een afschrift op elke werf',
+  'workRulesText.sitesOpen': 'Geen afschrift van de laatste tekst genoteerd voor: {sites}',
+  'workRulesText.siteMissing': 'Geen afschrift genoteerd',
+  'workRulesText.siteOld': 'Afschrift gelegd op {day}, vóór de laatste tekst',
+  'workRulesText.siteThere': 'Afschrift gelegd op {day}',
+  'workRulesText.place': 'Vandaag ligt er een afschrift',
+  'workRulesText.placeOne': 'Vandaag ligt er een afschrift op {site}',
+  'workRulesText.noSites': 'Geen actieve werven.',
+  'workRulesText.sitesLaw':
+    'Op elke plaats waar het bedrijf werknemers tewerkstelt ligt een afschrift (art. 15). Of een elektronisch afschrift volstaat, is niet bekend.',
+  'workRulesText.notice': 'Waar het arbeidsreglement te lezen is',
+  'workRulesText.noticeText': 'U kunt het arbeidsreglement en de wijzigingen hier lezen: {place}',
+  'workRulesText.noticeRight':
+    'U kunt het op elk moment lezen, zonder iemand iets te vragen. De werkgever geeft u ook een afschrift.',
+  'workRulesText.dated': 'Datum en handtekening van de werkgever:',
+  'workRulesText.remarksSheet': 'Opmerkingen bij het ontwerp van arbeidsreglement',
+  'workRulesText.remarksFor': 'Ontwerp: {name}. Opmerkingen kunnen van {from} tot en met {to}.',
+  'workRulesText.remarksBlank':
+    'Ontwerp: ………………………………… Aangeplakt op: ……………… Opmerkingen kunnen gedurende vijftien dagen vanaf die dag.',
+  'workRulesText.remarksRight':
+    'U kunt uw opmerkingen ook ondertekend naar de inspectie sturen, die uw naam niet mag bekendmaken.',
+  'workRulesText.signSheet': 'Afschrift van het arbeidsreglement ontvangen',
+  'workRulesText.signText':
+    'Ik heb een afschrift ontvangen van het arbeidsreglement of van de wijziging van: ………………………………',
+  'workRulesText.signLaw':
+    'Zonder afschrift kan het reglement niet tegen die werknemer worden ingeroepen (art. 4). De wet vraagt alleen van studenten een handtekening; voor de anderen is het uw bewijs.',
+  'workRulesText.day': 'Datum',
+  'workRulesText.name': 'Naam',
+  'workRulesText.remark': 'Opmerking',
+  'workRulesText.signature': 'Handtekening',
 };

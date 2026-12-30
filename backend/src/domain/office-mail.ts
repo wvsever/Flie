@@ -14,6 +14,8 @@ export interface OfficeCounts {
   readonly damage: number;
   /** 1 when the yearly notice about the company doctor is due (BC110). */
   readonly doctorNotice: number;
+  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
+  readonly workRules: number;
   /** Documents of a worker or a subcontractor in the dossier that end soon or have ended. */
   readonly dossier: number;
   /** Equipment whose latest report names a next inspection day that is near or past. */
@@ -110,6 +112,7 @@ const KINDS = [
   'tools',
   'damage',
   'doctorNotice',
+  'workRules',
   'dossier',
   'inspections',
   'recognitions',
@@ -162,6 +165,7 @@ export const NOTHING_DUE: OfficeCounts = {
   tools: 0,
   damage: 0,
   doctorNotice: 0,
+  workRules: 0,
   dossier: 0,
   inspections: 0,
   recognitions: 0,
@@ -286,6 +290,7 @@ const WORDS: Readonly<
       tools: 'Tools and hired machines',
       damage: 'Damage and theft files',
       doctorNotice: 'Yearly notice about the company doctor to print',
+      workRules: 'Work rules to send or to look at again',
       dossier: 'Papers of workers and subcontractors that end or have ended',
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
@@ -343,6 +348,7 @@ const WORDS: Readonly<
       tools: 'Gereedschap en gehuurde machines',
       damage: 'Schade- en diefstaldossiers',
       doctorNotice: 'Jaarlijks bericht over de arbeidsarts, nog af te drukken',
+      workRules: 'Arbeidsreglement te verzenden of opnieuw na te kijken',
       dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
@@ -403,6 +409,7 @@ const WORDS: Readonly<
       tools: 'Outils et machines louées',
       damage: 'Dossiers de dommage et de vol',
       doctorNotice: 'Avis annuel sur le médecin du travail à imprimer',
+      workRules: 'Règlement de travail à envoyer ou à relire',
       dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',

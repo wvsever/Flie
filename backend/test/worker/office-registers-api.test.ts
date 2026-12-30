@@ -178,6 +178,9 @@ describe('office registers', () => {
     '/damage-files',
     '/vehicle-loads',
     '/vehicle-costs',
+    '/work-rules-copies',
+    '/work-rules-changes',
+    '/work-rules-items',
     '/prevention-notices',
     '/prevention-service-years',
   ])('%s is for administrators only', async (path) => {
@@ -259,7 +262,14 @@ describe('company papers and the office year', () => {
     const paper = (over: Fields) => add('/company-papers', { ...PAPER, ...over });
     await paper({ name: 'No end' });
     await paper({ name: 'Later', endsOn: addDays(today, 31) });
-    expect(await due()).toEqual({ papers: 0, tasks: 0, tools: 0, damage: 0, doctorNotice: 0 });
+    expect(await due()).toEqual({
+      papers: 0,
+      tasks: 0,
+      tools: 0,
+      damage: 0,
+      doctorNotice: 0,
+      workRules: 0,
+    });
     const ending = await paper({ name: 'Ends', endsOn: addDays(today, 30) });
     const lease = await paper({ endsOn: addDays(today, 200), noticeBy: addDays(today, 5) });
     expect((await due())['papers']).toBe(2);
@@ -1103,5 +1113,82 @@ describe('the period of ended records', () => {
       .run();
     await nightly();
     expect(await count('worker_items')).toBe(0);
+  });
+});
+
+describe('keeping the work rules up to date (BC108, ADR 0236)', () => {
+  const CHANGE = {
+    name: 'Working hours',
+    procedure: 'posting',
+    postedOn: addDays(today, -15),
+    remarks: 'no',
+    startsOn: null,
+    sentOn: null,
+    handedOn: null,
+  };
+  const workRules = async () => (await due())['workRules'];
+
+  it('asks for the copy from the day a change takes effect, not before and not after a remark', async () => {
+    await add('/work-rules-changes', { ...CHANGE, postedOn: addDays(today, -14) });
+    await add('/work-rules-changes', { ...CHANGE, remarks: 'yes' });
+    expect(await workRules()).toBe(0);
+    const open = await add('/work-rules-changes', CHANGE);
+    const exempt = await add('/work-rules-changes', {
+      ...CHANGE,
+      procedure: 'exempt',
+      postedOn: null,
+      remarks: null,
+      startsOn: today,
+    });
+    expect(await workRules()).toBe(2);
+    for (const one of [open, exempt])
+      expect(
+        (await api('PUT', `/work-rules-changes/${one.id}`, { ...one, sentOn: today })).status,
+      ).toBe(200);
+    expect(await workRules()).toBe(0);
+  });
+
+  it('asks for the day each procedure needs, in the right order', async () => {
+    const refused = async (over: Fields) =>
+      reasonOf(
+        await api('POST', '/work-rules-changes', {
+          id: crypto.randomUUID(),
+          ...CHANGE,
+          ...over,
+        }),
+      );
+    expect(await refused({ postedOn: null })).toEqual([422, 'postedOn', 'required']);
+    expect(await refused({ procedure: 'exempt' })).toEqual([422, 'startsOn', 'required']);
+    expect(await refused({ startsOn: addDays(today, -20) })).toEqual([422, 'startsOn', 'order']);
+    expect(await refused({ sentOn: addDays(today, 1) })).toEqual([
+      422,
+      'sentOn',
+      'not-after-today',
+    ]);
+  });
+
+  it('keeps one answer per content and reminds a year after the last look', async () => {
+    const line = { item: 'review', answer: 'yes', checkedOn: addDays(yearsBefore(today, 1), 1) };
+    const review = await add('/work-rules-items', line);
+    expect(await workRules()).toBe(0);
+    expect(
+      await reasonOf(await api('POST', '/work-rules-items', { id: crypto.randomUUID(), ...line })),
+    ).toEqual([409, undefined, 'already-recorded']);
+    const path = `/work-rules-items/${review.id}`;
+    const old = { ...review, checkedOn: yearsBefore(today, 1) };
+    expect((await api('PUT', path, old)).status).toBe(200);
+    expect(await workRules()).toBe(1);
+  });
+
+  it('keeps one copy per site and refuses a site that does not exist', async () => {
+    expect(
+      await reasonOf(
+        await api('POST', '/work-rules-copies', {
+          id: crypto.randomUUID(),
+          worksiteId: crypto.randomUUID(),
+          placedOn: today,
+        }),
+      ),
+    ).toEqual([422, 'reference', 'unknown']);
   });
 });

@@ -10134,12 +10134,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [papers, tasks, tools, damage, doctorNotice]
+                required: [papers, tasks, tools, damage, doctorNotice, workRules]
                 properties:
                   papers: { type: integer }
                   tasks: { type: integer }
                   tools: { type: integer }
                   damage: { type: integer }
+                  workRules:
+                    {
+                      type: integer,
+                      description: Changes of the work rules without a noted copy to the inspectorate and a yearly look that is due (BC108).,
+                    }
                   doctorNotice:
                     {
                       type: integer,
@@ -11485,6 +11490,300 @@ paths:
     delete:
       operationId: removePreventionNotice
       summary: Remove a printed notice about the company doctor.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-rules-items:
+    get:
+      operationId: listWorkRulesItems
+      summary: Which contents the work rules were ticked to hold (administrators, BC108, ADR 0236).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesItem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesItem
+      summary: Add a ticked content of the work rules.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 100 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesItemFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesItem' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesItem' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-rules-items/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkRulesItem
+      summary: Change a ticked content of the work rules against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesItemFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesItem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkRulesItem
+      summary: Remove a ticked content of the work rules.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-rules-changes:
+    get:
+      operationId: listWorkRulesChanges
+      summary: Changes of the work rules with their dates, newest first (administrators, BC108, ADR 0236).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesChange' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesChange
+      summary: Add a change of the work rules.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 500 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesChangeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesChange' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesChange' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-rules-changes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkRulesChange
+      summary: Change a change of the work rules against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesChangeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesChange' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkRulesChange
+      summary: Remove a change of the work rules.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-rules-copies:
+    get:
+      operationId: listWorkRulesCopies
+      summary: The sites where a copy of the work rules lies (administrators, BC108, ADR 0236).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesCopy
+      summary: Add a site where a copy of the work rules lies.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesCopyFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesCopy' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesCopy' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-rules-copies/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkRulesCopy
+      summary: Change a site where a copy of the work rules lies against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesCopyFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkRulesCopy
+      summary: Remove a site where a copy of the work rules lies.
       responses:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -26167,6 +26466,85 @@ components:
     PreventionNotice:
       allOf:
         - $ref: '#/components/schemas/PreventionNoticeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkRulesItemFields:
+      type: object
+      description: >-
+        What an administrator ticked about one content of the work rules. Flie does not read the rules.
+      required: [item, answer, checkedOn]
+      properties:
+        item:
+          {
+            type: string,
+            maxLength: 40,
+            description: 'One line per item; a second is 409 already-recorded. works-council says that there is one, review when somebody last looked at the whole.',
+          }
+        answer: { type: string, enum: ['yes', 'no', 'not-needed'] }
+        checkedOn: { type: string, format: date, description: Not after today. }
+    WorkRulesItem:
+      allOf:
+        - $ref: '#/components/schemas/WorkRulesItemFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkRulesChangeFields:
+      type: object
+      description: >-
+        A new text or a change. Without remarks a posted change takes effect on the fifteenth day after its posting.
+      required: [name, procedure]
+      properties:
+        name: { type: string, maxLength: 100 }
+        procedure:
+          {
+            type: string,
+            enum: [posting, exempt],
+            description: posting needs postedOn; exempt (art. 14) needs startsOn.,
+          }
+        postedOn: { type: [string, 'null'], format: date }
+        remarks: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        startsOn: { type: [string, 'null'], format: date }
+        sentOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The copy to the inspectorate; not after today.,
+          }
+        handedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day every worker had a copy; not after today.,
+          }
+    WorkRulesChange:
+      allOf:
+        - $ref: '#/components/schemas/WorkRulesChangeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkRulesCopyFields:
+      type: object
+      description: >-
+        The day a copy of the work rules was put on a site. It goes with the site.
+      required: [worksiteId, placedOn]
+      properties:
+        worksiteId:
+          {
+            type: string,
+            format: uuid,
+            description: One line per site; a second is 409 already-recorded.,
+          }
+        placedOn: { type: string, format: date, description: Not after today. }
+    WorkRulesCopy:
+      allOf:
+        - $ref: '#/components/schemas/WorkRulesCopyFields'
         - type: object
           required: [id, version]
           properties:

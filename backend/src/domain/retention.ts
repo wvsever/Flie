@@ -244,6 +244,9 @@ export const AUDIT_RECORD_TYPES = [
   'damage-file',
   'vehicle-load',
   'vehicle-cost',
+  'work-rules-copy',
+  'work-rules-change',
+  'work-rules-item',
   'prevention-notice',
   'prevention-service-year',
   // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.

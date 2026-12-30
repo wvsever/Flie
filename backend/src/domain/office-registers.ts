@@ -372,6 +372,65 @@ export const REGISTERS = {
     max: 200,
     choice: 'preventionContacts',
   },
+  /** What the work rules were ticked to hold (BC108, ADR 0236); the browser has the list. */
+  workRulesItems: {
+    table: 'work_rules_items',
+    resource: 'work-rules-item',
+    fields: {
+      item: { column: 'item', type: 'text', max: 40, required: true },
+      answer: {
+        column: 'answer',
+        type: 'choice',
+        values: ['yes', 'no', 'not-needed'],
+        required: true,
+      },
+      checkedOn: { column: 'checked_on', type: 'day', required: true, past: true },
+    },
+    audit: ['answer', 'checkedOn'],
+    order: 'item, id',
+    max: 100,
+  },
+  /** Changes of the work rules with their dates (BC108). */
+  workRulesChanges: {
+    table: 'work_rules_changes',
+    resource: 'work-rules-change',
+    fields: {
+      name: { column: 'name', type: 'text', max: 100, required: true },
+      procedure: {
+        column: 'procedure',
+        type: 'choice',
+        values: ['posting', 'exempt'],
+        required: true,
+      },
+      postedOn: { column: 'posted_on', type: 'day' },
+      remarks: { column: 'remarks', type: 'choice', values: ['yes', 'no'] },
+      startsOn: { column: 'starts_on', type: 'day' },
+      sentOn: { column: 'sent_on', type: 'day', past: true },
+      handedOn: { column: 'handed_on', type: 'day', past: true },
+    },
+    audit: ['procedure', 'postedOn', 'startsOn', 'sentOn'],
+    order: 'COALESCE(starts_on, posted_on) DESC, created_at DESC, id',
+    max: 500,
+    check: ({ procedure, postedOn, startsOn }) => {
+      if (procedure === 'posting' && postedOn === null) return ['postedOn', 'required'];
+      if (procedure === 'exempt' && startsOn === null) return ['startsOn', 'required'];
+      return typeof postedOn === 'string' && typeof startsOn === 'string' && startsOn < postedOn
+        ? ['startsOn', 'order']
+        : null;
+    },
+  },
+  /** On which site a copy of the work rules lies (BC108). */
+  workRulesCopies: {
+    table: 'work_rules_copies',
+    resource: 'work-rules-copy',
+    fields: {
+      worksiteId: { column: 'worksite_id', type: 'id', required: true },
+      placedOn: { column: 'placed_on', type: 'day', required: true, past: true },
+    },
+    audit: ['worksiteId', 'placedOn'],
+    order: 'placed_on DESC, id',
+    max: 5000,
+  },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;
 

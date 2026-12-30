@@ -288,6 +288,18 @@ export type RouteId =
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
   | 'vehicleCost.remove'
+  | 'workRulesCopies.list'
+  | 'workRulesCopies.add'
+  | 'workRulesCopy.update'
+  | 'workRulesCopy.remove'
+  | 'workRulesChanges.list'
+  | 'workRulesChanges.add'
+  | 'workRulesChange.update'
+  | 'workRulesChange.remove'
+  | 'workRulesItems.list'
+  | 'workRulesItems.add'
+  | 'workRulesItem.update'
+  | 'workRulesItem.remove'
   | 'preventionNotices.list'
   | 'preventionNotices.add'
   | 'preventionNotice.update'
@@ -1338,6 +1350,30 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/prevention-notices/:id',
     methods: { PUT: 'preventionNotice.update', DELETE: 'preventionNotice.remove' },
+  },
+  {
+    path: '/work-rules-items',
+    methods: { GET: 'workRulesItems.list', POST: 'workRulesItems.add' },
+  },
+  {
+    path: '/work-rules-items/:id',
+    methods: { PUT: 'workRulesItem.update', DELETE: 'workRulesItem.remove' },
+  },
+  {
+    path: '/work-rules-changes',
+    methods: { GET: 'workRulesChanges.list', POST: 'workRulesChanges.add' },
+  },
+  {
+    path: '/work-rules-changes/:id',
+    methods: { PUT: 'workRulesChange.update', DELETE: 'workRulesChange.remove' },
+  },
+  {
+    path: '/work-rules-copies',
+    methods: { GET: 'workRulesCopies.list', POST: 'workRulesCopies.add' },
+  },
+  {
+    path: '/work-rules-copies/:id',
+    methods: { PUT: 'workRulesCopy.update', DELETE: 'workRulesCopy.remove' },
   },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {

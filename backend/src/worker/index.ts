@@ -2503,6 +2503,9 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const workRulesCopiesRoutes = registerRoutes(REGISTERS.workRulesCopies);
+const workRulesChangesRoutes = registerRoutes(REGISTERS.workRulesChanges);
+const workRulesItemsRoutes = registerRoutes(REGISTERS.workRulesItems);
 const preventionNoticesRoutes = registerRoutes(REGISTERS.preventionNotices);
 const preventionServiceYearsRoutes = registerRoutes(REGISTERS.preventionServiceYears);
 
@@ -2555,6 +2558,18 @@ const OFFICE_HANDLERS = {
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
   'vehicleCost.remove': vehicleCostsRoutes.remove,
+  'workRulesCopies.list': workRulesCopiesRoutes.list,
+  'workRulesCopies.add': workRulesCopiesRoutes.add,
+  'workRulesCopy.update': workRulesCopiesRoutes.update,
+  'workRulesCopy.remove': workRulesCopiesRoutes.remove,
+  'workRulesChanges.list': workRulesChangesRoutes.list,
+  'workRulesChanges.add': workRulesChangesRoutes.add,
+  'workRulesChange.update': workRulesChangesRoutes.update,
+  'workRulesChange.remove': workRulesChangesRoutes.remove,
+  'workRulesItems.list': workRulesItemsRoutes.list,
+  'workRulesItems.add': workRulesItemsRoutes.add,
+  'workRulesItem.update': workRulesItemsRoutes.update,
+  'workRulesItem.remove': workRulesItemsRoutes.remove,
   'preventionNotices.list': preventionNoticesRoutes.list,
   'preventionNotices.add': preventionNoticesRoutes.add,
   'preventionNotice.update': preventionNoticesRoutes.update,

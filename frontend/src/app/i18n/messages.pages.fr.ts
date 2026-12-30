@@ -14730,4 +14730,136 @@ export const pagesFr: PageMessages = {
   'choices.preventionContacts.law':
     'L’employeur rappelle chaque année à tous les travailleurs qu’ils peuvent demander une consultation, et affiche les noms à un endroit facile d’accès (Code du bien-être au travail, art. I.4-9 et I.2-17). Flie ne bloque rien.',
   'choices.preventionContacts.link': 'Ouvrir l’avis',
+  'office.due.workRules': 'Règlement de travail à envoyer ou à relire : {count}',
+  'workRulesText.title': 'Tenir le règlement de travail à jour',
+  'workRulesText.intro':
+    'Ce que le règlement de travail doit contenir, les étapes d’une modification et où se trouve une copie. Vous rédigez le texte et envoyez la copie vous-même : Flie ne lit pas le règlement et ne dit pas s’il est en ordre.',
+  'workRulesText.contents': 'Ce qu’il doit contenir',
+  'workRulesText.allTicked': 'Chaque ligne a une réponse.',
+  'workRulesText.open': 'Lignes manquantes ou pas encore cochées : {count}',
+  'workRulesText.neverReviewed': 'La dernière relecture de tout le texte n’est pas encore notée.',
+  'workRulesText.reviewDue':
+    'Tout le texte a été relu pour la dernière fois le {day}, il y a plus d’un an.',
+  'workRulesText.lastReviewed': 'Tout le texte a été relu pour la dernière fois le {day}.',
+  'workRulesText.reviewed': 'J’ai relu tout le texte aujourd’hui',
+  'workRulesText.contentsLaw':
+    'Loi du 8 avril 1965, art. 6, § 1er. D’autres lois ajoutent des mentions, comme les personnes à contacter pour les risques psychosociaux et la politique en matière d’alcool et de drogues. Vérifié par une IA, pas par un juriste.',
+  'workRulesText.law': 'Art. 6, § 1er, {law}',
+  'workRulesText.since': 'demandé depuis le {day}',
+  'workRulesText.changed': 'cette règle a changé le {day}',
+  'workRulesText.notTicked': 'absent, ou pas encore vérifié',
+  'workRulesText.answer.yes': 'Présent',
+  'workRulesText.answer.no': 'Manquant',
+  'workRulesText.answer.not-needed': 'Pas pour nous',
+  'workRulesText.item.hours':
+    'Début et fin de la journée, pauses et jours d’interruption, ou le cadre du temps de travail normal',
+  'workRulesText.item.part-time':
+    'Travailleurs à temps partiel à horaire variable : quand ils peuvent travailler, et comment et quand ils reçoivent leur horaire',
+  'workRulesText.item.measuring':
+    'Comment le travail est mesuré et contrôlé pour fixer la rémunération',
+  'workRulesText.item.pay': 'Le mode, l’époque et le lieu de paiement de la rémunération',
+  'workRulesText.item.ending':
+    'Comment le contrat prend fin : formalités, délais de préavis et délai de recours, ou un renvoi à la loi',
+  'workRulesText.item.urgent': 'Motifs graves qui peuvent mettre fin au contrat sans préavis',
+  'workRulesText.item.supervisors': 'Droits et obligations du personnel de surveillance',
+  'workRulesText.item.penalties':
+    'Pénalités, montant et destination des amendes, et ce qu’elles sanctionnent',
+  'workRulesText.item.appeal': 'Comment un travailleur peut contester une pénalité',
+  'workRulesText.item.first-aider': 'Où joindre la personne chargée des premiers soins',
+  'workRulesText.item.first-aid-box': 'Où se trouve la boîte de secours',
+  'workRulesText.item.holidays':
+    'Durée des vacances annuelles et modalités d’attribution, ou un renvoi à la loi',
+  'workRulesText.item.closure': 'Dates des vacances collectives',
+  'workRulesText.item.sick-holiday':
+    'Ce que fait un travailleur qui tombe malade pendant ses vacances',
+  'workRulesText.item.council': 'Noms des membres du conseil d’entreprise',
+  'workRulesText.item.committee': 'Noms des membres du comité pour la prévention et la protection',
+  'workRulesText.item.delegation': 'Noms des membres de la délégation syndicale',
+  'workRulesText.item.doctors':
+    'Médecins auxquels un travailleur peut s’adresser après un accident s’il habite loin du service médical de l’entreprise',
+  'workRulesText.item.inspection': 'Adresse des services d’inspection',
+  'workRulesText.item.agreements':
+    'Conventions collectives applicables, et l’organe paritaire où elles ont été conclues',
+  'workRulesText.item.archive':
+    'Qui conserve les contrats et documents électroniques, et comment le travailleur y accède',
+  'workRulesText.item.training':
+    'Le droit à la formation, ou un renvoi aux règles qui le prévoient',
+  'workRulesText.item.social-security':
+    'L’institution de sécurité sociale qui perçoit les cotisations',
+  'workRulesText.item.sick-contact':
+    'Comment le contact est maintenu avec les travailleurs en incapacité : qui le fait et à quelle fréquence',
+  'workRulesText.flieHours': 'Dans Flie : {days}, entre {from} et {to}{week}',
+  'workRulesText.weekly': 'par semaine',
+  'workRulesText.flieClosure': 'Dans Flie : {days}',
+  'workRulesText.flieHolds': 'Dans Flie : {text}',
+  'workRulesText.changes': 'Un nouveau texte ou une modification',
+  'workRulesText.council': 'L’entreprise a un conseil d’entreprise',
+  'workRulesText.councilNote':
+    'Avec un conseil d’entreprise, une autre procédure s’applique : le conseil établit lui-même le règlement (loi du 8 avril 1965, art. 11). Flie ne la suit pas.',
+  'workRulesText.what': 'Ce qui change',
+  'workRulesText.procedure': 'Mode de modification',
+  'workRulesText.procedureHint':
+    'Choisissez « sans » uniquement pour les modifications citées sous le formulaire.',
+  'workRulesText.posting': 'Affiché, avec quinze jours pour les remarques',
+  'workRulesText.exempt': 'Sans les quinze jours',
+  'workRulesText.postedOn': 'Affiché le',
+  'workRulesText.postedHint': 'Nécessaire en cas d’affichage.',
+  'workRulesText.remarks': 'Remarques des travailleurs',
+  'workRulesText.remarksNo': 'Aucune',
+  'workRulesText.remarksYes': 'Oui',
+  'workRulesText.startsOn': 'Entre en vigueur le',
+  'workRulesText.startsHint':
+    'Nécessaire sans les quinze jours et après le règlement des remarques. Sinon laissez vide : Flie le calcule.',
+  'workRulesText.sentOn': 'Copie envoyée à l’inspection le',
+  'workRulesText.handedOn': 'Chaque travailleur a reçu une copie le',
+  'workRulesText.exemptLaw':
+    'Sans les quinze jours (art. 14) : entre autres les dates des vacances collectives et des jours de remplacement, la durée des vacances, les noms et adresses, le lieu des premiers soins, la fin des contrats, les conventions collectives et la maladie pendant les vacances. Une copie est tout de même envoyée à l’inspection.',
+  'workRulesText.step.posted':
+    'Affiché le {day}. Chaque travailleur peut demander une copie du projet.',
+  'workRulesText.step.remarks':
+    'Les travailleurs peuvent noter leurs remarques jusqu’au {day} inclus. Envoyez ensuite le registre à l’inspection.',
+  'workRulesText.step.conciliation':
+    'Il y a eu des remarques : l’inspection tente d’abord une conciliation. Indiquez la date d’entrée en vigueur dès que vous la connaissez.',
+  'workRulesText.step.ifNone':
+    'Les jours suivants ne valent que si personne n’a fait de remarque, à vous ou à l’inspection.',
+  'workRulesText.step.exempt': 'Modifié sans les quinze jours.',
+  'workRulesText.step.effective': 'Entre en vigueur le {day}. Datez et signez le texte.',
+  'workRulesText.step.send': 'Envoyez une copie à l’inspection au plus tard le {day}.',
+  'workRulesText.step.sent': 'Copie envoyée à l’inspection le {day}.',
+  'workRulesText.step.hand':
+    'Remettez une copie à chaque travailleur et placez-en une sur chaque chantier.',
+  'workRulesText.step.handed': 'Chaque travailleur a reçu une copie le {day}.',
+  'workRulesText.stepsLaw':
+    'Loi du 8 avril 1965, art. 12 à 15. Flie ne sait pas quel bureau de l’inspection reçoit la copie, ni comment : renseignez-vous. Vérifié par une IA, pas par un juriste.',
+  'workRulesText.sites': 'Une copie sur chaque chantier',
+  'workRulesText.sitesOpen': 'Aucune copie du dernier texte notée pour : {sites}',
+  'workRulesText.siteMissing': 'Aucune copie notée',
+  'workRulesText.siteOld': 'Copie placée le {day}, avant le dernier texte',
+  'workRulesText.siteThere': 'Copie placée le {day}',
+  'workRulesText.place': 'Une copie s’y trouve aujourd’hui',
+  'workRulesText.placeOne': 'Une copie se trouve aujourd’hui sur {site}',
+  'workRulesText.noSites': 'Aucun chantier actif.',
+  'workRulesText.sitesLaw':
+    'Une copie se trouve à chaque endroit où l’entreprise occupe des travailleurs (art. 15). On ne sait pas si une copie électronique suffit.',
+  'workRulesText.notice': 'Où consulter le règlement de travail',
+  'workRulesText.noticeText':
+    'Vous pouvez consulter le règlement de travail et ses modifications ici : {place}',
+  'workRulesText.noticeRight':
+    'Vous pouvez le consulter à tout moment, sans intermédiaire. L’employeur vous en remet aussi une copie.',
+  'workRulesText.dated': 'Date et signature de l’employeur :',
+  'workRulesText.remarksSheet': 'Remarques sur le projet de règlement de travail',
+  'workRulesText.remarksFor': 'Projet : {name}. Remarques possibles du {from} au {to} inclus.',
+  'workRulesText.remarksBlank':
+    'Projet : ………………………………… Affiché le : ……………… Remarques possibles pendant quinze jours à partir de ce jour.',
+  'workRulesText.remarksRight':
+    'Vous pouvez aussi envoyer vos remarques, signées, à l’inspection, qui ne peut pas divulguer votre nom.',
+  'workRulesText.signSheet': 'Copie du règlement de travail reçue',
+  'workRulesText.signText':
+    'J’ai reçu une copie du règlement de travail ou de la modification du : ………………………………',
+  'workRulesText.signLaw':
+    'Sans copie, le règlement ne peut pas être invoqué contre ce travailleur (art. 4). La loi n’exige la signature que des étudiants ; pour les autres, c’est votre preuve.',
+  'workRulesText.day': 'Date',
+  'workRulesText.name': 'Nom',
+  'workRulesText.remark': 'Remarque',
+  'workRulesText.signature': 'Signature',
 };

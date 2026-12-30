@@ -93,6 +93,8 @@ export interface OfficeDue {
   readonly damage: number;
   /** 1 when the yearly notice about the company doctor is due (BC110). */
   readonly doctorNotice: number;
+  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
+  readonly workRules: number;
 }
 
 export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {

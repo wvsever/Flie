@@ -14321,4 +14321,127 @@ export const pagesEn = {
   'choices.preventionContacts.law':
     'An employer reminds all workers every year that they can ask for a consultation, and shows the names in an easy place (Code on well-being at work, arts. I.4-9 and I.2-17). Flie blocks nothing.',
   'choices.preventionContacts.link': 'Open the notice',
+  'office.due.workRules': 'Work rules to send or look at again: {count}',
+  'workRulesText.title': 'Keep the work rules up to date',
+  'workRulesText.intro':
+    'What the work rules must hold, the steps of a change and where a copy lies. You write the text and send the copy yourself: Flie does not read the rules and does not say whether they are in order.',
+  'workRulesText.contents': 'What must be in it',
+  'workRulesText.allTicked': 'Every line has an answer.',
+  'workRulesText.open': 'Lines missing or not ticked yet: {count}',
+  'workRulesText.neverReviewed': 'Nobody noted yet when the whole text was last looked at.',
+  'workRulesText.reviewDue': 'The whole text was last looked at on {day}, more than a year ago.',
+  'workRulesText.lastReviewed': 'The whole text was last looked at on {day}.',
+  'workRulesText.reviewed': 'I looked at the whole text today',
+  'workRulesText.contentsLaw':
+    'Act of 8 April 1965, art. 6, § 1. Other laws add contents, such as whom to contact about psychosocial risks and the policy on alcohol and drugs. AI review, no lawyer.',
+  'workRulesText.law': 'Art. 6, § 1, {law}',
+  'workRulesText.since': 'asked since {day}',
+  'workRulesText.changed': 'this rule changed on {day}',
+  'workRulesText.notTicked': 'not in it, or not looked at yet',
+  'workRulesText.answer.yes': 'In it',
+  'workRulesText.answer.no': 'Missing',
+  'workRulesText.answer.not-needed': 'Not for us',
+  'workRulesText.item.hours':
+    'Start and end of the working day, breaks and days off, or the framework of normal working time',
+  'workRulesText.item.part-time':
+    'Part-time workers with variable hours: when they can work, and how and how early they get their schedule',
+  'workRulesText.item.measuring': 'How work is measured and checked to set the pay',
+  'workRulesText.item.pay': 'How, when and where pay is paid',
+  'workRulesText.item.ending':
+    'How the contract is ended: formalities, notice periods and the time to appeal, or a reference to the law',
+  'workRulesText.item.urgent': 'Urgent reasons that can end the contract without notice',
+  'workRulesText.item.supervisors': 'Rights and duties of supervising staff',
+  'workRulesText.item.penalties': 'Penalties, the amount and use of fines, and what they punish',
+  'workRulesText.item.appeal': 'How a worker can contest a penalty',
+  'workRulesText.item.first-aider': 'Where the person who gives first aid can be reached',
+  'workRulesText.item.first-aid-box': 'Where the first-aid box is',
+  'workRulesText.item.holidays':
+    'How long yearly holidays last and how they are given, or a reference to the law',
+  'workRulesText.item.closure': 'Dates of the collective holiday',
+  'workRulesText.item.sick-holiday': 'What a worker does when falling ill during holidays',
+  'workRulesText.item.council': 'Names of the members of the works council',
+  'workRulesText.item.committee':
+    'Names of the members of the committee for prevention and protection',
+  'workRulesText.item.delegation': 'Names of the members of the union delegation',
+  'workRulesText.item.doctors':
+    'Doctors a worker can turn to after an accident when living far from the company’s medical service',
+  'workRulesText.item.inspection': 'Address of the inspectorates',
+  'workRulesText.item.agreements':
+    'Collective agreements that apply, and the joint committee they come from',
+  'workRulesText.item.archive':
+    'Who keeps electronic contracts and documents, and how a worker reaches them',
+  'workRulesText.item.training': 'The right to training, or a reference to the rules on it',
+  'workRulesText.item.social-security':
+    'The social security institution that receives the contributions',
+  'workRulesText.item.sick-contact':
+    'How contact is kept with workers who are unfit for work: who does it and how often',
+  'workRulesText.flieHours': 'In Flie: {days}, between {from} and {to}{week}',
+  'workRulesText.weekly': 'a week',
+  'workRulesText.flieClosure': 'In Flie: {days}',
+  'workRulesText.flieHolds': 'In Flie: {text}',
+  'workRulesText.changes': 'A new text or a change',
+  'workRulesText.council': 'The company has a works council',
+  'workRulesText.councilNote':
+    'With a works council another procedure applies: the council itself sets the rules (Act of 8 April 1965, art. 11). Flie does not follow it.',
+  'workRulesText.what': 'What changes',
+  'workRulesText.procedure': 'How it changes',
+  'workRulesText.procedureHint': 'Choose “without” only for the changes listed below the form.',
+  'workRulesText.posting': 'Posted, with fifteen days for remarks',
+  'workRulesText.exempt': 'Without the fifteen days',
+  'workRulesText.postedOn': 'Posted on',
+  'workRulesText.postedHint': 'Needed when it is posted.',
+  'workRulesText.remarks': 'Remarks of workers',
+  'workRulesText.remarksNo': 'None',
+  'workRulesText.remarksYes': 'Yes',
+  'workRulesText.startsOn': 'Takes effect on',
+  'workRulesText.startsHint':
+    'Needed without the fifteen days, and after remarks were settled. Otherwise leave it empty: Flie counts it.',
+  'workRulesText.sentOn': 'Copy sent to the inspectorate on',
+  'workRulesText.handedOn': 'Every worker had a copy on',
+  'workRulesText.exemptLaw':
+    'Without the fifteen days (art. 14): among others the dates of the collective holiday and replacement days, holiday length, names and addresses, the place of first aid, how contracts end, the collective agreements, and illness during holidays. A copy still goes to the inspectorate.',
+  'workRulesText.step.posted': 'Posted on {day}. Every worker can ask for a copy of the draft.',
+  'workRulesText.step.remarks':
+    'Workers can write remarks through {day}. Then send the register to the inspectorate.',
+  'workRulesText.step.conciliation':
+    'There were remarks: the inspectorate tries to conciliate first. Fill in the day it takes effect when you know it.',
+  'workRulesText.step.ifNone':
+    'The next days count only when nobody made a remark, to you or to the inspectorate.',
+  'workRulesText.step.exempt': 'Changed without the fifteen days.',
+  'workRulesText.step.effective': 'Takes effect on {day}. Date and sign the text.',
+  'workRulesText.step.send': 'Send a copy to the inspectorate by {day}.',
+  'workRulesText.step.sent': 'Copy sent to the inspectorate on {day}.',
+  'workRulesText.step.hand': 'Give every worker a copy, and put one on every site.',
+  'workRulesText.step.handed': 'Every worker had a copy on {day}.',
+  'workRulesText.stepsLaw':
+    'Act of 8 April 1965, arts. 12 to 15. Flie does not know which office of the inspectorate takes the copy, or how: ask it. AI review, no lawyer.',
+  'workRulesText.sites': 'A copy on every site',
+  'workRulesText.sitesOpen': 'No copy of the latest text noted for: {sites}',
+  'workRulesText.siteMissing': 'No copy noted',
+  'workRulesText.siteOld': 'Copy placed on {day}, before the latest text',
+  'workRulesText.siteThere': 'Copy placed on {day}',
+  'workRulesText.place': 'A copy lies there today',
+  'workRulesText.placeOne': 'A copy lies on {site} today',
+  'workRulesText.noSites': 'No active sites.',
+  'workRulesText.sitesLaw':
+    'A copy lies at every place where the company has workers (art. 15). Whether an electronic copy is enough is not known.',
+  'workRulesText.notice': 'Where to read the work rules',
+  'workRulesText.noticeText': 'You can read the work rules and their changes here: {place}',
+  'workRulesText.noticeRight':
+    'You can read them at any time, without asking anyone. The employer also gives you a copy.',
+  'workRulesText.dated': 'Date and signature of the employer:',
+  'workRulesText.remarksSheet': 'Remarks on the draft of the work rules',
+  'workRulesText.remarksFor': 'Draft: {name}. Remarks can be written from {from} through {to}.',
+  'workRulesText.remarksBlank':
+    'Draft: ………………………………… Posted on: ……………… Remarks can be written for fifteen days from that day.',
+  'workRulesText.remarksRight':
+    'You can also send your remarks, signed, to the inspectorate, which may not make your name known.',
+  'workRulesText.signSheet': 'Received a copy of the work rules',
+  'workRulesText.signText': 'I received a copy of the work rules or of the change of: ………………………………',
+  'workRulesText.signLaw':
+    'Without a copy the rules cannot be held against that worker (art. 4). The law asks a signature from students only; for the others it is your proof.',
+  'workRulesText.day': 'Day',
+  'workRulesText.name': 'Name',
+  'workRulesText.remark': 'Remark',
+  'workRulesText.signature': 'Signature',
 } as const;
