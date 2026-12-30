@@ -35,7 +35,11 @@ test('a supervisor records a weather stop without a signal, and the office reads
   await expect(cards).toHaveCount(before + 1);
   await expect(sam.getByText('waiting to be sent')).toBeVisible();
 
-  // The signal is back: sent once, and shown as recorded.
+  // The signal is back, but the network does not answer the first request yet, as on a real phone.
+  await sam.route('**/api/v1/worksites/*/weather-stops', (route) => route.abort('failed'), {
+    times: 1,
+  });
+  // It is sent once, and shown as recorded.
   await samContext.setOffline(false);
   await expect(sam.getByText('waiting to be sent')).toHaveCount(0);
   await expect(cards).toHaveCount(before + 1);
@@ -56,7 +60,9 @@ test('a supervisor records a weather stop without a signal, and the office reads
   await cards.first().getByRole('button', { name: 'Recorded by mistake' }).click();
   await expect(cards.first()).toContainText('It counts nowhere.');
 
-  expect(problems.filter((problem) => !/ERR_INTERNET_DISCONNECTED|404/.test(problem))).toEqual([]);
+  expect(
+    problems.filter((problem) => !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|404/.test(problem)),
+  ).toEqual([]);
   await samContext.close();
   await adminContext.close();
 });
