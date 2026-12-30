@@ -10552,6 +10552,10 @@ export const pagesEn = {
     'You keep an open bankruptcy file for this company, with a judgment of {day}. From that day the trustee manages its affairs, and a payment to the company itself does not count towards the estate (art. XX.110). Ask the trustee which account to pay to. Does the company owe you money too? Ask your lawyer about set-off first.',
   'bankruptcy.warningCollect':
     'You keep an open bankruptcy file for this company, with a judgment of {day}. From that day the trustee manages its affairs (art. XX.110). Write to the trustee and enter your claim: a reminder to the company does neither.',
+  'bankruptcy.warningDeal':
+    'You keep an open bankruptcy file for this company, with a judgment of {day}. From that day what the company does itself does not count towards the estate (art. XX.110): agree with the trustee instead. Does a contract already run? Ask the trustee in writing whether it goes on. Without a decision within 15 days, or a longer term you agree on, it counts as ended (art. XX.139).',
+  'bankruptcy.warningFailedAll':
+    'Flie could not check for which companies you keep a bankruptcy file.',
   'bankruptcy.warningFailed':
     'Flie could not check whether you keep a bankruptcy file for this company.',
   'bankruptcy.off':

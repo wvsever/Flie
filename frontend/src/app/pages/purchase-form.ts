@@ -24,6 +24,7 @@ import { parseEuroCents } from '../shared/expense-receipts';
 import { afterPaint } from '../shared/focus';
 import { orderedOf, ORDERS_PATH, REQUESTS_PATH } from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
+import { BankruptcyWarning, readBankruptParties, type BankruptParties } from './bankruptcy-warning';
 import { MATERIAL_UNITS, parseQuantity } from './materials';
 
 /** The most lines the server takes on one request or order. */
@@ -48,6 +49,7 @@ const quantityField = (thousandths: number): string => String(thousandths / 1000
  */
 @Component({
   selector: 'flie-purchase-form',
+  imports: [BankruptcyWarning],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -124,6 +126,12 @@ const quantityField = (thousandths: number): string => String(thousandths / 1000
             />
           </div>
         </div>
+        <flie-bankruptcy-warning
+          side="deal"
+          [companyNumber]="supplierNumber().trim() || null"
+          [name]="supplierName()"
+          [known]="bankrupt()"
+        />
         <div class="form-row">
           <div class="field grow">
             <label class="field-label" [for]="id('reference')">{{
@@ -301,6 +309,7 @@ export class PurchaseForm implements OnInit {
   protected readonly note = signal('');
   protected readonly completes = signal(true);
   protected readonly lines = signal<readonly DraftLine[]>([]);
+  protected readonly bankrupt = signal<BankruptParties | null>(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   /** Chosen once per form, so sending the same order again after a lost answer is a replay. */
@@ -315,6 +324,10 @@ export class PurchaseForm implements OnInit {
   });
 
   ngOnInit(): void {
+    if (this.ordering())
+      void readBankruptParties(this.api).then((parties) => {
+        this.bankrupt.set(parties);
+      });
     const request = this.request();
     if (request === null) {
       const again = this.again();

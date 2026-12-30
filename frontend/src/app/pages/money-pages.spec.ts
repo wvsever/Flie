@@ -317,6 +317,33 @@ describe('SupplierToPay', () => {
     expect(heldBackOf(invoice({ kind: 'credit-note', heldCents: 5_000 }))).toBe(0);
   });
 
+  it('warns on the list about a company with an open bankruptcy file (BC77)', async () => {
+    const list = all({
+      documents: [
+        invoice(),
+        invoice({ id: 's2', number: 'SYNTH-18', kind: 'credit-note' }),
+        invoice({ id: 's3', number: 'SYNTH-19', openCents: 0 }),
+        invoice({ id: 's4', number: 'SYNTH-20', companyNumber: '0202239951' }),
+      ],
+    });
+    const answers: [string, object][] = [
+      ['/withholding-checks', checks('clear')],
+      ['/supplier-invoices-to-pay', list],
+    ];
+    const parties = [
+      { companyNumber: '0876543270', partyName: 'Roofing Example', judgmentOn: '2026-12-01' },
+    ];
+    const page = await render(
+      SupplierToPay,
+      ['/bankruptcy-files/parties', { parties }],
+      ...answers,
+    );
+    expect(page.root.querySelectorAll('[data-bankruptcy-warning]')).toHaveLength(2);
+    expect(page.text('[data-invoice=SYNTH-17]')).toContain('which account to pay to');
+    // The supplier owes a credit note: that is claimed from the trustee.
+    expect(page.text('[data-invoice=SYNTH-18]')).toContain('enter your claim');
+  });
+
   it('says on both payment pages what is held back and leaves it out of the amounts', async () => {
     const list = all({
       documents: [

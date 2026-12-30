@@ -54,7 +54,7 @@ Accepted by the agent. The office could keep a bankruptcy file about a company a
 
 How the text is read (Economic Law Code, art. XX.110, §§ 1 and 2, `economic-law-code-2013`): from the day of the judgment the bankrupt party no longer manages its goods, and payments made to it from that day cannot be invoked against the estate. So the warning says to ask the trustee which account to pay to, and to write to the trustee instead of sending a reminder. Set-off is left to a lawyer. This is an AI reading; no lawyer checked it.
 
-Not built: the warning on the list of supplier invoices to pay and on the bank-file pages.
+Not built: the warning on the bank-file pages. The list of supplier invoices to pay followed in the last amendment below.
 
 Evidence: [EV-82bac8ed-f1e6-45ea-8051-bb89e1c428c6](../evidence/ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6.md).
 
@@ -73,3 +73,17 @@ How the text is read (Economic Law Code, art. XX.116, first paragraph, `economic
 Not built: following a line when the amount is released later, and a guarantee that the bankrupt party's bank gave.
 
 Evidence: [EV-9e03eec0-a872-44d4-8e58-5255fa59a5da](../evidence/ev-9e03eec0-a872-44d4-8e58-5255fa59a5da.md).
+
+## Amendment: a warning before an order or a contract (30 December 2026)
+
+Accepted by the agent. The warning stood where money moves, but the office could still order material from a bankrupt supplier, or hire a bankrupt subcontractor, without being told of its own file.
+
+- **Where:** in the form of a new order under **Purchases**, in the form and beside each company of a project's **Chain of companies**, and beside each open document under **Supplier invoices to pay**. On that list a credit note says to claim it from the trustee.
+- **What it says for an order or a contract:** agree with the trustee, and ask the trustee in writing whether a running contract goes on.
+- **Read once per page,** not once per company, so the audit holds one reading. When that failed, the list of invoices says so once and a form says it for the company typed.
+- **Not on quotations,** because a quotation holds no customer's name to compare.
+- It blocks nothing. Administrators only. No migration, no new route and no new personal data.
+
+How the text is read (Economic Law Code, `economic-law-code-2013`): art. XX.110, § 2, covers all acts of the bankrupt party from the day of the judgment, not only payments. Under art. XX.139, § 1, the trustee decides whether contracts that the judgment did not end go on; the other party can demand that decision within fifteen days, and without a decision or an agreed longer term the contract counts as ended. Whether a contract ended by the judgment itself depends on that contract. This is an AI reading; no lawyer checked it.
+
+Evidence: [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](../evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md).

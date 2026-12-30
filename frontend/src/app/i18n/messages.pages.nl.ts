@@ -10744,6 +10744,10 @@ export const pagesNl: PageMessages = {
     'Je houdt een open faillissementsdossier bij over dit bedrijf, met een vonnis van {day}. Vanaf die dag beheert de curator de zaken, en een betaling aan het bedrijf zelf telt niet tegenover de boedel (art. XX.110). Vraag de curator op welke rekening je betaalt. Is het bedrijf jou ook geld schuldig? Vraag je advocaat eerst naar schuldvergelijking.',
   'bankruptcy.warningCollect':
     'Je houdt een open faillissementsdossier bij over dit bedrijf, met een vonnis van {day}. Vanaf die dag beheert de curator de zaken (art. XX.110). Schrijf naar de curator en geef je schuldvordering aan: met een herinnering aan het bedrijf doe je geen van beide.',
+  'bankruptcy.warningDeal':
+    'Je houdt een open faillissementsdossier bij over dit bedrijf, met een vonnis van {day}. Vanaf die dag telt wat het bedrijf zelf doet niet tegenover de boedel (art. XX.110): spreek af met de curator. Loopt er al een overeenkomst? Vraag de curator schriftelijk of ze doorgaat. Zonder beslissing binnen 15 dagen, of een langere termijn die jullie afspreken, geldt ze als beëindigd (art. XX.139).',
+  'bankruptcy.warningFailedAll':
+    'Flie kon niet nagaan over welke bedrijven je een faillissementsdossier bijhoudt.',
   'bankruptcy.warningFailed':
     'Flie kon niet nagaan of je een faillissementsdossier over dit bedrijf bijhoudt.',
   'bankruptcy.off':
