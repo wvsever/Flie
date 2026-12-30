@@ -1,0 +1,918 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-30T00:08:22Z",
+  "executorCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+  "requestCommit": "fe9dbd97dae3354cbd93f2883f7f37f5ea9790c9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 375260079,
+   "processPeakRssBytes": 1956642816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 375259739,
+   "waitedChildCpuNanoseconds": 2396290000,
+   "waitedChildPeakRssBytes": 1956642816
+  },
+  "runAttempt": "1",
+  "runId": "52642156452",
+  "startedAt": "2026-12-30T00:08:19Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 43586,
+   "path": "responses/fr-290fc3c1-02a6-4069-90e0-52fee117fbab/plan.json",
+   "sha256": "5841560c745f161a1e5765c194d1b4a798692373a009d2a1da4e3c9c51a87c87"
+  }
+ ],
+ "operation": "remediation.plan",
+ "requestId": "fr-290fc3c1-02a6-4069-90e0-52fee117fbab",
+ "requestSha256": "44302f0f0354b3ac9ab17393871c712d0c5befaa0228f4e249b5b79d5d261a35",
+ "result": {
+  "counts": {
+   "IMPROVE": 1,
+   "RECHECK": 1
+  },
+  "items": [
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+    "findings": [],
+    "historyReconciliations": [
+     "hr-f6f2aa387bd3d1dc116815ddf8b222ae69891ccceb95233b3fe0e7f9b55ce111"
+    ],
+    "id": "lk-9c7bcb2d-59c2-41d0-a553-09296c0b559d",
+    "openSourceGaps": [
+     "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17",
+     "Authentic current VLAREM II text and classification list; local acceptance rules not verified.",
+     "Complete semantic corpus comparison including skipped bucket",
+     "Corpus-wide comparison of equivalent proposition digests",
+     "Corpus-wide semantic equivalence and overlap analysis.",
+     "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references.",
+     "Current classification list rubric 2.2.1.b and applicable permit terms",
+     "Current corpus semantic overlap comparison",
+     "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+    ],
+    "pinnedDigest": "c868a6974ed3bc9f808491122681e0d663347e297a73f85fc73f8f26547222b1",
+    "planningOnlyAssessments": [
+     "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+     "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+     "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+     "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+     "qa-d186d447fc51b598ef0562cfa827c526fb419a490fdef2d62ee31c3777369fd5"
+    ],
+    "reasons": [
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic equivalence and overlap analysis."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0725d5162f9124263ab9858feaaf611189fba3107bd0ecdc84025a0e17f07f11",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Full latest Codex version passages, classification rubric 2.2.1.b, applicable general waste-installation rules, municipal intake and contractor disposal rules."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current VLAREM II subsection and classification rubric 2.2.1.b), later amendments and current waste-acceptance cross-references."
+     },
+     {
+      "assessmentId": "qa-0917960fa11d353bb8b1d5ea378acf2bacc172c4978e14152385057b0db8e97e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Current corpus semantic overlap comparison"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f3",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Applicable authentic VLAREM II amendment and commencement chain as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide comparison of equivalent proposition digests"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current classification list rubric 2.2.1.b and applicable permit terms"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current classification list rubric 2.2.1.b and applicable permit terms"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current classification list rubric 2.2.1.b and applicable permit terms"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current classification list rubric 2.2.1.b and applicable permit terms"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current classification list rubric 2.2.1.b and applicable permit terms"
+     },
+     {
+      "assessmentId": "qa-1157c6505843a0bb3845c1f6a3625dfadfe9c087fb616948004a43263111daf5",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current classification list rubric 2.2.1.b and applicable permit terms"
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic current VLAREM II text and classification list; local acceptance rules not verified."
+     },
+     {
+      "assessmentId": "qa-35cac11ac35a684067e39dec2941bc328aac79731ce9d09ecc80fa20ce05303f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison including skipped bucket"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+    "findings": [
+     {
+      "assessmentId": "qa-9c7ffd498e1d754fc88158612a105688cbd0eae774d8d96e76f44bc6c8e589c8",
+      "blockingReasons": [],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e1",
+        "e3"
+       ],
+       "explanation": "The record gives 1,000 fibres/m3 as the limit value for the Flemish Region without a territorial exception. VLAREM II art. 2.5.1.1 § 4 applies the values of annex 2.5.1 only in areas other than protection zones. Art. 2.5.1.2 § 2 makes the guide values of annex 2.5.1 the limit values inside protection zones. For asbestos the limit value there is therefore 500 fibres/m3 as an annual average, half of what the record states. Art. 1.1.2 defines a protection zone for air pollution as certain nature areas and reserves, forest reserves and nature parks. No limitation mentions this. How the 24-hour maximum of 5,000 fibres/m3, for which the annex gives no separate guide value, applies inside a protection zone is not stated expressly.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Quote art. 2.5.1.1 §§ 1 and 4 and art. 2.5.1.2 § 2, limit the 1,000 fibres/m3 value to areas outside protection zones, add 500 fibres/m3 as the limit value inside them, and keep the effect on the 24-hour maximum as UNKNOWN.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "ce72590e645a204a6856948887a21a082eeb56c89d782448dd22001401588c3e",
+      "observationId": "lf-d2da3d85b22fdc98a188f40ff68ac5fd4cf5efe3beae46a0995a0dc5d201ba61",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+      "resultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+      "subcode": "MISSING_EXCEPTION"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-7677006bc5881c64d7fd123f6881d50261414b901168da388607e20d494492db"
+    ],
+    "id": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "openSourceGaps": [
+     "Applicable occupational asbestos exposure legislation for comparison; not relied on here",
+     "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context.",
+     "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation.",
+     "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+     "Complete semantic corpus comparison including skipped bucket",
+     "Corpus-wide comparison of equivalent proposition digests",
+     "Corpus-wide semantic equivalence and overlap analysis.",
+     "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules.",
+     "Current corpus semantic overlap comparison"
+    ],
+    "pinnedDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+    "planningOnlyAssessments": [
+     "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+     "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+     "qa-9c7ffd498e1d754fc88158612a105688cbd0eae774d8d96e76f44bc6c8e589c8",
+     "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+     "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules."
+     },
+     {
+      "assessmentId": "qa-1b9a5267e745a4cca800ade4e8e039e263c6d6183ecdafe738be55ca35b88232",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Current corpus semantic overlap comparison"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Applicable occupational asbestos exposure legislation for comparison; not relied on here"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f3",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement"
+     },
+     {
+      "assessmentId": "qa-62489f0df9bebd8b33b738e625ca767b665196f8b9810da185b8406e494569f6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide comparison of equivalent proposition digests"
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context."
+     },
+     {
+      "assessmentId": "qa-a908197ddffa44ee28d9c52d1702d5839c48e52845ff72d586ca9e4b888f2b30",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison including skipped bucket"
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation."
+     },
+     {
+      "assessmentId": "qa-e33191a16e9e253388ed171b07c85f2e585e4776996b985239dfa3ab088faa93",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic equivalence and overlap analysis."
+     }
+    ],
+    "supersededBlockedReviews": []
+   }
+  ],
+  "packages": [
+   {
+    "assessmentAsOf": "2026-12-30",
+    "findingTargets": [
+     {
+      "assessmentIds": [
+       "qa-9c7ffd498e1d754fc88158612a105688cbd0eae774d8d96e76f44bc6c8e589c8"
+      ],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e1",
+        "e3"
+       ],
+       "explanation": "The record gives 1,000 fibres/m3 as the limit value for the Flemish Region without a territorial exception. VLAREM II art. 2.5.1.1 § 4 applies the values of annex 2.5.1 only in areas other than protection zones. Art. 2.5.1.2 § 2 makes the guide values of annex 2.5.1 the limit values inside protection zones. For asbestos the limit value there is therefore 500 fibres/m3 as an annual average, half of what the record states. Art. 1.1.2 defines a protection zone for air pollution as certain nature areas and reserves, forest reserves and nature parks. No limitation mentions this. How the 24-hour maximum of 5,000 fibres/m3, for which the annex gives no separate guide value, applies inside a protection zone is not stated expressly.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Quote art. 2.5.1.1 §§ 1 and 4 and art. 2.5.1.2 § 2, limit the 1,000 fibres/m3 value to areas outside protection zones, add 500 fibres/m3 as the limit value inside them, and keep the effect on the 24-hour maximum as UNKNOWN.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "observationId": "lf-d2da3d85b22fdc98a188f40ff68ac5fd4cf5efe3beae46a0995a0dc5d201ba61",
+      "openSourceGaps": [
+       "Applicable occupational asbestos exposure legislation for comparison; not relied on here",
+       "Authentic annex 2.5.1 table and amendments, art.2.5.1.1 §4 protection-zone scope; equivalent-method conversion and permit context.",
+       "Authentic annex table and current art. 2.5.1.1, 2026 amending operative passages, later versions, and separate occupational exposure legislation.",
+       "Authentic standalone annex 2.5.1 and applicable article 2.5.1.1, including the 1 October 2026 amendment and its commencement",
+       "Complete semantic corpus comparison including skipped bucket",
+       "Corpus-wide comparison of equivalent proposition digests",
+       "Corpus-wide semantic equivalence and overlap analysis.",
+       "Current authoritative annex 2.5.1, article 2.5.1.1 after 11 December 2026 and applicable standard implementation/method rules.",
+       "Current corpus semantic overlap comparison"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "ce72590e645a204a6856948887a21a082eeb56c89d782448dd22001401588c3e",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+      "originResultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "subcodes": [
+       "MISSING_EXCEPTION"
+      ]
+     }
+    ],
+    "members": [
+     {
+      "digest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+      "id": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de"
+     }
+    ],
+    "packageId": "lp-1b9b7d73e7e45362a3562b07",
+    "protocolVersion": "1.1.0",
+    "scope": "remediation:lp-984792cf58cb0b221b256838:2026-12-30:findings:1e7cc5a690a36aaadfedc26673888c85756c1ced4e98f80b3e579232785cad67"
+   }
+  ],
+  "recheckPackages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im279r",
+ "status": "OK"
+}
