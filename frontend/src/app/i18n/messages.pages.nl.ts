@@ -10448,6 +10448,7 @@ export const pagesNl: PageMessages = {
   'toPay.group.week': 'Deze week',
   'toPay.group.later': 'Later',
   'toPay.group.no-day': 'Zonder vervaldag',
+  'toPay.group.held': 'Alleen geld dat je inhoudt',
   'toPay.group.credit': 'Creditnota’s om te verrekenen',
   'toPay.group.settled': 'Betaald',
   'toPay.noDayHint':
@@ -10457,6 +10458,7 @@ export const pagesNl: PageMessages = {
   'toPay.gross': '{amount} met btw',
   'toPay.obligation':
     'De laatste controle meldde een inhoudingsplicht. Open “Voor je betaalt” voor de bedragen.',
+  'toPay.heldBack': 'Je houdt hiervan {amount} in tot de vrijgave.',
   'toPay.openCredit':
     'Creditnota {number} van deze leverancier heeft nog {amount} te verrekenen. Kies “Betaald” onder Leveranciersfacturen te betalen en koppel ze voor u de rest betaalt.',
   'toPay.notApproved': 'Nog niet goedgekeurd tegenover de bestelling.',

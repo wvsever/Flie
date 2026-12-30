@@ -23,6 +23,12 @@ export const OPEN_DOCUMENT_CENTS = `(d.net_cents + d.vat_cents - COALESCE((
   WHERE CASE d.kind WHEN 'invoice' THEN s.invoice_id ELSE s.credit_note_id END = d.id
     AND ${COUNTS}), 0))`;
 
+/** Money the company holds back from the supplier on invoice `d` and has not released (BC68). */
+export const HELD_DOCUMENT_CENTS = `COALESCE((
+  SELECT SUM(h.amount_cents - COALESCE((SELECT SUM(r.amount_cents) FROM held_releases r
+    WHERE r.held_id = h.id AND r.released_on IS NOT NULL), 0))
+  FROM held_amounts h WHERE h.supplier_invoice_id = d.id), 0)`;
+
 const LEFT = (paymentId: string): string => `(${paymentTotal(paymentId)} - COALESCE((
   SELECT SUM(s.amount_cents) FROM supplier_invoice_settlements s
   WHERE s.payment_id = ${paymentId}), 0))`;
@@ -59,6 +65,7 @@ export class D1SettlementStore implements SettlementStore {
         `SELECT d.id, d.kind, d.company_number AS companyNumber, d.supplier_name AS supplierName,
            d.number, d.issued_on AS issuedOn, d.due_on AS dueOn, d.project_id AS projectId,
            d.net_cents AS netCents, d.vat_cents AS vatCents, ${OPEN_DOCUMENT_CENTS} AS openCents,
+           ${HELD_DOCUMENT_CENTS} AS heldCents,
            o.state AS approval
          FROM supplier_invoices d LEFT JOIN supplier_invoice_orders o ON o.invoice_id = d.id
          ORDER BY d.issued_on DESC, d.recorded_at DESC, d.id LIMIT ?`,

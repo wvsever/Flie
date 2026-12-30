@@ -10550,6 +10550,7 @@ export const pagesFr: PageMessages = {
   'toPay.group.week': 'Cette semaine',
   'toPay.group.later': 'Plus tard',
   'toPay.group.no-day': 'Sans échéance',
+  'toPay.group.held': 'Uniquement de l’argent que vous retenez',
   'toPay.group.credit': 'Notes de crédit à imputer',
   'toPay.group.settled': 'Payées',
   'toPay.noDayHint':
@@ -10559,6 +10560,7 @@ export const pagesFr: PageMessages = {
   'toPay.gross': '{amount} TVA comprise',
   'toPay.obligation':
     'Le dernier contrôle signalait une obligation de retenue. Ouvrez « Avant de payer » pour les montants.',
+  'toPay.heldBack': 'Vous retenez {amount} de ce montant jusqu’à la libération.',
   'toPay.openCredit':
     'La note de crédit {number} de ce fournisseur a encore {amount} à déduire. Choisissez « Payée » sous Factures fournisseurs à payer et liez-la avant de payer le reste.',
   'toPay.notApproved': 'Pas encore approuvée par rapport à la commande.',

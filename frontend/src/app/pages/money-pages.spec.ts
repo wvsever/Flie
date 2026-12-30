@@ -14,7 +14,10 @@ import { groupOf, reasonCounts, type FollowUp } from './quotation-follow-up-rule
 import { PaymentFilePage } from './payment-file';
 import { SupplierToPay } from './supplier-to-pay';
 import {
+  askedCents,
   groupOf as payGroup,
+  heldBackOf,
+  proposedCents,
   sourcesFor,
   type PayableDocument,
   type ToPay,
@@ -283,6 +286,54 @@ describe('SupplierToPay', () => {
     expect(payGroup(invoice({ dueOn: null }), TODAY)).toBe('no-day');
     expect(payGroup(invoice({ kind: 'credit-note' }), TODAY)).toBe('credit');
     expect(payGroup(invoice({ openCents: 0 }), TODAY)).toBe('settled');
+  });
+
+  it('keeps money the company holds back out of what is asked (BC68)', () => {
+    const held = invoice({ heldCents: 5_000 });
+    expect([heldBackOf(held), askedCents(held), proposedCents(held)]).toEqual([
+      5_000, 95_000, 95_000,
+    ]);
+    expect(payGroup(held, TODAY)).toBe('overdue');
+    expect(sourcesFor(held, all()).at(-1)).toMatchObject({ value: 'day', cents: 95_000 });
+    const exact = all({ payments: [payment('p1', 100_000, null), payment('p2', 95_000, null)] });
+    expect(sourcesFor(held, exact)[0]).toMatchObject({ value: 'payment:p2', cents: 95_000 });
+
+    const left = invoice({ openCents: 5_000, heldCents: 5_000 });
+    expect(payGroup(left, TODAY)).toBe('held');
+    expect([askedCents(left), proposedCents(left)]).toEqual([0, 5_000]);
+    // More held than open, as after a credit note, never gives a negative amount.
+    expect(askedCents(invoice({ openCents: 3_000, heldCents: 5_000 }))).toBe(0);
+    expect(payGroup(invoice({ openCents: 0, heldCents: 5_000 }), TODAY)).toBe('settled');
+    expect(heldBackOf(invoice({ kind: 'credit-note', heldCents: 5_000 }))).toBe(0);
+  });
+
+  it('says on both payment pages what is held back and leaves it out of the amounts', async () => {
+    const list = all({
+      documents: [
+        invoice({ heldCents: 5_000 }),
+        invoice({ id: 's2', number: 'SYNTH-18', openCents: 5_000, heldCents: 5_000 }),
+        invoice({ id: 's3', number: 'SYNTH-19' }),
+      ],
+    });
+    const answers: [string, object][] = [
+      ['/withholding-checks', checks('clear')],
+      ['/supplier-invoices-to-pay', list],
+    ];
+    const page = await render(SupplierToPay, ...answers);
+    expect(page.root.querySelectorAll('[data-held-back]')).toHaveLength(2);
+    expect(page.text('[data-invoice=SYNTH-17]')).toContain('You hold back €50.00 of this');
+    expect(page.text('[data-group=overdue] .amount')).toContain('€1,950.00');
+    expect(page.text('[data-group=held]')).toContain('SYNTH-18');
+    expect(page.text('[data-group=held] .amount')).toContain('€50.00');
+    TestBed.resetTestingModule();
+
+    const file = await render(PaymentFilePage, ...answers, ...own(PaymentFilePage));
+    expect(file.root.querySelectorAll('[data-held-back]')).toHaveLength(2);
+    for (const box of file.root.querySelectorAll<HTMLInputElement>('li input[type=checkbox]'))
+      box.click();
+    await settle(file.fixture);
+    const amounts = [...file.root.querySelectorAll<HTMLInputElement>('[id^="field-amount-"]')];
+    expect(amounts.map(({ value }) => value)).toEqual(['950.00', '50.00', '1000.00']);
   });
 
   it('offers the payment that names the invoice first, and never another company’s', () => {
