@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ddead129634b4161a29e5087",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261229-im630"
+  },
+  "baseCommit": "35103871d29efa2dc98c4daad36b95de13ed7fc6",
+  "startedAt": "2026-12-29T15:27:00Z",
+  "completedAt": "2026-12-30T09:08:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2001031386-faolex-fr",
+      "sourceSha256": "16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd"
+    },
+    {
+      "sourceId": "be-2025203331-gazette-article",
+      "sourceSha256": "6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e"
+    },
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "sourceSha256": "d8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-92a95cf9-b547-4644-a79b-cd465c07e596"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "f3e165d754af232b735b5cdec95570147fa6b37fe19dcec3da6e6bb4cf65ad41",
+      "outputSha256": "57c168468ed3f229a6d8b200fc588835d28c869b1e9b6cb60bb77ae870995aa0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": [
+            "e21",
+            "e22",
+            "e23"
+          ],
+          "explanation": "The record says that a household may be cut off without permission of the justice of the peace at a point without a contract once the final customer has not regularised the situation within forty days. The next paragraph of the same art. 25sexies, § 4 (p-58faa581f1f81143d89b6251) limits this: if the administrative or on-site inquiry shows that the final customer is the last occupant known to the network operator, the operator does not cut the point, asks the supplier to cancel the request and informs Brugel. Art. 25octies, § 6 (p-d6a998ce8f697bdfe8666d9f) also bars cutting off a household in the winter period, except for safety reasons, and names requests at a point whose contract ends in that period. The record states the permission without either limit, so it reads as allowing a cut that the Ordinance forbids. Neither the condition nor the limitations mention this.",
+          "proposedCorrection": "Add both limits with quotations from p-58faa581f1f81143d89b6251 and p-d6a998ce8f697bdfe8666d9f, or reduce the condition to what this record needs: every cut made without the permission on the basis of art. 25sexies is notified by registered letter with the precise reasons and the duration, with a copy to Brugel.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The closed count is removed. The exception for the last known occupant, the winter period, the end of the guaranteed supply and the duty to give reasons for a remote intervention are each stated in their own condition and quoted; open points are UNKNOWN.",
+          "resolutionEvidence": [
+            "e28",
+            "e27",
+            "e29",
+            "e30",
+            "e33",
+            "e34",
+            "e36"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": [
+            "e17"
+          ],
+          "explanation": "Art. 26decies ends with a rule on the subject of this record: in all cases the user must be informed of the reasons for the remote intervention (p-7dcc3d84890772f7a09e2b96). The record cites the article only for the warning three weeks ahead. Art. 4.34, § 3 of the regulation (p-8449faa37da8f4b1bfd87fb1) links a suspension to a remote closing under art. 26decies. The sentence stands in the paragraph on other remote acts, so whether it also covers a closing is not certain.",
+          "proposedCorrection": "Add the sentence and state that its reach over a remote closing is UNKNOWN; cite art. 4.34, § 3 for the link.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The closed count is removed. The exception for the last known occupant, the winter period, the end of the guaranteed supply and the duty to give reasons for a remote intervention are each stated in their own condition and quoted; open points are UNKNOWN.",
+          "resolutionEvidence": [
+            "e28",
+            "e27",
+            "e29",
+            "e30",
+            "e33",
+            "e34",
+            "e36"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": [
+            "e22",
+            "e23"
+          ],
+          "explanation": "The condition says a household may be cut off without permission of the justice of the peace after a supplier's request at a point without a contract 'once the final customer has not regularised the situation within forty days'. Art. 25sexies, § 4, last paragraph, of the same Ordinance forbids exactly such a cut where the administrative or on-site inquiry shows that the final customer is the last occupant known to the operator: the operator then does not cut off the point, asks the supplier to cancel the request and informs Brugel (p-58faa581f1f81143d89b6251). The record thus states as allowed a cut that the text prohibits, in the very situation it describes (a customer who is present and has not regularised). The record it depends on, lk-3564fd64, does state this exception.",
+          "proposedCorrection": "Add that the operator does not cut off the point, but asks the supplier to cancel the request, where the inquiry shows that the final customer is the last occupant known to the operator; cite p-58faa581f1f81143d89b6251.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The closed count is removed. The exception for the last known occupant, the winter period, the end of the guaranteed supply and the duty to give reasons for a remote intervention are each stated in their own condition and quoted; open points are UNKNOWN.",
+          "resolutionEvidence": [
+            "e28",
+            "e27",
+            "e29",
+            "e30",
+            "e33",
+            "e34",
+            "e36"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "evidenceIds": [
+            "e21",
+            "e22",
+            "e23"
+          ],
+          "explanation": "The same condition does not mention that a household is not cut off during the winter period, also for a point whose contract ends in that period; cuts for safety reasons are excepted (art. 25octies, § 6, p-d6a998ce8f697bdfe8666d9f). The closed count 'in two cases' also leaves out the cut at the end of the guaranteed supply (art. 25octies, § 9), for which the text names no permission; whether § 4 then still requires it is not settled by the text.",
+          "proposedCorrection": "Refer to art. 25octies, § 6 (or to lk-3564fd64) and avoid a closed count of cases.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The closed count is removed. The exception for the last known occupant, the winter period, the end of the guaranteed supply and the duty to give reasons for a remote intervention are each stated in their own condition and quoted; open points are UNKNOWN.",
+          "resolutionEvidence": [
+            "e28",
+            "e27",
+            "e29",
+            "e30",
+            "e33",
+            "e34",
+            "e36"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/9/text",
+          "explanation": "The record did not say that these protective articles do not apply to contracts meant only for a charging point (art. 25ter/1).",
+          "proposedCorrection": "State the rule in the record itself and quote it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exclusion is stated and quoted.",
+          "resolutionEvidence": [
+            "e35"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58faa581f1f81143d89b6251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a998ce8f697bdfe8666d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d788bbd42dae8b35cd2d2b20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f706822b113f413cccf6141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a123941742dd12c450ab7efe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "378e2f9daa696e22ac135e6963254a5040729b32a395819214034eee76aa43ae",
+      "outputSha256": "3f4df9a6e773e845aa74086a042dc2714711d69c2b9230a2d942d56f0f58523d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "evidenceIds": [],
+          "explanation": "The limitation says that art. 131, third paragraph, defines the base amount and the starting index. In the archived text (p-3efe4ea3dd606134099805c9) the third paragraph is the one on publication and entry into force on 1 January; the definitions stand in the fourth paragraph ('Voor de toepassing van het tweede lid wordt begrepen onder'). The record's own quantity uses the correct count for the second and third paragraphs. The content is right, only the paragraph number is wrong.",
+          "proposedCorrection": "Replace 'third paragraph' by 'fourth paragraph (2° and 4°)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The paragraph number is corrected: the definitions stand in the fourth paragraph of art. 131.",
+          "resolutionEvidence": [
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "The action says that the National Employment Office reimburses actual costs up to the budget. Art. 141 of the Act of 15 May 2024 (p-281147da8d5991ef81f293d4) does so under conditions set by the King and excludes, besides restructuring dismissals, costs borne by another public institution under a statute, decree or ordinance, and costs of an outplacement procedure referred to in art. 6, § 1, IX, 12° of the institutional reform Act of 8 August 1980. The record does not mention these exclusions. The right to the budget itself is stated correctly.",
+          "proposedCorrection": "Add the two exclusions and the reference to conditions set by the King, with a quotation from p-281147da8d5991ef81f293d4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now says that the King sets the conditions, and the exclusions of art. 141 are stated as an exception.",
+          "resolutionEvidence": [
+            "e26",
+            "e27"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "The record says that the National Employment Office reimburses the actual costs up to the budget. The same art. 141 makes this subject to conditions set by the King and excludes, besides restructuring dismissals, costs borne by another public institution under a legal provision and costs of an outplacement procedure under art. 6, § 1, IX, 12° of the Special Act of 8 August 1980 (p-281147da8d5991ef81f293d4).",
+          "proposedCorrection": "Add 'under the conditions set by the King' and name the two further exclusions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now says that the King sets the conditions, and the exclusions of art. 141 are stated as an exception.",
+          "resolutionEvidence": [
+            "e26",
+            "e27"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    },
+    {
+      "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+      "inputSha256": "0ac56a87ff27fcbd5aeb573071fc72acb631697d27a05676050fc8fe0aaeb7f4",
+      "outputSha256": "c706e698d9cba173ac223fac7481a86102fd09c3d958e4fcde58cd8f6512f561",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": [
+            "e12"
+          ],
+          "explanation": "The record says that the Act of 18 May 2026 changed only wording and not the financing of the budget. Art. 10 (p-f8b8c21d2b3ecefc6036adf2) deleted 'op het loon' in § 2, second paragraph, which governs how the employer contributions that finance the budget are withheld. The contributions and the share of the notice are unchanged, but whether the deletion has an effect on the withholding is not stated in the archived texts; the cited footnote (e12) does not support a denial. The parallel record lk-5f44f4fe leaves this open.",
+          "proposedCorrection": "Say that the deletion concerns how the contributions are withheld during a worked notice, that the budget, the 30-week threshold and the share of the notice are unchanged, and that any further effect is UNKNOWN; cite art. 10 of the Act of 18 May 2026.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The statement that the financing did not change is removed; the changes of art. 10 are stated and quoted, and their effect on withholding is UNKNOWN.",
+          "resolutionEvidence": [
+            "e19"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "evidenceIds": [
+            "e12"
+          ],
+          "explanation": "The record says that the Act of 18 May 2026 did not change the financing. That is right for the source of the money and the part of the notice, but the deleted words 'op het loon' stood in the rule on withholding these contributions (§ 2, second paragraph). lk-5f44f4fe describes this more exactly.",
+          "proposedCorrection": "Say 'not the budget, its 30-week threshold or the contributions that finance it', and refer to lk-5f44f4fe for the deletion.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The statement that the financing did not change is removed; the changes of art. 10 are stated and quoted, and their effect on withholding is UNKNOWN.",
+          "resolutionEvidence": [
+            "e19"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each change was checked against the archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7361ddbc-d40b-48ab-943b-11d7ab46d66f",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-c2987351-61bd-442f-8647-21796866f1dc",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
