@@ -14389,6 +14389,7 @@ export const pagesEn = {
   'abroadTools.notReturned': 'Why not everything came back',
   'abroadTools.notReturnedHint':
     'For example sold, lost or stolen. Tell your accountant: this can cost VAT.',
+  'abroadTools.sayWhy': 'Fill in why not everything came back.',
   'abroadTools.back': 'It came back',
   'abroadTools.stillThere': 'Still there',
   'abroadTools.stays': 'Does not come back',

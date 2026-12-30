@@ -16,7 +16,7 @@ import {
   type ToolAbroad,
 } from './equipment-abroad-rules';
 import type { Tool } from './office-rules';
-import { RegisterForm, type FormField } from './register-form';
+import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
 
 /**
@@ -264,6 +264,15 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   protected override reset(): void {
     super.reset();
     this.value.set({ number: nextNumber(this.records()), quantity: 1, leftOn: this.today() });
+  }
+  /** Everything that left comes back or gets a reason; the server refuses a line without one. */
+  protected override save(fields: FieldValues): Promise<void> {
+    const { returnedQuantity: back, quantity: left, notReturned: why } = fields;
+    if (typeof back !== 'number' || typeof left !== 'number' || back >= left || why)
+      return super.save(fields);
+    this.value.set(fields);
+    this.message.set({ text: this.i18n.t('abroadTools.sayWhy'), error: true });
+    return Promise.resolve();
   }
   protected start({ tool, site }: ToolAbroad): void {
     this.message.set(null);

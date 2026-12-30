@@ -185,6 +185,8 @@ describe('Overview', () => {
       http.expectOne('/api/v1/compliance');
       http.expectOne('/api/v1/missing-sign-rounds');
       http.expectOne('/api/v1/running-pumps');
+      http.expectOne('/api/v1/street-reminders');
+      http.expectOne('/api/v1/vehicle-tachographs');
       http.expectNone('/api/v1/office-reminders');
       http.expectOne('/api/v1/site-reminders');
       // The ready-to-start count reads today and tomorrow (BC11).

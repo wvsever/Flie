@@ -109,6 +109,14 @@ const answers = (request: TestRequest): void => {
         },
       ],
     });
+  else if (url === '/api/v1/driver-cards')
+    request.flush({
+      enabled: true,
+      records: [
+        { workerId: 'w1', engagementId: 'e1', endsOn: null, downloadedOn: '2027-01-20' },
+        { workerId: 'w2', engagementId: 'e9', endsOn: null, downloadedOn: null },
+      ],
+    });
   else if (url === '/api/v1/worker-items')
     request.flush({
       enabled: true,

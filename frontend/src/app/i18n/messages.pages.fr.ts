@@ -14802,6 +14802,7 @@ export const pagesFr: PageMessages = {
   'abroadTools.notReturned': 'Pourquoi tout n’est pas revenu',
   'abroadTools.notReturnedHint':
     'Par exemple vendu, perdu ou volé. Dites-le à votre comptable : cela peut coûter de la TVA.',
+  'abroadTools.sayWhy': 'Indiquez pourquoi tout n’est pas revenu.',
   'abroadTools.back': 'C’est revenu',
   'abroadTools.stillThere': 'Encore là-bas',
   'abroadTools.stays': 'Ne revient pas',

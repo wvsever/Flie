@@ -185,18 +185,21 @@ export class DriverCards extends RegisterPage<DriverCard> implements OnInit {
   protected set(change: Partial<typeof BLANK>): void {
     this.draft.update((draft) => ({ ...draft, ...change }));
   }
-  protected edit(card: Stored<DriverCard>): void {
+  private fill(card: Stored<DriverCard>): void {
     this.editing.set(card);
     this.draft.set({
       engagementId: card.engagementId,
       endsOn: card.endsOn ?? '',
       downloadedOn: card.downloadedOn ?? '',
     });
+  }
+  protected edit(card: Stored<DriverCard>): void {
+    this.fill(card);
     document.getElementById('driver-card-form')?.scrollIntoView();
   }
   protected async downloaded(card: Stored<DriverCard>): Promise<void> {
     const { workerId, engagementId, endsOn } = card;
-    this.editing.set(card);
+    this.fill(card);
     await this.store({ workerId, engagementId, endsOn, downloadedOn: this.today() });
   }
   protected async save(): Promise<void> {

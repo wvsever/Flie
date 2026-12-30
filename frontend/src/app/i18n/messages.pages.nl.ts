@@ -14640,6 +14640,7 @@ export const pagesNl: PageMessages = {
   'abroadTools.notReturned': 'Waarom niet alles terugkwam',
   'abroadTools.notReturnedHint':
     'Bijvoorbeeld verkocht, verloren of gestolen. Vertel het je boekhouder: dit kan btw kosten.',
+  'abroadTools.sayWhy': 'Vul in waarom niet alles terugkwam.',
   'abroadTools.back': 'Het is terug',
   'abroadTools.stillThere': 'Nog daar',
   'abroadTools.stays': 'Komt niet terug',
