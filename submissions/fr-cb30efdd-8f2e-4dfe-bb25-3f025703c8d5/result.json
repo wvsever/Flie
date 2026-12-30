@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f61396b60c07bebdbd597329",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261230-sr1990b"
+  },
+  "baseCommit": "63f27dcffd92bc8a33d82ca979da36e3b7272b38",
+  "startedAt": "2026-12-30T09:46:00Z",
+  "completedAt": "2026-12-30T09:56:01Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2001031386-faolex-fr",
+      "sourceSha256": "16fe4ccf19707a7ba677242dddcfd4157c8fafb8cfc93fd95156711ef0b046fd"
+    },
+    {
+      "sourceId": "be-2025203331-gazette-article",
+      "sourceSha256": "6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e"
+    },
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    },
+    {
+      "sourceId": "decree-law-1944-12-28-social-security-workers-fr",
+      "sourceSha256": "a1f165849791739f643708dd8203e91a187eaf4937215a6ae8811c0170554589"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978-recopy-2026-12",
+      "sourceSha256": "5c40d83c78129db6ec87e469f5fdd5385e8c3f1f860142e6deafebe4bb48f18b"
+    },
+    {
+      "sourceId": "fod-waso-employment-contracts-amounts-2027-01-01",
+      "sourceSha256": "d8f2f039635a3b6f4f1cedc8acf70256fbf720c559352fda1eb16d8d0d317931"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "rva-legal-bases",
+      "sourceSha256": "51b7b573558a3873e7554e9d8e101f95a7f6242b601deda071527a0a77609427"
+    },
+    {
+      "sourceId": "social-security-principles-act-1981",
+      "sourceSha256": "a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-92a95cf9-b547-4644-a79b-cd465c07e596"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "57c168468ed3f229a6d8b200fc588835d28c869b1e9b6cb60bb77ae870995aa0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/8",
+          "explanation": "Art. 4.34, § 3 of the regulation (p-8449faa37da8f4b1bfd87fb1; same text in French and in the Gazette, p. 32521) says that every suspension under § 1 goes with a temporary taking out of service of the access point, which may be done remotely in accordance with art. 26decies of the Ordinance. The record gives the rule of art. 26decies but not this link, so the reader cannot see why the registered letter three weeks ahead bears on a suspension under art. 4.34 carried out remotely.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e17",
+            "e36"
+          ],
+          "proposedCorrection": "Say that art. 4.34, § 3 allows the taking out of service to be done remotely in accordance with art. 26decies, and quote p-8449faa37da8f4b1bfd87fb1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "explanation": "Art. 25octies, § 6 also says what follows the winter ban: if the reason for the requested cut is that the contract ended during the winter period, the cut is carried out when that period ends, unless the household has a new supply contract for the point (p-d6a998ce8f697bdfe8666d9f). The record states the ban without this deferral.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e29",
+            "e30"
+          ],
+          "proposedCorrection": "Add that such a cut is only postponed to the end of the winter period, unless there is a new supply contract for the point.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/8",
+          "explanation": "Art. 26decies also lets the operator close a smart meter only on working days, and requires the warning letter to give the contact details of the information centre and of the C.P.A.S. (p-7dcc3d84890772f7a09e2b96). The record leaves both out. This does not make the stated rule wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e17"
+          ],
+          "proposedCorrection": "Optionally add both points."
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The record says that other means of appeal were not researched. The archived Ordinance names two after a decision of the disputes service: a request for review to the service within two months, and an action before the Brussels court of first instance within sixty days (art. 30novies, §§ 2bis and 3, p-840060ce9e64f971b1953cc9; text to 18 February 2025).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e19"
+          ],
+          "proposedCorrection": "Optionally name them, or point to the paragraph in the limitation."
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/3",
+          "explanation": "It is correct that the coordinated text marks no change in art. 4.34. Page 32521 of the Gazette of 18 March 2024, read by eye, does show unmarked differences in § 1: ground 3° refers there to arts. 3.86 and 3.88, not 3.90 and 3.92, and ground 10° says 'intelligente' instead of 'slimme'. § 2, the rule of this record, is the same.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e6"
+          ],
+          "proposedCorrection": "Optionally add to the limitations that § 1 has renumbered cross-references that the coordination does not mark."
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "Art. 4.35, §§ 2 and 3 set separate ten-day notices by the operator to the service providers of secondary service points and to the primary access holder (p-eac666f150086ab76689b4a1, p-ab8a091b885205a3052368f1). They have other addressees than the duty in this record and can stay outside it.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cd1869105c230f328b28dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb29e0697dc669c84c7fa919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b730bd2b45adf17a70dba392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27faa47ca825737e6586d874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b01b04d8242a70966e60da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e10bf337516a175e86fbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8a64b381ce47dfabb888d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dcc3d84890772f7a09e2b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e04de8f84fa6f1d65745fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58faa581f1f81143d89b6251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a998ce8f697bdfe8666d9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d788bbd42dae8b35cd2d2b20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f706822b113f413cccf6141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a123941742dd12c450ab7efe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac666f150086ab76689b4a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab8a091b885205a3052368f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895b5c25f8d69c0cbf06cc8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-840060ce9e64f971b1953cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b85070a37862ae20e04ab88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc1c9b7020e8771ce535d57e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e74952daa83327e849a0546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5570a7c124d09ff9a100bbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5bcb900714577b20ba4b30b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 13 February 2014 on electronic communication: not archived, not read.",
+        "Dutch text of the Ordinance of 19 July 2001 and changes to it after 18 February 2025: not archived.",
+        "Gazette of 18 March 2024: only page 32521 (art. 4.34 in Dutch) was read by eye; the other pages have no usable text layer and were not checked."
+      ],
+      "notes": "Read in Dutch and French, with the neighbouring provisions and the Gazette page of art. 4.34. The main duty, its form, the emergency rules and the limits from the Ordinance match the sources. Negative scenario: a planned interruption for works on the network is not a suspension under art. 4.34, § 1.",
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "ee217c68b91b46aaa4df3d3149df478121fde7308c8f59cb874d0dd3b8721d56"
+      },
+      "attestation": {
+        "propositionSha256": "57c168468ed3f229a6d8b200fc588835d28c869b1e9b6cb60bb77ae870995aa0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4.34, § 2 applies in the Brussels-Capital Region from 1 April 2024 (Brugel decision 259, arts. 2 and 3) and is unchanged in the coordinated text of 1 April 2026. The confirmation covers this duty only. What the record takes from the Ordinance is the text to 18 February 2025, whose current applicability the record rightly keeps UNKNOWN.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "3f4df9a6e773e845aa74086a042dc2714711d69c2b9230a2d942d56f0f58523d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 39ter, § 3, first paragraph, requires an employee who wants to use the budget to apply to the National Employment Office under rules set by the King. Its § 1, second paragraph, limits the measures to those of a professional service provider that are meant to help the employee find a job with a new employer or start as self-employed (p-f15a9a60a7cea4e37ef7aab0). The record states neither.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e26"
+          ],
+          "proposedCorrection": "Add the application to the National Employment Office and the definition of the measures as conditions, with quotations from p-f15a9a60a7cea4e37ef7aab0.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1/evidenceIds",
+          "explanation": "Two statements are correct but go beyond their quotations. The end of the duty to remain available (new employment or self-employed activity) is in the sentence after e10. The change of 'déduites' into 'retenues' in the French text (/timing/0) is point 2° of art. 10, between e19 and e20. Both are in the cited passages p-f15a9a60a7cea4e37ef7aab0 and p-f8b8c21d2b3ecefc6036adf2.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e10",
+            "e19",
+            "e20"
+          ],
+          "proposedCorrection": "Extend e10 with the next sentence and add a quotation of point 2°.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The limitation says that the consolidated Decree-Law of 28 December 1944 was not read. It is archived in French, updated to 9 June 2026 (decree-law-1944-12-28-social-security-workers-fr). Its art. 7, § 1, third paragraph, zh) and § 1nonies still have the wording of the Act of 15 May 2024 (p-04786573323eba45f89f23b5, p-b332545540f8e65adea63308), so the record's statements on reimbursement and exclusions are confirmed. The implementing decree is named on the archived RVA page as the royal decree of 12 June 2024 (p-336a38e5cc20cbc9fb64b653), but its text is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e26",
+            "e27"
+          ],
+          "proposedCorrection": "Replace the limitation: consolidated text read, no change found; only the royal decree of 12 June 2024 was not read.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Royal decree of 12 June 2024 implementing art. 7, § 1, third paragraph, zh) and § 1nonies of the Decree-Law of 28 December 1944 (procedure for reimbursement)"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 11 June 2026 is right for the latest wording, and the note explains the choice. The right to the budget itself applies to dismissals from 1 April 2025, and lk-92a95cf9-b547-4644-a79b-cd465c07e596 uses that date for the same article. A search by date would leave this record out for dismissals from 1 April 2025 to 10 June 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e8",
+            "e9",
+            "e25"
+          ],
+          "proposedCorrection": "Consider using one approach for both records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0f7a3ef613eb49b427f769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576f7660a80cc9ea97f6c8cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fac2b299e90d5da30c5f3746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04786573323eba45f89f23b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b332545540f8e65adea63308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b36e04deadbf1223ea9e6c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336a38e5cc20cbc9fb64b653",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette notice of 30 November 2026 with the 2027 amounts (2026203150): not archived; the legal basis for EUR 1,892 stays UNKNOWN.",
+        "Royal decree of 12 June 2024 on the reimbursement procedure: not archived.",
+        "CBA 82 and the Act of 5 September 2001 on outplacement: not read for this review."
+      ],
+      "notes": "Threshold, amount, financing, indexation, exceptions and dates match the archived texts. Negative scenario: a dismissal in a restructuring under art. 31 of the Act of 23 December 2005, or a theoretical notice of less than 30 weeks, gives no budget.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3f4df9a6e773e845aa74086a042dc2714711d69c2b9230a2d942d56f0f58523d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal private-law rule for dismissals by the employer from 1 April 2025; consolidated Act of 3 July 1978 updated to 15 June 2026. The Act of 3 June 2026 on notice periods does not change art. 39ter. The 2027 amount is UNKNOWN in law, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-92a95cf9-b547-4644-a79b-cd465c07e596",
+      "inputSha256": "c706e698d9cba173ac223fac7481a86102fd09c3d958e4fcde58cd8f6512f561",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The record says that the RSZ withholds these contributions and transfers them to the RVA. Art. 39ter, § 2 adds that this happens in accordance with art. 38, § 3vicies bis of the Act of 29 June 1981. That paragraph, as replaced from 1 April 2025, limits the transfer to a part: the budget multiplied by the number of workers for whom these contributions were first declared in a period set by the King. The rest goes to RSZ-Globaal Beheer (p-fac2b299e90d5da30c5f3746). The record's wording suggests that everything goes to the RVA. This changes nothing for the worker or the employer.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Write that the RSZ transfers to the RVA the part set by art. 38, § 3vicies bis of the Act of 29 June 1981, and quote p-fac2b299e90d5da30c5f3746.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record does not say that the worker is reimbursed only for the costs actually made, up to the amount of the budget, nor which costs are excluded (Decree-Law of 28 December 1944, art. 7, § 1, third paragraph, zh) and § 1nonies, inserted by art. 141 of the Act of 15 May 2024, p-281147da8d5991ef81f293d4; consolidated text p-04786573323eba45f89f23b5 and p-b332545540f8e65adea63308). It also leaves out that the measures must come from a professional service provider and aim at a new job or self-employment (art. 39ter, § 1, second paragraph). 'Entitled to a one-off budget' could be read as a cash payment of the full amount. lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1 states the reimbursement rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "proposedCorrection": "Add a condition on reimbursement of actual costs up to the budget and on the definition of the measures, or refer to lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1 for the reimbursement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f15a9a60a7cea4e37ef7aab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe4ea3dd606134099805c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb5cd030bb310d00067a6c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f48c8987dbcf5aee2aa5f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576f7660a80cc9ea97f6c8cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a0f7a3ef613eb49b427f769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fac2b299e90d5da30c5f3746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04786573323eba45f89f23b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b332545540f8e65adea63308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336a38e5cc20cbc9fb64b653",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette notice of 30 November 2026 with the 2027 amounts (2026203150): not archived; the legal basis for EUR 1,892 stays UNKNOWN.",
+        "Royal decree of 12 June 2024 on the reimbursement procedure: not archived."
+      ],
+      "notes": "Threshold, amount, indexation, exceptions and dates match the archived texts. Negative scenario: a worker who resigns, or whose theoretical notice is less than 30 weeks, has no budget.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c706e698d9cba173ac223fac7481a86102fd09c3d958e4fcde58cd8f6512f561",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal private-law rule for dismissals by the employer from 1 April 2025; consolidated Act of 3 July 1978 updated to 15 June 2026, with the amount for 2026 from the Gazette notice. The 2027 amount is UNKNOWN in law, as the record says.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 63f27dcffd92bc8a33d82ca979da36e3b7272b38",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 63f27dcffd92bc8a33d82ca979da36e3b7272b38",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.1
+    }
+  ],
+  "notes": "Second independent review of the records corrected in PR #1990."
+}
