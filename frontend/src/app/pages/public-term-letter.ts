@@ -83,19 +83,19 @@ const TEXT: Readonly<Record<RequestLanguage, Text>> = {
         subject:
           'Kennisgeving: vertraging of onderbreking van de werken wegens laattijdige betaling',
         text: (on) =>
-          `De volgende schuldvorderingen zijn meer dan dertig dagen na de behandelingstermijn nog niet betaald. Daarom vertragen of onderbreken wij de werken vanaf ${on}, zolang de betaling uitblijft.`,
+          `De volgende schuldvorderingen zijn meer dan dertig dagen na de behandelingstermijn nog niet betaald, buiten onze schuld. Daarom vertragen of onderbreken wij de werken vanaf ${on}, zolang de betaling uitblijft.`,
         law: 'art. 70',
       },
       'late-time': {
         subject: 'Verzoek om termijnverlenging wegens laattijdige betaling',
         text: (_on, count) =>
-          `De volgende schuldvorderingen werden niet betaald binnen dertig dagen na de behandelingstermijn. Wij vragen u de uitvoeringstermijn met ${count} dagen te verlengen.`,
+          `De volgende schuldvorderingen werden niet betaald binnen dertig dagen na de behandelingstermijn. Wij vragen u de uitvoeringstermijn met ${count} kalenderdagen te verlengen.`,
         law: 'art. 70',
       },
       stop: {
         subject: 'Schorsing op uw bevel: verzoek om schadevergoeding en termijnverlenging',
         text: (_on, count) =>
-          `Op uw bevel lagen de werken stil, samen ${count} dagen binnen de uitvoeringstermijn. Wij vragen u de schade te vergoeden en de termijn met de vertraging te verlengen. De cijfers van onze schade volgen. Schorsingen:`,
+          `Op uw bevel lagen de werken stil, samen ${count} dagen binnen de uitvoeringstermijn. Wij vragen u de schade te vergoeden en de termijn met de vertraging te verlengen. De becijferde rechtvaardiging van onze schade volgt binnen de termijn van art. 38/16. Schorsingen:`,
         law: 'art. 38/12 en 38/14 tot 38/16',
       },
       'part-payment': {
@@ -144,20 +144,20 @@ const TEXT: Readonly<Record<RequestLanguage, Text>> = {
       slow: {
         subject: 'Avis : ralentissement ou interruption des travaux pour retard de paiement',
         text: (on) =>
-          `Plus de trente jours après le délai de traitement, les déclarations de créance suivantes ne sont pas payées. Nous ralentissons ou interrompons donc les travaux à partir du ${on}, tant que le paiement manque.`,
+          `Plus de trente jours après le délai de traitement, les déclarations de créance suivantes ne sont pas payées, sans faute de notre part. Nous ralentissons ou interrompons donc les travaux à partir du ${on}, tant que le paiement manque.`,
         law: 'art. 70',
       },
       'late-time': {
         subject: 'Demande de prolongation du délai pour retard de paiement',
         text: (_on, count) =>
-          `Les déclarations de créance suivantes n’ont pas été payées dans les trente jours après le délai de traitement. Nous vous demandons de prolonger le délai d’exécution de ${count} jours.`,
+          `Les déclarations de créance suivantes n’ont pas été payées dans les trente jours après le délai de traitement. Nous vous demandons de prolonger le délai d’exécution de ${count} jours de calendrier.`,
         law: 'art. 70',
       },
       stop: {
         subject:
           'Suspension ordonnée par vous : demande de dommages et intérêts et de prolongation',
         text: (_on, count) =>
-          `Sur votre ordre, les travaux ont été arrêtés, au total ${count} jours dans le délai d’exécution. Nous vous demandons de réparer le dommage et de prolonger le délai du retard causé. Les chiffres de notre dommage suivront. Suspensions :`,
+          `Sur votre ordre, les travaux ont été arrêtés, au total ${count} jours dans le délai d’exécution. Nous vous demandons de réparer le dommage et de prolonger le délai du retard causé. La justification chiffrée de notre dommage suivra dans le délai de l’art. 38/16. Suspensions :`,
         law: 'art. 38/12 et 38/14 à 38/16',
       },
       'part-payment': {
@@ -205,19 +205,19 @@ const TEXT: Readonly<Record<RequestLanguage, Text>> = {
       slow: {
         subject: 'Notice: works slowed down or stopped because of late payment',
         text: (on) =>
-          `The following claims are still unpaid more than thirty days after the processing period. We therefore slow down or stop the works from ${on}, for as long as payment is missing.`,
+          `The following claims are still unpaid more than thirty days after the processing period, through no fault of ours. We therefore slow down or stop the works from ${on}, for as long as payment is missing.`,
         law: 'art. 70',
       },
       'late-time': {
         subject: 'Request for extra time because of late payment',
         text: (_on, count) =>
-          `The following claims were not paid within thirty days after the processing period. We ask you to extend the contract term by ${count} days.`,
+          `The following claims were not paid within thirty days after the processing period. We ask you to extend the contract term by ${count} calendar days.`,
         law: 'art. 70',
       },
       stop: {
         subject: 'Works stopped on your order: request for damages and extra time',
         text: (_on, count) =>
-          `The works were stopped on your order, ${count} days in all within the contract term. We ask you to pay the damage and to extend the term by the delay. The figures of our damage will follow. Stops:`,
+          `The works were stopped on your order, ${count} days in all within the contract term. We ask you to pay the damage and to extend the term by the delay. The figures behind our damage will follow within the period of art. 38/16. Stops:`,
         law: 'arts. 38/12 and 38/14 to 38/16',
       },
       'part-payment': {

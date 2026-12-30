@@ -139,18 +139,39 @@ describe('an authority that sets no start day (BC117)', () => {
     expect(noStart('2027-02-01', null, 30_000_000, '2027-06-01')).toMatchObject({
       limitOn: '2027-06-01',
       limitDays: 120,
-      assumed: false,
+      because: null,
       open: false,
     });
     expect(noStart('2027-02-01', term(), null, '2027-06-02')?.open).toBe(true);
     expect(noStart(null, null, null, '2027-06-02')).toBeNull();
   });
 
-  it('waits until day 150 for larger works, and says when that is a guess', () => {
+  it('always waits until day 150 from class 6, whatever the documents say', () => {
     const guess = noStart('2027-02-01', term(), 300_000_000, '2027-06-02');
-    expect(guess).toMatchObject({ limitOn: '2027-07-01', assumed: true, open: false });
+    expect(guess).toMatchObject({ limitOn: '2027-07-01', because: 'class', open: false });
     const told = noStart('2027-02-01', term({ largeWorks: false }), 300_000_000, '2027-06-02');
-    expect(told).toMatchObject({ limitDays: 120, assumed: false, open: true });
+    expect(told).toMatchObject({ limitDays: 150, because: 'class', open: false });
+    // Class 5 or lower: only with special techniques in the documents.
+    const special = noStart('2027-02-01', term({ largeWorks: true }), 30_000_000, '2027-06-02');
+    expect(special).toMatchObject({ limitDays: 150, because: null, open: false });
+    const unknown = noStart('2027-02-01', term({ largeWorks: false }), null, '2027-06-02');
+    expect(unknown).toMatchObject({ limitDays: 120, because: 'no-value', open: true });
+  });
+
+  it('gives the authority the next working day when the last day is no working day', () => {
+    // Day 120 is Saturday 5 June 2027, so the right opens on Tuesday.
+    expect(noStart('2027-02-05', null, 30_000_000, '2027-06-07')).toMatchObject({
+      limitOn: '2027-06-05',
+      from: '2027-06-08',
+      open: false,
+    });
+    expect(noStart('2027-02-05', null, 30_000_000, '2027-06-08')?.open).toBe(true);
+    // The thirty days after a late order end on Saturday 17 July 2027.
+    const order = term({ startLetterOn: '2027-06-17' });
+    expect(noStart('2027-02-01', order, null, '2027-07-19')).toMatchObject({
+      until: '2027-07-17',
+      open: true,
+    });
   });
 
   it('ends with an order in time, and thirty days after a late one', () => {
@@ -163,6 +184,6 @@ describe('an authority that sets no start day (BC117)', () => {
       until: '2027-07-10',
       open: true,
     });
-    expect(noStart('2027-02-01', order, null, '2027-07-11')?.open).toBe(false);
+    expect(noStart('2027-02-01', order, null, '2027-07-13')?.open).toBe(false);
   });
 });

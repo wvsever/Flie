@@ -22,6 +22,6 @@ A public contract gives a number of working or calendar days. Somebody counted t
 
 ## Consequences
 
-Not built: parts of a contract with their own term, private contracts, and a reminder on the Overview or in the weekly e-mail. Planned hours include breaks, so a stop near four hours needs a look. The legal texts were read in the saved sources; it is an AI reading and no lawyer checked it. The Dutch and French texts need a native speaker's review.
+Not built: parts of a contract with their own term, private contracts, and a reminder on the Overview or in the weekly e-mail. Planned hours include breaks, so a stop near four hours needs a look. Only the sector's holidays and rest days belong in the company calendar for this count; the page says so. The holiday period in a calendar term of up to eighty days is named, not counted. Saturdays count all or none, the earlier end. Flie uses the project's one value as the original contract amount. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3](../evidence/ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3.md).

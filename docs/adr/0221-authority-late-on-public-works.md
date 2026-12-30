@@ -9,10 +9,12 @@ When the authority of a public contract orders no start, stops the works or pays
 ## Decision
 
 - **One page per public contract,** **Term: days used, delay and rights**, holds this and the term ([ADR 0222](0222-days-of-the-contract-term.md)). A line on rights appears only when its case arises.
-- **No start day** (art. 76): the authority has 60 days after the contract, or 75 when the documents say so for large or special works. From day 121, or 151, the end of the contract can be asked.
+- **No start day** (art. 76): the authority has 60 days after the contract, or 75 from class 6 of the recognitions, by the project's value, and below it when the documents name special techniques or materials. From day 121, or 151, the end of the contract can be asked; after a weekend or holiday from the day after the next working day. Without a value Flie counts 120 days and says so. It also says that the period may not hold for a contract awarded in winter that waits for the good season.
 - **Stopped by the authority:** stops are recorded with the first day without work and the first day with work again. Damages (art. 38/12) are named only above one twentieth of the term and from ten working days or fifteen calendar days. A part payment (art. 66, § 2) is named from thirty calendar days.
 - **Paid late** (art. 70): thirty days after the processing period, the works may slow down or stop, with a notice of fifteen days. Flie shows the later, safe day: the notice counts from the day after the thirty days. The office notes the day of the notice on the claim (`slow_notice_on`).
 - **Letters** in Dutch, French and English, completed and sent by the office. Flie stores and sends none.
+- **Figures lapse.** Beside a stop, a late payment and a levy the page names the ninety days after the record of provisional acceptance in which the figures must be sent (art. 38/16). Every stop shows its own thirty days to report.
+- **A notice** names only claims past the thirty days without an earlier notice, and the first day that is safe for all of them.
 - **A supervisor** sees the days of the term on the site page, as the ticket says, and no amount, name of a site or day of the contract.
 - **Advice only.** Nothing is refused, and beside the right to stop the page says to speak with a lawyer first.
 
@@ -24,6 +26,6 @@ When the authority of a public contract orders no start, stops the works or pays
 
 ## Consequences
 
-Not built: a line on the Overview or in the weekly e-mail, and contracts between private parties. Open doubts: whether the notice may be sent before the thirty days are over, whether exactly one twentieth is enough, whether the thirty days of a part payment are calendar days, and what the contract documents change. The legal texts were read in the saved sources; it is an AI reading and no lawyer checked it. The Dutch and French texts need a native speaker's review.
+Not built: a line on the Overview or in the weekly e-mail, and contracts between private parties. Open doubts: whether the notice may be sent before the thirty days are over, whether exactly one twentieth is enough, whether the weekend rule also saves a period that ends a right, and what the contract documents change. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-d07632df-e085-45f2-99de-17df4e2d04d3](../evidence/ev-d07632df-e085-45f2-99de-17df4e2d04d3.md).

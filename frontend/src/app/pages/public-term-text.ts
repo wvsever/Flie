@@ -5,7 +5,7 @@
  */
 import type { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
-import { shiftDays } from '../shared/today';
+import { workingDay } from '../shared/last-day';
 import {
   lateDays,
   latePayments,
@@ -106,7 +106,10 @@ export function termLines(
   if (term.balancePaidOn !== null) {
     const last = fineBackBy(term.balancePaidOn);
     lines.push(
-      i18n.t(today > last ? 'publicTerm.fineBackPast' : 'publicTerm.fineBack', { day: day(last) }),
+      // The safe day is shown; a request on the next working day can still be in time (art. 4).
+      i18n.t(today > workingDay(last, 1) ? 'publicTerm.fineBackPast' : 'publicTerm.fineBack', {
+        day: day(last),
+      }),
     );
   }
   return [...lines, ...documentLines(contract, i18n)];
@@ -151,6 +154,7 @@ export function lateLines(
       count !== null && today > count.endsOn
         ? i18n.t('publicRights.extraPast', { count: days })
         : i18n.t('publicRights.extra', { count: days }),
+      i18n.t('publicRights.lateDamages'),
     );
   return lines;
 }
@@ -158,8 +162,7 @@ export function lateLines(
 /** What the authority's own stops give. */
 export function stopLines(facts: TermFacts<TermDays>, today: string, i18n: I18n): string[] {
   const { term } = facts;
-  const latest = term.stoppages.at(-1);
-  if (latest === undefined) return [];
+  if (term.stoppages.length === 0) return [];
   const count = countTerm(facts, today);
   const stopped = stoppedWorks(facts, count?.endsOn ?? null, today);
   const lines: string[] = [];
@@ -167,16 +170,19 @@ export function stopLines(facts: TermFacts<TermDays>, today: string, i18n: I18n)
     lines.push(
       i18n.t(`publicRights.stopped.${term.termUnit}`, { days: stopped.days, total: stopped.total }),
     );
-    if (stopped.damages) lines.push(i18n.t('publicRights.damages'));
+    if (stopped.damages) lines.push(i18n.t('publicRights.damages'), i18n.t('publicRights.figures'));
   }
-  const report = reportBy(latest.from);
-  if (today <= report)
-    lines.push(
-      i18n.t('publicRights.report', {
-        from: i18n.formatLocalDate(latest.from),
-        day: i18n.formatLocalDate(report),
-      }),
-    );
+  // Every stop is a fact of its own to report (art. 38/14).
+  for (const { from } of term.stoppages) {
+    const report = reportBy(from);
+    if (today <= workingDay(report, 1))
+      lines.push(
+        i18n.t('publicRights.report', {
+          from: i18n.formatLocalDate(from),
+          day: i18n.formatLocalDate(report),
+        }),
+      );
+  }
   if (partPayment(term, today)) lines.push(i18n.t('publicRights.partPayment'));
   return lines;
 }
@@ -194,7 +200,7 @@ export function startLines(
   const values = {
     limit: right.limitDays,
     day: i18n.formatLocalDate(right.limitOn),
-    from: i18n.formatLocalDate(shiftDays(right.limitOn, 1)),
+    from: i18n.formatLocalDate(right.from),
   };
   return [
     right.until === null
@@ -203,6 +209,7 @@ export function startLines(
           ...values,
           until: i18n.formatLocalDate(right.until),
         }),
-    ...(right.assumed ? [i18n.t('publicRights.noStartAssumed')] : []),
+    ...(right.because === null ? [] : [i18n.t(`publicRights.noStart.${right.because}`)]),
+    i18n.t('publicRights.noStart.winter'),
   ];
 }

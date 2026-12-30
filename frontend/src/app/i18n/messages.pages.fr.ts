@@ -12931,7 +12931,7 @@ export const pagesFr: PageMessages = {
   'publicTerm.title': 'Délai d’exécution et retard de l’autorité',
   'publicTerm.open': 'Délai : jours utilisés, retard et droits',
   'publicTerm.hint':
-    'Flie compte les jours du délai et montre ce que vous pouvez faire si l’autorité ne fixe pas de date de début, arrête les travaux ou paie en retard. Vérifiez les documents du marché : ils peuvent différer. Vous décidez et envoyez.',
+    'Flie compte les jours du délai et montre ce que vous pouvez faire si l’autorité ne fixe pas de date de début, arrête les travaux ou paie en retard. Vérifiez les documents du marché : ils peuvent différer. Vous décidez et envoyez. Flie ne compte pas les jours de congé de votre calendrier : pour ce décompte, seuls y ont leur place les congés et jours de repos du secteur, fixés par arrêté royal ou CCT obligatoire.',
   'publicTerm.status': 'Où en est le délai',
   'publicTerm.none': 'Indiquez la date de début et la durée du délai.',
   'publicTerm.starts': 'Le délai commence le {day}.',
@@ -12944,7 +12944,7 @@ export const pagesFr: PageMessages = {
   'publicTerm.moreTime':
     'Demandez une prolongation par écrit, chiffres à l’appui, avant la fin du {day}.',
   'publicTerm.shortCalendar':
-    'Dans un délai de {count} jours de calendrier au plus, la période de congé obligatoire est présumée ne pas compter. Convenez de ces jours avec l’autorité et ajoutez-les comme jours supplémentaires.',
+    'Dans un délai de {count} jours de calendrier au plus, la période de congé obligatoire est présumée ne pas compter si elle tombe dans le délai. La fin et l’amende affichées ici n’en tiennent pas encore compte : ajoutez ces jours comme jours supplémentaires.',
   'publicTerm.stopsNotAdded':
     'Les suspensions ci-dessous ne déplacent pas cette fin d’elles-mêmes. Indiquez les jours supplémentaires dès que l’autorité les accepte.',
   'publicTerm.delay':
@@ -12960,7 +12960,8 @@ export const pagesFr: PageMessages = {
   'publicTerm.fineValue': 'Indiquez la valeur du projet pour voir une estimation de l’amende.',
   'publicTerm.shortNotice':
     'Seulement {count} jours séparent la lettre et la date de début. L’arrêté en demande {asked}, sauf quelques exceptions.',
-  'publicTerm.fineBack': 'Demandez la remise d’une amende par écrit au plus tard le {day}.',
+  'publicTerm.fineBack':
+    'Demandez la remise d’une amende par écrit au plus tard le {day}. Le retard doit être dû à l’autorité ou à des circonstances imprévisibles signalées à temps, ou l’amende doit être disproportionnée.',
   'publicTerm.fineBackPast': 'Le dernier jour pour demander la remise d’une amende était le {day}.',
   'publicTerm.decree.no':
     'Pour ce marché, ces règles ne s’appliquent que si vos documents le prévoient.',
@@ -12980,9 +12981,10 @@ export const pagesFr: PageMessages = {
   'publicTerm.extraDays': 'Jours supplémentaires accordés par l’autorité',
   'publicTerm.extraHint': 'Dans le même type de jours que le délai.',
   'publicTerm.criterion': 'Le délai était-il un critère d’attribution ?',
-  'publicTerm.large': 'Vos documents donnent-ils 75 jours à l’autorité pour ordonner le début ?',
+  'publicTerm.large':
+    'Vos documents disent-ils que des techniques ou matériaux spéciaux sont utilisés ?',
   'publicTerm.largeHint':
-    'Possible pour les travaux de classe 6 ou plus et les techniques spéciales. Sinon, elle a 60 jours.',
+    'La date de début peut alors aller jusqu’au jour 75 après la conclusion, comme pour tout marché dès la classe 6. Sinon, jusqu’au jour 60.',
   'publicTerm.balanceOn': 'Date du dernier paiement',
   'publicTerm.badValue': 'Indiquez des jours entiers, 3650 au plus.',
   'publicTerm.badLength': 'Indiquez la durée et le type de jours ensemble.',
@@ -13032,9 +13034,9 @@ export const pagesFr: PageMessages = {
   'publicRights.noticeSent':
     'Votre avis est envoyé : les travaux peuvent ralentir ou s’arrêter dès le {slow}, tant que la déclaration de créance est impayée.',
   'publicRights.extra':
-    'Prolongation à demander pour retard de paiement : {count} jours à ce jour. Demandez-la par écrit avant la fin du délai, même si les travaux ont continué.',
+    'Prolongation à demander pour retard de paiement : {count} jours de calendrier à ce jour. Demandez-la par écrit avant la fin du délai, même si les travaux ont continué.',
   'publicRights.extraPast':
-    'Le retard de paiement donnait {count} jours de prolongation, à demander avant la fin du délai.',
+    'Le retard de paiement donnait {count} jours de calendrier de prolongation, à demander avant la fin du délai.',
   'publicRights.stopped.working':
     'Arrêt par l’autorité : {days} jours ouvrables dans un délai de {total}.',
   'publicRights.stopped.calendar':
@@ -13049,10 +13051,18 @@ export const pagesFr: PageMessages = {
     'L’autorité n’a pas fixé de date de début au jour {limit}, le {day}. Depuis le {from}, vous pouvez demander la résiliation du marché.',
   'publicRights.noStartUntil':
     'L’ordre de commencer est arrivé après le jour {limit}, le {day}. Vous pouvez encore demander la résiliation jusqu’au {until}.',
-  'publicRights.noStartAssumed':
-    'Flie a pris la période longue en raison de la valeur du marché. Vérifiez ci-dessous si vos documents la prévoient.',
+  'publicRights.figures':
+    'Envoyez vos chiffres par écrit dans les nonante jours après la notification du procès-verbal de réception provisoire, sinon votre droit expire. Pour plus de temps, envoyez-les avant la fin du délai.',
+  'publicRights.lateDamages':
+    'Si vous avez réellement ralenti ou arrêté les travaux, vous pouvez aussi demander des dommages et intérêts, chiffres à l’appui, dans les mêmes délais qu’après une suspension (art. 38/16).',
+  'publicRights.noStart.class':
+    'Par sa valeur, ce marché relève de la classe 6 ou plus : la période longue s’applique.',
+  'publicRights.noStart.no-value':
+    'La valeur du projet n’est pas indiquée : Flie a compté 120 jours. Dès la classe 6, il y en a 150.',
+  'publicRights.noStart.winter':
+    'Cela ne vaut peut-être pas si le marché a été attribué en hiver et que les travaux devaient attendre la bonne saison.',
   'publicRights.lawyer':
-    'Ralentir ou arrêter les travaux, ou résilier le marché, est une décision grave. Parlez-en d’abord à un avocat. Pour un retard de paiement, les montants impayés doivent être assez importants pour le justifier.',
+    'Ralentir ou arrêter les travaux, ou résilier le marché, est une décision grave. Parlez-en d’abord à un avocat. Pour un retard de paiement, les montants impayés doivent être assez importants pour le justifier. Le retard de paiement doit aussi être la faute de l’autorité.',
   'publicRights.law':
     'Arrêté royal du 14 janvier 2013, art. 38/12 à 38/16, 66, 70 et 76, § 3. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
   'publicRights.noticeOn': 'Date de votre avis pour la déclaration de créance {label}',
@@ -13095,7 +13105,7 @@ export const pagesFr: PageMessages = {
   'publicLevy.levy.checkFormula':
     'Vérifiez que la taxe n’est pas dans la formule de révision du marché, même par un indice.',
   'publicLevy.levy.proof':
-    'Vous devez prouver que vous avez réellement supporté la taxe en plus, et pour ce marché.',
+    'Vous devez prouver que vous avez réellement supporté la taxe en plus, et pour ce marché. Il doit s’agir d’une taxe en Belgique.',
   'publicLevy.levy.lower':
     'La taxe a baissé : l’autorité peut demander un prix plus bas, sauf si vous prouvez avoir payé l’ancien taux.',
   'publicLevy.cost.lower': 'Le coût n’a pas augmenté : il n’y a rien à demander ici.',
@@ -13106,16 +13116,17 @@ export const pagesFr: PageMessages = {
   'publicLevy.cost.fixed':
     'La limite est de {limit} : un montant fixe pour un marché de {value} attribué surtout sur le prix.',
   'publicLevy.cost.reached': 'Limite atteinte ; les autres conditions comptent encore.',
-  'publicLevy.cost.below': 'Le coût en plus est sous la limite.',
+  'publicLevy.cost.below':
+    'Le coût en plus est sous la limite. Additionnez tous les coûts en plus du même événement sur ce marché : la limite porte sur tout le préjudice.',
   'publicLevy.cost.checkPrice':
     'Une limite fixe plus basse peut valoir si le prix ou le coût comptait au moins pour moitié.',
   'publicLevy.cost.conditions':
-    'Vous devez prouver que vous ne pouviez raisonnablement pas le prévoir lors de votre offre, ni l’éviter. Une révision de prix déjà reçue peut réduire la perte. Pour moins qu’un préjudice très important, l’arrêté ne parle que d’un délai plus long.',
+    'Vous devez prouver que vous ne pouviez raisonnablement pas le prévoir lors de votre offre, ni l’éviter, et que vous avez tout fait pour y remédier. Une révision de prix déjà reçue peut réduire la perte. Pour moins qu’un préjudice très important, l’arrêté ne parle que d’un délai plus long.',
   'publicLevy.law':
-    'Arrêté royal du 14 janvier 2013, art. 38/8 et 38/9. Vos documents peuvent avoir leur propre clause. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
+    'Arrêté royal du 14 janvier 2013, art. 38/8, 38/9, 38/14 et 38/16. Vos documents peuvent avoir leur propre clause. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
   'publicLevy.report': 'Le signaler à l’autorité',
   'publicLevy.reportHint':
-    'Un coût imprévisible doit être signalé par écrit dans les trente jours. Pour une taxe, l’arrêté ne cite pas ce délai, mais un signalement immédiat est prudent. Notez-le ici pour la date et un projet de lettre.',
+    'Un coût imprévisible doit être signalé par écrit dans les trente jours. Pour une taxe, l’arrêté ne cite pas ce délai, mais un signalement immédiat est prudent. Notez-le ici pour la date et un projet de lettre. Envoyez vos chiffres par écrit dans les nonante jours après la notification du procès-verbal de réception provisoire, sinon votre droit expire. Pour plus de temps, envoyez-les avant la fin du délai.',
   'references.title': 'Travaux comme références',
   'references.hint':
     'Gardez les travaux terminés pour une agréation ou une offre, et demandez le certificat tant que le maître d’ouvrage vous connaît. Vous choisissez les travaux et introduisez la demande.',
@@ -13162,7 +13173,7 @@ export const pagesFr: PageMessages = {
   'references.contactHint': 'Seulement pour cette lettre ; Flie ne garde pas le nom.',
   'references.five': 'Travaux des cinq dernières années',
   'references.fiveHint':
-    'Pour une offre qui demande cette liste. Retirez ce qui ne convient pas au marché et joignez les certificats des travaux principaux.',
+    'Pour une offre qui demande cette liste. Retirez ce qui ne convient pas au marché et joignez les certificats des travaux principaux. Une autorité peut aussi accepter des travaux plus anciens.',
   'references.fiveOn': 'Travaux des cinq dernières années, au {day}',
   'references.fiveNone': 'Aucune référence terminée ces cinq dernières années.',
   'references.fiveShow': 'Afficher la liste au lieu de la lettre',
@@ -13171,6 +13182,8 @@ export const pagesFr: PageMessages = {
   'references.classWay': '{needed} travaux d’au moins {amount} : {count} trouvés.',
   'references.classHint':
     'Une de ces façons suffit pour les références ; une classe demande plus que cela. La commission décide quels travaux et documents comptent. Flie prend le dernier jour des travaux, votre propre part, et seulement les travaux de cette catégorie exacte.',
+  'references.classD23':
+    'Pour D23, l’arrêté réduit les travaux de 30 % ; les montants ci-dessus ne tiennent compte que des 30 % d’une sous-catégorie.',
   'references.law':
     'Arrêté royal du 26 septembre 1991, art. 11 ; arrêté royal du 18 avril 2017, art. 68. Simple conseil : lu par une IA, sans contrôle d’un juriste.',
   'publicAdvance.title': 'Avance',

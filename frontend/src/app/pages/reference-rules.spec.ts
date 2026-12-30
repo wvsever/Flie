@@ -61,6 +61,14 @@ describe('finished works as references (BC114)', () => {
     expect(classReferences(WORKS, 'D', 1, '2027-01-15')).toBeNull();
   });
 
+  it('asks 30% less of the works in U and V', () => {
+    const least = (category: string) =>
+      classReferences(WORKS, category, 3, '2027-01-15')?.ways[0]?.minCents;
+    expect(least('D')).toBe(17_800_000);
+    expect(least('U')).toBe(12_460_000);
+    expect(least('D23')).toBe(12_460_000);
+  });
+
   it('tells which certificates are still open', () => {
     expect(certificateState(work({}))).toBe('not-asked');
     const asked = { certificateAskedOn: '2026-01-05' };

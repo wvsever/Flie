@@ -17,10 +17,10 @@ Two tests decide whether a changed levy (art. 38/8 of the royal decree of 14 Jan
 ## Alternatives considered
 
 - **Keeping the figures.** Rejected: the ticket stores only the report.
-- **Several items on one sheet.** Left for later; the office adds up related items itself.
+- **Several items on one sheet.** Left for later; the sheet asks the office to add up the costs of the same event.
 
 ## Consequences
 
-Open doubts: which part of a rise could be foreseen, and how the ordinary price revision counts in the 2.5%. Art. 38/14, on the thirty days to report, does not name art. 38/8; Flie advises reporting a levy in time as well. The legal texts were read in the saved sources; it is an AI reading and no lawyer checked it. The Dutch and French texts need a native speaker's review.
+Open doubts: which part of a rise could be foreseen, and how the ordinary price revision counts in the 2.5%. Art. 38/14, on the thirty days to report, does not name art. 38/8; Flie advises reporting a levy in time as well. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-8919feab-0e8b-4e9f-abf9-9033f2460d50](../evidence/ev-8919feab-0e8b-4e9f-abf9-9033f2460d50.md).

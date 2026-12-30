@@ -23,7 +23,7 @@ const REPORT_DAYS = 30;
 /** Art. 76, § 3. */
 const START_LIMIT = { normal: 120, large: 150 } as const;
 const AFTER_ORDER_DAYS = 30;
-/** Art. 76, § 2: from this class the documents may give the authority the longer period. */
+/** Art. 76, § 2, 2°: from this class the authority has the longer period, whatever the documents say. */
 const LARGE_CLASS = 6;
 
 export type LateClaimDays = Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>;
@@ -145,8 +145,14 @@ export interface NoStart {
   /** The day after which the contractor may ask for the end of the contract. */
   readonly limitOn: string;
   readonly limitDays: number;
-  /** The longer period was assumed from the contract's value; nobody confirmed it. */
-  readonly assumed: boolean;
+  /**
+   * Why the period needs a word: the contract's class gives the longer one, or no value says which
+   * class it is and the shorter one was taken. Null when the documents settled it or class 5 or
+   * lower is known.
+   */
+  readonly because: 'class' | 'no-value' | null;
+  /** The first day the end can be asked: after day 120 or 150, moved off a weekend or holiday. */
+  readonly from: string;
   readonly open: boolean;
   /** After a late order to start: the last day to ask; null while no order came. */
   readonly until: string | null;
@@ -164,19 +170,22 @@ export function noStart(
   today: string,
 ): NoStart | null {
   if (concludedOn === null) return null;
-  const known = term?.largeWorks ?? null;
-  const large = known ?? (valueCents !== null && classFor(valueCents) >= LARGE_CLASS);
+  const byClass = valueCents !== null && classFor(valueCents) >= LARGE_CLASS;
+  // For a lower class only special techniques named in the documents give it (§ 2, 3°).
+  const large = byClass || term?.largeWorks === true;
   const limitDays = START_LIMIT[large ? 'large' : 'normal'];
   const limitOn = shiftDays(concludedOn, limitDays);
+  const from = shiftDays(workingDay(limitOn, 1), 1);
   const letter = term?.startLetterOn ?? null;
   // A start day without the letter's own day: whether it was ordered late cannot be told.
-  if (letter === null ? (term?.startOn ?? null) !== null : letter <= limitOn) return null;
+  if (letter === null ? (term?.startOn ?? null) !== null : letter < from) return null;
   const until = letter === null ? null : shiftDays(letter, AFTER_ORDER_DAYS);
   return {
     limitOn,
     limitDays,
-    assumed: known === null && large,
-    open: today > limitOn && (until === null || today <= until),
+    because: byClass ? 'class' : !large && valueCents === null ? 'no-value' : null,
+    from,
+    open: today >= from && (until === null || today <= workingDay(until, 1)),
     until,
   };
 }

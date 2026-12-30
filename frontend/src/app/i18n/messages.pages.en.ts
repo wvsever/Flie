@@ -12586,7 +12586,7 @@ export const pagesEn = {
   'publicTerm.title': 'Contract term and late authority',
   'publicTerm.open': 'Term: days used, delay and rights',
   'publicTerm.hint':
-    'Flie counts the days of the term, and shows what you can do when the authority sets no start day, stops the works or pays late. Check your contract documents: they can differ. You decide and send.',
+    'Flie counts the days of the term, and shows what you can do when the authority sets no start day, stops the works or pays late. Check your contract documents: they can differ. You decide and send. Flie leaves out the days off in your company calendar: only the sector’s holidays and rest days, set by royal decree or a binding agreement, belong there for this count.',
   'publicTerm.status': 'Where the term stands',
   'publicTerm.none': 'Fill in the start day and the length of the term.',
   'publicTerm.starts': 'The term starts on {day}.',
@@ -12598,7 +12598,7 @@ export const pagesEn = {
     'It ends on {day} if the authority also accepts the bad weather of {days}.',
   'publicTerm.moreTime': 'Ask for more time in writing, with your figures, before {day} is over.',
   'publicTerm.shortCalendar':
-    'In a term of up to {count} calendar days the sector’s holiday period is presumed not to count. Agree those days with the authority and fill them in as extra days.',
+    'In a term of up to {count} calendar days, the sector’s holiday period is presumed not to count when it falls within the term. The end and any fine shown here do not take that into account yet: fill in those days as extra days.',
   'publicTerm.stopsNotAdded':
     'The stops below do not move this end by themselves. Fill in the extra days once the authority agrees to them.',
   'publicTerm.delay': 'Late so far: {working} working days, or {calendar} calendar days.',
@@ -12610,7 +12610,8 @@ export const pagesEn = {
   'publicTerm.fineValue': 'Fill in the project’s value to see an estimate of the fine.',
   'publicTerm.shortNotice':
     'Only {count} days passed between the letter and the start day. The decree asks for {asked}, with a few exceptions.',
-  'publicTerm.fineBack': 'Ask for a fine back in writing by {day}.',
+  'publicTerm.fineBack':
+    'Ask for a fine back in writing by {day}. The delay must be the authority’s fault or due to circumstances you could not foresee and reported in time, or the fine must be far out of proportion.',
   'publicTerm.fineBackPast': 'The last day to ask for a fine back was {day}.',
   'publicTerm.decree.no': 'For this contract these rules apply only if your documents say so.',
   'publicTerm.decree.unknown':
@@ -12629,9 +12630,9 @@ export const pagesEn = {
   'publicTerm.extraDays': 'Extra days the authority agreed to',
   'publicTerm.extraHint': 'In the same kind of days as the term.',
   'publicTerm.criterion': 'Was the term an award criterion?',
-  'publicTerm.large': 'Do your documents give the authority 75 days to order the start?',
+  'publicTerm.large': 'Do your documents say that special techniques or materials are used?',
   'publicTerm.largeHint':
-    'Possible for works in class 6 or higher and for special techniques. Otherwise it has 60 days.',
+    'Then the start day may lie up to day 75 after the contract, as for every contract in class 6 or higher. Otherwise up to day 60.',
   'publicTerm.balanceOn': 'Day of the last payment',
   'publicTerm.badValue': 'Fill in whole days, up to 3650.',
   'publicTerm.badLength': 'Fill in the length and the kind of days together.',
@@ -12680,9 +12681,9 @@ export const pagesEn = {
   'publicRights.noticeSent':
     'Your notice was sent: the works may slow down or stop from {slow}, as long as the claim is unpaid.',
   'publicRights.extra':
-    'Extra time to ask for late payment: {count} days so far. Ask in writing before the term ends, also if the works went on.',
+    'Extra time to ask for late payment: {count} calendar days so far. Ask in writing before the term ends, also if the works went on.',
   'publicRights.extraPast':
-    'Late payment gave {count} days of extra time, to be asked for before the term ended.',
+    'Late payment gave {count} calendar days of extra time, to be asked for before the term ended.',
   'publicRights.stopped.working':
     'Stopped by the authority: {days} working days within a term of {total}.',
   'publicRights.stopped.calendar':
@@ -12696,10 +12697,18 @@ export const pagesEn = {
     'The authority set no start day by day {limit}, {day}. Since {from} you can ask for the end of the contract.',
   'publicRights.noStartUntil':
     'The order to start came after day {limit}, {day}. You can still ask for the end of the contract until {until}.',
-  'publicRights.noStartAssumed':
-    'Flie took the longer period because of the contract’s value. Check below whether your documents have it.',
+  'publicRights.figures':
+    'Send your figures in writing within ninety days after you were notified of the record of provisional acceptance, or the claim lapses. To get more time, send them before the term ends.',
+  'publicRights.lateDamages':
+    'If you really slowed down or stopped the works, you can also ask for damages, with figures, within the same periods as after a stop (art. 38/16).',
+  'publicRights.noStart.class':
+    'By its value this contract is in class 6 or higher, so the longer period applies.',
+  'publicRights.noStart.no-value':
+    'The project’s value is not filled in, so Flie counted 120 days. From class 6 it is 150 days.',
+  'publicRights.noStart.winter':
+    'This may not hold when the contract was awarded in winter and the works had to wait for the good season.',
   'publicRights.lawyer':
-    'Slowing down or stopping the works, or ending the contract, is a serious step. Speak with a lawyer first. For late payment the unpaid amounts must be large enough to justify it.',
+    'Slowing down or stopping the works, or ending the contract, is a serious step. Speak with a lawyer first. For late payment the unpaid amounts must be large enough to justify it. The late payment must also be the authority’s fault.',
   'publicRights.law':
     'Royal decree of 14 January 2013, arts. 38/12 to 38/16, 66, 70 and 76, § 3. Advice only: an AI read it, no lawyer checked it.',
   'publicRights.noticeOn': 'Day you sent the notice for claim {label}',
@@ -12738,7 +12747,7 @@ export const pagesEn = {
   'publicLevy.levy.checkFormula':
     'Check that the levy is not in the revision formula of the contract, also not through an index.',
   'publicLevy.levy.proof':
-    'You must show that you really bore the extra levy, and for this contract.',
+    'You must show that you really bore the extra levy, and for this contract. It must be a levy in Belgium.',
   'publicLevy.levy.lower':
     'The levy went down: the authority can ask for a lower price, unless you prove that you paid the old rate.',
   'publicLevy.cost.lower': 'The cost did not go up, so there is nothing to claim here.',
@@ -12748,16 +12757,17 @@ export const pagesEn = {
   'publicLevy.cost.fixed':
     'The limit is {limit}: a fixed amount for a contract of {value} awarded mainly on price.',
   'publicLevy.cost.reached': 'Limit reached; the other conditions still count.',
-  'publicLevy.cost.below': 'The extra cost is below the limit.',
+  'publicLevy.cost.below':
+    'The extra cost is below the limit. Add up all extra costs of the same event on this contract: the limit is about the whole loss.',
   'publicLevy.cost.checkPrice':
     'A lower fixed limit can apply when price or cost weighed at least half in the award.',
   'publicLevy.cost.conditions':
-    'You must show that you could not reasonably foresee it when you made your tender, nor avoid it. A price revision you already receive can lower the loss. For less than a very large loss the decree speaks only of more time.',
+    'You must show that you could not reasonably foresee it when you made your tender, nor avoid it, and that you did all you could to limit it. A price revision you already receive can lower the loss. For less than a very large loss the decree speaks only of more time.',
   'publicLevy.law':
-    'Royal decree of 14 January 2013, arts. 38/8 and 38/9. Your documents can have their own clause. Advice only: an AI read it, no lawyer checked it.',
+    'Royal decree of 14 January 2013, arts. 38/8, 38/9, 38/14 and 38/16. Your documents can have their own clause. Advice only: an AI read it, no lawyer checked it.',
   'publicLevy.report': 'Report it to the authority',
   'publicLevy.reportHint':
-    'An unforeseeable cost must be reported in writing within thirty days. For a levy the decree names no such period, but reporting it at once is safe. Record it here for the day and a draft letter.',
+    'An unforeseeable cost must be reported in writing within thirty days. For a levy the decree names no such period, but reporting it at once is safe. Record it here for the day and a draft letter. Send your figures in writing within ninety days after you were notified of the record of provisional acceptance, or the claim lapses. To get more time, send them before the term ends.',
   'references.title': 'Works as references',
   'references.hint':
     'Keep finished works for a recognition or a tender, and ask the certificate while the client still knows you. You choose the works and file the application.',
@@ -12804,7 +12814,7 @@ export const pagesEn = {
   'references.contactHint': 'Only for this letter; Flie does not store the name.',
   'references.five': 'Works of the last five years',
   'references.fiveHint':
-    'For a tender that asks for this list. Remove what does not fit the contract, and add the certificates of the main works.',
+    'For a tender that asks for this list. Remove what does not fit the contract, and add the certificates of the main works. An authority may also accept older works.',
   'references.fiveOn': 'Works of the last five years, on {day}',
   'references.fiveNone': 'No reference ended in the last five years.',
   'references.fiveShow': 'Show the list instead of the letter',
@@ -12813,6 +12823,8 @@ export const pagesEn = {
   'references.classWay': '{needed} works of at least {amount}: {count} found.',
   'references.classHint':
     'One of these ways is enough for the references; a class asks more than that. The commission decides which works and papers count. Flie takes the last day of the work, your own share, and only works with exactly this category.',
+  'references.classD23':
+    'For D23 the decree lowers the works by 30%; the amounts above only take the 30% for a subcategory into account.',
   'references.law':
     'Royal decree of 26 September 1991, art. 11; royal decree of 18 April 2017, art. 68. Advice only: an AI read it, no lawyer checked it.',
   'publicAdvance.title': 'Advance',

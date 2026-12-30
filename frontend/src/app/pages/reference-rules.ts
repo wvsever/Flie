@@ -5,7 +5,7 @@
  * finds and never says that a class is reached.
  */
 import { addMonths } from './public-contract-rules';
-import { classNeeds } from './recognition-rules';
+import { classNeeds, LOWER_NEEDS } from './recognition-rules';
 
 export interface ProjectReference {
   readonly id: string;
@@ -81,14 +81,18 @@ export function classReferences(
 ): ClassReferences | null {
   const needs = classNeeds(category, recognitionClass);
   if (needs === null) return null;
+  // Art. 12: 30% less for U and V. How that goes with the 30% of a subcategory, D23, is not said.
+  const reduced = LOWER_NEEDS.includes(category) && category !== 'D23';
   const from = since(CLASS_YEARS, today);
   const works = references.filter((one) => one.category === category && one.endedOn >= from);
   return {
     works: works.length,
-    ways: needs.referenceCents.map((minCents, index) => ({
-      needed: index + 2,
-      minCents,
-      found: works.filter((one) => ownCents(one) >= minCents).length,
-    })),
+    ways: needs.referenceCents
+      .map((cents) => (reduced ? (cents * 70) / 100 : cents))
+      .map((minCents, index) => ({
+        needed: index + 2,
+        minCents,
+        found: works.filter((one) => ownCents(one) >= minCents).length,
+      })),
   };
 }

@@ -203,6 +203,34 @@ describe('PublicTermPage (BC97 and BC117)', () => {
     expect(sent.request.body).toEqual({ ...facts, slowNoticeOn: ago(3) });
   });
 
+  it('names in the notice only the claims past the thirty days without a notice', async () => {
+    const claims = [
+      { ...CLAIM, label: 'long-late' },
+      { ...CLAIM, id: 'c2', label: 'just-late', receivedOn: ago(40) },
+      { ...CLAIM, id: 'c3', label: 'told', slowNoticeOn: ago(20) },
+    ];
+    const { root, type, fixture } = await open(FACTS, claims);
+    type('#field-letter', 'slow', 'change');
+    await settle(fixture);
+    const letter = words(root.querySelector('article'));
+    expect(letter).toContain('long-late');
+    expect(letter).not.toContain('just-late');
+    expect(letter).not.toContain('told (');
+    type('#field-letter', 'late-time', 'change');
+    await settle(fixture);
+    expect(words(root.querySelector('article'))).toContain('told (');
+    expect(words(root.querySelector('article'))).not.toContain('just-late');
+  });
+
+  it('names every stop that can still be reported', async () => {
+    const stoppages = [
+      { from: ago(12), restartedOn: ago(8) },
+      { from: ago(3), restartedOn: null },
+    ];
+    const { root } = await open({ ...FACTS, term: { ...TERM, stoppages } });
+    expect(words(root.querySelector('[data-rights]')).match(/Report the stop of/g)).toHaveLength(2);
+  });
+
   it('has no payment period for a public undertaking', async () => {
     const { root, letters } = await open(FACTS, [CLAIM], { buyer: 'undertaking' });
     expect(root.querySelector('[data-rights]')).toBeNull();

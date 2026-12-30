@@ -367,6 +367,7 @@ export default class ProjectReferences extends RegisterPage<ProjectReference> {
       ...found.ways.map(({ needed, minCents, found: count }) =>
         this.i18n.t('references.classWay', { needed, amount: this.euro(minCents), count }),
       ),
+      ...(category === 'D23' ? [this.i18n.t('references.classD23')] : []),
     ];
   });
 

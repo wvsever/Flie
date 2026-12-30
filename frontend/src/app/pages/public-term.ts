@@ -26,6 +26,7 @@ import {
   partPayment,
   stoppedWorks,
   type StoppedWorks,
+  type LatePayment,
 } from './public-rights-rules';
 import { TERM_LETTERS, termLetter, type TermLetterKind } from './public-term-letter';
 import {
@@ -490,18 +491,25 @@ export class PublicTermPage implements OnInit {
     const long = (day: string): string => format.format(new Date(`${day}T00:00:00Z`));
     const span = ({ from, restartedOn }: Stoppage): string =>
       `${long(from)} – ${restartedOn === null ? '…' : long(restartedOn)}`;
-    const unpaid = this.late().filter(({ slowFrom }) => slowFrom !== null);
-    const slowFrom = unpaid.map((one) => one.slowFrom ?? '').sort()[0] ?? null;
+    // One letter for every claim still without a notice, from the first day that is safe for all.
+    const unpaid = this.toNotify();
+    const slowFrom =
+      unpaid
+        .map((one) => one.slowFrom ?? '')
+        .sort()
+        .at(-1) ?? null;
     const stops = facts.term?.stoppages ?? [];
     const details: Readonly<
       Record<TermLetterKind, { items?: string[]; on?: string | null; count?: number | null }>
     > = {
-      weather: { items: (this.count()?.open ?? []).map(long) },
+      weather: { items: this.weatherItems(long) },
       'more-time': { on: this.count()?.endsOn ?? null },
       'fine-back': {},
       slow: { items: unpaid.map(({ claim }) => this.claimText(claim, long)), on: slowFrom },
       'late-time': {
-        items: this.late().map(({ claim }) => this.claimText(claim, long)),
+        items: this.late()
+          .filter(({ claim, thirtyEnds }) => (claim.paidOn ?? today) > thirtyEnds)
+          .map(({ claim }) => this.claimText(claim, long)),
         count: lateDays(this.late(), today),
       },
       stop: { items: stops.map(span), count: this.stopped()?.days ?? null },
@@ -531,6 +539,14 @@ export class PublicTermPage implements OnInit {
     void this.run.do(() => Promise.resolve());
   }
 
+  /** The claims past the thirty days that wait for a notice (art. 70). */
+  private toNotify(): LatePayment<PublicClaim>[] {
+    return this.late().filter(
+      ({ slowFrom, thirtyEnds, noticeSent }) =>
+        slowFrom !== null && !noticeSent && thirtyEnds < this.today(),
+    );
+  }
+
   private stopped(): StoppedWorks | null {
     const facts = this.recorded();
     return facts === null ? null : stoppedWorks(facts, this.count()?.endsOn ?? null, this.today());
@@ -548,9 +564,7 @@ export class PublicTermPage implements OnInit {
       case 'fine-back':
         return term?.balancePaidOn != null;
       case 'slow':
-        return this.late().some(
-          ({ slowFrom, thirtyEnds }) => slowFrom !== null && thirtyEnds < today,
-        );
+        return this.toNotify().length > 0;
       case 'late-time':
         return running && lateDays(this.late(), today) > 0;
       case 'stop':
@@ -563,6 +577,20 @@ export class PublicTermPage implements OnInit {
             ?.open === true
         );
     }
+  }
+
+  /** The days to accept; how long work was impossible is left open where nobody recorded it. */
+  private weatherItems(long: (day: string) => string): string[] {
+    const facts = this.recorded();
+    if (facts === null) return [];
+    const unknown = new Set(
+      weatherDays(facts)
+        .filter(({ minutes, whole }) => minutes === null && !whole)
+        .map(({ day }) => day),
+    );
+    return (this.count()?.open ?? []).map((day) =>
+      unknown.has(day) ? `${long(day)} (… h)` : long(day),
+    );
   }
 
   /** A claim in a letter: its own name and the day the authority received it, in no language. */

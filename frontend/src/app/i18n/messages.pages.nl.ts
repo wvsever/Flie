@@ -12803,7 +12803,7 @@ export const pagesNl: PageMessages = {
   'publicTerm.title': 'Uitvoeringstermijn en laattijdig bestuur',
   'publicTerm.open': 'Termijn: gebruikte dagen, vertraging en rechten',
   'publicTerm.hint':
-    'Flie telt de dagen van de termijn en toont wat je kunt doen als het bestuur geen aanvangsdatum bepaalt, de werken stillegt of te laat betaalt. Kijk je opdrachtdocumenten na: ze kunnen afwijken. Jij beslist en verstuurt.',
+    'Flie telt de dagen van de termijn en toont wat je kunt doen als het bestuur geen aanvangsdatum bepaalt, de werken stillegt of te laat betaalt. Kijk je opdrachtdocumenten na: ze kunnen afwijken. Jij beslist en verstuurt. Flie telt de vrije dagen in je bedrijfskalender niet mee: voor deze telling horen daar alleen de vakantie- en rustdagen van de sector in, bepaald bij koninklijk besluit of bindende cao.',
   'publicTerm.status': 'Stand van de termijn',
   'publicTerm.none': 'Vul de aanvangsdatum en de duur van de termijn in.',
   'publicTerm.starts': 'De termijn begint op {day}.',
@@ -12815,7 +12815,7 @@ export const pagesNl: PageMessages = {
     'Hij eindigt op {day} als het bestuur ook het slechte weer van {days} aanvaardt.',
   'publicTerm.moreTime': 'Vraag meer tijd schriftelijk en met je cijfers, voor {day} voorbij is.',
   'publicTerm.shortCalendar':
-    'In een termijn van hoogstens {count} kalenderdagen telt de verplichte vakantieperiode vermoedelijk niet mee. Spreek die dagen af met het bestuur en vul ze in als extra dagen.',
+    'In een termijn van hoogstens {count} kalenderdagen telt de verplichte vakantieperiode vermoedelijk niet mee als ze binnen de termijn valt. Het einde en de boete hier houden daar nog geen rekening mee: vul die dagen in als extra dagen.',
   'publicTerm.stopsNotAdded':
     'De schorsingen hieronder verschuiven dit einde niet vanzelf. Vul de extra dagen in zodra het bestuur ermee akkoord gaat.',
   'publicTerm.delay': 'Vertraging tot nu: {working} werkdagen, of {calendar} kalenderdagen.',
@@ -12829,7 +12829,8 @@ export const pagesNl: PageMessages = {
   'publicTerm.fineValue': 'Vul de waarde van het project in voor een schatting van de boete.',
   'publicTerm.shortNotice':
     'Tussen de brief en de aanvangsdatum lagen maar {count} dagen. Het besluit vraagt er {asked}, op enkele uitzonderingen na.',
-  'publicTerm.fineBack': 'Vraag een boete schriftelijk terug uiterlijk op {day}.',
+  'publicTerm.fineBack':
+    'Vraag een boete schriftelijk terug uiterlijk op {day}. De vertraging moet aan het bestuur liggen of aan onvoorzienbare omstandigheden die je op tijd meldde, of de boete moet in wanverhouding staan.',
   'publicTerm.fineBackPast': 'De laatste dag om een boete terug te vragen was {day}.',
   'publicTerm.decree.no':
     'Voor deze opdracht gelden deze regels alleen als je documenten dat zeggen.',
@@ -12849,9 +12850,9 @@ export const pagesNl: PageMessages = {
   'publicTerm.extraDays': 'Extra dagen die het bestuur toestond',
   'publicTerm.extraHint': 'In dezelfde soort dagen als de termijn.',
   'publicTerm.criterion': 'Was de termijn een gunningscriterium?',
-  'publicTerm.large': 'Geven je documenten het bestuur 75 dagen om de aanvang te bevelen?',
+  'publicTerm.large': 'Zeggen je documenten dat bijzondere technieken of materialen nodig zijn?',
   'publicTerm.largeHint':
-    'Kan voor werken in klasse 6 of hoger en voor speciale technieken. Anders heeft het 60 dagen.',
+    'Dan mag de aanvangsdatum tot dag 75 na de sluiting liggen, zoals voor elke opdracht vanaf klasse 6. Anders tot dag 60.',
   'publicTerm.balanceOn': 'Dag van de laatste betaling',
   'publicTerm.badValue': 'Vul hele dagen in, hoogstens 3650.',
   'publicTerm.badLength': 'Vul de duur en de soort dagen samen in.',
@@ -12901,9 +12902,9 @@ export const pagesNl: PageMessages = {
   'publicRights.noticeSent':
     'Je kennisgeving is verstuurd: de werken mogen vertragen of stoppen vanaf {slow}, zolang de schuldvordering niet betaald is.',
   'publicRights.extra':
-    'Extra tijd te vragen voor late betaling: {count} dagen tot nu. Vraag het schriftelijk voor de termijn eindigt, ook als de werken doorgingen.',
+    'Extra tijd te vragen voor late betaling: {count} kalenderdagen tot nu. Vraag het schriftelijk voor de termijn eindigt, ook als de werken doorgingen.',
   'publicRights.extraPast':
-    'Late betaling gaf {count} dagen extra tijd, te vragen voor de termijn eindigde.',
+    'Late betaling gaf {count} kalenderdagen extra tijd, te vragen voor de termijn eindigde.',
   'publicRights.stopped.working':
     'Stilgelegd door het bestuur: {days} werkdagen binnen een termijn van {total}.',
   'publicRights.stopped.calendar':
@@ -12918,10 +12919,18 @@ export const pagesNl: PageMessages = {
     'Het bestuur bepaalde geen aanvangsdatum tegen dag {limit}, {day}. Sinds {from} kun je de verbreking van de opdracht vragen.',
   'publicRights.noStartUntil':
     'Het bevel om te beginnen kwam na dag {limit}, {day}. Je kunt de verbreking van de opdracht nog vragen tot {until}.',
-  'publicRights.noStartAssumed':
-    'Flie nam de langere termijn wegens de waarde van de opdracht. Kijk hieronder na of je documenten die hebben.',
+  'publicRights.figures':
+    'Bezorg je cijfers schriftelijk binnen negentig dagen na de kennisgeving van het proces-verbaal van voorlopige oplevering, anders vervalt je recht. Voor meer tijd moet dat voor de termijn eindigt.',
+  'publicRights.lateDamages':
+    'Als je de werken echt vertraagde of stillegde, kun je ook schadevergoeding vragen, met cijfers, binnen dezelfde termijnen als na een schorsing (art. 38/16).',
+  'publicRights.noStart.class':
+    'Door zijn waarde valt deze opdracht in klasse 6 of hoger, dus geldt de langere termijn.',
+  'publicRights.noStart.no-value':
+    'De waarde van het project is niet ingevuld, dus telde Flie 120 dagen. Vanaf klasse 6 zijn het er 150.',
+  'publicRights.noStart.winter':
+    'Dit geldt misschien niet als de opdracht in de winter gegund is en de werken moesten wachten op het gunstige seizoen.',
   'publicRights.lawyer':
-    'De werken vertragen of stoppen, of de opdracht verbreken, is een zware stap. Spreek eerst met een advocaat. Bij late betaling moeten de onbetaalde bedragen groot genoeg zijn om dat te rechtvaardigen.',
+    'De werken vertragen of stoppen, of de opdracht verbreken, is een zware stap. Spreek eerst met een advocaat. Bij late betaling moeten de onbetaalde bedragen groot genoeg zijn om dat te rechtvaardigen. De late betaling moet ook de schuld van het bestuur zijn.',
   'publicRights.law':
     'Koninklijk besluit van 14 januari 2013, art. 38/12 tot 38/16, 66, 70 en 76, § 3. Alleen advies: een AI las het, geen jurist keek het na.',
   'publicRights.noticeOn': 'Dag van je kennisgeving voor schuldvordering {label}',
@@ -12963,7 +12972,7 @@ export const pagesNl: PageMessages = {
   'publicLevy.levy.checkFormula':
     'Kijk na dat de heffing niet in de herzieningsformule van de opdracht zit, ook niet via een index.',
   'publicLevy.levy.proof':
-    'Je moet aantonen dat je de extra heffing echt droeg, en voor deze opdracht.',
+    'Je moet aantonen dat je de extra heffing echt droeg, en voor deze opdracht. Het moet een heffing in België zijn.',
   'publicLevy.levy.lower':
     'De heffing daalde: het bestuur kan een lagere prijs vragen, tenzij je bewijst dat je het oude tarief betaalde.',
   'publicLevy.cost.lower': 'De kost steeg niet, dus is er hier niets te vragen.',
@@ -12974,16 +12983,17 @@ export const pagesNl: PageMessages = {
   'publicLevy.cost.fixed':
     'De grens is {limit}: een vast bedrag voor een opdracht van {value} die vooral op prijs gegund is.',
   'publicLevy.cost.reached': 'Grens bereikt; de andere voorwaarden tellen nog.',
-  'publicLevy.cost.below': 'De extra kost ligt onder de grens.',
+  'publicLevy.cost.below':
+    'De extra kost ligt onder de grens. Tel alle extra kosten van dezelfde gebeurtenis op deze opdracht samen: de grens gaat over het hele nadeel.',
   'publicLevy.cost.checkPrice':
     'Een lagere vaste grens kan gelden als prijs of kost minstens de helft meewoog in de gunning.',
   'publicLevy.cost.conditions':
-    'Je moet aantonen dat je het bij je offerte redelijkerwijze niet kon voorzien, en ook niet kon vermijden. Een prijsherziening die je al krijgt, kan het nadeel verkleinen. Voor minder dan een zeer belangrijk nadeel spreekt het besluit alleen van meer tijd.',
+    'Je moet aantonen dat je het bij je offerte redelijkerwijze niet kon voorzien, en ook niet kon vermijden, en dat je al het nodige deed om de gevolgen te verhelpen. Een prijsherziening die je al krijgt, kan het nadeel verkleinen. Voor minder dan een zeer belangrijk nadeel spreekt het besluit alleen van meer tijd.',
   'publicLevy.law':
-    'Koninklijk besluit van 14 januari 2013, art. 38/8 en 38/9. Je documenten kunnen een eigen clausule hebben. Alleen advies: een AI las het, geen jurist keek het na.',
+    'Koninklijk besluit van 14 januari 2013, art. 38/8, 38/9, 38/14 en 38/16. Je documenten kunnen een eigen clausule hebben. Alleen advies: een AI las het, geen jurist keek het na.',
   'publicLevy.report': 'Meld het aan het bestuur',
   'publicLevy.reportHint':
-    'Een onvoorzienbare kost moet je binnen dertig dagen schriftelijk melden. Voor een heffing noemt het besluit die termijn niet, maar meteen melden is veilig. Noteer het hier voor de dag en een ontwerpbrief.',
+    'Een onvoorzienbare kost moet je binnen dertig dagen schriftelijk melden. Voor een heffing noemt het besluit die termijn niet, maar meteen melden is veilig. Noteer het hier voor de dag en een ontwerpbrief. Bezorg je cijfers schriftelijk binnen negentig dagen na de kennisgeving van het proces-verbaal van voorlopige oplevering, anders vervalt je recht. Voor meer tijd moet dat voor de termijn eindigt.',
   'references.title': 'Werken als referentie',
   'references.hint':
     'Hou afgewerkte werken bij voor een erkenning of een offerte, en vraag het attest terwijl de opdrachtgever je nog kent. Jij kiest de werken en dient de aanvraag in.',
@@ -13030,7 +13040,7 @@ export const pagesNl: PageMessages = {
   'references.contactHint': 'Alleen voor deze brief; Flie bewaart de naam niet.',
   'references.five': 'Werken van de laatste vijf jaar',
   'references.fiveHint':
-    'Voor een offerte die deze lijst vraagt. Laat weg wat niet bij de opdracht past en voeg de attesten van de belangrijkste werken toe.',
+    'Voor een offerte die deze lijst vraagt. Laat weg wat niet bij de opdracht past en voeg de attesten van de belangrijkste werken toe. Een bestuur kan ook oudere werken aanvaarden.',
   'references.fiveOn': 'Werken van de laatste vijf jaar, op {day}',
   'references.fiveNone': 'Geen referentie eindigde in de laatste vijf jaar.',
   'references.fiveShow': 'De lijst tonen in plaats van de brief',
@@ -13039,6 +13049,8 @@ export const pagesNl: PageMessages = {
   'references.classWay': '{needed} werken van minstens {amount}: {count} gevonden.',
   'references.classHint':
     'Eén van deze manieren volstaat voor de referenties; een klasse vraagt meer dan dat. De commissie beslist welke werken en papieren tellen. Flie neemt de laatste dag van het werk, je eigen aandeel, en alleen werken met precies deze categorie.',
+  'references.classD23':
+    'Voor D23 verlaagt het besluit de werken met 30%; de bedragen hierboven houden alleen rekening met de 30% voor een ondercategorie.',
   'references.law':
     'Koninklijk besluit van 26 september 1991, art. 11; koninklijk besluit van 18 april 2017, art. 68. Alleen advies: een AI las het, geen jurist keek het na.',
   'publicAdvance.title': 'Voorschot',

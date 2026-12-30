@@ -12,10 +12,10 @@ CREATE TABLE public_terms (
   saturdays INTEGER NOT NULL CHECK (saturdays IN (0, 1)),
   start_letter_on TEXT CHECK (start_letter_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
   start_on TEXT CHECK (start_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
-  -- 1 for works in class 6 or higher, or of special techniques, when the documents give the
-  -- authority the longer period to order the start (art. 76, § 2); null when nobody knows.
+  -- 1 when the documents say that special techniques or materials are used, which gives works of
+  -- class 5 or lower the longer period too (art. 76, § 2, 3°); null when nobody knows.
   large_works INTEGER CHECK (large_works IN (0, 1)),
-  -- 1 when the term was an award criterion: the documents then set the fines (art. 86, § 1).
+  -- 1 when the term was an award criterion: the documents then set the fines (art. 86, § 2).
   term_criterion INTEGER NOT NULL CHECK (term_criterion IN (0, 1)),
   -- Days the authority added to the term in writing, in the term's own unit.
   extra_days INTEGER NOT NULL CHECK (extra_days BETWEEN 0 AND 3650),
