@@ -14,6 +14,7 @@ import { groupOf, payNowCents, proposedCents, type PayableDocument } from './sup
 
 // BC124: ten ordered, eight delivered, ten invoiced at 12.50 euro, with 21% VAT. All synthetic.
 const PATH = '/api/v1/supplier-invoices/i1';
+const MAILS = '/api/v1/letter-mails?kind=invoice-contest&subjectId=i1';
 const INVOICE = {
   id: 'i1',
   kind: 'invoice' as const,
@@ -163,6 +164,62 @@ describe('contesting a supplier invoice (BC124)', () => {
     sent.flush({ invoice: INVOICE, answer: { ...facts, version: 1 } });
     await settle(fixture);
     expect(root.querySelector('[data-answer]')?.textContent).toContain('€30.25');
+    http.expectOne(MAILS).flush({ enabled: false, from: null, suggested: null, mails: [] });
+    await settle(fixture);
+    expect(root.textContent).toContain('first switches on “Letters by e-mail”');
+  });
+
+  it('e-mails only the letter as it was saved, and shows it as the answer', async () => {
+    await setUp();
+    const fixture = TestBed.createComponent(InvoiceContest);
+    fixture.componentRef.setInput('id', 'i1');
+    fixture.detectChanges();
+    const draft = {
+      answer: 'contested',
+      answeredOn: null,
+      disputedCents: 3_025,
+      letter: 'We dispute this.\n\nName and signature\n…………………………',
+      solvedOn: null,
+      version: 1,
+    };
+    http.expectOne(`${PATH}/answer`).flush({ invoice: INVOICE, answer: draft });
+    http.expectOne(`${PATH}/order`).flush(MATCH);
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const state = { enabled: true, from: 'office@example.invalid', suggested: 'a@example.invalid' };
+    http.expectOne(MAILS).flush({ ...state, mails: [] });
+    await settle(fixture);
+    type(fixture, '#contest-amount', '15,13');
+    expect(root.querySelector('[data-letter-mail]')).toBeNull();
+    expect(root.querySelector('[data-mail-first]')).not.toBeNull();
+    type(fixture, '#contest-amount', '30,25');
+    await settle(fixture);
+    http.expectOne(MAILS).flush({ ...state, mails: [] });
+    await settle(fixture);
+    const press = async (text: string): Promise<void> => {
+      must(
+        [...root.querySelectorAll('button')].find((one) => one.textContent.trim() === text),
+      ).click();
+      await settle(fixture);
+    };
+    await press('Send by e-mail');
+    const text = must(root.querySelector<HTMLTextAreaElement>('#invoice-contest-text')).value;
+    expect(text).toMatch(/^We dispute this\.\n\n/);
+    expect(text).not.toMatch(/signature|…/);
+    must(root.querySelector('[data-letter-mail] form')).dispatchEvent(new Event('submit'));
+    fixture.detectChanges();
+    await press('Yes, send it');
+    const sent = http.expectOne('/api/v1/letter-mails');
+    expect(sent.request.body).toMatchObject({ kind: 'invoice-contest', subjectId: 'i1', text });
+    sent.flush({ mail: { state: 'sent', failure: null }, replayed: false });
+    await settle(fixture);
+    http.expectOne(`${PATH}/answer`).flush({
+      invoice: INVOICE,
+      answer: { ...draft, answeredOn: '2026-12-05', letter: text, version: 2 },
+    });
+    http.expectOne(MAILS).flush({ ...state, mails: [] });
+    await settle(fixture);
+    expect(root.querySelector('[data-answer]')?.textContent).toContain('Contested on');
   });
 
   it('lists what waits, what is a draft, what is in dispute and what was answered', async () => {

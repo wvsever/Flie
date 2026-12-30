@@ -105,6 +105,7 @@ test('damaged goods: ticked with a photo without a signal, then the letter to th
 
   const office = await browser.newContext();
   const page = await office.newPage();
+  const mails = await mailed(page);
   const problems = await admin(page, '/');
   await page.getByRole('link', { name: /Damaged goods arrived/ }).click();
   const damage = page.locator('[data-damage]').filter({ hasText: supplier });
@@ -118,12 +119,45 @@ test('damaged goods: ticked with a photo without a signal, then the letter to th
   await expectNoAxeViolations(page);
   await damage.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  // The letter is still open; now that a carrier is noted it can go by e-mail.
+  await damage.getByRole('button', { name: 'Send by e-mail' }).click();
+  const text = damage.getByLabel('Text', { exact: true });
+  await expect(text).toHaveValue(/One pane broken \(demo\)[^]*photo of the damage/);
+  await text.fill('To: Example Transport (demo)\n\nOne pane broken (demo).');
+  await damage.getByLabel('E-mail address').fill('claims@example.invalid');
+  await expectNoAxeViolations(page);
+  await damage.getByRole('button', { name: 'Send…' }).click();
+  await damage.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(damage.locator('[data-letter]')).toContainText('claims@example.invalid');
+  expect(mails).toMatchObject([
+    {
+      kind: 'carrier-reservation',
+      text: 'To: Example Transport (demo)\n\nOne pane broken (demo).',
+    },
+  ]);
   await page.screenshot({ path: 'test-results/damaged-deliveries.png', fullPage: true });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: /Damaged goods arrived/ })).toHaveCount(0);
   expect(problems).toEqual([]);
 });
+
+/** Letters by e-mail are on, and every letter is taken; what was sent is kept here. */
+async function mailed(page: Page): Promise<Record<string, unknown>[]> {
+  const mails: Record<string, unknown>[] = [];
+  await page.route('**/api/v1/letter-mails**', async (route) => {
+    if (route.request().method() === 'POST') {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      const mail = { ...body, state: 'sent', failure: null, createdAt: new Date().toISOString() };
+      mails.push(mail);
+      return route.fulfill({ status: 201, json: { mail, replayed: false } });
+    }
+    return route.fulfill({
+      json: { enabled: true, from: 'office@example.invalid', suggested: null, mails },
+    });
+  });
+  return mails;
+}
 
 test('a supplier’s invoice for more than arrived is contested, and that part is not asked for payment', async ({
   page,
@@ -156,6 +190,7 @@ test('a supplier’s invoice for more than arrived is contested, and that part i
     });
     expect(matched.ok(), await matched.text()).toBe(true);
   });
+  const mails = await mailed(page);
   const problems = await admin(page, '/withholding-checks/supplier-invoices');
   await page.getByRole('link', { name: 'Contest invoice SYNTH-124' }).click();
   await expect(page.getByLabel(/^Amount in dispute/)).toHaveValue('30.25');
@@ -164,6 +199,15 @@ test('a supplier’s invoice for more than arrived is contested, and that part i
   await expectNoAxeViolations(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.locator('[data-answer]')).toContainText('30.25');
+  const mail = page.locator('[data-letter-mail]');
+  await mail.getByRole('button', { name: 'Send by e-mail' }).click();
+  await expect(mail.getByLabel('Text', { exact: true })).toHaveValue(/Board \(demo\)/);
+  await mail.getByLabel('E-mail address').fill('invoices@example.invalid');
+  await expectNoAxeViolations(page);
+  await mail.getByRole('button', { name: 'Send…' }).click();
+  await mail.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(mail.locator('[data-letter]')).toContainText('invoices@example.invalid');
+  expect(mails).toMatchObject([{ kind: 'invoice-contest', subjectId: invoice }]);
   await page.screenshot({ path: 'test-results/contest-invoice.png', fullPage: true });
   await page.getByRole('link', { name: 'Approve or contest invoices' }).click();
   await expect(page.getByRole('main')).toContainText(supplier);

@@ -24,6 +24,8 @@ const COLUMN = {
   'snag-list': 'worksite_id',
   'company-snags': 'employer_id',
   quotation: 'revision_id',
+  'carrier-reservation': 'delivery_id',
+  'invoice-contest': 'supplier_invoice_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -52,6 +54,16 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM employers e WHERE e.id = ?1 AND e.own_company = 0 AND (
       EXISTS (SELECT 1 FROM snags n WHERE n.responsible_employer_id = e.id)
       OR EXISTS (SELECT 1 FROM letter_mails m WHERE m.employer_id = e.id AND m.kind = 'company-snags'))`,
+  // The office names who brought the goods first; the supplier's own lorry has no carrier to write to.
+  'carrier-reservation': `SELECT m.brought_by IS NOT 'carrier' AS closed, ${NO_INVOICE}
+    FROM delivery_damages m JOIN purchase_deliveries d ON d.id = m.delivery_id
+    WHERE m.delivery_id = ? AND d.state = 'recorded'`,
+  // Only with a contest the office saved, and not once it is solved or the invoice approved.
+  'invoice-contest': `SELECT NOT EXISTS (SELECT 1 FROM supplier_invoice_answers a
+        WHERE a.invoice_id = i.id AND a.answer = 'contested' AND a.solved_on IS NULL)
+      OR EXISTS (SELECT 1 FROM supplier_invoice_orders o
+        WHERE o.invoice_id = i.id AND o.state = 'approved') AS closed, ${NO_INVOICE}
+    FROM supplier_invoices i WHERE i.id = ? AND i.kind = 'invoice'`,
   'after-sales': `SELECT 0 AS closed, ${NO_INVOICE} FROM after_sales_files f WHERE f.id = ?`,
   'payment-reminder': `SELECT 0 AS closed,
       EXISTS (SELECT 1 FROM invoice_collections c
@@ -78,6 +90,26 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
     FROM invoices i WHERE i.id = ?1 AND i.kind = 'invoice' AND i.state = 'issued'`,
 };
 
+/** The last address used for the same party, for letters about something bought or brought. */
+const LAST_USED: Partial<Readonly<Record<LetterKind, string>>> = {
+  // By company number, or else by name.
+  'purchase-order': `SELECT m.recipient FROM purchase_orders o
+      JOIN purchase_orders p ON CASE WHEN o.supplier_number IS NULL
+        THEN p.supplier_number IS NULL AND lower(trim(p.supplier_name)) = lower(trim(o.supplier_name))
+        ELSE p.supplier_number = o.supplier_number END
+      JOIN letter_mails m ON m.order_id = p.id AND m.state = 'sent'
+    WHERE o.id = ? ORDER BY m.created_at DESC LIMIT 1`,
+  'carrier-reservation': `SELECT m.recipient FROM delivery_damages d
+      JOIN delivery_damages e ON lower(trim(e.carrier_name)) = lower(trim(d.carrier_name))
+      JOIN letter_mails m ON m.delivery_id = e.delivery_id AND m.state = 'sent'
+    WHERE d.delivery_id = ? ORDER BY m.created_at DESC LIMIT 1`,
+  // Not the address its orders go to: another desk often answers for invoices.
+  'invoice-contest': `SELECT m.recipient FROM supplier_invoices i
+      JOIN supplier_invoices j ON j.company_number = i.company_number
+      JOIN letter_mails m ON m.supplier_invoice_id = j.id AND m.state = 'sent'
+    WHERE i.id = ? ORDER BY m.created_at DESC LIMIT 1`,
+};
+
 const QUOTATION_PROJECT = `SELECT q.project_id FROM quotations q
     JOIN quotation_revisions r ON r.quotation_id = q.id WHERE r.id = ?1`;
 /** The project of an invoice, a quotation version or a site's notice; only those have one customer. */
@@ -101,6 +133,8 @@ interface Row {
   notice_id: string | null;
   order_id: string | null;
   employer_id: string | null;
+  delivery_id: string | null;
+  supplier_invoice_id: string | null;
   recipient: string;
   copy_to: string | null;
   subject: string;
@@ -185,19 +219,9 @@ export class D1LetterMailStore implements LetterMailStore {
         .first<{ recipient: string }>();
       return last?.recipient ?? null;
     }
-    // The last address an order to the same supplier went to: by company number, or else by name.
-    if (kind === 'purchase-order') {
-      const last = await this.db
-        .prepare(
-          `SELECT m.recipient FROM purchase_orders o
-             JOIN purchase_orders p ON CASE WHEN o.supplier_number IS NULL
-               THEN p.supplier_number IS NULL AND lower(trim(p.supplier_name)) = lower(trim(o.supplier_name))
-               ELSE p.supplier_number = o.supplier_number END
-             JOIN letter_mails m ON m.order_id = p.id AND m.state = 'sent'
-           WHERE o.id = ? ORDER BY m.created_at DESC LIMIT 1`,
-        )
-        .bind(subjectId)
-        .first<{ recipient: string }>();
+    const lastUsed = LAST_USED[kind];
+    if (lastUsed !== undefined) {
+      const last = await this.db.prepare(lastUsed).bind(subjectId).first<{ recipient: string }>();
       return last?.recipient ?? null;
     }
     const project = PROJECT[kind];
@@ -342,6 +366,43 @@ export class D1LetterMailStore implements LetterMailStore {
             `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
              SELECT ?1, ?2, 'maintenance-contract.updated', 'maintenance-contract', ?3, ?4, '{}'
              WHERE changes() = 1`,
+          )
+          .bind(this.newId(), actorId, value.subjectId, value.updatedAt),
+      );
+    if (value.kind === 'carrier-reservation' && value.state === 'sent')
+      // The day the letter went out (BC116, ADR 0225); an earlier day stays, it counts first.
+      statements.push(
+        this.db
+          .prepare(
+            `UPDATE delivery_damages SET sent_on = ?2, version = version + 1, updated_at = ?3
+             WHERE changes() = 1 AND delivery_id = ?1 AND sent_on IS NULL`,
+          )
+          .bind(value.subjectId, value.writtenOn, value.updatedAt),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             SELECT ?1, ?2, 'purchase-delivery.damage-changed', 'purchase-delivery', ?3, ?4, '{}'
+             WHERE changes() = 1`,
+          )
+          .bind(this.newId(), actorId, value.subjectId, value.updatedAt),
+      );
+    if (value.kind === 'invoice-contest' && value.state === 'sent')
+      // A draft becomes the answer, with the words that went out (BC124, ADR 0226). An answer already
+      // sent stays; a text longer than an answer holds stays with the letter only.
+      statements.push(
+        this.db
+          .prepare(
+            `UPDATE supplier_invoice_answers SET answered_on = ?2, contested_at = ?3,
+               letter = CASE WHEN length(?4) <= 6000 THEN ?4 ELSE letter END,
+               version = version + 1, updated_at = ?3
+             WHERE changes() = 1 AND invoice_id = ?1 AND answer = 'contested' AND answered_on IS NULL`,
+          )
+          .bind(value.subjectId, value.writtenOn, value.updatedAt, value.text),
+        this.db
+          .prepare(
+            `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+             SELECT ?1, ?2, 'supplier-invoice.answered', 'supplier-invoice', ?3, ?4,
+               json_object('answer', 'contested') WHERE changes() = 1`,
           )
           .bind(this.newId(), actorId, value.subjectId, value.updatedAt),
       );

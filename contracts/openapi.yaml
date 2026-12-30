@@ -19819,7 +19819,10 @@ paths:
         it is the last address an order to the same supplier went to; a closed or cancelled order is refused. A snag-list is about
         a site and one other company with snags there; the address is the last one a list for that company went to.
         company-snags is about that company alone, for its open snags on every active site. A quotation is the version
-        itself, which goes only while it waits for the customer's answer, like the quotation-question.
+        itself, which goes only while it waits for the customer's answer, like the quotation-question. A
+        carrier-reservation is about the damage report on a delivery (subjectId is the delivery) and proposes the last
+        address used for the same carrier name; an invoice-contest is about a supplier's invoice and proposes the last one
+        for the same company number.
       parameters:
         - name: kind
           in: query
@@ -19828,7 +19831,7 @@ paths:
         - name: subjectId
           in: query
           required: true
-          description: The site, after-sales file, invoice, quotation version, maintenance contract, access notice, purchase order or, for company-snags, company, by kind.
+          description: The site, after-sales file, invoice, quotation version, maintenance contract, access notice, purchase order, delivery, supplier's invoice or, for company-snags, company, by kind.
           schema: { type: string, format: uuid }
         - name: companyId
           in: query
@@ -19861,7 +19864,10 @@ paths:
         not-renewing when the contract does not renew by itself or the last day to object has passed. A late-claim, the letter with interest and costs, is not recorded as a reminder;
         409 no-claim while the kind of customer is unknown and, for a private person, when nothing is open or no reminder
         is more than fourteen days old. 409 no-snags when the site is archived or the company has no open snag
-        there, or for company-snags on no active site. 409 switched-off, mail-not-configured, demo-disabled, site-archived,
+        there, or for company-snags on no active site. 409 no-carrier unless the office noted that a carrier brought the
+        goods; a sent carrier-reservation is the day of the letter when there was none. 409 not-contested without a saved
+        contest, or once it is solved or the invoice approved; a sent invoice-contest turns a draft into the answer, with
+        the text that went out. 409 switched-off, mail-not-configured, demo-disabled, site-archived,
         not-waiting, disputed, nothing-open, too-many-records, too-many-mails above 50 in 24 hours, other-day when
         writtenOn is not the company's day today, mutation-reused. 422 open-places for a text with dotted places.
       requestBody:
@@ -29237,6 +29243,8 @@ components:
           snag-list,
           company-snags,
           quotation,
+          carrier-reservation,
+          invoice-contest,
         ]
     LetterMail:
       type: object

@@ -6531,7 +6531,7 @@ export const pagesEn = {
   'invoiceOrder.approve': 'Approve',
   'contest.title': 'Contest an invoice',
   'contest.hint':
-    'Flie drafts the letter from the order, the deliveries and the invoice. Check it, change it and send it yourself.',
+    'Flie drafts the letter from the order, the deliveries and the invoice. Check it and change it. Nothing goes out by itself.',
   'contest.start': 'Contest',
   'contest.startNamed': 'Contest invoice {number}',
   'contest.open': 'Open the letter',
@@ -6540,6 +6540,7 @@ export const pagesEn = {
   'contest.amountHint':
     'At most the whole invoice. Until this is solved, this part is not in the total to pay.',
   'contest.letter': 'Letter to the supplier',
+  'contest.mailFirst': 'To e-mail this letter from here, save it first.',
   'contest.letterHint': 'Say which lines you dispute and why. Flie keeps the text as you save it.',
   'contest.again': 'Draft it again from the figures',
   'contest.sentOn': 'Sent on',
@@ -6671,8 +6672,10 @@ export const pagesEn = {
   'damages.what': 'What is damaged or missing',
   'damages.photo': 'Show the photo',
   'damages.letter': 'Letter to the carrier',
+  'damages.mailFirst':
+    'To e-mail this letter from here, first note under Change who brought the goods.',
   'damages.letterHint':
-    'A draft: check it, add the photos and send it yourself, with proof that you sent it. Tell the supplier too.',
+    'A draft: check it, add the photos and send it, with proof that you sent it. An e-mail from Flie has no photo with it. Tell the supplier too.',
   'damages.law':
     'Transport by road, also inside Belgium, follows the CMR convention (Act of 15 July 2013, article 51): reservations at delivery for damage you could see; in writing within seven days, without Sundays and public holidays, for damage you could not see; in writing within 21 days for delay. For other transport, and to be careful, Flie counts the shorter days of the Economic Law Code, article X.47: two days for damage you could see and for loss, seven for the rest, weekends included. A claim lapses after one year, or six months for other transport inside Belgium. Who may claim when the supplier ordered the transport is not settled here. An AI review checked this text, no lawyer.',
   'recycled.title': 'Recycled material on site',
@@ -6746,6 +6749,7 @@ export const pagesEn = {
   'damages.doc.inspect':
     'You can come and inspect the goods. Please confirm this letter and tell us how you will settle the damage.',
   'damages.doc.photo': 'Enclosed: photo of the damage.',
+  'damages.doc.photoLater': 'We have a photo of the damage and will send it when you ask for it.',
   'damages.doc.sign': 'Name and signature',
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',
@@ -15016,6 +15020,12 @@ export const pagesEn = {
   'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
   'letterMail.error.not-renewing':
     'This contract no longer renews by itself, or the last day to object has passed.',
+  'letterMail.off':
+    'To e-mail this letter from here, an administrator first switches on “Letters by e-mail” under Company choices.',
+  'letterMail.error.no-carrier':
+    'The office did not note a carrier for this delivery, so no e-mail goes out.',
+  'letterMail.error.not-contested':
+    'This invoice has no saved contest, or it was solved or approved. So no e-mail goes out.',
   'letterMail.none': 'No e-mail was sent.',
   'letterMail.error.order-closed': 'This order is closed or cancelled, so no e-mail goes out.',
   'letterMail.error.no-snags':
@@ -15074,7 +15084,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, a quotation and the question about it, the reminder that a maintenance contract renews, an order to a supplier and a subcontractor’s snags on a site. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, a quotation and the question about it, the reminder that a maintenance contract renews, an order to a supplier, a subcontractor’s snags on a site, the letter to a carrier about damaged goods and the letter that contests a supplier’s invoice. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',

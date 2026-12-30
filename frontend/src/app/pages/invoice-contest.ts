@@ -24,7 +24,11 @@ import {
   type InvoiceAnswerView,
   type InvoiceAnswer,
 } from './invoice-contest-rules';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
+
+/** The last line of a printed letter: a place to sign, whatever its language. */
+const SIGN_HERE = /[^\n]*\n…+\s*$/;
 
 /**
  * The letter that contests a supplier's invoice (BC124, ADR 0226), for administrators: drafted from
@@ -32,7 +36,7 @@ import { OfficePaper } from './office-paper';
  */
 @Component({
   selector: 'flie-invoice-contest',
-  imports: [OfficePaper, RouterLink, TextField],
+  imports: [LetterMail, OfficePaper, RouterLink, TextField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -141,6 +145,19 @@ import { OfficePaper } from './office-paper';
             </div>
           </form>
           <flie-office-paper [label]="i18n.t('contest.letter')" [paragraphs]="[letter()]" />
+          @if (mailText(); as text) {
+            <flie-letter-mail
+              kind="invoice-contest"
+              whenOff="letterMail.off"
+              [subjectId]="id()"
+              [title]="subject()"
+              [paragraphs]="text"
+              [writtenOn]="today()"
+              (sent)="refresh()"
+            />
+          } @else if (open()) {
+            <p class="muted small" data-mail-first>{{ i18n.t('contest.mailFirst') }}</p>
+          }
           <p class="small muted">{{ i18n.t('contest.law') }}</p>
         </section>
       }
@@ -187,6 +204,32 @@ export default class InvoiceContest implements OnInit {
       letter,
       solvedOn: this.sentOn() === '' ? null : this.solvedOn() || null,
     };
+  });
+  /** Nothing is in dispute any more once it was solved or approved; the server refuses then too. */
+  protected readonly open = computed(
+    () =>
+      (this.view()?.answer?.solvedOn ?? null) === null && this.match()?.match?.state !== 'approved',
+  );
+  /** The letter as it was saved, for an e-mail: the company's name instead of a place to sign. */
+  protected readonly mailText = computed((): readonly string[] | null => {
+    const answer = this.view()?.answer ?? null;
+    if (answer?.letter == null || !this.open()) return null;
+    const saved =
+      this.letter().trim() === answer.letter &&
+      this.cents() === answer.disputedCents &&
+      this.sentOn() === (answer.answeredOn ?? '') &&
+      this.solvedOn() === '';
+    return saved ? [answer.letter.replace(SIGN_HERE, this.company.name())] : null;
+  });
+  protected readonly subject = computed(() => {
+    const invoice = this.view()?.invoice;
+    return invoice === undefined
+      ? ''
+      : this.i18n.t('contest.doc.subject', {
+          number: invoice.number,
+          date: this.i18n.formatLocalDate(invoice.issuedOn),
+          amount: this.euro(this.total()),
+        });
   });
   protected readonly about = computed(() => {
     const invoice = this.view()?.invoice;
@@ -271,11 +314,7 @@ export default class InvoiceContest implements OnInit {
     return [
       `${this.company.name()}\n${this.i18n.formatLocalDate(this.today())}`,
       t('contest.doc.to', { name: invoice.supplierName }),
-      t('contest.doc.subject', {
-        number: invoice.number,
-        date: this.i18n.formatLocalDate(invoice.issuedOn),
-        amount: this.euro(this.total()),
-      }),
+      this.subject(),
       [
         t(rest === 0 && disputed !== null ? 'contest.doc.whole' : 'contest.doc.part', {
           amount: disputed === null ? '…………' : this.euro(disputed),
@@ -287,6 +326,14 @@ export default class InvoiceContest implements OnInit {
       `${t('contest.doc.sign')}\n…………………………`,
     ].join('\n\n');
   });
+
+  /** After an e-mail: its day and its words are now the answer. */
+  protected refresh(): void {
+    void this.run(async () => {
+      this.show(await this.api.get<InvoiceAnswerView>(this.path));
+      return null;
+    });
+  }
 
   protected save(event: Event): Promise<void> {
     event.preventDefault();

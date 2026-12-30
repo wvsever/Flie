@@ -26,7 +26,9 @@ export type LetterKind =
   | 'purchase-order'
   | 'snag-list'
   | 'company-snags'
-  | 'quotation';
+  | 'quotation'
+  | 'carrier-reservation'
+  | 'invoice-contest';
 
 interface SentLetter {
   readonly id: string;
@@ -54,6 +56,8 @@ const REFUSALS = [
   'site-archived',
   'order-closed',
   'no-snags',
+  'no-carrier',
+  'not-contested',
   'not-waiting',
   'not-renewing',
   'no-claim',
@@ -252,7 +256,7 @@ export class LetterMail {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   readonly kind = input.required<LetterKind>();
-  /** The site, complaint, invoice, quotation version, contract, notice, order or company the letter is about. */
+  /** The site, complaint, invoice, quotation version, contract, notice, order, company, delivery or supplier’s invoice the letter is about. */
   readonly subjectId = input.required<string>();
   /** The company the snag list of a site goes to; no other letter has one. */
   readonly companyId = input<string | null>(null);

@@ -132,3 +132,16 @@ Accepted by the agent for [BC69](../belgian-construction/bc69.md) under [D-5976a
 - An invoice is still not sent as such a letter, because plain text is doubtful as an invoice.
 
 Evidence: [EV-028248d9-d5fc-4919-855c-26e7f2a54bb9](../evidence/ev-028248d9-d5fc-4919-855c-26e7f2a54bb9.md).
+
+## Amendment: a carrier and a contested invoice (30 December 2026)
+
+Accepted by the agent for [BC116](../belgian-construction/bc116.md) and [BC124](../belgian-construction/bc124.md), which the project owner accepted that day. Migration `0353_carrier_and_contest_letters.sql`. Two more letters: `carrier-reservation`, about the damage report on a delivery, and `invoice-contest`, about a supplier's invoice.
+
+- **To a carrier** only when the office noted that a carrier brought the goods; otherwise the server refuses with `no-carrier`. A sent letter fills in **Letter sent on** when that was empty; an earlier day stays, because it counts first.
+- **To a supplier** only with a contest the office saved, and not once it is solved or the invoice approved (`not-contested`). The page offers the saved letter, never an unsaved change. A sent letter turns the draft into the answer: the day, and the words that went out. A text longer than the 6,000 characters an answer holds is kept with the e-mail only.
+- **Without what only paper has:** the company's name stands where the paper has a place to sign, and the photo is offered on request, because these e-mails have no attachment.
+- **The address proposed** is the last one used for the same carrier name, or for the same company number. Not the address a supplier's orders go to: another desk often answers for invoices.
+- **They go with their report or invoice.** The letter to a carrier can hold what a worker wrote about the damage; erasing that worker's remark does not change a letter that went out. It names no reporter.
+- An e-mail is written proof with a weaker date than a registered letter. The pages ask to keep proof of sending. AI reading; no lawyer checked it.
+
+Evidence: [EV-13e958cb-d3ce-4e06-8bc0-14ac07c52737](../evidence/ev-13e958cb-d3ce-4e06-8bc0-14ac07c52737.md).
