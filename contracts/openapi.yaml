@@ -11856,6 +11856,71 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /recycled-loads:
+    get:
+      operationId: listRecycledLoads
+      summary: Deliveries marked as recycled or reused material (administrators, BC104, ADR 0229).
+      description: >-
+        By site, at most 500, without prices. With delivery, chosen is that recorded delivery, also while it is not
+        marked; then version is 0 and facts is null.
+      parameters:
+        - { name: delivery, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: The marked deliveries.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [loads, chosen]
+                properties:
+                  loads: { type: array, items: { $ref: '#/components/schemas/RecycledLoad' } }
+                  chosen:
+                    oneOf:
+                      - $ref: '#/components/schemas/RecycledLoad'
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /recycled-loads/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveRecycledLoad
+      summary: Mark a recorded delivery as recycled material, or change its mark (administrators, BC104).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/RecycledFacts'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0, description: 0 to mark it. }
+      responses:
+        '200':
+          description: The marked delivery.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  load: { $ref: '#/components/schemas/RecycledLoad' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeRecycledLoad
+      summary: Take the mark off a delivery; the delivery stays (administrators, BC104).
+      responses:
+        '200': { description: No longer marked. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /product-search:
     get:
       operationId: searchProduct
@@ -17434,6 +17499,7 @@ paths:
                     ownAgreements,
                     inboxUnread,
                     damagesToReport,
+                    layersToRemove,
                     invoicesUnanswered,
                     projectsToInvoice,
                     wasteReceipts,
@@ -17508,6 +17574,10 @@ paths:
                     minimum: 0
                     maximum: 1
                     description: 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185).
+                  layersToRemove:
+                    type: integer
+                    minimum: 0
+                    description: Temporary layers of recycled material still there within 30 days of the planned acceptance, or in Brussels of three years (BC104, ADR 0229).
                   damagesToReport:
                     type: integer
                     minimum: 0
@@ -26442,6 +26512,69 @@ components:
                   defenceBy: { type: [string, 'null'], format: date }
                   payBy: { type: [string, 'null'], format: date }
                   appealBy: { type: [string, 'null'], format: date }
+    RecycledFacts:
+      type: object
+      required: [usedFor, temporary]
+      properties:
+        paper:
+          {
+            type: [string, 'null'],
+            enum: [delivery-note, declaration, null],
+            description: Null while there is none.,
+          }
+        paperReference: { type: [string, 'null'], maxLength: 80 }
+        usedFor: { type: string, enum: [access, foundation, fill, raise, other] }
+        temporary: { type: boolean }
+        place: { type: [string, 'null'], maxLength: 160 }
+        laidOn: { type: [string, 'null'], format: date }
+        acceptanceOn:
+          type: [string, 'null']
+          format: date
+          description: When the acceptance or the end of the site is planned; may lie ahead.
+        outcome:
+          {
+            type: [string, 'null'],
+            enum: [removed, reused, null],
+            description: Only of a temporary layer.,
+          }
+        outcomeOn: { type: [string, 'null'], format: date }
+    RecycledLoad:
+      type: object
+      required:
+        [
+          id,
+          version,
+          facts,
+          supplierName,
+          worksiteLabel,
+          region,
+          deliveredOn,
+          noteNumber,
+          hasImage,
+          items,
+        ]
+      properties:
+        id: { type: string, format: uuid, description: The delivery. }
+        version: { type: integer, minimum: 0 }
+        facts:
+          oneOf:
+            - $ref: '#/components/schemas/RecycledFacts'
+            - type: 'null'
+        supplierName: { type: string }
+        worksiteLabel: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        deliveredOn: { type: string, format: date }
+        noteNumber: { type: [string, 'null'] }
+        hasImage: { type: boolean }
+        items:
+          type: array
+          items:
+            type: object
+            required: [item, quantityThousandths, unit]
+            properties:
+              item: { type: string }
+              quantityThousandths: { type: integer, minimum: 1 }
+              unit: { type: string }
     FoundProductRecord:
       type: object
       required:

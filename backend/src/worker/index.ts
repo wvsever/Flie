@@ -173,6 +173,8 @@ import * as expenseReceipts from '../application/expense-receipts';
 import * as deliveryDamages from '../application/delivery-damages';
 import * as purchases from '../application/purchases';
 import { D1PurchaseInvoiceStore } from './adapters/d1-purchase-invoice-store';
+import * as recycledLoads from '../application/recycled-loads';
+import { D1RecycledLoadStore } from './adapters/d1-recycled-load-store';
 import { D1DeliveryDamageStore } from './adapters/d1-delivery-damage-store';
 import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
@@ -5731,6 +5733,11 @@ const EXPENSE_RECEIPT_HANDLERS = {
   ),
 };
 
+const recycledDeps = (c: Context): recycledLoads.RecycledLoadDeps => ({
+  ...c.sites,
+  recycledLoads: new D1RecycledLoadStore(c.env.DB),
+});
+
 const deliveryDamageDeps = (c: Context): deliveryDamages.DeliveryDamageDeps => ({
   ...c.sites,
   damages: new D1DeliveryDamageStore(c.env.DB),
@@ -5788,6 +5795,18 @@ const PURCHASE_HANDLERS = {
     purchases.withdrawDelivery(c.sites, c.actor, id(c), b),
   ),
   /** Damage on a delivery (BC116, ADR 0225), with a photo or without, like the delivery itself. */
+  'recycledLoads.list': siteRead(
+    (c) =>
+      recycledLoads.listRecycledLoads(recycledDeps(c), c.actor, c.url.searchParams.get('delivery')),
+    (value) => value,
+  ),
+  'recycledLoad.save': siteMutation((c, b) =>
+    recycledLoads.saveRecycledLoad(recycledDeps(c), c.actor, id(c), b),
+  ),
+  'recycledLoad.remove': siteRead(
+    (c) => recycledLoads.removeRecycledLoad(recycledDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'purchaseDelivery.damage.report': async (c: Context): Promise<Response> => {
     if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
     const read = await readReceiptForm(c, true);

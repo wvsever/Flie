@@ -68,7 +68,8 @@ interface Asking {
           <a routerLink="/deliveries">{{ i18n.t('deliveries.open') }}</a>
           @if (admin()) {
             · <a routerLink="/delivery-damages">{{ i18n.t('damages.title') }}</a> ·
-            <a routerLink="/product-recalls">{{ i18n.t('recalls.title') }}</a>
+            <a routerLink="/product-recalls">{{ i18n.t('recalls.title') }}</a> ·
+            <a routerLink="/recycled-loads">{{ i18n.t('recycled.title') }}</a>
           }
         </p>
       </header>
@@ -337,6 +338,14 @@ interface Asking {
                         >
                           {{ i18n.t('deliveries.damageReport') }}
                         </button>
+                      }
+                      @if (admin() && delivery.state === 'recorded') {
+                        <a
+                          class="btn btn-secondary"
+                          routerLink="/recycled-loads"
+                          [queryParams]="{ delivery: delivery.id }"
+                          >{{ i18n.t('recycled.open') }}</a
+                        >
                       }
                       @if (order.state === 'ordered' && delivery.state === 'recorded') {
                         <button

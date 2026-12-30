@@ -146,6 +146,7 @@ export const ADMIN_ROUTES: Routes = [
   },
   // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
   // Where a faulty product is, and whom the company told (BC106, ADR 0228).
+  { path: 'recycled-loads', loadComponent: () => import('./recycled-loads') },
   { path: 'product-recalls', loadComponent: () => import('./product-recalls') },
   {
     path: 'payment-holds',

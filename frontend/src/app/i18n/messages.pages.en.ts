@@ -6441,6 +6441,57 @@ export const pagesEn = {
     'A draft: check it, add the photos and send it yourself, with proof that you sent it. Tell the supplier too.',
   'damages.law':
     'Economic Law Code, article X.47: in writing by the second day after receipt for damage you could see and for loss; within seven days, not counting the day of receipt, for delay, and for damage you could not see that was there before delivery. Transport from another country can have other periods. Who may claim when the supplier ordered the transport is not settled here. No lawyer checked this text.',
+  'recycled.title': 'Recycled material on site',
+  'recycled.hint':
+    'The paper of each recycled load you marked, and the temporary layers that still lie there. To add one, open Purchases and choose “Recycled material” beside the delivery.',
+  'recycled.open': 'Recycled material',
+  'recycled.mark': 'Recycled or reused material',
+  'recycled.unmark': 'Not recycled material',
+  'recycled.none': 'No delivery is marked as recycled material.',
+  'recycled.summary': 'Loads without a paper: {papers}. Temporary layers still there: {layers}.',
+  'recycled.paper': 'Paper that came with it',
+  'recycled.paperHint':
+    'In Flanders: a raw-material declaration, or for certified recycled granulates a delivery note that says “met certificaat volgens het eenheidsreglement”.',
+  'recycled.paper.delivery-note': 'Delivery note with certificate',
+  'recycled.paper.declaration': 'Raw-material declaration',
+  'recycled.reference': 'Number on the paper',
+  'recycled.usedFor': 'What it is used for',
+  'recycled.use.access': 'Road or hard standing for the site',
+  'recycled.use.foundation': 'Foundation or sub-base',
+  'recycled.use.fill': 'Filling an excavation',
+  'recycled.use.raise': 'Raising the ground',
+  'recycled.use.other': 'Something else',
+  'recycled.temporary': 'Is this a temporary layer?',
+  'recycled.temporaryHint': 'For example a road that is only there during the works.',
+  'recycled.temporary.no': 'No',
+  'recycled.temporary.yes': 'Yes',
+  'recycled.isTemporary': 'Temporary layer',
+  'recycled.place': 'Where it lies',
+  'recycled.laidOn': 'Laid on',
+  'recycled.acceptanceOn': 'Planned acceptance or end of the site',
+  'recycled.acceptanceHint': 'The Overview reminds you from 30 days before.',
+  'recycled.outcome': 'What became of the temporary layer',
+  'recycled.outcomeHint': 'Leave empty while it still lies there.',
+  'recycled.outcome.removed': 'Taken away',
+  'recycled.outcome.reused': 'Used again on this site',
+  'recycled.outcomeOn': 'Since',
+  'recycled.done.removed': 'Taken away on {date}',
+  'recycled.done.reused': 'Used again on this site on {date}',
+  'recycled.note.noPaper': 'No paper noted for this load. Ask the supplier for it.',
+  'recycled.note.checkUse':
+    'Raising ground or filling an excavation is only allowed when the raw-material declaration says so. Check whether the declaration allows this.',
+  'recycled.note.lying':
+    'Temporary layer still marked as lying there. Fill in the planned acceptance to be reminded.',
+  'recycled.note.lyingBy':
+    'Temporary layer still marked as lying there. Take it away before the acceptance planned on {date}, or note that it is used on this site.',
+  'recycled.note.lyingUntil':
+    'Temporary layer still marked as lying there. Take it away by {date}: the end of the site or three years after it was laid, whichever comes first.',
+  'recycled.note.lyingPassed':
+    'Temporary layer still marked as lying there, and {date} has passed. Note when it was taken away, or change the planned day.',
+  'recycled.note.noText': 'No Walloon legal text about this was found, so Flie names no rule here.',
+  'recycled.note.noRegion': 'Record the region of this site first: the rules differ per region.',
+  'recycled.law':
+    'Based on VLAREMA, art. 5.3.3.5 (Flanders) and Brudalex, art. 4.8.1, § 5 (Brussels, where the temporary use must also be described in the application for the permit). Checked by an AI review, not by a lawyer. Sand and gravel from a quarry are outside these rules.',
   'damages.doc.to': 'To: {name}',
   'damages.doc.subject':
     'Reservation about the goods you delivered on {date} at {site}, sent by {supplier}',
@@ -10377,6 +10428,10 @@ export const pagesEn = {
   'officeReminder.damages.one': 'Damaged goods arrived: see by when to write to the carrier',
   'officeReminder.damages':
     'Damaged goods arrived in {count} deliveries: see by when to write to the carriers',
+  'officeReminder.layers.one':
+    'A temporary layer of recycled material must go before the acceptance',
+  'officeReminder.layers':
+    '{count} temporary layers of recycled material must go before the acceptance',
   'officeReminder.ask': '{count} quotations without an answer to ask about today',
   'officeReminder.ask.one': '1 quotation without an answer to ask about today',
   'officeReminder.claim': 'Bankruptcy: enter your claim by {day}',

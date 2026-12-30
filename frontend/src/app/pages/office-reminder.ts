@@ -59,6 +59,7 @@ interface OfficeReminders {
   readonly projectsToInvoice?: number;
   /** Absent in an answer from before it (BC116). */
   readonly damagesToReport?: number;
+  readonly layersToRemove?: number;
   /** Absent in an answer from before them (BC14, BC35). */
   readonly receiptsToRepay?: number;
   readonly starters?: number;
@@ -257,6 +258,7 @@ export class OfficeReminder implements OnInit {
             },
           ]),
       ...counted('officeReminder.damages', found.damagesToReport ?? 0, '/delivery-damages'),
+      ...counted('officeReminder.layers', found.layersToRemove ?? 0, '/recycled-loads'),
       ...counted('officeReminder.repay', found.receiptsToRepay ?? 0, '/expense-receipts'),
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),

@@ -137,6 +137,9 @@ export type RouteId =
   | 'bankruptcyFiles.add'
   | 'bankruptcyFile.update'
   | 'bankruptcyFile.remove'
+  | 'recycledLoads.list'
+  | 'recycledLoad.save'
+  | 'recycledLoad.remove'
   | 'productSearch'
   | 'recallNotices.list'
   | 'recallNotices.add'
@@ -1112,6 +1115,12 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/letter-mails/:id/retry', methods: { POST: 'letterMails.retry' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
   // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).
+  // Recycled material on site: its paper, and a temporary layer to take away (BC104, ADR 0229).
+  { path: '/recycled-loads', methods: { GET: 'recycledLoads.list' } },
+  {
+    path: '/recycled-loads/:id',
+    methods: { PUT: 'recycledLoad.save', DELETE: 'recycledLoad.remove' },
+  },
   // Where a faulty product is, and whom the company told (BC106, ADR 0228).
   { path: '/product-search', methods: { GET: 'productSearch' } },
   { path: '/recall-notices', methods: { GET: 'recallNotices.list', POST: 'recallNotices.add' } },

@@ -6564,6 +6564,61 @@ export const pagesNl: PageMessages = {
     'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het zelf, met een bewijs van verzending. Meld het ook aan de leverancier.',
   'damages.law':
     'Wetboek van economisch recht, artikel X.47: schriftelijk uiterlijk de tweede dag na ontvangst bij zichtbare schade en verlies; binnen zeven dagen, de dag van ontvangst niet meegerekend, bij vertraging en bij niet zichtbare schade die er al vóór de levering was. Voor vervoer uit een ander land kunnen andere termijnen gelden. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Geen jurist keek deze tekst na.',
+  'recycled.title': 'Gerecycleerd materiaal op de werf',
+  'recycled.hint':
+    'Het bewijsstuk van elke gerecycleerde vracht die u aanduidde, en de tijdelijke lagen die er nog liggen. Wilt u er een toevoegen, open dan Aankopen en kies "Gerecycleerd materiaal" naast de levering.',
+  'recycled.open': 'Gerecycleerd materiaal',
+  'recycled.mark': 'Gerecycleerd of hergebruikt materiaal',
+  'recycled.unmark': 'Geen gerecycleerd materiaal',
+  'recycled.none': 'Geen enkele levering is aangeduid als gerecycleerd materiaal.',
+  'recycled.summary':
+    'Vrachten zonder bewijsstuk: {papers}. Tijdelijke lagen die er nog liggen: {layers}.',
+  'recycled.paper': 'Bewijsstuk bij de vracht',
+  'recycled.paperHint':
+    'In Vlaanderen: een grondstofverklaring, of voor gecertificeerde gerecycleerde granulaten een afleveringsbon met de vermelding "met certificaat volgens het eenheidsreglement".',
+  'recycled.paper.delivery-note': 'Afleveringsbon met certificaat',
+  'recycled.paper.declaration': 'Grondstofverklaring',
+  'recycled.reference': 'Nummer op het bewijsstuk',
+  'recycled.usedFor': 'Waarvoor het dient',
+  'recycled.use.access': 'Werfweg of werkplatform',
+  'recycled.use.foundation': 'Fundering of onderfundering',
+  'recycled.use.fill': 'Een bouwput aanvullen',
+  'recycled.use.raise': 'Het terrein ophogen',
+  'recycled.use.other': 'Iets anders',
+  'recycled.temporary': 'Is dit een tijdelijke laag?',
+  'recycled.temporaryHint': 'Bijvoorbeeld een weg die er alleen tijdens de werken ligt.',
+  'recycled.temporary.no': 'Nee',
+  'recycled.temporary.yes': 'Ja',
+  'recycled.isTemporary': 'Tijdelijke laag',
+  'recycled.place': 'Waar het ligt',
+  'recycled.laidOn': 'Gelegd op',
+  'recycled.acceptanceOn': 'Geplande oplevering of einde van de werf',
+  'recycled.acceptanceHint': 'Het overzicht herinnert u eraan vanaf 30 dagen ervoor.',
+  'recycled.outcome': 'Wat er met de tijdelijke laag gebeurde',
+  'recycled.outcomeHint': 'Laat leeg zolang ze er nog ligt.',
+  'recycled.outcome.removed': 'Weggehaald',
+  'recycled.outcome.reused': 'Opnieuw gebruikt op deze werf',
+  'recycled.outcomeOn': 'Sinds',
+  'recycled.done.removed': 'Weggehaald op {date}',
+  'recycled.done.reused': 'Opnieuw gebruikt op deze werf op {date}',
+  'recycled.note.noPaper':
+    'Voor deze vracht is geen bewijsstuk genoteerd. Vraag het aan de leverancier.',
+  'recycled.note.checkUse':
+    'Een terrein ophogen of een bouwput aanvullen mag alleen als dat in de grondstofverklaring staat. Kijk na of de verklaring dit toelaat.',
+  'recycled.note.lying':
+    'Tijdelijke laag die er volgens Flie nog ligt. Vul de geplande oplevering in om een herinnering te krijgen.',
+  'recycled.note.lyingBy':
+    'Tijdelijke laag die er volgens Flie nog ligt. Haal ze weg voor de oplevering die gepland is op {date}, of noteer dat ze op deze werf gebruikt wordt.',
+  'recycled.note.lyingUntil':
+    'Tijdelijke laag die er volgens Flie nog ligt. Haal ze weg tegen {date}: het einde van de werf of drie jaar na het leggen, wat het eerst komt.',
+  'recycled.note.lyingPassed':
+    'Tijdelijke laag die er volgens Flie nog ligt, en {date} is voorbij. Noteer wanneer ze weggehaald is, of pas de geplande dag aan.',
+  'recycled.note.noText':
+    'Hierover is geen Waalse wettekst gevonden, dus noemt Flie hier geen regel.',
+  'recycled.note.noRegion':
+    'Noteer eerst het gewest van deze werf: de regels verschillen per gewest.',
+  'recycled.law':
+    'Gebaseerd op VLAREMA, art. 5.3.3.5 (Vlaanderen) en Brudalex, art. 4.8.1, § 5 (Brussel, waar het tijdelijke gebruik ook beschreven moet zijn in de vergunningsaanvraag). Nagekeken door een AI-review, niet door een jurist. Zand en grind uit een groeve vallen buiten deze regels.',
   'damages.doc.to': 'Aan: {name}',
   'damages.doc.subject':
     'Voorbehoud bij de goederen die u op {date} leverde op {site}, verzonden door {supplier}',
@@ -10565,6 +10620,10 @@ export const pagesNl: PageMessages = {
     'Er kwamen beschadigde goederen aan: kijk tegen wanneer u de vervoerder moet schrijven',
   'officeReminder.damages':
     'Beschadigde goederen bij {count} leveringen: kijk tegen wanneer u de vervoerders moet schrijven',
+  'officeReminder.layers.one':
+    'Een tijdelijke laag gerecycleerd materiaal moet weg voor de oplevering',
+  'officeReminder.layers':
+    '{count} tijdelijke lagen gerecycleerd materiaal moeten weg voor de oplevering',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',

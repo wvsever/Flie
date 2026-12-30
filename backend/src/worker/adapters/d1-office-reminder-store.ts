@@ -12,6 +12,7 @@ import {
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
+import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
 import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
@@ -46,6 +47,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${OWN_AGREEMENTS_DUE} AS ownAgreements,
            ${INBOX_UNREAD} AS inboxUnread,
            ${DAMAGES_TO_REPORT} AS damagesToReport,
+           ${LAYERS_TO_REMOVE} AS layersToRemove,
            ${INVOICES_UNANSWERED} AS invoicesUnanswered`,
         )
         .bind(days.today, days.invoicesSince, days.answerBefore),
@@ -71,6 +73,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       preventionDue: row?.['preventionDue'] ?? 0,
       inboxUnread: row?.['inboxUnread'] ?? 0,
       damagesToReport: row?.['damagesToReport'] ?? 0,
+      layersToRemove: row?.['layersToRemove'] ?? 0,
       invoicesUnanswered: row?.['invoicesUnanswered'] ?? 0,
       projectsToInvoice: uninvoicedCount(dated, days.today, days.timeZone),
       paperwork: readPaperwork(open, holds),

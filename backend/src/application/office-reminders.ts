@@ -89,6 +89,8 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly inboxUnread: number;
   /** Damage on deliveries of the last week without a letter to the carrier (BC116, ADR 0225). */
   readonly damagesToReport: number;
+  /** Temporary layers of recycled material to take away before the acceptance (BC104, ADR 0229). */
+  readonly layersToRemove: number;
   /** Supplier invoices neither approved nor contested for the days the company chose (BC124, ADR 0226). */
   readonly invoicesUnanswered: number;
   /** Projects with finished work of the last months that no issued invoice bills (BC96, ADR 0227). */

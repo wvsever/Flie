@@ -166,12 +166,8 @@ export default class DeliveryDamages extends RegisterPage<DeliveryDamage> {
     { name: 'note', label: 'damages.what', type: 'lines', max: 300 },
   ]);
 
-  protected override edit(damage: DeliveryDamage): void {
-    super.edit(damage);
-    this.value.update((value) => ({
-      ...value,
-      inspection: damage.inspectionOffered ? 'yes' : 'no',
-    }));
+  protected override values(damage: DeliveryDamage): FieldValues {
+    return { ...super.values(damage), inspection: damage.inspectionOffered ? 'yes' : 'no' };
   }
   protected override save({ inspection, ...fields }: FieldValues): Promise<void> {
     const damage = this.editing();

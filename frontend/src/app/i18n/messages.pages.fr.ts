@@ -6622,6 +6622,60 @@ export const pagesFr: PageMessages = {
     'Un projet : vérifiez-le, joignez les photos et envoyez-le vous-même, avec une preuve d’envoi. Prévenez aussi le fournisseur.',
   'damages.law':
     'Code de droit économique, article X.47 : par écrit au plus tard le deuxième jour après la réception pour un dégât visible et une perte ; dans les sept jours, sans compter le jour de la réception, pour un retard et pour un dégât invisible qui existait avant la livraison. Un transport depuis un autre pays peut avoir d’autres délais. Qui a le recours quand le fournisseur a commandé le transport n’est pas tranché ici. Aucun juriste n’a vérifié ce texte.',
+  'recycled.title': 'Matériaux recyclés sur chantier',
+  'recycled.hint':
+    'Le document de chaque livraison recyclée que vous avez marquée, et les couches temporaires encore en place. Pour en ajouter une, ouvrez Achats et choisissez « Matériaux recyclés » à côté de la livraison.',
+  'recycled.open': 'Matériaux recyclés',
+  'recycled.mark': 'Matériau recyclé ou réutilisé',
+  'recycled.unmark': 'Pas un matériau recyclé',
+  'recycled.none': 'Aucune livraison n’est marquée comme matériau recyclé.',
+  'recycled.summary':
+    'Livraisons sans document : {papers}. Couches temporaires encore en place : {layers}.',
+  'recycled.paper': 'Document reçu avec la livraison',
+  'recycled.paperHint':
+    'En Flandre : une déclaration de matière première (grondstofverklaring) ou, pour des granulats recyclés certifiés, un bon de livraison avec la mention « met certificaat volgens het eenheidsreglement ».',
+  'recycled.paper.delivery-note': 'Bon de livraison avec certificat',
+  'recycled.paper.declaration': 'Déclaration de matière première',
+  'recycled.reference': 'Numéro du document',
+  'recycled.usedFor': 'Utilisation',
+  'recycled.use.access': 'Voie d’accès ou plateforme de chantier',
+  'recycled.use.foundation': 'Fondation ou sous-fondation',
+  'recycled.use.fill': 'Remblayer une fouille',
+  'recycled.use.raise': 'Rehausser le terrain',
+  'recycled.use.other': 'Autre chose',
+  'recycled.temporary': 'Est-ce une couche temporaire ?',
+  'recycled.temporaryHint': 'Par exemple une voie qui ne sert que pendant les travaux.',
+  'recycled.temporary.no': 'Non',
+  'recycled.temporary.yes': 'Oui',
+  'recycled.isTemporary': 'Couche temporaire',
+  'recycled.place': 'Emplacement',
+  'recycled.laidOn': 'Posé le',
+  'recycled.acceptanceOn': 'Réception prévue ou fin du chantier',
+  'recycled.acceptanceHint': 'L’aperçu vous le rappelle à partir de 30 jours avant.',
+  'recycled.outcome': 'Ce que la couche temporaire est devenue',
+  'recycled.outcomeHint': 'Laissez vide tant qu’elle est en place.',
+  'recycled.outcome.removed': 'Enlevée',
+  'recycled.outcome.reused': 'Réutilisée sur ce chantier',
+  'recycled.outcomeOn': 'Depuis le',
+  'recycled.done.removed': 'Enlevée le {date}',
+  'recycled.done.reused': 'Réutilisée sur ce chantier le {date}',
+  'recycled.note.noPaper': 'Aucun document noté pour cette livraison. Demandez-le au fournisseur.',
+  'recycled.note.checkUse':
+    'Rehausser un terrain ou remblayer une fouille n’est permis que si la déclaration de matière première le prévoit. Vérifiez si la déclaration le permet.',
+  'recycled.note.lying':
+    'Couche temporaire encore notée comme en place. Indiquez la réception prévue pour recevoir un rappel.',
+  'recycled.note.lyingBy':
+    'Couche temporaire encore notée comme en place. Enlevez-la avant la réception prévue le {date}, ou notez qu’elle est utilisée sur ce chantier.',
+  'recycled.note.lyingUntil':
+    'Couche temporaire encore notée comme en place. Enlevez-la au plus tard le {date} : la fin du chantier ou trois ans après la pose, selon ce qui arrive en premier.',
+  'recycled.note.lyingPassed':
+    'Couche temporaire encore notée comme en place, et le {date} est passé. Notez quand elle a été enlevée, ou modifiez le jour prévu.',
+  'recycled.note.noText':
+    'Aucun texte légal wallon n’a été trouvé à ce sujet ; Flie n’indique donc aucune règle ici.',
+  'recycled.note.noRegion':
+    'Indiquez d’abord la région de ce chantier : les règles diffèrent selon la région.',
+  'recycled.law':
+    'Basé sur le VLAREMA, art. 5.3.3.5 (Flandre) et le Brudalex, art. 4.8.1, § 5 (Bruxelles, où l’usage temporaire doit aussi être décrit dans la demande de permis). Vérifié par une revue IA, pas par un juriste. Le sable et le gravier de carrière ne relèvent pas de ces règles.',
   'damages.doc.to': 'À : {name}',
   'damages.doc.subject':
     'Réserve concernant les marchandises que vous avez livrées le {date} à {site}, expédiées par {supplier}',
@@ -10672,6 +10726,10 @@ export const pagesFr: PageMessages = {
     'Des marchandises endommagées sont arrivées : voyez jusqu’à quand écrire au transporteur',
   'officeReminder.damages':
     'Marchandises endommagées dans {count} livraisons : voyez jusqu’à quand écrire aux transporteurs',
+  'officeReminder.layers.one':
+    'Une couche temporaire de matériaux recyclés doit être enlevée avant la réception',
+  'officeReminder.layers':
+    '{count} couches temporaires de matériaux recyclés doivent être enlevées avant la réception',
   'officeReminder.ask': '{count} devis sans réponse à relancer aujourd’hui',
   'officeReminder.ask.one': '1 devis sans réponse à relancer aujourd’hui',
   'officeReminder.claim': 'Faillite : déclarez votre créance au plus tard le {day}',

@@ -32,6 +32,7 @@ import {
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
 import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
+import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
 import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
@@ -93,7 +94,8 @@ const PAPERS_DUE = `SELECT
   ${RECEIPTS_TO_REPAY} AS repayments,
   ${INBOX_UNREAD} AS inbox,
   ${SERVICES_DUE} AS services,
-  ${INVOICES_UNANSWERED} AS unanswered`;
+  ${INVOICES_UNANSWERED} AS unanswered,
+  ${LAYERS_TO_REMOVE} AS layers`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what
