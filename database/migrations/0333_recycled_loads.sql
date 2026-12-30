@@ -22,4 +22,4 @@ CREATE TABLE recycled_loads (
   CHECK ((outcome IS NULL) = (outcome_on IS NULL)),
   CHECK (outcome IS NULL OR temporary = 1)
 ) STRICT;
-CREATE INDEX recycled_loads_open ON recycled_loads (temporary) WHERE outcome IS NULL;
+CREATE INDEX recycled_loads_open ON recycled_loads (temporary) WHERE temporary = 1;

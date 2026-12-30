@@ -856,3 +856,13 @@ Reviewers named these texts as needed for a record but not in the archive ([revi
 - [ ] OVAM standard procedures for the soil remediation project and for aftercare. `lk-a0ae05a4`, `lk-a2ee6cd9`.
 - [ ] Code of Companies and Associations, rules on a partial demerger. `lk-25f2682e`.
 - [ ] NBN D 51-004, NBN EN 1775 and NBN D 51-001 (gas installations). Paid standards; not law. `lk-8321a951`.
+
+## Texts missing for BC104, BC106 and BC116, 30 December 2026
+
+Named in the [AI review of these tickets](legal-review-2026-12-24/24-purchases-invoices.md).
+
+- [ ] Act of 15 July 2013 on the transport of goods by road, NUMAC 2013014763, Dutch, for art. 51 (the CMR convention for transport inside Belgium). Justel showed a robot check.
+- [ ] CMR convention of 19 May 1956, with its protocol of 1978, for arts. 30 and 32.
+- [ ] Walloon Government decree of 14 June 2001 on the use of certain waste (favorisant la valorisation de certains déchets), current version, from Wallex, which refused the connection.
+- [ ] Belgian act on liability for defective products adopted by the Chamber on 15 December 2026 (DOC 56 1784/007), once published in the Gazette.
+- [ ] VLAREBO, art. 171, current version.

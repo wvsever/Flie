@@ -6310,7 +6310,7 @@ export const pagesFr: PageMessages = {
   'recalls.letter.supplier': 'Il nous a été fourni par {name}.',
   'recalls.letter.contact': 'Contactez-nous pour que nous puissions le vérifier avec vous.',
   'recalls.law':
-    'Celui qui ne peut pas dire qui est le producteur peut être traité comme producteur, sauf s’il nomme son propre fournisseur dans un délai raisonnable (Code civil, article 6.44). Les consommateurs identifiables doivent être avertis directement d’un rappel pour raison de sécurité (Règlement (UE) 2023/988, article 35). Il n’est pas établi ici que ces obligations vous incombent comme installateur : demandez à votre fournisseur ou à un avocat.',
+    'Celui qui a fourni un produit défectueux et ne peut pas nommer le producteur (ou l’importateur, pour un produit venu de hors de l’UE) peut être responsable à sa place, sauf s’il nomme à temps son propre fournisseur : dans un délai raisonnable pour les produits mis sur le marché avant le 9 décembre 2026 (Code civil, article 6.44), dans le mois de la demande pour les suivants (directive (UE) 2024/2853, article 8 ; la Chambre a adopté la loi belge le 15 décembre 2026). Les consommateurs identifiables doivent être avertis directement d’un rappel pour raison de sécurité (règlement (UE) 2023/988, article 35). Un rappel écrit aux consommateurs a une forme fixe (article 36) : le titre « Rappel de produit pour des raisons de sécurité », le produit avec photo et numéros, le danger, l’arrêt immédiat de l’utilisation, les solutions et un point de contact gratuit. Cette lettre n’est pas cet avis : demandez-le à votre fournisseur et joignez-le. Un distributeur avertit aussi immédiatement le fabricant ou l’importateur et l’autorité (article 12). Il n’est pas établi ici que ces obligations vous incombent comme installateur : demandez à votre fournisseur ou à un avocat.',
   'purchases.intro':
     'Demandez du matériel, commandez-le et voyez ce qui est arrivé. Flie n’envoie rien au fournisseur.',
   'purchases.askTitle': 'Demander du matériel',
@@ -6496,7 +6496,7 @@ export const pagesFr: PageMessages = {
   'contest.savedDraft':
     'Enregistrée comme projet. Remplissez « Envoyée le » dès que vous l’avez envoyée.',
   'contest.law':
-    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). La loi ne donne pas de nombre de jours. Les conditions du fournisseur peuvent prévoir un délai : lisez-les.',
+    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). Cet article ne donne pas de nombre de jours. Une autre règle en donne un : si une facture avec autoliquidation est erronée parce que vous ne déposez pas de déclarations TVA périodiques, contestez-le par écrit dans le mois de sa réception (arrêté royal n° 1, article 20). Les conditions du fournisseur peuvent prévoir un délai : lisez-les.',
   'contest.state.draft': 'Cette lettre est un projet : aucun envoi n’est noté.',
   'contest.state.sent': 'Contestée le {day}, pour {amount}.',
   'contest.state.solved': 'Réglé le {day}. La lettre reste ici.',
@@ -6572,6 +6572,8 @@ export const pagesFr: PageMessages = {
   'deliveries.wasWithdrawn': 'retirée : {reason}',
   'deliveries.damageTick': 'Quelque chose est endommagé ou manque',
   'deliveries.damageWhat': 'Qu’est-ce qui est endommagé ou manque ? (facultatif)',
+  'deliveries.damageOnPaper':
+    'Notez aussi le dégât visible sur le document du chauffeur, avant de signer.',
   'deliveries.damagePhoto': 'Photo du dégât, sans personnes',
   'deliveries.damageTake': 'Photographier le dégât',
   'deliveries.damageFound': 'Découvert le',
@@ -6584,21 +6586,23 @@ export const pagesFr: PageMessages = {
   'damages.title': 'Livraisons endommagées',
   'damages.open': 'Lettre au transporteur',
   'damages.hint':
-    'Marchandises arrivées endommagées ou incomplètes. Si un transporteur les a apportées, l’entreprise perd son recours si elle n’écrit pas à temps.',
+    'Marchandises arrivées endommagées ou incomplètes. Si un transporteur les a apportées, notez le dégât visible sur le document de transport à la livraison et écrivez tout de suite au transporteur : sinon, l’entreprise risque de ne pas pouvoir prouver son recours, ou de le perdre.',
   'damages.none': 'Aucun dégât n’a été signalé sur une livraison.',
   'damages.found': 'découvert le {date}',
   'damages.whoFirst':
     'C’était le camion du fournisseur lui-même ? Alors ce jour ne s’applique pas. Choisissez qui a apporté les marchandises.',
-  'damages.state.write': 'Écrivez au transporteur au plus tard le {by}.',
+  'damages.state.write':
+    'Écrivez tout de suite au transporteur et, par prudence, au plus tard le {by}.',
   'damages.state.passed':
-    'Les jours pour écrire au transporteur sont passés (dernier jour : {by}). Demandez au fournisseur.',
+    'Le dernier jour, calculé avec prudence ({by}), est passé. Le recours peut encore exister : écrivez maintenant au transporteur, prévenez le fournisseur et demandez conseil.',
   'damages.state.own-lorry':
     'Le camion du fournisseur lui-même : les jours prévus pour un transporteur ne s’appliquent pas. Prévenez le fournisseur maintenant ; ses conditions peuvent fixer un délai.',
   'damages.state.inspected':
-    'Le transporteur a proposé d’examiner les marchandises à la livraison : écrire plus tard pour un dégât caché ne sert plus. Demandez au fournisseur.',
-  'damages.state.sent': 'Lettre envoyée le {sent} ; le dernier jour était le {by}.',
+    'Le transporteur a proposé d’examiner les marchandises à la livraison. Cela peut affaiblir un recours pour un dégât caché : écrivez donc tout de suite et demandez conseil.',
+  'damages.state.sent':
+    'Lettre envoyée le {sent} ; le dernier jour, calculé avec prudence, était le {by}.',
   'damages.state.sent-late':
-    'Lettre envoyée le {sent}, après le dernier jour ({by}). Demandez aussi au fournisseur.',
+    'Lettre envoyée le {sent}, après le dernier jour calculé avec prudence ({by}). Elle peut encore compter. Prévenez aussi le fournisseur.',
   'damages.broughtBy': 'Qui a apporté les marchandises ?',
   'damages.broughtByHint': 'Regardez le nom sur le document de transport ou le camion.',
   'damages.by.carrier': 'Un transporteur',
@@ -6621,7 +6625,7 @@ export const pagesFr: PageMessages = {
   'damages.letterHint':
     'Un projet : vérifiez-le, joignez les photos et envoyez-le vous-même, avec une preuve d’envoi. Prévenez aussi le fournisseur.',
   'damages.law':
-    'Code de droit économique, article X.47 : par écrit au plus tard le deuxième jour après la réception pour un dégât visible et une perte ; dans les sept jours, sans compter le jour de la réception, pour un retard et pour un dégât invisible qui existait avant la livraison. Un transport depuis un autre pays peut avoir d’autres délais. Qui a le recours quand le fournisseur a commandé le transport n’est pas tranché ici. Aucun juriste n’a vérifié ce texte.',
+    'Le transport par route, même à l’intérieur de la Belgique, suit la convention CMR (loi du 15 juillet 2013, article 51) : réserves à la livraison pour un dégât visible ; par écrit dans les sept jours, dimanches et jours fériés non compris, pour un dégât invisible ; par écrit dans les 21 jours pour un retard. Pour les autres transports, et par prudence, Flie compte les jours plus courts du Code de droit économique, article X.47 : deux jours pour un dégât visible et une perte, sept pour le reste, week-ends compris. Le recours se prescrit par un an, ou par six mois pour un autre transport à l’intérieur de la Belgique. Qui a le recours quand le fournisseur a commandé le transport n’est pas tranché ici. Une revue IA a vérifié ce texte, pas un juriste.',
   'recycled.title': 'Matériaux recyclés sur chantier',
   'recycled.hint':
     'Le document de chaque livraison recyclée que vous avez marquée, et les couches temporaires encore en place. Pour en ajouter une, ouvrez Achats et choisissez « Matériaux recyclés » à côté de la livraison.',
@@ -6633,7 +6637,7 @@ export const pagesFr: PageMessages = {
     'Livraisons sans document : {papers}. Couches temporaires encore en place : {layers}.',
   'recycled.paper': 'Document reçu avec la livraison',
   'recycled.paperHint':
-    'En Flandre : une déclaration de matière première (grondstofverklaring) ou, pour des granulats recyclés certifiés, un bon de livraison avec la mention « met certificaat volgens het eenheidsreglement ».',
+    'En Flandre : une déclaration de matière première (grondstofverklaring) ou, pour des granulats recyclés certifiés, un bon de livraison avec la mention « met certificaat volgens het eenheidsreglement » ou « In toelatingsperiode certificatie ». Avec une déclaration, chaque utilisateur signe aussi un accord écrit reprenant les conditions (VLAREMA, article 2.4.2.6).',
   'recycled.paper.delivery-note': 'Bon de livraison avec certificat',
   'recycled.paper.declaration': 'Déclaration de matière première',
   'recycled.reference': 'Numéro du document',
@@ -6653,13 +6657,16 @@ export const pagesFr: PageMessages = {
   'recycled.acceptanceOn': 'Réception prévue ou fin du chantier',
   'recycled.acceptanceHint': 'L’aperçu vous le rappelle à partir de 30 jours avant.',
   'recycled.outcome': 'Ce que la couche temporaire est devenue',
-  'recycled.outcomeHint': 'Laissez vide tant qu’elle est en place.',
+  'recycled.outcomeHint':
+    'Laissez vide tant qu’elle est en place. À Bruxelles, une couche temporaire doit être entièrement enlevée ; la réutiliser sur le chantier n’est pas une exception.',
   'recycled.outcome.removed': 'Enlevée',
   'recycled.outcome.reused': 'Réutilisée sur ce chantier',
   'recycled.outcomeOn': 'Depuis le',
   'recycled.done.removed': 'Enlevée le {date}',
   'recycled.done.reused': 'Réutilisée sur ce chantier le {date}',
   'recycled.note.noPaper': 'Aucun document noté pour cette livraison. Demandez-le au fournisseur.',
+  'recycled.note.noPaperBrussels':
+    'Aucun document noté pour cette livraison. Flie ne connaît pas de document bruxellois obligatoire avant le 13 août 2027 ; gardez le bon de livraison.',
   'recycled.note.checkUse':
     'Rehausser un terrain ou remblayer une fouille n’est permis que si la déclaration de matière première le prévoit. Vérifiez si la déclaration le permet.',
   'recycled.note.lying':
@@ -6671,11 +6678,11 @@ export const pagesFr: PageMessages = {
   'recycled.note.lyingPassed':
     'Couche temporaire encore notée comme en place, et le {date} est passé. Notez quand elle a été enlevée, ou modifiez le jour prévu.',
   'recycled.note.noText':
-    'Aucun texte légal wallon n’a été trouvé à ce sujet ; Flie n’indique donc aucune règle ici.',
+    'Flie n’a pas encore lu les règles wallonnes à ce sujet, comme l’arrêté du 14 juin 2001 favorisant la valorisation de certains déchets, et n’indique donc aucune règle ici. Demandez à votre fournisseur ou à la Région.',
   'recycled.note.noRegion':
     'Indiquez d’abord la région de ce chantier : les règles diffèrent selon la région.',
   'recycled.law':
-    'Basé sur le VLAREMA, art. 5.3.3.5 (Flandre) et le Brudalex, art. 4.8.1, § 5 (Bruxelles, où l’usage temporaire doit aussi être décrit dans la demande de permis). Vérifié par une revue IA, pas par un juriste. Le sable et le gravier de carrière ne relèvent pas de ces règles.',
+    'Basé sur le VLAREMA, art. 5.3.3.5 (Flandre) et le Brudalex, art. 4.8.1, § 5 (Bruxelles, où l’usage temporaire doit aussi être décrit dans la demande de permis). Vérifié par une revue IA, pas par un juriste. Le sable et le gravier de carrière ne relèvent pas de ces règles. En Flandre, le matériau doit aussi avoir une fonction de construction, rester visiblement distinct du sol et ne servir qu’aux usages du VLAREBO, article 171, sauf si son document prévoit autre chose.',
   'damages.doc.to': 'À : {name}',
   'damages.doc.subject':
     'Réserve concernant les marchandises que vous avez livrées le {date} à {site}, expédiées par {supplier}',
@@ -6688,7 +6695,7 @@ export const pagesFr: PageMessages = {
     'Le {date}, nous avons constaté un dégât ou un manque invisible à la livraison et qui existait avant celle-ci : {text}',
   'damages.doc.delay': 'Les marchandises sont arrivées plus tard que convenu : {text}',
   'damages.doc.reserve':
-    'Par la présente, nous formulons pour ces points la réserve spéciale de l’article X.47 du Code de droit économique. Nous vous tenons responsable du dommage et réservons tous nos droits.',
+    'Par la présente, nous formulons par écrit des réserves sur ces points (convention CMR, article 30, et Code de droit économique, article X.47). Nous vous tenons responsables du dommage et réservons tous nos droits.',
   'damages.doc.inspect':
     'Vous pouvez venir examiner les marchandises. Veuillez confirmer cette lettre et nous dire comment vous réglerez le dommage.',
   'damages.doc.photo': 'Annexe : photo du dégât.',
@@ -8575,7 +8582,7 @@ export const pagesFr: PageMessages = {
   'uninvoiced.hint':
     'Travail terminé de tous les projets qui ne figure sur aucune facture émise. Un brouillon ne compte pas comme facture.',
   'uninvoiced.rule':
-    'Une facture part au plus tard le 15 du mois qui suit celui du travail ou de la livraison (arrêté royal n° 1 sur la TVA, article 4). Flie compte à partir du jour qu’il connaît, la date du travail. C’est à vous ou à votre comptable de juger quand la TVA est due sur ce travail. Un arrêté royal du 18 décembre 2026 modifie cet arrêté ; Flie n’en tient pas encore compte.',
+    'Une facture part au plus tard le 15 du mois qui suit celui du travail ou de la livraison (arrêté royal n° 1 sur la TVA, article 4). Flie compte à partir du jour qu’il connaît, la date du travail. C’est à vous ou à votre comptable de juger quand la TVA est due sur ce travail. Un arrêté royal du 18 décembre 2026 modifie cet arrêté ; Flie n’en tient pas encore compte. Un autre jour peut s’appliquer si la TVA devient due à un autre moment, ou si vous facturez par décompte : alors le 15 après cette période. Les heures comptent à partir du lundi de leur semaine ; le jour affiché peut donc être un mois trop tôt.',
   'uninvoiced.from': 'Flie remonte jusqu’au {day}.',
   'uninvoiced.none': 'Flie n’a trouvé aucun travail terminé sans facture.',
   'uninvoiced.archived': 'Projet clôturé',
@@ -8596,7 +8603,8 @@ export const pagesFr: PageMessages = {
   'uninvoiced.week': 'Semaine du {day}',
   'uninvoiced.weeks': 'Semaines du {from} au {to}',
   'uninvoiced.by': 'Facturez au plus tard le {day}',
-  'uninvoiced.late': 'Le dernier jour pour facturer était le {day}',
+  'uninvoiced.late':
+    'Compté à partir de la date du travail, le dernier jour pour facturer était le {day}',
   'uninvoiced.onDraft': 'Sur une facture en brouillon : {count}',
   'uninvoiced.shared':
     'Certaines semaines comptent aussi du temps sur un autre projet. Flie ne peut pas répartir les heures approuvées et les affiche donc pour chacun de ces projets.',
@@ -8615,7 +8623,7 @@ export const pagesFr: PageMessages = {
     'Bons de travail acceptés sur un chantier sans projet : {count}. Flie ne peut les facturer que lorsque le chantier a un projet.',
   'uninvoiced.orders': 'Livré, sans facture du fournisseur',
   'uninvoiced.ordersHint':
-    'Commandes livrées auxquelles aucune facture de fournisseur n’est liée dans Flie. Votre fournisseur a le même dernier jour pour facturer.',
+    'Commandes livrées auxquelles aucune facture de fournisseur n’est liée dans Flie. Votre fournisseur a le même dernier jour pour facturer. Si vous devez vous-même la TVA (autoliquidation, comme pour des travaux immobiliers) et que la facture n’est pas arrivée ce jour-là, vous devez établir vous-même un document au plus tard ce même jour (arrêté royal n° 1, article 9). Demandez à votre comptable.',
   'uninvoiced.delivered': 'Dernière livraison le {day}',
   'officeReminder.uninvoiced':
     '{count} projets ont du travail terminé d’un mois précédent qui n’est pas encore facturé.',
@@ -10727,9 +10735,9 @@ export const pagesFr: PageMessages = {
   'officeReminder.damages':
     'Marchandises endommagées dans {count} livraisons : voyez jusqu’à quand écrire aux transporteurs',
   'officeReminder.layers.one':
-    'Une couche temporaire de matériaux recyclés doit être enlevée avant la réception',
+    'Une couche temporaire de matériaux recyclés : voyez pour quand l’enlever',
   'officeReminder.layers':
-    '{count} couches temporaires de matériaux recyclés doivent être enlevées avant la réception',
+    '{count} couches temporaires de matériaux recyclés : voyez pour quand les enlever',
   'officeReminder.ask': '{count} devis sans réponse à relancer aujourd’hui',
   'officeReminder.ask.one': '1 devis sans réponse à relancer aujourd’hui',
   'officeReminder.claim': 'Faillite : déclarez votre créance au plus tard le {day}',
@@ -13376,7 +13384,7 @@ export const pagesFr: PageMessages = {
   'choices.invoiceAnswerDays.hint':
     'Comptés à partir du jour où la facture a été encodée dans Flie, de 0 à 90. L’Aperçu et l’e-mail hebdomadaire du bureau la comptent alors. 0 (la valeur par défaut) n’en signale aucune.',
   'choices.invoiceAnswerDays.law':
-    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). La loi ne donne pas de nombre de jours ; votre entreprise choisit donc le sien.',
+    'Entre entreprises, une facture qui n’est pas contestée dans un délai raisonnable vaut preuve, sauf preuve du contraire (Code civil, art. 8.11, § 4). Cet article ne donne pas de nombre de jours ; votre entreprise choisit donc le sien.',
   'choices.companySize.title': 'Taille de votre entreprise',
   'choices.companySize.question':
     'Quelle est la taille de votre entreprise pour les marchés publics ?',

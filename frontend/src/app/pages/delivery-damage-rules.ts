@@ -2,9 +2,11 @@ import type { MaterialUnit } from '../api/models';
 import { shiftDays } from '../shared/today';
 
 /**
- * The last day to write to a carrier about damage (BC116, ADR 0225; Economic Law Code, art. X.47):
- * the second day after receipt for what could be seen or is missing, seven days without the day of
- * receipt for what could not be seen and for delay. Not for goods on the supplier's own lorry.
+ * The careful last day to write to a carrier about damage (BC116, ADR 0225): the second day after
+ * receipt for what could be seen or is missing, seven days without the day of receipt for the rest
+ * (Economic Law Code, art. X.47). Transport by road follows the CMR convention, whose days are
+ * longer or are no end of the claim, so a day that passed is never called too late. Not for goods on
+ * the supplier's own lorry.
  */
 export interface DeliveryDamage {
   readonly id: string;
@@ -33,7 +35,7 @@ export interface DeliveryDamage {
 export type LetterState =
   /** The rule for carriers does not apply. */
   | { readonly state: 'own-lorry' }
-  /** The driver offered to look at the goods, so hidden damage found later no longer counts. */
+  /** The driver offered to look at the goods, which can weaken a claim for hidden damage. */
   | { readonly state: 'inspected' }
   | { readonly state: 'write' | 'passed'; readonly by: string }
   | { readonly state: 'sent' | 'sent-late'; readonly by: string; readonly sentOn: string };
@@ -46,9 +48,9 @@ export function letterState(
   today: string,
 ): LetterState {
   if (damage.broughtBy === 'supplier') return { state: 'own-lorry' };
-  if (damage.kind === 'hidden' && damage.inspectionOffered) return { state: 'inspected' };
   const by = shiftDays(damage.deliveredOn, damage.kind === 'visible' ? 2 : 7);
   if (damage.sentOn !== null)
     return { state: damage.sentOn > by ? 'sent-late' : 'sent', by, sentOn: damage.sentOn };
+  if (damage.kind === 'hidden' && damage.inspectionOffered) return { state: 'inspected' };
   return { state: today > by || damage.foundOn > by ? 'passed' : 'write', by };
 }

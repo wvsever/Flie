@@ -4,8 +4,8 @@ import type { MaterialUnit } from '../api/models';
  * What a region asks of recycled or reused material on site (BC104, ADR 0229). Flanders: VLAREMA,
  * art. 5.3.3.5: a paper, not for raising ground or filling an excavation unless the declaration says
  * so, and a temporary layer gone before handover unless it is used on the site. Brussels: Brudalex,
- * art. 4.8.1, § 5: gone at the end of the site and at most three years after it was laid. No Walloon
- * text was found, so nothing is said there.
+ * art. 4.8.1, § 5: gone at the end of the site and at most three years after it was laid, also when
+ * used again. The Walloon text was not read, so nothing is said there.
  */
 export interface RecycledFacts {
   readonly paper: 'delivery-note' | 'declaration' | null;
@@ -36,7 +36,11 @@ export interface RecycledLoad {
 }
 type Marked = Pick<RecycledLoad, 'region'> & { readonly facts: RecycledFacts };
 
-export const isLying = ({ facts }: Marked): boolean => facts.temporary && facts.outcome === null;
+/** Used again on the site ends it in Flanders; the Brussels text asks a complete removal. */
+export const isLying = ({ region, facts }: Marked): boolean =>
+  facts.temporary &&
+  facts.outcome !== 'removed' &&
+  (facts.outcome === null || region === 'brussels');
 
 /** The same day three years later; 28 February for a 29th. */
 export function threeYearsAfter(day: string): string {
@@ -54,6 +58,7 @@ export function removeBy({ region, facts }: Marked): string | null {
 
 export type LoadNote =
   | 'noPaper'
+  | 'noPaperBrussels'
   | 'checkUse'
   | 'lying'
   | 'lyingBy'
@@ -69,7 +74,9 @@ export function loadNotes(load: Marked, today: string): LoadNote[] {
   if (region === 'wallonia') return ['noText'];
   const by = removeBy(load);
   return [
-    ...(facts.paper === null ? (['noPaper'] as const) : []),
+    ...(facts.paper === null
+      ? ([region === 'brussels' ? 'noPaperBrussels' : 'noPaper'] as const)
+      : []),
     ...(region === 'flanders' && (facts.usedFor === 'fill' || facts.usedFor === 'raise')
       ? (['checkUse'] as const)
       : []),

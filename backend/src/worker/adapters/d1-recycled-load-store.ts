@@ -21,8 +21,9 @@ const THREE_YEARS = (day: string): string =>
 export const LAYERS_TO_REMOVE = `(SELECT count(*) FROM recycled_loads r
   JOIN purchase_deliveries d ON d.id = r.delivery_id JOIN purchase_orders o ON o.id = d.order_id
   JOIN worksites s ON s.id = o.worksite_id
-  WHERE d.state = 'recorded' AND r.temporary = 1 AND r.outcome IS NULL
+  WHERE d.state = 'recorded' AND r.temporary = 1
     AND s.region IN ('flanders', 'brussels')
+    AND (r.outcome IS NULL OR (r.outcome = 'reused' AND s.region = 'brussels'))
     AND (r.acceptance_on <= date(?1, '+${String(REMOVE_AHEAD_DAYS)} days')
       OR (s.region = 'brussels'
         AND ${THREE_YEARS('r.laid_on')} <= date(?1, '+${String(REMOVE_AHEAD_DAYS)} days'))))`;

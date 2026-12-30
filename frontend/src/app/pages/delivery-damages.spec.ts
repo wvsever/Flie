@@ -51,6 +51,12 @@ describe('the last day to write to a carrier (BC116)', () => {
   });
 
   it('says when a letter went out late', () => {
+    expect(
+      letterState(
+        damage({ kind: 'hidden', inspectionOffered: true, sentOn: '2027-03-04' }),
+        '2027-04-01',
+      ).state,
+    ).toBe('sent');
     expect(letterState(damage({ sentOn: '2027-03-04' }), '2027-04-01').state).toBe('sent');
     expect(letterState(damage({ sentOn: '2027-03-05' }), '2027-04-01').state).toBe('sent-late');
   });

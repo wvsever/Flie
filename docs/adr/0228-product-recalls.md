@@ -22,7 +22,7 @@ When a supplier or authority says that a product is faulty, the company must fin
 - A Worker rolled back to the previous version ignores the table, and does not delete its lines.
 - The result is only as good as the product names typed.
 
-Legal basis: Civil Code, art. 6.44; Regulation (EU) 2023/988, art. 35(1); Regulation (EU) 305/2011, art. 16. Not known: whether a contractor who supplies and fits is a "distributor" there, so Flie names no duty.
+Legal basis: Civil Code, art. 6.44, for products put on the market before 9 December 2026; Directive (EU) 2024/2853, art. 8, for later ones, with one month to name the supplier (the Chamber adopted the Belgian act on 15 December 2026, DOC 56 1784; its publication was not verified); Regulation (EU) 2023/988, arts. 12, 35 and 36, whose fixed recall notice the drafted letter is not, as the page says; Regulation (EU) 305/2011, art. 16 (old regime, until 2040) and Regulation (EU) 2024/3110, art. 20 (new regime). An AI review of 30 December 2026 checked these rules against the official texts and corrected them ([report](../legal-review-2026-12-24/24-purchases-invoices.md)); no lawyer did. Not known: whether a contractor who supplies and fits is a "distributor" there, so Flie names no duty.
 
 ## Alternatives considered
 

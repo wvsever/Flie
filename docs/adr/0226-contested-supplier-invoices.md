@@ -4,7 +4,9 @@ Status: accepted by the agent on 30 December 2026, within [BC124](../belgian-con
 
 ## Context
 
-Flie shows when a supplier invoices more than arrived ([ADR 0086](0086-purchases-and-deliveries.md)), but not what the company answered. Between companies, silence on an invoice can count as proof (Civil Code, art. 8.11, § 4). The law names no number of days.
+Flie shows when a supplier invoices more than arrived ([ADR 0086](0086-purchases-and-deliveries.md)), but not what the company answered. Between companies, silence on an invoice can count as proof (Civil Code, art. 8.11, § 4). That article names no number of days. Another rule names one month: contesting a reverse-charge invoice that is wrong because the customer files no periodic VAT returns (royal decree no. 1, art. 20). The page says so.
+
+An AI review of 30 December 2026 checked these rules against the official texts and corrected them ([report](../legal-review-2026-12-24/24-purchases-invoices.md)); no lawyer did.
 
 ## Decision
 

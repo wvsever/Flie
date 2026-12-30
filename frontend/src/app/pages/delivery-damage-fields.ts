@@ -25,10 +25,14 @@ import { resizeForUpload } from '../shared/photo-resize';
       }}</label>
       <input
         [id]="fieldId() + '-what'"
+        [attr.aria-describedby]="fieldId() + '-paper'"
         maxlength="300"
         [value]="note()"
         (input)="note.set($any($event.target).value)"
       />
+      <span [id]="fieldId() + '-paper'" class="muted small">{{
+        i18n.t('deliveries.damageOnPaper')
+      }}</span>
     </div>
     <div class="field">
       <span class="field-label">{{ i18n.t('deliveries.damagePhoto') }}</span>

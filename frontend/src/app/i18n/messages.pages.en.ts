@@ -6143,7 +6143,7 @@ export const pagesEn = {
   'recalls.letter.supplier': 'It was supplied to us by {name}.',
   'recalls.letter.contact': 'Please contact us, so that we can check it with you.',
   'recalls.law':
-    'Whoever cannot say who the producer is, may be treated as the producer, unless they name their own supplier within a reasonable time (Civil Code, article 6.44). Consumers who can be identified must be told directly about a safety recall (Regulation (EU) 2023/988, article 35). Whether these duties are yours as an installer is not settled here: ask your supplier or a lawyer.',
+    'Whoever supplied a faulty product and cannot name its producer (or importer, for a product from outside the EU) may be liable in their place, unless they name their own supplier in time: within a reasonable time for products put on the market before 9 December 2026 (Civil Code, article 6.44), within one month of the request for later ones (Directive (EU) 2024/2853, article 8; the Chamber adopted the Belgian act on 15 December 2026). Consumers who can be identified must be told directly about a safety recall (Regulation (EU) 2023/988, article 35). A written recall to consumers has a fixed form (article 36): the heading “Product safety recall”, the product with a picture and its numbers, the danger, to stop using it at once, the remedies and a free contact point. This letter is not that notice: ask your supplier for it and enclose it. A distributor also informs the manufacturer or importer and the authority at once (article 12). Whether these duties are yours as an installer is not settled here: ask your supplier or a lawyer.',
   'purchases.intro':
     'Ask for material, order it and see what arrived. Flie sends nothing to a supplier.',
   'purchases.askTitle': 'Ask for material',
@@ -6319,7 +6319,7 @@ export const pagesEn = {
     'Remove this answer and its letter? The invoice then counts as not answered.',
   'contest.savedDraft': 'Saved as a draft. Fill in “Sent on” once you sent it.',
   'contest.law':
-    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). The law gives no number of days. The supplier’s conditions may name a period: read them.',
+    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). This article gives no number of days. One other rule does: if a reverse-charge invoice is wrong because you file no periodic VAT returns, contest that in writing within one month of receiving it (royal decree no. 1, article 20). The supplier’s conditions may name a period: read them.',
   'contest.state.draft': 'This letter is a draft: nothing is recorded as sent.',
   'contest.state.sent': 'Contested on {day}, for {amount}.',
   'contest.state.solved': 'Solved on {day}. The letter stays here.',
@@ -6392,6 +6392,7 @@ export const pagesEn = {
   'deliveries.wasWithdrawn': 'withdrawn: {reason}',
   'deliveries.damageTick': 'Something is damaged or missing',
   'deliveries.damageWhat': 'What is damaged or missing? (optional)',
+  'deliveries.damageOnPaper': 'Write visible damage on the driver’s paper too, before you sign.',
   'deliveries.damagePhoto': 'Photo of the damage, without people',
   'deliveries.damageTake': 'Photograph the damage',
   'deliveries.damageFound': 'Found on',
@@ -6403,21 +6404,21 @@ export const pagesEn = {
   'damages.title': 'Damaged deliveries',
   'damages.open': 'Letter to the carrier',
   'damages.hint':
-    'Goods that arrived damaged or incomplete. When a carrier brought them, the company loses its claim unless it writes in time.',
+    'Goods that arrived damaged or incomplete. When a carrier brought them, note visible damage on the transport document at delivery and write to the carrier at once: without that, the company may be unable to prove its claim, or may lose it.',
   'damages.none': 'No damage was reported on a delivery.',
   'damages.found': 'found on {date}',
   'damages.whoFirst':
     'Was it the supplier’s own lorry? Then this day does not apply. Choose who brought the goods.',
-  'damages.state.write': 'Write to the carrier by {by}.',
+  'damages.state.write': 'Write to the carrier at once, and to be careful by {by}.',
   'damages.state.passed':
-    'The days to write to the carrier have passed (last day: {by}). Ask the supplier.',
+    'The careful last day ({by}) has passed. The claim may still exist: write to the carrier now, tell the supplier, and ask for advice.',
   'damages.state.own-lorry':
     'The supplier’s own lorry: the days for a carrier do not apply. Tell the supplier now; its conditions may set a period.',
   'damages.state.inspected':
-    'The carrier offered to inspect the goods at delivery, so writing later about hidden damage no longer helps. Ask the supplier.',
-  'damages.state.sent': 'Letter sent on {sent}; the last day was {by}.',
+    'The carrier offered to inspect the goods at delivery. That can weaken a claim for hidden damage, so write at once and ask for advice.',
+  'damages.state.sent': 'Letter sent on {sent}; the careful last day was {by}.',
   'damages.state.sent-late':
-    'Letter sent on {sent}, after the last day ({by}). Ask the supplier too.',
+    'Letter sent on {sent}, after the careful last day ({by}). It may still count. Tell the supplier too.',
   'damages.broughtBy': 'Who brought the goods?',
   'damages.broughtByHint': 'Look at the name on the transport document or the lorry.',
   'damages.by.carrier': 'A carrier',
@@ -6440,7 +6441,7 @@ export const pagesEn = {
   'damages.letterHint':
     'A draft: check it, add the photos and send it yourself, with proof that you sent it. Tell the supplier too.',
   'damages.law':
-    'Economic Law Code, article X.47: in writing by the second day after receipt for damage you could see and for loss; within seven days, not counting the day of receipt, for delay, and for damage you could not see that was there before delivery. Transport from another country can have other periods. Who may claim when the supplier ordered the transport is not settled here. No lawyer checked this text.',
+    'Transport by road, also inside Belgium, follows the CMR convention (Act of 15 July 2013, article 51): reservations at delivery for damage you could see; in writing within seven days, without Sundays and public holidays, for damage you could not see; in writing within 21 days for delay. For other transport, and to be careful, Flie counts the shorter days of the Economic Law Code, article X.47: two days for damage you could see and for loss, seven for the rest, weekends included. A claim lapses after one year, or six months for other transport inside Belgium. Who may claim when the supplier ordered the transport is not settled here. An AI review checked this text, no lawyer.',
   'recycled.title': 'Recycled material on site',
   'recycled.hint':
     'The paper of each recycled load you marked, and the temporary layers that still lie there. To add one, open Purchases and choose “Recycled material” beside the delivery.',
@@ -6451,7 +6452,7 @@ export const pagesEn = {
   'recycled.summary': 'Loads without a paper: {papers}. Temporary layers still there: {layers}.',
   'recycled.paper': 'Paper that came with it',
   'recycled.paperHint':
-    'In Flanders: a raw-material declaration, or for certified recycled granulates a delivery note that says “met certificaat volgens het eenheidsreglement”.',
+    'In Flanders: a raw-material declaration, or for certified recycled granulates a delivery note that says “met certificaat volgens het eenheidsreglement” or “In toelatingsperiode certificatie”. With a declaration, each user also signs a written agreement with its conditions (VLAREMA, article 2.4.2.6).',
   'recycled.paper.delivery-note': 'Delivery note with certificate',
   'recycled.paper.declaration': 'Raw-material declaration',
   'recycled.reference': 'Number on the paper',
@@ -6471,13 +6472,16 @@ export const pagesEn = {
   'recycled.acceptanceOn': 'Planned acceptance or end of the site',
   'recycled.acceptanceHint': 'The Overview reminds you from 30 days before.',
   'recycled.outcome': 'What became of the temporary layer',
-  'recycled.outcomeHint': 'Leave empty while it still lies there.',
+  'recycled.outcomeHint':
+    'Leave empty while it still lies there. In Brussels a temporary layer must be removed completely; using it again on the site is no exception.',
   'recycled.outcome.removed': 'Taken away',
   'recycled.outcome.reused': 'Used again on this site',
   'recycled.outcomeOn': 'Since',
   'recycled.done.removed': 'Taken away on {date}',
   'recycled.done.reused': 'Used again on this site on {date}',
   'recycled.note.noPaper': 'No paper noted for this load. Ask the supplier for it.',
+  'recycled.note.noPaperBrussels':
+    'No paper noted for this load. Flie knows no Brussels paper that is required before 13 August 2027; keep the delivery note.',
   'recycled.note.checkUse':
     'Raising ground or filling an excavation is only allowed when the raw-material declaration says so. Check whether the declaration allows this.',
   'recycled.note.lying':
@@ -6488,10 +6492,11 @@ export const pagesEn = {
     'Temporary layer still marked as lying there. Take it away by {date}: the end of the site or three years after it was laid, whichever comes first.',
   'recycled.note.lyingPassed':
     'Temporary layer still marked as lying there, and {date} has passed. Note when it was taken away, or change the planned day.',
-  'recycled.note.noText': 'No Walloon legal text about this was found, so Flie names no rule here.',
+  'recycled.note.noText':
+    'Flie has not read the Walloon rules about this, such as the decree of 14 June 2001 on the use of certain waste, so it names no rule here. Ask your supplier or the region.',
   'recycled.note.noRegion': 'Record the region of this site first: the rules differ per region.',
   'recycled.law':
-    'Based on VLAREMA, art. 5.3.3.5 (Flanders) and Brudalex, art. 4.8.1, § 5 (Brussels, where the temporary use must also be described in the application for the permit). Checked by an AI review, not by a lawyer. Sand and gravel from a quarry are outside these rules.',
+    'Based on VLAREMA, art. 5.3.3.5 (Flanders) and Brudalex, art. 4.8.1, § 5 (Brussels, where the temporary use must also be described in the application for the permit). Checked by an AI review, not by a lawyer. Sand and gravel from a quarry are outside these rules. In Flanders the material must also serve a construction purpose, stay visibly separate from the soil and be used only as listed in VLAREBO, article 171, unless its paper says otherwise.',
   'damages.doc.to': 'To: {name}',
   'damages.doc.subject':
     'Reservation about the goods you delivered on {date} at {site}, sent by {supplier}',
@@ -6504,7 +6509,7 @@ export const pagesEn = {
     'On {date} we found damage or a shortage that could not be seen at delivery and that was there before it: {text}',
   'damages.doc.delay': 'The goods arrived later than agreed: {text}',
   'damages.doc.reserve':
-    'With this letter we make the special reservation of article X.47 of the Economic Law Code for these points. We hold you liable for the damage and keep all our rights.',
+    'With this letter we make written reservations about these points (CMR convention, article 30, and Economic Law Code, article X.47). We hold you liable for the damage and keep all our rights.',
   'damages.doc.inspect':
     'You can come and inspect the goods. Please confirm this letter and tell us how you will settle the damage.',
   'damages.doc.photo': 'Enclosed: photo of the damage.',
@@ -8331,7 +8336,7 @@ export const pagesEn = {
   'uninvoiced.hint':
     'Finished work of all projects that no issued invoice bills. A draft does not count as an invoice.',
   'uninvoiced.rule':
-    'An invoice goes out at the latest on the 15th of the month after the month of the work or delivery (royal decree no. 1 on VAT, article 4). Flie counts from the day it has recorded, the work date. When VAT is due on that work is for you or your accountant to judge. A royal decree of 18 December 2026 changes this decree; Flie does not take it into account yet.',
+    'An invoice goes out at the latest on the 15th of the month after the month of the work or delivery (royal decree no. 1 on VAT, article 4). Flie counts from the day it has recorded, the work date. When VAT is due on that work is for you or your accountant to judge. A royal decree of 18 December 2026 changes this decree; Flie does not take it into account yet. Another day can apply when VAT becomes due at another moment, or when you bill per statement: then the 15th after that period. Hours count from the Monday of their week, so the day shown can be a month early.',
   'uninvoiced.from': 'Flie looks back to {day}.',
   'uninvoiced.none': 'Flie found no finished work without an invoice.',
   'uninvoiced.archived': 'Closed project',
@@ -8352,7 +8357,7 @@ export const pagesEn = {
   'uninvoiced.week': 'Week of {day}',
   'uninvoiced.weeks': 'Weeks of {from} to {to}',
   'uninvoiced.by': 'Invoice at the latest on {day}',
-  'uninvoiced.late': 'The day to invoice by was {day}',
+  'uninvoiced.late': 'Counted from the work date, the day to invoice by was {day}',
   'uninvoiced.onDraft': 'On a draft invoice: {count}',
   'uninvoiced.shared':
     'Some weeks also have time on another project. Flie cannot split the approved hours, so they are listed with each of those projects.',
@@ -8371,7 +8376,7 @@ export const pagesEn = {
     'Accepted work orders on a site without a project: {count}. Flie cannot invoice those until the site has a project.',
   'uninvoiced.orders': 'Delivered, no invoice from the supplier',
   'uninvoiced.ordersHint':
-    'Orders with a delivery that no supplier invoice in Flie is linked to. Your supplier has the same last day to invoice by.',
+    'Orders with a delivery that no supplier invoice in Flie is linked to. Your supplier has the same last day to invoice by. When you owe the VAT yourself (reverse charge, as for work on buildings) and the invoice has not come by that day, you must make a document yourself by that same day (royal decree no. 1, article 9). Ask your accountant.',
   'uninvoiced.delivered': 'Last delivery {day}',
   'officeReminder.uninvoiced':
     '{count} projects have finished work of an earlier month that is not invoiced yet.',
@@ -10428,10 +10433,9 @@ export const pagesEn = {
   'officeReminder.damages.one': 'Damaged goods arrived: see by when to write to the carrier',
   'officeReminder.damages':
     'Damaged goods arrived in {count} deliveries: see by when to write to the carriers',
-  'officeReminder.layers.one':
-    'A temporary layer of recycled material must go before the acceptance',
+  'officeReminder.layers.one': 'A temporary layer of recycled material: see by when it must go',
   'officeReminder.layers':
-    '{count} temporary layers of recycled material must go before the acceptance',
+    '{count} temporary layers of recycled material: see by when they must go',
   'officeReminder.ask': '{count} quotations without an answer to ask about today',
   'officeReminder.ask.one': '1 quotation without an answer to ask about today',
   'officeReminder.claim': 'Bankruptcy: enter your claim by {day}',
@@ -13017,7 +13021,7 @@ export const pagesEn = {
   'choices.invoiceAnswerDays.hint':
     'Counted from the day the invoice was recorded in Flie, 0 to 90. The Overview and the weekly office e-mail then count it. 0 (the default) names none.',
   'choices.invoiceAnswerDays.law':
-    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). The law gives no number of days, so your company chooses its own.',
+    'Between companies, an invoice that is not contested within a reasonable time counts as proof unless the contrary is shown (Civil Code, art. 8.11, § 4). This article gives no number of days, so your company chooses its own.',
   'choices.companySize.title': 'Size of your company',
   'choices.companySize.question': 'How large is your company for public contracts?',
   'choices.companySize.none': 'Not chosen',

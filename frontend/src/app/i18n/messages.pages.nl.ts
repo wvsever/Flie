@@ -6258,7 +6258,7 @@ export const pagesNl: PageMessages = {
   'recalls.letter.supplier': 'Het werd ons geleverd door {name}.',
   'recalls.letter.contact': 'Neem contact met ons op, zodat wij het samen met u kunnen nakijken.',
   'recalls.law':
-    'Wie niet kan zeggen wie de producent is, kan als producent behandeld worden, tenzij die binnen een redelijke termijn de eigen leverancier noemt (Burgerlijk Wetboek, artikel 6.44). Consumenten die gekend zijn, moeten rechtstreeks verwittigd worden bij een terugroeping om veiligheidsredenen (Verordening (EU) 2023/988, artikel 35). Of deze plichten ook voor u als plaatser gelden, staat hier niet vast: vraag het aan uw leverancier of een advocaat.',
+    'Wie een gebrekkig product leverde en de producent (of de invoerder, bij een product van buiten de EU) niet kan noemen, kan in diens plaats aansprakelijk zijn, tenzij die op tijd de eigen leverancier noemt: binnen een redelijke termijn voor producten die vóór 9 december 2026 in de handel kwamen (Burgerlijk Wetboek, artikel 6.44), binnen één maand na de vraag voor latere producten (Richtlijn (EU) 2024/2853, artikel 8; de Kamer nam de Belgische wet aan op 15 december 2026). Consumenten die geïdentificeerd kunnen worden, moeten rechtstreeks verwittigd worden bij een terugroeping om veiligheidsredenen (Verordening (EU) 2023/988, artikel 35). Een schriftelijke terugroeping aan consumenten heeft een vaste vorm (artikel 36): de kop “Terugroeping in verband met de productveiligheid”, het product met foto en nummers, het gevaar, meteen stoppen met gebruiken, de oplossingen en een gratis contactpunt. Deze brief is dat bericht niet: vraag het aan uw leverancier en voeg het bij. Een distributeur verwittigt ook meteen de fabrikant of invoerder en de overheid (artikel 12). Of deze plichten ook voor u als plaatser gelden, staat hier niet vast: vraag het aan uw leverancier of een advocaat.',
   'purchases.intro':
     'Vraag materiaal aan, bestel het en zie wat er geleverd is. Flie stuurt niets naar een leverancier.',
   'purchases.askTitle': 'Materiaal aanvragen',
@@ -6441,7 +6441,7 @@ export const pagesNl: PageMessages = {
     'Dit antwoord en de brief verwijderen? De factuur telt dan als niet beantwoord.',
   'contest.savedDraft': 'Opgeslagen als ontwerp. Vul “Verstuurd op” in zodra u hem verstuurde.',
   'contest.law':
-    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). De wet noemt geen aantal dagen. De voorwaarden van de leverancier kunnen een termijn noemen: lees ze na.',
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). Dit artikel noemt geen aantal dagen. Eén andere regel wel: klopt een factuur met verlegging van heffing niet omdat u geen periodieke btw-aangiften indient, betwist dat dan schriftelijk binnen één maand na ontvangst (koninklijk besluit nr. 1, artikel 20). De voorwaarden van de leverancier kunnen een termijn noemen: lees ze na.',
   'contest.state.draft': 'Deze brief is een ontwerp: er is geen verzending genoteerd.',
   'contest.state.sent': 'Betwist op {day}, voor {amount}.',
   'contest.state.solved': 'Opgelost op {day}. De brief blijft hier staan.',
@@ -6515,6 +6515,8 @@ export const pagesNl: PageMessages = {
   'deliveries.wasWithdrawn': 'ingetrokken: {reason}',
   'deliveries.damageTick': 'Er is iets beschadigd of het ontbreekt',
   'deliveries.damageWhat': 'Wat is er beschadigd of ontbreekt er? (optioneel)',
+  'deliveries.damageOnPaper':
+    'Schrijf zichtbare schade ook op het papier van de chauffeur, voor je tekent.',
   'deliveries.damagePhoto': 'Foto van de schade, zonder mensen',
   'deliveries.damageTake': 'De schade fotograferen',
   'deliveries.damageFound': 'Ontdekt op',
@@ -6526,21 +6528,21 @@ export const pagesNl: PageMessages = {
   'damages.title': 'Beschadigde leveringen',
   'damages.open': 'Brief aan de vervoerder',
   'damages.hint':
-    'Goederen die beschadigd of onvolledig aankwamen. Bracht een vervoerder ze, dan verliest het bedrijf zijn vordering als het niet op tijd schrijft.',
+    'Goederen die beschadigd of onvolledig aankwamen. Bracht een vervoerder ze, noteer zichtbare schade dan bij de levering op het vervoerdocument en schrijf de vervoerder meteen: anders kan het bedrijf zijn vordering misschien niet bewijzen, of ze verliezen.',
   'damages.none': 'Er is bij geen enkele levering schade gemeld.',
   'damages.found': 'ontdekt op {date}',
   'damages.whoFirst':
     'Was het de eigen vrachtwagen van de leverancier? Dan geldt deze dag niet. Kies wie de goederen bracht.',
-  'damages.state.write': 'Schrijf de vervoerder uiterlijk op {by}.',
+  'damages.state.write': 'Schrijf de vervoerder meteen, en voor de zekerheid ten laatste op {by}.',
   'damages.state.passed':
-    'De dagen om de vervoerder te schrijven zijn voorbij (laatste dag: {by}). Vraag het de leverancier.',
+    'De voorzichtige laatste dag ({by}) is voorbij. De vordering kan nog bestaan: schrijf de vervoerder nu, verwittig de leverancier en vraag advies.',
   'damages.state.own-lorry':
     'De eigen vrachtwagen van de leverancier: de dagen voor een vervoerder gelden niet. Meld het nu aan de leverancier; diens voorwaarden kunnen een termijn bepalen.',
   'damages.state.inspected':
-    'De vervoerder stelde bij de levering voor de goederen te bekijken. Later schrijven over verborgen schade helpt dan niet meer. Vraag het de leverancier.',
-  'damages.state.sent': 'Brief verstuurd op {sent}; de laatste dag was {by}.',
+    'De vervoerder stelde bij de levering voor de goederen te bekijken. Dat kan een vordering voor verborgen schade verzwakken: schrijf dus meteen en vraag advies.',
+  'damages.state.sent': 'Brief verstuurd op {sent}; de voorzichtige laatste dag was {by}.',
   'damages.state.sent-late':
-    'Brief verstuurd op {sent}, na de laatste dag ({by}). Vraag het ook de leverancier.',
+    'Brief verstuurd op {sent}, na de voorzichtige laatste dag ({by}). Hij kan nog tellen. Verwittig ook de leverancier.',
   'damages.broughtBy': 'Wie bracht de goederen?',
   'damages.broughtByHint': 'Kijk naar de naam op het vervoerdocument of de vrachtwagen.',
   'damages.by.carrier': 'Een vervoerder',
@@ -6563,7 +6565,7 @@ export const pagesNl: PageMessages = {
   'damages.letterHint':
     'Een ontwerp: kijk het na, voeg de foto’s toe en verstuur het zelf, met een bewijs van verzending. Meld het ook aan de leverancier.',
   'damages.law':
-    'Wetboek van economisch recht, artikel X.47: schriftelijk uiterlijk de tweede dag na ontvangst bij zichtbare schade en verlies; binnen zeven dagen, de dag van ontvangst niet meegerekend, bij vertraging en bij niet zichtbare schade die er al vóór de levering was. Voor vervoer uit een ander land kunnen andere termijnen gelden. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Geen jurist keek deze tekst na.',
+    'Vervoer over de weg, ook binnen België, volgt het CMR-verdrag (wet van 15 juli 2013, artikel 51): voorbehoud bij de levering voor zichtbare schade; schriftelijk binnen zeven dagen, zonder zon- en feestdagen, voor niet zichtbare schade; schriftelijk binnen 21 dagen voor vertraging. Voor ander vervoer, en uit voorzichtigheid, telt Flie de kortere dagen van het Wetboek van economisch recht, artikel X.47: twee dagen voor zichtbare schade en verlies, zeven voor de rest, weekends inbegrepen. Een vordering verjaart na één jaar, of na zes maanden voor ander vervoer binnen België. Wie de vordering heeft als de leverancier het vervoer bestelde, staat hier niet vast. Een AI-review keek deze tekst na, geen jurist.',
   'recycled.title': 'Gerecycleerd materiaal op de werf',
   'recycled.hint':
     'Het bewijsstuk van elke gerecycleerde vracht die u aanduidde, en de tijdelijke lagen die er nog liggen. Wilt u er een toevoegen, open dan Aankopen en kies "Gerecycleerd materiaal" naast de levering.',
@@ -6575,7 +6577,7 @@ export const pagesNl: PageMessages = {
     'Vrachten zonder bewijsstuk: {papers}. Tijdelijke lagen die er nog liggen: {layers}.',
   'recycled.paper': 'Bewijsstuk bij de vracht',
   'recycled.paperHint':
-    'In Vlaanderen: een grondstofverklaring, of voor gecertificeerde gerecycleerde granulaten een afleveringsbon met de vermelding "met certificaat volgens het eenheidsreglement".',
+    'In Vlaanderen: een grondstofverklaring, of voor gecertificeerde gerecycleerde granulaten een afleveringsbon met de vermelding "met certificaat volgens het eenheidsreglement" of "In toelatingsperiode certificatie". Bij een grondstofverklaring tekent elke gebruiker ook een schriftelijke overeenkomst met de voorwaarden (VLAREMA, artikel 2.4.2.6).',
   'recycled.paper.delivery-note': 'Afleveringsbon met certificaat',
   'recycled.paper.declaration': 'Grondstofverklaring',
   'recycled.reference': 'Nummer op het bewijsstuk',
@@ -6595,7 +6597,8 @@ export const pagesNl: PageMessages = {
   'recycled.acceptanceOn': 'Geplande oplevering of einde van de werf',
   'recycled.acceptanceHint': 'Het overzicht herinnert u eraan vanaf 30 dagen ervoor.',
   'recycled.outcome': 'Wat er met de tijdelijke laag gebeurde',
-  'recycled.outcomeHint': 'Laat leeg zolang ze er nog ligt.',
+  'recycled.outcomeHint':
+    'Laat leeg zolang ze er nog ligt. In Brussel moet een tijdelijke laag volledig weg; hergebruik op de werf is geen uitzondering.',
   'recycled.outcome.removed': 'Weggehaald',
   'recycled.outcome.reused': 'Opnieuw gebruikt op deze werf',
   'recycled.outcomeOn': 'Sinds',
@@ -6603,6 +6606,8 @@ export const pagesNl: PageMessages = {
   'recycled.done.reused': 'Opnieuw gebruikt op deze werf op {date}',
   'recycled.note.noPaper':
     'Voor deze vracht is geen bewijsstuk genoteerd. Vraag het aan de leverancier.',
+  'recycled.note.noPaperBrussels':
+    'Voor deze vracht is geen bewijsstuk genoteerd. Flie kent geen Brussels bewijsstuk dat vóór 13 augustus 2027 verplicht is; bewaar de leverbon.',
   'recycled.note.checkUse':
     'Een terrein ophogen of een bouwput aanvullen mag alleen als dat in de grondstofverklaring staat. Kijk na of de verklaring dit toelaat.',
   'recycled.note.lying':
@@ -6614,11 +6619,11 @@ export const pagesNl: PageMessages = {
   'recycled.note.lyingPassed':
     'Tijdelijke laag die er volgens Flie nog ligt, en {date} is voorbij. Noteer wanneer ze weggehaald is, of pas de geplande dag aan.',
   'recycled.note.noText':
-    'Hierover is geen Waalse wettekst gevonden, dus noemt Flie hier geen regel.',
+    'Flie las de Waalse regels hierover nog niet, zoals het besluit van 14 juni 2001 over het gebruik van bepaalde afvalstoffen, en noemt hier dus geen regel. Vraag het uw leverancier of het gewest.',
   'recycled.note.noRegion':
     'Noteer eerst het gewest van deze werf: de regels verschillen per gewest.',
   'recycled.law':
-    'Gebaseerd op VLAREMA, art. 5.3.3.5 (Vlaanderen) en Brudalex, art. 4.8.1, § 5 (Brussel, waar het tijdelijke gebruik ook beschreven moet zijn in de vergunningsaanvraag). Nagekeken door een AI-review, niet door een jurist. Zand en grind uit een groeve vallen buiten deze regels.',
+    'Gebaseerd op VLAREMA, art. 5.3.3.5 (Vlaanderen) en Brudalex, art. 4.8.1, § 5 (Brussel, waar het tijdelijke gebruik ook beschreven moet zijn in de vergunningsaanvraag). Nagekeken door een AI-review, niet door een jurist. Zand en grind uit een groeve vallen buiten deze regels. In Vlaanderen moet het materiaal ook een bouwtechnische functie hebben, duidelijk te onderscheiden blijven van de bodem en alleen dienen voor de toepassingen van VLAREBO, artikel 171, tenzij het bewijsstuk anders bepaalt.',
   'damages.doc.to': 'Aan: {name}',
   'damages.doc.subject':
     'Voorbehoud bij de goederen die u op {date} leverde op {site}, verzonden door {supplier}',
@@ -6631,7 +6636,7 @@ export const pagesNl: PageMessages = {
     'Op {date} stelden wij schade of een tekort vast dat bij de levering niet zichtbaar was en er al vóór de levering was: {text}',
   'damages.doc.delay': 'De goederen kwamen later aan dan afgesproken: {text}',
   'damages.doc.reserve':
-    'Met deze brief maken wij voor deze punten het bijzonder voorbehoud van artikel X.47 van het Wetboek van economisch recht. Wij stellen u aansprakelijk voor de schade en behouden al onze rechten.',
+    'Met deze brief maken wij voor deze punten schriftelijk voorbehoud (CMR-verdrag, artikel 30, en Wetboek van economisch recht, artikel X.47). Wij stellen u aansprakelijk voor de schade en behouden al onze rechten.',
   'damages.doc.inspect':
     'U kunt de goederen komen bekijken. Bevestig deze brief en laat ons weten hoe u de schade regelt.',
   'damages.doc.photo': 'Bijlage: foto van de schade.',
@@ -8492,7 +8497,7 @@ export const pagesNl: PageMessages = {
   'uninvoiced.hint':
     'Afgewerkt werk van alle projecten dat op geen uitgereikte factuur staat. Een ontwerp telt niet als factuur.',
   'uninvoiced.rule':
-    'Een factuur vertrekt ten laatste op de 15e van de maand na de maand van het werk of de levering (koninklijk besluit nr. 1 over de btw, artikel 4). Flie telt vanaf de dag die het kent, de werkdatum. Wanneer de btw op dat werk verschuldigd is, beoordeelt u of uw boekhouder. Een koninklijk besluit van 18 december 2026 wijzigt dit besluit; Flie houdt daar nog geen rekening mee.',
+    'Een factuur vertrekt ten laatste op de 15e van de maand na de maand van het werk of de levering (koninklijk besluit nr. 1 over de btw, artikel 4). Flie telt vanaf de dag die het kent, de werkdatum. Wanneer de btw op dat werk verschuldigd is, beoordeelt u of uw boekhouder. Een koninklijk besluit van 18 december 2026 wijzigt dit besluit; Flie houdt daar nog geen rekening mee. Een andere dag kan gelden als de btw op een ander moment verschuldigd wordt, of als u per afrekening factureert: dan de 15e na die periode. Uren tellen vanaf de maandag van hun week, dus de getoonde dag kan een maand te vroeg zijn.',
   'uninvoiced.from': 'Flie kijkt terug tot {day}.',
   'uninvoiced.none': 'Flie vond geen afgewerkt werk zonder factuur.',
   'uninvoiced.archived': 'Afgesloten project',
@@ -8513,7 +8518,7 @@ export const pagesNl: PageMessages = {
   'uninvoiced.week': 'Week van {day}',
   'uninvoiced.weeks': 'Weken van {from} tot {to}',
   'uninvoiced.by': 'Factureer ten laatste op {day}',
-  'uninvoiced.late': 'De uiterste dag om te factureren was {day}',
+  'uninvoiced.late': 'Geteld vanaf de werkdatum was {day} de uiterste dag om te factureren',
   'uninvoiced.onDraft': 'Op een ontwerpfactuur: {count}',
   'uninvoiced.shared':
     'Sommige weken hebben ook tijd op een ander project. Flie kan de goedgekeurde uren niet verdelen en toont ze dus bij elk van die projecten.',
@@ -8532,7 +8537,7 @@ export const pagesNl: PageMessages = {
     'Aanvaarde werkbonnen op een werf zonder project: {count}. Flie kan die pas factureren als de werf een project heeft.',
   'uninvoiced.orders': 'Geleverd, geen factuur van de leverancier',
   'uninvoiced.ordersHint':
-    'Bestellingen met een levering waaraan in Flie geen leveranciersfactuur gekoppeld is. Uw leverancier heeft dezelfde uiterste dag om te factureren.',
+    'Bestellingen met een levering waaraan in Flie geen leveranciersfactuur gekoppeld is. Uw leverancier heeft dezelfde uiterste dag om te factureren. Bent u zelf de btw verschuldigd (verlegging, zoals bij werk aan gebouwen) en is de factuur er die dag nog niet, dan moet u uiterlijk op diezelfde dag zelf een stuk opmaken (koninklijk besluit nr. 1, artikel 9). Vraag het uw boekhouder.',
   'uninvoiced.delivered': 'Laatste levering {day}',
   'officeReminder.uninvoiced':
     '{count} projecten hebben afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
@@ -10621,9 +10626,9 @@ export const pagesNl: PageMessages = {
   'officeReminder.damages':
     'Beschadigde goederen bij {count} leveringen: kijk tegen wanneer u de vervoerders moet schrijven',
   'officeReminder.layers.one':
-    'Een tijdelijke laag gerecycleerd materiaal moet weg voor de oplevering',
+    'Een tijdelijke laag gerecycleerd materiaal: kijk tegen wanneer ze weg moet',
   'officeReminder.layers':
-    '{count} tijdelijke lagen gerecycleerd materiaal moeten weg voor de oplevering',
+    '{count} tijdelijke lagen gerecycleerd materiaal: kijk tegen wanneer ze weg moeten',
   'officeReminder.ask': '{count} offertes zonder antwoord om vandaag naar te vragen',
   'officeReminder.ask.one': '1 offerte zonder antwoord om vandaag naar te vragen',
   'officeReminder.claim': 'Faillissement: geef je schuldvordering aan ten laatste op {day}',
@@ -13243,7 +13248,7 @@ export const pagesNl: PageMessages = {
   'choices.invoiceAnswerDays.hint':
     'Geteld vanaf de dag dat de factuur in Flie kwam, 0 tot 90. Het Overzicht en de wekelijkse kantoormail tellen ze dan mee. 0 (de standaardwaarde) noemt er geen.',
   'choices.invoiceAnswerDays.law':
-    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). De wet noemt geen aantal dagen, dus kiest uw bedrijf zelf.',
+    'Tussen ondernemingen geldt een factuur die niet binnen een redelijke termijn betwist wordt als bewijs, tenzij het tegendeel blijkt (Burgerlijk Wetboek, art. 8.11, § 4). Dit artikel noemt geen aantal dagen, dus kiest uw bedrijf zelf.',
   'choices.companySize.title': 'Grootte van je bedrijf',
   'choices.companySize.question': 'Hoe groot is je bedrijf voor overheidsopdrachten?',
   'choices.companySize.none': 'Niet gekozen',

@@ -31,13 +31,13 @@ interface ListRow {
 }
 
 /**
- * Reports without a letter whose delivery is at most a week old: later the periods of a carrier
- * have passed. Unless the office said that the supplier brought the goods. ?1 is today.
+ * Reports without a letter whose delivery is at most three weeks old: the longest period to write to
+ * a carrier by road is 21 days, for delay. Unless the office said that the supplier brought the goods. ?1 is today.
  */
 export const DAMAGES_TO_REPORT = `(SELECT count(*) FROM delivery_damages m
   JOIN purchase_deliveries d ON d.id = m.delivery_id
   WHERE d.state = 'recorded' AND m.sent_on IS NULL AND m.brought_by IS NOT 'supplier'
-    AND d.delivered_on >= date(?1, '-7 days'))`;
+    AND d.delivered_on >= date(?1, '-21 days'))`;
 
 const AUDIT = `INSERT INTO audit_events
   (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)`;

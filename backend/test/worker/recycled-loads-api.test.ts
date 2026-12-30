@@ -115,6 +115,11 @@ describe('recycled material on site (BC104)', () => {
     expect(await counted()).toBe(0);
     await region('brussels');
     expect(await counted()).toBe(1);
+    // Used again on the site: no exception in the Brussels text.
+    await saved(
+      mark({ version: 1, laidOn: laid, acceptanceOn: null, outcome: 'reused', outcomeOn: today }),
+    );
+    expect(await counted()).toBe(1);
   });
 
   it('refuses days in the wrong order, and an outcome that does not fit', async () => {

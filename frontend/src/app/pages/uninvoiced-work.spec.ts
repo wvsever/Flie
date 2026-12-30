@@ -72,7 +72,7 @@ describe('work not invoiced yet', () => {
     );
     const hours = host().querySelector('[data-kind="hours"]')?.textContent ?? '';
     expect(hours).toContain('Approved hours: 32 h');
-    expect(hours).toContain('The day to invoice by was');
+    expect(hours).toContain('the day to invoice by was');
     expect(hours).toContain('On a draft invoice: 1');
     expect(host().querySelector('[data-kind="contract"]')?.textContent).toContain('5,000');
     expect(host().querySelector('[data-order]')?.textContent).toContain('Harbour · Quay');

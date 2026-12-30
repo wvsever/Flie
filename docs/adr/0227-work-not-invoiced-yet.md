@@ -4,13 +4,15 @@ Status: accepted by the agent on 30 December 2026, within [BC96](../belgian-cons
 
 ## Context
 
-Hours, material, work orders and extra work are recorded in Flie, and an invoice can take them over, but nothing says which finished work was never billed. An invoice must be made by the 15th of the month after the taxable event (royal decree no. 1, art. 4).
+Hours, material, work orders and extra work are recorded in Flie, and an invoice can take them over, but nothing says which finished work was never billed. An invoice must be made by the 15th of the month after the taxable event (royal decree no. 1, art. 4). Another day applies when the VAT becomes due at another moment or for successive statements (art. 4, § 1, second paragraph, and § 3), and a customer who owes the VAT itself makes a document by the 15th when the invoice has not come (art. 9). The page names both.
+
+An AI review of 30 December 2026 checked these rules against the official texts and corrected them ([report](../legal-review-2026-12-24/24-purchases-invoices.md)); no lawyer did.
 
 ## Decision
 
 - **A list, worked out on request:** per project, what is recorded and not on an issued invoice: approved hours per week, booked material, accepted work orders, approved extras, ended maintenance periods, and the rest of the contract value; and orders delivered without a supplier invoice. A draft invoice does not bill yet, so its lines are shown as on a draft.
 - **No worker.** Hours are totals per project and week. A week shared by projects is listed with each and marked.
-- **"Work date", not "taxable event".** Flie shows the month in which the work was recorded and the 15th of the next one. Whether something was finished or delivered for VAT stays the bookkeeper's question. Extras and the rest of a contract have no day.
+- **"Work date", not "taxable event".** Flie shows the month in which the work was recorded and the 15th of the next one. Whether something was finished or delivered for VAT stays the bookkeeper's question. Hours carry the Monday of their week, so a week across two months can show a day that is a month early, never late; the page says so. Extras and the rest of a contract have no day.
 - **"Will not be invoiced"** (table `uninvoiced_dismissals`, migration 0331): per project and kind of work, with a reason and optionally up to a day. It stays visible and can be undone; the audit leaves out the reason.
 - **Bounds:** 366 days back. The Overview and the weekly e-mail count projects over the last three whole months, and only once the company issued an invoice in Flie: a company that invoices elsewhere gets no reminder.
 - **Administrators only.** No company choice and no new kind of personal data.

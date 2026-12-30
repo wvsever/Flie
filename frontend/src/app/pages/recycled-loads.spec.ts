@@ -54,7 +54,7 @@ describe('what a region asks of recycled material (BC104)', () => {
   it('asks to check the declaration for filling and raising, and for a missing paper', () => {
     const fill = on('flanders', { usedFor: 'fill', temporary: false, paper: null });
     expect(loadNotes(fill, '2027-06-01')).toEqual(['noPaper', 'checkUse']);
-    expect(loadNotes({ ...fill, region: 'brussels' }, '2027-06-01')).toEqual(['noPaper']);
+    expect(loadNotes({ ...fill, region: 'brussels' }, '2027-06-01')).toEqual(['noPaperBrussels']);
   });
 
   it('takes three years or the end of the site in Brussels, whichever is first', () => {
@@ -64,6 +64,13 @@ describe('what a region asks of recycled material (BC104)', () => {
     expect(removeBy(on('brussels', { laidOn: '2028-02-29', acceptanceOn: null }))).toBe(
       '2031-02-28',
     );
+  });
+
+  it('keeps a layer used again open in Brussels, whose text has no such exception', () => {
+    const reused = on('brussels', { outcome: 'reused', outcomeOn: '2027-05-01' });
+    expect(loadNotes(reused, '2027-06-01')).toEqual(['lyingUntil']);
+    const removed = on('brussels', { outcome: 'removed', outcomeOn: '2027-05-01' });
+    expect(loadNotes(removed, '2027-06-01')).toEqual([]);
   });
 
   it('names no rule in Wallonia or without a region', () => {
