@@ -22,6 +22,7 @@ const premium = (over: Partial<RoofPremium> = {}): RoofPremium => ({
   heated: false,
   before2006: true,
   rebuilt: false,
+  clearedDm2: 60_000,
   underlayDm2: null,
   slatesDm2: null,
   corrugatedDm2: 60_000,
@@ -48,8 +49,9 @@ describe('the amount and the building', () => {
     const cost = { removalCents: 450_000, disposalCents: 150_000 };
     expect(roofAmounts(premium(cost))?.premium).toBe(600_000);
     expect(roofAmounts(premium({ ...cost, removalCents: 900_000 }))?.premium).toBe(720_000);
-    expect(roofAmounts(premium({ corrugatedDm2: 40_000, slatesDm2: 20_000 }))?.full).toBe(720_000);
-    expect(roofAmounts(premium({ corrugatedDm2: null }))).toBeNull();
+    // A covering and its underlay are one roof.
+    expect(roofAmounts(premium({ underlayDm2: 60_000 }))?.full).toBe(720_000);
+    expect(roofAmounts(premium({ clearedDm2: null }))).toBeNull();
   });
 
   it('asks panels on a tenth of the cleared roof', () => {
@@ -86,6 +88,8 @@ describe('the days', () => {
     ]);
     expect(kinds({ quoteSignedOn: '2025-02-28' })).toEqual(['quoteOutside', 'notifyBy']);
     expect(kinds({ quoteSignedOn: '2027-03-02' })).toEqual(['quoteOutside', 'notifyBy']);
+    expect(kinds({ firstInvoiceOn: '2025-02-28' })).toEqual(['invoiceOld', 'notifyBy']);
+    expect(kinds({ notifiedOn: '2027-02-28' })).toEqual(['notifiedEarly', 'askBy']);
     expect(kinds({ firstInvoiceOn: '2027-03-02' })).toEqual(['invoiceMissing', 'notifyBy']);
   });
 

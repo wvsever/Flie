@@ -1612,7 +1612,7 @@ export const pagesEn = {
   'roofPremium.follows': 'What follows from this',
   'roofPremium.check': 'Check:',
   'roofPremium.law':
-    'Flemish Energy Decision of 19 November 2010, art. 6.4.1/5/2, § 3. One premium per building. The signed quotation and an invoice for at least 10% of the removal go with the first request, and neither may be more than two years old. An AI read this text; no lawyer checked it. Ask the network operator for its form and whether another premium may be combined.',
+    'Flemish Energy Decision of 19 November 2010, art. 6.4.1/5/2, § 3. For a building on the electricity distribution network, one premium per building. The signed quotation and an invoice for at least 10% of the removal go with the first request, and neither may be more than two years old. An AI read this text; no lawyer checked it. Ask the network operator for its form, whether another premium may be combined, and whether an energy policy agreement excludes this customer.',
   'roofPremium.print': 'Print this sheet',
   'roofPremium.found': 'Found',
   'roofPremium.missing': 'Missing',
@@ -1620,6 +1620,8 @@ export const pagesEn = {
   'roofPremium.yes': 'Yes',
   'roofPremium.no': 'No',
   'roofPremium.areas': 'Areas and prices',
+  'roofPremium.areasHint':
+    'The amount follows from the roof area. Count a roof with both an asbestos covering and an asbestos underlay once; the m² per kind are for the papers.',
   'roofPremium.days': 'Days',
   'roofPremium.daysHint': 'You can also fill in a planned day.',
   'roofPremium.papers': 'Found on the papers',
@@ -1630,6 +1632,7 @@ export const pagesEn = {
   'roofPremium.field.before2006':
     'Was it connected to the grid, or its permit asked, before 1 January 2006?',
   'roofPremium.field.rebuilt': 'Is it demolished and rebuilt?',
+  'roofPremium.field.clearedDm2': 'Roof area cleared of asbestos (m²)',
   'roofPremium.field.corrugatedDm2': 'Asbestos corrugated sheets (m²)',
   'roofPremium.field.slatesDm2': 'Asbestos slates (m²)',
   'roofPremium.field.underlayDm2': 'Asbestos underlay (m²)',
@@ -1670,7 +1673,7 @@ export const pagesEn = {
   'roofPremium.empty':
     'Fill in what you know. The amount, the last days and the missing papers then appear here.',
   'roofPremium.confirm': 'Still to confirm: {list}',
-  'roofPremium.noArea': 'Fill in the m² of asbestos roof to see the amount.',
+  'roofPremium.noArea': 'Fill in the roof area cleared of asbestos to see the amount.',
   'roofPremium.amount': '€12 per m² of roof cleared: {amount}.',
   'roofPremium.capped':
     'At most {amount}, the price of removal and disposal without VAT. At €12 per m² it would be {full}.',
@@ -1686,14 +1689,19 @@ export const pagesEn = {
     'The quotation was not signed in the two years before the first request of {date}.',
   'roofPremium.date.invoiceMissing':
     'There was no invoice for the removal yet at the first request of {date}, and one must go with it.',
+  'roofPremium.date.invoiceOld':
+    'The first invoice is more than two years older than the first request of {date}. Send one that is not.',
   'roofPremium.date.serviceEarly':
     'The solar panels went into service before the first invoice for the removal, of {date}. That can cost the whole premium.',
   'roofPremium.date.notifyBy':
     'The solar panels must be reported to the network operator by {date}.',
   'roofPremium.date.notifiedLate': 'The solar panels were reported after the last day, {date}.',
+  'roofPremium.date.notifiedEarly':
+    'The solar panels were reported before the first request of {date}, but the rule counts two years after it. Ask the network operator.',
   'roofPremium.date.askBy': 'The customer must ask for the payment by {date}.',
   'roofPremium.date.askedLate': 'The payment was asked after the last day, {date}.',
-  'roofPremium.papersAll': 'Everything the papers must state is ticked.',
+  'roofPremium.papersAll':
+    'Everything Flie lists is ticked. The payment request also states the number of panels, the area of one panel and the number the network operator gave the installation.',
   'roofPremium.papersMissing': 'Not found on the papers yet: {count} of 11. They are listed below.',
   'roofPremium.wrong': '“{field}” is not a number Flie can read. Use at most two decimals.',
   'roofPremium.confirmRemove': 'Remove the facts of this premium for this project?',
@@ -1714,7 +1722,7 @@ export const pagesEn = {
   'energyDeclaration.newBuilding': 'Is it a new building?',
   'energyDeclaration.yes': 'Yes',
   'energyDeclaration.no': 'No',
-  'energyDeclaration.day.permitOn': 'Permit granted',
+  'energyDeclaration.day.permitOn': 'Permit granted, or notification made',
   'energyDeclaration.day.reporterOn': 'Reporter appointed',
   'energyDeclaration.day.startDeclaredOn': 'Start declaration filed',
   'energyDeclaration.day.firstUseOn': 'First use of the building',
@@ -1730,7 +1738,8 @@ export const pagesEn = {
   'energyDeclaration.who.company': 'Your company normally owes the declaration.',
   'energyDeclaration.who.newOwner':
     'The three conditions are recorded: the new owner owes the declaration, under the deed of {date}.',
-  'energyDeclaration.who.client': 'Usually the client owes the declaration.',
+  'energyDeclaration.who.client':
+    'Whoever holds the permit, or made the notification, owes the declaration. That is usually the client; if it is your company, your company owes it.',
   'energyDeclaration.who.unknown':
     'Say whether your company builds this to sell; until then Flie does not know who owes the declaration.',
   'energyDeclaration.missing': 'Not recorded yet, so the duty has not passed: {list}.',
@@ -1741,6 +1750,8 @@ export const pagesEn = {
   'energyDeclaration.noLastDay':
     'The last day of the declaration is not known. Say whether it is a new building, and type the permit day and the first use or the end of the works.',
   'energyDeclaration.lastDay': 'The declaration must be filed by {date} at the latest.',
+  'energyDeclaration.lastDayOpen':
+    'The declaration must be filed by {date} at the latest, and maybe earlier: twelve months after the first use or the end of the works, and never later than six years after the permit. Fill in the missing day.',
   'energyDeclaration.lastDayPast':
     'The last day of the declaration was {date}. Call your reporter.',
   'energyDeclaration.keep': 'Whoever owes the declaration keeps a signed copy for ten years.',
@@ -5630,7 +5641,7 @@ export const pagesEn = {
   'quoteHeating.note.flanders.oilNewDay':
     'An oil boiler may not be placed if the permit was asked on or after 1 January 2022. Fill in that day.',
   'quoteHeating.note.flanders.oilReplace':
-    'Placing an oil boiler instead of another boiler or heating is only possible when there is no natural gas network in the street at the building, and it cannot be connected by drilling to a pipe across the street. Ask the network operator.',
+    'Placing an oil boiler instead of another boiler or heating is only possible when there is no natural gas network in the street at the building, or when the building cannot be connected by drilling to the pipe across the street. Ask the network operator.',
   'quoteHeating.note.flanders.gasNew':
     'The building gets no connection to the natural gas network: the permit for the new building was asked on or after 1 January 2025.',
   'quoteHeating.note.flanders.gasNewDay':
@@ -5641,6 +5652,8 @@ export const pagesEn = {
     'In a project with only new units, or units treated as new, heat may only come from electricity or renewable sources, or from an efficient heat network, since 1 January 2025. Ask Brussels Environment if you doubt that this permit falls under it.',
   'quoteHeating.note.brussels.newDay':
     'Since 1 January 2025 new buildings may only be heated with electricity or renewable sources, or by an efficient heat network. Fill in the day the permit was asked.',
+  'quoteHeating.note.brussels.unclear':
+    'Not clear: the permit was asked before the rule on electricity, renewable sources or a heat network began, but the boiler is placed after it. Ask Brussels Environment first.',
   'quoteHeating.note.brussels.major':
     'From 1 January 2030 heat in a major renovation may only come from electricity or renewable sources, or from an efficient heat network.',
   'quoteHeating.note.brussels.majorDay':
@@ -5654,7 +5667,7 @@ export const pagesEn = {
   'quoteHeating.note.europe.since2025':
     'A single split with less than 3 kg of this refrigerant may no longer be put on the market since 1 January 2025.',
   'quoteHeating.note.europe.from':
-    'From {date} this type may no longer be put on the market. If placing moves to that day or later, you need proof that the device was on the market before.',
+    'From {date} this type may no longer be put on the market. If placing moves to that day or later, you need proof that the device was on the market before, unless safety rules on that spot leave no other choice.',
   'quoteHeating.note.europe.passed':
     'From {date} this type may no longer be put on the market, and it may only be started up with proof that it was on the market before that day, or that safety rules on that spot leave no other choice. The operator, usually the customer, keeps the proof for five years.',
   'quoteHeating.note.europe.none': 'No European end date found for this power and refrigerant.',
@@ -11092,6 +11105,118 @@ export const pagesEn = {
   'afterSales.doc.signCompany': 'Signature of the company',
   'afterSales.doc.passOn':
     'The customer reported this defect to us. It concerns your work or product. Please look at it and tell us by {date} what you will do. We reserve all our rights.',
+  'suppliedProduct.link': 'About a product we supplied',
+  'suppliedProduct.back': 'Back to the complaint',
+  'suppliedProduct.title': 'A product we supplied',
+  'suppliedProduct.hint':
+    'For a boiler, window or tap you sold that breaks down. You decide whether it is a defect or wear, and what you offer. Flie sends nothing.',
+  'suppliedProduct.off':
+    'Your company does not keep complaint files at the moment. You can still remove what was recorded.',
+  'suppliedProduct.follows': 'What follows',
+  'suppliedProduct.check': 'Check:',
+  'suppliedProduct.empty': 'Nothing recorded yet. Fill in the facts below.',
+  'suppliedProduct.law':
+    'Only if this counts as a sale to a consumer. Old Civil Code, arts. 1649quater to 1649sexies, changed by the Act of 22 July 2026. Read by AI; no lawyer checked it.',
+  'suppliedProduct.facts': 'The facts',
+  'suppliedProduct.fromOrder': 'Take over from an order for this site',
+  'suppliedProduct.fromDevice': 'Take over from an appliance at this site',
+  'suppliedProduct.pick': 'Choose',
+  'suppliedProduct.deliveredHint':
+    'The delivery is the day the customer got it, not the day of the order or the invoice.',
+  'suppliedProduct.costs': 'Your own costs, for the supplier',
+  'suppliedProduct.wrong': 'Check this field: {field}',
+  'suppliedProduct.papers': 'Papers',
+  'suppliedProduct.choiceNot':
+    'This paper is for a sale to a consumer. You noted a business customer or contracting work.',
+  'suppliedProduct.removeTitle': 'Remove what is recorded',
+  'suppliedProduct.confirmRemove':
+    'Remove what is recorded about this product? The complaint stays.',
+  'suppliedProduct.buyer.private': 'A private customer',
+  'suppliedProduct.buyer.business': 'A business',
+  'suppliedProduct.job.sale': 'A sale, with or without installation',
+  'suppliedProduct.job.contracting': 'Contracting work',
+  'suppliedProduct.remedy.repair': 'Repair',
+  'suppliedProduct.remedy.replacement': 'Replacement',
+  'suppliedProduct.paper.choice': 'Repair or replacement: your choice',
+  'suppliedProduct.paper.letter': 'Letter to the supplier',
+  'suppliedProduct.field.buyer': 'Who bought it?',
+  'suppliedProduct.field.job': 'What was the job?',
+  'suppliedProduct.field.product': 'Product',
+  'suppliedProduct.field.serial': 'Serial number',
+  'suppliedProduct.field.supplier': 'Supplier',
+  'suppliedProduct.field.orderReference': 'Order number',
+  'suppliedProduct.field.deliveryNote': 'Delivery note',
+  'suppliedProduct.field.deliveredOn': 'Delivered to the customer on',
+  'suppliedProduct.field.foundOn': 'Defect found on',
+  'suppliedProduct.field.toldOn': 'Customer told of the choice on',
+  'suppliedProduct.field.remedy': 'The customer chose',
+  'suppliedProduct.field.remedyOn': 'Chosen on',
+  'suppliedProduct.field.earlierRepairOn': 'An earlier repair of this product was chosen on',
+  'suppliedProduct.field.ownHours': 'Your own hours',
+  'suppliedProduct.field.ownWorkCents': 'Price of those hours (€, without VAT)',
+  'suppliedProduct.field.materialsCents': 'Materials (€, without VAT)',
+  'suppliedProduct.note.business':
+    'The customer is a business: these consumer rules give no dates. Look at your contract.',
+  'suppliedProduct.note.contracting':
+    'You noted contracting work: the rules for a sale give no dates here. Look at your contract and the acceptance.',
+  'suppliedProduct.note.askBuyer':
+    'Fill in who bought it. The dates are only for a private customer.',
+  'suppliedProduct.note.askJob':
+    'Fill in what the job was. The texts do not settle whether a product you also place counts as a sale; ask your adviser when in doubt.',
+  'suppliedProduct.note.noDelivery': 'Delivery day missing: no end date can be shown.',
+  'suppliedProduct.note.twoYears':
+    'The two years end on {date}, or later if the period stood still during a repair, a replacement or talks.',
+  'suppliedProduct.note.reported': 'Reported {count} days after it was found.',
+  'suppliedProduct.note.reportedOne': 'Reported one day after it was found.',
+  'suppliedProduct.note.reportedSame': 'Reported on the day it was found.',
+  'suppliedProduct.note.reportBy':
+    'That is within the two months the customer has to report it, until {date}.',
+  'suppliedProduct.note.reportLate':
+    'The customer had two months to report it, until {date}, unless you agreed on longer.',
+  'suppliedProduct.note.claimBy':
+    'The customer can go to court until one year after finding it: {date}.',
+  'suppliedProduct.note.noFound': 'The day the defect was found is missing.',
+  'suppliedProduct.note.foundWithin':
+    'The defect was found on or before {date}, the end of the period.',
+  'suppliedProduct.note.foundAfter':
+    'The defect was found after {date}. The rules on hidden defects may still count.',
+  'suppliedProduct.note.tell':
+    'Since 3 October 2026 you tell the customer, before you repair or replace, that they may choose between the two. No day is noted.',
+  'suppliedProduct.note.told': 'The customer was told of the choice on {date}.',
+  'suppliedProduct.note.noRemedyDay':
+    'Fill in the day the customer chose repair: since 3 October 2026 that choice adds a year.',
+  'suppliedProduct.note.extended':
+    'One year added, once: {date}, or later if the period stood still.',
+  'suppliedProduct.note.extendedIf':
+    'The defect was found after the two years. The extra year, until {date} or later, counts only if the two years stood still long enough.',
+  'suppliedProduct.note.extendedBefore':
+    'The extra year was already added by the earlier repair: {date}, or later if the period stood still. A second repair adds none.',
+  'suppliedProduct.note.repairBefore':
+    'Repair was chosen before 3 October 2026, when the rule on the extra year began.',
+  'suppliedProduct.note.replacement': 'A replacement adds no extra year.',
+  'suppliedProduct.note.soldBefore':
+    'Not known: whether the extra year also counts for a product delivered before 3 October 2026. Ask your adviser.',
+  'suppliedProduct.doc.defect': 'What is wrong: {text}',
+  'suppliedProduct.doc.choose':
+    'You may choose between a free repair and a free replacement. Please tick your choice.',
+  'suppliedProduct.doc.repair': 'I choose repair.',
+  'suppliedProduct.doc.replacement': 'I choose replacement.',
+  'suppliedProduct.doc.year':
+    'If you choose repair, the legal guarantee of two years becomes one year longer. That happens once.',
+  'suppliedProduct.doc.limits':
+    'If your choice is impossible, or costs far more than the other, we tell you why and what we can do.',
+  'suppliedProduct.doc.sign': 'Name, date and signature of the customer',
+  'suppliedProduct.doc.passOn':
+    'You supplied us this product. Our customer, a consumer, reported the defect above, and we are dealing with it. These are our costs, without VAT:',
+  'suppliedProduct.doc.passOnPlain':
+    'You supplied us this product. Our customer reported the defect above, and we are dealing with it. These are our costs, without VAT:',
+  'suppliedProduct.doc.work': 'Our own work: {hours} hours, {amount}',
+  'suppliedProduct.doc.materials': 'Materials: {amount}',
+  'suppliedProduct.doc.total': 'Total: {amount}',
+  'suppliedProduct.doc.ask':
+    'Please repay these costs, or tell us by {date} what you propose. We reserve all our rights.',
+  'suppliedProduct.doc.law':
+    'When the defect comes from you, we may recover from you what we owe the consumer, and a clause that limits or excludes your liability does not count (old Civil Code, art. 1649sexies).',
   'held.title': 'Money held back and guarantees',
   'held.hint':
     'What others hold of your company, what you hold of subcontractors, and when to ask for it back.',

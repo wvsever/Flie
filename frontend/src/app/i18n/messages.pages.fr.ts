@@ -1658,7 +1658,7 @@ export const pagesFr: PageMessages = {
   'roofPremium.follows': 'Ce qui en découle',
   'roofPremium.check': 'Attention :',
   'roofPremium.law':
-    'Arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 6.4.1/5/2, § 3. Une prime par bâtiment. L’offre signée et une facture d’au moins 10 % de l’enlèvement accompagnent la première demande, et aucune ne peut avoir plus de deux ans. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Demandez au gestionnaire de réseau son formulaire et si une autre prime est cumulable.',
+    'Arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 6.4.1/5/2, § 3. Pour un bâtiment raccordé au réseau de distribution d’électricité, une prime par bâtiment. L’offre signée et une facture d’au moins 10 % de l’enlèvement accompagnent la première demande, et aucune ne peut avoir plus de deux ans. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Demandez au gestionnaire de réseau son formulaire, si une autre prime est cumulable et si une convention de politique énergétique exclut ce client.',
   'roofPremium.print': 'Imprimer cette fiche',
   'roofPremium.found': 'Trouvé',
   'roofPremium.missing': 'Manque',
@@ -1666,6 +1666,8 @@ export const pagesFr: PageMessages = {
   'roofPremium.yes': 'Oui',
   'roofPremium.no': 'Non',
   'roofPremium.areas': 'Surfaces et prix',
+  'roofPremium.areasHint':
+    'Le montant dépend de la surface du toit. Comptez une seule fois un toit dont la couverture et la sous-toiture contiennent de l’amiante ; les m² par type servent pour les documents.',
   'roofPremium.days': 'Jours',
   'roofPremium.daysHint': 'Vous pouvez aussi indiquer un jour prévu.',
   'roofPremium.papers': 'Trouvé sur les documents',
@@ -1676,6 +1678,7 @@ export const pagesFr: PageMessages = {
   'roofPremium.field.before2006':
     'A-t-il été raccordé au réseau, ou son permis demandé, avant le 1er janvier 2006 ?',
   'roofPremium.field.rebuilt': 'Est-il démoli et reconstruit ?',
+  'roofPremium.field.clearedDm2': 'Surface de toit débarrassée de l’amiante (m²)',
   'roofPremium.field.corrugatedDm2': 'Plaques ondulées en amiante (m²)',
   'roofPremium.field.slatesDm2': 'Ardoises en amiante (m²)',
   'roofPremium.field.underlayDm2': 'Sous-toiture en amiante (m²)',
@@ -1716,7 +1719,7 @@ export const pagesFr: PageMessages = {
   'roofPremium.empty':
     'Indiquez ce que vous savez. Le montant, les derniers jours et les documents manquants apparaîtront ici.',
   'roofPremium.confirm': 'Encore à confirmer : {list}',
-  'roofPremium.noArea': 'Indiquez les m² de toit en amiante pour voir le montant.',
+  'roofPremium.noArea': 'Indiquez la surface de toit assainie pour voir le montant.',
   'roofPremium.amount': '12 € par m² de toit assaini : {amount}.',
   'roofPremium.capped':
     'Au maximum {amount}, le prix de l’enlèvement et de l’évacuation hors TVA. À 12 € par m², ce serait {full}.',
@@ -1734,15 +1737,20 @@ export const pagesFr: PageMessages = {
     'L’offre n’a pas été signée dans les deux ans qui précèdent la première demande du {date}.',
   'roofPremium.date.invoiceMissing':
     'Il n’y avait pas encore de facture pour l’enlèvement lors de la première demande du {date}, et elle doit y être jointe.',
+  'roofPremium.date.invoiceOld':
+    'La première facture a plus de deux ans de plus que la première demande du {date}. Joignez-en une plus récente.',
   'roofPremium.date.serviceEarly':
     'Les panneaux solaires ont été mis en service avant la première facture de l’enlèvement, du {date}. Cela peut coûter toute la prime.',
   'roofPremium.date.notifyBy':
     'Les panneaux solaires doivent être déclarés au gestionnaire de réseau au plus tard le {date}.',
   'roofPremium.date.notifiedLate':
     'Les panneaux solaires ont été déclarés après le dernier jour, le {date}.',
+  'roofPremium.date.notifiedEarly':
+    'Les panneaux solaires ont été déclarés avant la première demande du {date}, alors que la règle compte deux ans après celle-ci. Demandez au gestionnaire de réseau.',
   'roofPremium.date.askBy': 'Le client doit demander le paiement au plus tard le {date}.',
   'roofPremium.date.askedLate': 'Le paiement a été demandé après le dernier jour, le {date}.',
-  'roofPremium.papersAll': 'Tout ce que les documents doivent mentionner est coché.',
+  'roofPremium.papersAll':
+    'Tout ce que Flie énumère est coché. La demande de paiement mentionne aussi le nombre de panneaux, la surface par panneau et le numéro donné par le gestionnaire de réseau.',
   'roofPremium.papersMissing':
     'Pas encore trouvé sur les documents : {count} sur 11. La liste figure ci-dessous.',
   'roofPremium.wrong':
@@ -1765,7 +1773,7 @@ export const pagesFr: PageMessages = {
   'energyDeclaration.newBuilding': 'Est-ce un bâtiment neuf ?',
   'energyDeclaration.yes': 'Oui',
   'energyDeclaration.no': 'Non',
-  'energyDeclaration.day.permitOn': 'Permis accordé',
+  'energyDeclaration.day.permitOn': 'Permis accordé, ou notification faite',
   'energyDeclaration.day.reporterOn': 'Rapporteur désigné',
   'energyDeclaration.day.startDeclaredOn': 'Déclaration de commencement déposée',
   'energyDeclaration.day.firstUseOn': 'Mise en usage du bâtiment',
@@ -1783,7 +1791,8 @@ export const pagesFr: PageMessages = {
   'energyDeclaration.who.company': 'En principe, votre entreprise est le déclarant.',
   'energyDeclaration.who.newOwner':
     'Les trois conditions sont notées : le nouveau propriétaire est le déclarant, par l’acte du {date}.',
-  'energyDeclaration.who.client': 'En général, le client est le déclarant.',
+  'energyDeclaration.who.client':
+    'Le déclarant est celui qui détient le permis ou a fait la notification. C’est en général le client ; si c’est votre entreprise, c’est elle.',
   'energyDeclaration.who.unknown':
     'Indiquez si votre entreprise construit ceci pour le vendre ; d’ici là, Flie ne sait pas qui est le déclarant.',
   'energyDeclaration.missing': 'Pas encore noté, donc l’obligation n’est pas transférée : {list}.',
@@ -1794,6 +1803,8 @@ export const pagesFr: PageMessages = {
   'energyDeclaration.noLastDay':
     'Le dernier jour de la déclaration n’est pas connu. Indiquez s’il s’agit d’un bâtiment neuf, le jour du permis et la mise en usage ou la fin des travaux.',
   'energyDeclaration.lastDay': 'La déclaration doit être déposée au plus tard le {date}.',
+  'energyDeclaration.lastDayOpen':
+    'La déclaration doit être déposée au plus tard le {date}, et peut-être plus tôt : douze mois après la mise en usage ou la fin des travaux, et jamais plus de six ans après le permis. Indiquez le jour manquant.',
   'energyDeclaration.lastDayPast':
     'Le dernier jour de la déclaration était le {date}. Appelez votre rapporteur.',
   'energyDeclaration.keep': 'Le déclarant conserve un exemplaire signé pendant dix ans.',
@@ -5788,7 +5799,7 @@ export const pagesFr: PageMessages = {
   'quoteHeating.note.flanders.oilNewDay':
     'Une chaudière au mazout est interdite si le permis a été demandé à partir du 1er janvier 2022. Indiquez ce jour.',
   'quoteHeating.note.flanders.oilReplace':
-    'Remplacer une chaudière ou un autre chauffage par une chaudière au mazout n’est possible que s’il n’y a pas de réseau de gaz naturel dans la rue à hauteur du bâtiment, et si un forage vers la conduite d’en face est impossible. Demandez-le au gestionnaire de réseau.',
+    'Remplacer une chaudière ou un autre chauffage par une chaudière au mazout n’est possible que s’il n’y a pas de réseau de gaz naturel dans la rue à hauteur du bâtiment, ou si le bâtiment ne peut pas être raccordé par forage à la conduite d’en face. Demandez-le au gestionnaire de réseau.',
   'quoteHeating.note.flanders.gasNew':
     'Le bâtiment n’obtient pas de raccordement au réseau de gaz naturel : le permis de la nouvelle construction a été demandé à partir du 1er janvier 2025.',
   'quoteHeating.note.flanders.gasNewDay':
@@ -5799,6 +5810,8 @@ export const pagesFr: PageMessages = {
     'Dans un projet composé uniquement d’unités neuves ou assimilées, la chaleur ne peut venir, depuis le 1er janvier 2025, que de l’électricité ou de sources renouvelables, ou d’un réseau de chaleur efficace. En cas de doute sur ce permis, demandez à Bruxelles Environnement.',
   'quoteHeating.note.brussels.newDay':
     'Depuis le 1er janvier 2025, un nouveau bâtiment ne peut être chauffé qu’à l’électricité ou avec des sources renouvelables, ou par un réseau de chaleur efficace. Indiquez le jour de la demande de permis.',
+  'quoteHeating.note.brussels.unclear':
+    'Pas clair : le permis a été demandé avant le début de la règle sur l’électricité, les sources renouvelables ou un réseau de chaleur, mais la chaudière est placée après. Demandez d’abord à Bruxelles Environnement.',
   'quoteHeating.note.brussels.major':
     'À partir du 1er janvier 2030, la chaleur d’une rénovation lourde ne peut venir que de l’électricité ou de sources renouvelables, ou d’un réseau de chaleur efficace.',
   'quoteHeating.note.brussels.majorDay':
@@ -5812,7 +5825,7 @@ export const pagesFr: PageMessages = {
   'quoteHeating.note.europe.since2025':
     'Un système split simple contenant moins de 3 kg de ce fluide ne peut plus être mis sur le marché depuis le 1er janvier 2025.',
   'quoteHeating.note.europe.from':
-    'À partir du {date}, ce type ne pourra plus être mis sur le marché. Si le placement est reporté à ce jour ou plus tard, il faudra prouver que l’appareil était déjà sur le marché.',
+    'À partir du {date}, ce type ne pourra plus être mis sur le marché. Si le placement est reporté à ce jour ou plus tard, il faudra prouver que l’appareil était déjà sur le marché, sauf si des règles de sécurité à cet endroit ne laissent pas d’autre choix.',
   'quoteHeating.note.europe.passed':
     'À partir du {date}, ce type ne peut plus être mis sur le marché. Il ne peut être mis en service qu’avec la preuve qu’il était sur le marché avant ce jour, ou que les règles de sécurité à cet endroit ne permettent rien d’autre. L’exploitant, en général le client, garde cette preuve cinq ans.',
   'quoteHeating.note.europe.none':
@@ -11400,6 +11413,119 @@ export const pagesFr: PageMessages = {
   'afterSales.doc.signCompany': 'Signature de l’entreprise',
   'afterSales.doc.passOn':
     'Le client nous a signalé ce défaut. Il concerne votre travail ou votre produit. Merci de l’examiner et de nous dire pour le {date} ce que vous ferez. Nous réservons tous nos droits.',
+  'suppliedProduct.link': 'À propos d’un produit que nous avons fourni',
+  'suppliedProduct.back': 'Retour à la plainte',
+  'suppliedProduct.title': 'Un produit que nous avons fourni',
+  'suppliedProduct.hint':
+    'Pour une chaudière, une fenêtre ou un robinet que vous avez vendu et qui tombe en panne. Vous décidez s’il s’agit d’un défaut ou d’usure, et de ce que vous proposez. Flie n’envoie rien.',
+  'suppliedProduct.off':
+    'Votre entreprise ne tient pas de dossiers de plaintes pour le moment. Vous pouvez encore supprimer ce qui a été noté.',
+  'suppliedProduct.follows': 'Ce qui en découle',
+  'suppliedProduct.check': 'À vérifier :',
+  'suppliedProduct.empty': 'Rien n’est encore noté. Complétez les données ci-dessous.',
+  'suppliedProduct.law':
+    'Uniquement si ceci compte comme une vente à un consommateur. Ancien Code civil, art. 1649quater à 1649sexies, modifié par la loi du 22 juillet 2026. Lu par une IA ; aucun juriste ne l’a vérifié.',
+  'suppliedProduct.facts': 'Les données',
+  'suppliedProduct.fromOrder': 'Reprendre d’une commande pour ce chantier',
+  'suppliedProduct.fromDevice': 'Reprendre d’un appareil sur ce chantier',
+  'suppliedProduct.pick': 'Choisir',
+  'suppliedProduct.deliveredHint':
+    'La livraison est le jour où le client l’a reçu, pas le jour de la commande ou de la facture.',
+  'suppliedProduct.costs': 'Vos propres coûts, pour le fournisseur',
+  'suppliedProduct.wrong': 'Vérifiez ce champ : {field}',
+  'suppliedProduct.papers': 'Documents',
+  'suppliedProduct.choiceNot':
+    'Ce document concerne une vente à un consommateur. Vous avez noté un client professionnel ou une entreprise de travaux.',
+  'suppliedProduct.removeTitle': 'Supprimer ce qui est noté',
+  'suppliedProduct.confirmRemove': 'Supprimer ce qui est noté sur ce produit ? La plainte reste.',
+  'suppliedProduct.buyer.private': 'Un client particulier',
+  'suppliedProduct.buyer.business': 'Une entreprise',
+  'suppliedProduct.job.sale': 'Une vente, avec ou sans installation',
+  'suppliedProduct.job.contracting': 'Une entreprise de travaux',
+  'suppliedProduct.remedy.repair': 'Réparation',
+  'suppliedProduct.remedy.replacement': 'Remplacement',
+  'suppliedProduct.paper.choice': 'Réparation ou remplacement : votre choix',
+  'suppliedProduct.paper.letter': 'Lettre au fournisseur',
+  'suppliedProduct.field.buyer': 'Qui l’a acheté ?',
+  'suppliedProduct.field.job': 'Quelle était la mission ?',
+  'suppliedProduct.field.product': 'Produit',
+  'suppliedProduct.field.serial': 'Numéro de série',
+  'suppliedProduct.field.supplier': 'Fournisseur',
+  'suppliedProduct.field.orderReference': 'Numéro de commande',
+  'suppliedProduct.field.deliveryNote': 'Bon de livraison',
+  'suppliedProduct.field.deliveredOn': 'Livré au client le',
+  'suppliedProduct.field.foundOn': 'Défaut constaté le',
+  'suppliedProduct.field.toldOn': 'Client informé du choix le',
+  'suppliedProduct.field.remedy': 'Le client a choisi',
+  'suppliedProduct.field.remedyOn': 'Choisi le',
+  'suppliedProduct.field.earlierRepairOn':
+    'Une réparation antérieure de ce produit a été choisie le',
+  'suppliedProduct.field.ownHours': 'Vos propres heures',
+  'suppliedProduct.field.ownWorkCents': 'Prix de ces heures (€, hors TVA)',
+  'suppliedProduct.field.materialsCents': 'Matériaux (€, hors TVA)',
+  'suppliedProduct.note.business':
+    'Le client est une entreprise : ces règles pour consommateurs ne donnent pas de dates. Regardez votre contrat.',
+  'suppliedProduct.note.contracting':
+    'Vous avez noté une entreprise de travaux : les règles de la vente ne donnent pas de dates ici. Regardez votre contrat et la réception.',
+  'suppliedProduct.note.askBuyer':
+    'Indiquez qui l’a acheté. Les dates ne valent que pour un client particulier.',
+  'suppliedProduct.note.askJob':
+    'Indiquez quelle était la mission. Les textes ne tranchent pas si un produit que vous placez aussi compte comme une vente ; en cas de doute, demandez à votre conseiller.',
+  'suppliedProduct.note.noDelivery':
+    'Jour de livraison manquant : aucune date de fin ne peut être montrée.',
+  'suppliedProduct.note.twoYears':
+    'Les deux ans se terminent le {date}, ou plus tard si le délai a été suspendu pendant une réparation, un remplacement ou des négociations.',
+  'suppliedProduct.note.reported': 'Signalé {count} jours après la constatation.',
+  'suppliedProduct.note.reportedOne': 'Signalé un jour après la constatation.',
+  'suppliedProduct.note.reportedSame': 'Signalé le jour de la constatation.',
+  'suppliedProduct.note.reportBy':
+    'C’est dans les deux mois dont le client dispose pour le signaler, jusqu’au {date}.',
+  'suppliedProduct.note.reportLate':
+    'Le client avait deux mois pour le signaler, jusqu’au {date}, sauf si vous avez convenu d’un délai plus long.',
+  'suppliedProduct.note.claimBy':
+    'Le client peut aller en justice jusqu’à un an après la constatation : {date}.',
+  'suppliedProduct.note.noFound': 'Le jour de la constatation du défaut manque.',
+  'suppliedProduct.note.foundWithin':
+    'Le défaut a été constaté au plus tard le {date}, fin du délai.',
+  'suppliedProduct.note.foundAfter':
+    'Le défaut a été constaté après le {date}. Les règles sur les vices cachés peuvent encore jouer.',
+  'suppliedProduct.note.tell':
+    'Depuis le 3 octobre 2026, vous dites au client, avant de réparer ou de remplacer, qu’il peut choisir entre les deux. Aucun jour n’est noté.',
+  'suppliedProduct.note.told': 'Le client a été informé du choix le {date}.',
+  'suppliedProduct.note.noRemedyDay':
+    'Indiquez le jour où le client a choisi la réparation : depuis le 3 octobre 2026, ce choix ajoute un an.',
+  'suppliedProduct.note.extended':
+    'Un an s’ajoute, une seule fois : {date}, ou plus tard si le délai a été suspendu.',
+  'suppliedProduct.note.extendedIf':
+    'Le défaut a été constaté après les deux ans. L’année supplémentaire, jusqu’au {date} ou plus tard, ne vaut que si les deux ans ont été suspendus assez longtemps.',
+  'suppliedProduct.note.extendedBefore':
+    'L’année supplémentaire a déjà été ajoutée par la réparation antérieure : {date}, ou plus tard si le délai a été suspendu. Une deuxième réparation n’ajoute rien.',
+  'suppliedProduct.note.repairBefore':
+    'La réparation a été choisie avant le 3 octobre 2026, début de la règle sur l’année supplémentaire.',
+  'suppliedProduct.note.replacement': 'Un remplacement n’ajoute pas d’année.',
+  'suppliedProduct.note.soldBefore':
+    'Inconnu : si l’année supplémentaire vaut aussi pour un produit livré avant le 3 octobre 2026. Demandez à votre conseiller.',
+  'suppliedProduct.doc.defect': 'Ce qui ne va pas : {text}',
+  'suppliedProduct.doc.choose':
+    'Vous pouvez choisir entre une réparation gratuite et un remplacement gratuit. Cochez votre choix.',
+  'suppliedProduct.doc.repair': 'Je choisis la réparation.',
+  'suppliedProduct.doc.replacement': 'Je choisis le remplacement.',
+  'suppliedProduct.doc.year':
+    'Si vous choisissez la réparation, la garantie légale de deux ans est prolongée d’un an. Cela n’arrive qu’une fois.',
+  'suppliedProduct.doc.limits':
+    'Si votre choix est impossible, ou coûte bien plus que l’autre, nous vous disons pourquoi et ce que nous pouvons faire.',
+  'suppliedProduct.doc.sign': 'Nom, date et signature du client',
+  'suppliedProduct.doc.passOn':
+    'Vous nous avez fourni ce produit. Notre client, un consommateur, a signalé le défaut ci-dessus, et nous nous en occupons. Voici nos coûts, hors TVA :',
+  'suppliedProduct.doc.passOnPlain':
+    'Vous nous avez fourni ce produit. Notre client a signalé le défaut ci-dessus, et nous nous en occupons. Voici nos coûts, hors TVA :',
+  'suppliedProduct.doc.work': 'Notre propre travail : {hours} heures, {amount}',
+  'suppliedProduct.doc.materials': 'Matériaux : {amount}',
+  'suppliedProduct.doc.total': 'Total : {amount}',
+  'suppliedProduct.doc.ask':
+    'Merci de rembourser ces coûts, ou de nous dire pour le {date} ce que vous proposez. Nous réservons tous nos droits.',
+  'suppliedProduct.doc.law':
+    'Si le défaut vient de vous, nous pouvons récupérer auprès de vous ce que nous devons au consommateur, et une clause qui limite ou exclut votre responsabilité ne compte pas (ancien Code civil, art. 1649sexies).',
   'held.title': 'Retenues et garanties',
   'held.hint':
     'Ce que d’autres retiennent de votre entreprise, ce que vous retenez de sous-traitants, et quand le redemander.',

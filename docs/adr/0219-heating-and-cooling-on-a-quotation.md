@@ -21,6 +21,6 @@ A company list of models, keeping the answers with the quotation, the line "on t
 
 ## Consequences
 
-Whether the heating or the cooling power counts is not settled in the text, and the card says so. The Brussels copy goes to 28 March 2025. The Brussels rule for new buildings counts "à partir du 1er janvier 2025" for a project with a permit request; the card reads that as requests from that day and advises to ask Brussels Environment when in doubt. This is an AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
+Whether the heating or the cooling power counts is not settled in the text, and the card says so. The Brussels copy goes to 28 March 2025. The Brussels rule for new buildings counts "à partir du 1er janvier 2025" for a project with a permit request; the card reads that as requests from that day, and says that it is not clear when the request is older but the boiler is placed after it. From one year after a European date, a supplier also needs proof to pass a device on (art. 11(1)); the card asks for that document in every case. This is an AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-03941930-1788-4581-9638-6d3c9548525d](../evidence/ev-03941930-1788-4581-9638-6d3c9548525d.md).

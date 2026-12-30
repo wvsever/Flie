@@ -61,18 +61,30 @@ describe('who owes the declaration', () => {
 
 describe('the last day of the declaration', () => {
   it('counts twelve months from the first use or the end, within six years of the permit', () => {
-    expect(declareBy(declaration({ firstUseOn: '2027-03-15' }))).toBe('2028-03-15');
-    expect(declareBy(declaration({ firstUseOn: '2027-03-15', worksEndedOn: '2027-02-01' }))).toBe(
-      '2028-02-01',
-    );
-    expect(declareBy(declaration({ firstUseOn: '2027-03-15', permitOn: '2022-02-01' }))).toBe(
-      '2028-02-01',
-    );
+    const firstUseOn = '2027-03-15';
+    const last = (over: Partial<EnergyDeclaration>) => declareBy(declaration(over));
+    expect(last({ firstUseOn, permitOn: '2025-02-01' })).toEqual({
+      date: '2028-03-15',
+      open: false,
+    });
+    expect(last({ firstUseOn, permitOn: '2022-02-01' })).toEqual({
+      date: '2028-02-01',
+      open: false,
+    });
+    // One of the two days is missing, so it can still be earlier.
+    expect(last({ firstUseOn, worksEndedOn: '2027-02-01' })).toEqual({
+      date: '2028-02-01',
+      open: true,
+    });
+    expect(last({ permitOn: '2025-02-01' })).toEqual({ date: '2031-02-01', open: true });
   });
 
   it('counts six years from the permit for other works, and guesses nothing', () => {
     const other = { newBuilding: false, firstUseOn: '2027-03-15' };
-    expect(declareBy(declaration({ ...other, permitOn: '2024-05-06' }))).toBe('2030-05-06');
+    expect(declareBy(declaration({ ...other, permitOn: '2024-05-06' }))).toEqual({
+      date: '2030-05-06',
+      open: false,
+    });
     expect(declareBy(declaration(other))).toBeNull();
     expect(declareBy(declaration({ newBuilding: null, permitOn: '2024-05-06' }))).toBeNull();
     expect(declareBy(null)).toBeNull();

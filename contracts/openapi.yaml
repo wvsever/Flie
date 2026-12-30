@@ -12451,6 +12451,105 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /after-sales/{id}/product:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSuppliedProduct
+      summary: The product a complaint is about, when the company supplied it (administrators, BC95, ADR 0220).
+      description: >-
+        While the company choice afterSales is off, enabled is false and only recorded is told, so that a record can be
+        removed. The record is stored encrypted (ADR 0153); 503 personal-data-key-missing without a key,
+        personal-data-unreadable when it does not open. Suggestions are the orders and devices of the file's site.
+      responses:
+        '200':
+          description: The record, with what the file and the site hold.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, recorded]
+                properties:
+                  enabled: { type: boolean }
+                  recorded: { type: boolean }
+                  reportedOn: { type: string, format: date }
+                  supplier: { type: [string, 'null'] }
+                  supplierReference: { type: [string, 'null'] }
+                  description: { type: string }
+                  product:
+                    oneOf:
+                      - $ref: '#/components/schemas/SuppliedProduct'
+                      - type: 'null'
+                  suggestions:
+                    type: object
+                    required: [orders, devices]
+                    properties:
+                      orders:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, supplier, reference, orderedOn, items, deliveryNote]
+                          properties:
+                            id: { type: string, format: uuid }
+                            supplier: { type: string }
+                            reference: { type: [string, 'null'] }
+                            orderedOn: { type: string, format: date }
+                            items: { type: string }
+                            deliveryNote: { type: [string, 'null'] }
+                      devices:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, name, serial]
+                          properties:
+                            id: { type: string, format: uuid }
+                            name: { type: string }
+                            serial: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveSuppliedProduct
+      summary: Record the product against the version read (administrators).
+      description: >-
+        Version 0 records it for the first time. 409 switched-off while the company choice is off, stale-version when
+        somebody saved since; 503 personal-data-key-missing without a key, and nothing is stored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SuppliedProductFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [product]
+                properties:
+                  product: { $ref: '#/components/schemas/SuppliedProduct' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSuppliedProduct
+      summary: Remove the record (administrators); also while the company choice is off and without a key.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /after-sales/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -26201,6 +26300,7 @@ components:
         heated: { type: [boolean, 'null'] }
         before2006: { type: [boolean, 'null'] }
         rebuilt: { type: [boolean, 'null'] }
+        clearedDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
         underlayDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
         slatesDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
         corrugatedDm2: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
@@ -31736,6 +31836,33 @@ components:
         reasonsAskedOn: { type: [string, 'null'], format: date }
         reasonsSentOn: { type: [string, 'null'], format: date }
         version: { type: integer, minimum: 0 }
+    SuppliedProductFields:
+      type: object
+      description: Typed by the office. Null is not known. Amounts are euro cents without VAT.
+      properties:
+        buyer: { enum: [private, business, null] }
+        job: { enum: [sale, contracting, null] }
+        product: { type: [string, 'null'], maxLength: 120 }
+        serial: { type: [string, 'null'], maxLength: 80 }
+        supplier: { type: [string, 'null'], maxLength: 120 }
+        orderReference: { type: [string, 'null'], maxLength: 60 }
+        deliveryNote: { type: [string, 'null'], maxLength: 60 }
+        deliveredOn: { type: [string, 'null'], format: date }
+        foundOn: { type: [string, 'null'], format: date }
+        toldOn: { type: [string, 'null'], format: date }
+        remedy: { enum: [repair, replacement, null] }
+        remedyOn: { type: [string, 'null'], format: date }
+        earlierRepairOn: { type: [string, 'null'], format: date }
+        ownMinutes: { type: [integer, 'null'], minimum: 0, maximum: 60000 }
+        ownWorkCents: { type: [integer, 'null'], minimum: 0 }
+        materialsCents: { type: [integer, 'null'], minimum: 0 }
+    SuppliedProduct:
+      allOf:
+        - $ref: '#/components/schemas/SuppliedProductFields'
+        - type: object
+          required: [version]
+          properties:
+            version: { type: integer, minimum: 1 }
     RenovationLoanFields:
       type: object
       required: [lender]

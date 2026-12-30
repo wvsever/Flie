@@ -35,7 +35,7 @@ import {
   type RoofPremiumPage,
 } from './roof-premium-rules';
 
-const AMOUNTS: readonly RoofAmount[] = [...ROOF_KINDS, ...ROOF_PRICES, 'panelDm2'];
+const AMOUNTS: readonly RoofAmount[] = ['clearedDm2', ...ROOF_KINDS, ...ROOF_PRICES, 'panelDm2'];
 const FIELDS = [...ROOF_ANSWERS, ...AMOUNTS, 'panelCount', ...ROOF_DAYS] as const;
 type Field = (typeof FIELDS)[number];
 type Draft = Readonly<Record<Field, string>>;
@@ -133,6 +133,7 @@ const draftOf = (facts: RoofFacts): Draft =>
                 />
               }
               <h3>{{ i18n.t('roofPremium.areas') }}</h3>
+              <p class="muted small">{{ i18n.t('roofPremium.areasHint') }}</p>
               @for (field of amountFields; track field) {
                 <flie-form-field
                   [name]="field"

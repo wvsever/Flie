@@ -175,16 +175,22 @@ export default class EnergyDeclarationForProject implements OnInit {
     if (given !== null)
       lines.push(
         this.i18n.t(
-          by !== null && given > by ? 'energyDeclaration.filedLate' : 'energyDeclaration.filed',
-          { date: day(given), by: by === null ? '' : day(by) },
+          by !== null && given > by.date
+            ? 'energyDeclaration.filedLate'
+            : 'energyDeclaration.filed',
+          { date: day(given), by: by === null ? '' : day(by.date) },
         ),
       );
     else if (by === null) lines.push(this.i18n.t('energyDeclaration.noLastDay'));
     else
       lines.push(
         this.i18n.t(
-          by < this.today() ? 'energyDeclaration.lastDayPast' : 'energyDeclaration.lastDay',
-          { date: day(by) },
+          by.date < this.today()
+            ? 'energyDeclaration.lastDayPast'
+            : by.open
+              ? 'energyDeclaration.lastDayOpen'
+              : 'energyDeclaration.lastDay',
+          { date: day(by.date) },
         ),
       );
     if (who.kind === 'company') lines.push(this.i18n.t('energyDeclaration.keep'));

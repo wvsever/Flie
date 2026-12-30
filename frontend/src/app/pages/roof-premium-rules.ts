@@ -2,7 +2,7 @@ import { addMonths } from './maintenance-rules';
 
 /** The facts of the premium for an asbestos roof replaced under solar panels (BC111, ADR 0218). */
 export const ROOF_ANSWERS = ['home', 'heated', 'before2006', 'rebuilt'] as const;
-/** Kinds of asbestos roofing; square decimetres. */
+/** Kinds of asbestos roofing, for the papers only: covering and underlay can lie on one roof. */
 export const ROOF_KINDS = ['corrugatedDm2', 'slatesDm2', 'underlayDm2'] as const;
 export const ROOF_PRICES = ['removalCents', 'disposalCents'] as const;
 export const ROOF_DAYS = [
@@ -30,7 +30,8 @@ export type RoofAnswer = (typeof ROOF_ANSWERS)[number];
 export type RoofDay = (typeof ROOF_DAYS)[number];
 export type RoofPaper = (typeof ROOF_PAPERS)[number];
 /** Typed with two decimals and kept as whole hundredths. */
-export type RoofAmount = (typeof ROOF_KINDS)[number] | (typeof ROOF_PRICES)[number] | 'panelDm2';
+export type RoofAmount =
+  'clearedDm2' | (typeof ROOF_KINDS)[number] | (typeof ROOF_PRICES)[number] | 'panelDm2';
 
 export type RoofFacts = Readonly<
   Record<RoofAnswer, boolean | null> &
@@ -60,9 +61,6 @@ export function exclusions(facts: RoofFacts | null, inFlanders: boolean): RoofEx
   ];
 }
 
-export const clearedDm2 = (facts: RoofFacts): number =>
-  ROOF_KINDS.reduce((sum, kind) => sum + (facts[kind] ?? 0), 0);
-
 export interface RoofAmounts {
   readonly full: number;
   /** Removal and disposal together, without VAT; null while one of the two is not known. */
@@ -72,7 +70,8 @@ export interface RoofAmounts {
 
 /** "12 euro per m2 dakoppervlakte", never more than the cost of removal and disposal. */
 export function roofAmounts(facts: RoofFacts): RoofAmounts | null {
-  const area = clearedDm2(facts);
+  // The roof area, so a covering and its underlay count once.
+  const area = facts.clearedDm2 ?? 0;
   if (area === 0) return null;
   const full = area * CENTS_PER_DM2;
   const { removalCents, disposalCents } = facts;
@@ -85,7 +84,7 @@ export function roofAmounts(facts: RoofFacts): RoofAmounts | null {
 export function panelShare(
   facts: RoofFacts,
 ): { readonly panels: number; readonly needed: number; readonly enough: boolean } | null {
-  const area = clearedDm2(facts);
+  const area = facts.clearedDm2 ?? 0;
   const { panelCount, panelDm2 } = facts;
   if (area === 0 || panelCount === null || panelDm2 === null) return null;
   const panels = panelCount * panelDm2;
@@ -95,11 +94,13 @@ export function panelShare(
 export type RoofDateNote =
   | 'quoteOutside'
   | 'invoiceMissing'
+  | 'invoiceOld'
   | 'activateBy'
   | 'activatedLate'
   | 'serviceEarly'
   | 'notifyBy'
   | 'notifiedLate'
+  | 'notifiedEarly'
   | 'askBy'
   | 'askedLate';
 export interface DateLine {
@@ -135,6 +136,8 @@ export function dateLines(facts: RoofFacts, today: string): DateLine[] {
     // So does an invoice for at least a tenth of the removal.
     if (firstInvoiceOn !== null && firstInvoiceOn > activationOn)
       lines.push({ note: 'invoiceMissing', date: activationOn, warn: true });
+    if (firstInvoiceOn !== null && addMonths(firstInvoiceOn, 24) < activationOn)
+      lines.push({ note: 'invoiceOld', date: activationOn, warn: true });
   }
   if (serviceOn !== null && firstInvoiceOn !== null && serviceOn < firstInvoiceOn)
     lines.push({ note: 'serviceEarly', date: firstInvoiceOn, warn: true });
@@ -143,8 +146,12 @@ export function dateLines(facts: RoofFacts, today: string): DateLine[] {
     activationOn === null ? null : addMonths(activationOn, 24),
     LAST_NOTICE,
   );
-  if (notifiedOn !== null) late('notifiedLate', notifiedOn, notice);
-  else if (serviceOn !== null || activationOn !== null) by('notifyBy', notice);
+  if (notifiedOn !== null) {
+    late('notifiedLate', notifiedOn, notice);
+    // "binnen de twee jaar na de aanvraag tot activatie".
+    if (activationOn !== null && notifiedOn < activationOn)
+      lines.push({ note: 'notifiedEarly', date: activationOn, warn: true });
+  } else if (serviceOn !== null || activationOn !== null) by('notifyBy', notice);
   if (notifiedOn !== null) {
     const request = first(addMonths(notifiedOn, 3), LAST_REQUEST);
     if (paymentAskedOn === null) by('askBy', request);

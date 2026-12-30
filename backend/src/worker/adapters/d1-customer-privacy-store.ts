@@ -4,6 +4,7 @@ import type {
   CustomerPrivacyStore,
 } from '../../application/privacy-ports';
 import { RENOVATION_LOAN_SCOPE } from '../../application/renovation-loans';
+import { SUPPLIED_PRODUCT_SCOPE } from '../../application/supplied-products';
 import type { RecordSealer } from '../../application/sealed-records';
 import { ERASED_CUSTOMER_PREFIX, ERASED_EMAIL } from '../../domain/customers';
 
@@ -124,6 +125,15 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
 const THEIR_QUOTATIONS = `SELECT q.id FROM quotations q WHERE q.project_id IN
   (SELECT a.project_id FROM customer_project_access a WHERE a.customer_id = ?1)`;
 
+/**
+ * Complaint files about the customer: what they reported themselves, and those at the sites of the
+ * projects they have or had access to. ?1 is the customer id.
+ */
+const THEIR_COMPLAINTS = `SELECT f.id FROM after_sales_files f WHERE f.id IN
+    (SELECT r.file_id FROM customer_defect_reports r WHERE r.customer_id = ?1)
+  OR f.worksite_id IN (SELECT s.id FROM worksites s
+    JOIN customer_project_access a ON a.project_id = s.project_id WHERE a.customer_id = ?1)`;
+
 /** D1 implementation of a customer's export and erasure. */
 export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
   constructor(
@@ -164,13 +174,32 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            ORDER BY l.created_at, l.quotation_id`,
         )
         .bind(customerId),
+      this.db
+        .prepare(
+          `SELECT p.file_id AS fileId, p.sealed, p.created_at AS createdAt, p.updated_at AS updatedAt
+           FROM supplied_products p WHERE p.file_id IN (${THEIR_COMPLAINTS})
+           ORDER BY p.created_at, p.file_id`,
+        )
+        .bind(customerId),
     ]);
-    const loans = (results.at(-1)?.results ?? []) as {
-      quotationId: string;
-      sealed: string;
-      createdAt: string;
-      updatedAt: string;
-    }[];
+    interface Sealed {
+      readonly sealed: string;
+      readonly createdAt: string;
+      readonly updatedAt: string;
+    }
+    const loans = (results.at(-2)?.results ?? []) as (Sealed & { quotationId: string })[];
+    const products = (results.at(-1)?.results ?? []) as (Sealed & { fileId: string })[];
+    /** A record that does not open is named, never left out. */
+    const open = async (
+      scope: string,
+      id: string,
+      { sealed, ...row }: Sealed,
+    ): Promise<Record<string, unknown>> => {
+      const facts = await this.sealer?.open(scope, id, sealed);
+      return typeof facts === 'object' && facts !== null
+        ? { ...row, ...facts }
+        : { ...row, unreadable: true };
+    };
     return {
       ...Object.fromEntries(
         SECTIONS.map((section, index) => [
@@ -179,13 +208,10 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
         ]),
       ),
       renovationLoans: await Promise.all(
-        loans.map(async ({ sealed, ...row }) => {
-          const facts = await this.sealer?.open(RENOVATION_LOAN_SCOPE, row.quotationId, sealed);
-          // A record that does not open is named, never left out.
-          return typeof facts === 'object' && facts !== null
-            ? { ...row, ...facts }
-            : { ...row, unreadable: true };
-        }),
+        loans.map((loan) => open(RENOVATION_LOAN_SCOPE, loan.quotationId, loan)),
+      ),
+      suppliedProducts: await Promise.all(
+        products.map((product) => open(SUPPLIED_PRODUCT_SCOPE, product.fileId, product)),
       ),
     };
   }
@@ -248,6 +274,11 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
            AND action LIKE 'quotation.renovation-loan-%'
            AND resource_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
         `DELETE FROM renovation_loans WHERE quotation_id IN (${THEIR_QUOTATIONS}) AND ${erased}`,
+        // Before the reports and the access rows: they say which complaints are the customer's.
+        `DELETE FROM audit_events WHERE resource_type = 'after-sales-file'
+           AND action LIKE 'after-sales-file.supplied-product-%'
+           AND resource_id IN (${THEIR_COMPLAINTS}) AND ${erased}`,
+        `DELETE FROM supplied_products WHERE file_id IN (${THEIR_COMPLAINTS}) AND ${erased}`,
         // Nobody can read a signed copy from here on; the nightly run deletes it (ADR 0067).
         `UPDATE quotation_signed_copies SET revision_id = NULL WHERE revision_id IN
            (SELECT r.id FROM quotation_revisions r WHERE r.quotation_id IN (${THEIR_QUOTATIONS}))

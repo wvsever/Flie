@@ -9,6 +9,7 @@ import { answer, day, reading, refuse, whole, type Body, type Read } from './rec
 export const ROOF_ANSWERS = ['home', 'heated', 'before2006', 'rebuilt'] as const;
 /** Whole numbers: areas in square decimetres, prices in cents without VAT. */
 export const ROOF_NUMBERS = [
+  'clearedDm2',
   'underlayDm2',
   'slatesDm2',
   'corrugatedDm2',

@@ -37,6 +37,7 @@ export type HeatingNote =
   | 'brussels.oil'
   | 'brussels.new'
   | 'brussels.newDay'
+  | 'brussels.unclear'
   | 'brussels.major'
   | 'brussels.majorDay'
   | 'wallonia.oil'
@@ -70,13 +71,27 @@ function fromPermit(
   return permitOn >= from ? [line(applies, true)] : [];
 }
 
+/** The code dates the heating system, not clearly the request, so an older permit stays open. */
+function brusselsUnits(
+  { permitOn, placedOn }: HeatingFacts,
+  from: string,
+  applies: HeatingNote,
+  depends: HeatingNote,
+): HeatingLine[] {
+  return permitOn !== null && permitOn < from && placedOn >= from
+    ? [line('brussels.unclear', true)]
+    : fromPermit(permitOn, from, applies, depends);
+}
+
 function boilerLines(facts: HeatingFacts, region: HeatingRegion, works: Works): HeatingLine[] {
   const { permitOn, placedOn } = facts;
   const oil = facts.device === 'oil';
   switch (region) {
     case 'flanders':
       if (oil)
-        return works === 'existing'
+        // A major renovation with an older permit is still an existing building.
+        return works === 'existing' ||
+          (works === 'major' && permitOn !== null && permitOn < '2022-01-01')
           ? [line('flanders.oilReplace', true)]
           : fromPermit(permitOn, '2022-01-01', 'flanders.oilNew', 'flanders.oilNewDay');
       return works === 'new'
@@ -87,9 +102,9 @@ function boilerLines(facts: HeatingFacts, region: HeatingRegion, works: Works): 
         // "placée après le 1er juin 2025".
         ...(oil ? [placedOn > '2025-06-01' ? line('brussels.oil', true) : null] : []),
         ...(works === 'new'
-          ? fromPermit(permitOn, '2025-01-01', 'brussels.new', 'brussels.newDay')
+          ? brusselsUnits(facts, '2025-01-01', 'brussels.new', 'brussels.newDay')
           : works === 'major'
-            ? fromPermit(permitOn, '2030-01-01', 'brussels.major', 'brussels.majorDay')
+            ? brusselsUnits(facts, '2030-01-01', 'brussels.major', 'brussels.majorDay')
             : []),
       ].filter((each) => each !== null);
     case 'wallonia':
@@ -115,10 +130,11 @@ function pumpLines(facts: HeatingFacts): HeatingLine[] {
   const { device, powerDeciKw, gwp, placedOn } = facts;
   if (device !== 'air-water' && device !== 'air-air') return [line('europe.other')];
   if (gwp === 0) return [line('europe.none')];
-  if (gwp === null || powerDeciKw === null) return [line('europe.labelMissing')];
+  const since = gwp !== null && gwp >= 750 ? [line('europe.since2025', true)] : [];
+  if (gwp === null || powerDeciKw === null) return [...since, line('europe.labelMissing')];
   const date = splitEnds(device, powerDeciKw, gwp);
   return [
-    ...(gwp >= 750 ? [line('europe.since2025', true)] : []),
+    ...since,
     date === null
       ? line('europe.none')
       : placedOn >= date

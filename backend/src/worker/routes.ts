@@ -226,6 +226,9 @@ export type RouteId =
   | 'afterSalesPhoto.put'
   | 'afterSalesPhoto.remove'
   | 'afterSalesRepair.remove'
+  | 'suppliedProduct.get'
+  | 'suppliedProduct.save'
+  | 'suppliedProduct.remove'
   | 'workOrder.job.get'
   | 'workOrder.job.visits.add'
   | 'workOrder.job.repairs.add'
@@ -1253,6 +1256,15 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   { path: '/after-sales-repairs/:id', methods: { DELETE: 'afterSalesRepair.remove' } },
+  // A product the company supplied, inside a complaint file (BC95, ADR 0220).
+  {
+    path: '/after-sales/:id/product',
+    methods: {
+      GET: 'suppliedProduct.get',
+      PUT: 'suppliedProduct.save',
+      DELETE: 'suppliedProduct.remove',
+    },
+  },
   // The technician's side of a complaint or an appliance in service (ADR 0176).
   { path: '/work-orders/:id/job', methods: { GET: 'workOrder.job.get' } },
   { path: '/work-orders/:id/job/visits', methods: { POST: 'workOrder.job.visits.add' } },

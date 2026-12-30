@@ -36,6 +36,7 @@ test('an administrator works out the premium of an asbestos roof', async ({ page
   await expect(advice).toContainText('Fill in what you know.');
 
   await page.getByLabel('Is the building heated?').selectOption('no');
+  await page.getByLabel('Roof area cleared of asbestos (m²)').fill('600');
   await page.getByLabel('Asbestos corrugated sheets (m²)').fill('600');
   await page.getByLabel('Price of the removal, without VAT (€)').fill('4500');
   await page.getByLabel('Price of the disposal, without VAT (€)').fill('1500');

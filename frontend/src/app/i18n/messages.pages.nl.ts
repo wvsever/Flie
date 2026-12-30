@@ -1638,7 +1638,7 @@ export const pagesNl: PageMessages = {
   'roofPremium.follows': 'Wat daaruit volgt',
   'roofPremium.check': 'Let op:',
   'roofPremium.law':
-    'Energiebesluit van 19 november 2010, art. 6.4.1/5/2, § 3. Eén premie per gebouw. Bij de eerste aanvraag horen de ondertekende offerte en een factuur van minstens 10% van de verwijdering, allebei hoogstens twee jaar oud. Een AI las deze tekst; geen jurist keek het na. Vraag de netbeheerder naar het formulier en of een andere premie samen kan.',
+    'Energiebesluit van 19 november 2010, art. 6.4.1/5/2, § 3. Voor een gebouw op het elektriciteitsdistributienet, één premie per gebouw. Bij de eerste aanvraag horen de ondertekende offerte en een factuur van minstens 10% van de verwijdering, allebei hoogstens twee jaar oud. Een AI las deze tekst; geen jurist keek het na. Vraag de netbeheerder naar het formulier, of een andere premie samen kan, en of een energiebeleidsovereenkomst deze klant uitsluit.',
   'roofPremium.print': 'Dit blad afdrukken',
   'roofPremium.found': 'Gevonden',
   'roofPremium.missing': 'Ontbreekt',
@@ -1646,6 +1646,8 @@ export const pagesNl: PageMessages = {
   'roofPremium.yes': 'Ja',
   'roofPremium.no': 'Nee',
   'roofPremium.areas': 'Oppervlaktes en prijzen',
+  'roofPremium.areasHint':
+    'Het bedrag volgt uit de dakoppervlakte. Tel een dak met asbest in de bedekking en in het onderdak één keer; de m² per soort dienen voor de papieren.',
   'roofPremium.days': 'Dagen',
   'roofPremium.daysHint': 'Je kunt ook een geplande dag invullen.',
   'roofPremium.papers': 'Gevonden op de papieren',
@@ -1656,6 +1658,7 @@ export const pagesNl: PageMessages = {
   'roofPremium.field.before2006':
     'Is het aangesloten op het net, of is de vergunning aangevraagd, voor 1 januari 2006?',
   'roofPremium.field.rebuilt': 'Wordt het afgebroken en herbouwd?',
+  'roofPremium.field.clearedDm2': 'Van asbest gesaneerde dakoppervlakte (m²)',
   'roofPremium.field.corrugatedDm2': 'Asbestgolfplaten (m²)',
   'roofPremium.field.slatesDm2': 'Asbestleien (m²)',
   'roofPremium.field.underlayDm2': 'Asbesthoudend onderdak (m²)',
@@ -1694,7 +1697,7 @@ export const pagesNl: PageMessages = {
   'roofPremium.empty':
     'Vul in wat je weet. Het bedrag, de laatste dagen en de ontbrekende papieren verschijnen dan hier.',
   'roofPremium.confirm': 'Nog te bevestigen: {list}',
-  'roofPremium.noArea': 'Vul de m² asbestdak in om het bedrag te zien.',
+  'roofPremium.noArea': 'Vul de gesaneerde dakoppervlakte in om het bedrag te zien.',
   'roofPremium.amount': '€ 12 per m² gesaneerd dak: {amount}.',
   'roofPremium.capped':
     'Hoogstens {amount}, de prijs van verwijdering en afvoer zonder btw. Aan € 12 per m² zou het {full} zijn.',
@@ -1711,14 +1714,19 @@ export const pagesNl: PageMessages = {
     'De offerte is niet ondertekend in de twee jaar voor de eerste aanvraag van {date}.',
   'roofPremium.date.invoiceMissing':
     'Bij de eerste aanvraag van {date} was er nog geen factuur voor de verwijdering, en die hoort erbij.',
+  'roofPremium.date.invoiceOld':
+    'De eerste factuur is meer dan twee jaar ouder dan de eerste aanvraag van {date}. Stuur er een die dat niet is.',
   'roofPremium.date.serviceEarly':
     'De zonnepanelen zijn in dienst genomen voor de eerste factuur van de verwijdering, van {date}. Dat kan de hele premie kosten.',
   'roofPremium.date.notifyBy':
     'De zonnepanelen moeten ten laatste op {date} aangemeld zijn bij de netbeheerder.',
   'roofPremium.date.notifiedLate': 'De zonnepanelen zijn aangemeld na de laatste dag, {date}.',
+  'roofPremium.date.notifiedEarly':
+    'De zonnepanelen zijn aangemeld voor de eerste aanvraag van {date}, maar de regel telt twee jaar erna. Vraag het de netbeheerder.',
   'roofPremium.date.askBy': 'De klant moet de uitbetaling ten laatste op {date} aanvragen.',
   'roofPremium.date.askedLate': 'De uitbetaling is aangevraagd na de laatste dag, {date}.',
-  'roofPremium.papersAll': 'Alles wat op de papieren moet staan, is aangevinkt.',
+  'roofPremium.papersAll':
+    'Alles wat Flie opsomt, is aangevinkt. De aanvraag tot uitbetaling vermeldt ook het aantal panelen, de oppervlakte per paneel en het g-nummer van de netbeheerder.',
   'roofPremium.papersMissing':
     'Nog niet gevonden op de papieren: {count} van 11. Ze staan hieronder.',
   'roofPremium.wrong':
@@ -1741,7 +1749,7 @@ export const pagesNl: PageMessages = {
   'energyDeclaration.newBuilding': 'Is het een nieuw gebouw?',
   'energyDeclaration.yes': 'Ja',
   'energyDeclaration.no': 'Nee',
-  'energyDeclaration.day.permitOn': 'Vergunning verleend',
+  'energyDeclaration.day.permitOn': 'Vergunning verleend, of melding gedaan',
   'energyDeclaration.day.reporterOn': 'Verslaggever aangesteld',
   'energyDeclaration.day.startDeclaredOn': 'Startverklaring ingediend',
   'energyDeclaration.day.firstUseOn': 'Gebouw in gebruik genomen',
@@ -1759,7 +1767,8 @@ export const pagesNl: PageMessages = {
   'energyDeclaration.who.company': 'Normaal is je bedrijf de aangifteplichtige.',
   'energyDeclaration.who.newOwner':
     'De drie voorwaarden staan genoteerd: de nieuwe eigenaar is de aangifteplichtige, door de akte van {date}.',
-  'energyDeclaration.who.client': 'Meestal is de klant de aangifteplichtige.',
+  'energyDeclaration.who.client':
+    'Wie de vergunning heeft of de melding deed, is de aangifteplichtige. Meestal is dat de klant; is het je eigen bedrijf, dan is je bedrijf het.',
   'energyDeclaration.who.unknown':
     'Zeg of je bedrijf dit bouwt om te verkopen; tot dan weet Flie niet wie de aangifteplichtige is.',
   'energyDeclaration.missing': 'Nog niet genoteerd, dus de plicht is niet overgegaan: {list}.',
@@ -1770,6 +1779,8 @@ export const pagesNl: PageMessages = {
   'energyDeclaration.noLastDay':
     'De laatste dag van de aangifte is niet bekend. Zeg of het een nieuw gebouw is, en vul de dag van de vergunning en de ingebruikname of het einde van de werken in.',
   'energyDeclaration.lastDay': 'De aangifte moet er ten laatste op {date} zijn.',
+  'energyDeclaration.lastDayOpen':
+    'De aangifte moet er ten laatste op {date} zijn, en misschien vroeger: twaalf maanden na de ingebruikname of het einde van de werken, en nooit later dan zes jaar na de vergunning. Vul de ontbrekende dag in.',
   'energyDeclaration.lastDayPast':
     'De laatste dag van de aangifte was {date}. Bel je verslaggever.',
   'energyDeclaration.keep': 'De aangifteplichtige houdt tien jaar een ondertekend exemplaar bij.',
@@ -5731,7 +5742,7 @@ export const pagesNl: PageMessages = {
   'quoteHeating.note.flanders.oilNewDay':
     'Een stookolieketel is verboden als de vergunning is aangevraagd op of na 1 januari 2022. Vul die dag in.',
   'quoteHeating.note.flanders.oilReplace':
-    'Een stookolieketel in de plaats van een andere ketel of verwarming kan alleen als er ter hoogte van het gebouw geen aardgasnet in de straat is, en aansluiten met een onderboring op de leiding aan de overkant niet kan. Vraag het de netbeheerder.',
+    'Een stookolieketel in de plaats van een andere ketel of verwarming kan alleen als er ter hoogte van het gebouw geen aardgasnet in de straat is, of als het gebouw niet met een onderboring op de leiding aan de overkant kan worden aangesloten. Vraag het de netbeheerder.',
   'quoteHeating.note.flanders.gasNew':
     'Het gebouw krijgt geen aansluiting op het aardgasnet: de vergunning voor de nieuwbouw is aangevraagd op of na 1 januari 2025.',
   'quoteHeating.note.flanders.gasNewDay':
@@ -5742,6 +5753,8 @@ export const pagesNl: PageMessages = {
     'In een project met alleen nieuwe of daarmee gelijkgestelde eenheden mag warmte sinds 1 januari 2025 alleen komen van elektriciteit of hernieuwbare bronnen, of van een efficiënt warmtenet. Vraag het Leefmilieu Brussel als u twijfelt of deze vergunning eronder valt.',
   'quoteHeating.note.brussels.newDay':
     'Sinds 1 januari 2025 mag nieuwbouw alleen verwarmd worden met elektriciteit of hernieuwbare bronnen, of door een efficiënt warmtenet. Vul de dag van de vergunningsaanvraag in.',
+  'quoteHeating.note.brussels.unclear':
+    'Niet duidelijk: de vergunning is aangevraagd voor de regel over elektriciteit, hernieuwbare bronnen of een warmtenet begon, maar de ketel wordt erna geplaatst. Vraag het eerst aan Leefmilieu Brussel.',
   'quoteHeating.note.brussels.major':
     'Vanaf 1 januari 2030 mag warmte bij een zware renovatie alleen komen van elektriciteit of hernieuwbare bronnen, of van een efficiënt warmtenet.',
   'quoteHeating.note.brussels.majorDay':
@@ -5755,7 +5768,7 @@ export const pagesNl: PageMessages = {
   'quoteHeating.note.europe.since2025':
     'Een afzonderlijk splitsysteem met minder dan 3 kg van dit koelmiddel mag sinds 1 januari 2025 niet meer in de handel worden gebracht.',
   'quoteHeating.note.europe.from':
-    'Vanaf {date} mag dit type niet meer in de handel worden gebracht. Schuift de plaatsing op tot die dag of later, dan is er bewijs nodig dat het toestel al eerder in de handel was.',
+    'Vanaf {date} mag dit type niet meer in de handel worden gebracht. Schuift de plaatsing op tot die dag of later, dan is er bewijs nodig dat het toestel al eerder in de handel was, tenzij veiligheidsregels op die plek geen andere keuze laten.',
   'quoteHeating.note.europe.passed':
     'Vanaf {date} mag dit type niet meer in de handel worden gebracht. In dienst nemen mag alleen met bewijs dat het voor die dag in de handel was, of dat veiligheidseisen op die plek niets anders toelaten. De exploitant, meestal de klant, bewaart dat bewijs vijf jaar.',
   'quoteHeating.note.europe.none':
@@ -11293,6 +11306,120 @@ export const pagesNl: PageMessages = {
   'afterSales.doc.signCompany': 'Handtekening van het bedrijf',
   'afterSales.doc.passOn':
     'De klant heeft ons dit gebrek gemeld. Het gaat over jouw werk of product. Bekijk het en laat ons tegen {date} weten wat je zult doen. We behouden al onze rechten voor.',
+  'suppliedProduct.link': 'Over een product dat wij leverden',
+  'suppliedProduct.back': 'Terug naar de klacht',
+  'suppliedProduct.title': 'Een product dat wij leverden',
+  'suppliedProduct.hint':
+    'Voor een ketel, raam of kraan die je verkocht en die stukgaat. Jij beslist of het een gebrek of slijtage is, en wat je aanbiedt. Flie verstuurt niets.',
+  'suppliedProduct.off':
+    'Je bedrijf houdt nu geen klachten bij. Je kunt wel verwijderen wat er staat.',
+  'suppliedProduct.follows': 'Wat eruit volgt',
+  'suppliedProduct.check': 'Kijk na:',
+  'suppliedProduct.empty': 'Nog niets genoteerd. Vul de gegevens hieronder in.',
+  'suppliedProduct.law':
+    'Alleen als dit telt als een verkoop aan een consument. Oud Burgerlijk Wetboek, art. 1649quater tot 1649sexies, gewijzigd door de wet van 22 juli 2026. Gelezen door AI; geen jurist keek het na.',
+  'suppliedProduct.facts': 'De gegevens',
+  'suppliedProduct.fromOrder': 'Overnemen van een bestelling voor deze werf',
+  'suppliedProduct.fromDevice': 'Overnemen van een toestel op deze werf',
+  'suppliedProduct.pick': 'Kies',
+  'suppliedProduct.deliveredHint':
+    'De levering is de dag waarop de klant het kreeg, niet de dag van de bestelling of de factuur.',
+  'suppliedProduct.costs': 'Je eigen kosten, voor de leverancier',
+  'suppliedProduct.wrong': 'Kijk dit veld na: {field}',
+  'suppliedProduct.papers': 'Papieren',
+  'suppliedProduct.choiceNot':
+    'Dit papier is voor een verkoop aan een consument. Je noteerde een zakelijke klant of aanneming.',
+  'suppliedProduct.removeTitle': 'Verwijderen wat genoteerd is',
+  'suppliedProduct.confirmRemove':
+    'Verwijderen wat over dit product genoteerd is? De klacht blijft staan.',
+  'suppliedProduct.buyer.private': 'Een particuliere klant',
+  'suppliedProduct.buyer.business': 'Een bedrijf',
+  'suppliedProduct.job.sale': 'Een verkoop, met of zonder plaatsing',
+  'suppliedProduct.job.contracting': 'Aanneming van werk',
+  'suppliedProduct.remedy.repair': 'Herstelling',
+  'suppliedProduct.remedy.replacement': 'Vervanging',
+  'suppliedProduct.paper.choice': 'Herstelling of vervanging: uw keuze',
+  'suppliedProduct.paper.letter': 'Brief aan de leverancier',
+  'suppliedProduct.field.buyer': 'Wie kocht het?',
+  'suppliedProduct.field.job': 'Wat was de opdracht?',
+  'suppliedProduct.field.product': 'Product',
+  'suppliedProduct.field.serial': 'Serienummer',
+  'suppliedProduct.field.supplier': 'Leverancier',
+  'suppliedProduct.field.orderReference': 'Bestelnummer',
+  'suppliedProduct.field.deliveryNote': 'Leveringsbon',
+  'suppliedProduct.field.deliveredOn': 'Geleverd aan de klant op',
+  'suppliedProduct.field.foundOn': 'Gebrek vastgesteld op',
+  'suppliedProduct.field.toldOn': 'Klant ingelicht over de keuze op',
+  'suppliedProduct.field.remedy': 'De klant koos',
+  'suppliedProduct.field.remedyOn': 'Gekozen op',
+  'suppliedProduct.field.earlierRepairOn':
+    'Een eerdere herstelling van dit product werd gekozen op',
+  'suppliedProduct.field.ownHours': 'Je eigen uren',
+  'suppliedProduct.field.ownWorkCents': 'Prijs van die uren (€, zonder btw)',
+  'suppliedProduct.field.materialsCents': 'Materiaal (€, zonder btw)',
+  'suppliedProduct.note.business':
+    'De klant is een bedrijf: deze regels voor consumenten geven geen datums. Kijk naar je contract.',
+  'suppliedProduct.note.contracting':
+    'Je noteerde aanneming van werk: de regels voor een verkoop geven hier geen datums. Kijk naar je contract en de oplevering.',
+  'suppliedProduct.note.askBuyer':
+    'Vul in wie het kocht. De datums gelden alleen voor een particuliere klant.',
+  'suppliedProduct.note.askJob':
+    'Vul in wat de opdracht was. De teksten zeggen niet duidelijk of een product dat je ook plaatst als een verkoop telt; vraag het bij twijfel aan je adviseur.',
+  'suppliedProduct.note.noDelivery':
+    'Dag van levering ontbreekt: er kan geen einddatum getoond worden.',
+  'suppliedProduct.note.twoYears':
+    'De twee jaar eindigen op {date}, of later als de termijn stilstond tijdens een herstelling, een vervanging of onderhandelingen.',
+  'suppliedProduct.note.reported': 'Gemeld {count} dagen nadat het vastgesteld werd.',
+  'suppliedProduct.note.reportedOne': 'Gemeld één dag nadat het vastgesteld werd.',
+  'suppliedProduct.note.reportedSame': 'Gemeld op de dag dat het vastgesteld werd.',
+  'suppliedProduct.note.reportBy':
+    'Dat is binnen de twee maanden die de klant heeft om het te melden, tot {date}.',
+  'suppliedProduct.note.reportLate':
+    'De klant had twee maanden om het te melden, tot {date}, tenzij jullie een langere termijn afspraken.',
+  'suppliedProduct.note.claimBy':
+    'De klant kan tot één jaar na de vaststelling naar de rechter: {date}.',
+  'suppliedProduct.note.noFound': 'De dag waarop het gebrek vastgesteld werd, ontbreekt.',
+  'suppliedProduct.note.foundWithin':
+    'Het gebrek werd vastgesteld op of voor {date}, het einde van de termijn.',
+  'suppliedProduct.note.foundAfter':
+    'Het gebrek werd vastgesteld na {date}. De regels over verborgen gebreken kunnen nog tellen.',
+  'suppliedProduct.note.tell':
+    'Sinds 3 oktober 2026 zeg je de klant, voor je herstelt of vervangt, dat die tussen beide mag kiezen. Er staat geen dag genoteerd.',
+  'suppliedProduct.note.told': 'De klant werd op {date} ingelicht over de keuze.',
+  'suppliedProduct.note.noRemedyDay':
+    'Vul de dag in waarop de klant herstelling koos: sinds 3 oktober 2026 komt er door die keuze een jaar bij.',
+  'suppliedProduct.note.extended':
+    'Er komt eenmaal een jaar bij: {date}, of later als de termijn stilstond.',
+  'suppliedProduct.note.extendedIf':
+    'Het gebrek werd vastgesteld na de twee jaar. Het extra jaar, tot {date} of later, telt alleen als de twee jaar lang genoeg stilstonden.',
+  'suppliedProduct.note.extendedBefore':
+    'Het extra jaar kwam er al bij door de eerdere herstelling: {date}, of later als de termijn stilstond. Een tweede herstelling voegt niets toe.',
+  'suppliedProduct.note.repairBefore':
+    'De herstelling werd gekozen voor 3 oktober 2026, toen de regel over het extra jaar begon.',
+  'suppliedProduct.note.replacement': 'Een vervanging voegt geen extra jaar toe.',
+  'suppliedProduct.note.soldBefore':
+    'Niet bekend: of het extra jaar ook telt voor een product dat voor 3 oktober 2026 geleverd werd. Vraag het aan je adviseur.',
+  'suppliedProduct.doc.defect': 'Wat er mis is: {text}',
+  'suppliedProduct.doc.choose':
+    'U mag kiezen tussen een kosteloze herstelling en een kosteloze vervanging. Kruis uw keuze aan.',
+  'suppliedProduct.doc.repair': 'Ik kies voor herstelling.',
+  'suppliedProduct.doc.replacement': 'Ik kies voor vervanging.',
+  'suppliedProduct.doc.year':
+    'Kiest u voor herstelling, dan wordt de wettelijke garantie van twee jaar een jaar langer. Dat gebeurt één keer.',
+  'suppliedProduct.doc.limits':
+    'Is uw keuze onmogelijk, of kost ze veel meer dan de andere, dan zeggen we u waarom en wat we wel kunnen doen.',
+  'suppliedProduct.doc.sign': 'Naam, datum en handtekening van de klant',
+  'suppliedProduct.doc.passOn':
+    'Je leverde ons dit product. Onze klant, een consument, meldde het gebrek hierboven, en wij lossen het op. Dit zijn onze kosten, zonder btw:',
+  'suppliedProduct.doc.passOnPlain':
+    'Je leverde ons dit product. Onze klant meldde het gebrek hierboven, en wij lossen het op. Dit zijn onze kosten, zonder btw:',
+  'suppliedProduct.doc.work': 'Ons eigen werk: {hours} uur, {amount}',
+  'suppliedProduct.doc.materials': 'Materiaal: {amount}',
+  'suppliedProduct.doc.total': 'Totaal: {amount}',
+  'suppliedProduct.doc.ask':
+    'Betaal deze kosten terug, of laat ons tegen {date} weten wat je voorstelt. We behouden al onze rechten voor.',
+  'suppliedProduct.doc.law':
+    'Komt het gebrek van jou, dan mogen wij op jou verhalen wat we de consument verschuldigd zijn, en een beding dat je aansprakelijkheid beperkt of uitsluit telt niet (oud Burgerlijk Wetboek, art. 1649sexies).',
   'held.title': 'Ingehouden geld en waarborgen',
   'held.hint':
     'Wat anderen van je bedrijf inhouden, wat jij van onderaannemers inhoudt, en wanneer je het kunt terugvragen.',

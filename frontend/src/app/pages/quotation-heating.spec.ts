@@ -44,6 +44,10 @@ describe('European dates for split systems', () => {
     expect(notes({ ...pump, placedOn: '2027-01-01' })).toEqual(['europe.passed 2027-01-01']);
     expect(notes({ ...pump, gwp: 2088 })).toEqual(['europe.since2025', 'europe.from 2027-01-01']);
     expect(notes({ ...pump, gwp: null })).toEqual(['europe.labelMissing']);
+    expect(notes({ ...pump, gwp: 2088, powerDeciKw: null })).toEqual([
+      'europe.since2025',
+      'europe.labelMissing',
+    ]);
     expect(notes({ ...pump, gwp: 0 })).toEqual(['europe.none']);
     expect(notes({ ...pump, device: 'other-pump' })).toEqual(['europe.other']);
   });
@@ -67,6 +71,7 @@ describe('regional rules for boilers', () => {
     expect(notes({ works, permitOn: '2021-12-31' })).toEqual(['nothingFound']);
     expect(notes({ works, permitOn: '2022-01-01' })).toEqual(['flanders.oilNew']);
     expect(notes({ works: 'major' })).toEqual(['flanders.oilNewDay']);
+    expect(notes({ works: 'major', permitOn: '2021-12-31' })).toEqual(['flanders.oilReplace']);
     expect(notes({})).toEqual(['flanders.oilReplace']);
     const gas = { device: 'gas', works } as const;
     expect(notes({ ...gas, permitOn: '2024-12-31' })).toEqual(['nothingFound']);
@@ -83,6 +88,9 @@ describe('regional rules for boilers', () => {
     expect(notes({ region, device: 'gas', works: 'major', permitOn: '2029-12-31' })).toEqual([
       'nothingFound',
     ]);
+    const older = { region, device: 'gas', works: 'new', permitOn: '2024-12-31' } as const;
+    expect(notes(older)).toEqual(['brussels.unclear']);
+    expect(notes({ ...older, placedOn: '2024-12-31' })).toEqual(['nothingFound']);
   });
 
   it('names what it does not know for Wallonia', () => {

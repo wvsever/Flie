@@ -53,18 +53,22 @@ export function declarant({ breyne, declaration }: EnergyDeclarationPage): Decla
 /**
  * The last day of the declaration (art. 11.1.8): for a new building twelve months from the first
  * use or the end of the works, whichever came first, and never later than six years after the
- * permit; for other works six years after the permit. Null while the days for it are not known.
+ * permit; for other works six years after the permit. Null while no day for it is known; `open`
+ * when a missing day can still make it earlier.
  */
-export function declareBy(declaration: EnergyDeclaration | null): string | null {
+export function declareBy(
+  declaration: EnergyDeclaration | null,
+): { readonly date: string; readonly open: boolean } | null {
   if (declaration === null || declaration.newBuilding === null) return null;
   const { permitOn } = declaration;
   const sixYears = permitOn === null ? null : addMonths(permitOn, 72);
-  if (!declaration.newBuilding) return sixYears;
+  if (!declaration.newBuilding) return sixYears === null ? null : { date: sixYears, open: false };
   const [first] = [declaration.firstUseOn, declaration.worksEndedOn]
     .filter((day) => day !== null)
     .sort();
   const ends = [sixYears, first === undefined ? null : addMonths(first, 12)]
     .filter((day) => day !== null)
     .sort();
-  return ends[0] ?? null;
+  const [date] = ends;
+  return date === undefined ? null : { date, open: ends.length < 2 };
 }

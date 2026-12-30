@@ -71,11 +71,18 @@ describe('the asbestos roof premium (BC111, ADR 0218)', () => {
     const fields = {
       version: 0,
       heated: false,
+      clearedDm2: 50_000,
       corrugatedDm2: 60_000,
       serviceOn: addDays(today, 30),
       papers: ['ownSite', 'removalPrice'],
     };
-    const stored = { version: 1, heated: false, home: null, corrugatedDm2: 60_000 };
+    const stored = {
+      version: 1,
+      heated: false,
+      home: null,
+      clearedDm2: 50_000,
+      corrugatedDm2: 60_000,
+    };
     expect(await json(await put(PATH, fields))).toMatchObject({
       premium: { ...stored, papers: ['removalPrice', 'ownSite'] },
     });

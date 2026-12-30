@@ -57,6 +57,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'after-sales/:id',
     loadComponent: () => import('./after-sales-file').then((m) => m.AfterSalesFilePage),
   },
+  // A product the company supplied, inside a complaint file (BC95, ADR 0220).
+  { path: 'after-sales/:id/product', loadComponent: () => import('./supplied-product') },
   // Money held back and guarantees (BC68, ADR 0131).
   {
     path: 'held-amounts',

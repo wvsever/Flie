@@ -296,6 +296,8 @@ import * as shortcomings from '../application/shortcomings';
 import { D1ShortcomingStore } from './adapters/d1-shortcoming-store';
 import * as afterSales from '../application/after-sales';
 import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
+import * as suppliedProducts from '../application/supplied-products';
+import { D1SuppliedProductStore } from './adapters/d1-supplied-product-store';
 import * as customerDefects from '../application/customer-defects';
 import { D1CustomerDefectStore } from './adapters/d1-customer-defect-store';
 import { handoverReminders } from '../application/handover-reminders';
@@ -3218,6 +3220,13 @@ const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
   afterSales: new D1AfterSalesStore(c.env.DB),
   fileSealer: () => recordSealer(c.env),
 });
+/** What a customer got and chose, stored encrypted (BC95, ADR 0220); administrators only. */
+const suppliedProductDeps = async (c: Context): Promise<suppliedProducts.SuppliedProductDeps> => ({
+  ...c.sites,
+  products: new D1SuppliedProductStore(c.env.DB),
+  files: new D1AfterSalesStore(c.env.DB),
+  sealer: await recordSealer(c.env),
+});
 const stopDeps = (c: Context): projectStops.ProjectStopDeps => ({
   ...c.sites,
   stops: new D1ProjectStopStore(c.env.DB),
@@ -3573,6 +3582,18 @@ const HANDED_OVER_HANDLERS = {
   ),
   'afterSalesFile.remove': siteRead(
     (c) => afterSales.removeAfterSales(afterSalesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'suppliedProduct.get': siteRead(
+    async (c) => suppliedProducts.getSuppliedProduct(await suppliedProductDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'suppliedProduct.save': siteMutation(async (c, b) =>
+    suppliedProducts.saveSuppliedProduct(await suppliedProductDeps(c), c.actor, id(c), b),
+  ),
+  'suppliedProduct.remove': siteRead(
+    async (c) =>
+      suppliedProducts.removeSuppliedProduct(await suppliedProductDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'afterSalesPhoto.get': async (c) => {
