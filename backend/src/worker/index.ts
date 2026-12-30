@@ -291,7 +291,9 @@ import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-s
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
+import * as uninvoicedWork from '../application/uninvoiced-work';
 import { getProjectCosts, listProjectCosts } from '../application/project-costs';
+import { D1UninvoicedStore } from './adapters/d1-uninvoiced-store';
 import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -4008,6 +4010,11 @@ async function supplierInvoiceDeps(c: Context): Promise<supplierInvoices.Supplie
 }
 
 /** Matching a received invoice to its purchase order (BC13, ADR 0086 amendment). */
+const uninvoicedDeps = (c: Context): uninvoicedWork.UninvoicedDeps => ({
+  ...c.sites,
+  uninvoiced: new D1UninvoicedStore(c.env.DB),
+});
+
 /** What the company answers to a supplier's invoice (BC124, ADR 0226). */
 function invoiceAnswerDeps(c: Context): invoiceAnswers.InvoiceAnswerDeps {
   return {
@@ -4028,6 +4035,19 @@ function purchaseInvoiceDeps(c: Context): purchaseInvoices.PurchaseInvoiceDeps {
 }
 
 const SUPPLIER_INVOICE_HANDLERS = {
+  /** Finished work without an invoice (BC96, ADR 0227). */
+  'uninvoicedWork.list': siteRead(
+    (c) => uninvoicedWork.listUninvoiced(uninvoicedDeps(c), c.actor),
+    (value) => value,
+  ),
+  'uninvoicedWork.dismiss': siteMutation((c, b) =>
+    uninvoicedWork.dismissWork(uninvoicedDeps(c), c.actor, id(c), b),
+  ),
+  'uninvoicedWork.restore': siteRead(
+    (c) =>
+      uninvoicedWork.restoreWork(uninvoicedDeps(c), c.actor, id(c), c.url.searchParams.get('kind')),
+    (value) => value,
+  ),
   'supplierInvoiceAnswers.list': siteRead(
     (c) => invoiceAnswers.listInvoiceAnswers(invoiceAnswerDeps(c), c.actor),
     (value) => value,

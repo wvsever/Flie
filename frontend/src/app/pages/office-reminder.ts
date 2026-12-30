@@ -55,6 +55,8 @@ interface OfficeReminders {
   readonly inboxUnread?: number;
   /** Absent in an answer from before it (BC124). */
   readonly invoicesUnanswered?: number;
+  /** Absent in an answer from before it (BC96). */
+  readonly projectsToInvoice?: number;
   /** Absent in an answer from before it (BC116). */
   readonly damagesToReport?: number;
   /** Absent in an answer from before them (BC14, BC35). */
@@ -245,6 +247,7 @@ export class OfficeReminder implements OnInit {
         found.invoicesUnanswered ?? 0,
         '/withholding-checks/supplier-invoices/answers',
       ),
+      ...counted('officeReminder.uninvoiced', found.projectsToInvoice ?? 0, '/invoices/uninvoiced'),
       ...((found.inboxUnread ?? 0) === 0
         ? []
         : [

@@ -8454,6 +8454,56 @@ export const pagesFr: PageMessages = {
     'Arrêté royal du 14 novembre 2011, art. 1bis. Si vous êtes certain que le travail s’arrêtera, le jour ouvrable précédent est aussi permis. Le jour ouvrable suivant saute les dimanches, les jours fériés et les jours de repos de votre calendrier, comme la feuille info E21 de l’ONEM compte pour les causes économiques ; le premier jour même, vous êtes à temps dans tous les cas. Aucune communication n’est nécessaire pour un ouvrier déjà signalé ce mois-là pour accident technique ou causes économiques (loi du 3 juillet 1978, art. 50). C’est l’employeur de l’ouvrier qui fait la communication. Le personnel autre qu’ouvrier et les jours avec du temps enregistré ne sont pas repris. Non validé par un spécialiste.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
+  'uninvoiced.title': 'Travail pas encore facturé',
+  'uninvoiced.hint':
+    'Travail terminé de tous les projets qui ne figure sur aucune facture émise. Un brouillon ne compte pas comme facture.',
+  'uninvoiced.rule':
+    'Une facture part au plus tard le 15 du mois qui suit celui du travail ou de la livraison (arrêté royal n° 1 sur la TVA, article 4). Flie compte à partir du jour qu’il connaît, la date du travail. C’est à vous ou à votre comptable de juger quand la TVA est due sur ce travail. Un arrêté royal du 18 décembre 2026 modifie cet arrêté ; Flie n’en tient pas encore compte.',
+  'uninvoiced.from': 'Flie remonte jusqu’au {day}.',
+  'uninvoiced.none': 'Flie n’a trouvé aucun travail terminé sans facture.',
+  'uninvoiced.archived': 'Projet clôturé',
+  'uninvoiced.make': 'Faire une facture',
+  'uninvoiced.makeNamed': 'Faire une facture pour {project}',
+  'uninvoiced.kind.hours': 'Heures approuvées : {hours} h',
+  'uninvoiced.kind.work-orders': 'Bons de travail acceptés : {count}',
+  'uninvoiced.kind.material': 'Matériel imputé : {count} lignes',
+  'uninvoiced.kind.maintenance': 'Périodes écoulées de contrats d’entretien : {count}',
+  'uninvoiced.kind.extras': 'Travaux supplémentaires approuvés par le client : {count} lignes',
+  'uninvoiced.kind.contract': 'Reste de la valeur du contrat',
+  'uninvoiced.contractNote': 'Flie ne sait pas quelle part est terminée.',
+  'uninvoiced.extrasNote':
+    'Compté à partir du jour de l’approbation. Flie ne sait pas quand le travail a été fait.',
+  'uninvoiced.amount': '{amount} hors TVA',
+  'uninvoiced.day': 'Date du travail {day}',
+  'uninvoiced.days': 'Dates du travail du {from} au {to}',
+  'uninvoiced.week': 'Semaine du {day}',
+  'uninvoiced.weeks': 'Semaines du {from} au {to}',
+  'uninvoiced.by': 'Facturez au plus tard le {day}',
+  'uninvoiced.late': 'Le dernier jour pour facturer était le {day}',
+  'uninvoiced.onDraft': 'Sur une facture en brouillon : {count}',
+  'uninvoiced.shared':
+    'Certaines semaines comptent aussi du temps sur un autre projet. Flie ne peut pas répartir les heures approuvées et les affiche donc pour chacun de ces projets.',
+  'uninvoiced.dismiss': 'Ne sera pas facturé',
+  'uninvoiced.dismissNamed': 'Ne sera pas facturé : {line}, {project}',
+  'uninvoiced.reason': 'Raison',
+  'uninvoiced.reasonHint': 'Par exemple : compris dans le prix, ou notre propre erreur.',
+  'uninvoiced.through': 'Pour le travail jusqu’au (inclus)',
+  'uninvoiced.throughHint':
+    'Laissez vide si cela vaut aussi pour le travail ultérieur de ce type sur ce projet.',
+  'uninvoiced.save': 'Enregistrer la raison',
+  'uninvoiced.dismissed': 'Ne sera pas facturé : {reason}',
+  'uninvoiced.restore': 'Facturer quand même',
+  'uninvoiced.restoreNamed': 'Facturer quand même : {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Bons de travail acceptés sur un chantier sans projet : {count}. Flie ne peut les facturer que lorsque le chantier a un projet.',
+  'uninvoiced.orders': 'Livré, sans facture du fournisseur',
+  'uninvoiced.ordersHint':
+    'Commandes livrées auxquelles aucune facture de fournisseur n’est liée dans Flie. Votre fournisseur a le même dernier jour pour facturer.',
+  'uninvoiced.delivered': 'Dernière livraison le {day}',
+  'officeReminder.uninvoiced':
+    '{count} projets ont du travail terminé d’un mois précédent qui n’est pas encore facturé.',
+  'officeReminder.uninvoiced.one':
+    '1 projet a du travail terminé d’un mois précédent qui n’est pas encore facturé.',
   'invoices.hint':
     'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail et lignes de devis acceptés, et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',
   'invoices.list': 'Factures et notes de crédit',

@@ -84,6 +84,7 @@ export interface OfficeMailLog extends ReminderMailLog<LocalDate, LoggedReminder
     today: LocalDate,
     invoicesSince: LocalDate,
     answerBefore?: string,
+    timeZone?: string,
   ): Promise<OfficeMailOpen>;
 }
 
@@ -135,6 +136,7 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
     today,
     checkCutoffDay(today, choices.paymentYears),
     answerThreshold(choices.invoiceAnswerDays, today, timeZone),
+    timeZone,
   );
   const { before } = found;
   if (before?.state === 'sent') return { run: 'sent-this-week' };

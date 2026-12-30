@@ -8371,6 +8371,56 @@ export const pagesNl: PageMessages = {
     'Koninklijk besluit van 14 november 2011, art. 1bis. Als je zeker weet dat het werk stilvalt, mag het ook op de werkdag ervoor. De volgende werkdag slaat zondagen, feestdagen en de rustdagen in je kalender over, zoals RVA-infoblad E21 telt voor economische redenen; op de eerste dag zelf ben je in elk geval op tijd. Er is geen mededeling nodig voor een arbeider die die maand al gemeld is wegens technische stoornis of economische redenen (wet van 3 juli 1978, art. 50). De eigen werkgever van de arbeider doet de mededeling. Ander personeel en dagen met geregistreerde tijd staan er niet bij. Niet gevalideerd door een specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
+  'uninvoiced.title': 'Nog niet gefactureerd werk',
+  'uninvoiced.hint':
+    'Afgewerkt werk van alle projecten dat op geen uitgereikte factuur staat. Een ontwerp telt niet als factuur.',
+  'uninvoiced.rule':
+    'Een factuur vertrekt ten laatste op de 15e van de maand na de maand van het werk of de levering (koninklijk besluit nr. 1 over de btw, artikel 4). Flie telt vanaf de dag die het kent, de werkdatum. Wanneer de btw op dat werk verschuldigd is, beoordeelt u of uw boekhouder. Een koninklijk besluit van 18 december 2026 wijzigt dit besluit; Flie houdt daar nog geen rekening mee.',
+  'uninvoiced.from': 'Flie kijkt terug tot {day}.',
+  'uninvoiced.none': 'Flie vond geen afgewerkt werk zonder factuur.',
+  'uninvoiced.archived': 'Afgesloten project',
+  'uninvoiced.make': 'Factuur maken',
+  'uninvoiced.makeNamed': 'Factuur maken voor {project}',
+  'uninvoiced.kind.hours': 'Goedgekeurde uren: {hours} u',
+  'uninvoiced.kind.work-orders': 'Aanvaarde werkbonnen: {count}',
+  'uninvoiced.kind.material': 'Geboekt materiaal: {count} regels',
+  'uninvoiced.kind.maintenance': 'Afgelopen periodes van onderhoudscontracten: {count}',
+  'uninvoiced.kind.extras': 'Meerwerk dat de klant goedkeurde: {count} regels',
+  'uninvoiced.kind.contract': 'Rest van de contractwaarde',
+  'uninvoiced.contractNote': 'Flie weet niet hoeveel daarvan afgewerkt is.',
+  'uninvoiced.extrasNote':
+    'Geteld vanaf de dag van goedkeuring. Flie weet niet wanneer het werk uitgevoerd is.',
+  'uninvoiced.amount': '{amount} zonder btw',
+  'uninvoiced.day': 'Werkdatum {day}',
+  'uninvoiced.days': 'Werkdata {from} tot {to}',
+  'uninvoiced.week': 'Week van {day}',
+  'uninvoiced.weeks': 'Weken van {from} tot {to}',
+  'uninvoiced.by': 'Factureer ten laatste op {day}',
+  'uninvoiced.late': 'De uiterste dag om te factureren was {day}',
+  'uninvoiced.onDraft': 'Op een ontwerpfactuur: {count}',
+  'uninvoiced.shared':
+    'Sommige weken hebben ook tijd op een ander project. Flie kan de goedgekeurde uren niet verdelen en toont ze dus bij elk van die projecten.',
+  'uninvoiced.dismiss': 'Wordt niet gefactureerd',
+  'uninvoiced.dismissNamed': 'Wordt niet gefactureerd: {line}, {project}',
+  'uninvoiced.reason': 'Reden',
+  'uninvoiced.reasonHint': 'Bijvoorbeeld: in de prijs inbegrepen, of onze eigen fout.',
+  'uninvoiced.through': 'Voor werk tot en met',
+  'uninvoiced.throughHint':
+    'Laat leeg als dit ook voor later werk van deze soort op dit project geldt.',
+  'uninvoiced.save': 'Reden opslaan',
+  'uninvoiced.dismissed': 'Wordt niet gefactureerd: {reason}',
+  'uninvoiced.restore': 'Toch factureren',
+  'uninvoiced.restoreNamed': 'Toch factureren: {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Aanvaarde werkbonnen op een werf zonder project: {count}. Flie kan die pas factureren als de werf een project heeft.',
+  'uninvoiced.orders': 'Geleverd, geen factuur van de leverancier',
+  'uninvoiced.ordersHint':
+    'Bestellingen met een levering waaraan in Flie geen leveranciersfactuur gekoppeld is. Uw leverancier heeft dezelfde uiterste dag om te factureren.',
+  'uninvoiced.delivered': 'Laatste levering {day}',
+  'officeReminder.uninvoiced':
+    '{count} projecten hebben afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
+  'officeReminder.uninvoiced.one':
+    '1 project heeft afgewerkt werk van een vorige maand dat nog niet gefactureerd is.',
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en offertelijnen, en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',
   'invoices.list': 'Facturen en creditnota’s',

@@ -207,6 +207,9 @@ export type RouteId =
   | 'project.stopHours.get'
   | 'project.costs.get'
   | 'project.costs.list'
+  | 'uninvoicedWork.list'
+  | 'uninvoicedWork.dismiss'
+  | 'uninvoicedWork.restore'
   | 'shortcomings.list'
   | 'shortcomings.add'
   | 'shortcoming.update'
@@ -1216,6 +1219,11 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/projects/:id/stop-hours', methods: { GET: 'project.stopHours.get' } },
   // The estimate against what was recorded (BC10, ADR 0191): administrators only.
   { path: '/projects/:id/costs', methods: { GET: 'project.costs.get' } },
+  { path: '/uninvoiced-work', methods: { GET: 'uninvoicedWork.list' } },
+  {
+    path: '/uninvoiced-work/:id',
+    methods: { PUT: 'uninvoicedWork.dismiss', DELETE: 'uninvoicedWork.restore' },
+  },
   { path: '/project-costs', methods: { GET: 'project.costs.list' } },
   // A subcontractor or supplier who does not deliver (BC86, ADR 0146).
   { path: '/shortcomings', methods: { GET: 'shortcomings.list', POST: 'shortcomings.add' } },

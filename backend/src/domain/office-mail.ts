@@ -102,6 +102,8 @@ export interface OfficeCounts {
   readonly services: number;
   /** Supplier invoices neither approved nor contested for the days the company chose (BC124). */
   readonly unanswered: number;
+  /** Projects with finished work of an earlier month that no invoice bills (BC96). */
+  readonly uninvoiced: number;
 }
 
 const KINDS = [
@@ -154,6 +156,7 @@ const KINDS = [
   'requests',
   'services',
   'unanswered',
+  'uninvoiced',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -206,6 +209,7 @@ export const NOTHING_DUE: OfficeCounts = {
   requests: 0,
   services: 0,
   unanswered: 0,
+  uninvoiced: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -330,6 +334,7 @@ const WORDS: Readonly<
       requests: 'Written requests from workers still to answer',
       services: 'Vehicles due for a service',
       unanswered: 'Supplier invoices still to approve or contest',
+      uninvoiced: 'Projects with finished work not invoiced yet',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -390,6 +395,7 @@ const WORDS: Readonly<
       requests: 'Schriftelijke vragen van werknemers om te beantwoorden',
       services: 'Voertuigen die onderhoud nodig hebben',
       unanswered: 'Leveranciersfacturen om goed te keuren of te betwisten',
+      uninvoiced: 'Projecten met afgewerkt werk dat nog niet gefactureerd is',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -451,6 +457,7 @@ const WORDS: Readonly<
       requests: 'Demandes écrites de travailleurs auxquelles répondre',
       services: 'Véhicules à faire entretenir',
       unanswered: 'Factures de fournisseurs à approuver ou à contester',
+      uninvoiced: 'Projets avec du travail terminé pas encore facturé',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

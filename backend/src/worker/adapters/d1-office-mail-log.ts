@@ -32,6 +32,7 @@ import {
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
 import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
+import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
@@ -181,6 +182,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
     today: LocalDate,
     invoicesSince: LocalDate,
     answerBefore = '',
+    timeZone = 'Europe/Brussels',
   ): Promise<OfficeMailOpen> {
     const [
       mail,
@@ -198,6 +200,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       handed,
       requests,
       permits,
+      ...dated
     ] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
@@ -213,6 +216,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(HANDED_OVER).bind(today),
       this.requests.listStatement(),
       this.db.prepare(SEALED_PERMITS),
+      ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
       | { guarantees: number; repairs: number; notices: number; held: string; agreements: string }
@@ -228,6 +232,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       counts: {
         ...counts,
         dossier: counts.dossier + (await this.permitsDue(permits?.results ?? [], today)),
+        uninvoiced: uninvoicedCount(dated, today, timeZone),
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,

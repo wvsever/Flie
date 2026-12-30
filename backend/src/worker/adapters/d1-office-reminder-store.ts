@@ -12,6 +12,7 @@ import {
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
+import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
@@ -25,7 +26,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
   async read(
     days: Parameters<OfficeReminderStore['read']>[0],
   ): ReturnType<OfficeReminderStore['read']> {
-    const [money, open, holds] = await this.db.batch([
+    const [money, open, holds, ...dated] = await this.db.batch([
       this.db
         .prepare(
           `SELECT
@@ -49,6 +50,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
         )
         .bind(days.today, days.invoicesSince, days.answerBefore),
       ...paperworkStatements(this.db, days.today),
+      ...datedWorkStatements(this.db, ...uninvoicedDays(days.today)),
     ]);
     const row = money?.results[0] as
       (Record<string, number> & { claimDays: string; plannedSites: string }) | undefined;
@@ -70,6 +72,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       inboxUnread: row?.['inboxUnread'] ?? 0,
       damagesToReport: row?.['damagesToReport'] ?? 0,
       invoicesUnanswered: row?.['invoicesUnanswered'] ?? 0,
+      projectsToInvoice: uninvoicedCount(dated, days.today, days.timeZone),
       paperwork: readPaperwork(open, holds),
     };
   }

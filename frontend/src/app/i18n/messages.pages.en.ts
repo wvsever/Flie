@@ -8215,6 +8215,56 @@ export const pagesEn = {
     'Royal decree of 14 November 2011, art. 1bis. If you are sure the work will stop, the working day before is allowed too. The next working day skips Sundays, public holidays and the rest days in your calendar, as RVA leaflet E21 counts for economic reasons; sending on the first day itself is in time either way. No notice is needed for a worker already reported that month for a technical breakdown or economic reasons (Act of 3 July 1978, art. 50). The worker’s own employer makes the notice. Other staff and days with recorded time are left out. Not validated by a specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
+  'uninvoiced.title': 'Work not invoiced yet',
+  'uninvoiced.hint':
+    'Finished work of all projects that no issued invoice bills. A draft does not count as an invoice.',
+  'uninvoiced.rule':
+    'An invoice goes out at the latest on the 15th of the month after the month of the work or delivery (royal decree no. 1 on VAT, article 4). Flie counts from the day it has recorded, the work date. When VAT is due on that work is for you or your accountant to judge. A royal decree of 18 December 2026 changes this decree; Flie does not take it into account yet.',
+  'uninvoiced.from': 'Flie looks back to {day}.',
+  'uninvoiced.none': 'Flie found no finished work without an invoice.',
+  'uninvoiced.archived': 'Closed project',
+  'uninvoiced.make': 'Make an invoice',
+  'uninvoiced.makeNamed': 'Make an invoice for {project}',
+  'uninvoiced.kind.hours': 'Approved hours: {hours} h',
+  'uninvoiced.kind.work-orders': 'Accepted work orders: {count}',
+  'uninvoiced.kind.material': 'Booked material: {count} lines',
+  'uninvoiced.kind.maintenance': 'Maintenance contract periods that ended: {count}',
+  'uninvoiced.kind.extras': 'Extra work the customer approved: {count} lines',
+  'uninvoiced.kind.contract': 'Rest of the contract value',
+  'uninvoiced.contractNote': 'Flie does not know how much of it is finished.',
+  'uninvoiced.extrasNote':
+    'Counted from the day of approval. Flie does not know when the work was done.',
+  'uninvoiced.amount': '{amount} without VAT',
+  'uninvoiced.day': 'Work date {day}',
+  'uninvoiced.days': 'Work dates {from} to {to}',
+  'uninvoiced.week': 'Week of {day}',
+  'uninvoiced.weeks': 'Weeks of {from} to {to}',
+  'uninvoiced.by': 'Invoice at the latest on {day}',
+  'uninvoiced.late': 'The day to invoice by was {day}',
+  'uninvoiced.onDraft': 'On a draft invoice: {count}',
+  'uninvoiced.shared':
+    'Some weeks also have time on another project. Flie cannot split the approved hours, so they are listed with each of those projects.',
+  'uninvoiced.dismiss': 'Will not be invoiced',
+  'uninvoiced.dismissNamed': 'Will not be invoiced: {line}, {project}',
+  'uninvoiced.reason': 'Reason',
+  'uninvoiced.reasonHint': 'For example: included in the price, or our own mistake.',
+  'uninvoiced.through': 'For work up to and including',
+  'uninvoiced.throughHint':
+    'Leave empty if this also holds for later work of this kind on this project.',
+  'uninvoiced.save': 'Save the reason',
+  'uninvoiced.dismissed': 'Will not be invoiced: {reason}',
+  'uninvoiced.restore': 'Invoice it after all',
+  'uninvoiced.restoreNamed': 'Invoice it after all: {line}, {project}',
+  'uninvoiced.withoutProject':
+    'Accepted work orders on a site without a project: {count}. Flie cannot invoice those until the site has a project.',
+  'uninvoiced.orders': 'Delivered, no invoice from the supplier',
+  'uninvoiced.ordersHint':
+    'Orders with a delivery that no supplier invoice in Flie is linked to. Your supplier has the same last day to invoice by.',
+  'uninvoiced.delivered': 'Last delivery {day}',
+  'officeReminder.uninvoiced':
+    '{count} projects have finished work of an earlier month that is not invoiced yet.',
+  'officeReminder.uninvoiced.one':
+    '1 project has finished work of an earlier month that is not invoiced yet.',
   'invoices.hint':
     'Draft invoices and credit notes for your customers from approved hours, booked material, accepted work orders and quotation lines, and progress on the contract value. Flie prints them and exports a CSV for your accounting; it sends nothing.',
   'invoices.list': 'Invoices and credit notes',

@@ -91,6 +91,8 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly damagesToReport: number;
   /** Supplier invoices neither approved nor contested for the days the company chose (BC124, ADR 0226). */
   readonly invoicesUnanswered: number;
+  /** Projects with finished work of the last months that no issued invoice bills (BC96, ADR 0227). */
+  readonly projectsToInvoice: number;
 }
 
 export interface OfficeReminderStore {
@@ -100,6 +102,8 @@ export interface OfficeReminderStore {
     readonly invoicesSince: LocalDate;
     /** Supplier invoices recorded before this moment wait for an answer; empty while that is off. */
     readonly answerBefore: string;
+    /** The company's, for the day of what was booked or accepted. */
+    readonly timeZone: string;
   }): Promise<
     Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
       readonly paperwork: PaperworkFound;
@@ -132,6 +136,7 @@ export async function readOfficeReminders(
     today: day,
     invoicesSince: checkCutoffDay(day, choices.paymentYears),
     answerBefore: answerThreshold(choices.invoiceAnswerDays, day, timeZone),
+    timeZone,
   });
   const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
   return ok({

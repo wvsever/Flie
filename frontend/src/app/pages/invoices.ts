@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   signal,
   type OnInit,
 } from '@angular/core';
@@ -61,6 +62,7 @@ const text = (form: FormData, name: string): string => {
         <h1>{{ i18n.t('invoices.title') }}</h1>
         <p class="muted">{{ i18n.t('invoices.hint') }}</p>
         <p class="small">
+          <a routerLink="/invoices/uninvoiced">{{ i18n.t('uninvoiced.title') }}</a> ·
           <a routerLink="/invoices/register">{{ i18n.t('invoiceRegister.title') }}</a> ·
           <a routerLink="/invoices/price-revision">{{ i18n.t('priceRevision.title') }}</a> ·
           <a routerLink="/invoices/payments">{{ i18n.t('customerPayments.title') }}</a> ·
@@ -118,7 +120,9 @@ const text = (form: FormData, name: string): string => {
             }}</label>
             <select id="invoice-project" name="projectId" required>
               @for (project of projects(); track project.id) {
-                <option [value]="project.id">{{ project.label }}</option>
+                <option [value]="project.id" [selected]="project.id === project()">
+                  {{ project.label }}
+                </option>
               }
             </select>
           </div>
@@ -237,6 +241,8 @@ export class Invoices implements OnInit {
   protected readonly invoices = computed(() => this.overview()?.invoices ?? []);
   protected readonly listed = LISTED;
   protected readonly query = signal('');
+  /** Chosen on the page of work not invoiced yet (BC96): `?project=`. */
+  readonly project = input<string>();
   protected readonly shown = computed(() =>
     this.invoices().filter((invoice) =>
       matchesSearch(this.query(), [

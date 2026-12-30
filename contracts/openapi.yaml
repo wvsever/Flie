@@ -12117,6 +12117,110 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /uninvoiced-work:
+    get:
+      operationId: listUninvoicedWork
+      summary: Finished work of all projects that no issued invoice bills (administrators, BC96, ADR 0227).
+      description: >-
+        Totals per project and kind over the last 366 days, never the hours of one worker. A draft invoice still counts
+        as not invoiced. Orders that arrived without a supplier's invoice are listed beside them, at most 500.
+      responses:
+        '200':
+          description: The projects with such work, earliest day to invoice by first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, projects, ordersWithoutProject, orders]
+                properties:
+                  from: { type: string, format: date, description: The first day looked at. }
+                  projects:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label, archived, lines]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+                        archived: { type: boolean }
+                        lines:
+                          type: array
+                          items: { $ref: '#/components/schemas/UninvoicedLine' }
+                  ordersWithoutProject:
+                    type: integer
+                    minimum: 0
+                    description: Accepted work orders on a site without a project, which no invoice can name.
+                  orders:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          supplierName,
+                          reference,
+                          orderedOn,
+                          worksiteLabel,
+                          projectLabel,
+                          lastDeliveredOn,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        supplierName: { type: string }
+                        reference: { type: [string, 'null'] }
+                        orderedOn: { type: string, format: date }
+                        worksiteLabel: { type: string }
+                        projectLabel: { type: [string, 'null'] }
+                        lastDeliveredOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /uninvoiced-work/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: dismissUninvoicedWork
+      summary: Say why a kind of work of a project will not be invoiced (administrators, BC96).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, reason]
+              properties:
+                kind:
+                  {
+                    type: string,
+                    enum: [hours, work-orders, material, maintenance, extras, contract],
+                  }
+                through:
+                  type: [string, 'null']
+                  format: date
+                  description: The last work date it holds for, not after today; null for later work too.
+                reason: { type: string, minLength: 1, maxLength: 200 }
+      responses:
+        '200': { description: Saved, in place of an earlier reason for the same kind of work. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: restoreUninvoicedWork
+      summary: List that work again as to be invoiced (administrators, BC96).
+      parameters:
+        - {
+            name: kind,
+            in: query,
+            required: true,
+            schema:
+              { type: string, enum: [hours, work-orders, material, maintenance, extras, contract] },
+          }
+      responses:
+        '200': { description: Listed again. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /project-costs:
     get:
       operationId: listProjectCosts
@@ -17202,6 +17306,7 @@ paths:
                     inboxUnread,
                     damagesToReport,
                     invoicesUnanswered,
+                    projectsToInvoice,
                     wasteReceipts,
                     wasteRegister,
                     lateSnags,
@@ -17278,6 +17383,10 @@ paths:
                     type: integer
                     minimum: 0
                     description: Damage on deliveries of the last week without a letter to the carrier (BC116, ADR 0225).
+                  projectsToInvoice:
+                    type: integer
+                    minimum: 0
+                    description: Projects with finished work of the three months before this one that no issued invoice bills, 0 for a company that issued none in Flie (BC96, ADR 0227).
                   invoicesUnanswered:
                     type: integer
                     minimum: 0
@@ -22705,6 +22814,34 @@ components:
         type: string
         format: uuid
   schemas:
+    UninvoicedLine:
+      type: object
+      required: [kind, count, minutes, cents, onDraft, shared, oldest, latest, invoiceBy, dismissed]
+      properties:
+        kind: { type: string, enum: [hours, work-orders, material, maintenance, extras, contract] }
+        count: { type: integer, minimum: 1 }
+        minutes: { type: integer, minimum: 0, description: Of approved hours. }
+        cents:
+          { type: integer, minimum: 0, description: Without VAT, of work that has a price in Flie. }
+        onDraft: { type: integer, minimum: 0, description: How many are on a draft invoice. }
+        shared:
+          {
+            type: integer,
+            minimum: 0,
+            description: Approved weeks with time on other projects too.,
+          }
+        oldest: { type: [string, 'null'], format: date }
+        latest: { type: [string, 'null'], format: date }
+        invoiceBy:
+          type: [string, 'null']
+          format: date
+          description: The 15th of the month after the oldest day; null for extras and a contract value.
+        dismissed:
+          type: [object, 'null']
+          required: [through, reason]
+          properties:
+            through: { type: [string, 'null'], format: date }
+            reason: { type: string }
     ComponentStatus:
       type: string
       enum: [ok, unavailable]
