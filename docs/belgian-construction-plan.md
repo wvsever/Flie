@@ -138,7 +138,7 @@ BC79 to BC93 were added on 24 December 2026 at the project owner's request, from
 
 ## Third reading of 29 December 2026: BC94 to BC108
 
-BC94 to BC108 were added on 29 December 2026 at the project owner's request, from a [third reading of the propositions](legal-analysis-2026-12-29.md). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 202). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+BC94 to BC108 were added on 29 December 2026 at the project owner's request, from a [third reading of the propositions](legal-analysis-2026-12-29.md). The owner accepted all of them on 30 December 2026 ([D-0c618740-d822-4e87-9ce8-ade309c3c1ae](decisions/d-0c618740-d822-4e87-9ce8-ade309c3c1ae.md#d-0c618740-d822-4e87-9ce8-ade309c3c1ae)). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
 
 | Ticket | Priority | Scope | Depends on |
 |---|---|---|---|
@@ -160,7 +160,7 @@ BC94 to BC108 were added on 29 December 2026 at the project owner's request, fro
 
 ## Folded ideas on their own, 29 December 2026: BC109 to BC126
 
-The project owner said the same evening that there may be as many BC tickets as needed. BC109 to BC126 are ideas from the three readings that had been folded into older tickets ([why each](legal-analysis-2026-12-29.md#eighteen-more-the-same-evening)). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 203). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+The project owner said the same evening that there may be as many BC tickets as needed. BC109 to BC126 are ideas from the three readings that had been folded into older tickets ([why each](legal-analysis-2026-12-29.md#eighteen-more-the-same-evening)). The owner accepted all of them on 30 December 2026 ([D-0c618740-d822-4e87-9ce8-ade309c3c1ae](decisions/d-0c618740-d822-4e87-9ce8-ade309c3c1ae.md#d-0c618740-d822-4e87-9ce8-ade309c3c1ae)). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
 
 | Ticket | Priority | Scope | Depends on |
 |---|---|---|---|
