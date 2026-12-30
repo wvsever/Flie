@@ -315,3 +315,7 @@ Two more choices, off by default, each a row of `company_choice_values`: `preven
 ## Amendment, 30 December 2026: temporary contracts and long service
 
 Two more choices, off by default, rows of `company_choice_values`: `temporaryContracts` ([ADR 0240](0240-temporary-contracts.md)) and `longService` ([ADR 0241](0241-long-service.md)). A body without a field keeps the stored value.
+
+## Amendment, 30 December 2026: statement of hours
+
+One more choice, off by default, a row of `company_choice_values`: whether the office makes a statement of hours per pay period and workers read their own (`hoursStatement`, [ADR 0244](0244-statement-of-hours.md)). A body without the field keeps the stored value.

@@ -210,6 +210,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Premium for an asbestos roof with solar panels | [docs/adr/0218-asbestos-roof-premium.md](adr/0218-asbestos-roof-premium.md) |
 | Heating and cooling on a quotation | [docs/adr/0219-heating-and-cooling-on-a-quotation.md](adr/0219-heating-and-cooling-on-a-quotation.md) |
 | Supplied products decision | [docs/adr/0220-supplied-products.md](adr/0220-supplied-products.md) |
+| Taking something off a wage | [docs/adr/0242-taking-something-off-a-wage.md](adr/0242-taking-something-off-a-wage.md) |
+| A crew that cannot work | [docs/adr/0243-crew-cannot-work.md](adr/0243-crew-cannot-work.md) |
+| Statement of hours | [docs/adr/0244-statement-of-hours.md](adr/0244-statement-of-hours.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
 | Own yards and buildings decision | [docs/adr/0230-own-premises.md](adr/0230-own-premises.md) |
 | Own pay days decision | [docs/adr/0231-own-pay-days.md](adr/0231-own-pay-days.md) |

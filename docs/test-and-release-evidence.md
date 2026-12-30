@@ -315,3 +315,6 @@
 | [EV-eaaae6c4-a0f2-494b-bc63-69b838d5cdc7](evidence/ev-eaaae6c4-a0f2-494b-bc63-69b838d5cdc7.md#ev-eaaae6c4-a0f2-494b-bc63-69b838d5cdc7) | Keeping the work rules up to date (BC108) |
 | [EV-42dd9983-37b5-438a-894b-c471bd6a5f5e](evidence/ev-42dd9983-37b5-438a-894b-c471bd6a5f5e.md#ev-42dd9983-37b5-438a-894b-c471bd6a5f5e) | Risky work, competent people and scaffold inspections (BC102) |
 | [EV-c5aad34d-9aa0-4900-b94b-ae943aef4ea9](evidence/ev-c5aad34d-9aa0-4900-b94b-ae943aef4ea9.md#ev-c5aad34d-9aa0-4900-b94b-ae943aef4ea9) | Quartz, hardwood and diesel dust (BC94) |
+| [EV-df053546-36e7-43e9-8b0c-19ac086907ab](evidence/ev-df053546-36e7-43e9-8b0c-19ac086907ab.md#ev-df053546-36e7-43e9-8b0c-19ac086907ab) | Taking something off a wage (BC99) |
+| [EV-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd](evidence/ev-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd.md#ev-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd) | A crew that cannot work, other than for the weather (BC113) |
+| [EV-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79](evidence/ev-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79.md#ev-0a1dda49-2e9a-4d70-bd2b-80294bb2fb79) | A statement of hours with the pay slip (BC125) |

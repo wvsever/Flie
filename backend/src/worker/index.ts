@@ -315,6 +315,8 @@ import { D1SuppliedProductStore } from './adapters/d1-supplied-product-store';
 import * as customerDefects from '../application/customer-defects';
 import { D1CustomerDefectStore } from './adapters/d1-customer-defect-store';
 import { handoverReminders } from '../application/handover-reminders';
+import * as hoursStatement from '../application/hours-statement';
+import { D1HoursStatementStore } from './adapters/d1-hours-statement-store';
 import * as heldAmounts from '../application/held-amounts';
 import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
 import * as maintenanceContracts from '../application/maintenance-contracts';
@@ -5587,7 +5589,35 @@ function teamWorkDeps(c: Context): teamWork.TeamWorkDeps {
   };
 }
 
+function hoursStatementDeps(c: Context): hoursStatement.HoursStatementDeps {
+  return {
+    ...c.sites,
+    statements: new D1HoursStatementStore(c.env.DB),
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    arrangements: new D1WorkingTimeArrangementStore(c.env.DB),
+    workRules: new D1WorkRulesHoursStore(c.env.DB),
+  };
+}
+
+const statementPeriod = (c: Context): hoursStatement.PeriodQuery => ({
+  from: c.url.searchParams.get('from'),
+  to: c.url.searchParams.get('to'),
+});
+
 const TEAM_WORK_HANDLERS = {
+  // A statement of hours with each pay slip (BC125, ADR 0244).
+  'hoursStatement.read': siteRead(
+    (c) =>
+      hoursStatement.readHoursStatement(hoursStatementDeps(c), c.actor, {
+        workerId: c.url.searchParams.get('workerId'),
+        ...statementPeriod(c),
+      }),
+    (value) => value,
+  ),
+  'me.hoursStatement': siteRead(
+    (c) => hoursStatement.myHoursStatement(hoursStatementDeps(c), c.actor, statementPeriod(c)),
+    (value) => value,
+  ),
   // Days worked, for counting meal vouchers (BC35, ADR 0118 amendment).
   'workedDays.read': siteRead(
     (c) => readWorkedDays(teamWorkDeps(c), c.actor, c.url.searchParams.get('month')),

@@ -576,6 +576,8 @@ export type RouteId =
   | 'siteLabels.list'
   | 'me.time'
   | 'me.catchUpRest'
+  | 'me.hoursStatement'
+  | 'hoursStatement.read'
   | 'me.workerItems'
   | 'me.travel'
   | 'me.supplementHours'
@@ -2294,6 +2296,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
   { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
+  { path: '/me/hours-statement', methods: { GET: 'me.hoursStatement' } },
   { path: '/me/worker-items', methods: { GET: 'me.workerItems' } },
   { path: '/me/travel', methods: { GET: 'me.travel' } },
   { path: '/me/supplement-hours', methods: { GET: 'me.supplementHours' } },
@@ -2431,6 +2434,7 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'wageNotice.save', DELETE: 'wageNotice.remove' },
   },
   { path: '/payroll/worked-days', methods: { GET: 'workedDays.read' } },
+  { path: '/payroll/hours-statement', methods: { GET: 'hoursStatement.read' } },
   { path: '/payroll/team-work', methods: { GET: 'teamWork.read', POST: 'teamWork.add' } },
   { path: '/payroll/team-work/:id', methods: { DELETE: 'teamWork.remove' } },
   { path: '/part-time', methods: { GET: 'partTime.read' } },

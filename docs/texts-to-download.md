@@ -866,3 +866,11 @@ Named in the [AI review of these tickets](legal-review-2026-12-24/24-purchases-i
 - [ ] Walloon Government decree of 14 June 2001 on the use of certain waste (favorisant la valorisation de certains déchets), current version, from Wallex, which refused the connection.
 - [ ] Belgian act on liability for defective products adopted by the Chamber on 15 December 2026 (DOC 56 1784/007), once published in the Gazette.
 - [ ] VLAREBO, art. 171, current version.
+
+## Texts missing from the review of BC113, 30 December 2026
+
+Read online by an AI on 30 December 2026; not in `legal-sources/`.
+
+- RVA leaflet E27, temporary unemployment after a technical breakdown: [Dutch](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---technische-stoornis) and [French](https://www.onem.be/employeurs/chomage-temporaire/chomage-temporaire---accident-technique).
+- The French version of RVA leaflet E25 (strike or lock-out). Its address was not looked up.
+- Federal Public Service Employment, [guaranteed daily wage](https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/schorsing-van-de-arbeidsovereenkomst/oorzaken-van-schorsing-hoofde-9).

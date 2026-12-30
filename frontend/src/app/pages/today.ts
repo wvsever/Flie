@@ -24,6 +24,7 @@ import { MyDuties } from './my-duties';
 import { MyCatchUpRest } from './my-catch-up-rest';
 import { MySignRounds } from './my-sign-rounds';
 import { MySupplementHours } from './my-supplement-hours';
+import { MyHoursStatement } from './my-hours-statement';
 import { MyTravel } from './my-travel';
 import { MyWorkerItems } from './my-worker-items';
 import { MyWeatherReturn } from './my-weather-return';
@@ -65,6 +66,7 @@ import { MyWorkOrders } from './work-orders';
     MyCatchUpRest,
     MyWeatherReturn,
     MyWorkerItems,
+    MyHoursStatement,
     MyTravel,
     MySupplementHours,
     MySignRounds,
@@ -310,6 +312,7 @@ import { MyWorkOrders } from './work-orders';
               <flie-my-worker-items />
               <flie-my-travel />
               <flie-my-supplement-hours />
+              <flie-my-hours-statement />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }
