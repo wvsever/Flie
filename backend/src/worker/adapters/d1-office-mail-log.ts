@@ -39,6 +39,7 @@ import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
 import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
+import { PREVENTION_VISIT_DUE } from './prevention-visit-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
@@ -99,7 +100,8 @@ const PAPERS_DUE = `SELECT
   ${SERVICES_DUE} AS services,
   ${INVOICES_UNANSWERED} AS unanswered,
   ${LAYERS_TO_REMOVE} AS layers,
-  ${CLOSURES_DUE} AS closures`;
+  ${CLOSURES_DUE} AS closures,
+  ${PREVENTION_VISIT_DUE} AS serviceVisit`;
 
 /**
  * The categories of each worker who may be starting out, and the people planned per site: only what

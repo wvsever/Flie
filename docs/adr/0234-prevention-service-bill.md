@@ -22,7 +22,7 @@ A company pays its external prevention service a fixed amount per worker per yea
 - With an own adviser of level I or II the formal notice offers only what art. II.3-16, § 2 always covers.
 - How apprentices, students and flexi-job workers count is not settled; the page says so.
 
-Not built: a reminder for the service's next visit, and linking the supplier invoice.
+Not built: linking the supplier invoice. A reminder for the next visit was added on 30 December 2026, see the amendment below.
 
 ## Alternatives considered
 
@@ -30,3 +30,13 @@ Not built: a reminder for the service's next visit, and linking the supplier inv
 - **Filling in the yearly rates.** They change each year and depend on the group, which Flie does not know.
 
 Evidence: [EV-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4](../evidence/ev-718eb6af-7c23-4a56-bfbc-b2a39f60b4b4.md).
+
+## Amendment, 30 December 2026: a reminder for the next visit
+
+Accepted by the agent. The Overview and the weekly office e-mail ([ADR 0137](0137-office-registers.md)) name the service's next visit from 60 days before the day the page works out, and as long as no later visit is recorded. The 60 days are the agent's choice; the visit days are those of arts. II.3-54 and II.3-55 of the Code.
+
+- **Counted on the server** as 0 or 1 (`serviceVisit` in `GET /office-reminders`, `prevention-visit-due.ts`). The rule now stands twice, also in `prevention-service-rules.ts` in the browser; a test compares them for every combination of rate group, own adviser, visit and contract.
+- **Silent while a fact is missing**, such as the rate group: the page asks for it.
+- No migration and no new choice. The line says nothing about whether the service is in default: the visit may have taken place without being typed.
+
+Evidence: [EV-d7182cb6-d931-4d66-a21d-ec8d99478ba6](../evidence/ev-d7182cb6-d931-4d66-a21d-ec8d99478ba6.md).

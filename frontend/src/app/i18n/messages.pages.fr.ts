@@ -14929,6 +14929,9 @@ export const pagesFr: PageMessages = {
     '{count} plans ou services de prévention se terminent bientôt ou sont terminés',
   'officeReminder.prevention.one':
     '1 plan de prévention, ou le service externe de prévention, se termine bientôt ou est terminé',
+  // Only ever one: the company has one external service.
+  'officeReminder.serviceVisit.one':
+    'Le service externe de prévention doit bientôt visiter votre entreprise, ou aucune visite n’est notée à temps : voyez pour quand',
   'officeReminder.publicAdvances':
     '{count} avances sur des marchés publics ont été demandées il y a 30 jours ou plus et ne sont pas reçues',
   'officeReminder.publicAdvances.one':

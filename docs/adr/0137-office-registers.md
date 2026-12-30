@@ -116,3 +116,7 @@ Accepted by the agent. Two more counts: energy declarations the company has to f
 ## Amendment, 30 December 2026: building holidays
 
 Accepted by the agent. One more count while `leaveBalance` is on: building holidays whose six-week day is within two weeks ([ADR 0239](0239-closure-days-not-covered.md), BC109). Evidence: [EV-f08f8d81-7aa2-470e-bdd4-9bd1006e1052](../evidence/ev-f08f8d81-7aa2-470e-bdd4-9bd1006e1052.md).
+
+## Amendment, 30 December 2026: the prevention service's visit
+
+Accepted by the agent. One more count, 0 or 1: the external prevention service has to visit within 60 days, or no visit is recorded in time ([ADR 0234](0234-prevention-service-bill.md), BC107). Evidence: [EV-d7182cb6-d931-4d66-a21d-ec8d99478ba6](../evidence/ev-d7182cb6-d931-4d66-a21d-ec8d99478ba6.md).

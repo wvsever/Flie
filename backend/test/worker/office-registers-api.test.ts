@@ -5,11 +5,13 @@ import {
   PREVENTION_KINDS,
   type PreventionDocument,
 } from '../../../frontend/src/app/pages/prevention-rules';
+import { nextVisit } from '../../../frontend/src/app/pages/prevention-service-rules';
 import { localDateIn } from '../../src/domain/dates';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
 import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import { OFFICE_DUE } from '../../src/worker/adapters/d1-office-register-store';
+import { PREVENTION_VISIT_DUE } from '../../src/worker/adapters/prevention-visit-due';
 import worker from '../../src/worker/index';
 import {
   call,
@@ -631,6 +633,61 @@ describe('company papers and the office year', () => {
     }
     const overview = await call('/api/v1/office-reminders', { cookie: admin });
     expect(await json(overview)).toMatchObject({ preventionDue: 2 });
+  });
+
+  it('names the next visit of the prevention service on the day its page works out (BC107)', async () => {
+    const seen = new Set<string>();
+    const days = ['2024-02-29', '2025-08-31', '2026-01-15'];
+    for (const tariffGroup of [null, 1, 5])
+      for (const ownAdviser of [null, 'yes', 'no'] as const)
+        for (const visitedOn of [null, ...days])
+          for (const since of [null, ...days]) {
+            const at = "'2026-01-01T00:00:00Z'";
+            const year = env.DB.prepare(
+              `INSERT INTO prevention_service_years (id, year, tariff_group, own_adviser, visited_on, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ${at}, ${at})`,
+            );
+            await env.DB.batch([
+              env.DB.prepare('DELETE FROM prevention_documents'),
+              env.DB.prepare('DELETE FROM prevention_service_years'),
+              // The facts may stand on different years.
+              year.bind(crypto.randomUUID(), 2025, tariffGroup, null, visitedOn),
+              year.bind(crypto.randomUUID(), 2026, null, ownAdviser, null),
+              ...(since === null
+                ? []
+                : [
+                    env.DB.prepare(
+                      `INSERT INTO prevention_documents (id, kind, organisation, starts_on, created_at)
+                       VALUES (?, 'external-service', 'Service (synthetic)', ?, ${at})`,
+                    ).bind(crypto.randomUUID(), since),
+                  ]),
+            ]);
+            const next = nextVisit({ tariffGroup, ownAdviser, visitedOn }, since, today);
+            const facts = JSON.stringify({ tariffGroup, ownAdviser, visitedOn, since });
+            const due = async (day: string) =>
+              (
+                await env.DB.prepare(`SELECT ${PREVENTION_VISIT_DUE} AS due`)
+                  .bind(day)
+                  .first<{ due: number }>()
+              )?.due;
+            if ('ask' in next) {
+              seen.add(next.ask);
+              expect(await due('2099-01-01'), facts).toBe(0);
+            } else {
+              seen.add(next.by);
+              expect(await due(addDays(next.by, -60)), facts).toBe(1);
+              expect(await due(addDays(next.by, -61)), facts).toBe(0);
+            }
+          }
+    expect(seen.size).toBeGreaterThan(9);
+    // The last facts name no visit day; a visit long ago does.
+    await env.DB.prepare(
+      "UPDATE prevention_service_years SET tariff_group = 5, visited_on = '2020-01-15'",
+    ).run();
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ serviceVisit: 1 });
+    const { counts } = await new D1OfficeMailLog(env.DB).open('2026-01-05', today, today);
+    expect(counts.serviceVisit).toBe(1);
   });
 
   it('counts collective agreements the company added that end (BC30)', async () => {
