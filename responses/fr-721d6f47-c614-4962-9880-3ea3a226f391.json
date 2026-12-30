@@ -1,0 +1,953 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-30T00:12:56Z",
+  "executorCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+  "requestCommit": "e83dafec6f6450534001e71bbe216b3b2c275d42",
+  "resourceUsage": {
+   "processCpuNanoseconds": 12028792094,
+   "processPeakRssBytes": 1084149760,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 12028791805,
+   "waitedChildCpuNanoseconds": 1682548000,
+   "waitedChildPeakRssBytes": 1084149760
+  },
+  "runAttempt": "1",
+  "runId": "52643278799",
+  "startedAt": "2026-12-30T00:12:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-721d6f47-c614-4962-9880-3ea3a226f391",
+ "requestSha256": "1b55d8a40b9adc3c02b4dbe49a63872a0d0728785a675462ccb01f3d8b975a39",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "40696cf8a760912e64f7abcc2c36adb09145427aaf3202944fe4298cfc39b24c",
+   "digestVersion": "2",
+   "executorCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+   "mainCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+   "propositionDigests": {
+    "lk-1891e170-3cc5-4cf2-aa63-01e51e556138": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+    "lk-7a540b78-0841-412c-868b-6131b7c4fa19": "69869c81d25cd85cf3dd1ae89f2c2f02e271a31a0189b2e90bdfa6433b620aed",
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4": "4b5321bec3b67dad75458d090ff91d77179e7e1591b28cc2ebeb85bc95c807ac",
+    "lk-937c97f3-e841-4a4e-b3d9-45da22573db5": "69b9ae7bed06af6f15e69dbb00f0089c24adaafa74cdb9138ed77469edf1cbe2",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83": "0eba6b6e8fb9ea89e9cbebfd0dfdb10c51232a05f6520bd0cc67e6509ad7e52a",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de": "b50bccaa6ead3871b79f54d04bc6632342c8d7fca709557e670e4be6426acaf0",
+    "lk-b866936d-26aa-483b-8ea6-ac63317874f1": "f250bb0edbd3c9be2d282a3eab63c9a23d57b63122e5889e5d07bd476da0bb55",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db": "1c11d5efb5340ba0be75ac528349e2ee55aa1fc2a424c4d3b218c78be1e59d18",
+    "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be": "e327f3eadcec102c0eb637b1fcedc959c4c2bb052de9aaa4aa5c101aa0fed4da"
+   },
+   "sourcesDigest": "fd3cf23dc9d37a29c80492c58c28e47995f49dc10ca6ea8ab133003e2ba2f137",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "4468bba17bb93e9ba28dd51120c29a4c5c3bb1ee0a942f2deaafc8eb9d261149",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "8e2795b7a4e0a0eca6c59fb092d4b9bdf2086cf8ed9ed687f9635d18fa0ade5e"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aefa2be24527; this record has 4b5321bec3b6",
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4b5321bec3b67dad75458d090ff91d77179e7e1591b28cc2ebeb85bc95c807ac",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "e327f3eadcec102c0eb637b1fcedc959c4c2bb052de9aaa4aa5c101aa0fed4da",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d5d20e298a9c061b50dbb221",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eebc9c938a0b9b75f145e49d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-09073563713e41f1113ce950",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-71afdcd8107556b947b27397",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-71afdcd8107556b947b27397",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "f250bb0edbd3c9be2d282a3eab63c9a23d57b63122e5889e5d07bd476da0bb55",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d5d20e298a9c061b50dbb221",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eebc9c938a0b9b75f145e49d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-09073563713e41f1113ce950",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-71afdcd8107556b947b27397",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-71afdcd8107556b947b27397",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-1137812c133c4985a47ec933",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b866936d-26aa-483b-8ea6-ac63317874f1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "69b9ae7bed06af6f15e69dbb00f0089c24adaafa74cdb9138ed77469edf1cbe2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d5d20e298a9c061b50dbb221",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eebc9c938a0b9b75f145e49d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-09073563713e41f1113ce950",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-71afdcd8107556b947b27397",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-71afdcd8107556b947b27397",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bd2499c88bd94b78f54ae8fa",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-873a4c4b5be6bfdd6850d57d",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-937c97f3-e841-4a4e-b3d9-45da22573db5",
+    "valid": true
+   },
+   {
+    "currentDigest": "d70606bf6e2fe4108c535f864749126cf855976895f70fad7d08fabe1dc649ca",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d70606bf6e2f; this record has b50bccaa6ead",
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b50bccaa6ead3871b79f54d04bc6632342c8d7fca709557e670e4be6426acaf0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1812ee0b3d57ba8b038de841",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7375897aaff8b15b7cebdf39",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f5d8e3da607c1b7aa02d0740",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3bc22f2cd183e292fcbf83b3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3bc22f2cd183e292fcbf83b3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3bc22f2cd183e292fcbf83b3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fd93bcee6c371474c714f946",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3bc22f2cd183e292fcbf83b3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3bc22f2cd183e292fcbf83b3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-17cf42dd3bf93ad30592b222",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6a4b54a66d9e265033677127",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3bc22f2cd183e292fcbf83b3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "valid": true
+   },
+   {
+    "currentDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 50d02c28636f; this record has 892637d2cc0f",
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dae12658753ef3822b16ec9b",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-305e02c08e7859900753da55",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dae12658753ef3822b16ec9b",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dae12658753ef3822b16ec9b",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-305e02c08e7859900753da55",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-305e02c08e7859900753da55",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-03dbadce8be447883e897db5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dae12658753ef3822b16ec9b",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-305e02c08e7859900753da55",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-91ca336f898d1309dc37b3c6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e0248fbfe8e85f927a8679e2",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-13b57b28b333082b4f6a0453",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-13b57b28b333082b4f6a0453",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-bcefec435d2d09b2eda84faa",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-bcefec435d2d09b2eda84faa",
+      "sourceId": "programme-act-2025-07-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3dab4a68efc9e4d5fc654a94",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-305e02c08e7859900753da55",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-03dbadce8be447883e897db5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-dae12658753ef3822b16ec9b",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3dab4a68efc9e4d5fc654a94",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-dae12658753ef3822b16ec9b",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "valid": true
+   },
+   {
+    "currentDigest": "dc6a6572b9729a8d432a50ae48327deada120821c0170a98368e9010ee4391b4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest dc6a6572b972; this record has 1c11d5efb534",
+      "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1c11d5efb5340ba0be75ac528349e2ee55aa1fc2a424c4d3b218c78be1e59d18",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-145561728582102427be2593",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-145561728582102427be2593",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b5514dc807f32bfd18592e47",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-19e6e3e29e0d8d0725a9f941",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b79c4f6a784a8010e5e0635b",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8f327d75a41e1d939a376f21",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8f327d75a41e1d939a376f21",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "valid": true
+   },
+   {
+    "currentDigest": "430c6179a3532666615f75f11f0b99b1fa79819aae782a0071510e3fbb6fcd82",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 430c6179a353; this record has 0eba6b6e8fb9",
+      "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0eba6b6e8fb9ea89e9cbebfd0dfdb10c51232a05f6520bd0cc67e6509ad7e52a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-145561728582102427be2593",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-145561728582102427be2593",
+      "sourceId": "royal-decree-2007-12-27",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b5514dc807f32bfd18592e47",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-19e6e3e29e0d8d0725a9f941",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b79c4f6a784a8010e5e0635b",
+      "sourceId": "social-affairs-various-provisions-act-2018-12-21",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "valid": true
+   },
+   {
+    "currentDigest": "ca6a33273e259a94ed84f9bd2ba22c03df6e76e6beac0e1a572921044d6aaf7a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ca6a33273e25; this record has d0f2bd562bc1",
+      "propositionId": "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e3e2f212336cc5af7e07b22e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e3e2f212336cc5af7e07b22e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e3e2f212336cc5af7e07b22e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e3e2f212336cc5af7e07b22e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e3e2f212336cc5af7e07b22e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e69e5ce90cac69c18c5c68d3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3f04d32729cf3b375c9e2131",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3f04d32729cf3b375c9e2131",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3f04d32729cf3b375c9e2131",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-24292b5f03511cb97089a07d",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+    "valid": true
+   },
+   {
+    "currentDigest": "c6f1a64b51d0004302d4e07990d487bc16f64404c6914a512cb88e2f3eb6474a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c6f1a64b51d0; this record has 69869c81d25c",
+      "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "69869c81d25cd85cf3dd1ae89f2c2f02e271a31a0189b2e90bdfa6433b620aed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-259f507f60119ae7f872150c",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8995a7bce270b7d6df18d9f5",
+      "sourceId": "rsz-royal-decree-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-259f507f60119ae7f872150c",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c853d16bdc6bb72302deda07",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c853d16bdc6bb72302deda07",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-259f507f60119ae7f872150c",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-259f507f60119ae7f872150c",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-259f507f60119ae7f872150c",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-259f507f60119ae7f872150c",
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im279r",
+ "status": "OK"
+}
