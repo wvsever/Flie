@@ -65,3 +65,16 @@ Accepted by the agent. A credit note could settle an invoice, but only somebody 
 - **Administrators only,** who see both already. No migration, no new record and no company choice.
 
 Evidence: [EV-60412d91-f045-4372-81ef-73e744222a33](../evidence/ev-60412d91-f045-4372-81ef-73e744222a33.md).
+
+## Amendment: money the company holds back (30 December 2026)
+
+Accepted by the agent. The office could note that it holds money back from a subcontractor on an invoice ([ADR 0131](0131-held-amounts.md)), but the list of invoices to pay and the payment file still proposed the whole open amount. Money meant as security could be paid out by oversight.
+
+- **What is open does not change.** The invoice still asks it, and the accounts must agree with the invoice, as for customers ([ADR 0172](0172-links-between-papers.md)). Beside it stands what is held back until a release.
+- **What is asked now** is the open amount without the held money. The totals per due day, the amount proposed under "Paid" and the amount proposed in the payment file ([ADR 0179](0179-payment-file-for-the-bank.md)) follow it. The office can type more, up to what is open: Flie blocks nothing.
+- **Once only held money is left,** the invoice moves to a group of its own and is no longer overdue. It then proposes the held amount, for the day it is released.
+- **The Overview and the weekly e-mail** count an invoice only when it asks more than what is held, as they do for customers' invoices.
+- **Not changed:** "Before a payment" still starts from the whole invoice without VAT, because the held amount does not say how much of it is VAT; the office types what it pays. Whether money may be held back, and for how long, is for the contract. Flie does not check it.
+- **Administrators only,** who see both lists already. No migration, no new record and no company choice.
+
+Evidence: [EV-6fbcc811-848e-4695-b4b3-ec385ecb5f8c](../evidence/ev-6fbcc811-848e-4695-b4b3-ec385ecb5f8c.md).

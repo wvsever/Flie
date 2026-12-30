@@ -1,7 +1,7 @@
 import { CLAIM_WITHIN_DAYS, DUE_WITHIN_DAYS, INBOX_DAYS } from '../../application/office-reminders';
 import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
-import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
+import { HELD_DOCUMENT_CENTS, OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
 
 /**
  * What asks for a look about money (BC14, BC38, BC66, BC69, BC70 and BC77), counted alike on the Overview
@@ -19,10 +19,10 @@ export const QUOTATIONS_TO_ASK = `(SELECT count(*) FROM quotation_follow_ups f
   JOIN quotation_revisions r ON r.id = f.revision_id
   WHERE f.ask_again_on <= ?1 AND r.state = 'in-review' AND ${UNANSWERED})`;
 
-/** Supplier invoices still open that are due soon or overdue. */
+/** Supplier invoices due soon or overdue that ask more than what the company holds back. */
 export const SUPPLIER_INVOICES_DUE = `(SELECT count(*) FROM supplier_invoices d
   WHERE d.kind = 'invoice' AND d.due_on <= date(?1, '+${String(DUE_WITHIN_DAYS)} days')
-    AND ${OPEN_DOCUMENT_CENTS} > 0)`;
+    AND ${OPEN_DOCUMENT_CENTS} > ${HELD_DOCUMENT_CENTS})`;
 
 /** The bankruptcy files whose claim is not entered and whose last day is near or past. */
 export const CLAIMS_DUE = `bankruptcy_files b

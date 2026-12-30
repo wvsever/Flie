@@ -42,6 +42,8 @@ export interface PayableDocument {
   readonly vatCents: number;
   /** What an invoice still asks, or what a credit note still has to set off; with VAT. */
   readonly openCents: number;
+  /** What the company holds back of it until a release (BC68); part of what is open. */
+  readonly heldCents: number;
   /** Whether a person approved it against its order (BC13); null without an order. */
   readonly approval: 'open' | 'approved' | null;
 }

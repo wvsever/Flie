@@ -1,11 +1,73 @@
 import { readFile } from 'node:fs/promises';
+import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 // BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136). Every company, number and amount is invented.
 const today = new Date().toISOString().slice(0, 10);
 const day = (shift: number): string =>
   new Date(Date.parse(today) + shift * 86_400_000).toISOString().slice(0, 10);
+
+test.describe('money the company holds back', () => {
+  test.use({ freshDataPerTest: true });
+
+  test('stays out of what is due and of the payment file', async ({ page }) => {
+    const problems = collectProblems(page);
+    await signInAs(page, /Alex Admin/);
+    await page.goto('/withholding-checks/supplier-invoices');
+    await page.getByLabel('Invoice file (optional)').setInputFiles({
+      name: 'synthetic.xml',
+      mimeType: 'application/xml',
+      buffer: Buffer.from(
+        syntheticUbl({ number: 'SYNTH-HELD-1', replace: [['2026-12-31', belgianDay()]] }),
+      ),
+    });
+    await expect(page.getByLabel('Amount without VAT (€)')).toHaveValue('1000.00');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('SYNTH-HELD-1 saved.');
+
+    const status = await page.evaluate(async () => {
+      const list = await fetch('/api/v1/supplier-invoices-to-pay');
+      const { documents } = (await list.json()) as { documents: { id: string; number: string }[] };
+      const invoice = documents.find(({ number }) => number === 'SYNTH-HELD-1');
+      const saved = await fetch('/api/v1/held-amounts', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          id: crypto.randomUUID(),
+          projectId: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01',
+          side: 'theirs',
+          party: 'Roofing Example (synthetic)',
+          form: 'money',
+          amountCents: 6_050,
+          rule: 'contract',
+          supplierInvoiceId: invoice?.id,
+        }),
+      });
+      return saved.status;
+    });
+    expect(status).toBe(201);
+
+    await page.goto('/withholding-checks/supplier-invoices/to-pay');
+    const row = page.locator('[data-invoice="SYNTH-HELD-1"]');
+    await expect(row).toContainText('€1,210.00 open');
+    await expect(row).toContainText('You hold back €60.50 of this until its release.');
+    await expect(page.locator('[data-group=week] .amount')).toHaveText('€1,149.50 in all');
+    await row.getByRole('button', { name: /was paid/ }).click();
+    await expect(row.getByLabel('Amount for this invoice, in euro')).toHaveValue('1149.50');
+    await expectNoAxeViolations(page);
+
+    await page.goto('/withholding-checks/supplier-invoices/payment-file');
+    await page.getByRole('checkbox', { name: /SYNTH-HELD-1/ }).check();
+    await expect(page.getByLabel('Amount in euro')).toHaveValue('1149.50');
+    await expectNoAxeViolations(page);
+    await page.getByRole('link', { name: 'Money held back and guarantees' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Money held back and guarantees' }),
+    ).toBeVisible();
+    expect(problems).toEqual([]);
+  });
+});
 
 test('an administrator keeps a file for a claim, as a company choice', async ({ page }) => {
   const problems = collectProblems(page);

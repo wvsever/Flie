@@ -25256,6 +25256,7 @@ components:
           netCents,
           vatCents,
           openCents,
+          heldCents,
           approval,
         ]
       properties:
@@ -25270,6 +25271,9 @@ components:
         netCents: { type: integer }
         vatCents: { type: integer }
         openCents: { type: integer, minimum: 0 }
+        heldCents:
+          type: integer
+          description: What the company holds back of it until a release (BC68); not subtracted from openCents.
         approval:
           {
             type: [string, 'null'],

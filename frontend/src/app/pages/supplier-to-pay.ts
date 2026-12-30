@@ -17,6 +17,7 @@ import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import { paymentAdvice, type AdviceKind } from './payment-advice-rules';
 import {
+  askedCents,
   groupOf,
   GROUPS,
   sourcesFor,
@@ -27,6 +28,7 @@ import {
   type Source,
   type ToPay,
 } from './supplier-to-pay-rules';
+import { HeldBackNote } from './held-back-note';
 import { OpenCreditNote } from './open-credit-note';
 import { ReceiptMatchNote } from './receipt-match';
 import type { WithholdingListing } from './withholding-check-rules';
@@ -47,7 +49,7 @@ const REFUSALS: ReadonlySet<string> = new Set([
  */
 @Component({
   selector: 'flie-supplier-to-pay',
-  imports: [OpenCreditNote, ReceiptMatchNote, RouterLink],
+  imports: [HeldBackNote, OpenCreditNote, ReceiptMatchNote, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -132,6 +134,7 @@ const REFUSALS: ReadonlySet<string> = new Set([
                       <span class="small">{{ i18n.t('supplierInvoices.notKnown') }}</span>
                     }
                   }
+                  <flie-held-back-note [invoice]="item" />
                   <flie-open-credit-note [invoice]="item" [all]="listed()" />
                   <flie-receipt-match [invoiceId]="item.id" [matches]="listed()?.receipts" />
                   @if (item.openCents > 0) {
@@ -295,7 +298,10 @@ export class SupplierToPay implements OnInit {
       const items = documents
         .filter((item) => groupOf(item, today) === name)
         .sort((a, b) => (name === 'settled' ? 0 : (a.dueOn ?? '').localeCompare(b.dueOn ?? '')));
-      return { name, items, cents: items.reduce((sum, item) => sum + item.openCents, 0) };
+      // Held money and credit notes have their own total; elsewhere it is what is asked now.
+      const cents = (item: PayableDocument): number =>
+        name === 'held' || name === 'credit' ? item.openCents : askedCents(item);
+      return { name, items, cents: items.reduce((sum, item) => sum + cents(item), 0) };
     }).filter((group) => group.items.length > 0);
   });
   protected readonly sources = computed((): Source[] => {

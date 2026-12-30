@@ -63,7 +63,7 @@ const settle = (invoiceId: string, body: unknown, cookie: string | null = admin)
 const remove = (id: string, cookie: string | null = admin) =>
   call(`/api/v1/supplier-invoice-settlements/${id}`, { method: 'DELETE', cookie });
 interface ToPay {
-  documents: { id: string; openCents: number }[];
+  documents: { id: string; openCents: number; heldCents: number }[];
   settlements: { id: string; on: string; cancelled: boolean }[];
   payments: { paymentId: string; totalCents: number; leftCents: number }[];
   truncated: boolean;
@@ -157,6 +157,44 @@ describe('what settled a supplier invoice', () => {
     expect(undone.status).toBe(201);
     expect(await open()).toEqual({ [id]: 100_000 });
     expect((await list()).settlements).toMatchObject([{ cancelled: true, on: today }]);
+  });
+
+  it('names what the company holds back and counts an invoice only above it (BC68)', async () => {
+    const id = await document();
+    const other = await document({ dueOn: null });
+    const heldId = crypto.randomUUID();
+    const send = (path: string, body: unknown) =>
+      call(`/api/v1${path}`, { method: 'POST', cookie: admin, body });
+    const held = await send('/held-amounts', {
+      id: heldId,
+      projectId: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01',
+      side: 'theirs',
+      party: 'Roofing Example (synthetic)',
+      form: 'money',
+      amountCents: 10_000,
+      rule: 'contract',
+      supplierInvoiceId: id,
+    });
+    expect(held.status, await held.clone().text()).toBe(201);
+    const heldOf = async () =>
+      Object.fromEntries((await list()).documents.map((row) => [row.id, row.heldCents]));
+    expect(await heldOf()).toEqual({ [id]: 10_000, [other]: 0 });
+    // Held money stays open, and does not lower what may be linked.
+    expect(await open()).toEqual({ [id]: 100_000, [other]: 100_000 });
+    expect(await due()).toBe(1);
+    await settle(id, link({ paidOn: today, amountCents: 90_000 }));
+    expect(await due()).toBe(0);
+    const release = {
+      id: crypto.randomUUID(),
+      part: 'other',
+      amountCents: 4_000,
+      askedOn: today,
+      releasedOn: today,
+    };
+    expect((await send(`/held-amounts/${heldId}/releases`, release)).status).toBe(201);
+    expect(await heldOf()).toEqual({ [id]: 6_000, [other]: 0 });
+    expect(await due()).toBe(1);
+    expect((await settle(id, link({ paidOn: today, amountCents: 10_000 }))).status).toBe(201);
   });
 
   it('sets off a credit note of the same supplier once', async () => {

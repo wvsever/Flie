@@ -16,6 +16,8 @@ export interface PayableDocument {
   readonly netCents: number;
   readonly vatCents: number;
   readonly openCents: number;
+  /** Held back by the company until a release (BC68). Absent in an answer from before it. */
+  readonly heldCents?: number;
   readonly approval: 'open' | 'approved' | null;
 }
 export interface ListedSettlement {
@@ -62,13 +64,26 @@ export interface ToPay {
 }
 
 /** In the order the page shows them. */
-export const GROUPS = ['overdue', 'week', 'later', 'no-day', 'credit', 'settled'] as const;
+export const GROUPS = ['overdue', 'week', 'later', 'no-day', 'held', 'credit', 'settled'] as const;
 export type Group = (typeof GROUPS)[number];
+
+/** What of the open amount the company holds back; never more than what is open. */
+export const heldBackOf = ({ kind, openCents, heldCents = 0 }: PayableDocument): number =>
+  kind === 'invoice' ? Math.max(0, Math.min(openCents, heldCents)) : 0;
+
+/** What the supplier can ask now: what is open without what the company holds back. */
+export const askedCents = (document: PayableDocument): number =>
+  document.openCents - heldBackOf(document);
+
+/** What to propose for a payment: once only held money is left, that. */
+export const proposedCents = (document: PayableDocument): number =>
+  askedCents(document) || document.openCents;
 
 /** Due today is not overdue; "this week" is today and the seven days after it. */
 export function groupOf(document: PayableDocument, today: string): Group {
   if (document.openCents <= 0) return 'settled';
   if (document.kind === 'credit-note') return 'credit';
+  if (askedCents(document) === 0) return 'held';
   if (document.dueOn === null) return 'no-day';
   if (document.dueOn < today) return 'overdue';
   return document.dueOn <= shiftDays(today, 7) ? 'week' : 'later';
@@ -91,7 +106,7 @@ export interface Source {
   readonly value: string;
   readonly payment: UnlinkedPayment | null;
   readonly creditNote: PayableDocument | null;
-  /** The most it can settle of this invoice. */
+  /** What the form proposes to settle of this invoice; the office can type another amount. */
   readonly cents: number;
 }
 
@@ -105,11 +120,11 @@ const names = (payment: UnlinkedPayment, number: string): boolean =>
 
 /**
  * The same company's payments and credit notes with something left, likeliest first: a payment
- * that names the invoice's number, then one of exactly the open amount. Never linked by itself.
+ * that names the invoice's number, then one of exactly the amount asked now. Never linked by itself.
  */
 export function sourcesFor(invoice: PayableDocument, all: ToPay): Source[] {
   const rank = (payment: UnlinkedPayment): number =>
-    names(payment, invoice.number) ? 0 : payment.leftCents === invoice.openCents ? 1 : 2;
+    names(payment, invoice.number) ? 0 : payment.leftCents === proposedCents(invoice) ? 1 : 2;
   const most = (cents: number): number => Math.min(cents, invoice.openCents);
   return [
     ...all.payments
@@ -127,7 +142,7 @@ export function sourcesFor(invoice: PayableDocument, all: ToPay): Source[] {
       creditNote,
       cents: most(creditNote.openCents),
     })),
-    { value: 'day', payment: null, creditNote: null, cents: invoice.openCents },
+    { value: 'day', payment: null, creditNote: null, cents: proposedCents(invoice) },
   ];
 }
 
@@ -143,7 +158,7 @@ export interface Target {
  */
 export function targetsFor(payment: UnlinkedPayment, all: ToPay): Target[] {
   const rank = (invoice: PayableDocument): number =>
-    names(payment, invoice.number) ? 0 : invoice.openCents === payment.leftCents ? 1 : 2;
+    names(payment, invoice.number) ? 0 : proposedCents(invoice) === payment.leftCents ? 1 : 2;
   const day = (invoice: PayableDocument): string => invoice.dueOn ?? '9999-12-31';
   return all.documents
     .filter(

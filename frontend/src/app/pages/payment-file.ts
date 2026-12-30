@@ -24,11 +24,13 @@ import { bankText, paymentFileXml, transferProblems, type Transfer } from './pay
 import { INVOICE_FILE_MAX_BYTES, readInvoiceFile } from './supplier-invoice-file';
 import {
   groupOf,
+  proposedCents,
   type FiledInvoice,
   type PayableDocument,
   type ToPay,
 } from './supplier-to-pay-rules';
 import type { WithholdingListing } from './withholding-check-rules';
+import { HeldBackNote } from './held-back-note';
 import { OpenCreditNote } from './open-credit-note';
 import { ReceiptMatchNote } from './receipt-match';
 
@@ -47,7 +49,7 @@ const LINES_MAX = 200;
  */
 @Component({
   selector: 'flie-payment-file',
-  imports: [OpenCreditNote, ReceiptMatchNote, ClaimWarning, FormField, RouterLink],
+  imports: [HeldBackNote, OpenCreditNote, ReceiptMatchNote, ClaimWarning, FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -145,6 +147,7 @@ const LINES_MAX = 200;
                   @for (line of row.advice; track line) {
                     <span class="small">{{ line }}</span>
                   }
+                  <flie-held-back-note [invoice]="row.item" />
                   <flie-open-credit-note [invoice]="row.item" [all]="listed()" />
                   <flie-receipt-match [invoiceId]="row.item.id" [matches]="listed()?.receipts" />
                   @for (one of row.filed; track one.fileId) {
@@ -396,7 +399,7 @@ export class PaymentFilePage implements OnInit {
               // With a duty to withhold the supplier gets less; the office types how much.
               amount: this.adviceKinds(item).includes('obligation')
                 ? ''
-                : amountText(item.openCents),
+                : amountText(proposedCents(item)),
               message: this.references()[item.id] ?? item.number,
             },
           }
