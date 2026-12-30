@@ -16146,6 +16146,9 @@ export const pagesEn = {
   'tempContracts.reminder': 'Temporary contracts that ask for a look: {count}.',
   'tempContracts.open': 'Open the contracts',
   'closureDays.title': 'Building holiday: who has too few days',
+  'closureDays.reminder':
+    'The building holiday starts on {from}. Look before {date}, six weeks ahead, who has too few holiday days.',
+  'closureDays.show': 'See who has too few days',
   'closureDays.intro':
     'For each closure in the calendar you see whose holiday days do not cover it, to print for your payroll office. Flie uses the holiday days you typed.',
   'closureDays.heading': '{name}, {from} to {to}',

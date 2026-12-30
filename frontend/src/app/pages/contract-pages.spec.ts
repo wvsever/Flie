@@ -310,6 +310,25 @@ describe('the lines elsewhere', () => {
     expect(text('[data-long-service]')).toContain(`in ${year}: 1.`);
   });
 
+  it('names a building holiday with its six-week day and opens its year', async () => {
+    create(PeopleReminders);
+    for (const path of ['/sick-pay-claims/due', '/worker-requests/due'])
+      http.expectOne(`/api/v1${path}`).flush({});
+    await answered('/contract-dates/due', {
+      contracts: [],
+      service: [],
+      closures: ['2027-07-12', '2027-07-20'],
+    });
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.querySelectorAll('[data-reminder]')).toHaveLength(1);
+    });
+    expect(text('[data-reminder]')).toContain(
+      'The building holiday starts on 12 Jul 2027. Look before 31 May 2027',
+    );
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('/plan/closure-days?year=2027');
+  });
+
   it('names no person on the Overview', async () => {
     create(PeopleReminders);
     for (const path of ['/sick-pay-claims/due', '/worker-requests/due'])

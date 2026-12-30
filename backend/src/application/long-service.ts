@@ -218,6 +218,8 @@ export interface ContractDateDeps extends SiteDeps, Pick<LongServiceDeps, 'choic
   readonly records: Pick<OfficeRecordStore<LongService>, 'list'>;
   readonly service: ServiceEngagementStore;
   readonly committees: LongServiceDeps['committees'];
+  /** First days of building holidays whose six-week day is near (BC109, ADR 0239). */
+  readonly closuresSoon: (today: LocalDate) => Promise<readonly LocalDate[]>;
 }
 
 /** A contract that is not over, without whose it is; the browser says what asks for a look. */
@@ -230,14 +232,21 @@ export async function dueContractDates(
   deps: ContractDateDeps,
   actor: Actor | null,
 ): Promise<
-  Result<{ readonly contracts: readonly OpenContract[]; readonly service: readonly LocalDate[] }>
+  Result<{
+    readonly contracts: readonly OpenContract[];
+    readonly service: readonly LocalDate[];
+    readonly closures: readonly LocalDate[];
+  }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const { temporaryContracts, longService } = await currentChoices(deps.choices);
-  if (!temporaryContracts && !longService) return ok({ contracts: [], service: [] });
-  const [day, own, kinds, records, committees] = await Promise.all([
-    today(deps),
+  const { temporaryContracts, longService, leaveBalance } = await currentChoices(deps.choices);
+  if (!temporaryContracts && !longService && !leaveBalance)
+    return ok({ contracts: [], service: [], closures: [] });
+  const day = await today(deps);
+  const closures = leaveBalance ? await deps.closuresSoon(day) : [];
+  if (!temporaryContracts && !longService) return ok({ contracts: [], service: [], closures });
+  const [own, kinds, records, committees] = await Promise.all([
     deps.service.own(),
     temporaryContracts ? deps.contractKinds.list() : [],
     longService ? deps.records.list() : [],
@@ -279,5 +288,5 @@ export async function dueContractDates(
             .sort()
             .slice(0, 1);
         });
-  return ok({ contracts, service: service.sort() });
+  return ok({ contracts, service: service.sort(), closures });
 }

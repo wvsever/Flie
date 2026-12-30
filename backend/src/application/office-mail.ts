@@ -176,6 +176,7 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
           (contract) => contractNeedsLook(contract, today),
         )
       : 0,
+    closures: choices.leaveBalance ? found.counts.closures : 0,
     notices: choices.installerNotices ? found.counts.notices : 0,
     repairs: choices.afterSales ? found.counts.repairs : 0,
     held: found.held.filter((amount) => heldNeedsLook(amount, today)).length,

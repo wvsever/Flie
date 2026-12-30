@@ -650,6 +650,25 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(1))).toBe('nothing-due');
   });
 
+  it('counts a building holiday near its six-week day while the holiday figures are kept (BC109)', async () => {
+    await choose({ officeMail: true, leaveBalance: true });
+    await env.DB.prepare('DELETE FROM calendar_entries').run();
+    const close = (from: number) =>
+      env.DB.prepare(
+        "INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, created_at) VALUES (?, 'building-holiday', 'Closure (demo)', ?, ?, '2026-01-01T00:00:00Z')",
+      )
+        .bind(crypto.randomUUID(), addDays(today, from), addDays(today, from + 4))
+        .run();
+    await close(57);
+    expect(await mail(undefined)).toBe('nothing-due');
+    await close(42);
+    expect(await mail(undefined)).toContain(
+      'Building holidays to check: who has too few holiday days: 1',
+    );
+    await choose({ leaveBalance: false });
+    expect(await mail(undefined)).toBe('nothing-due');
+  });
+
   it('counts an energy declaration the company still has to file, without its project (BC101)', async () => {
     await choose({ officeMail: true });
     const save = (version: number, over: object) =>

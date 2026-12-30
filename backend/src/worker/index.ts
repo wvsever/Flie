@@ -461,6 +461,7 @@ import { getWorkerOpenWork } from '../application/worker-open-work';
 import { D1WorkerOpenWork } from './adapters/d1-worker-open-work';
 import * as economicUnemployment from '../application/economic-unemployment';
 import { D1EconomicNoticeStore } from './adapters/d1-economic-notice-store';
+import { closuresSoon } from './adapters/d1-closure-days';
 import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
@@ -2989,6 +2990,7 @@ const longServiceDeps = (c: Context): longService.LongServiceDeps => ({
 const contractDateDeps = (c: Context): longService.ContractDateDeps => ({
   ...longServiceDeps(c),
   contractKinds: contractKindDeps(c).records,
+  closuresSoon: (day) => closuresSoon(c.env.DB, day),
 });
 
 /** Papers beside an engagement (ADRs 0202 and 0212) and people at a company (ADR 0203), all encrypted. */
