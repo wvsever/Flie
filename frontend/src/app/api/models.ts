@@ -243,6 +243,7 @@ export type SafetyKind =
   | 'asbestos-training'
   | 'asbestos-simple-training'
   | 'asbestos-refresher'
+  | 'dust-instruction'
   | 'other';
 /** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
 export type TrainingLevel = 'general' | 'intermediate' | 'advanced';

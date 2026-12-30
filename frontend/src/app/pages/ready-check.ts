@@ -434,6 +434,15 @@ export class ReadyCheckSection {
           site: item.site ?? '',
           kind: this.i18n.t(`risk.kind.${item.risk ?? 'demolition'}` as MessageKey),
         });
+      case 'dust-instruction':
+        return `${
+          item.endedOn === undefined
+            ? this.i18n.t('ready.dust.never', { site: item.site ?? '' })
+            : this.i18n.t('ready.dust.last', {
+                site: item.site ?? '',
+                day: this.i18n.formatLocalDate(item.endedOn),
+              })
+        } ${this.i18n.t('dust.young')}`;
       case 'scaffold-inspection':
         return [
           this.i18n.t(`ready.scaffold.${item.reason ?? 'never'}` as MessageKey, {

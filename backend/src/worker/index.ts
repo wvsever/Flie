@@ -2507,6 +2507,7 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const dustKindsRoutes = registerRoutes(REGISTERS.dustKinds);
 const workRulesCopiesRoutes = registerRoutes(REGISTERS.workRulesCopies);
 const workRulesChangesRoutes = registerRoutes(REGISTERS.workRulesChanges);
 const workRulesItemsRoutes = registerRoutes(REGISTERS.workRulesItems);
@@ -2562,6 +2563,10 @@ const OFFICE_HANDLERS = {
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
   'vehicleCost.remove': vehicleCostsRoutes.remove,
+  'dustKinds.list': dustKindsRoutes.list,
+  'dustKinds.add': dustKindsRoutes.add,
+  'dustKind.update': dustKindsRoutes.update,
+  'dustKind.remove': dustKindsRoutes.remove,
   'workRulesCopies.list': workRulesCopiesRoutes.list,
   'workRulesCopies.add': workRulesCopiesRoutes.add,
   'workRulesCopy.update': workRulesCopiesRoutes.update,

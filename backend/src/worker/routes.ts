@@ -288,6 +288,10 @@ export type RouteId =
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
   | 'vehicleCost.remove'
+  | 'dustKinds.list'
+  | 'dustKinds.add'
+  | 'dustKind.update'
+  | 'dustKind.remove'
   | 'workRulesCopies.list'
   | 'workRulesCopies.add'
   | 'workRulesCopy.update'
@@ -1385,6 +1389,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/work-rules-copies/:id',
     methods: { PUT: 'workRulesCopy.update', DELETE: 'workRulesCopy.remove' },
   },
+  { path: '/dust-kinds', methods: { GET: 'dustKinds.list', POST: 'dustKinds.add' } },
+  { path: '/dust-kinds/:id', methods: { PUT: 'dustKind.update', DELETE: 'dustKind.remove' } },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {
     path: '/vehicle-loads/:id',

@@ -26,6 +26,9 @@ export const SAFETY_KINDS = [
   'asbestos-training',
   'asbestos-simple-training',
   'asbestos-refresher',
+  // The yearly instruction about quartz, hardwood dust or diesel exhaust (Code, art. VI.2-12, § 1;
+  // BC94, ADR 0238). The day only: nothing says who was exposed.
+  'dust-instruction',
   'other',
 ] as const;
 export type SafetyKind = (typeof SAFETY_KINDS)[number];
@@ -63,6 +66,7 @@ const NO_EXEMPTION: readonly SafetyKind[] = [
   'asbestos-training',
   'asbestos-simple-training',
   'asbestos-refresher',
+  'dust-instruction',
 ];
 
 /** Current (not withdrawn) records per worker. */
@@ -221,7 +225,7 @@ const UNREQUIRABLE: readonly SafetyKind[] = [...NO_EXEMPTION, 'other'];
 /**
  * Reads the kinds a company requires on a site: a list of known kinds without repeats, returned
  * in the fixed order. 'other' cannot be required: it has no meaning the plan could check. Nor can the
- * diisocyanate training or an asbestos one: the site's products and work orders say whether it matters.
+ * diisocyanate training, an asbestos one or the dust instruction: the site's products and work orders say whether it matters.
  */
 export function readRequiredKinds(
   raw: unknown,

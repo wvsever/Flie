@@ -74,8 +74,9 @@ const BLANK: Draft = { marked: false, bySubcontractor: false, lastOn: null, repe
             [attr.data-risk]="row.kind"
           >
             <h2 [id]="'risk-' + row.kind">{{ i18n.t(row.title) }}</h2>
-            @if (row.kind !== 'dust') {
-              <p class="small muted">{{ i18n.t(hintKey(row.kind)) }}</p>
+            <p class="small muted">{{ i18n.t(hintKey(row.kind)) }}</p>
+            @if (row.kind === 'dust') {
+              <p class="small muted">{{ i18n.t('dust.young') }}</p>
             }
             @if (p.canEdit) {
               <form class="form" (submit)="$event.preventDefault(); save(row.kind)">
@@ -143,6 +144,9 @@ const BLANK: Draft = { marked: false, bySubcontractor: false, lastOn: null, repe
         }
         @if (p.kinds.includes('demolition')) {
           <p class="small muted">{{ i18n.t('risk.law') }}</p>
+        }
+        @if (p.kinds.includes('dust')) {
+          <p class="small muted">{{ i18n.t('dust.law') }}</p>
         }
       }
     </div>

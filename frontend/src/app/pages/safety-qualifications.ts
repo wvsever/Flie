@@ -308,6 +308,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
         @if (kind() === 'diisocyanate-training') {
           <p class="small muted">{{ i18n.t('safety.fiveYears') }}</p>
         }
+        @if (kind() === 'dust-instruction') {
+          <p class="small muted">{{ i18n.t('safety.dustYear') }}</p>
+        }
         @if (isAsbestosKind(kind())) {
           <p class="small muted">{{ i18n.t('safety.asbestosYear') }}</p>
         }

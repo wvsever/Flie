@@ -71,7 +71,9 @@ export const OFFICE_DUE = `SELECT
      CASE WHEN remarks = 'yes' THEN NULL ELSE date(posted_on, '+15 days') END) <= ?1
   ) + (SELECT COUNT(*) FROM work_rules_items
    WHERE item = 'review' AND checked_on <= date(?1, '-1 year')
-  ) AS workRules`;
+  ) AS workRules,
+  -- No day recorded is no day passed: the page says that it is missing.
+  (SELECT COUNT(*) FROM dust_kinds WHERE analysis_on <= date(?1, '-1 year', '+30 days')) AS dust`;
 
 /** The line of `tool_places` a tool's current place is compared with. */
 const LATEST_PLACE = `SELECT l.id FROM tool_places l WHERE l.tool_id = ?1
@@ -261,6 +263,8 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
 
   async due(today: LocalDate): Promise<OfficeDue> {
     const row = await this.db.prepare(OFFICE_DUE).bind(today).first<OfficeDue>();
-    return row ?? { papers: 0, tasks: 0, tools: 0, damage: 0, doctorNotice: 0, workRules: 0 };
+    return (
+      row ?? { papers: 0, tasks: 0, tools: 0, damage: 0, doctorNotice: 0, workRules: 0, dust: 0 }
+    );
   }
 }

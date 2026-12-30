@@ -14792,4 +14792,63 @@ export const pagesNl: PageMessages = {
   'choices.competentPersons.law':
     'Sommige werken op bouwplaatsen mogen alleen onder toezicht van een bevoegde persoon, en steigers worden door zo iemand nagekeken (koninklijk besluit van 25 januari 2001, bijlage III). De wet zegt niet wie bevoegd is. Flie blokkeert niets.',
   'choices.competentPersons.link': 'De lijst openen',
+  'dust.title': 'Stof van steen, hout en diesel',
+  'dust.intro':
+    'Kies welke hiervan bij jullie werk vrijkomen. Flie drukt dan de nota voor de werknemers af, herinnert je voor er een jaar voorbij is, en laat je het aanvinken op een opdracht. Zolang hier niets staat, verandert er nergens iets.',
+  'dust.kinds': 'Wat bij ons werk vrijkomt',
+  'dust.none': 'Nog niets gekozen.',
+  'dust.kind': 'Soort stof',
+  'dust.kind.quartz': 'Kwartsstof (zagen, slijpen of boren in beton, steen, baksteen, tegels)',
+  'dust.kind.hardwood': 'Stof van hardhout',
+  'dust.kind.diesel': 'Uitlaatgassen van dieselmotoren',
+  'dust.changeOne': 'Wijzigen: {kind}',
+  'dust.removeOne': 'Verwijderen: {kind}',
+  'dust.work': 'Bij welk werk (optioneel)',
+  'dust.workHint': 'Komt op de nota. Geen namen van mensen.',
+  'dust.water': 'Nat werken',
+  'dust.extraction': 'Afzuiging',
+  'dust.vacuum': 'Bouwstofzuiger',
+  'dust.mask': 'Masker',
+  'dust.maskHint': 'Welk masker volstaat, volgt uit je risicoanalyse.',
+  'dust.mask.ffp2': 'FFP2',
+  'dust.mask.ffp3': 'FFP3',
+  'dust.mask.half-mask': 'Halfgelaatsmasker met P3-filter',
+  'dust.mask.powered': 'Masker of kap met aangedreven lucht',
+  'dust.mask.other': 'Een ander',
+  'dust.analysisOn': 'Dag van de laatste risicoanalyse',
+  'dust.analysisHint': 'Je maakt ze met je preventiedienst; Flie bewaart alleen de dag.',
+  'dust.analysisNone': 'Geen datum genoteerd voor de risicoanalyse.',
+  'dust.analysisLast':
+    'Laatste risicoanalyse: {day}. Herhaal ze tegen {until}, en vroeger als het werk verandert.',
+  'dust.analysisPast': 'Laatste risicoanalyse: {day}, meer dan een jaar geleden.',
+  'dust.analysisLaw':
+    'De Codex vraagt deze risicoanalyse minstens één keer per jaar en bij elke wijziging die de blootstelling kan beïnvloeden (art. VI.2-3).',
+  'dust.note': 'De nota voor elke werknemer',
+  'dust.noteHint':
+    'Geschreven door AI op basis van de maatregelen hierboven. Laat je preventieadviseur ze nalezen en aanvullen: de wet vraagt dat ze alle inlichtingen en instructies voor het werk bevat.',
+  'dust.people': 'Wie de instructie kreeg',
+  'dust.peopleHint':
+    'De Codex vraagt om werknemers op te leiden en hun de nota te geven, en dat te herhalen met tussenpozen van hoogstens één jaar zolang ze in de risicozones werken, en vroeger als de risico’s veranderen. Alleen de dag wordt bewaard, bij de veiligheidsgegevens van de werknemer.',
+  'dust.day': 'Dag van de instructie',
+  'dust.who': 'Wie erbij was',
+  'dust.never': 'geen stofinstructie genoteerd',
+  'dust.last': 'laatste stofinstructie genoteerd op {day}',
+  'dust.record': 'De instructie noteren',
+  'dust.young':
+    'Jongere, leerling of jobstudent: er gelden bijzondere regels. Vraag het eerst aan je preventieadviseur.',
+  'dust.nameList':
+    'De werkgever maakt ook een naamlijst van de werknemers met de blootstelling die ze hadden, die de medische dienst bewaart, en laat hen vóór en tijdens dit werk bij de arbeidsarts gaan (art. VI.2-12, § 3, en VI.2-14). Flie maakt die lijst niet; vraag het aan je preventiedienst.',
+  'dust.law':
+    'Werk waarbij mensen worden blootgesteld aan inadembaar kwartsstof, stof van hardhout of uitlaatgassen van diesel staat op de lijst van de Codex over het welzijn op het werk (bijlage VI.2-2). Niet duidelijk: wanneer een heel klein werk meetelt, en of platen zoals MDF als hardhout tellen. Of iemand werd blootgesteld, bepaalt je preventiedienst. Nagekeken door AI, niet door een jurist.',
+  'risk.kind.dust': 'Stof van steen of hardhout, of uitlaatgassen van diesel',
+  'risk.hint.dust':
+    'De startklaar-controle noemt dan de geplande werknemers zonder stofinstructie in het laatste jaar.',
+  'safety.kind.dust-instruction': 'Stofinstructie (kwarts, hardhout, diesel)',
+  'safety.dustYear':
+    'De Codex vraagt om dit te herhalen met tussenpozen van hoogstens één jaar, dus Flie vult één jaar in (art. VI.2-12, § 1). Vroeger als de risico’s veranderen.',
+  'ready.dust.never':
+    'er is stofwerk aangevinkt op een opdracht op {site}, en er is geen stofinstructie genoteerd. Doet deze persoon dat werk of staat die erbij, geef dan eerst de instructie en de nota.',
+  'ready.dust.last':
+    'er is stofwerk aangevinkt op een opdracht op {site}. Laatste stofinstructie genoteerd: {day}, meer dan een jaar geleden. De Codex vraagt om dit elk jaar te herhalen.',
+  'office.due.dust': 'Jaarlijkse risicoanalyse voor stof te herhalen: {count}',
 };

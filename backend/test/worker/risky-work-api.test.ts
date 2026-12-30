@@ -198,6 +198,51 @@ describe('risky work on an order (BC102)', () => {
   });
 });
 
+describe('dust on an order (BC94, ADR 0238)', () => {
+  const kind = { id: 'c1b7a0de-3f55-4c7d-8a39-1f0f3b8d9a94', kind: 'quartz' };
+
+  it('can be ticked once the company says that its work makes it, and shows with the order', async () => {
+    await choose({ competentPersons: false });
+    const id = await order('Kitchen floor (demo)');
+    const shown = async (): Promise<unknown> =>
+      (await get<{ workOrders: Body[] }>(`/worksites/${HARBOUR}/work-orders`, sam)).workOrders.find(
+        (one) => one['id'] === id,
+      )?.['riskyWork'];
+    expect(await shown()).toBeUndefined();
+    expect(await problem(await tick(id, { kind: 'dust' }))).toEqual([409, null, 'choice-off']);
+    expect((await send('POST', '/dust-kinds', admin, kind)).status).toBe(201);
+    expect(await shown()).toBe(true);
+    expect(await problem(await tick(id, {}))).toEqual([409, null, 'choice-off']);
+    expect((await tick(id, { kind: 'dust' })).status).toBe(200);
+    expect(await get(`/work-orders/${id}/risks`, sam)).toMatchObject({
+      kinds: ['dust'],
+      risks: [{ kind: 'dust' }],
+    });
+    // The question per worker is worked out in the browser from their safety records, without a key.
+    const answer = await json<{ risks: Body[] }>(
+      await send('GET', `/ready-check?date=${DAY}`, sam, undefined, NO_KEY),
+    );
+    expect(answer.risks).toMatchObject([{ workOrderId: id, kind: 'dust' }]);
+    await tick(id, { kind: 'dust', bySubcontractor: true });
+    expect(await asked()).toEqual([]);
+  });
+
+  it('has its yearly instruction beside the other safety records', async () => {
+    const record = (fields: Body) =>
+      send('POST', '/safety-qualifications', admin, {
+        id: crypto.randomUUID(),
+        workerId: ROBIN,
+        kind: 'dust-instruction',
+        obtainedOn: DAY,
+        validUntil: null,
+        ...fields,
+      });
+    expect((await record({})).status).toBe(201);
+    // The Code names no exemption from it.
+    expect((await record({ exemptionReason: 'Knows it (demo)' })).status).toBe(422);
+  });
+});
+
 describe('scaffold inspections (BC102)', () => {
   const path = `/worksites/${HARBOUR}/scaffold-inspections`;
 

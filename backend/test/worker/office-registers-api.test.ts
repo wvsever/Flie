@@ -178,6 +178,7 @@ describe('office registers', () => {
     '/damage-files',
     '/vehicle-loads',
     '/vehicle-costs',
+    '/dust-kinds',
     '/work-rules-copies',
     '/work-rules-changes',
     '/work-rules-items',
@@ -269,6 +270,7 @@ describe('company papers and the office year', () => {
       damage: 0,
       doctorNotice: 0,
       workRules: 0,
+      dust: 0,
     });
     const ending = await paper({ name: 'Ends', endsOn: addDays(today, 30) });
     const lease = await paper({ endsOn: addDays(today, 200), noticeBy: addDays(today, 5) });
@@ -1190,5 +1192,22 @@ describe('keeping the work rules up to date (BC108, ADR 0236)', () => {
         }),
       ),
     ).toEqual([422, 'reference', 'unknown']);
+  });
+});
+
+describe('dust the work makes (BC94, ADR 0238)', () => {
+  it('has one line per kind and asks for a new risk analysis before a year has passed', async () => {
+    const dust = async () => (await due())['dust'];
+    const line = async (fields: Fields) =>
+      (await api('POST', '/dust-kinds', { id: crypto.randomUUID(), ...fields })).status;
+    expect(await line({ kind: 'quartz', water: 'yes', mask: 'ffp3' })).toBe(201);
+    // Not recorded is not late.
+    expect(await dust()).toBe(0);
+    expect(await line({ kind: 'quartz' })).toBe(409);
+    expect(await line({ kind: 'softwood' })).toBe(422);
+    expect(await line({ kind: 'diesel', analysisOn: addDays(today, -300) })).toBe(201);
+    expect(await dust()).toBe(0);
+    expect(await line({ kind: 'hardwood', analysisOn: addDays(today, -340) })).toBe(201);
+    expect(await dust()).toBe(1);
   });
 });

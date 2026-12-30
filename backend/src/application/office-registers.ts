@@ -95,6 +95,8 @@ export interface OfficeDue {
   readonly doctorNotice: number;
   /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
   readonly workRules: number;
+  /** Kinds of dust whose last risk analysis is almost a year old, or older (BC94). */
+  readonly dust: number;
 }
 
 export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {

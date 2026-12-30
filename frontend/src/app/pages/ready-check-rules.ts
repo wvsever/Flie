@@ -31,6 +31,7 @@ import { confirmStartBy } from './ground-works-notes';
 import {
   covers,
   addYears,
+  yearlyEnd,
   firstSiteDayOf,
   isAdvice,
   lacking,
@@ -119,6 +120,9 @@ export type ReadyCode =
   // scaffold whose inspection is asked for; company choices.
   | 'risk-supervisor'
   | 'scaffold-inspection'
+  // BC94, ADR 0238: a planned worker without a dust instruction in the last year, on a site with an
+  // order the office ticked for quartz, hardwood dust or diesel exhaust.
+  | 'dust-instruction'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
@@ -938,6 +942,50 @@ function trainingItems(
 }
 
 /**
+ * BC94, ADR 0238 (Code of well-being at work, art. VI.2-12, § 1): a planned worker with no dust
+ * instruction in the year before that day, on a site with an order ticked for it. The plan does not
+ * say who does the dusty work, so it is an open note per worker and site, never a gap; it says
+ * nothing about exposure.
+ */
+function dustItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  if (inputs.safety === undefined) return [];
+  const last = inputs.safety.qualifications
+    .filter(
+      (record) =>
+        record.workerId === workerId &&
+        record.kind === 'dust-instruction' &&
+        record.obtainedOn <= inputs.date,
+    )
+    .map(({ obtainedOn }) => obtainedOn)
+    .sort()
+    .at(-1);
+  if (last !== undefined && inputs.date <= yearlyEnd(last)) return [];
+  const sites = new Map(
+    shifts
+      .filter((shift) => shift.workerId === workerId)
+      .map((shift) => [shift.worksiteId, shift.worksiteLabel]),
+  );
+  return [...sites]
+    .filter(([id]) =>
+      (inputs.risks ?? []).some(({ kind, worksiteId }) => kind === 'dust' && worksiteId === id),
+    )
+    .map(([, site]) => ({
+      subject: 'worker',
+      id: workerId,
+      name,
+      kind: 'unknown',
+      code: 'dust-instruction',
+      site,
+      ...(last === undefined ? {} : { endedOn: last }),
+    }));
+}
+
+/**
  * BC48, ADR 0198: a planned worker on a site where the company removes asbestos itself that day,
  * without the training for it, or whose refresher was missed (Code, arts. VI.3-67 and VI.3-68). The
  * plan does not say who does the removal, so it is an open note per worker and site, never a gap.
@@ -1222,6 +1270,7 @@ function riskItems(inputs: ReadyInputs): ReadyItem[] {
       site: risk.worksiteLabel,
       kind: 'unknown',
     } as const;
+    // Asked per planned worker, in dustItems.
     if (risk.kind === 'dust') return [];
     if (risk.kind !== 'scaffold')
       return [{ ...base, code: 'risk-supervisor', risk: risk.kind, label: risk.kind }];
@@ -1258,6 +1307,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
       ...safetyItems(id, name, shifts, inputs),
       ...trainingItems(id, name, shifts, inputs),
       ...removalTrainingItems(id, name, shifts, inputs),
+      ...dustItems(id, name, shifts, inputs),
       ...abroadItems(id, name, shifts, inputs),
       ...welcomeItems(id, name, inputs),
     ];

@@ -14951,4 +14951,65 @@ export const pagesFr: PageMessages = {
   'choices.competentPersons.law':
     'Certains travaux de chantier ne peuvent se faire que sous la surveillance d’une personne compétente, et une telle personne inspecte les échafaudages (arrêté royal du 25 janvier 2001, annexe III). La loi ne dit pas qui est compétent. Flie ne bloque rien.',
   'choices.competentPersons.link': 'Ouvrir la liste',
+  'dust.title': 'Poussières de pierre, de bois et de diesel',
+  'dust.intro':
+    'Choisissez celles que votre travail dégage. Flie imprime alors la note pour les travailleurs, vous le rappelle avant qu’un an soit passé et vous permet de le cocher sur une commande. Tant que cette liste est vide, rien ne change ailleurs.',
+  'dust.kinds': 'Ce que notre travail dégage',
+  'dust.none': 'Rien de choisi.',
+  'dust.kind': 'Type de poussière',
+  'dust.kind.quartz':
+    'Poussière de quartz (sciage, meulage ou perçage de béton, pierre, brique, carrelage)',
+  'dust.kind.hardwood': 'Poussière de bois dur',
+  'dust.kind.diesel': 'Gaz d’échappement de moteurs diesel',
+  'dust.changeOne': 'Modifier : {kind}',
+  'dust.removeOne': 'Supprimer : {kind}',
+  'dust.work': 'Lors de quel travail (facultatif)',
+  'dust.workHint': 'Figure sur la note. Pas de noms de personnes.',
+  'dust.water': 'Travail à l’eau',
+  'dust.extraction': 'Aspiration à la source',
+  'dust.vacuum': 'Aspirateur de chantier',
+  'dust.mask': 'Masque',
+  'dust.maskHint': 'Le masque suffisant résulte de votre analyse des risques.',
+  'dust.mask.ffp2': 'FFP2',
+  'dust.mask.ffp3': 'FFP3',
+  'dust.mask.half-mask': 'Demi-masque avec filtre P3',
+  'dust.mask.powered': 'Masque ou cagoule à ventilation assistée',
+  'dust.mask.other': 'Un autre',
+  'dust.analysisOn': 'Jour de la dernière analyse des risques',
+  'dust.analysisHint':
+    'Vous la faites avec votre service de prévention ; Flie ne garde que le jour.',
+  'dust.analysisNone': 'Aucune date notée pour l’analyse des risques.',
+  'dust.analysisLast':
+    'Dernière analyse des risques : {day}. Refaites-la avant le {until}, et plus tôt si le travail change.',
+  'dust.analysisPast': 'Dernière analyse des risques : {day}, il y a plus d’un an.',
+  'dust.analysisLaw':
+    'Le Code demande cette analyse des risques au moins une fois par an et à chaque changement qui peut influencer l’exposition (art. VI.2-3).',
+  'dust.note': 'La note pour chaque travailleur',
+  'dust.noteHint':
+    'Rédigée par une IA à partir des mesures ci-dessus. Faites-la relire et compléter par votre conseiller en prévention : la loi demande qu’elle contienne toutes les informations et instructions pour le travail.',
+  'dust.people': 'Qui a reçu l’instruction',
+  'dust.peopleHint':
+    'Le Code demande de former les travailleurs et de leur remettre la note, et de le répéter à des intervalles d’un an au plus tant qu’ils travaillent dans les zones à risque, et plus tôt si les risques changent. Seul le jour est conservé, avec les données de sécurité du travailleur.',
+  'dust.day': 'Jour de l’instruction',
+  'dust.who': 'Qui était présent',
+  'dust.never': 'aucune instruction sur les poussières notée',
+  'dust.last': 'dernière instruction sur les poussières notée le {day}',
+  'dust.record': 'Noter l’instruction',
+  'dust.young':
+    'Jeune travailleur, apprenti ou étudiant : des règles particulières s’appliquent. Demandez d’abord à votre conseiller en prévention.',
+  'dust.nameList':
+    'L’employeur établit aussi une liste nominative des travailleurs avec l’exposition subie, que le service médical conserve, et les envoie chez le médecin du travail avant et pendant ce travail (art. VI.2-12, § 3, et VI.2-14). Flie n’établit pas cette liste ; demandez à votre service de prévention.',
+  'dust.law':
+    'Les travaux exposant à la poussière de quartz alvéolaire, à la poussière de bois dur ou aux gaz d’échappement diesel figurent sur la liste du Code du bien-être au travail (annexe VI.2-2). Non établi : quand un très petit travail compte, et si des panneaux comme le MDF comptent comme bois dur. Votre service de prévention détermine si quelqu’un a été exposé. Vérifié par une IA, pas par un juriste.',
+  'risk.kind.dust': 'Poussière de pierre ou de bois dur, ou gaz d’échappement diesel',
+  'risk.hint.dust':
+    'Le contrôle avant démarrage cite alors les travailleurs planifiés sans instruction sur les poussières dans l’année écoulée.',
+  'safety.kind.dust-instruction': 'Instruction sur les poussières (quartz, bois dur, diesel)',
+  'safety.dustYear':
+    'Le Code demande de la répéter à des intervalles d’un an au plus, donc Flie propose un an (art. VI.2-12, § 1). Plus tôt si les risques changent.',
+  'ready.dust.never':
+    'un travail poussiéreux est coché sur une commande à {site}, et aucune instruction sur les poussières n’est notée. Si cette personne fait ce travail ou se trouve à côté, donnez d’abord l’instruction et la note.',
+  'ready.dust.last':
+    'un travail poussiéreux est coché sur une commande à {site}. Dernière instruction sur les poussières notée : {day}, il y a plus d’un an. Le Code demande de la répéter chaque année.',
+  'office.due.dust': 'Analyse des risques annuelle pour les poussières à refaire : {count}',
 };

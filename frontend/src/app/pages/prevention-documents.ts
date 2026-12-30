@@ -41,7 +41,9 @@ import {
         <p class="muted">{{ i18n.t('prevention.intro') }}</p>
         <p>
           <a routerLink="/settings/prevention-service">{{ i18n.t('preventionService.title') }}</a>
-          · <a routerLink="/settings/prevention-notice">{{ i18n.t('preventionNotice.title') }}</a>
+          · <a routerLink="/settings/prevention-notice">{{ i18n.t('preventionNotice.title') }}</a> ·
+          <a routerLink="/settings/dust">{{ i18n.t('dust.title') }}</a> ·
+          <a routerLink="/settings/competent-persons">{{ i18n.t('competent.title') }}</a>
         </p>
       </header>
       @if (notice(); as notice) {

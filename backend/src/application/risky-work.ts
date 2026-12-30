@@ -1,7 +1,7 @@
 /**
  * Work that asks for a competent person (BC102, ADR 0237), a company choice that is off by default:
  * the ticks on a work order, the scaffold inspections of a site, and what the ready-to-start check
- * asks. The dust tick (BC94, ADR 0238) uses the same marks with a choice of its own.
+ * asks. The dust tick (BC94, ADR 0238) uses the same marks, once the office ticked a kind of dust.
  *
  * Administrators tick; a site's supervisor reads the ticks and records inspections there, also
  * later from the phone's outbox. The check gives a question about an order, never a name: whom the
@@ -50,6 +50,8 @@ export interface PlannedRisk extends Pick<OrderRisk, 'kind' | 'repeatDays'> {
 export interface RiskyWorkStore {
   /** False without the installation's key: then nobody could record a person or an inspection. */
   canRecord(): Promise<boolean>;
+  /** Whether the office ticked a kind of dust the company's work makes (BC94, ADR 0238). */
+  makesDust(): Promise<boolean>;
   ofOrder(workOrderId: string): Promise<OrderRisk[]>;
   /** Writes one tick, or takes it back; the audit names the kind only. */
   save(
@@ -72,8 +74,13 @@ export interface RiskyWorkStore {
 }
 
 /** The kinds of work the company follows now. */
-export const riskKinds = (choices: CompanyChoiceValues): RiskKind[] =>
-  RISK_KINDS.filter((kind) => kind !== 'dust' && choices.competentPersons);
+export async function riskKinds(
+  store: Pick<RiskyWorkStore, 'makesDust'>,
+  choices: CompanyChoiceValues,
+): Promise<RiskKind[]> {
+  const dust = await store.makesDust();
+  return RISK_KINDS.filter((kind) => (kind === 'dust' ? dust : choices.competentPersons));
+}
 
 export interface RiskyWorkDeps extends WorkOrderDeps, CompanyChoicesDeps {
   readonly risks: RiskyWorkStore;
@@ -101,7 +108,7 @@ export async function readOrderRisks(
   if (!found.ok) return found;
   const { order, relation } = found.value;
   if (!manages(relation)) return fail({ kind: 'forbidden' });
-  const kinds = riskKinds(await currentChoices(deps.choices));
+  const kinds = await riskKinds(deps.risks, await currentChoices(deps.choices));
   const risks = kinds.length === 0 ? [] : await deps.risks.ofOrder(order.id);
   return ok({
     workOrder: {
@@ -130,8 +137,8 @@ export async function saveOrderRisk(
   if (!relation.admin) return fail({ kind: 'forbidden' });
   const risk = readOrderRisk(asBody(raw), order.plannedOn);
   if (!risk.ok) return fail({ kind: 'invalid', field: risk.field, reason: risk.reason });
-  if (!riskKinds(await currentChoices(deps.choices)).includes(risk.fields.kind))
-    return fail({ kind: 'conflict', reason: 'choice-off' });
+  const kinds = await riskKinds(deps.risks, await currentChoices(deps.choices));
+  if (!kinds.includes(risk.fields.kind)) return fail({ kind: 'conflict', reason: 'choice-off' });
   await deps.risks.save(
     order.id,
     risk.fields,
@@ -205,7 +212,7 @@ export async function readyRisks(
   }[],
   scope: ReadonlySet<string> | null,
 ): Promise<ReadyRisk[]> {
-  const kinds = riskKinds(choices);
+  const kinds = await riskKinds(store, choices);
   if (kinds.length === 0) return [];
   // Work of several days asks only on a day when somebody is planned there.
   const planned = new Set(shifts.map(({ worksiteId }) => worksiteId));

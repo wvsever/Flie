@@ -244,6 +244,7 @@ export const AUDIT_RECORD_TYPES = [
   'damage-file',
   'vehicle-load',
   'vehicle-cost',
+  'dust-kind',
   'work-rules-copy',
   'work-rules-change',
   'work-rules-item',

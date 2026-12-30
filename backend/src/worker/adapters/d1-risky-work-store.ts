@@ -28,6 +28,10 @@ export class D1RiskyWorkStore implements RiskyWorkStore {
     return (await this.key()) !== null;
   }
 
+  async makesDust(): Promise<boolean> {
+    return (await this.db.prepare('SELECT 1 FROM dust_kinds LIMIT 1').first()) !== null;
+  }
+
   async ofOrder(workOrderId: string): Promise<OrderRisk[]> {
     const rows = await this.db
       .prepare(

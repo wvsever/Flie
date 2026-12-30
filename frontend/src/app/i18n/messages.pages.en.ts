@@ -14529,4 +14529,63 @@ export const pagesEn = {
   'choices.competentPersons.law':
     'Some work on construction sites may only be done under the supervision of a competent person, and scaffolds are inspected by one (royal decree of 25 January 2001, annex III). The law does not say who is competent. Flie blocks nothing.',
   'choices.competentPersons.link': 'Open the list',
+  'dust.title': 'Dust from stone, wood and diesel',
+  'dust.intro':
+    'Choose which of these your work makes. Flie then prints the note for the workers, reminds you before a year has passed, and lets you tick it on an order. As long as nothing is on this list, nothing changes anywhere.',
+  'dust.kinds': 'What our work makes',
+  'dust.none': 'Nothing chosen yet.',
+  'dust.kind': 'Kind of dust',
+  'dust.kind.quartz': 'Quartz dust (sawing, grinding or drilling concrete, stone, brick, tiles)',
+  'dust.kind.hardwood': 'Hardwood dust',
+  'dust.kind.diesel': 'Diesel engine exhaust',
+  'dust.changeOne': 'Change: {kind}',
+  'dust.removeOne': 'Remove: {kind}',
+  'dust.work': 'Which work makes it (optional)',
+  'dust.workHint': 'Printed on the note. No names of people.',
+  'dust.water': 'Working wet',
+  'dust.extraction': 'Extraction',
+  'dust.vacuum': 'Construction vacuum cleaner',
+  'dust.mask': 'Mask',
+  'dust.maskHint': 'Which mask is enough follows from your risk analysis.',
+  'dust.mask.ffp2': 'FFP2',
+  'dust.mask.ffp3': 'FFP3',
+  'dust.mask.half-mask': 'Half mask with P3 filter',
+  'dust.mask.powered': 'Powered-air mask or hood',
+  'dust.mask.other': 'Another',
+  'dust.analysisOn': 'Day of the last risk analysis',
+  'dust.analysisHint': 'You make it with your prevention service; Flie only keeps the day.',
+  'dust.analysisNone': 'No date recorded for the risk analysis.',
+  'dust.analysisLast':
+    'Last risk analysis: {day}. Repeat it by {until}, and sooner when the work changes.',
+  'dust.analysisPast': 'Last risk analysis: {day}, more than a year ago.',
+  'dust.analysisLaw':
+    'The Code asks for this risk analysis at least once a year and at every change that may affect exposure (art. VI.2-3).',
+  'dust.note': 'The note for each worker',
+  'dust.noteHint':
+    'Written by AI from the measures above. Let your prevention adviser read and complete it: the law asks that it holds all information and instructions for the work.',
+  'dust.people': 'Who had the instruction',
+  'dust.peopleHint':
+    'The Code asks to train workers and give them the note, and to repeat it at intervals of no more than one year while they work in the risk zones, and sooner if the risks change. Only the day is kept, with the safety records of the worker.',
+  'dust.day': 'Day of the instruction',
+  'dust.who': 'Who was there',
+  'dust.never': 'no dust instruction recorded',
+  'dust.last': 'last dust instruction recorded on {day}',
+  'dust.record': 'Record the instruction',
+  'dust.young':
+    'Young, apprentice or student worker: special rules apply. Ask your prevention adviser first.',
+  'dust.nameList':
+    'The employer also makes a list of the workers with the exposure they had, which the medical service keeps, and has them see the occupational physician before and during this work (arts. VI.2-12, § 3, and VI.2-14). Flie does not make that list; ask your prevention service.',
+  'dust.law':
+    'Work exposing people to respirable quartz dust, hardwood dust or diesel exhaust is on the list of the Code on well-being at work (annex VI.2-2). Not settled: when a very small job counts, and whether boards such as MDF count as hardwood. Whether somebody was exposed is for your prevention service. AI review, no lawyer.',
+  'risk.kind.dust': 'Dust from stone, hardwood or diesel exhaust',
+  'risk.hint.dust':
+    'The ready-to-start check then names planned workers without a dust instruction in the last year.',
+  'safety.kind.dust-instruction': 'Dust instruction (quartz, hardwood, diesel)',
+  'safety.dustYear':
+    'The Code asks to repeat it at intervals of no more than one year, so Flie fills in one year (art. VI.2-12, § 1). Sooner when the risks change.',
+  'ready.dust.never':
+    'dust work is ticked on an order on {site}, and no dust instruction is recorded. If this person does or stands near that work, give the instruction and the note first.',
+  'ready.dust.last':
+    'dust work is ticked on an order on {site}. Last dust instruction recorded: {day}, more than a year ago. The Code asks to repeat it every year.',
+  'office.due.dust': 'Yearly risk analysis for dust to repeat: {count}',
 } as const;

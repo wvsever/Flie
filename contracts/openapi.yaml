@@ -10287,12 +10287,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [papers, tasks, tools, damage, doctorNotice, workRules]
+                required: [papers, tasks, tools, damage, doctorNotice, workRules, dust]
                 properties:
                   papers: { type: integer }
                   tasks: { type: integer }
                   tools: { type: integer }
                   damage: { type: integer }
+                  dust:
+                    {
+                      type: integer,
+                      description: Kinds of dust whose last risk analysis is at least eleven months old (BC94).,
+                    }
                   workRules:
                     {
                       type: integer,
@@ -11937,6 +11942,104 @@ paths:
     delete:
       operationId: removeWorkRulesCopy
       summary: Remove a site where a copy of the work rules lies.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /dust-kinds:
+    get:
+      operationId: listDustKinds
+      summary: Which harmful dusts the company's work makes, with its measures (administrators, BC94, ADR 0238).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/DustKind' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addDustKind
+      summary: Add a kind of dust.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 3 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DustKindFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/DustKind' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/DustKind' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /dust-kinds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateDustKind
+      summary: Change a kind of dust against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DustKindFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/DustKind' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDustKind
+      summary: Remove a kind of dust.
       responses:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -24880,6 +24983,7 @@ components:
           asbestos-training,
           asbestos-simple-training,
           asbestos-refresher,
+          dust-instruction,
           other,
         ]
     TemporaryMobile:
@@ -26886,6 +26990,42 @@ components:
     WorkRulesCopy:
       allOf:
         - $ref: '#/components/schemas/WorkRulesCopyFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    DustKindFields:
+      type: object
+      description: >-
+        What the office ticked about one kind of dust. While there is no line, nothing is asked anywhere.
+      required: [kind]
+      properties:
+        kind:
+          {
+            type: string,
+            enum: [quartz, hardwood, diesel],
+            description: One line per kind; a second is 409 already-recorded.,
+          }
+        work:
+          {
+            type: [string, 'null'],
+            maxLength: 200,
+            description: Which work makes it; printed on the note.,
+          }
+        water: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        extraction: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        vacuum: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        mask: { type: [string, 'null'], enum: [ffp2, ffp3, half-mask, powered, other, null] }
+        analysisOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The last risk analysis; not after today. Null is not recorded.,
+          }
+    DustKind:
+      allOf:
+        - $ref: '#/components/schemas/DustKindFields'
         - type: object
           required: [id, version]
           properties:

@@ -419,6 +419,32 @@ export const REGISTERS = {
         : null;
     },
   },
+  /** Which harmful dusts the work makes and what the company does about them (BC94, ADR 0238). */
+  dustKinds: {
+    table: 'dust_kinds',
+    resource: 'dust-kind',
+    fields: {
+      kind: {
+        column: 'kind',
+        type: 'choice',
+        values: ['quartz', 'hardwood', 'diesel'],
+        required: true,
+      },
+      work: { column: 'work', type: 'text', max: 200 },
+      water: { column: 'water', type: 'choice', values: ['yes', 'no'] },
+      extraction: { column: 'extraction', type: 'choice', values: ['yes', 'no'] },
+      vacuum: { column: 'vacuum', type: 'choice', values: ['yes', 'no'] },
+      mask: {
+        column: 'mask',
+        type: 'choice',
+        values: ['ffp2', 'ffp3', 'half-mask', 'powered', 'other'],
+      },
+      analysisOn: { column: 'analysis_on', type: 'day', past: true },
+    },
+    audit: ['kind', 'analysisOn'],
+    order: 'kind, id',
+    max: 3,
+  },
   /** On which site a copy of the work rules lies (BC108). */
   workRulesCopies: {
     table: 'work_rules_copies',

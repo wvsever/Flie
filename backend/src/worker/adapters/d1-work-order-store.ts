@@ -52,9 +52,10 @@ const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assigne
     WHERE c.name = 'asbestosCheck' AND c.value = 1) AS asbestos_check,
   (SELECT a.answer FROM work_order_asbestos a WHERE a.work_order_id = o.id) AS asbestos_answer,
   (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.subject = 'asbestos' AND f.told_at IS NULL) AS asbestos_finds_open,
-  -- Risky work the company follows (BC102, ADR 0237).
-  EXISTS (SELECT 1 FROM company_choice_values c
-    WHERE c.name = 'competentPersons' AND c.value = 1) AS risk_check,
+  -- Risky work or dust the company follows (BC102, BC94; ADRs 0237 and 0238).
+  (EXISTS (SELECT 1 FROM company_choice_values c
+    WHERE c.name = 'competentPersons' AND c.value = 1)
+    OR EXISTS (SELECT 1 FROM dust_kinds)) AS risk_check,
   -- An appliance in service or a complaint (BC57, BC64, ADR 0176), while the company shows it.
   (EXISTS (SELECT 1 FROM company_choice_values c WHERE c.name = 'workerServiceJobs' AND c.value = 1)
     AND ((EXISTS (SELECT 1 FROM appliance_work_orders l WHERE l.work_order_id = o.id)

@@ -1270,6 +1270,40 @@ describe('readyCheck, risky work (BC102, ADR 0237)', () => {
   });
 });
 
+describe('readyCheck, dust instruction (BC94, ADR 0238)', () => {
+  const plain = readyCheck(inputs());
+  const site = inputs().shifts[0]?.worksiteId ?? '';
+  const worker = inputs().shifts[0]?.workerId ?? '';
+  const found = (date: string, obtainedOn: string | null, kind: 'dust' | 'demolition' = 'dust') =>
+    readyCheck(
+      inputs({
+        date,
+        shifts: inputs().shifts.map((shift) => ({ ...shift, date })),
+        risks: [
+          { workOrderId: 'w1', title: 'Floor', worksiteId: site, worksiteLabel: 'Harbour', kind },
+        ],
+        safety: {
+          qualifications:
+            obtainedOn === null
+              ? []
+              : [{ workerId: worker, kind: 'dust-instruction', obtainedOn, validUntil: null }],
+          requirements: [],
+        },
+      }),
+    ).items.filter(({ code, id }) => code === 'dust-instruction' && id === worker);
+
+  it('asks from the day a year has passed, and for nobody without a ticked order', () => {
+    expect(found('2027-01-11', '2026-01-12')).toEqual([]);
+    expect(found('2027-01-12', '2026-01-12')).toMatchObject([
+      { subject: 'worker', kind: 'unknown', endedOn: '2026-01-12' },
+    ]);
+    expect(found('2027-01-11', null)).toHaveLength(1);
+    expect(found('2027-01-11', null)[0]?.endedOn).toBeUndefined();
+    expect(found('2027-01-11', null, 'demolition')).toEqual([]);
+    expect(plain.items.some(({ code }) => code === 'dust-instruction')).toBe(false);
+  });
+});
+
 describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
   const order = {
     workOrderId: 'w1',

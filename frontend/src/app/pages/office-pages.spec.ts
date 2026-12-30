@@ -721,7 +721,15 @@ describe('office pages', () => {
 
   it('reminds on the Overview with counts, and stays away when nothing is due', async () => {
     const some = await render(OfficeDue, {
-      '/office-due': { papers: 2, tasks: 0, tools: 1, damage: 0, doctorNotice: 0, workRules: 0 },
+      '/office-due': {
+        papers: 2,
+        tasks: 0,
+        tools: 1,
+        damage: 0,
+        doctorNotice: 0,
+        workRules: 0,
+        dust: 0,
+      },
       '/site-reports': { accidents: [{ open: true }, { open: false }], damage: [{ open: false }] },
     });
     expect([...some.root.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
@@ -732,7 +740,15 @@ describe('office pages', () => {
     expect(some.root.textContent).toContain('Accidents entered from a site, to decide: 1');
     TestBed.resetTestingModule();
     const none = await render(OfficeDue, {
-      '/office-due': { papers: 0, tasks: 0, tools: 0, damage: 0, doctorNotice: 0, workRules: 0 },
+      '/office-due': {
+        papers: 0,
+        tasks: 0,
+        tools: 0,
+        damage: 0,
+        doctorNotice: 0,
+        workRules: 0,
+        dust: 0,
+      },
       '/site-reports': { accidents: [], damage: [] },
     });
     expect(none.root.textContent.trim()).toBe('');
