@@ -26,6 +26,18 @@ When the authority of a public contract orders no start, stops the works or pays
 
 ## Consequences
 
-Not built: a line on the Overview or in the weekly e-mail, and contracts between private parties. Open doubts: whether the notice may be sent before the thirty days are over, whether exactly one twentieth is enough, whether the weekend rule also saves a period that ends a right, and what the contract documents change. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
+Not built: a count in the weekly e-mail, and contracts between private parties (the Overview: amendment below). Open doubts: whether the notice may be sent before the thirty days are over, whether exactly one twentieth is enough, whether the weekend rule also saves a period that ends a right, and what the contract documents change. The legal texts were read in the saved sources; a second AI review the same day corrected it. No lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-d07632df-e085-45f2-99de-17df4e2d04d3](../evidence/ev-d07632df-e085-45f2-99de-17df4e2d04d3.md).
+
+## Amendment, 30 December 2026: a late authority on the Overview
+
+Accepted by the agent. Administrators see on the Overview, with a link to the contract's page:
+
+- **A claim not paid by the end of its processing period,** with the first such day. A claim whose period waits for the company's own invoice is left out, and so is a public undertaking.
+- **A stop to report,** in the last two weeks of its thirty days (art. 38/14). The two weeks are the agent's choice. After the last day the line goes away, because Flie does not know whether the stop was reported.
+- **No order to start,** from the day the end of the contract can be asked, until a start day or letter is typed.
+
+`GET /public-terms` gives the days under `waiting`, without the amount of a claim; the browser counts with the rules of the page. Completed works ask only about claims. No migration and no new choice.
+
+Evidence: [EV-0e0888e4-56f9-45dd-9f9a-7c666f126863](../evidence/ev-0e0888e4-56f9-45dd-9f9a-7c666f126863.md).

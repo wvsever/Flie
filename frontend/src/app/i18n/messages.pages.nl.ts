@@ -13731,6 +13731,13 @@ export const pagesNl: PageMessages = {
     'de termijn eindigt op {day}. Meer tijd moet je vragen voordat die dag voorbij is.',
   'publicTerm.reminder.ended':
     'de termijn eindigde op {day}. Zijn de werken voltooid, noteer dan de dag bij de overheidsopdracht.',
+  'publicTerm.authority': 'Overheidsopdrachten waar de overheid te laat is of de werken stillegde:',
+  'publicTerm.authority.unpaid':
+    'een vordering moest betaald zijn tegen {day}. Bekijk je rechten en de brieven.',
+  'publicTerm.authority.stop':
+    'meld de stilstand van de werken aan de overheid, uiterlijk op {day}.',
+  'publicTerm.authority.no-start':
+    'er kwam geen bevel om te beginnen. Sinds {day} kun je het einde van de opdracht vragen.',
   'publicTerm.open': 'Termijn: gebruikte dagen, vertraging en rechten',
   'publicTerm.hint':
     'Flie telt de dagen van de termijn en toont wat je kunt doen als het bestuur geen aanvangsdatum bepaalt, de werken stillegt of te laat betaalt. Kijk je opdrachtdocumenten na: ze kunnen afwijken. Jij beslist en verstuurt. Flie telt de vrije dagen in je bedrijfskalender niet mee: voor deze telling horen daar alleen de vakantie- en rustdagen van de sector in, bepaald bij koninklijk besluit of bindende cao.',

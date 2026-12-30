@@ -11,11 +11,13 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
+import { authorityLines, type WaitingContract } from './public-rights-rules';
 import { endingTerms, type RunningTerm } from './public-term-rules';
 
 /**
- * The Overview's lines about the term of public works contracts (BC97, ADR 0222), for
- * administrators: which term ends within 30 days or has ended while no completion is noted. Shown
+ * The Overview's lines about public works contracts, for administrators: which term ends within 30
+ * days or has ended while no completion is noted (BC97, ADR 0222), and where the authority pays
+ * late, stopped the works or ordered no start (BC117, ADR 0221). Shown
  * only when there is something to say; a failure leaves them out.
  */
 @Component({
@@ -38,6 +40,21 @@ import { endingTerms, type RunningTerm } from './public-term-rules';
         </ul>
       </div>
     }
+    @if (authority().length > 0) {
+      <div class="notice" role="status" data-authority-reminder>
+        <p>{{ i18n.t('publicTerm.authority') }}</p>
+        <ul>
+          @for (line of authority(); track line.projectId + line.kind) {
+            <li>
+              <a [routerLink]="['/projects', line.projectId, 'public-term']">{{
+                line.projectLabel
+              }}</a>:
+              {{ line.text }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
   `,
 })
 export class PublicTermReminder implements OnInit {
@@ -45,6 +62,15 @@ export class PublicTermReminder implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   private readonly running = signal<readonly RunningTerm[]>([]);
+  private readonly waiting = signal<readonly WaitingContract[]>([]);
+  protected readonly authority = computed(() =>
+    authorityLines(this.waiting(), localToday(this.company.timeZone())).map((line) => ({
+      ...line,
+      text: this.i18n.t(`publicTerm.authority.${line.kind}`, {
+        day: this.i18n.formatLocalDate(line.on),
+      }),
+    })),
+  );
   protected readonly lines = computed(() => {
     const today = localToday(this.company.timeZone());
     return endingTerms(this.running(), today).map((term) => ({
@@ -62,9 +88,16 @@ export class PublicTermReminder implements OnInit {
 
   private async load(): Promise<void> {
     try {
-      this.running.set((await this.api.get<{ terms: RunningTerm[] }>('/public-terms')).terms);
+      const { terms, waiting } = await this.api.get<{
+        terms: RunningTerm[];
+        waiting?: WaitingContract[];
+      }>('/public-terms');
+      this.running.set(terms);
+      // Absent in an answer from before it.
+      this.waiting.set(waiting ?? []);
     } catch {
       this.running.set([]);
+      this.waiting.set([]);
     }
   }
 }

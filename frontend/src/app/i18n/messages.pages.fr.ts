@@ -13874,6 +13874,12 @@ export const pagesFr: PageMessages = {
     'le délai se termine le {day}. Un délai supplémentaire doit être demandé avant la fin de ce jour.',
   'publicTerm.reminder.ended':
     'le délai s’est terminé le {day}. Si les travaux sont achevés, notez le jour avec le marché public.',
+  'publicTerm.authority': 'Marchés publics où l’autorité est en retard ou a arrêté les travaux :',
+  'publicTerm.authority.unpaid':
+    'une déclaration de créance devait être payée au plus tard le {day}. Voyez vos droits et les lettres.',
+  'publicTerm.authority.stop': 'signalez l’arrêt des travaux à l’autorité au plus tard le {day}.',
+  'publicTerm.authority.no-start':
+    'aucun ordre de commencer n’est arrivé. Depuis le {day}, vous pouvez demander la fin du marché.',
   'publicTerm.open': 'Délai : jours utilisés, retard et droits',
   'publicTerm.hint':
     'Flie compte les jours du délai et montre ce que vous pouvez faire si l’autorité ne fixe pas de date de début, arrête les travaux ou paie en retard. Vérifiez les documents du marché : ils peuvent différer. Vous décidez et envoyez. Flie ne compte pas les jours de congé de votre calendrier : pour ce décompte, seuls y ont leur place les congés et jours de repos du secteur, fixés par arrêté royal ou CCT obligatoire.',

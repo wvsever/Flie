@@ -1,4 +1,6 @@
+import { shiftDays } from '../shared/today';
 import {
+  authorityLines,
   lateDays,
   latePayments,
   longestStop,
@@ -7,6 +9,7 @@ import {
   reportBy,
   stoppedWorks,
   type LateClaimDays,
+  type WaitingContract,
 } from './public-rights-rules';
 import type { Stoppage, TermDays, TermFacts } from './public-term-rules';
 
@@ -185,5 +188,46 @@ describe('an authority that sets no start day (BC117)', () => {
       open: true,
     });
     expect(noStart('2027-02-01', order, null, '2027-07-13')?.open).toBe(false);
+  });
+});
+
+describe('what the Overview says (BC117)', () => {
+  const contract = (over: Partial<WaitingContract> = {}): WaitingContract => ({
+    ...DAYS,
+    projectId: 'p1',
+    projectLabel: 'Quay (demo)',
+    valueCents: 30_000_000,
+    concludedOn: null,
+    term: null,
+    claims: [],
+    ...over,
+  });
+  const said = (over: Partial<WaitingContract>, today: string) =>
+    authorityLines([contract(over)], today).map(({ kind, on }) => [kind, on]);
+  const term = { startLetterOn: null, startOn: '2027-01-04', largeWorks: null, stoppages: [] };
+
+  it('names the first claim that was not paid in time, once per contract', () => {
+    const claims = [{ ...CLAIM, receivedOn: '2027-04-02' }, CLAIM];
+    expect(said({ claims }, '2027-04-01')).toEqual([]);
+    expect(said({ claims }, '2027-06-01')).toEqual([['unpaid', '2027-04-01']]);
+    // The company's own invoice is missing, so nothing is late.
+    expect(said({ claims: [{ ...CLAIM, recordOn: '2027-03-10' }] }, '2027-06-01')).toEqual([]);
+  });
+
+  it('asks to report a stop in the last two weeks of its thirty days', () => {
+    const stopped = { term: { ...term, stoppages: [{ from: '2027-03-01', restartedOn: null }] } };
+    expect(said(stopped, '2027-03-16')).toEqual([]);
+    expect(said(stopped, '2027-03-17')).toEqual([['stop', '2027-03-31']]);
+    expect(said(stopped, '2027-03-31')).toEqual([['stop', '2027-03-31']]);
+    expect(said(stopped, '2027-04-01')).toEqual([]);
+  });
+
+  it('says from when the end can be asked while no start was ordered', () => {
+    const from = noStart('2027-01-04', null, 30_000_000, '2027-04-01')?.from ?? '';
+    expect(said({ concludedOn: '2027-01-04' }, shiftDays(from, -1))).toEqual([]);
+    expect(said({ concludedOn: '2027-01-04' }, from)).toEqual([['no-start', from]]);
+    expect(said({ concludedOn: '2027-01-04', term }, from)).toEqual([]);
+    const ordered = { ...term, startOn: null, startLetterOn: from };
+    expect(said({ concludedOn: '2027-01-04', term: ordered }, from)).toEqual([]);
   });
 });

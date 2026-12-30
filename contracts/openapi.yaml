@@ -14061,8 +14061,70 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [terms]
+                required: [terms, waiting]
                 properties:
+                  waiting:
+                    type: array
+                    description: >-
+                      Active projects with an unpaid claim, a stop of the works or no start day (BC117, ADR 0221). The
+                      browser works out what is late. No amount of a claim. At most 200.
+                    items:
+                      type: object
+                      required:
+                        [
+                          projectId,
+                          projectLabel,
+                          valueCents,
+                          processingDays,
+                          verificationDays,
+                          concludedOn,
+                          term,
+                          claims,
+                        ]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        valueCents: { type: [integer, 'null'] }
+                        processingDays: { type: integer }
+                        verificationDays: { type: [integer, 'null'] }
+                        concludedOn: { type: [string, 'null'], format: date }
+                        term:
+                          type: [object, 'null']
+                          required: [startLetterOn, startOn, largeWorks, stoppages]
+                          properties:
+                            startLetterOn: { type: [string, 'null'], format: date }
+                            startOn: { type: [string, 'null'], format: date }
+                            largeWorks: { type: [boolean, 'null'] }
+                            stoppages:
+                              type: array
+                              items:
+                                type: object
+                                required: [from, restartedOn]
+                                properties:
+                                  from: { type: string, format: date }
+                                  restartedOn: { type: [string, 'null'], format: date }
+                        claims:
+                          type: array
+                          items:
+                            type: object
+                            required:
+                              [
+                                label,
+                                receivedOn,
+                                recordOn,
+                                invoiceOn,
+                                suspendedDays,
+                                paidOn,
+                                slowNoticeOn,
+                              ]
+                            properties:
+                              label: { type: string }
+                              receivedOn: { type: string, format: date }
+                              recordOn: { type: [string, 'null'], format: date }
+                              invoiceOn: { type: [string, 'null'], format: date }
+                              suspendedDays: { type: integer }
+                              paidOn: { type: 'null' }
+                              slowNoticeOn: { type: [string, 'null'], format: date }
                   terms:
                     type: array
                     items:

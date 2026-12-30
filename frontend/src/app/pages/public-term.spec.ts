@@ -329,10 +329,27 @@ describe('PublicTermReminder (BC97)', () => {
         running('p2', shiftDays(today, -10)),
         running('p3', shiftDays(today, 60)),
       ],
+      waiting: [
+        {
+          projectId: 'p4',
+          projectLabel: 'Works p4',
+          valueCents: null,
+          processingDays: 30,
+          verificationDays: null,
+          concludedOn: null,
+          term: null,
+          claims: [CLAIM],
+        },
+      ],
     });
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
-    const lines = [...root.querySelectorAll('li')].map((line) => line.textContent);
+    const authority = root.querySelector('[data-authority-reminder]');
+    expect(authority?.textContent).toContain('a claim had to be paid by');
+    expect(authority?.querySelector('a')?.getAttribute('href')).toBe('/projects/p4/public-term');
+    const lines = [...root.querySelectorAll('[data-term-reminder] li')].map(
+      (line) => line.textContent,
+    );
     expect(lines).toHaveLength(2);
     // The last day itself still counts.
     expect(lines[0]).toContain('Works p2');
