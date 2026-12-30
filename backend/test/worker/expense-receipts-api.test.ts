@@ -1252,6 +1252,31 @@ describe('paying receipts back (ADR 0037 amendment of 24 December 2026)', () => 
     ]);
   });
 
+  it('names what each person got back lately, per day (ADR 0178)', async () => {
+    const ids: string[] = [];
+    for (const amountCents of [1_250, 2_000]) {
+      const receipt = await created(await submit(robin));
+      await decide(admin, receipt, 'approve');
+      await env.DB.prepare('UPDATE expense_receipts SET amount_cents = ?1 WHERE id = ?2')
+        .bind(amountCents, receipt.id)
+        .run();
+      ids.push(receipt.id);
+    }
+    const repaid = async () =>
+      (
+        await json<{ repaid: { name: string; repaidOn: string; amountCents: number }[] }>(
+          await call('/api/v1/expense-receipts/repayment', { cookie: admin }),
+        )
+      ).repaid;
+    expect((await repay(admin, ids, today())).status).toBe(200);
+    const [one, ...rest] = await repaid();
+    expect(rest).toEqual([]);
+    expect(one).toMatchObject({ repaidOn: today(), amountCents: 3_250 });
+    expect(one?.name).toContain('Robin');
+    await env.DB.prepare("UPDATE expense_receipts SET repaid_on = '2024-01-05'").run();
+    expect(await repaid()).toEqual([]);
+  });
+
   it('names supplier invoices that look like the same purchase, paid or not (ADR 0135)', async () => {
     const receipt = await created(await submit(robin));
     await decide(admin, receipt, 'approve');
@@ -1302,7 +1327,7 @@ describe('paying receipts back (ADR 0037 amendment of 24 December 2026)', () => 
       json<{ complete: boolean; receipts: { id: string }[] }>(
         await call('/api/v1/expense-receipts/repayment', { cookie: admin }),
       );
-    expect(await open()).toEqual({ complete: true, receipts: [], invoices: [] });
+    expect(await open()).toEqual({ complete: true, receipts: [], invoices: [], repaid: [] });
     await decide(admin, receipt, 'approve');
     await env.DB.prepare("UPDATE expense_receipts SET spent_on = '2024-01-05'").run();
     expect((await open()).receipts.map((one) => one.id)).toEqual([receipt.id]);

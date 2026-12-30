@@ -8811,7 +8811,8 @@ paths:
       summary: Approved receipts still to pay back, whatever the day of the expense (BC14, ADR 0037 amendment).
       description: >-
         Administrators only. Approved receipts with neither a day of repayment nor a mark that none is needed, oldest
-        first, at most 500; complete is false when there are more.
+        first, at most 500; complete is false when there are more. repaid holds
+        what each person got back in the last 100 days, per day, to find it again in a bank's file (ADR 0178).
       responses:
         '200':
           description: The receipts.
@@ -8819,7 +8820,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [complete, receipts, invoices]
+                required: [complete, receipts, invoices, repaid]
                 properties:
                   complete: { type: boolean }
                   receipts: { type: array, items: { $ref: '#/components/schemas/ExpenseReceipt' } }
@@ -8837,6 +8838,15 @@ paths:
                         number: { type: string }
                         issuedOn: { type: string, format: date }
                         amountCents: { type: integer, description: With VAT. }
+                  repaid:
+                    type: array
+                    items:
+                      type: object
+                      required: [name, repaidOn, amountCents]
+                      properties:
+                        name: { type: string }
+                        repaidOn: { type: string, format: date }
+                        amountCents: { type: integer }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
     post:

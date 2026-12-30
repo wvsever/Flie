@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { ExpenseReceipt } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -38,10 +39,16 @@ interface ReceiptsToRepay {
  */
 @Component({
   selector: 'flie-receipt-repayments',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h3 id="receipt-repay-heading" tabindex="-1">{{ i18n.t('expenseReceipts.repay.title') }}</h3>
     <p class="small muted">{{ i18n.t('expenseReceipts.repay.intro') }}</p>
+    <p class="small">
+      <a routerLink="/withholding-checks/supplier-invoices/bank-file">{{
+        i18n.t('expenseReceipts.repay.bankFile')
+      }}</a>
+    </p>
     @if (message(); as message) {
       <p class="notice" [class.notice-error]="message.error" role="status">{{ message.text }}</p>
     }

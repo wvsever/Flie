@@ -7,11 +7,19 @@ import {
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Api } from '../api/api';
+import { Api, ApiError } from '../api/api';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { formatEuro } from '../shared/expense-receipts';
 import { BankFileList, type BankPart } from './bank-file-list';
 import type { BankInvoice } from './bank-file-rules';
+import {
+  receiptBankInvoice,
+  receiptChoices,
+  repaidBankInvoice,
+  type ReceiptChoice,
+  type RepayableReceipts,
+} from './receipt-bank-rules';
 import { entryRefusal, refundBankInvoice, type CustomerPayments } from './customer-payment-rules';
 import {
   recordedPaymentFor,
@@ -24,7 +32,8 @@ import type { ToPay } from './supplier-to-pay-rules';
  * Which supplier invoices the bank paid, by its statement file (BC70, ADR 0178), for
  * administrators. Only what the office confirms is stored, the same way as under "Paid". Flie pays
  * nothing and does not say that a payment was allowed. Money that went back to a customer who paid
- * too much is recorded on that customer's invoice (BC66).
+ * too much is recorded on that customer's invoice (BC66), and money for a worker's receipts on those
+ * receipts (BC14).
  */
 @Component({
   selector: 'flie-supplier-bank-file',
@@ -43,13 +52,16 @@ import type { ToPay } from './supplier-to-pay-rules';
         <p>
           <a routerLink="/invoices/bank-file">{{ i18n.t('bankPaid.cameIn') }}</a>
         </p>
+        <p>
+          <a routerLink="/expense-receipts">{{ i18n.t('expenseReceipts.title') }}</a>
+        </p>
       </header>
       @if (listed(); as listed) {
         <p class="notice small" role="note">{{ i18n.t('bankPaid.withheld') }}</p>
         <flie-bank-file-list
           direction="out"
           [invoices]="invoices()"
-          [truncated]="listed.truncated ? i18n.t('supplierInvoices.truncated') : ''"
+          [truncated]="truncated()"
           [store]="store"
           [noteFor]="noteFor"
         />
@@ -69,6 +81,19 @@ export class SupplierBankFile implements OnInit {
   protected readonly failed = signal(false);
   /** Invoices of customers who paid too much, while the company follows their payments. */
   private readonly refunds = signal<readonly BankInvoice[]>([]);
+  /** Workers' receipts still to pay back, and what was paid back lately. */
+  private readonly receipts = signal<RepayableReceipts>({ complete: true, receipts: [] });
+  private readonly choices = computed(() => receiptChoices(this.receipts().receipts));
+  /** Repayments recorded on this page: the server knows their day, not the bank's payment. */
+  private readonly justRepaid = signal<readonly BankInvoice[]>([]);
+  protected readonly truncated = computed(() =>
+    [
+      this.listed()?.truncated === true ? this.i18n.t('supplierInvoices.truncated') : '',
+      this.receipts().complete ? '' : this.i18n.t('expenseReceipts.repay.more'),
+    ]
+      .join(' ')
+      .trim(),
+  );
   protected readonly invoices = computed(() => {
     const all = this.listed();
     return [
@@ -77,6 +102,15 @@ export class SupplierBankFile implements OnInit {
         ...invoice,
         label: this.i18n.t('bankPaid.ownInvoice', { number: invoice.number }),
       })),
+      ...this.choices().map((choice) => receiptBankInvoice(choice, this.receiptLabel(choice))),
+      ...this.justRepaid(),
+      ...(this.receipts().repaid ?? []).map(({ name, repaidOn, amountCents }, index) =>
+        repaidBankInvoice(this.i18n.t('bankPaid.receiptsOf', { name }), {
+          id: String(index),
+          amountCents,
+          happenedOn: repaidOn,
+        }),
+      ),
     ];
   });
 
@@ -87,14 +121,24 @@ export class SupplierBankFile implements OnInit {
   }
 
   private async load(): Promise<void> {
-    const [listed, { invoices }] = await Promise.all([
+    const [listed, { invoices }, receipts] = await Promise.all([
       this.api.get<ToPay>('/supplier-invoices-to-pay'),
       this.api.get<CustomerPayments>('/customer-payments'),
+      this.api.get<RepayableReceipts>('/expense-receipts/repayment'),
     ]);
     this.refunds.set(invoices.flatMap((invoice) => refundBankInvoice(invoice) ?? []));
+    this.receipts.set(receipts);
     this.listed.set(listed);
   }
 
+  private receiptLabel({ receiptIds, spentOn }: ReceiptChoice): string {
+    return receiptIds.length === 1
+      ? this.i18n.t('bankPaid.receipt', { day: this.i18n.formatLocalDate(spentOn) })
+      : this.i18n.t('bankPaid.receipts', { count: receiptIds.length });
+  }
+  private choiceOf({ invoiceId }: Pick<BankPart, 'invoiceId'>): ReceiptChoice | null {
+    return this.choices().find(({ id }) => id === invoiceId) ?? null;
+  }
   private isRefund({ invoiceId }: Pick<BankPart, 'invoiceId'>): boolean {
     return this.refunds().some(({ id }) => id === invoiceId);
   }
@@ -104,6 +148,13 @@ export class SupplierBankFile implements OnInit {
     return all === null ? null : recordedPaymentFor(all, part);
   }
   protected readonly noteFor = (part: Omit<BankPart, 'id'>): string => {
+    const choice = this.choiceOf(part);
+    if (choice !== null)
+      return choice.cents === part.amountCents
+        ? this.i18n.t('bankPaid.receiptsNote', { name: choice.name })
+        : this.i18n.t('bankPaid.receiptsWhole', {
+            amount: formatEuro(choice.cents, this.i18n.locale()),
+          });
     if (this.isRefund(part)) return this.i18n.t('bankPaid.refund');
     const payment = this.paymentOf(part);
     return payment === null
@@ -114,6 +165,8 @@ export class SupplierBankFile implements OnInit {
   protected readonly store = async (
     part: BankPart,
   ): Promise<{ key: MessageKey; error: boolean }> => {
+    const choice = this.choiceOf(part);
+    if (choice !== null) return this.repay(choice, part);
     const refund = this.isRefund(part);
     let said: { key: MessageKey; error: boolean } = {
       key: refund ? 'customerPayments.saved' : 'toPay.saved',
@@ -147,4 +200,44 @@ export class SupplierBankFile implements OnInit {
     }
     return said;
   };
+
+  /** A receipt is paid back as a whole or not at all, so another amount is not recorded. */
+  private async repay(
+    choice: ReceiptChoice,
+    part: BankPart,
+  ): Promise<{ key: MessageKey; error: boolean }> {
+    if (choice.cents !== part.amountCents) return { key: 'bankPaid.receiptsOther', error: true };
+    let said: { key: MessageKey; error: boolean } = { key: 'bankPaid.repaid', error: false };
+    try {
+      await this.api.send('POST', '/expense-receipts/repayment', {
+        receiptIds: choice.receiptIds,
+        repaidOn: part.day,
+      });
+      const label = this.i18n.t('bankPaid.receiptsOf', { name: choice.name });
+      this.justRepaid.update((all) => [
+        ...all,
+        repaidBankInvoice(label, {
+          id: part.id,
+          amountCents: part.amountCents,
+          happenedOn: part.day,
+        }),
+      ]);
+    } catch (error: unknown) {
+      const early = error instanceof ApiError && error.reason === 'before-expense';
+      said = {
+        key: early
+          ? 'bankPaid.beforeExpense'
+          : error instanceof ApiError
+            ? error.messageKey()
+            : 'error.generic',
+        error: true,
+      };
+    }
+    try {
+      await this.load();
+    } catch {
+      said = { key: 'toPay.failed', error: true };
+    }
+    return said;
+  }
 }

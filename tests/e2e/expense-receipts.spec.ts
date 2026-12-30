@@ -1,6 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, setWorkerScreens, signInAs, installedForOffline } from './support';
+import {
+  belgianDay,
+  expectNoAxeViolations,
+  setWorkerScreens,
+  signInAs,
+  installedForOffline,
+} from './support';
 
 /** A real 1×1 PNG, so the browser decodes and re-encodes it like a camera photo. */
 const PNG = Buffer.from(
@@ -148,12 +154,32 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   await office
     .getByRole('button', { name: /^Undo: Robin Worker \(demo\): €12\.80 .*no repayment needed$/ })
     .click();
-  await payBack.click();
-  await expect(office.getByText(/^Recorded as paid back to Robin Worker/)).toBeVisible();
+  await expect(payBack).toBeVisible();
   // Right under the download button: large enough to tap, whatever font is installed.
   const link = await office.locator('a[data-invoice-export]').boundingBox();
   expect(link?.height).toBeGreaterThanOrEqual(24);
   await expectNoAxeViolations(office);
+  // The repayment is found among the money that went out, by the bank's file (ADR 0178).
+  await office.getByRole('link', { name: 'Find repayments in a file from your bank' }).click();
+  await office.getByLabel('Statement file of your bank').setInputFiles({
+    name: 'statement.xml',
+    mimeType: 'application/xml',
+    buffer: Buffer.from(
+      `<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"><BkToCstmrStmt><Stmt>
+        <Id>SYNTH-1</Id><Ntry><Amt Ccy="EUR">12.80</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>${belgianDay()}</Dt></BookgDt><NtryDtls><TxDtls>
+        <RltdPties><Cdtr><Pty><Nm>Robin Worker (demo)</Nm></Pty></Cdtr></RltdPties>
+        <RmtInf><Ustrd>receipts</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+      </Stmt></BkToCstmrStmt></Document>`,
+    ),
+  });
+  const payment = office.locator('[data-payment]');
+  await expect(payment.locator('[data-note]')).toContainText('paid this back to Robin Worker');
+  await expectNoAxeViolations(office);
+  await payment.getByRole('button', { name: /^Record the payment/ }).click();
+  await expect(payment.locator('[data-recorded]')).toContainText(
+    '€12.80 recorded on receipts of Robin Worker (demo)',
+  );
   await officeContext.close();
   await worker.reload();
   await expect(corrected).toContainText('Paid back on');

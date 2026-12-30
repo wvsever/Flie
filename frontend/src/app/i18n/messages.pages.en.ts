@@ -6341,6 +6341,7 @@ export const pagesEn = {
   'expenseReceipts.repay.title': 'To pay back',
   'expenseReceipts.repay.intro':
     'Approved receipts of any period with nothing recorded about a repayment, per person. Flie pays nothing and does not know how a receipt was paid: untick what this does not concern, and choose No repayment needed for what the company paid itself, for example with its card.',
+  'expenseReceipts.repay.bankFile': 'Find repayments in a file from your bank',
   'expenseReceipts.repay.day': 'Paid back on',
   'expenseReceipts.repay.record': 'Record as paid back',
   'expenseReceipts.repay.recordFor': 'Record as paid back to {name}: {amount}',
@@ -10465,7 +10466,17 @@ export const pagesEn = {
     'Flie cannot tell which amount “{value}” is. Choose another column, or use a CODA or camt.053 file.',
   'bankPaid.title': 'Paid supplier invoices from a bank file',
   'bankPaid.hint':
-    'Open the statement file of your bank and see which supplier invoice each payment was for.',
+    'Open the statement file of your bank and see which supplier invoice each payment was for. It also finds receipts you paid back to a worker.',
+  'bankPaid.receipt': 'receipt of {day}',
+  'bankPaid.receipts': '{count} receipts',
+  'bankPaid.receiptsOf': 'receipts of {name}',
+  'bankPaid.receiptsNote': 'You record that the company paid this back to {name} on that day.',
+  'bankPaid.receiptsWhole':
+    'Choose this only when {amount} was paid back in full. Was the payment for some of the receipts? Record those under Expense receipts.',
+  'bankPaid.receiptsOther':
+    'Not recorded: the amount is not the total of these receipts. Record them under Expense receipts.',
+  'bankPaid.repaid': 'Recorded as paid back.',
+  'bankPaid.beforeExpense': 'Not recorded: this payment is older than one of the expenses.',
   'bankPaid.withheld':
     'Did part of an invoice go to RSZ or the tax service? Choose that invoice yourself for that payment. Flie only notes what you confirm; it does not say that a payment was allowed.',
   'bankPaid.cameIn': 'Payments by customers, and money a supplier paid back',

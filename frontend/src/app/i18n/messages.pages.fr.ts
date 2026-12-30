@@ -6515,6 +6515,7 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.repay.title': 'À rembourser',
   'expenseReceipts.repay.intro':
     'Tickets approuvés de toute période pour lesquels rien n’est enregistré sur un remboursement, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ce qui n’est pas concerné et choisissez Aucun remboursement nécessaire pour ce que l’entreprise a payé elle-même, par exemple avec sa carte.',
+  'expenseReceipts.repay.bankFile': 'Chercher des remboursements dans un fichier de votre banque',
   'expenseReceipts.repay.day': 'Remboursé le',
   'expenseReceipts.repay.record': 'Enregistrer comme remboursé',
   'expenseReceipts.repay.recordFor': 'Enregistrer comme remboursé à {name} : {amount}',
@@ -10756,7 +10757,17 @@ export const pagesFr: PageMessages = {
     'Flie ne sait pas quel montant est « {value} ». Choisissez une autre colonne, ou utilisez un fichier CODA ou camt.053.',
   'bankPaid.title': 'Factures fournisseurs payées d’après un fichier bancaire',
   'bankPaid.hint':
-    'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture fournisseur correspond chaque paiement.',
+    'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture fournisseur correspond chaque paiement. Les tickets remboursés à un travailleur s’y retrouvent aussi.',
+  'bankPaid.receipt': 'ticket du {day}',
+  'bankPaid.receipts': '{count} tickets',
+  'bankPaid.receiptsOf': 'tickets de {name}',
+  'bankPaid.receiptsNote': 'Vous notez que l’entreprise a remboursé ceci à {name} ce jour-là.',
+  'bankPaid.receiptsWhole':
+    'Ne choisissez ceci que si {amount} a été remboursé en entier. Le paiement concernait une partie des tickets ? Notez-les sous Notes de frais.',
+  'bankPaid.receiptsOther':
+    'Pas noté : le montant n’est pas le total de ces tickets. Notez-les sous Notes de frais.',
+  'bankPaid.repaid': 'Noté comme remboursé.',
+  'bankPaid.beforeExpense': 'Pas noté : ce paiement est antérieur à une des dépenses.',
   'bankPaid.withheld':
     'Une partie d’une facture est allée à l’ONSS ou au fisc ? Choisissez alors vous-même cette facture pour ce paiement. Flie note seulement ce que vous confirmez ; il ne dit pas qu’un paiement était permis.',
   'bankPaid.cameIn': 'Paiements des clients, et argent remboursé par un fournisseur',

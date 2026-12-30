@@ -288,3 +288,4 @@
 | [EV-671a867a-e8da-4cf7-be18-a6ad6e61ac31](evidence/ev-671a867a-e8da-4cf7-be18-a6ad6e61ac31.md#ev-671a867a-e8da-4cf7-be18-a6ad6e61ac31) | Money a supplier paid back, found in the bank's file (BC66, BC70) |
 | [EV-e2a60d25-c07d-47bb-b07d-4894f47fbeb5](evidence/ev-e2a60d25-c07d-47bb-b07d-4894f47fbeb5.md#ev-e2a60d25-c07d-47bb-b07d-4894f47fbeb5) | Customers who paid too much: a reminder, and the refund in the bank's file (BC66) |
 | [EV-82bac8ed-f1e6-45ea-8051-bb89e1c428c6](evidence/ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6.md#ev-82bac8ed-f1e6-45ea-8051-bb89e1c428c6) | A warning before a bankrupt company is paid or reminded (BC77) |
+| [EV-755feef2-d6c1-4249-aa24-976aeaef2fc1](evidence/ev-755feef2-d6c1-4249-aa24-976aeaef2fc1.md#ev-755feef2-d6c1-4249-aa24-976aeaef2fc1) | Receipts paid back to a worker, found in the bank's file (BC14) |

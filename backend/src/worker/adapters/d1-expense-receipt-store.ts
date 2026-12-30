@@ -415,6 +415,17 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     return rows.results.map(toRow);
   }
 
+  async listRepaidSince(since: LocalDate, limit: number): Promise<ExpenseReceiptRow[]> {
+    const rows = await this.db
+      .prepare(
+        `${JOINED} WHERE e.state = 'approved' AND e.repaid_on >= ?
+           ORDER BY e.repaid_on DESC, e.id LIMIT ?`,
+      )
+      .bind(since, limit)
+      .all<JoinedRow>();
+    return rows.results.map(toRow);
+  }
+
   async supplierInvoicesSince(since: LocalDate): Promise<ComparedInvoice[]> {
     const rows = await this.db
       .prepare(
