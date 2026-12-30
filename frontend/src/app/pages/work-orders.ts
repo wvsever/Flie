@@ -745,6 +745,12 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 }
               </p>
             }
+            @if (order.riskyWork) {
+              <!-- Only while the company's choice is on (BC102, ADR 0237). -->
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'risks']">{{ i18n.t('risk.link') }}</a>
+              </p>
+            }
             <!-- Work in a customer's business (BC61, ADR 0121): the order's own page. -->
             <p class="small">
               <a [routerLink]="['/work-orders', order.id, 'fire-permission']">{{

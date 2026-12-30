@@ -344,6 +344,7 @@ export interface CompanyChoiceValues {
   /** Whether the outcome of a worker's health assessment is recorded, encrypted (BC8, BC37, ADR 0210). */
   readonly fitnessDecisions: boolean;
   readonly awayStays: boolean;
+  readonly competentPersons: boolean;
   readonly preventionContacts: boolean;
   /** Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211). */
   readonly premiumCertificates: boolean;
@@ -549,6 +550,7 @@ export type ChoiceCard =
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
   | 'awayStays'
+  | 'competentPersons'
   | 'preventionContacts'
   | 'premiumCertificates'
   | 'workingPartners'
@@ -626,6 +628,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'ninePointsAnswers',
   'fitnessDecisions',
   'awayStays',
+  'competentPersons',
   'preventionContacts',
   'premiumCertificates',
   'workingPartners',
@@ -772,6 +775,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   ninePointsAnswers: false,
   fitnessDecisions: false,
   awayStays: false,
+  competentPersons: false,
   preventionContacts: false,
   premiumCertificates: false,
   workingPartners: false,
@@ -856,6 +860,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     ninePointsAnswers: null,
     fitnessDecisions: null,
     awayStays: null,
+    competentPersons: null,
     preventionContacts: null,
     premiumCertificates: null,
     workingPartners: null,
@@ -940,6 +945,7 @@ type Added = Pick<
   | 'ninePointsAnswers'
   | 'fitnessDecisions'
   | 'awayStays'
+  | 'competentPersons'
   | 'preventionContacts'
   | 'premiumCertificates'
   | 'workingPartners'
@@ -1033,9 +1039,11 @@ function readAddedChoices(
   if (typeof ninePointsAnswers !== 'boolean') return { field: 'ninePointsAnswers' };
   const fitnessDecisions = sent('fitnessDecisions');
   const awayStays = sent('awayStays');
+  const competentPersons = sent('competentPersons');
   const preventionContacts = sent('preventionContacts');
   if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
   if (typeof awayStays !== 'boolean') return { field: 'awayStays' };
+  if (typeof competentPersons !== 'boolean') return { field: 'competentPersons' };
   if (typeof preventionContacts !== 'boolean') return { field: 'preventionContacts' };
   const premiumCertificates = sent('premiumCertificates');
   if (typeof premiumCertificates !== 'boolean') return { field: 'premiumCertificates' };
@@ -1132,6 +1140,7 @@ function readAddedChoices(
       ninePointsAnswers,
       fitnessDecisions,
       awayStays,
+      competentPersons,
       preventionContacts,
       premiumCertificates,
       workingPartners,
@@ -1554,6 +1563,7 @@ export function changedCards(
   if (differs('ninePointsAnswers')) changed.push('ninePointsAnswers');
   if (differs('fitnessDecisions')) changed.push('fitnessDecisions');
   if (differs('awayStays')) changed.push('awayStays');
+  if (differs('competentPersons')) changed.push('competentPersons');
   if (differs('preventionContacts')) changed.push('preventionContacts');
   if (differs('premiumCertificates')) changed.push('premiumCertificates');
   if (differs('workingPartners')) changed.push('workingPartners');

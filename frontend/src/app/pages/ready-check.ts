@@ -428,6 +428,20 @@ export class ReadyCheckSection {
       case 'asbestos-training':
       case 'asbestos-refresher':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
+      // BC102, ADR 0237: a question for whoever plans; it names nobody and holds nothing.
+      case 'risk-supervisor':
+        return this.i18n.t('ready.code.risk-supervisor', {
+          site: item.site ?? '',
+          kind: this.i18n.t(`risk.kind.${item.risk ?? 'demolition'}` as MessageKey),
+        });
+      case 'scaffold-inspection':
+        return [
+          this.i18n.t(`ready.scaffold.${item.reason ?? 'never'}` as MessageKey, {
+            site: item.site ?? '',
+            day: item.endedOn ? this.i18n.formatLocalDate(item.endedOn) : '',
+          }),
+          ...(item.nobodyPlanned === true ? [this.i18n.t('ready.scaffold.nobody')] : []),
+        ].join(' ');
       // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
       case 'pipeline-steps': {
         const steps = item.steps ?? [];
@@ -572,6 +586,8 @@ export class ReadyCheckSection {
   protected link(item: ReadyItem): string {
     if (item.subject === 'order' && item.code.startsWith('asbestos-'))
       return `/work-orders/${item.id}/asbestos`;
+    if (item.risk !== undefined || item.code === 'scaffold-inspection')
+      return `/work-orders/${item.id}/risks`;
     if (item.code.startsWith('fire-')) return `/work-orders/${item.id}/fire-permission`;
     if (item.code.startsWith('operator-')) return `/work-orders/${item.id}/installed-devices`;
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
@@ -584,6 +600,7 @@ export class ReadyCheckSection {
 
   protected linkKey(item: ReadyItem): MessageKey {
     if (item.subject === 'order' && item.code.startsWith('asbestos-')) return 'ready.openAsbestos';
+    if (item.risk !== undefined || item.code === 'scaffold-inspection') return 'ready.openRisks';
     if (item.code.startsWith('fire-')) return 'ready.openFire';
     if (item.code.startsWith('operator-')) return 'ready.openDevices';
     if (item.subject === 'order') return 'ready.openGroundWorks';

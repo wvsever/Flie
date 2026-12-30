@@ -403,6 +403,10 @@ export type RouteId =
   | 'awayStays.add'
   | 'awayStay.update'
   | 'awayStay.remove'
+  | 'competentPersons.list'
+  | 'competentPersons.add'
+  | 'competentPerson.update'
+  | 'competentPerson.remove'
   | 'preventionContacts.list'
   | 'preventionContacts.add'
   | 'preventionContact.update'
@@ -445,6 +449,12 @@ export type RouteId =
   | 'pollutionPhoto.get'
   | 'pollutionPhoto.put'
   | 'pollutionPhoto.remove'
+  | 'workOrder.risks.get'
+  | 'workOrder.risks.put'
+  | 'worksite.scaffolds.get'
+  | 'worksite.scaffolds.add'
+  | 'scaffoldInspection.update'
+  | 'scaffoldInspection.remove'
   | 'worksite.signs.get'
   | 'worksite.signs.remove'
   | 'worksite.signs.addContact'
@@ -1496,6 +1506,18 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/sign-rounds/:id', methods: { PUT: 'signRound.update' } },
   { path: '/missing-sign-rounds', methods: { GET: 'signRounds.missing' } },
   { path: '/sign-calls/:id', methods: { PUT: 'signCall.update' } },
+  {
+    path: '/work-orders/:id/risks',
+    methods: { GET: 'workOrder.risks.get', PUT: 'workOrder.risks.put' },
+  },
+  {
+    path: '/worksites/:id/scaffold-inspections',
+    methods: { GET: 'worksite.scaffolds.get', POST: 'worksite.scaffolds.add' },
+  },
+  {
+    path: '/scaffold-inspections/:id',
+    methods: { PUT: 'scaffoldInspection.update', DELETE: 'scaffoldInspection.remove' },
+  },
   { path: '/sign-records/:id', methods: { DELETE: 'signRecord.remove' } },
   {
     path: '/sign-records/:id/photos/:photoId',
@@ -1609,6 +1631,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/prevention-contacts/:id',
     methods: { PUT: 'preventionContact.update', DELETE: 'preventionContact.remove' },
+  },
+  {
+    path: '/competent-persons',
+    methods: { GET: 'competentPersons.list', POST: 'competentPersons.add' },
+  },
+  {
+    path: '/competent-persons/:id',
+    methods: { PUT: 'competentPerson.update', DELETE: 'competentPerson.remove' },
   },
   { path: '/away-stays', methods: { GET: 'awayStays.list', POST: 'awayStays.add' } },
   {

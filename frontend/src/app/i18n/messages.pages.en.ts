@@ -14444,4 +14444,89 @@ export const pagesEn = {
   'workRulesText.name': 'Name',
   'workRulesText.remark': 'Remark',
   'workRulesText.signature': 'Signature',
+  'competent.title': 'Competent people for risky work',
+  'competent.intro':
+    'Note whom your company considers competent for demolition, formwork and props, heavy structures and scaffolds. The ready-to-start check then asks who supervises when nobody on this list is planned.',
+  'competent.add': 'Add a person',
+  'competent.change': 'Change the person',
+  'competent.worker': 'Worker',
+  'competent.workerHint': 'Only people who work with you today and are not on the list yet.',
+  'competent.kinds': 'Competent for',
+  'competent.reason': 'Why (optional)',
+  'competent.reasonHint': 'For example a training or years of experience. Nothing about health.',
+  'competent.list': 'On the list',
+  'competent.none': 'Nobody yet.',
+  'competent.decide':
+    'The law does not say which diploma or experience makes somebody competent. Your company decides, with your prevention adviser. This list is no proof of competence.',
+  'competent.scaffold':
+    'For scaffolds the Code on well-being at work (arts. IV.5-7 and following) also asks a competent person and training for whoever builds, changes or uses them. Keep those trainings in the dossier.',
+  'risk.title': 'Risky work on this order',
+  'risk.intro':
+    'Flie does not read this from the text of the order: somebody in the office ticks it. A tick blocks nothing; the ready-to-start check then asks a question.',
+  'risk.link': 'Risky work',
+  'risk.kind.demolition': 'Dangerous demolition',
+  'risk.kind.formwork': 'Formwork, temporary props and shoring',
+  'risk.kind.structure': 'Metal or concrete frames and heavy prefab parts',
+  'risk.kind.scaffold': 'Scaffold',
+  'risk.hint.demolition':
+    'Planned and carried out only under the supervision of a competent person, when the work can be dangerous. The law does not list when it is; your company judges.',
+  'risk.hint.formwork': 'Put up and taken down only under the supervision of a competent person.',
+  'risk.hint.structure':
+    'Assembled and taken down only under the supervision of a competent person.',
+  'risk.hint.scaffold':
+    'Inspected by a competent person before use, periodically, and after a change, a period without use or bad weather.',
+  'risk.marked': 'This order contains this work',
+  'risk.bySubcontractor': 'A subcontractor does it and their own person sees to it',
+  'risk.lastOn': 'Last day of this work (optional)',
+  'risk.lastOnHint': 'Leave empty when it is only the planned day.',
+  'risk.repeatDays': 'New inspection after how many days (optional)',
+  'risk.repeatHint':
+    'The law asks for regular inspections and gives no number. Your company chooses it.',
+  'risk.notMarked': 'Not ticked for this order.',
+  'risk.saidOwn': 'Ticked by the office.',
+  'risk.saidSubcontractor': 'Ticked by the office: the subcontractor’s own person sees to it.',
+  'risk.until': 'Until {day}.',
+  'risk.law':
+    'Royal decree of 25 January 2001 on temporary or mobile construction sites, annex III, part B, section II, points 6, 11 and 12. Not settled: who is competent, whether supervision means the whole day, and when demolition is dangerous. AI review, no lawyer.',
+  'scaffold.title': 'Scaffold inspections',
+  'scaffold.hint':
+    'Note each time somebody competent looks over the scaffold here. It also works without a signal.',
+  'scaffold.add': 'Record an inspection',
+  'scaffold.day': 'Day of the inspection',
+  'scaffold.remark': 'What you saw',
+  'scaffold.remarkHint':
+    'Needed for a remark or for “Do not use”. Name the scaffold when there is more than one, and no people.',
+  'scaffold.result': 'What did you find?',
+  'scaffold.result.in-order': 'In order',
+  'scaffold.result.remark': 'Remark',
+  'scaffold.result.do-not-use': 'Do not use',
+  'scaffold.list': 'Inspections on this site',
+  'scaffold.none': 'No inspections yet.',
+  'scaffold.state.never': 'No inspection recorded on this site yet.',
+  'scaffold.state.do-not-use':
+    'The last inspection says: do not use. Record a new one once it is repaired.',
+  'scaffold.state.weather':
+    'Work stopped for the weather on {day}, and no inspection is recorded since.',
+  'scaffold.law':
+    'Royal decree of 25 January 2001, annex III, part B, section II, point 6: inspected by a competent person before use, periodically, and after any change, a period without use, bad weather, an earthquake or anything else that may have harmed its strength. Flie knows only the weather stops recorded here. AI review, no lawyer.',
+  'ready.openRisks': 'Open risky work',
+  'ready.code.risk-supervisor':
+    '{site}: this work is on the order ({kind}), and nobody from your list of competent people is planned there. Who supervises?',
+  'ready.scaffold.never': '{site}: no scaffold inspection is recorded. Who inspects it before use?',
+  'ready.scaffold.do-not-use':
+    '{site}: the scaffold inspection of {day} says “do not use”, and no later one is recorded.',
+  'ready.scaffold.weather':
+    '{site}: work stopped for the weather on {day}, and no scaffold inspection is recorded since.',
+  'ready.scaffold.interval':
+    '{site}: the last scaffold inspection was on {day}, longer ago than your company chose.',
+  'ready.scaffold.nobody': 'Nobody from your list for scaffolds is planned there.',
+  'choices.competentPersons.title': 'Competent person for risky work',
+  'choices.competentPersons.question':
+    'Do you want Flie to ask who supervises demolition, props, heavy structures and scaffolds?',
+  'choices.competentPersons.on': 'Yes, encrypted',
+  'choices.competentPersons.what':
+    'A list of the people your company considers competent, for administrators only; a tick on work orders; and scaffold inspections a supervisor records on site. You can always remove it.',
+  'choices.competentPersons.law':
+    'Some work on construction sites may only be done under the supervision of a competent person, and scaffolds are inspected by one (royal decree of 25 January 2001, annex III). The law does not say who is competent. Flie blocks nothing.',
+  'choices.competentPersons.link': 'Open the list',
 } as const;

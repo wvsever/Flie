@@ -1246,6 +1246,30 @@ describe('readyCheck for first aid', () => {
   });
 });
 
+describe('readyCheck, risky work (BC102, ADR 0237)', () => {
+  const order = { workOrderId: 'w1', title: 'Wall', worksiteId: 's1', worksiteLabel: 'Harbour' };
+
+  it('asks one question per order and kind of work, never a gap', () => {
+    const { items } = readyCheck(
+      inputs({
+        risks: [
+          { ...order, kind: 'demolition', nobodyPlanned: true },
+          {
+            ...order,
+            kind: 'scaffold',
+            nobodyPlanned: false,
+            inspection: { reason: 'weather', day: '2027-02-04' },
+          },
+        ],
+      }),
+    );
+    expect(items.filter(({ id }) => id === 'w1')).toMatchObject([
+      { subject: 'order', kind: 'unknown', code: 'risk-supervisor', risk: 'demolition' },
+      { code: 'scaffold-inspection', reason: 'weather', endedOn: '2027-02-04' },
+    ]);
+  });
+});
+
 describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
   const order = {
     workOrderId: 'w1',

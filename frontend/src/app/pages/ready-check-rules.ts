@@ -38,6 +38,7 @@ import {
   type SafetyLack,
   temporaryMobileAt,
 } from './safety-rules';
+import type { ReadyRisk, RiskKind } from './risky-work-rules';
 import type { ComingStart } from './start-notices-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 import { shiftDays } from '../shared/today';
@@ -114,6 +115,10 @@ export type ReadyCode =
   | 'asbestos-notice-moved'
   | 'asbestos-training'
   | 'asbestos-refresher'
+  // BC102, ADR 0237: risky work on an order with nobody planned whom the company named, and a
+  // scaffold whose inspection is asked for; company choices.
+  | 'risk-supervisor'
+  | 'scaffold-inspection'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
@@ -198,6 +203,10 @@ export interface ReadyItem {
   readonly steps?: readonly PipelineStep[];
   readonly plannedOn?: string;
   readonly confirmBy?: string;
+  /** For risk-supervisor: the work ticked on the order. */
+  readonly risk?: RiskKind;
+  /** For scaffold-inspection: nobody named for scaffolds is planned there; why is in `reason`. */
+  readonly nobodyPlanned?: boolean;
   /** For chain-check: what has no day recorded; the company's name is in `label`. */
   readonly parts?: readonly ChainCheckPart[];
   /** For the operator codes: which equipment. */
@@ -414,6 +423,8 @@ export interface ReadyCheckAnswer {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** Open questions about risky work (BC102, BC94); absent while the company follows none. */
+  readonly risks?: readonly ReadyRisk[];
   /** The day's own removal work, while the company records it (ADR 0198). */
   readonly removals?: readonly PlannedRemoval[];
   /** Administrators only, while the company keeps its installer's notices (BC56). */
@@ -526,6 +537,8 @@ export interface ReadyInputs {
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   readonly asbestos?: readonly ReadyAsbestos[];
+  /** Open questions about risky work (BC102, BC94); absent while the company follows none. */
+  readonly risks?: readonly ReadyRisk[];
   readonly removals?: readonly PlannedRemoval[];
   readonly untoldDevices?: readonly UntoldDevices[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
@@ -1196,6 +1209,37 @@ function operatorItems(inputs: ReadyInputs): ReadyItem[] {
   });
 }
 
+/**
+ * BC102, ADR 0237 (royal decree of 25 January 2001, annex III, B, II, 6, 11 and 12): a question per
+ * order and kind of work, never a gap; it names nobody.
+ */
+function riskItems(inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.risks ?? []).flatMap((risk): ReadyItem[] => {
+    const base = {
+      subject: 'order',
+      id: risk.workOrderId,
+      name: risk.title,
+      site: risk.worksiteLabel,
+      kind: 'unknown',
+    } as const;
+    if (risk.kind === 'dust') return [];
+    if (risk.kind !== 'scaffold')
+      return [{ ...base, code: 'risk-supervisor', risk: risk.kind, label: risk.kind }];
+    const { inspection } = risk;
+    return inspection === undefined
+      ? []
+      : [
+          {
+            ...base,
+            code: 'scaffold-inspection',
+            reason: inspection.reason,
+            endedOn: inspection.day ?? '',
+            nobodyPlanned: risk.nobodyPlanned === true,
+          },
+        ];
+  });
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -1234,6 +1278,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     code: order.doubt ? 'asbestos-doubt' : 'asbestos-open',
   }));
   const removals = removalItems(inputs);
+  const risks = riskItems(inputs);
   const early = earlyStarts(inputs.withdrawals ?? [], shifts).map((start): ReadyItem => ({
     subject: 'site',
     id: start.worksiteId,
@@ -1247,6 +1292,9 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const orderSites = new Set([
     ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
     ...(inputs.untoldDevices ?? []).map((order) => order.worksiteId),
+    ...(inputs.risks ?? [])
+      .filter((order) => risks.some((item) => item.id === order.workOrderId))
+      .map((order) => order.worksiteId),
     ...(inputs.removals ?? [])
       .filter((order) => removals.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
@@ -1275,7 +1323,15 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     if (found.length === 0 && !orderSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground, ...pipelines, ...asbestos, ...removals, ...fire, ...operatorItems(inputs));
+  items.push(
+    ...ground,
+    ...pipelines,
+    ...asbestos,
+    ...removals,
+    ...risks,
+    ...fire,
+    ...operatorItems(inputs),
+  );
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

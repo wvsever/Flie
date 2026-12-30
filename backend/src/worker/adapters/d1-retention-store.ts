@@ -135,6 +135,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'nine-points': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'fitness-decision': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'away-stay': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'competent-person': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'scaffold-inspection': 'SELECT 1 FROM scaffold_inspections r WHERE r.id = a.resource_id',
   'prevention-contact': 'SELECT 1 FROM sealed_company_records r WHERE r.id = a.resource_id',
   'working-partner': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'company-contact': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
@@ -958,6 +960,12 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM prevention_notices WHERE id IN (
      SELECT n.id FROM prevention_notices n WHERE n.printed_on < ?1
      ORDER BY n.printed_on, n.id LIMIT ?3)`,
+  },
+  // A scaffold inspected (BC102, ADR 0237) before the cutoff day; the rest goes with its site.
+  {
+    sql: `DELETE FROM scaffold_inspections WHERE id IN (
+     SELECT i.id FROM scaffold_inspections i WHERE i.inspected_on < ?1
+     ORDER BY i.inspected_on, i.id LIMIT ?3)`,
   },
   // What a vehicle cost (BC45, ADR 0215) before the cutoff day; the rest goes with its vehicle.
   {

@@ -18,6 +18,7 @@ interface Choices {
   readonly signRounds?: boolean;
   readonly pumpingLog?: boolean;
   readonly energyEvidence?: boolean;
+  readonly competentPersons?: boolean;
   readonly accidentLog?: boolean;
   readonly siteAccidentEntry?: boolean;
   readonly siteDamageEntry?: boolean;
@@ -30,7 +31,7 @@ interface Choices {
 /**
  * On the site page: the ways to the tools recorded there (BC72), to what stands there for the crew
  * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
- * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
+ * permit (BC87), pumping where the Flemish rules may apply (BC88) and scaffolds (BC102); and to the energy evidence when
  * the site's project keeps that list (BC62). A supervisor also enters an accident or damage, once the
  * company chose it (ADR 0200), and hours with a supplement and daily travel (BC35). Outside Belgium
  * only the tools and those.
@@ -105,6 +106,11 @@ export class SiteLogLinks implements OnInit {
         on: belgian && signRounds === true && this.permitted(),
       },
       { path: 'pumping', label: 'pumping.title', on: belgian && pumpingLog === true && flemish },
+      {
+        path: 'scaffold-inspections',
+        label: 'scaffold.title',
+        on: belgian && entry.competentPersons === true,
+      },
       { path: 'energy', label: 'energy.open', on: belgian && this.energyList() },
     ].filter(({ on }) => on) as readonly {
       readonly path: string;
@@ -117,6 +123,7 @@ export class SiteLogLinks implements OnInit {
         | 'pollution.title'
         | 'signs.title'
         | 'pumping.title'
+        | 'scaffold.title'
         | 'energy.open';
     }[];
   });

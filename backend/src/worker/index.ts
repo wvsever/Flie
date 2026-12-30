@@ -65,6 +65,7 @@ import {
   dimonaStore,
   flexiJobStore,
   awayStayStore,
+  competentPersonStore,
   preventionContactStore,
   ninePointsStore,
   noticeNumberStore,
@@ -94,6 +95,8 @@ import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
+import { D1RiskyWorkStore, D1ScaffoldLog } from './adapters/d1-risky-work-store';
+import * as riskyWork from '../application/risky-work';
 import * as weatherStops from '../application/weather-stops';
 import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
 import * as weekendWork from '../application/weekend-work';
@@ -2125,6 +2128,7 @@ const SITE_PERMIT_HANDLERS = {
           devices: new D1InstalledDeviceStore(c.env.DB),
           apprentices: apprenticeStore(c.env.DB),
           papers: new D1EngagementPapers(c.env.DB, () => recordSealer(c.env)),
+          risks: riskStore(c),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2869,6 +2873,12 @@ const PEOPLE_PAPER_HANDLERS = {
     officeRecords.PERMIT_RENEWAL_REGISTER,
     permitRenewalStore,
   ),
+  ...sealedRegister(
+    'competentPersons',
+    'competentPerson',
+    officeRecords.COMPETENT_PERSON_REGISTER,
+    competentPersonStore,
+  ),
   ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
   ...sealedRegister(
     'preventionContacts',
@@ -3285,6 +3295,10 @@ const facilitiesDeps = (c: Context): siteFacilities.SiteFacilitiesDeps => ({
   facilities: new D1SiteFacilitiesStore(c.env.DB),
   committees: new D1JointCommitteeStore(c.env.DB),
 });
+const riskStore = (c: Context): D1RiskyWorkStore =>
+  new D1RiskyWorkStore(c.env.DB, () => recordSealer(c.env));
+const scaffolds = async (c: Context): Promise<D1ScaffoldLog> =>
+  new D1ScaffoldLog(c.env.DB, await recordSealer(c.env));
 const logDeps = (c: Context): siteLogs.SiteLogDeps => ({
   ...c.sites,
   logPhotos: new D1LogPhotoStore(c.env.DB),
@@ -3395,6 +3409,34 @@ const SITE_LOG_HANDLERS = {
   'pollutionPhoto.get': pollutionPhotos.get,
   'pollutionPhoto.put': pollutionPhotos.put,
   'pollutionPhoto.remove': pollutionPhotos.remove,
+  // Risky work on an order and the scaffold inspections of a site (BC102, ADR 0237).
+  'workOrder.risks.get': siteRead(
+    (c) => riskyWork.readOrderRisks({ ...c.sites, risks: riskStore(c) }, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.risks.put': siteMutation((c, b) =>
+    riskyWork.saveOrderRisk({ ...c.sites, risks: riskStore(c) }, c.actor, id(c), b),
+  ),
+  'worksite.scaffolds.get': siteRead(
+    async (c) =>
+      riskyWork.readScaffoldLog(
+        { ...logDeps(c), risks: riskStore(c) },
+        await scaffolds(c),
+        c.actor,
+        id(c),
+      ),
+    (value) => value,
+  ),
+  'worksite.scaffolds.add': added(async (c, b) =>
+    siteLogs.addToLog(logDeps(c), riskyWork.scaffoldLog(await scaffolds(c)), c.actor, id(c), b),
+  ),
+  'scaffoldInspection.update': siteMutation(async (c, b) =>
+    siteLogs.changeInLog(logDeps(c), riskyWork.scaffoldLog(await scaffolds(c)), c.actor, id(c), b),
+  ),
+  'scaffoldInspection.remove': siteRead(
+    async (c) => siteLogs.removeFromLog(logDeps(c), { store: await scaffolds(c) }, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.signs.get': siteRead(
     async (c) => siteLogs.readSignLog(await signDeps(c), c.actor, id(c)),
     (value) => value,

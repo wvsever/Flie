@@ -123,6 +123,7 @@ async function fixture(): Promise<void> {
         ['permit-renewal', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['nine-points', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['fitness-decision', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
+        ['competent-person', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['worker-request', null, '2026-12-31'],
         ['away-stay', null, '2026-12-31'],
         ['weather-notice-number', null, '2026-12-31'],
@@ -403,7 +404,9 @@ async function siteLogs(): Promise<void> {
   const at = '2026-06-01T08:00:00.000Z';
   const sealer = await recordSealer({ OFFICIAL_ID_KEY: KEY });
   if (sealer === null) throw new Error('no key');
-  const [event, contact, round, job] = Array.from({ length: 4 }, () => crypto.randomUUID());
+  const [event, contact, round, job, scaffold] = Array.from({ length: 5 }, () =>
+    crypto.randomUUID(),
+  );
   const seal = (id: string | undefined, fields: object) =>
     sealer.seal(SIGN_SCOPE, String(id), fields);
   const sign =
@@ -423,6 +426,18 @@ async function siteLogs(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO pollution_notices (id, worksite_id, event_id, party, told_on, how, recorded_by, created_at, updated_at) VALUES (?, ?, ?, 'client', '2026-06-01', 'phone', ?, ?, ?)",
     ).bind(crypto.randomUUID(), HARBOUR, event, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO scaffold_inspections (id, worksite_id, recorded_by, inspected_on, sealed, created_at, updated_at) VALUES (?1, ?2, ?3, '2026-06-01', ?4, ?5, ?5)",
+    ).bind(
+      scaffold,
+      HARBOUR,
+      DEMO.employee,
+      await sealer.seal('scaffold_inspections.sealed', String(scaffold), {
+        result: 'remark',
+        remark: 'Toe board loose (demo)',
+      }),
+      at,
+    ),
     env.DB.prepare(sign).bind(
       contact,
       HARBOUR,
@@ -529,6 +544,7 @@ describe('personal data export', () => {
         'repairsRecorded',
         'signContact',
         'signRecords',
+        'scaffoldInspections',
         'siteLogPhotos',
         'pumpingReadings',
         'pumpingJobs',
@@ -545,6 +561,7 @@ describe('personal data export', () => {
         'ninePointsAnswers',
         'fitnessDecisions',
         'awayStays',
+        'competentPersons',
         'preventionContacts',
         'workingTimeAgreements',
         'wageCategories',
@@ -582,6 +599,9 @@ describe('personal data export', () => {
     expect(data.sections['signContact']?.[0]).toMatchObject({ phone: '0000 00 00 01' });
     expect(data.sections['signRecords']).toMatchObject([
       { kind: 'round', remark: 'Cone moved (demo)' },
+    ]);
+    expect(data.sections['scaffoldInspections']).toMatchObject([
+      { result: 'remark', remark: 'Toe board loose (demo)' },
     ]);
     expect(data.sections['siteCoordinatorLinks']).toEqual([
       {

@@ -40,6 +40,9 @@ export const SUPERVISOR_ROUTES: Routes = [
   { path: 'sites/:id/pollution', loadComponent: () => import('./site-pollution') },
   { path: 'sites/:id/signs', loadComponent: () => import('./site-signs') },
   { path: 'sites/:id/pumping', loadComponent: () => import('./site-pumping') },
+  // Risky work on an order and the scaffold inspections of a site (BC102, ADR 0237).
+  { path: 'work-orders/:id/risks', loadComponent: () => import('./work-order-risks') },
+  { path: 'sites/:id/scaffold-inspections', loadComponent: () => import('./site-scaffolds') },
   // What may cost time or money on public works, a company choice (BC43, ADR 0097).
   { path: 'sites/:id/public-events', loadComponent: () => import('./site-public-events') },
   // An accident, damage or theft entered from the site, company choices (BC37, BC73, ADR 0200).

@@ -34,6 +34,8 @@ export interface WorkOrder {
    * company shows those to the technician (ADR 0176); absent otherwise.
    */
   readonly serviceJob?: true;
+  /** While the company ticks risky work on orders (BC102, ADR 0237); absent otherwise. */
+  readonly riskyWork?: true;
 }
 
 export interface WorkOrderChange {
@@ -57,6 +59,7 @@ export type WorkOrderFields = Omit<
   | 'groundPlansReceived'
   | 'asbestos'
   | 'serviceJob'
+  | 'riskyWork'
 >;
 
 /** Persistence for work orders and their append-only history. */

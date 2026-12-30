@@ -14705,4 +14705,91 @@ export const pagesNl: PageMessages = {
   'workRulesText.name': 'Naam',
   'workRulesText.remark': 'Opmerking',
   'workRulesText.signature': 'Handtekening',
+  'competent.title': 'Bevoegde personen voor risicowerk',
+  'competent.intro':
+    'Noteer wie je bedrijf bevoegd vindt voor afbraak, bekisting en stutten, zware constructies en steigers. De startklaar-controle vraagt dan wie toezicht houdt wanneer niemand van deze lijst gepland is.',
+  'competent.add': 'Een persoon toevoegen',
+  'competent.change': 'De persoon wijzigen',
+  'competent.worker': 'Werknemer',
+  'competent.workerHint': 'Alleen mensen die vandaag bij jou werken en nog niet op de lijst staan.',
+  'competent.kinds': 'Bevoegd voor',
+  'competent.reason': 'Waarom (optioneel)',
+  'competent.reasonHint': 'Bijvoorbeeld een opleiding of jaren ervaring. Niets over gezondheid.',
+  'competent.list': 'Op de lijst',
+  'competent.none': 'Nog niemand.',
+  'competent.decide':
+    'De wet zegt niet welk diploma of welke ervaring iemand bevoegd maakt. Je bedrijf beslist, samen met je preventieadviseur. Deze lijst bewijst geen bevoegdheid.',
+  'competent.scaffold':
+    'Voor steigers vraagt de Codex over het welzijn op het werk (art. IV.5-7 en volgende) ook een bevoegde persoon en een opleiding voor wie ze opbouwt, wijzigt of gebruikt. Bewaar die opleidingen in het dossier.',
+  'risk.title': 'Risicowerk op deze opdracht',
+  'risk.intro':
+    'Flie leest dit niet uit de tekst van de opdracht: iemand op kantoor vinkt het aan. Een vinkje blokkeert niets; de startklaar-controle stelt dan een vraag.',
+  'risk.link': 'Risicowerk',
+  'risk.kind.demolition': 'Gevaarlijke afbraak',
+  'risk.kind.formwork': 'Bekisting, tijdelijke stutten en schoren',
+  'risk.kind.structure': 'Metalen of betonnen geraamten en zware prefabdelen',
+  'risk.kind.scaffold': 'Steiger',
+  'risk.hint.demolition':
+    'Alleen gepland en uitgevoerd onder toezicht van een bevoegde persoon, wanneer het werk gevaar kan opleveren. De wet somt niet op wanneer dat is; je bedrijf oordeelt.',
+  'risk.hint.formwork': 'Alleen opgebouwd en afgebroken onder toezicht van een bevoegde persoon.',
+  'risk.hint.structure':
+    'Alleen gemonteerd en gedemonteerd onder toezicht van een bevoegde persoon.',
+  'risk.hint.scaffold':
+    'Nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik of slecht weer.',
+  'risk.marked': 'Deze opdracht bevat dit werk',
+  'risk.bySubcontractor': 'Een onderaannemer doet het en hun eigen persoon let erop',
+  'risk.lastOn': 'Laatste dag van dit werk (optioneel)',
+  'risk.lastOnHint': 'Laat leeg wanneer het alleen de geplande dag is.',
+  'risk.repeatDays': 'Nieuwe controle na hoeveel dagen (optioneel)',
+  'risk.repeatHint':
+    'De wet vraagt geregelde controles en noemt geen aantal. Je bedrijf kiest het.',
+  'risk.notMarked': 'Niet aangevinkt voor deze opdracht.',
+  'risk.saidOwn': 'Aangevinkt door het kantoor.',
+  'risk.saidSubcontractor':
+    'Aangevinkt door het kantoor: de eigen persoon van de onderaannemer let erop.',
+  'risk.until': 'Tot en met {day}.',
+  'risk.law':
+    'Koninklijk besluit van 25 januari 2001 over de tijdelijke of mobiele bouwplaatsen, bijlage III, deel B, afdeling II, punten 6, 11 en 12. Niet duidelijk: wie bevoegd is, of toezicht de hele dag betekent, en wanneer afbraak gevaarlijk is. Nagekeken door AI, niet door een jurist.',
+  'scaffold.title': 'Steigercontroles',
+  'scaffold.hint':
+    'Noteer telkens wanneer iemand die bevoegd is de steiger hier nakijkt. Het werkt ook zonder signaal.',
+  'scaffold.add': 'Een controle noteren',
+  'scaffold.day': 'Dag van de controle',
+  'scaffold.remark': 'Wat je zag',
+  'scaffold.remarkHint':
+    'Nodig bij een opmerking of bij “Niet gebruiken”. Noem de steiger als er meer dan één staat, en geen mensen.',
+  'scaffold.result': 'Wat heb je vastgesteld?',
+  'scaffold.result.in-order': 'In orde',
+  'scaffold.result.remark': 'Opmerking',
+  'scaffold.result.do-not-use': 'Niet gebruiken',
+  'scaffold.list': 'Controles op deze werf',
+  'scaffold.none': 'Nog geen controles.',
+  'scaffold.state.never': 'Nog geen controle genoteerd op deze werf.',
+  'scaffold.state.do-not-use':
+    'De laatste controle zegt: niet gebruiken. Noteer een nieuwe zodra het hersteld is.',
+  'scaffold.state.weather':
+    'Het werk lag stil door het weer op {day}, en sindsdien is er geen controle genoteerd.',
+  'scaffold.law':
+    'Koninklijk besluit van 25 januari 2001, bijlage III, deel B, afdeling II, punt 6: nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik, slecht weer, een aardschok of iets anders dat de sterkte kan hebben aangetast. Flie kent alleen de weerstops die hier genoteerd zijn. Nagekeken door AI, niet door een jurist.',
+  'ready.openRisks': 'Risicowerk openen',
+  'ready.code.risk-supervisor':
+    '{site}: dit werk staat op de opdracht ({kind}), en niemand van je lijst met bevoegde personen is daar gepland. Wie houdt toezicht?',
+  'ready.scaffold.never':
+    '{site}: er is geen steigercontrole genoteerd. Wie kijkt de steiger na vóór gebruik?',
+  'ready.scaffold.do-not-use':
+    '{site}: de steigercontrole van {day} zegt “niet gebruiken”, en er is geen latere genoteerd.',
+  'ready.scaffold.weather':
+    '{site}: het werk lag stil door het weer op {day}, en sindsdien is er geen steigercontrole genoteerd.',
+  'ready.scaffold.interval':
+    '{site}: de laatste steigercontrole was op {day}, langer geleden dan je bedrijf koos.',
+  'ready.scaffold.nobody': 'Niemand van je lijst voor steigers is daar gepland.',
+  'choices.competentPersons.title': 'Bevoegde persoon voor risicowerk',
+  'choices.competentPersons.question':
+    'Wil je dat Flie vraagt wie toezicht houdt op afbraak, stutten, zware constructies en steigers?',
+  'choices.competentPersons.on': 'Ja, versleuteld',
+  'choices.competentPersons.what':
+    'Een lijst van de mensen die je bedrijf bevoegd vindt, alleen voor beheerders; een vinkje op opdrachten; en steigercontroles die een werfleider ter plaatse noteert. Je kunt het altijd verwijderen.',
+  'choices.competentPersons.law':
+    'Sommige werken op bouwplaatsen mogen alleen onder toezicht van een bevoegde persoon, en steigers worden door zo iemand nagekeken (koninklijk besluit van 25 januari 2001, bijlage III). De wet zegt niet wie bevoegd is. Flie blokkeert niets.',
+  'choices.competentPersons.link': 'De lijst openen',
 };

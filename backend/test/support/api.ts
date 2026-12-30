@@ -93,6 +93,8 @@ export async function resetDatabase(): Promise<void> {
       'site_log_photos',
       'pollution_notices',
       'pollution_events',
+      'scaffold_inspections',
+      'work_order_risks',
       'sign_records',
       'pumping_readings',
       'pumping_jobs',

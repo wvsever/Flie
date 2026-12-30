@@ -6032,6 +6032,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
   // Sealed with this installation's key, which the public demo does not have (ADR 0151).
   'sign_records',
+  // Sealed too (BC102, ADR 0237).
+  'scaffold_inspections',
 ]);
 const DATE_COLUMNS = new Set([
   // The last day to have a snag ready (BC19).

@@ -110,7 +110,7 @@ export interface SiteLogDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices
   readonly sha256Hex: (bytes: Uint8Array) => Promise<string>;
 }
 
-type LogChoice = 'pollutionLog' | 'signRounds' | 'pumpingLog';
+type LogChoice = 'pollutionLog' | 'signRounds' | 'pumpingLog' | 'competentPersons';
 
 /** One kind of record. */
 export interface SiteLog<F extends object> {
@@ -456,7 +456,7 @@ export interface LogPage {
   readonly today: LocalDate;
 }
 
-async function logPage(
+export async function logPage(
   deps: SiteLogDeps,
   choice: LogChoice,
   actor: Actor | null,

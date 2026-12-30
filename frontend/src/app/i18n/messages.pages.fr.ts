@@ -14862,4 +14862,93 @@ export const pagesFr: PageMessages = {
   'workRulesText.name': 'Nom',
   'workRulesText.remark': 'Remarque',
   'workRulesText.signature': 'Signature',
+  'competent.title': 'Personnes compétentes pour les travaux à risque',
+  'competent.intro':
+    'Notez qui votre entreprise considère comme compétent pour la démolition, les coffrages et étais, les structures lourdes et les échafaudages. Le contrôle avant démarrage demande alors qui surveille quand personne de cette liste n’est planifié.',
+  'competent.add': 'Ajouter une personne',
+  'competent.change': 'Modifier la personne',
+  'competent.worker': 'Travailleur',
+  'competent.workerHint':
+    'Uniquement les personnes qui travaillent chez vous aujourd’hui et ne sont pas encore dans la liste.',
+  'competent.kinds': 'Compétent pour',
+  'competent.reason': 'Pourquoi (facultatif)',
+  'competent.reasonHint':
+    'Par exemple une formation ou des années d’expérience. Rien sur la santé.',
+  'competent.list': 'Dans la liste',
+  'competent.none': 'Encore personne.',
+  'competent.decide':
+    'La loi ne dit pas quel diplôme ou quelle expérience rend quelqu’un compétent. Votre entreprise décide, avec votre conseiller en prévention. Cette liste ne prouve aucune compétence.',
+  'competent.scaffold':
+    'Pour les échafaudages, le Code du bien-être au travail (art. IV.5-7 et suivants) demande aussi une personne compétente et une formation pour ceux qui les montent, modifient ou utilisent. Conservez ces formations dans le dossier.',
+  'risk.title': 'Travaux à risque de cette commande',
+  'risk.intro':
+    'Flie ne le déduit pas du texte de la commande : quelqu’un au bureau le coche. Une coche ne bloque rien ; le contrôle avant démarrage pose alors une question.',
+  'risk.link': 'Travaux à risque',
+  'risk.kind.demolition': 'Démolition dangereuse',
+  'risk.kind.formwork': 'Coffrages, étais et étançons temporaires',
+  'risk.kind.structure': 'Charpentes métalliques ou en béton et éléments préfabriqués lourds',
+  'risk.kind.scaffold': 'Échafaudage',
+  'risk.hint.demolition':
+    'Prévue et exécutée uniquement sous la surveillance d’une personne compétente, lorsque les travaux peuvent être dangereux. La loi n’énumère pas quand ; votre entreprise en juge.',
+  'risk.hint.formwork':
+    'Montés et démontés uniquement sous la surveillance d’une personne compétente.',
+  'risk.hint.structure':
+    'Montés et démontés uniquement sous la surveillance d’une personne compétente.',
+  'risk.hint.scaffold':
+    'Inspecté par une personne compétente avant utilisation, périodiquement, et après une modification, une période sans utilisation ou des intempéries.',
+  'risk.marked': 'Cette commande contient ce travail',
+  'risk.bySubcontractor': 'Un sous-traitant s’en charge et sa propre personne y veille',
+  'risk.lastOn': 'Dernier jour de ce travail (facultatif)',
+  'risk.lastOnHint': 'Laissez vide s’il s’agit uniquement du jour prévu.',
+  'risk.repeatDays': 'Nouvelle inspection après combien de jours (facultatif)',
+  'risk.repeatHint':
+    'La loi demande des inspections régulières sans fixer de nombre. Votre entreprise le choisit.',
+  'risk.notMarked': 'Non coché pour cette commande.',
+  'risk.saidOwn': 'Coché par le bureau.',
+  'risk.saidSubcontractor': 'Coché par le bureau : la propre personne du sous-traitant y veille.',
+  'risk.until': 'Jusqu’au {day}.',
+  'risk.law':
+    'Arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, annexe III, partie B, section II, points 6, 11 et 12. Non établi : qui est compétent, si la surveillance dure toute la journée, et quand une démolition est dangereuse. Vérifié par une IA, pas par un juriste.',
+  'scaffold.title': 'Inspections des échafaudages',
+  'scaffold.hint':
+    'Notez chaque fois qu’une personne compétente contrôle l’échafaudage ici. Cela fonctionne aussi sans réseau.',
+  'scaffold.add': 'Noter une inspection',
+  'scaffold.day': 'Jour de l’inspection',
+  'scaffold.remark': 'Ce que vous avez vu',
+  'scaffold.remarkHint':
+    'Nécessaire pour une remarque ou pour « Ne pas utiliser ». Indiquez l’échafaudage s’il y en a plusieurs, sans nommer personne.',
+  'scaffold.result': 'Qu’avez-vous constaté ?',
+  'scaffold.result.in-order': 'En ordre',
+  'scaffold.result.remark': 'Remarque',
+  'scaffold.result.do-not-use': 'Ne pas utiliser',
+  'scaffold.list': 'Inspections sur ce chantier',
+  'scaffold.none': 'Pas encore d’inspections.',
+  'scaffold.state.never': 'Aucune inspection notée sur ce chantier.',
+  'scaffold.state.do-not-use':
+    'La dernière inspection dit : ne pas utiliser. Notez-en une nouvelle une fois la réparation faite.',
+  'scaffold.state.weather':
+    'Le travail a été arrêté par les intempéries le {day}, et aucune inspection n’est notée depuis.',
+  'scaffold.law':
+    'Arrêté royal du 25 janvier 2001, annexe III, partie B, section II, point 6 : inspecté par une personne compétente avant utilisation, périodiquement, et après une modification, une période sans utilisation, des intempéries, une secousse sismique ou tout autre élément pouvant avoir nui à sa solidité. Flie ne connaît que les arrêts pour intempéries notés ici. Vérifié par une IA, pas par un juriste.',
+  'ready.openRisks': 'Ouvrir les travaux à risque',
+  'ready.code.risk-supervisor':
+    '{site} : ce travail figure dans la commande ({kind}), et personne de votre liste de personnes compétentes n’y est planifié. Qui surveille ?',
+  'ready.scaffold.never':
+    '{site} : aucune inspection d’échafaudage n’est notée. Qui l’inspecte avant utilisation ?',
+  'ready.scaffold.do-not-use':
+    '{site} : l’inspection de l’échafaudage du {day} indique « ne pas utiliser », et aucune plus récente n’est notée.',
+  'ready.scaffold.weather':
+    '{site} : le travail a été arrêté par les intempéries le {day}, et aucune inspection d’échafaudage n’est notée depuis.',
+  'ready.scaffold.interval':
+    '{site} : la dernière inspection de l’échafaudage date du {day}, plus longtemps que le délai choisi par votre entreprise.',
+  'ready.scaffold.nobody': 'Personne de votre liste pour les échafaudages n’y est planifié.',
+  'choices.competentPersons.title': 'Personne compétente pour les travaux à risque',
+  'choices.competentPersons.question':
+    'Voulez-vous que Flie demande qui surveille la démolition, les étais, les structures lourdes et les échafaudages ?',
+  'choices.competentPersons.on': 'Oui, chiffré',
+  'choices.competentPersons.what':
+    'Une liste des personnes que votre entreprise considère comme compétentes, réservée aux administrateurs ; une coche sur les commandes ; et les inspections d’échafaudage qu’un responsable note sur place. Vous pouvez toujours les supprimer.',
+  'choices.competentPersons.law':
+    'Certains travaux de chantier ne peuvent se faire que sous la surveillance d’une personne compétente, et une telle personne inspecte les échafaudages (arrêté royal du 25 janvier 2001, annexe III). La loi ne dit pas qui est compétent. Flie ne bloque rien.',
+  'choices.competentPersons.link': 'Ouvrir la liste',
 };

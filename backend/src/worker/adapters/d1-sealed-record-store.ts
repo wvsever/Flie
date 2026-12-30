@@ -16,6 +16,7 @@ import {
   noticeNumberKeptFrom,
   type WeatherNoticeNumber,
 } from '../../domain/weather-notice-numbers';
+import type { CompetentPerson } from '../../domain/risky-work';
 import type { PreventionContact } from '../../domain/prevention-contacts';
 import { requestKeptFrom, type WorkerRequest } from '../../domain/worker-requests';
 
@@ -29,6 +30,7 @@ export const SEALED_REGISTERS = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'competent-person',
 ] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
@@ -36,7 +38,8 @@ export type EmployerRegister = 'working-partner' | 'company-contact';
 /** The registers about the company itself (ADR 0235), in a table of their own. */
 export type CompanyRegister = 'prevention-contact';
 /** What the sealed text is bound to, beside the record's id. */
-const SCOPE = 'sealed_worker_records.sealed';
+export const WORKER_SCOPE = 'sealed_worker_records.sealed';
+const SCOPE = WORKER_SCOPE;
 
 export interface SealedRow {
   readonly id: string;
@@ -269,6 +272,11 @@ export const fitnessStore = (db: D1Database, key: Key): OfficeRecordStore<Fitnes
   new D1SealedRecordStore<FitnessDecision>(db, key, 'fitness-decision');
 export const awayStayStore = (db: D1Database, key: Key): OfficeRecordStore<AwayStay> =>
   new D1SealedRecordStore<AwayStay>(db, key, 'away-stay', stayKeptFrom);
+export const competentPersonStore = (
+  db: D1Database,
+  key: Key,
+): OfficeRecordStore<CompetentPerson> =>
+  new D1SealedRecordStore<CompetentPerson>(db, key, 'competent-person');
 export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore<WorkingPartner> =>
   new D1SealedRecordStore<WorkingPartner>(
     db,
@@ -359,6 +367,7 @@ export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'nine-points': 'ninePointsAnswers',
   'fitness-decision': 'fitnessDecisions',
   'away-stay': 'awayStays',
+  'competent-person': 'competentPersons',
 };
 
 /**
