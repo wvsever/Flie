@@ -177,11 +177,14 @@ async function refusal(
       return invalid('amountCents', 'over-credit-note');
   }
   return amountCents > ((await deps.settlements.openCents(invoice.id)) ?? 0)
-    ? invalid('amountCents', 'over-invoice')
+    ? invalid('amountCents', invoice.kind === 'invoice' ? 'over-invoice' : 'over-credit-note')
     : null;
 }
 
-/** Links one payment or credit note to an invoice, once. */
+/**
+ * Links one payment or credit note to an invoice, once. A credit note itself takes only a typed day:
+ * the day the supplier paid it back.
+ */
 export async function addSettlement(
   deps: SettlementDeps,
   actor: Actor | null,
@@ -191,7 +194,7 @@ export async function addSettlement(
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const invoice = UUID.test(invoiceId) ? await deps.supplierInvoices.get(invoiceId) : null;
-  if (invoice?.kind !== 'invoice') return fail({ kind: 'not-found' });
+  if (invoice === null) return fail({ kind: 'not-found' });
   const body = asBody(raw);
   const id = body['id'];
   if (typeof id !== 'string' || !UUID.test(id))
@@ -199,6 +202,8 @@ export async function addSettlement(
   const now = new Date(deps.clock.now());
   const read = readSettlement(body, localDateIn(now, await deps.companyTimeZone()));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  if (invoice.kind === 'credit-note' && read.fields.paidOn === null)
+    return fail({ kind: 'invalid', field: 'paidOn', reason: 'refund-day' });
   const existing = await deps.settlements.get(id);
   if (existing !== null)
     return existing.invoiceId === invoiceId && sameSettlement(existing, read.fields)

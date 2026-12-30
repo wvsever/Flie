@@ -10281,7 +10281,7 @@ export const pagesEn = {
     'The last check reported a duty to withhold. Open “Before you pay” for the amounts.',
   'toPay.heldBack': 'You hold back {amount} of this until its release.',
   'toPay.openCredit':
-    'Credit note {number} of this supplier still has {amount} to set off. Choose “Paid” under Supplier invoices to pay and link it before you pay the rest.',
+    'Credit note {number} of this supplier still has {amount} to set off. Choose “Paid” under Supplier invoices to pay and link it before you pay the rest. Did the supplier pay it back? Record that there too.',
   'toPay.notApproved': 'Not approved against its order yet.',
   'toPay.receipt':
     'Looks like a receipt a worker handed in: {day}, {amount}. Check that it isn’t paid twice.',
@@ -10301,6 +10301,14 @@ export const pagesEn = {
   'toPay.by.payment': '{amount} by the payment of {day}',
   'toPay.by.day': '{amount} paid on {day}',
   'toPay.by.credit': '{amount} by credit note {number}',
+  'toPay.by.refund': '{amount} paid back by the supplier on {day}',
+  'toPay.refund.paid': 'Paid back',
+  'toPay.refund.paidNamed': 'The supplier paid back credit note {number}',
+  'toPay.refund.paidOn': 'Paid back on',
+  'toPay.refund.amount': 'Amount paid back, in euro',
+  'toPay.refund.amountHint': 'With VAT. What is left stays open to set off against an invoice.',
+  'toPay.refund.save': 'Record',
+  'toPay.refund.saved': 'Recorded.',
   'toPay.by.cancelled': 'The payment of {day} was cancelled later and does not count',
   'toPay.undo': 'Undo',
   'toPay.undoNamed': 'Undo: {link}',

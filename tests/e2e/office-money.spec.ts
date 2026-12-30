@@ -134,6 +134,48 @@ test.describe('money the company holds back', () => {
   });
 });
 
+test.describe('a credit note', () => {
+  test.use({ freshDataPerTest: true });
+  test('of a supplier is closed when it was paid back (BC70)', async ({ page }) => {
+    const problems = collectProblems(page);
+    await signInAs(page, /Alex Admin/);
+    const status = await page.evaluate(async (issuedOn) => {
+      const saved = await fetch('/api/v1/supplier-invoices', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: crypto.randomUUID(),
+          kind: 'credit-note',
+          companyNumber: '0876543270',
+          supplierName: 'Roofing Example (synthetic)',
+          number: 'SYNTH-CN-9',
+          issuedOn,
+          dueOn: null,
+          netCents: 10_000,
+          vatCents: 2_100,
+        }),
+      });
+      return saved.status;
+    }, belgianDay());
+    expect(status).toBe(201);
+
+    await page.goto('/withholding-checks/supplier-invoices/to-pay');
+    const row = page.locator('[data-invoice="SYNTH-CN-9"]');
+    await expect(row).toContainText('€121.00');
+    await row
+      .getByRole('button', { name: 'The supplier paid back credit note SYNTH-CN-9' })
+      .click();
+    await expect(row.getByLabel('Amount paid back, in euro')).toHaveValue('121.00');
+    await expectNoAxeViolations(page);
+    await row.getByRole('button', { name: 'Record', exact: true }).click();
+    await expect(page.locator('[data-group=settled] [data-invoice="SYNTH-CN-9"]')).toContainText(
+      '€121.00 paid back by the supplier on',
+    );
+    await expectNoAxeViolations(page);
+    expect(problems).toEqual([]);
+  });
+});
+
 test('an administrator keeps a file for a claim, as a company choice', async ({ page }) => {
   const problems = collectProblems(page);
   await signInAs(page, /Alex Admin/);

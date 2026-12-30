@@ -132,6 +132,9 @@ export const names = (payment: UnlinkedPayment, number: string): boolean =>
  * that names the invoice's number, then one of exactly the amount asked now. Never linked by itself.
  */
 export function sourcesFor(invoice: PayableDocument, all: ToPay): Source[] {
+  // A credit note that is not set off can only be paid back.
+  if (invoice.kind === 'credit-note')
+    return [{ value: 'day', payment: null, creditNote: null, cents: invoice.openCents }];
   const rank = (payment: UnlinkedPayment): number =>
     names(payment, invoice.number) ? 0 : payment.leftCents === proposedCents(invoice) ? 1 : 2;
   const most = (cents: number): number => Math.min(cents, invoice.openCents);

@@ -79,3 +79,15 @@ Accepted by the agent. The office could note that it holds money back from a sub
 - **Administrators only,** who see both lists already. No migration, no new record and no company choice.
 
 Evidence: [EV-6fbcc811-848e-4695-b4b3-ec385ecb5f8c](../evidence/ev-6fbcc811-848e-4695-b4b3-ec385ecb5f8c.md).
+
+## Amendment: a credit note the supplier paid back (30 December 2026)
+
+Accepted by the agent. A supplier's credit note could only be set off against an invoice. When the supplier paid the money back instead, nothing could close it: Flie kept asking to set it off, and the office could deduct the same amount a second time.
+
+- **"Paid back" on a credit note,** on the list of invoices to pay: the day and the amount. It may be a part; what is left can still be set off. Set-offs and refunds together never exceed the credit note.
+- **Stored as the link that a typed day already was,** with the credit note itself as the settled document. No migration. It is undone, deleted and kept as long as every other link.
+- **Only a day.** A payment recorded in Flie goes to a supplier, so it cannot say that money came back.
+- **By hand.** The page that reads the bank's file looks only at money that went out, so it does not find a refund.
+- **Administrators only,** who see both already. No new personal data and no company choice.
+
+Evidence: [EV-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c](../evidence/ev-cf23dafc-1a32-4b03-a648-f9c5ff6dc10c.md).

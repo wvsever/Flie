@@ -17,10 +17,13 @@ const paymentTotal = (paymentId: string): string => `(SELECT p.amount_cents
 /** A link to a payment that was corrected to "not made" settles nothing. */
 const COUNTS = `(s.payment_id IS NULL OR ${paymentTotal('s.payment_id')} > 0)`;
 
-/** What document `d` still asks (an invoice) or still has to set off (a credit note). */
+/**
+ * What document `d` still asks (an invoice) or still has to set off (a credit note). A link on a
+ * credit note itself says that the supplier paid it back.
+ */
 export const OPEN_DOCUMENT_CENTS = `(d.net_cents + d.vat_cents - COALESCE((
   SELECT SUM(s.amount_cents) FROM supplier_invoice_settlements s
-  WHERE CASE d.kind WHEN 'invoice' THEN s.invoice_id ELSE s.credit_note_id END = d.id
+  WHERE (s.invoice_id = d.id OR s.credit_note_id = d.id)
     AND ${COUNTS}), 0))`;
 
 /** Money the company holds back from the supplier on invoice `d` and has not released (BC68). */
