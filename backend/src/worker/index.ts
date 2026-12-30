@@ -416,6 +416,8 @@ import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
 import * as jointCommittees from '../application/joint-committees';
 import * as workerCategories from '../application/worker-categories';
+import { getOpenEnds } from '../application/open-ends';
+import { D1OpenEnds } from './adapters/d1-open-ends';
 import { getWorkerOpenWork } from '../application/worker-open-work';
 import { D1WorkerOpenWork } from './adapters/d1-worker-open-work';
 import * as economicUnemployment from '../application/economic-unemployment';
@@ -1031,6 +1033,15 @@ const SITE_HANDLERS = {
     (projects) => ({ projects }),
   ),
   'projects.create': siteMutation((c, b) => sites.createProject(c.sites, c.actor, b), 201),
+  'project.openEnds.get': siteRead(
+    (c) =>
+      getOpenEnds({ ...c.sites, openEnds: new D1OpenEnds(c.env.DB) }, c.actor, 'project', id(c)),
+    (value) => value,
+  ),
+  'worksite.openEnds.get': siteRead(
+    (c) => getOpenEnds({ ...c.sites, openEnds: new D1OpenEnds(c.env.DB) }, c.actor, 'site', id(c)),
+    (value) => value,
+  ),
   'project.update': siteMutation((c, b) => sites.updateProject(c.sites, c.actor, id(c), b)),
   'project.chain.list': async (c) =>
     respond(c, await listChain(c.sites, c.actor, id(c)), (parties) => ({

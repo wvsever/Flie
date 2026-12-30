@@ -737,6 +737,21 @@ export const pagesNl: PageMessages = {
   'sites.endPrompt': 'Laatste werkdag van {name} op deze werf (JJJJ-MM-DD):',
   'sites.supervisedOnly': 'Werven waar je vandaag ploegleider bent.',
   'sites.noneSupervised': 'Je bent vandaag op geen enkele werf ploegleider.',
+  'archiveCheck.title': '{name} archiveren? Dit staat nog open:',
+  'archiveCheck.failed': 'Flie kon niet nagaan of hier nog iets openstaat.',
+  'archiveCheck.hint':
+    'Een gearchiveerde werf verdwijnt uit de lijsten en herinneringen, dus niemand wordt hier nog aan herinnerd. Je kunt ze later herstellen.',
+  'archiveCheck.anyway': 'Toch archiveren',
+  'archiveCheck.sites':
+    'Werven die niet gearchiveerd zijn: {count}. Ze blijven in de lijsten staan.',
+  'archiveCheck.work-orders': 'Werkbonnen die nog niet aanvaard zijn: {count}.',
+  'archiveCheck.snags': 'Opleverpunten die nog niet aanvaard zijn: {count}.',
+  'archiveCheck.purchase-requests': 'Materiaalaanvragen zonder antwoord: {count}.',
+  'archiveCheck.purchase-orders': 'Bestellingen die niet afgesloten zijn: {count}.',
+  'archiveCheck.tools': 'Gereedschap en gehuurde machines die er nog staan: {count}.',
+  'archiveCheck.receipts': 'Onkostenbonnen die op een beslissing wachten: {count}.',
+  'archiveCheck.draft-invoices': 'Ontwerpfacturen: {count}.',
+  'archiveCheck.held-amounts': 'Bedragen die nog ingehouden zijn, of waarborgen: {count}.',
   'sites.archived':
     'Gearchiveerde werven blijven bewaard voor de geschiedenis en exports, maar worden niet meer aangeboden voor nieuw werk.',
   'sites.back': 'Alle werven',

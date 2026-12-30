@@ -1394,6 +1394,40 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Project' }
         '409': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/open-ends:
+    get:
+      operationId: getProjectOpenEnds
+      summary: What is still open on a project (administrators; BC40, ADR 0216).
+      description: >-
+        On the project and its active sites. Counts only, so the office can settle them before archiving; archiving itself is never refused for
+        them.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: What is open; empty when nothing is.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OpenEnds' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/open-ends:
+    get:
+      operationId: getWorksiteOpenEnds
+      summary: What is still open on a site (administrators; BC40, ADR 0216).
+      description: >-
+        On one site; sites, draft invoices and held amounts belong to a project and are never in this answer. Counts only, so the office can settle them before archiving; archiving itself is never refused for
+        them.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: What is open; empty when nothing is.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OpenEnds' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/energy-evidence:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -22998,6 +23032,31 @@ components:
             country and reason unknown-country. Recording another country than BE clears the region (ADR 0048).
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
+    OpenEnds:
+      type: object
+      required: [open]
+      properties:
+        open:
+          type: array
+          items:
+            type: object
+            required: [kind, count]
+            properties:
+              kind:
+                type: string
+                enum:
+                  [
+                    sites,
+                    work-orders,
+                    snags,
+                    purchase-requests,
+                    purchase-orders,
+                    tools,
+                    receipts,
+                    draft-invoices,
+                    held-amounts,
+                  ]
+              count: { type: integer, minimum: 1 }
     SiteRole:
       type: string
       enum: [crew, supervisor]
