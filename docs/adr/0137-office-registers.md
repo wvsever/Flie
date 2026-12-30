@@ -108,3 +108,7 @@ A copy of the existing register code per list; a generic register an administrat
 ## Consequences
 
 For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 30 December 2026: energy declarations and temporary contracts
+
+Accepted by the agent. Two more counts: energy declarations the company has to file soon ([ADR 0217](0217-energy-declaration-builder.md), BC101) and temporary contracts that ask for a look ([ADR 0240](0240-temporary-contracts.md), BC121). Evidence: [EV-729bdacf-1f38-4a99-8c32-a43ec11dbc3d](../evidence/ev-729bdacf-1f38-4a99-8c32-a43ec11dbc3d.md).

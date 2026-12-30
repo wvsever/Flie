@@ -1,7 +1,13 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  declarant,
+  declareBy,
+  type EnergyDeclaration,
+} from '../../../frontend/src/app/pages/energy-declaration-rules';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
+import { D1EnergyDeclarationStore } from '../../src/worker/adapters/d1-energy-declaration-store';
 import worker from '../../src/worker/index';
 import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
 
@@ -148,6 +154,88 @@ describe('the Flemish energy declaration (BC101, ADR 0217)', () => {
       .bind(PROJECT)
       .run();
     expect(await get(PATH)).toMatchObject({ inFlanders: false });
+  });
+
+  const due = async (): Promise<unknown> =>
+    (await get<{ energyDeclarations: unknown }>('/handover-reminders')).energyDeclarations;
+  const mark = async (breyne: 'yes' | 'no'): Promise<void> => {
+    const quotation = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        'INSERT INTO quotations (id, project_id, created_by, created_at) VALUES (?, ?, ?, ?)',
+      ).bind(quotation, PROJECT, DEMO.admin, '2026-01-01T00:00:00Z'),
+      env.DB.prepare(
+        'INSERT INTO quotation_contract_checks (quotation_id, updated_at, breyne) VALUES (?, ?, ?)',
+      ).bind(quotation, '2026-01-01T00:00:00Z', breyne),
+    ]);
+  };
+
+  it('is named on the Overview from 60 days before its last day, until it is filed', async () => {
+    const fields = { toSell: true, newBuilding: true, firstUseOn: ago(310) };
+    const { declaration } = await json<{ declaration: EnergyDeclaration }>(
+      await put(PATH, { ...fields, version: 0 }),
+    );
+    const lastOn = declareBy(declaration)?.date;
+    expect(await due()).toEqual([
+      { projectId: PROJECT, projectLabel: expect.any(String) as string, lastOn },
+    ]);
+    await put(PATH, { ...fields, version: 1, firstUseOn: ago(290) });
+    expect(await due()).toEqual([]);
+    // Long past, also for a project that was closed since.
+    await put(PATH, { ...fields, version: 2, firstUseOn: ago(900) });
+    await env.DB.prepare("UPDATE projects SET state = 'archived' WHERE id = ?").bind(PROJECT).run();
+    expect(await due()).toHaveLength(1);
+    await env.DB.prepare('UPDATE project_energy_declarations SET declared_on = ?')
+      .bind(today)
+      .run();
+    expect(await due()).toEqual([]);
+  });
+
+  it('works out who owes it and by when as the page does', async () => {
+    const store = new D1EnergyDeclarationStore(env.DB);
+    const compare = async (breyne: boolean): Promise<number> => {
+      let owed = 0;
+      for (const toSell of [true, false, null])
+        for (const newBuilding of [true, false, null])
+          for (const [permitOn, firstUseOn, worksEndedOn] of [
+            [null, null, null],
+            ['2024-02-29', null, null],
+            ['2020-01-31', '2024-02-29', '2024-02-28'],
+            ['2018-03-01', '2024-02-29', null],
+            [null, null, '2023-12-31'],
+          ] as const)
+            for (const transferred of [0, 2, 3]) {
+              const days = [0, 1, 2].map((index) => (index < transferred ? '2024-01-10' : null));
+              await env.DB.prepare(
+                `INSERT OR REPLACE INTO project_energy_declarations (project_id, to_sell, new_building,
+                   permit_on, first_use_on, works_ended_on, deed_clause_on, interim_report_on,
+                   data_given_on, created_at, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, '', '')`,
+              )
+                .bind(
+                  PROJECT,
+                  toSell === null ? null : Number(toSell),
+                  newBuilding === null ? null : Number(newBuilding),
+                  permitOn,
+                  firstUseOn,
+                  worksEndedOn,
+                  ...days,
+                )
+                .run();
+              const { declaration } = await store.facts(PROJECT);
+              const page = { projectLabel: '', declaration, inFlanders: true, breyne };
+              const last =
+                declarant(page).kind === 'company' ? (declareBy(declaration)?.date ?? null) : null;
+              const [found] = await store.due('9999-12-31');
+              expect(found?.lastOn ?? null, JSON.stringify(page)).toBe(last);
+              owed += last === null ? 0 : 1;
+            }
+      return owed;
+    };
+    await mark('no');
+    expect(await compare(false)).toBe(14);
+    await mark('yes');
+    expect(await compare(true)).toBe(42);
   });
 });
 

@@ -12287,6 +12287,9 @@ export const pagesFr: PageMessages = {
     'Plaintes et réparations ouvertes : {count}, dont en retard : {late}',
   'handoverReminder.guarantee': '{project} : la garantie du contrat se termine le {date}',
   'handoverReminder.warranty': '{project} : la garantie {name} se termine le {date}',
+  'handoverReminder.energy': '{project} : introduisez la déclaration PEB au plus tard le {date}',
+  'handoverReminder.energyLate':
+    '{project} : la déclaration PEB était à introduire au plus tard le {date}',
   'handoverReminder.held': 'Retenues à suivre : {count}',
   'choices.afterSales.title': 'Plaintes et réparations après réception',
   'choices.afterSales.question':

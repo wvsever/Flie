@@ -289,6 +289,7 @@ describe('the weekly office e-mail', () => {
         new D1InspectionVisitStore(env.DB, sealer),
         new D1PaymentHoldStore(env.DB, sealer),
         workerRequestStore(env.DB, () => Promise.resolve(sealer)),
+        sealer,
       ),
       mail: {
         provider: 'mock',
@@ -617,6 +618,54 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(2))).toBe('nothing-due');
     await choose({ workerRequests: false });
     expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts temporary contracts with the right key, never whose (BC121)', async () => {
+    await choose({ officeMail: true, temporaryContracts: true });
+    const { results } = await env.DB.prepare(
+      `SELECT e.id, e.worker_id AS workerId FROM engagements e
+       JOIN employers m ON m.id = e.employer_id WHERE m.own_company = 1 ORDER BY e.id LIMIT 2`,
+    ).all<{ id: string; workerId: string }>();
+    const contract = (index: number, endsOn: string, signedOn: string | null) =>
+      made('POST', '/contract-kinds', {
+        id: crypto.randomUUID(),
+        workerId: results[index]?.workerId,
+        engagementId: results[index]?.id,
+        kind: 'fixed-term',
+        endsOn,
+        signedOn,
+      });
+    await contract(0, addDays(today, 29), today);
+    expect(await mail(key(1))).toBe('nothing-due');
+    await contract(1, addDays(today, 28), today);
+    const text = await mail(key(1));
+    expect(text).toContain('Temporary contracts to sign, or that end soon: 1');
+    expect(text).toContain('1 office dates to look at');
+    expect(await mail(undefined)).toBe('nothing-due');
+    expect(await mail(key(2))).toBe('nothing-due');
+    // An engagement that is over asks for nothing.
+    await env.DB.prepare('UPDATE engagements SET ends_on = ? WHERE id = ?')
+      .bind(addDays(today, -1), results[1]?.id ?? '')
+      .run();
+    expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts an energy declaration the company still has to file, without its project (BC101)', async () => {
+    await choose({ officeMail: true });
+    const save = (version: number, over: object) =>
+      made('PUT', `/projects/${PROJECT}/energy-declaration`, {
+        version,
+        toSell: true,
+        newBuilding: true,
+        worksEndedOn: addDays(today, -330),
+        ...over,
+      });
+    await save(0, {});
+    expect(await mail(undefined)).toContain(
+      'Energy declarations the company must file soon, or that are late: 1',
+    );
+    await save(1, { declaredOn: today });
+    expect(await mail(undefined)).toBe('nothing-due');
   });
 
   it('counts visits only with the right key and while the choice is on', async () => {

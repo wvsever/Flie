@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CONTRACT_KINDS as BROWSER_KINDS } from '../../../frontend/src/app/pages/contract-kind-rules';
-import { CONTRACT_KINDS, readContractKind } from '../../src/domain/contract-kinds';
+import {
+  asksForALook,
+  CONTRACT_KINDS as BROWSER_KINDS,
+} from '../../../frontend/src/app/pages/contract-kind-rules';
+import {
+  CONTRACT_KINDS,
+  contractNeedsLook,
+  readContractKind,
+} from '../../src/domain/contract-kinds';
 import { anniversary, readLongService } from '../../src/domain/long-service';
 
 const today = '2027-03-01';
@@ -13,6 +20,30 @@ const outcome = (
 ): unknown => (read.ok ? read.fields : [read.field, read.reason]);
 
 describe('a kind of contract (BC121)', () => {
+  it('is counted in the weekly e-mail on the days the Overview counts it', () => {
+    const seen = { yes: 0, no: 0 };
+    const starts = [
+      '2025-02-28',
+      '2025-03-01',
+      '2025-03-29',
+      '2025-03-30',
+      '2027-03-08',
+      '2027-03-09',
+    ];
+    for (const kind of CONTRACT_KINDS)
+      for (const startsOn of starts)
+        for (const endsOn of [null, '2027-02-28', today, '2027-03-29', '2027-03-30'])
+          for (const signedOn of [null, '2025-01-01']) {
+            const contract = { kind, startsOn, endsOn, signedOn };
+            const counts = contractNeedsLook(contract, today);
+            seen[counts ? 'yes' : 'no'] += 1;
+            expect(counts, JSON.stringify(contract)).toBe(
+              asksForALook({ ...contract, engagedUntil: null }, today),
+            );
+          }
+    expect(Math.min(seen.yes, seen.no)).toBeGreaterThan(20);
+  });
+
   const read = (over: Record<string, unknown>) =>
     outcome(readContractKind({ ...own, ...over }, today));
 

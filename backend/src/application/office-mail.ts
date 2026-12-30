@@ -26,6 +26,7 @@ import {
   type DatedContract,
   type DatedHeld,
 } from '../domain/handover-dates';
+import { contractNeedsLook, type RunningContract } from '../domain/contract-kinds';
 import { mailLanguage } from '../domain/signature-mail';
 import type { TenderFields } from '../domain/tenders';
 import { requestOpen } from '../domain/worker-requests';
@@ -60,6 +61,8 @@ export interface OfficeMailOpen {
   readonly claimLetters: Parameters<typeof undeclaredSince>[0];
   /** Workers' written requests (BC91, ADR 0156); stored encrypted alike. */
   requests(): Promise<Parameters<typeof requestOpen>[0][]>;
+  /** Temporary contracts that are not over (BC121, ADR 0240); stored encrypted alike. */
+  contracts(): Promise<readonly RunningContract[]>;
   /** Appliances the company keeps in service, with their visits; none while it does not. */
   readonly appliances: readonly DatedAppliance[];
   /** Per active worker whose first category is I or I A and recent: every category recorded. */
@@ -111,10 +114,13 @@ export function weekStart(day: LocalDate): LocalDate {
   return date.toISOString().slice(0, 10);
 }
 
-/** Requests still to answer; none without the right key, as their page then says so. */
-async function openRequests(found: Pick<OfficeMailOpen, 'requests'>): Promise<number> {
+/** How many encrypted records count; none without the right key, as their page then says so. */
+async function counted<T>(
+  read: () => Promise<readonly T[]>,
+  counts: (record: T) => boolean,
+): Promise<number> {
   try {
-    return (await found.requests()).filter(requestOpen).length;
+    return (await read()).filter(counts).length;
   } catch (error: unknown) {
     if (error instanceof MissingRecordKey || error instanceof UnreadableRecord) return 0;
     throw error;
@@ -163,7 +169,13 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
         )
       : 0,
     starters: found.starters.reduce((sum, values) => sum + starterDatesDue(values, today), 0),
-    requests: choices.workerRequests ? await openRequests(found) : 0,
+    requests: choices.workerRequests ? await counted(() => found.requests(), requestOpen) : 0,
+    temporaryContracts: choices.temporaryContracts
+      ? await counted(
+          () => found.contracts(),
+          (contract) => contractNeedsLook(contract, today),
+        )
+      : 0,
     notices: choices.installerNotices ? found.counts.notices : 0,
     repairs: choices.afterSales ? found.counts.repairs : 0,
     held: found.held.filter((amount) => heldNeedsLook(amount, today)).length,

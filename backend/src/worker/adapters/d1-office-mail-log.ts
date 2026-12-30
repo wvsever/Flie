@@ -6,7 +6,7 @@ import type {
 } from '../../application/reminder-mail';
 import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
-import { GUARANTEE_DAYS_AHEAD } from '../../application/handover-reminders';
+import { DECLARATION_DAYS_AHEAD, GUARANTEE_DAYS_AHEAD } from '../../application/handover-reminders';
 import { PLANNED_SITES, STARTERS } from './crew-dates';
 import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { DATED_HELD } from './d1-held-amount-store';
@@ -20,7 +20,7 @@ import { PERMIT_SCOPE } from './d1-work-permits';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { DATED_APPLIANCES, DATED_VISITS, toDated } from './d1-maintained-appliance-store';
 import { D1PaymentHoldStore } from './d1-payment-hold-store';
-import { workerRequestStore, type SealedRow } from './d1-sealed-record-store';
+import { contractKindStore, workerRequestStore, type SealedRow } from './d1-sealed-record-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import {
   CLAIMS_DUE,
@@ -31,6 +31,8 @@ import {
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
+import type { RunningContract } from '../../domain/contract-kinds';
+import { ENERGY_DECLARATIONS_OPEN } from './energy-declarations-due';
 import { INSTALLER_NOTICES_DUE } from './installer-notices-due';
 import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
 import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
@@ -111,7 +113,8 @@ const CREW = `SELECT ${PLANNED_SITES} AS plannedSites,
  * Work that was handed over, by the days the Overview uses: contract guarantees and warranties that
  * end within 60 days, and open repairs whose next step was due. Money held back and maintenance
  * contracts come as dates and amounts, because their rules are worked out in code. With them the
- * installed devices nobody told the operator or agency about.
+ * installed devices nobody told the operator or agency about, and the energy declarations the
+ * company has to file within 60 days or should have.
  */
 const HANDED_OVER = `SELECT
   (SELECT count(*) FROM project_acceptances
@@ -121,7 +124,17 @@ const HANDED_OVER = `SELECT
   (SELECT count(*) FROM after_sales_files WHERE closed_on IS NULL
      AND state NOT IN ('done', 'refused') AND next_by < ?1) AS repairs,
   ${INSTALLER_NOTICES_DUE} AS notices,
+  (SELECT count(*) FROM ${ENERGY_DECLARATIONS_OPEN}
+   WHERE lastOn <= date(?1, '+${String(DECLARATION_DAYS_AHEAD)} days')) AS energyDeclarations,
   ${DATED_HELD} AS held, ${DATED_CONTRACTS} AS agreements`;
+
+/** The kinds of contract on the company's own engagements that are not over on the day ?1. */
+const OPEN_CONTRACTS = `SELECT s.id, s.worker_id, s.engagement_id, s.sealed, s.version,
+    e.starts_on AS startsOn
+  FROM sealed_worker_records s JOIN engagements e ON e.id = s.engagement_id
+  JOIN employers m ON m.id = e.employer_id JOIN workers w ON w.id = e.worker_id
+  WHERE s.register = 'contract-kind' AND m.own_company = 1 AND w.erased_at IS NULL
+    AND (e.ends_on IS NULL OR e.ends_on >= ?1) LIMIT 4000`;
 
 /** Permits kept encrypted (ADR 0209): their days are compared once opened. */
 const SEALED_PERMITS = `SELECT p.id, p.sealed FROM sealed_work_permits p
@@ -146,6 +159,15 @@ export class D1OfficeMailLog implements OfficeMailLog {
     /** Without one, or where a permit does not open, that permit is not counted. */
     private readonly sealer: RecordSealer | null = null,
   ) {}
+
+  /** Each contract with its engagement's first day; the store keeps the order of the rows. */
+  private async contracts(rows: readonly SealedRow[]): Promise<RunningContract[]> {
+    const kinds = await contractKindStore(this.db, () => Promise.resolve(this.sealer)).opened(rows);
+    return kinds.map((contract, index) => ({
+      ...contract,
+      startsOn: String(rows[index]?.['startsOn']),
+    }));
+  }
 
   /** The encrypted permits that ended or end within 120 days. */
   private async permitsDue(rows: readonly unknown[], today: LocalDate): Promise<number> {
@@ -202,6 +224,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
       handed,
       requests,
       permits,
+      contracts,
       ...dated
     ] = await this.db.batch([
       this.select(week),
@@ -218,10 +241,18 @@ export class D1OfficeMailLog implements OfficeMailLog {
       this.db.prepare(HANDED_OVER).bind(today),
       this.requests.listStatement(),
       this.db.prepare(SEALED_PERMITS),
+      this.db.prepare(OPEN_CONTRACTS).bind(today),
       ...datedWorkStatements(this.db, ...uninvoicedDays(today)),
     ]);
     const after = handed?.results[0] as
-      | { guarantees: number; repairs: number; notices: number; held: string; agreements: string }
+      | {
+          guarantees: number;
+          repairs: number;
+          notices: number;
+          energyDeclarations: number;
+          held: string;
+          agreements: string;
+        }
       | undefined;
     const planned = crew?.results[0] as { plannedSites: string; starters: string } | undefined;
     const counts: OfficeCounts = {
@@ -238,6 +269,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
         guarantees: after?.guarantees ?? 0,
         repairs: after?.repairs ?? 0,
         notices: after?.notices ?? 0,
+        energyDeclarations: after?.energyDeclarations ?? 0,
       },
       paperwork: readPaperwork(open, holds),
       tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),
@@ -251,6 +283,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
         list: () => this.claims.opened((claims?.results ?? []) as StoredRow[]),
       },
       requests: () => this.requests.opened((requests?.results ?? []) as SealedRow[]),
+      contracts: () => this.contracts((contracts?.results ?? []) as SealedRow[]),
       appliances: toDated(
         (appliances?.results ?? []) as Parameters<typeof toDated>[0],
         (serviced?.results ?? []) as Parameters<typeof toDated>[1],

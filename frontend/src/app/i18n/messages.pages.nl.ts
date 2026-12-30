@@ -12169,6 +12169,8 @@ export const pagesNl: PageMessages = {
     'Open klachten en herstellingen: {count}, waarvan te laat: {late}',
   'handoverReminder.guarantee': '{project}: de waarborg in het contract loopt af op {date}',
   'handoverReminder.warranty': '{project}: garantie {name} loopt af op {date}',
+  'handoverReminder.energy': '{project}: dien de EPB-aangifte in vóór of op {date}',
+  'handoverReminder.energyLate': '{project}: de EPB-aangifte moest uiterlijk op {date} binnen zijn',
   'handoverReminder.held': 'Ingehouden bedragen die aandacht vragen: {count}',
   'choices.afterSales.title': 'Klachten en herstellingen na oplevering',
   'choices.afterSales.question':
