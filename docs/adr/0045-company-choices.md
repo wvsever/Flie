@@ -299,3 +299,7 @@ Accepted by the agent on 29 December 2026 with the [amendment of ADR 0193](0193-
 ## Amendment, 29 December 2026: work away from home
 
 One more choice, off by default, a row of `company_choice_values`: `awayStays` ([ADR 0214](0214-work-away-from-home.md)). A body without the field keeps the stored value.
+
+## Amendment, 30 December 2026: answers to supplier invoices and recalled products
+
+Three more rows of `company_choice_values`, all off by default: `invoiceAnswerDays`, the days after which a supplier invoice without an answer is named ([ADR 0226](0226-contested-supplier-invoices.md)); `productRecalls`, keeping who was told about a faulty product, and `productRecallYears`, how long solved ones stay, 10 unless changed ([ADR 0228](0228-product-recalls.md)). A body without a field keeps the stored value.

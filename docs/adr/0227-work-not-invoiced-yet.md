@@ -1,0 +1,30 @@
+# ADR 0227 — Finished work not invoiced yet
+
+Status: accepted by the agent on 30 December 2026, within [BC96](../belgian-construction/bc96.md), which the project owner accepted that day. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review, not a lawyer's.
+
+## Context
+
+Hours, material, work orders and extra work are recorded in Flie, and an invoice can take them over, but nothing says which finished work was never billed. An invoice must be made by the 15th of the month after the taxable event (royal decree no. 1, art. 4).
+
+## Decision
+
+- **A list, worked out on request:** per project, what is recorded and not on an issued invoice: approved hours per week, booked material, accepted work orders, approved extras, ended maintenance periods, and the rest of the contract value; and orders delivered without a supplier invoice. A draft invoice does not bill yet, so its lines are shown as on a draft.
+- **No worker.** Hours are totals per project and week. A week shared by projects is listed with each and marked.
+- **"Work date", not "taxable event".** Flie shows the month in which the work was recorded and the 15th of the next one. Whether something was finished or delivered for VAT stays the bookkeeper's question. Extras and the rest of a contract have no day.
+- **"Will not be invoiced"** (table `uninvoiced_dismissals`, migration 0331): per project and kind of work, with a reason and optionally up to a day. It stays visible and can be undone; the audit leaves out the reason.
+- **Bounds:** 366 days back. The Overview and the weekly e-mail count projects over the last three whole months, and only once the company issued an invoice in Flie: a company that invoices elsewhere gets no reminder.
+- **Administrators only.** No company choice and no new kind of personal data.
+
+## Consequences
+
+- A Worker rolled back to the previous version ignores the table and the two indexes.
+- **Not read:** the royal decree of 18 December 2026 changing royal decree no. 1 (numac 2026009630). Its text could not be downloaded; the next attempt is planned for January 2027. The 15th must be compared with it before a release.
+
+Not built: a subcontractor's work received without an invoice, and starting an invoice with the chosen lines filled in; the link opens the invoices page with the project chosen.
+
+## Alternatives considered
+
+- **Marking each hour or line as invoiced.** Rejected: an extra step for every line, forgotten at the first busy month.
+- **Counting unfinished projects.** Rejected: a percentage of progress is not recorded, so Flie would guess.
+
+Evidence: [EV-16bc886a-55c3-406f-989e-87de600905dd](../evidence/ev-16bc886a-55c3-406f-989e-87de600905dd.md). The Dutch and French texts need a native speaker's review.

@@ -293,3 +293,8 @@
 | [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
 | [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |
+| [EV-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db](evidence/ev-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db.md#ev-5f8061a9-b9a9-4a03-8bd1-6a06ac6297db) | Damaged deliveries and the letter to the carrier (BC116) |
+| [EV-950aff28-37de-43fa-a81c-7bc649130fa0](evidence/ev-950aff28-37de-43fa-a81c-7bc649130fa0.md#ev-950aff28-37de-43fa-a81c-7bc649130fa0) | Contesting a supplier's invoice (BC124) |
+| [EV-16bc886a-55c3-406f-989e-87de600905dd](evidence/ev-16bc886a-55c3-406f-989e-87de600905dd.md#ev-16bc886a-55c3-406f-989e-87de600905dd) | Finished work not invoiced yet (BC96) |
+| [EV-d5d1d33d-28eb-4b70-8356-0054c06a5e23](evidence/ev-d5d1d33d-28eb-4b70-8356-0054c06a5e23.md#ev-d5d1d33d-28eb-4b70-8356-0054c06a5e23) | Where a recalled product was installed (BC106) |
+| [EV-357dd01e-fab4-4ba8-ab49-020bb1f04b6c](evidence/ev-357dd01e-fab4-4ba8-ab49-020bb1f04b6c.md#ev-357dd01e-fab4-4ba8-ab49-020bb1f04b6c) | Recycled material on site (BC104) |

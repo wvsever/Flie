@@ -1238,6 +1238,10 @@ export const PURCHASES: Record<
     readonly insulation: string;
     readonly boardSupplier: string;
     readonly pipeSupplier: string;
+    readonly granulate: string;
+    readonly crusher: string;
+    readonly track: string;
+    readonly contest: string;
     readonly damaged: string;
     readonly needed: string;
   }
@@ -1249,6 +1253,11 @@ export const PURCHASES: Record<
     insulation: 'Isolatieplaat 10 cm (demo)',
     boardSupplier: 'Bouwmaterialen Voorbeeld (demo)',
     pipeSupplier: 'Sanitair Voorbeeld (demo)',
+    granulate: 'Gerecycleerd menggranulaat 0/40 (demo)',
+    crusher: 'Breekwerf Voorbeeld (demo)',
+    track: 'Werfweg aan de noordkant (demo)',
+    contest:
+      'Wij betwisten uw factuur gedeeltelijk: twee van de tien platen kwamen gebroken aan en gingen terug mee. Wij vragen een creditnota voor die twee platen. (demo)',
     damaged: 'Twee platen gebroken, teruggegeven aan de chauffeur (demo)',
     needed: 'Voor de wanden op de tweede verdieping (demo)',
   },
@@ -1259,6 +1268,11 @@ export const PURCHASES: Record<
     insulation: 'Panneau isolant 10 cm (démo)',
     boardSupplier: 'Matériaux Exemple (démo)',
     pipeSupplier: 'Sanitaire Exemple (démo)',
+    granulate: 'Granulat mixte recyclé 0/40 (démo)',
+    crusher: 'Concassage Exemple (démo)',
+    track: 'Voie de chantier côté nord (démo)',
+    contest:
+      'Nous contestons votre facture en partie : deux des dix plaques sont arrivées cassées et sont reparties. Nous demandons une note de crédit pour ces deux plaques. (démo)',
     damaged: 'Deux plaques cassées, rendues au chauffeur (démo)',
     needed: 'Pour les cloisons du deuxième étage (démo)',
   },

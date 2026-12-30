@@ -200,6 +200,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
 | What is still open before archiving | [docs/adr/0216-open-before-archiving.md](adr/0216-open-before-archiving.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
+| Damaged deliveries and the letter to the carrier decision | [docs/adr/0225-damaged-deliveries.md](adr/0225-damaged-deliveries.md) |
+| Contesting a supplier's invoice decision | [docs/adr/0226-contested-supplier-invoices.md](adr/0226-contested-supplier-invoices.md) |
+| Finished work not invoiced yet decision | [docs/adr/0227-work-not-invoiced-yet.md](adr/0227-work-not-invoiced-yet.md) |
+| Where a recalled product was installed decision | [docs/adr/0228-product-recalls.md](adr/0228-product-recalls.md) |
+| Recycled material on site decision | [docs/adr/0229-recycled-material-on-site.md](adr/0229-recycled-material-on-site.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

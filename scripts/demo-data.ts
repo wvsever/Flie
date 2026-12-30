@@ -2504,8 +2504,9 @@ async function purchases(): Promise<number> {
       { ...screws, unitPriceCents: 890 },
     ],
   );
+  const boardDelivery = randomUUID();
   await api('sup1', 'POST', `/purchase-orders/${boardOrder}/deliveries`, {
-    id: randomUUID(),
+    id: boardDelivery,
     deliveredOn: delivered,
     noteNumber: 'LB-20418',
     note: words.damaged,
@@ -2513,6 +2514,11 @@ async function purchases(): Promise<number> {
       { orderLine: 1, quantityThousandths: 8_000 },
       { orderLine: 2, quantityThousandths: 2_000 },
     ],
+  });
+  // The two broken boards came with a carrier: the letter must go within two days (BC116).
+  await api('sup1', 'POST', `/purchase-deliveries/${boardDelivery}/damage`, {
+    foundOn: delivered,
+    note: words.damaged,
   });
   // The supplier invoiced all ten boards: unapproved until the office says why (BC13).
   const invoice = randomUUID();
@@ -2537,6 +2543,51 @@ async function purchases(): Promise<number> {
         ],
       },
     ],
+  });
+  // The office contested the two broken boards, with VAT (BC124).
+  await api('admin', 'PUT', `/supplier-invoices/${invoice}/answer`, {
+    version: 0,
+    answer: 'contested',
+    answeredOn: today,
+    disputedCents: 2_771,
+    letter: words.contest,
+    solvedOn: null,
+  });
+  // Recycled rubble for a temporary road, to take away before the acceptance (BC104).
+  const laidOn = addDays(today, -20);
+  const rubble = randomUUID();
+  const rubbleDelivery = randomUUID();
+  await api('admin', 'POST', '/purchase-orders', {
+    id: rubble,
+    requestId: null,
+    requestVersion: null,
+    completesRequest: false,
+    worksiteId: siteIds.mechelen,
+    supplierName: words.crusher,
+    supplierNumber: null,
+    reference: 'BST-0109',
+    orderedOn: addDays(laidOn, -4),
+    expectedOn: laidOn,
+    lines: [{ ...line(words.granulate, 60, 'tonne'), unitPriceCents: 1_250, requestLine: null }],
+  });
+  await api('admin', 'POST', `/purchase-orders/${rubble}/deliveries`, {
+    id: rubbleDelivery,
+    deliveredOn: laidOn,
+    noteNumber: 'SYNTH-BON-7',
+    note: null,
+    lines: [{ orderLine: 1, quantityThousandths: 60_000 }],
+  });
+  await api('admin', 'PUT', `/recycled-loads/${rubbleDelivery}`, {
+    version: 0,
+    paper: 'delivery-note',
+    paperReference: 'SYNTH-CERT-7',
+    usedFor: 'access',
+    temporary: true,
+    place: words.track,
+    laidOn,
+    acceptanceOn: addDays(today, 24),
+    outcome: null,
+    outcomeOn: null,
   });
   const pipe = line(words.pipe, 12, 'metre');
   await order(
@@ -3200,6 +3251,10 @@ async function companyChoices(): Promise<{
     siteDamageEntry: true,
     // Supervisors read the accepted work without prices (ADR 0067); off in a new installation.
     siteQuotedWork: true,
+    // Supplier invoices without an answer are named after two weeks (ADR 0226), and who was told
+    // about a recalled product can be kept (ADR 0228); both off in a new installation.
+    invoiceAnswerDays: 14,
+    productRecalls: true,
     // Phones keep the drawings opened to today's sites (ADR 0188); off in a new installation.
     keepSiteDocuments: true,
     // Supervisors record hours with a supplement for their crew (ADR 0118); off in a new installation.
@@ -6143,6 +6198,12 @@ const DATE_COLUMNS = new Set([
   'answer_by',
   'counted_on',
   'cost_on',
+  // Damaged goods, recycled material and recalled products (BC104, BC106, BC116, BC124).
+  'found_on',
+  'laid_on',
+  'acceptance_on',
+  'solved_on',
+  'through',
   // Damage files (BC73).
   'happened_on',
   // Pollution notices (BC84).
@@ -7058,7 +7119,7 @@ async function main(): Promise<void> {
         purchased === 3 &&
           purchaseList.invoices.filter((invoice) => invoice.state === 'open').length === 1 &&
           purchaseList.requests.filter((r) => r.state === 'open').length === 1 &&
-          purchaseList.orders.length === 2 &&
+          purchaseList.orders.length === 3 &&
           purchaseList.orders.some((o) => o.deliveries[0]?.lines[0]?.quantityThousandths === 8_000),
       ],
       [

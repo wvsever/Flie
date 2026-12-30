@@ -671,9 +671,9 @@ describe('damage on a delivery', () => {
   it('goes with its photo when the order goes, and the note and photo when the person goes', async () => {
     const { id, orderId } = await delivered();
     expect((await report(robin, id)).status).toBe(201);
-    const key = (await env.DB.prepare('SELECT object_key AS k FROM delivery_damages').first<{
-      k: string;
-    }>())!.k;
+    const key = await env.DB.prepare('SELECT object_key FROM delivery_damages').first<string>(
+      'object_key',
+    );
     const store = new D1PurchaseStore(env.DB);
     await env.DB.prepare(
       "UPDATE purchase_orders SET state = 'closed', closed_at = '2020-01-01T00:00:00Z', closed_by = ordered_by WHERE id = ?",
@@ -686,9 +686,9 @@ describe('damage on a delivery', () => {
     const reporter = await env.DB.prepare('SELECT reported_by AS u FROM delivery_damages').first<{
       u: string;
     }>();
-    expect((await privacy.uploadedPhotos(reporter!.u)).map((file) => file.objectKey)).toEqual([
-      key,
-    ]);
+    expect((await privacy.uploadedPhotos(reporter?.u ?? '')).map((file) => file.objectKey)).toEqual(
+      [key],
+    );
     await store.deleteOrders([orderId]);
     expect(await env.DB.prepare('SELECT count(*) AS n FROM delivery_damages').first()).toEqual({
       n: 0,

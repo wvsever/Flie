@@ -120,7 +120,7 @@ const text = (form: FormData, name: string): string => {
             }}</label>
             <select id="invoice-project" name="projectId" required>
               @for (project of projects(); track project.id) {
-                <option [value]="project.id" [selected]="project.id === project()">
+                <option [value]="project.id" [selected]="project.id === this.project()">
                   {{ project.label }}
                 </option>
               }

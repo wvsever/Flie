@@ -138,7 +138,7 @@ export async function dismissWork(
   const reason = textLine(body['reason'], REASON_MAX);
   if (reason === undefined || reason === null)
     return fail({ kind: 'invalid', field: 'reason', reason: 'text' });
-  const dismissal: Dismissal = { projectId, kind, through: through as LocalDate | null, reason };
+  const dismissal: Dismissal = { projectId, kind, through: through, reason };
   const at = new Date(deps.clock.now()).toISOString();
   return UUID.test(projectId) && (await deps.uninvoiced.dismiss(dismissal, actor.userId, at))
     ? ok(dismissal)

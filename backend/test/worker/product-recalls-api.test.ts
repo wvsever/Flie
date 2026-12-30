@@ -266,7 +266,7 @@ describe('whom the company told (BC106)', () => {
         scheduledTime: Date.now(),
         cron: '0 3 * * *',
         noRetry: () => undefined,
-      } as ScheduledController,
+      },
       workerEnv(UNLOCKED),
     );
     const { notices } = await list();
