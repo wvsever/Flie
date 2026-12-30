@@ -17,7 +17,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { PaymentDrafts } from '../shared/payment-draft';
-import { InvoicePrefills } from '../shared/payment-prefill';
+import { InvoicePrefills, partOf } from '../shared/payment-prefill';
 import { localToday } from '../shared/today';
 import type { PaymentEntry, PaymentListing } from './counterparty-payment-rules';
 import { formatMoney, parseCents, plainAmount } from './invoice-rules';
@@ -142,6 +142,9 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
           />
         </div>
       </div>
+      @if (start(); as start) {
+        <p class="small" role="note" data-start>{{ start }}</p>
+      }
       @if (askable(); as mode) {
         <flie-withholding-consult
           [companyNumber]="companyNumber()"
@@ -313,15 +316,26 @@ export class WithholdingProposal implements OnInit {
     return linkedSignal({ source: () => this.companyNumber(), computation: initial });
   }
 
-  /** A supplier's document the office came from fills in its amounts, as one full payment. */
+  /** What the page says about the payment it started with; null for a whole invoice. */
+  protected readonly start = this.perCompany<string | null>(() => null);
+
+  /** A supplier's document the office came from fills in its amounts, with what is left to pay. */
   ngOnInit(): void {
     const document = this.prefills.take(this.companyNumber());
     if (document === null) return;
     this.kind.set(document.kind);
     this.reference.set(document.number);
     this.invoice.set(plainAmount(document.netCents));
-    this.payment.set(plainAmount(document.netCents));
-    this.vat.set(plainAmount(document.vatCents));
+    const part = partOf(document);
+    this.payment.set(plainAmount(part.netCents));
+    this.vat.set(plainAmount(part.vatCents));
+    const { payCents } = document;
+    if (payCents === null) this.start.set(this.i18n.t('withholdingProposal.start.unknown'));
+    else if (payCents === 0) this.start.set(this.i18n.t('withholdingProposal.start.settled'));
+    else if (payCents !== undefined && payCents < document.netCents + document.vatCents)
+      this.start.set(
+        this.i18n.t('withholdingProposal.start.part', { amount: this.money(payCents) }),
+      );
   }
 
   private readonly vatCents = computed(() => parseCents(this.vat()));

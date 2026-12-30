@@ -7279,6 +7279,11 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.invoice': 'Volledige factuur, zonder btw (€)',
   'withholdingProposal.payment': 'Deze betaling, zonder btw (€)',
   'withholdingProposal.vat': 'Btw die je meebetaalt (€)',
+  'withholdingProposal.start.unknown':
+    'Flie kon niet lezen wat al van deze factuur betaald is, dus dit is de hele factuur.',
+  'withholdingProposal.start.settled': 'Op deze factuur staat niets meer open.',
+  'withholdingProposal.start.part':
+    'Nu is maar {amount} met btw te betalen: wat al vereffend is of wat je inhoudt, telt niet mee. De btw is in dezelfde verhouding genomen; kijk beide bedragen na.',
   'withholdingProposal.shown': 'De dienst toont een inhoudingsplicht voor',
   'withholdingProposal.regime.rsz': 'Sociale schulden (RSZ)',
   'withholdingProposal.regime.tax': 'Fiscale schulden (FOD Financiën)',

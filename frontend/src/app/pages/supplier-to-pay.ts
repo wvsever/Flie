@@ -20,6 +20,7 @@ import {
   askedCents,
   groupOf,
   GROUPS,
+  proposedCents,
   sourcesFor,
   type FiledInvoice,
   type Group,
@@ -423,7 +424,7 @@ export class SupplierToPay implements OnInit {
 
   /** Opens "Before a payment" with this invoice, where the check and the payment are recorded. */
   protected before(item: PayableDocument): void {
-    this.prefills.put(item);
+    this.prefills.put({ ...item, payCents: proposedCents(item) });
     void this.router.navigate(['/withholding-checks/before-payment'], {
       queryParams: { number: item.companyNumber },
     });
