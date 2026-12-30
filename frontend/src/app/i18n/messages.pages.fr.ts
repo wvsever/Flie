@@ -14663,7 +14663,7 @@ export const pagesFr: PageMessages = {
     'Plus que ce que couvre cette ligne de la liste. Demandez quelle autre ligne convient.',
   'premises.level.other-list':
     'Sans le symbole de la flamme, une autre ligne de la liste compte, 6.4, qui commence à 200 litres.',
-  'premises.level.unknown': 'Inconnu. Indiquez la quantité et, pour le diesel, aussi le symbole.',
+  'premises.level.unknown': 'Inconnu. Indiquez la quantité.',
   'premises.level.not-compared':
     'Flie ne compare pas encore ceci, car le texte de la liste n’est pas enregistré. Demandez à la commune.',
   'premises.limit': 'La classe 3 commence à {limit} (VLAREM II, annexe 1, {article})',
@@ -14870,4 +14870,5 @@ export const pagesFr: PageMessages = {
   'choices.headcount.law':
     'Il compte les jours en service comme l’art. II.1-2 du Code du bien-être au travail. D’autres lois comptent autrement, donc cela reste une estimation. Aucun spécialiste ne l’a vérifié.',
   'choices.headcount.link': 'Ouvrir l’estimation',
+  'premises.unknownDiesel': 'Inconnu. Indiquez le poids et si le symbole de la flamme y figure.',
 };

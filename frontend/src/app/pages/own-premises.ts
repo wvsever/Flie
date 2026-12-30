@@ -317,7 +317,11 @@ export default class OwnPremises extends RegisterPage<Premise> {
       label: this.i18n.t(`premises.count.${name}`),
       value: this.amount(name, premise[name]),
       asks: atLimit(level),
-      says: this.i18n.t(`premises.level.${level}`),
+      says: this.i18n.t(
+        level === 'unknown' && name === 'dieselKg'
+          ? 'premises.unknownDiesel'
+          : `premises.level.${level}`,
+      ),
       limit:
         steps[0] === undefined
           ? this.i18n.t('premises.article', { article })

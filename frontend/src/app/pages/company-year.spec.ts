@@ -475,4 +475,24 @@ describe('the office year', () => {
     expect(days[1]).toContain('Yard in Aalst (demo): Extinguishers');
     expect(page.text('[data-near]')).toContain('near or above 20 people');
   });
+
+  it('shows this year also what is due soon in the next one', async () => {
+    const soon = shiftDays(TODAY, 5);
+    const page = await render(OfficeYear, {
+      '/headcount': COUNTED,
+      '/pay-days': list({
+        id: 'p1',
+        version: 1,
+        kind: 'plan',
+        dueOn: soon,
+        amountCents: null,
+        outcome: null,
+        doneOn: null,
+        note: null,
+      }),
+    });
+    expect(page.root.querySelectorAll('[data-company-day]')).toHaveLength(1);
+    await page.press(`Back to ${String(Number(YEAR) - 1)}`);
+    expect(page.root.querySelectorAll('[data-company-day]')).toHaveLength(0);
+  });
 });

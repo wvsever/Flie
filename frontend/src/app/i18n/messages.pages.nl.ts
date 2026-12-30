@@ -14507,7 +14507,7 @@ export const pagesNl: PageMessages = {
   'premises.level.other': 'Meer dan deze regel van de lijst omvat. Vraag welke andere regel past.',
   'premises.level.other-list':
     'Zonder vlamsymbool telt een andere regel van de lijst, 6.4, die begint bij 200 liter.',
-  'premises.level.unknown': 'Niet gekend. Vul het aantal in, en voor diesel ook het symbool.',
+  'premises.level.unknown': 'Niet gekend. Vul het in.',
   'premises.level.not-compared':
     'Flie vergelijkt dit nog niet, omdat de tekst van de lijst niet bewaard is. Vraag het aan de gemeente.',
   'premises.limit': 'Klasse 3 begint bij {limit} (VLAREM II, bijlage 1, {article})',
@@ -14711,4 +14711,5 @@ export const pagesNl: PageMessages = {
   'choices.headcount.law':
     'Het telt de dagen in dienst zoals art. II.1-2 van de codex over het welzijn op het werk. Andere wetten tellen anders, dus het blijft een schatting. Een specialist heeft dit niet nagekeken.',
   'choices.headcount.link': 'Schatting openen',
+  'premises.unknownDiesel': 'Niet gekend. Vul het gewicht in en of het vlamsymbool erop staat.',
 };

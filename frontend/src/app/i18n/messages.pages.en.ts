@@ -14256,7 +14256,7 @@ export const pagesEn = {
   'premises.level.other': 'More than this line of the list allows for. Ask which other line fits.',
   'premises.level.other-list':
     'Without the flame symbol another line of the list counts, 6.4, which starts at 200 litres.',
-  'premises.level.unknown': 'Not known. Fill in the number, and for diesel also the symbol.',
+  'premises.level.unknown': 'Not known. Fill in the number.',
   'premises.level.not-compared':
     'Flie does not compare this yet, because the text of the list is not saved. Ask the municipality.',
   'premises.limit': 'Class 3 starts at {limit} (VLAREM II, annex 1, {article})',
@@ -14457,4 +14457,5 @@ export const pagesEn = {
   'choices.headcount.law':
     'It counts days in service as art. II.1-2 of the Code on well-being at work does. Other laws count in their own way, so it stays an estimate. A specialist has not reviewed this.',
   'choices.headcount.link': 'Open the estimate',
+  'premises.unknownDiesel': 'Not known. Fill in the weight and whether the flame symbol is on it.',
 } as const;

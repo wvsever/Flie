@@ -33,7 +33,7 @@ test('an own yard: counts beside the limits, a day that comes back, the fire fil
   await yard.getByLabel('Gas bottles (litres of water content)').fill('300');
   await yard.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(yard.locator('[data-count="vehicleCount"]')).toContainText('Below the first limit.');
-  await expect(yard.locator('[data-count="dieselKg"]')).toContainText('for diesel also the symbol');
+  await expect(yard.locator('[data-count="dieselKg"]')).toContainText('whether the flame symbol');
   await expect(yard.locator('[data-count="gasLitres"]')).toContainText('limit of class 3.');
   await expect(yard).toContainText('Ask the municipality or your environment adviser');
   await expectNoAxeViolations(page);

@@ -101,7 +101,12 @@ export class OfficeYearDays implements OnInit {
         mark: dayMark(dueOn, this.today(), PAY_DAYS_AHEAD),
       })),
     ]
-      .filter(({ day }) => day.startsWith(String(this.year())))
+      .filter(
+        ({ day, mark }) =>
+          day.startsWith(String(this.year())) ||
+          // At the end of this year, also what is due early in the next one.
+          (mark !== null && this.today().startsWith(String(this.year()))),
+      )
       .sort((a, b) => a.day.localeCompare(b.day))
       .map((line) => ({
         ...line,
