@@ -292,3 +292,4 @@
 | [EV-9e03eec0-a872-44d4-8e58-5255fa59a5da](evidence/ev-9e03eec0-a872-44d4-8e58-5255fa59a5da.md#ev-9e03eec0-a872-44d4-8e58-5255fa59a5da) | Money held back in the file for a bankruptcy (BC68, BC77) |
 | [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
+| [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |

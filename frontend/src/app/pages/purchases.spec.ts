@@ -66,6 +66,14 @@ describe('Purchases (BC13)', () => {
     fixture.detectChanges();
   }
 
+  /** The parties the office keeps an open bankruptcy file for (BC77). */
+  async function bankrupt(...parties: { companyNumber: string | null; partyName: string }[]) {
+    http
+      .expectOne('/api/v1/bankruptcy-files/parties')
+      .flush({ parties: parties.map((each) => ({ ...each, judgmentOn: '2026-12-01' })) });
+    await settle(fixture);
+  }
+
   function type(selector: string, value: string) {
     const field = must(root.querySelector<HTMLInputElement>(selector));
     field.value = value;
@@ -165,10 +173,15 @@ describe('Purchases (BC13)', () => {
       orders: [{ ...part, lines: [{ ...must(part.lines[0]), quantityThousandths: 4_000 }] }],
     });
     press('Order');
-    await settle(fixture);
+    await bankrupt({ companyNumber: null, partyName: 'Building Supplies (demo)' });
     const quantity = must(root.querySelector<HTMLInputElement>('[id^="order-quantity-"]'));
     expect(quantity.value).toBe('6');
+    expect(root.querySelector('[data-bankruptcy-warning]')).toBeNull();
     type('#order-supplier', 'Building Supplies (demo)');
+    // It warns and blocks nothing (BC77, ADR 0136).
+    expect(root.querySelector('[data-bankruptcy-warning]')?.textContent).toContain(
+      'agree with the trustee instead',
+    );
     type('[id^="order-price-"]', '12,50');
     await submit(quantity.closest('form'));
     const sent = http.expectOne('/api/v1/purchase-orders');
@@ -263,6 +276,7 @@ describe('Purchases (BC13)', () => {
     });
     press('Order again');
     await settle(fixture);
+    await bankrupt();
     http.expectOne('/api/v1/worksites/s1/work-orders').flush({ workOrders: [] });
     await settle(fixture);
     expect(labels()).not.toContain('Order again');

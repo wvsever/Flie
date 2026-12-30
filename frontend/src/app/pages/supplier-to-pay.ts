@@ -30,6 +30,7 @@ import {
   type Source,
   type ToPay,
 } from './supplier-to-pay-rules';
+import { BankruptcyWarning, readBankruptParties, type BankruptParties } from './bankruptcy-warning';
 import { HeldBackNote } from './held-back-note';
 import { OpenCreditNote } from './open-credit-note';
 import { ReceiptMatchNote } from './receipt-match';
@@ -42,7 +43,7 @@ import type { WithholdingListing } from './withholding-check-rules';
  */
 @Component({
   selector: 'flie-supplier-to-pay',
-  imports: [HeldBackNote, OpenCreditNote, ReceiptMatchNote, RouterLink],
+  imports: [BankruptcyWarning, HeldBackNote, OpenCreditNote, ReceiptMatchNote, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -87,6 +88,9 @@ import type { WithholdingListing } from './withholding-check-rules';
           {{ message.text }}
         </p>
       }
+      @if (bankrupt() === 'failed') {
+        <p class="notice small" role="note">{{ i18n.t('bankruptcy.warningFailedAll') }}</p>
+      }
       @if (listed()?.truncated) {
         <p class="notice small" role="note">{{ i18n.t('supplierInvoices.truncated') }}</p>
       }
@@ -129,6 +133,14 @@ import type { WithholdingListing } from './withholding-check-rules';
                     } @else {
                       <span class="small">{{ i18n.t('supplierInvoices.notKnown') }}</span>
                     }
+                  }
+                  @if (item.openCents > 0) {
+                    <flie-bankruptcy-warning
+                      [side]="item.kind === 'invoice' ? 'pay' : 'collect'"
+                      [companyNumber]="item.companyNumber"
+                      [name]="item.supplierName"
+                      [known]="bankruptList()"
+                    />
                   }
                   <flie-held-back-note [invoice]="item" />
                   <flie-open-credit-note [invoice]="item" [all]="listed()" />
@@ -271,6 +283,12 @@ export class SupplierToPay implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<ToPay | null>(null);
   private readonly checks = signal<WithholdingListing | null>(null);
+  /** Read once for the whole list; a failure is said once, above it. */
+  protected readonly bankrupt = signal<BankruptParties | null>(null);
+  protected readonly bankruptList = computed(() => {
+    const parties = this.bankrupt();
+    return parties === 'failed' ? [] : parties;
+  });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly opened = signal<string | null>(null);
@@ -318,6 +336,9 @@ export class SupplierToPay implements OnInit {
   );
 
   ngOnInit(): void {
+    void readBankruptParties(this.api).then((parties) => {
+      this.bankrupt.set(parties);
+    });
     void this.run(async () => {
       this.checks.set(await this.api.get<WithholdingListing>('/withholding-checks'));
     });

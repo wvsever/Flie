@@ -19,6 +19,7 @@ import type {
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { BankruptcyWarning, readBankruptParties, type BankruptParties } from './bankruptcy-warning';
 import { ChainChecks } from './chain-checks';
 import { ChainLiability } from './chain-liability';
 import { ChainStatement, type StatementDays } from './chain-statement';
@@ -41,6 +42,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
 @Component({
   selector: 'flie-project-chain',
   imports: [
+    BankruptcyWarning,
     ChainChecks,
     ChainClauses,
     ChainLiability,
@@ -117,6 +119,14 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
                 [attr.aria-label]="i18n.t('withholding.recordFor', { name: line.party.name })"
                 >{{ i18n.t('withholding.record') }}</a
               >
+            }
+            @if (!line.party.ownCompany) {
+              <flie-bankruptcy-warning
+                side="deal"
+                [companyNumber]="line.party.companyNumber"
+                [name]="line.party.name"
+                [known]="bankruptList()"
+              />
             }
             @if (line.party.declarationStatus; as recorded) {
               <br />
@@ -325,6 +335,12 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           <input type="checkbox" name="own" [checked]="own()" (change)="markOwn(checked($event))" />
           {{ i18n.t('chain.isOwn') }}
         </label>
+        <flie-bankruptcy-warning
+          side="deal"
+          [companyNumber]="companyNumber().trim() || null"
+          [name]="name()"
+          [known]="own() ? [] : bankrupt()"
+        />
         <div class="row-actions">
           <button type="submit" class="btn btn-secondary" [disabled]="busy()">
             {{ i18n.t('chain.add') }}
@@ -394,6 +410,12 @@ export class ProjectChain {
   protected readonly parentId = signal('');
   protected readonly name = signal('');
   protected readonly companyNumber = signal('');
+  /** Read once for all companies; the form says it when that failed. */
+  protected readonly bankrupt = signal<BankruptParties | null>(null);
+  protected readonly bankruptList = computed(() => {
+    const parties = this.bankrupt();
+    return parties === 'failed' ? [] : parties;
+  });
   protected readonly valueText = signal('');
   protected readonly own = signal(false);
 
@@ -417,6 +439,10 @@ export class ProjectChain {
   }
 
   async load(): Promise<void> {
+    if (this.bankrupt() === null)
+      void readBankruptParties(this.api).then((parties) => {
+        this.bankrupt.set(parties);
+      });
     try {
       const answer = await this.api.get<{ parties: ChainParty[]; catena?: CatenaMode | null }>(
         `/projects/${this.project().id}/chain`,

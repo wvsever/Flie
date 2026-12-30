@@ -10846,6 +10846,10 @@ export const pagesFr: PageMessages = {
     'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}. Depuis ce jour, le curateur gère ses affaires, et un paiement à l’entreprise elle-même n’est pas opposable à la masse (art. XX.110). Demandez au curateur sur quel compte payer. L’entreprise vous doit aussi de l’argent ? Interrogez d’abord votre avocat sur la compensation.',
   'bankruptcy.warningCollect':
     'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}. Depuis ce jour, le curateur gère ses affaires (art. XX.110). Écrivez au curateur et déclarez votre créance : un rappel à l’entreprise ne fait ni l’un ni l’autre.',
+  'bankruptcy.warningDeal':
+    'Vous tenez un dossier de faillite ouvert sur cette entreprise, avec un jugement du {day}. Depuis ce jour, ce que l’entreprise fait elle-même n’est pas opposable à la masse (art. XX.110) : mettez-vous d’accord avec le curateur. Un contrat est déjà en cours ? Demandez par écrit au curateur s’il se poursuit. Sans décision dans les 15 jours, ou dans un délai plus long convenu avec lui, il est considéré comme résilié (art. XX.139).',
+  'bankruptcy.warningFailedAll':
+    'Flie n’a pas pu vérifier pour quelles entreprises vous tenez un dossier de faillite.',
   'bankruptcy.warningFailed':
     'Flie n’a pas pu vérifier si vous tenez un dossier de faillite sur cette entreprise.',
   'bankruptcy.off':

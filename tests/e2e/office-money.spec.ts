@@ -320,6 +320,15 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   );
   await expectNoAxeViolations(page);
 
+  // Before the office orders from it, or hires it.
+  await page.goto('/purchases');
+  await page.getByRole('button', { name: 'New order', exact: true }).click();
+  await page.getByLabel('Supplier', { exact: true }).fill(name);
+  await expect(page.locator('[data-bankruptcy-warning]')).toContainText(
+    'agree with the trustee instead',
+  );
+  await expectNoAxeViolations(page);
+
   // And before the customer is asked for the money it holds back.
   await page.goto('/held-amounts');
   await page.getByRole('button', { name }).click();
