@@ -118,6 +118,10 @@ export interface OfficeCounts {
   readonly uninvoiced: number;
   /** Temporary layers of recycled material to take away before the acceptance (BC104). */
   readonly layers: number;
+  /** Energy declarations the company has to file within 60 days, or late (BC101). */
+  readonly energyDeclarations: number;
+  /** Temporary contracts to sign, or that end soon (BC121). */
+  readonly temporaryContracts: number;
 }
 
 const KINDS = [
@@ -178,6 +182,8 @@ const KINDS = [
   'unanswered',
   'uninvoiced',
   'layers',
+  'energyDeclarations',
+  'temporaryContracts',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -238,6 +244,8 @@ export const NOTHING_DUE: OfficeCounts = {
   unanswered: 0,
   uninvoiced: 0,
   layers: 0,
+  energyDeclarations: 0,
+  temporaryContracts: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -370,6 +378,8 @@ const WORDS: Readonly<
       unanswered: 'Supplier invoices still to approve or contest',
       uninvoiced: 'Projects with finished work not invoiced yet',
       layers: 'Temporary layers of recycled material that must go soon',
+      energyDeclarations: 'Energy declarations the company must file soon, or that are late',
+      temporaryContracts: 'Temporary contracts to sign, or that end soon',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -438,6 +448,9 @@ const WORDS: Readonly<
       unanswered: 'Leveranciersfacturen om goed te keuren of te betwisten',
       uninvoiced: 'Projecten met afgewerkt werk dat nog niet gefactureerd is',
       layers: 'Tijdelijke lagen van gerecycleerd materiaal die binnenkort weg moeten',
+      energyDeclarations:
+        'EPB-aangiften die het bedrijf binnenkort moet indienen, of die te laat zijn',
+      temporaryContracts: 'Tijdelijke contracten om te tekenen, of die binnenkort eindigen',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -507,6 +520,8 @@ const WORDS: Readonly<
       unanswered: 'Factures de fournisseurs à approuver ou à contester',
       uninvoiced: 'Projets avec du travail terminé pas encore facturé',
       layers: 'Couches temporaires de matériaux recyclés à enlever bientôt',
+      energyDeclarations: 'Déclarations PEB que l’entreprise doit bientôt introduire, ou en retard',
+      temporaryContracts: 'Contrats temporaires à signer, ou qui se terminent bientôt',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

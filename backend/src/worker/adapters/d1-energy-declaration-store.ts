@@ -1,8 +1,10 @@
 import type {
   EnergyDeclaration,
+  EnergyDeclarationDue,
   EnergyDeclarationFacts,
   EnergyDeclarationStore,
 } from '../../application/energy-declarations';
+import { ENERGY_DECLARATIONS_OPEN } from './energy-declarations-due';
 
 interface Row {
   project_id: string;
@@ -72,6 +74,17 @@ export class D1EnergyDeclarationStore implements EnergyDeclarationStore {
       inFlanders: mark?.flanders === 1,
       breyne: mark?.breyne === 1,
     };
+  }
+
+  async due(until: string): Promise<EnergyDeclarationDue[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT projectId, projectLabel, lastOn FROM ${ENERGY_DECLARATIONS_OPEN}
+         WHERE lastOn <= ? ORDER BY lastOn, projectLabel, projectId LIMIT 50`,
+      )
+      .bind(until)
+      .all<EnergyDeclarationDue>();
+    return rows.results;
   }
 
   /** Written only when the statement before it changed a row. */

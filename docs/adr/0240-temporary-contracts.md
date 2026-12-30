@@ -22,7 +22,7 @@ A temporary contract that is signed late, or one too many in a row, can be treat
 - Nothing blocks planning. Supervisors and workers see none of it.
 - A Worker rolled back to the previous version ignores these records and still deletes them.
 
-Not built: a line in the weekly e-mail, a note beside the plan, permission in advance for up to three years (art. 10bis, § 3, named in the text only), and the exceptions for replacements longer than two years.
+Not built: a note beside the plan, permission in advance for up to three years (art. 10bis, § 3, named in the text only), and the exceptions for replacements longer than two years.
 
 The sector agreement of 13 September 2007 (85650/CO/124) has no end date and no later one in the register of the FPS Employment of 24 December 2026.
 
@@ -32,3 +32,7 @@ The sector agreement of 13 September 2007 (85650/CO/124) has no end date and no 
 
 - **A field on the engagement itself.** It would be readable; the owner asked for encryption of new personal data.
 - **Ending a row after some free weeks.** The law gives no number of days.
+
+## Amendment, 30 December 2026: in the weekly e-mail
+
+Accepted by the agent within [BC121](../belgian-construction/bc121.md). While the company choices for temporary contracts and the weekly office e-mail are on, that e-mail counts the contracts the Overview counts: not signed from a week before the start, ending within four weeks, past their last day, or a replacement near two years. It gives a number and never a person or a kind of contract. The records are opened for that count only; without the right key nothing is counted. The rule stands in `contract-kinds.ts` too, because the nightly run has no browser; a test compares both. Long service is not in the e-mail. Evidence: [EV-729bdacf-1f38-4a99-8c32-a43ec11dbc3d](../evidence/ev-729bdacf-1f38-4a99-8c32-a43ec11dbc3d.md).

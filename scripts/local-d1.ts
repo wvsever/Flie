@@ -2,13 +2,14 @@
  * A migrated local D1 database, built once and copied wherever a script needs a fresh one.
  *
  * `wrangler d1 migrations apply --local` starts and stops a local runtime for every migration,
- * which takes about 10 seconds of CPU for the whole set; the browser test servers, the
+ * which takes about 95 seconds for the whole set of 294; the browser test servers, the
  * rehearsals and the demo generator each need a fresh database. The first caller builds it
  * with exactly that command (and, if asked, the demo seed) into a cache keyed by the
  * migrations, the seed, the Worker config and the Wrangler version; later callers copy it.
  * The smoke test still migrates from scratch, as checking that is part of its job.
  *
- * Usage: node scripts/local-d1.ts   (builds both cached databases ahead of time)
+ * Usage: node scripts/local-d1.ts   (builds both cached databases ahead of time, as the browser
+ * test commands do: Playwright waits two minutes for a test server, not for this build)
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

@@ -1,13 +1,14 @@
 /**
  * What the overview shows administrators about work that was handed over: guarantees and warranties
  * about to end (BC65), open complaints (BC64), money that can come free (BC68) and maintenance
- * contracts that renew (BC76). The browser works out each day; nothing is sent or refused.
+ * contracts that renew (BC76); with them the energy declarations the company still owes (BC101). The browser works out each day; nothing is sent or refused.
  */
 import type { LocalDate } from '../domain/dates';
 import { addDays } from '../domain/timesheets';
 import type { AfterSalesFile } from '../domain/after-sales';
 import type { AfterSalesStore } from './after-sales';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
+import type { EnergyDeclarationDue, EnergyDeclarationStore } from './energy-declarations';
 import type { HeldAmountStore, HeldView } from './held-amounts';
 import type { Actor } from './identity-ports';
 import type { ContractView, MaintenanceContractStore } from './maintenance-contracts';
@@ -18,12 +19,15 @@ import { today, type SiteDeps } from './sites';
 
 /** Days ahead a guarantee or warranty is named. */
 export const GUARANTEE_DAYS_AHEAD = 60;
+/** Days ahead the last day of an energy declaration is named: a choice, no legal period. */
+export const DECLARATION_DAYS_AHEAD = 60;
 
 export interface HandoverReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly acceptances: ProjectAcceptanceStore;
   readonly afterSales: Pick<AfterSalesStore, 'list'>;
   readonly held: Pick<HeldAmountStore, 'list'>;
   readonly contracts: Pick<MaintenanceContractStore, 'list'>;
+  readonly declarations: Pick<EnergyDeclarationStore, 'due'>;
 }
 
 export interface HandoverReminders {
@@ -35,6 +39,8 @@ export interface HandoverReminders {
   readonly held: readonly HeldView[];
   /** Contracts that renew by themselves or promise visits; empty while the register is off. */
   readonly contracts: readonly ContractView[];
+  /** Flemish energy declarations the company has to file soon, or whose last day passed. */
+  readonly energyDeclarations: readonly EnergyDeclarationDue[];
 }
 
 export async function handoverReminders(
@@ -44,15 +50,17 @@ export async function handoverReminders(
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   const [day, choices] = await Promise.all([today(deps), currentChoices(deps.choices)]);
-  const [ending, files, held, contracts] = await Promise.all([
+  const [ending, files, held, contracts, energyDeclarations] = await Promise.all([
     deps.acceptances.ending(day, addDays(day, GUARANTEE_DAYS_AHEAD)),
     choices.afterSales ? deps.afterSales.list() : [],
     deps.held.list(),
     choices.maintenanceRegister ? deps.contracts.list() : [],
+    deps.declarations.due(addDays(day, DECLARATION_DAYS_AHEAD)),
   ]);
   return ok({
     today: day,
     ending,
+    energyDeclarations,
     afterSales: files
       .filter(({ closedOn }) => closedOn === null)
       .map(({ id, state, reportedOn, nextBy }) => ({ id, state, reportedOn, nextBy })),

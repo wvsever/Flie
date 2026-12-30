@@ -4,6 +4,8 @@
  * asks who is replaced or why. The browser works out every note. Pure functions, no I/O.
  */
 import type { LocalDate } from './dates';
+import { monthsLater } from './maintenance-dates';
+import { addDays } from './timesheets';
 import { bad, isUuid, oneOf, optionalDate, type Body, type ReadFields } from './office-records';
 
 export const CONTRACT_KINDS = ['fixed-term', 'defined-work', 'replacement', 'no-end'] as const;
@@ -32,4 +34,24 @@ export function readContractKind(body: Body, today: LocalDate): ReadFields<Contr
   if (signedOn === undefined) return bad('signedOn', 'date');
   if (signedOn !== null && signedOn > today) return bad('signedOn', 'not-after-today');
   return { ok: true, fields: { workerId, engagementId, kind, endsOn, signedOn } };
+}
+
+/** A contract whose engagement is not over, with the engagement's first day. */
+export type RunningContract = Pick<ContractKind, 'kind' | 'endsOn' | 'signedOn'> & {
+  readonly startsOn: LocalDate;
+};
+
+/**
+ * Whether the weekly e-mail counts a contract: not signed from a week before the start, or ending
+ * within four weeks, past its last day, or a replacement near two years. The browser marks the same
+ * in `contract-kind-rules.ts`; `contract-kinds.test.ts` compares the two.
+ */
+export function contractNeedsLook(
+  { kind, startsOn, endsOn, signedOn }: RunningContract,
+  today: LocalDate,
+): boolean {
+  if (kind === 'no-end') return false;
+  if (signedOn === null && startsOn <= addDays(today, 7)) return true;
+  const last = endsOn ?? (kind === 'replacement' ? addDays(monthsLater(startsOn, 24), -1) : null);
+  return last !== null && last <= addDays(today, 28);
 }

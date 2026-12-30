@@ -17,10 +17,22 @@ The energy card of a project ([ADR 0079](0079-project-certificates.md)) told eve
 
 ## Not built
 
-The Brussels and Walloon rules on passing the duty on, the terms per phase of a project, reminders, and what an advert must state.
+The Brussels and Walloon rules on passing the duty on, the terms per phase of a project, and what an advert must state.
 
 ## Consequences
 
 Whether a contractor on the client's own land under a Breyne contract is the declarant is not settled in the texts read; the page says "normally" and points to the reporter. This is an AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-1e38f578-8249-4605-9bc3-20cb666a5685](../evidence/ev-1e38f578-8249-4605-9bc3-20cb666a5685.md).
+
+## Amendment, 30 December 2026: a reminder of the last day
+
+Accepted by the agent within [BC101](../belgian-construction/bc101.md).
+
+- **When the company owes the declaration** and no day of filing is noted, the Overview of administrators names the project and the last day, from 60 days before it and after it has passed. 60 days is a choice, no legal period. The line goes away once the day of the declaration, or all three conditions of the transfer, are noted.
+- **The weekly office e-mail** counts the same projects and names none ([ADR 0137](0137-office-registers.md)).
+- **Same rules, twice.** The page works out who owes it and by when in the browser; the reminder does so in the database (`energy-declarations-due.ts`). A test compares both over the possible answers.
+- **Without a day there is no reminder**: for a new building without a permit day, a first use or an end of the works, Flie knows no last day. A client's or new owner's declaration is not named either.
+- **Also after the project is archived**, because the year runs on after the works, and also when the company turned the energy card off later: the typed day still counts.
+
+No migration, no new data. Evidence: [EV-729bdacf-1f38-4a99-8c32-a43ec11dbc3d](../evidence/ev-729bdacf-1f38-4a99-8c32-a43ec11dbc3d.md).

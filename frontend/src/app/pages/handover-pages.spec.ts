@@ -356,14 +356,21 @@ describe('HandoverReminder', () => {
           visitMonths: 1,
         },
       ],
+      energyDeclarations: [
+        { projectId: 'p2', projectLabel: 'Homes (demo)', lastOn: shiftDays(TODAY, -1) },
+        { projectId: 'p3', projectLabel: 'Flats (demo)', lastOn: TODAY },
+      ],
     });
     await settle(fixture);
     const root = fixture.nativeElement as HTMLElement;
     const lines = [...root.querySelectorAll('li')].map((line) => line.textContent);
-    expect(lines).toHaveLength(5);
+    expect(lines).toHaveLength(7);
+    expect(lines[2]).toContain('Homes (demo): the energy declaration was due by');
+    expect(lines[3]).toContain('Flats (demo): file the energy declaration by');
+    expect(root.querySelector('a[href="/projects/p2/energy-declaration"]')).not.toBeNull();
     expect(lines.some((line) => line.includes('Visit to plan by'))).toBe(true);
     expect(lines[0]).toContain('1, of which late: 1');
-    expect(lines[2]).toContain('attention: 1');
+    expect(lines[4]).toContain('attention: 1');
 
     const empty = TestBed.createComponent(HandoverReminder);
     empty.detectChanges();

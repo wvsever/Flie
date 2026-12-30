@@ -2,6 +2,7 @@
  * The Flemish energy performance declaration of a project (BC101, ADR 0217), for administrators.
  * Nothing reads these days to refuse anything, and Flie files no declaration.
  */
+import type { LocalDate } from '../domain/dates';
 import { readEnergyDeclaration, type EnergyDeclarationFields } from '../domain/energy-declarations';
 import { holds, UUID } from '../domain/record-fields';
 import type { Actor } from './identity-ports';
@@ -21,11 +22,19 @@ export interface EnergyDeclarationFacts {
   readonly breyne: boolean;
 }
 
+export interface EnergyDeclarationDue {
+  readonly projectId: string;
+  readonly projectLabel: string;
+  readonly lastOn: LocalDate;
+}
+
 export interface EnergyDeclarationStore {
   facts(projectId: string): Promise<EnergyDeclarationFacts>;
   /** Writes version `value.version`; false when the stored one is not the version before it. */
   save(value: EnergyDeclaration, actorId: string, at: string): Promise<boolean>;
   remove(projectId: string, actorId: string, at: string): Promise<boolean>;
+  /** Declarations the company still has to file with a last day up to `until`, first day first. */
+  due(until: LocalDate): Promise<EnergyDeclarationDue[]>;
 }
 
 export interface EnergyDeclarationDeps extends SiteDeps {

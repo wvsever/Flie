@@ -11952,6 +11952,8 @@ export const pagesEn = {
   'handoverReminder.afterSalesLate': 'Open complaints and repairs: {count}, of which late: {late}',
   'handoverReminder.guarantee': '{project}: the contract’s guarantee ends on {date}',
   'handoverReminder.warranty': '{project}: warranty {name} ends on {date}',
+  'handoverReminder.energy': '{project}: file the energy declaration by {date}',
+  'handoverReminder.energyLate': '{project}: the energy declaration was due by {date}',
   'handoverReminder.held': 'Amounts held back that need attention: {count}',
   'choices.afterSales.title': 'Complaints and repairs after handover',
   'choices.afterSales.question': 'Does the company keep customers’ complaints and repairs in Flie?',

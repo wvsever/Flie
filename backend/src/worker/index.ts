@@ -3967,7 +3967,13 @@ const HANDED_OVER_HANDLERS = {
   'handoverReminders.get': siteRead(
     (c) =>
       handoverReminders(
-        { ...afterSalesDeps(c), ...acceptanceDeps(c), ...heldDeps(c), ...contractDeps(c) },
+        {
+          ...afterSalesDeps(c),
+          ...acceptanceDeps(c),
+          ...heldDeps(c),
+          ...contractDeps(c),
+          declarations: new D1EnergyDeclarationStore(c.env.DB),
+        },
         c.actor,
       ),
     (value) => value,

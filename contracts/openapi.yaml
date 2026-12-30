@@ -15265,7 +15265,8 @@ paths:
       summary: What the overview shows administrators about work that was handed over (BC64, BC65, BC68, BC76).
       description: >-
         Guarantees and warranties ending within 60 days, complaints not closed yet, amounts not wholly released and
-        contracts that renew or promise visits. A part whose company choice is off is empty.
+        contracts that renew or promise visits, and Flemish energy declarations the company itself has to file within 60
+        days or whose last day passed (BC101). A part whose company choice is off is empty.
       responses:
         '200':
           description: The records; the browser works out which day matters.
@@ -15273,7 +15274,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [today, ending, afterSales, held, contracts]
+                required: [today, ending, afterSales, held, contracts, energyDeclarations]
                 properties:
                   today: { type: string, format: date }
                   ending:
@@ -15304,6 +15305,15 @@ paths:
                   held: { type: array, items: { $ref: '#/components/schemas/HeldAmountView' } }
                   contracts:
                     { type: array, items: { $ref: '#/components/schemas/MaintenanceContractView' } }
+                  energyDeclarations:
+                    type: array
+                    items:
+                      type: object
+                      required: [projectId, projectLabel, lastOn]
+                      properties:
+                        projectId: { type: string, format: uuid }
+                        projectLabel: { type: string }
+                        lastOn: { type: string, format: date }
         '403': { $ref: '#/components/responses/Problem' }
   /maintained-appliances:
     get:
