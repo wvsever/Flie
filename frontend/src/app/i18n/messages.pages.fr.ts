@@ -14771,7 +14771,8 @@ export const pagesFr: PageMessages = {
   'street.hindrance': 'Ce que les voisins remarqueront',
   'street.hindranceHint':
     'Par exemple bruit, poussière ou pas de stationnement. Aucun nom de riverain.',
-  'street.fullClosure': 'La rue est-elle entièrement fermée ?',
+  'street.fullClosure':
+    'La chaussée est-elle entièrement fermée, sans passage pour la circulation ? Répondez oui si seuls les piétons passent encore.',
   'street.closure.no': 'Non',
   'street.closure.yes': 'Oui',
   'street.executionPermit': 'Les travaux exigent-ils une autorisation d’exécution ?',
@@ -14793,16 +14794,16 @@ export const pagesFr: PageMessages = {
   'street.rule.ghent-closure':
     'À distribuer au plus tard le {day} : les conditions de Gand demandent 10 jours avant une fermeture complète.',
   'street.rule.brussels':
-    'À distribuer au plus tard le {day} : Bruxelles demande trois jours ouvrables avant des travaux avec autorisation d’exécution.',
+    'À informer au plus tard le {day} : Bruxelles demande trois jours ouvrables avant des travaux avec autorisation d’exécution. Les panneaux d’information doivent alors être en place ; une lettre est requise si votre autorisation l’impose, dans la zone qu’elle indique. Pour les travaux soumis à programmation, c’est dix jours.',
   'street.rule.brussels-exempt':
-    'À distribuer au plus tard le {day} : Bruxelles demande la veille quand aucune autorisation d’exécution n’est requise.',
+    'À informer au plus tard le {day} : Bruxelles demande la veille quand aucune autorisation d’exécution n’est requise. De très petits travaux peuvent en être dispensés, et les travaux urgents ont un jour plus tardif.',
   'street.rule.brussels-ask':
     'Bruxelles : trois jours ouvrables avant avec une autorisation d’exécution, la veille sans. Indiquez le cas.',
   'street.rule.wallonia':
-    'Wallonie : avant le début, et toujours par affiche. La règle lue ne donne pas de nombre de jours ; l’obligation incombe au maître d’ouvrage.',
+    'Wallonie : avant le début, et toujours par une affiche qui reste pendant les travaux. La règle lue ne donne pas de nombre de jours ; l’obligation incombe au maître d’ouvrage, ou au coordinateur pour des travaux coordonnés.',
   'street.rule.none': 'Flie n’a lu aucune règle pour ce lieu : regardez votre autorisation.',
   'street.letterLaw':
-    'Lu par une IA, pas par un juriste : les conditions de Gand pour l’espace public (2.6), l’ordonnance bruxelloise du 3 mai 2018 (art. 57) et le décret wallon du 30 avril 2009 (art. 30). Votre autorisation peut demander plus. À Bruxelles, cette lettre ne remplace pas le panneau d’information.',
+    'Lu par une IA, pas par un juriste : les conditions de Gand pour l’espace public (2.6) et son règlement de 2021 sur les travaux d’infrastructure (art. 26), l’ordonnance bruxelloise du 3 mai 2018 (art. 57) et l’arrêté du 4 avril 2019 (art. 27 et 28), et le décret wallon du 30 avril 2009 (art. 30). Votre autorisation peut demander plus.',
   'street.showLetter': 'Lettre à imprimer',
   'street.language': 'Langue de la lettre',
   'street.language.nl': 'Néerlandais',
@@ -14845,21 +14846,21 @@ export const pagesFr: PageMessages = {
   'parking.upTime': 'À quelle heure',
   'parking.removedOn': 'Panneaux enlevés le',
   'parking.law':
-    'Lu par une IA, pas par un juriste : les conditions de Gand pour l’espace public (2.1) et la page de la ville du 16 décembre 2026. Une photo peut montrer des plaques : photographiez les panneaux, Flie ne tient aucune liste de plaques. Rien ici ne bloque le planning.',
+    'Lu par une IA, pas par un juriste : les conditions de Gand pour l’espace public (2.1 et 2.5), son règlement de 2021 sur les travaux d’infrastructure (art. 34) et la page de la ville du 16 décembre 2026. Une photo peut montrer des plaques : photographiez les panneaux, Flie ne tient aucune liste de plaques. Rien ici ne bloque le planning.',
   'power.title': 'Électricité du chantier',
   'power.hint':
     'Le raccordement électrique temporaire : quand il a été demandé, promis, placé, contrôlé et arrêté.',
   'power.customerSocket':
-    'Vous utilisez une prise du client ? Alors aucune fiche n’est nécessaire ici.',
+    'Seulement des outils sur la prise du client ? Alors aucune fiche n’est nécessaire ici. Un coffret de chantier, des câbles de chantier ou un groupe électrogène doivent être contrôlés avant l’usage, quel que soit le fournisseur du courant.',
   'power.none': 'Aucun raccordement noté.',
   'power.numbered': 'Raccordement {number}',
   'power.add': 'Ajouter un raccordement',
   'power.change': 'Modifier le raccordement',
   'power.kind': 'Type de raccordement',
-  'power.kind.temporary': 'Raccordement temporaire de chantier',
+  'power.kind.temporary': 'Raccordement temporaire de chantier, moins de 25 kVA',
   'power.kind.other': 'Autre raccordement simple, pas une habitation',
-  'power.kind.study': 'Raccordement avec étude détaillée',
-  'power.kind.dwelling': 'Raccordement simple d’une habitation',
+  'power.kind.study': 'Raccordement avec étude détaillée, habituel à partir de 25 kVA',
+  'power.kind.dwelling': 'Raccordement simple ou temporaire d’une habitation',
   'power.reference': 'Numéro de l’offre ou de la facture',
   'power.referenceHint': 'Une demande d’indemnité doit le mentionner.',
   'power.askedOn': 'Demandé le',
@@ -14877,7 +14878,7 @@ export const pagesFr: PageMessages = {
   'power.stillLate':
     '{days} jours après le jour convenu et pas encore raccordé. L’indemnité se demande dans les 30 jours après le raccordement.',
   'power.perDay':
-    'Le décret flamand prévoit {amount} € par jour de retard pour ce type. Rien n’est dû si le gestionnaire prouve qu’il ne pouvait pas éviter le retard.',
+    'Le montant de base du décret flamand est de {amount} € par jour de retard pour ce type. Il est indexé chaque année depuis 2015, le montant dû est donc plus élevé. Votre contrat peut en disposer autrement, et rien n’est dû si le gestionnaire prouve qu’il ne pouvait pas éviter le retard.',
   'power.kindMissing': 'Indiquez le type de raccordement pour voir le montant par jour.',
   'power.noCheck': 'Aucun contrôle de l’installation noté.',
   'power.checkNext': 'Contrôlée le {day}, prochain contrôle au plus tard le {next}',
@@ -14885,53 +14886,57 @@ export const pagesFr: PageMessages = {
     'Contrôlée le {day} ; le contrôle annuel devait avoir lieu au plus tard le {next}',
   'power.ended': 'Arrêté le {day}',
   'power.law':
-    'Lu par une IA, pas par un juriste : le décret flamand sur l’énergie (art. 4.1.11/3) et son arrêté (art. 3.1.43), et le RGIE, Livre 1 (6.4.7.2 et 6.5.2 : avant l’usage, et chaque année). Flie n’envoie aucune demande et n’arrête aucun travail.',
+    'Lu par une IA, pas par un juriste : le décret flamand sur l’énergie (art. 4.1.11/2 et 4.1.11/3) et son arrêté (art. 3.1.43), et le RGIE, Livre 1 (6.4.7.2, 6.4.7.3 et 6.5.2 : avant l’usage, de nouveau si l’installation est modifiée ou étendue, et chaque année). Flie n’envoie aucune demande et n’arrête aucun travail.',
   'power.otherRegion':
     'L’indemnité montrée par Flie est flamande. Les règles des autres régions n’ont pas été lues.',
   'power.regionUnknown':
     'Indiquez la région du chantier pour voir si l’indemnité flamande s’applique.',
   'tacho.title': 'Tachygraphes',
   'tacho.hint':
-    'Quand le tachygraphe d’un véhicule a été téléchargé et contrôlé, et quand il faut recommencer.',
+    'Quand le tachygraphe d’un véhicule a été téléchargé et inspecté, et quand il faut recommencer.',
   'tacho.vehicles': 'Véhicules',
   'tacho.none': 'Aucun véhicule avec tachygraphe.',
   'tacho.unanswered': 'Pas encore indiqué : faut-il un tachygraphe ?',
   'tacho.needed': 'Le tachygraphe doit-il être utilisé ?',
   'tacho.neededHint':
-    'Renseignez-vous en cas de doute. Les véhicules jusqu’à 7,5 tonnes transportant du matériel pour le travail du conducteur, dans un rayon de 100 km, peuvent être exemptés.',
+    'Nécessaire au-delà de 3,5 tonnes, remorque comprise, et depuis juillet 2026 au-delà de 2,5 tonnes pour le transport à l’étranger. Exemption possible : jusqu’à 7,5 tonnes avec remorque, dans un rayon de 100 km de l’entreprise, avec le matériel, l’équipement ou les machines dont le conducteur a besoin, si la conduite n’est pas son activité principale et sans transport pour autrui. À l’étranger jusqu’à 3,5 tonnes : transport propre, si la conduite n’est pas l’activité principale. Renseignez-vous en cas de doute.',
   'tacho.choose': 'Choisissez',
   'tacho.isNeeded': 'Oui, tachygraphe nécessaire',
   'tacho.notNeeded': 'Pas de tachygraphe nécessaire',
   'tacho.downloadedOn': 'Dernier téléchargement le',
-  'tacho.inspectedOn': 'Dernier contrôle le',
-  'tacho.inspectedHint': 'Aussi après une réparation.',
+  'tacho.inspectedOn': 'Dernière inspection du tachygraphe le',
+  'tacho.inspectedHint':
+    'Pas le contrôle technique annuel du véhicule. Aussi après une réparation, avec d’autres pneus, ou quand un ancien camion reprend la route.',
   'tacho.downloadedToday': 'Téléchargé aujourd’hui',
   'tacho.no-download': 'Aucun téléchargement noté.',
-  'tacho.no-inspection': 'Aucun contrôle noté.',
+  'tacho.no-inspection': 'Aucune inspection du tachygraphe notée.',
   'tacho.download-next': 'Téléchargé le {last}, à refaire au plus tard le {next}',
   'tacho.download-past': 'Téléchargé le {last} ; c’était à faire au plus tard le {next}',
-  'tacho.inspection-next': 'Contrôlé le {last}, à refaire au plus tard le {next}',
-  'tacho.inspection-past': 'Contrôlé le {last} ; c’était à faire au plus tard le {next}',
+  'tacho.inspection-next': 'Tachygraphe inspecté le {last}, à refaire au plus tard le {next}',
+  'tacho.inspection-past':
+    'Tachygraphe inspecté le {last} ; c’était à faire au plus tard le {next}',
   'tacho.archiveFirst':
     'Le tachygraphe de {vehicle} n’a pas été téléchargé aujourd’hui. Les règles le demandent quand un véhicule est mis hors service ou passe à une autre entreprise. Archiver quand même ?',
-  'tacho.open.vehicles': 'Tachygraphes à télécharger ou à contrôler : {vehicles} ({count}).',
+  'tacho.open.vehicles': 'Tachygraphes à télécharger ou à inspecter : {vehicles} ({count}).',
   'tacho.open.cards': 'Cartes de conducteur à télécharger, ou bientôt périmées : {count}.',
   'tacho.law':
-    'Lu par une IA, pas par un juriste : arrêté royal du 17 octobre 2016, art. 27 (contrôle tous les deux ans), art. 34 (véhicule tous les deux mois, carte tous les 21 jours) et art. 35 (garder les fichiers cinq ans). Flie ne garde aucune donnée de conduite et ne bloque aucun trajet.',
+    'Lu par une IA, pas par un juriste : arrêté royal du 17 octobre 2016, art. 27 (inspection tous les deux ans), art. 34 (véhicule tous les deux mois, carte tous les 21 jours), art. 35 (garder les fichiers cinq ans) et art. 40 (véhicules exemptés, comme certains pour l’entretien des routes), et règlement (CE) n° 561/2006, art. 2 et 3. Flie ne garde aucune donnée de conduite et ne bloque aucun trajet.',
   'driverCards.title': 'Cartes de conducteur',
   'driverCards.none': 'Aucune carte notée.',
   'driverCards.add': 'Ajouter une carte',
   'driverCards.change': 'Modifier la carte',
   'driverCards.endsOn': 'La carte expire le',
-  'driverCards.ends': 'La carte expire le {day}',
-  'driverCards.ended': 'La carte a expiré le {day}',
+  'driverCards.ends':
+    'La carte expire le {day}. Téléchargez-la avant de la renvoyer pour renouvellement.',
+  'driverCards.ended': 'La carte a expiré le {day}. Téléchargez-la avant de la renvoyer.',
   'leaving.driverCard':
     'La carte de conducteur n’a pas été téléchargée depuis le dernier jour. Téléchargez-la, puis supprimez la ligne.',
   'abroadTools.title': 'Outils propres dans un autre pays de l’UE',
   'abroadTools.hint':
-    'La liste numérotée pour la TVA de ce que vous emportez sur un chantier à l’étranger et ramenez.',
+    'Une liste numérotée pour votre comptable de ce que vous emportez sur un chantier à l’étranger et ramenez, pour la TVA. Aussi pour les outils envoyés là-bas en réparation.',
   'abroadTools.ask': 'Sur un chantier à l’étranger, encore sans ligne',
-  'abroadTools.customs': 'Hors de l’UE : c’est pour la douane, pas pour cette liste.',
+  'abroadTools.customs':
+    'Hors de l’UE : c’est pour la douane, pas pour cette liste. L’Irlande du Nord fait exception : ajoutez-y une ligne ci-dessous.',
   'abroadTools.start': 'Commencer une ligne',
   'abroadTools.add': 'Ajouter une ligne',
   'abroadTools.changing': 'Modifier la ligne',
@@ -14944,32 +14949,31 @@ export const pagesFr: PageMessages = {
   'abroadTools.quantity': 'Quantité',
   'abroadTools.value': 'Valeur',
   'abroadTools.valueHint':
-    'Ce que cela vaut au départ, en euros. Les chefs de chantier ne le voient pas.',
+    'Ce que coûterait l’achat des mêmes biens au départ, pour toutes les pièces ensemble, en euros. Demandez à votre comptable pour les machines d’occasion. Les chefs de chantier ne le voient pas.',
   'abroadTools.noValue': 'aucune valeur indiquée',
   'abroadTools.leftOn': 'Parti le',
   'abroadTools.left': 'parti le {day}',
   'abroadTools.country': 'Pays',
   'abroadTools.site': 'Chantier',
   'abroadTools.recipient': 'Nom et adresse de destination',
-  'abroadTools.vatNumber': 'Votre numéro de TVA là-bas',
-  'abroadTools.vatNumberHint': 'Seulement si vous en avez un dans ce pays.',
+  'abroadTools.vatNumber': 'Numéro de TVA là-bas du destinataire',
+  'abroadTools.vatNumberHint': 'En général le vôtre, si vous en avez un dans ce pays.',
   'abroadTools.document': 'Document de transport',
   'abroadTools.returnedOn': 'Revenu le',
   'abroadTools.returnedQuantity': 'Combien sont revenus',
-  'abroadTools.notReturned': 'Pourquoi tout n’est pas revenu',
+  'abroadTools.notReturned': 'Pourquoi le reste ne revient pas',
   'abroadTools.notReturnedHint':
-    'Par exemple vendu, perdu ou volé. Dites-le à votre comptable : cela peut coûter de la TVA.',
-  'abroadTools.sayWhy': 'Indiquez pourquoi tout n’est pas revenu.',
+    'Seulement si cela ne revient pas : ceci clôt la ligne. Par exemple vendu, perdu ou volé. Dites-le à votre comptable : cela peut coûter de la TVA.',
   'abroadTools.back': 'C’est revenu',
   'abroadTools.stillThere': 'Encore là-bas',
   'abroadTools.stays': 'Ne revient pas',
   'abroadTools.cameBack': '{count} revenus le {day}',
-  'abroadTools.moved': 'Placé ailleurs depuis le {day} : est-il revenu ?',
+  'abroadTools.moved': 'Placé ailleurs depuis le {day} : est-il revenu ? Sinon, dites pourquoi.',
   'abroadTools.limit':
     'Presque 24 mois à l’étranger : demandez à votre comptable, certains usages ne comptent alors plus comme temporaires.',
   'abroadTools.download': 'Télécharger la liste',
   'abroadTools.law':
-    'Lu par une IA, pas par un juriste : arrêté royal n° 1 sur la TVA, art. 23 et 24. Flie ne déclare rien et ne calcule aucune TVA. Les lignes clôturées restent au moins dix ans. Demandez à votre comptable quels biens vont sur la liste.',
+    'Lu par une IA, pas par un juriste : arrêté royal n° 1 sur la TVA, art. 23 à 29. Depuis le 10 janvier 2026, ces données figurent dans la comptabilité (art. 27) : cette liste aide votre comptable et n’est pas le registre lui-même, car une ligne modifiée ou supprimée n’y laisse pas de trace. Flie ne déclare rien et ne calcule aucune TVA. Les lignes clôturées restent au moins dix ans. Pas pour les biens loués : leur propriétaire les inscrit. Demandez à votre comptable pour les matériaux incorporés sur place, vos propres véhicules et les zones à règles propres, comme les îles Canaries.',
   'siteTools.abroad': 'Sur la liste pour la TVA',
   'siteTools.abroadHint':
     'Matériel propre de l’entreprise parti vers ce chantier. Tout doit revenir ou être expliqué : prévenez le bureau s’il manque quelque chose.',
@@ -14985,7 +14989,7 @@ export const pagesFr: PageMessages = {
   'choices.neighbourLetters.what':
     'Les travaux, le début, le nom et le numéro à appeler, et le jour de distribution. Conservés chiffrés, pour les administrateurs seulement. Aucun nom de voisin.',
   'choices.neighbourLetters.law':
-    'Des règles ont été lues pour Gand, Bruxelles et la Wallonie. Ailleurs, votre autorisation décide.',
+    'Des règles ont été lues pour Gand, Bruxelles et la Wallonie. Ailleurs, votre autorisation décide. À Bruxelles, une lettre n’est requise que si l’autorisation la demande.',
   'choices.parkingSigns.title': 'Panneaux qui libèrent des places de stationnement',
   'choices.parkingSigns.question': 'Notez-vous dans Flie quand ces panneaux ont été placés ?',
   'choices.parkingSigns.on': 'Oui, sur les chantiers avec une autorisation sur la voie publique.',
@@ -15003,7 +15007,7 @@ export const pagesFr: PageMessages = {
   'choices.sitePower.what':
     'Les jours de demande, de promesse, de raccordement, de contrôle et d’arrêt, et le numéro de l’offre. Aucune donnée sur des personnes.',
   'choices.sitePower.law':
-    'En Flandre, vous pouvez demander une indemnité dans les 30 jours si le gestionnaire est en retard. L’installation est contrôlée avant l’usage et chaque année. Aucune règle trouvée n’exige un registre.',
+    'En Flandre, vous pouvez demander une indemnité dans les 30 jours si le gestionnaire est en retard. L’installation est contrôlée avant l’usage, après une modification et chaque année. Aucune règle trouvée n’exige un registre.',
   'choices.driverCards.title': 'Cartes de conducteur du tachygraphe',
   'choices.driverCards.question':
     'Voulez-vous que Flie rappelle quand télécharger une carte de conducteur ?',
@@ -15011,6 +15015,29 @@ export const pagesFr: PageMessages = {
   'choices.driverCards.what':
     'Quel ouvrier a une carte, le jour où elle expire et le jour du dernier téléchargement. Ni numéro de carte ni temps de conduite. Seuls les administrateurs le voient et peuvent toujours le supprimer. Désactiver cache les lignes et n’efface rien.',
   'choices.driverCards.law':
-    'L’arrêté royal du 17 octobre 2016 demande de télécharger une carte tous les 21 jours, et au départ du conducteur. Il n’exige pas de liste de ces jours.',
+    'L’arrêté royal du 17 octobre 2016 demande de télécharger une carte tous les 21 jours, au départ du conducteur, et avant de la renvoyer pour renouvellement ou remplacement. Il n’exige pas de liste de ces jours.',
   'choices.driverCards.link': 'Ouvrir les tachygraphes',
+  'street.streetWorks':
+    'S’agit-il de travaux d’utilité publique ou d’infrastructure dans la rue même ?',
+  'street.rule.ghent-works':
+    'À distribuer au plus tard le {day} : pour les travaux d’utilité publique et d’infrastructure qui touchent la circulation ou l’accès, Gand demande 7 jours calendrier avant le début.',
+  'street.missing.ghent':
+    'Gand demande que la lettre indique la durée : remplissez la fin prévue. Les commerçants doivent aussi la recevoir.',
+  'street.missing.brussels':
+    'Bruxelles demande plus que cette lettre : un calendrier provisoire, les mesures prises, les coordonnées du demandeur et de l’entrepreneur, et la façon d’envoyer plaintes et remarques.',
+  'parking.platesWhen':
+    'Faites-le quand vous placez les panneaux. Pour les travaux d’utilité publique et d’infrastructure, le dernier moment est 48 heures avant le début.',
+  'parking.placeBy':
+    'À Gand, les panneaux se placent uniquement entre 9 h et 16 h, sauf si votre autorisation dit autre chose. Placez-les au plus tard le {moment}, avec le panonceau qui indique le jour et l’heure.',
+  'power.noAgreedDay':
+    'Indiquez le jour convenu pour voir si le raccordement est en retard. Une demande est possible jusqu’au {day}.',
+  'tacho.also':
+    'Téléchargez aussi le véhicule avant de le prêter, de le louer ou de le vendre à une autre entreprise, et à la demande d’un contrôleur. Un ancien tachygraphe à disques papier n’a rien à télécharger. Pour un intérimaire, convenez avec l’agence qui télécharge la carte.',
+  'abroadTools.northernIreland': 'Irlande du Nord',
+  'abroadTools.returnedQuantityHint':
+    'Moins qu’au départ ? La ligne reste ouverte. Si le reste revient un autre jour, faites-en une ligne à part.',
+  'abroadTools.rest': 'Encore {count} là-bas. Si cela ne revient pas, dites pourquoi.',
+  'abroadTools.invoices': 'Factures à ce sujet',
+  'abroadTools.invoicesHint':
+    'Jour et numéro dans votre facturier. Si d’autres biens sont revenus que ceux partis, décrivez-les aussi ici.',
 };

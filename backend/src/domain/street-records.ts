@@ -37,6 +37,8 @@ export interface NeighbourLetter {
   readonly work: string;
   readonly hindrance: string | null;
   readonly fullClosure: boolean;
+  /** Utility or infrastructure works in the street: Ghent then asks seven days (regulation 2021, art. 26). */
+  readonly streetWorks: boolean;
   readonly executionPermit: (typeof EXECUTION_PERMITS)[number] | null;
   readonly contactName: string;
   readonly contactPhone: string;
@@ -58,6 +60,7 @@ export const readNeighbourLetter = (body: Body, today: LocalDate): Read<Neighbou
       work: required('work', longText(body, 'work', 500)),
       hindrance: longText(body, 'hindrance', 500),
       fullClosure: required('fullClosure', answer(body, 'fullClosure')),
+      streetWorks: answer(body, 'streetWorks') ?? false,
       executionPermit: oneOf(body, 'executionPermit', EXECUTION_PERMITS),
       contactName: required('contactName', text(body, 'contactName', 120)),
       contactPhone: required('contactPhone', text(body, 'contactPhone', 40)),

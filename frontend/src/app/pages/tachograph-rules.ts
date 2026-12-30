@@ -49,8 +49,8 @@ export const vehiclesDue = ({ today, vehicles }: TachographList): TachographLine
     return (
       downloadedOn === null ||
       dueState(nextDownload(downloadedOn), 'download', today) !== 'later' ||
-      (inspectedOn !== null &&
-        dueState(nextInspection(inspectedOn), 'inspection', today) !== 'later')
+      inspectedOn === null ||
+      dueState(nextInspection(inspectedOn), 'inspection', today) !== 'later'
     );
   });
 

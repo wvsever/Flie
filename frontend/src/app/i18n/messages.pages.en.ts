@@ -14356,7 +14356,8 @@ export const pagesEn = {
   'street.work': 'What is done',
   'street.hindrance': 'What the neighbours notice',
   'street.hindranceHint': 'For example noise, dust or no parking. No names of residents.',
-  'street.fullClosure': 'Is the street closed completely?',
+  'street.fullClosure':
+    'Is the roadway closed completely, so that traffic cannot pass? Answer yes when only pedestrians still can.',
   'street.closure.no': 'No',
   'street.closure.yes': 'Yes',
   'street.executionPermit': 'Do the works need an execution permit?',
@@ -14378,16 +14379,16 @@ export const pagesEn = {
   'street.rule.ghent-closure':
     'Deliver by {day}: Ghent’s permit conditions ask 10 days before a street is closed completely.',
   'street.rule.brussels':
-    'Deliver by {day}: Brussels asks three working days before works that need an execution permit.',
+    'Inform by {day}: Brussels asks three working days before works that need an execution permit. The information panels must stand by then; a letter is needed when your permit asks for one, in the area it names. Works that need programming have ten days.',
   'street.rule.brussels-exempt':
-    'Deliver by {day}: Brussels asks the day before when no execution permit is needed.',
+    'Inform by {day}: Brussels asks the day before when no execution permit is needed. Very small works can be free of this, and urgent works have a later day.',
   'street.rule.brussels-ask':
     'Brussels: three working days before with an execution permit, the day before without one. Fill in which it is.',
   'street.rule.wallonia':
-    'Wallonia: before the start, and always with a poster. The rule read gives no number of days; the duty is the client’s.',
+    'Wallonia: before the start, and always with a poster that stays during the works. The rule read gives no number of days; the duty is the client’s, or the coordinator’s for coordinated works.',
   'street.rule.none': 'Flie read no rule for this place: look in your permit.',
   'street.letterLaw':
-    'Read by an AI review, not by a lawyer: Ghent’s conditions for public space (2.6), the Brussels ordinance of 3 May 2018 (art. 57) and the Walloon decree of 30 April 2009 (art. 30). Your permit can ask more. In Brussels this letter does not replace the information panel.',
+    'Read by an AI review, not by a lawyer: Ghent’s conditions for public space (2.6) and its regulation of 2021 on infrastructure works (art. 26), the Brussels ordinance of 3 May 2018 (art. 57) and decree of 4 April 2019 (arts. 27 and 28), and the Walloon decree of 30 April 2009 (art. 30). Your permit can ask more.',
   'street.showLetter': 'Letter to print',
   'street.language': 'Language of the letter',
   'street.language.nl': 'Dutch',
@@ -14429,20 +14430,21 @@ export const pagesEn = {
   'parking.upTime': 'At what hour',
   'parking.removedOn': 'Signs taken away on',
   'parking.law':
-    'Read by an AI review, not by a lawyer: Ghent’s conditions for public space (2.1) and its page of 16 December 2026. A photo can show number plates: take one of the signs, and Flie keeps no list of plates. Nothing here blocks the plan.',
+    'Read by an AI review, not by a lawyer: Ghent’s conditions for public space (2.1 and 2.5), its regulation of 2021 on infrastructure works (art. 34) and its page of 16 December 2026. A photo can show number plates: take one of the signs, and Flie keeps no list of plates. Nothing here blocks the plan.',
   'power.title': 'Site power',
   'power.hint':
     'The temporary electricity connection: when it was asked, promised, connected, checked and ended.',
-  'power.customerSocket': 'Do you use the customer’s own socket? Then you need no card here.',
+  'power.customerSocket':
+    'Only tools plugged into the customer’s socket? Then you need no card here. A site board, site cables or a generator must be checked before use, whoever supplies the power.',
   'power.none': 'No connection recorded.',
   'power.numbered': 'Connection {number}',
   'power.add': 'Add a connection',
   'power.change': 'Change the connection',
   'power.kind': 'Kind of connection',
-  'power.kind.temporary': 'Temporary connection for a site',
+  'power.kind.temporary': 'Temporary connection for a site, below 25 kVA',
   'power.kind.other': 'Other simple connection, not of a dwelling',
-  'power.kind.study': 'Connection with a detailed study',
-  'power.kind.dwelling': 'Simple connection of a dwelling',
+  'power.kind.study': 'Connection with a detailed study, usual from 25 kVA',
+  'power.kind.dwelling': 'Simple or temporary connection of a dwelling',
   'power.reference': 'Number of the quote or invoice',
   'power.referenceHint': 'A claim must name it.',
   'power.askedOn': 'Asked on',
@@ -14459,14 +14461,14 @@ export const pagesEn = {
   'power.stillLate':
     '{days} days after the agreed day and not connected yet. You can claim within 30 days after the connection.',
   'power.perDay':
-    'The Flemish decree gives €{amount} per day late for this kind. Nothing is due when the operator shows it could not prevent the delay.',
+    'The Flemish decree’s base amount for this kind is €{amount} per day late. It is indexed every year since 2015, so the amount due is higher. Your contract can say otherwise, and nothing is due when the operator shows it could not prevent the delay.',
   'power.kindMissing': 'Fill in the kind of connection to see the amount per day.',
   'power.noCheck': 'No check of the installation recorded.',
   'power.checkNext': 'Checked on {day}, next check by {next}',
   'power.checkPast': 'Checked on {day}; the yearly check was due by {next}',
   'power.ended': 'Ended on {day}',
   'power.law':
-    'Read by an AI review, not by a lawyer: the Flemish Energy Decree (art. 4.1.11/3) and Energy Decision (art. 3.1.43), and the federal rules on electrical installations, Book 1 (6.4.7.2 and 6.5.2: before use, and every year). Flie sends no claim and holds no work.',
+    'Read by an AI review, not by a lawyer: the Flemish Energy Decree (arts. 4.1.11/2 and 4.1.11/3) and Energy Decision (art. 3.1.43), and the federal rules on electrical installations, Book 1 (6.4.7.2, 6.4.7.3 and 6.5.2: before use, again when the installation is rebuilt or extended, and every year). Flie sends no claim and holds no work.',
   'power.otherRegion':
     'The compensation shown by Flie is Flemish. Rules of other regions were not read.',
   'power.regionUnknown':
@@ -14479,39 +14481,42 @@ export const pagesEn = {
   'tacho.unanswered': 'Not answered yet: does it need a tachograph?',
   'tacho.needed': 'Must its tachograph be used?',
   'tacho.neededHint':
-    'Ask your transport office when you are not sure. Lorries up to 7.5 tonnes that carry material for the driver’s own work within 100 km can be exempt.',
+    'Needed above 3.5 tonnes, trailer included, and since July 2026 above 2.5 tonnes for transport abroad. Can be exempt: up to 7.5 tonnes with trailer, within 100 km of your company, with material, equipment or machines the driver needs for the job, when driving is not their main work and you do not carry for others. Abroad up to 3.5 tonnes: your own transport, when driving is not the main work. Ask when you are not sure.',
   'tacho.choose': 'Choose',
   'tacho.isNeeded': 'Yes, a tachograph is needed',
   'tacho.notNeeded': 'No tachograph needed',
   'tacho.downloadedOn': 'Last downloaded on',
-  'tacho.inspectedOn': 'Last inspected on',
-  'tacho.inspectedHint': 'Also after a repair.',
+  'tacho.inspectedOn': 'Tachograph last inspected on',
+  'tacho.inspectedHint':
+    'Not the yearly test of the vehicle. Also after a repair, with other tyre sizes, or when an old lorry goes back on the road.',
   'tacho.downloadedToday': 'Downloaded today',
   'tacho.no-download': 'No download recorded yet.',
-  'tacho.no-inspection': 'No inspection recorded yet.',
+  'tacho.no-inspection': 'No inspection of the tachograph recorded yet.',
   'tacho.download-next': 'Downloaded on {last}, again by {next}',
   'tacho.download-past': 'Downloaded on {last}; it was due by {next}',
-  'tacho.inspection-next': 'Inspected on {last}, again by {next}',
-  'tacho.inspection-past': 'Inspected on {last}; it was due by {next}',
+  'tacho.inspection-next': 'Tachograph inspected on {last}, again by {next}',
+  'tacho.inspection-past': 'Tachograph inspected on {last}; it was due by {next}',
   'tacho.archiveFirst':
     '{vehicle} has a tachograph that was not downloaded today. The rules ask to download it when a vehicle goes out of service or to another company. Archive it anyway?',
   'tacho.open.vehicles': 'Tachographs to download or inspect: {vehicles} ({count}).',
   'tacho.open.cards': 'Drivers’ cards to download, or that end soon: {count}.',
   'tacho.law':
-    'Read by an AI review, not by a lawyer: royal decree of 17 October 2016, art. 27 (inspection every two years), art. 34 (vehicle every two months, card every 21 days) and art. 35 (keep the files five years). Flie keeps no driving data and blocks no trip.',
+    'Read by an AI review, not by a lawyer: royal decree of 17 October 2016, art. 27 (inspection every two years), art. 34 (vehicle every two months, card every 21 days), art. 35 (keep the files five years) and art. 40 (vehicles that are free, such as some for road maintenance), and Regulation (EC) No 561/2006, arts. 2 and 3. Flie keeps no driving data and blocks no trip.',
   'driverCards.title': 'Drivers’ cards',
   'driverCards.none': 'No card recorded.',
   'driverCards.add': 'Add a card',
   'driverCards.change': 'Change the card',
   'driverCards.endsOn': 'Card ends on',
-  'driverCards.ends': 'Card ends on {day}',
-  'driverCards.ended': 'Card ended on {day}',
+  'driverCards.ends': 'Card ends on {day}. Download it before it goes back for renewal.',
+  'driverCards.ended': 'Card ended on {day}. Download it before it goes back.',
   'leaving.driverCard':
     'The driver’s tachograph card was not downloaded since the last day. Download it, then remove its line.',
   'abroadTools.title': 'Own tools in another EU country',
-  'abroadTools.hint': 'The numbered list for VAT of what you take to a site abroad and bring back.',
+  'abroadTools.hint':
+    'A numbered list for your accountant of what you take to a site abroad and bring back, for VAT. Also for tools you send there for repair.',
   'abroadTools.ask': 'At a site abroad, without a line yet',
-  'abroadTools.customs': 'Outside the EU: this is for customs, not this list.',
+  'abroadTools.customs':
+    'Outside the EU: this is for customs, not this list. Northern Ireland is the exception: add its line below.',
   'abroadTools.start': 'Start a line',
   'abroadTools.add': 'Add a line',
   'abroadTools.changing': 'Change the line',
@@ -14523,32 +14528,32 @@ export const pagesEn = {
   'abroadTools.identifier': 'Serial or own number',
   'abroadTools.quantity': 'Quantity',
   'abroadTools.value': 'Value',
-  'abroadTools.valueHint': 'What it is worth when it leaves, in euro. Supervisors do not see it.',
+  'abroadTools.valueHint':
+    'What buying the same goods would cost when they leave, for all pieces together, in euro. Ask your accountant about used machines. Supervisors do not see it.',
   'abroadTools.noValue': 'no value filled in',
   'abroadTools.leftOn': 'Left on',
   'abroadTools.left': 'left on {day}',
   'abroadTools.country': 'Country',
   'abroadTools.site': 'Site',
   'abroadTools.recipient': 'Name and address where it goes',
-  'abroadTools.vatNumber': 'Your VAT number there',
-  'abroadTools.vatNumberHint': 'Only if you have one in that country.',
+  'abroadTools.vatNumber': 'VAT number there of who receives it',
+  'abroadTools.vatNumberHint': 'Usually your own, if you have one in that country.',
   'abroadTools.document': 'Transport document',
   'abroadTools.returnedOn': 'Came back on',
   'abroadTools.returnedQuantity': 'How many came back',
-  'abroadTools.notReturned': 'Why not everything came back',
+  'abroadTools.notReturned': 'Why the rest does not come back',
   'abroadTools.notReturnedHint':
-    'For example sold, lost or stolen. Tell your accountant: this can cost VAT.',
-  'abroadTools.sayWhy': 'Fill in why not everything came back.',
+    'Only when it stays away: this closes the line. For example sold, lost or stolen. Tell your accountant: this can cost VAT.',
   'abroadTools.back': 'It came back',
   'abroadTools.stillThere': 'Still there',
   'abroadTools.stays': 'Does not come back',
   'abroadTools.cameBack': '{count} came back on {day}',
-  'abroadTools.moved': 'Placed somewhere else since {day}: did it come back?',
+  'abroadTools.moved': 'Placed somewhere else since {day}: did it come back? If not, say why.',
   'abroadTools.limit':
     'Almost 24 months abroad: ask your accountant, some uses stop counting as temporary then.',
   'abroadTools.download': 'Download the list',
   'abroadTools.law':
-    'Read by an AI review, not by a lawyer: royal decree no. 1 on VAT, arts. 23 and 24. Flie declares nothing and works out no VAT. Closed lines stay at least ten years. Ask your accountant which goods belong on the list.',
+    'Read by an AI review, not by a lawyer: royal decree no. 1 on VAT, arts. 23 to 29. Since 10 January 2026 these facts belong in the accounts (art. 27): this list helps your accountant and is not the register itself, because a changed or removed line leaves no trace on it. Flie declares nothing and works out no VAT. Closed lines stay at least ten years. Not for hired goods: their owner lists them. Ask your accountant about materials you build in there, your own vehicles, and areas with rules of their own, such as the Canary Islands.',
   'siteTools.abroad': 'On the list for VAT',
   'siteTools.abroadHint':
     'Your company’s own equipment that left for this site. Everything on it must come back or be explained: tell the office when something goes missing.',
@@ -14563,7 +14568,7 @@ export const pagesEn = {
   'choices.neighbourLetters.what':
     'What is done, the start, the name and number to call, and the day it was delivered. Stored encrypted, for administrators only. No names of neighbours.',
   'choices.neighbourLetters.law':
-    'Rules were read for Ghent, Brussels and Wallonia. Elsewhere your permit decides.',
+    'Rules were read for Ghent, Brussels and Wallonia. Elsewhere your permit decides. In Brussels a letter is needed only when the permit asks for one.',
   'choices.parkingSigns.title': 'Signs that keep parking places free',
   'choices.parkingSigns.question': 'Do you record in Flie when these signs went up?',
   'choices.parkingSigns.on': 'Yes, on sites with a street permit.',
@@ -14581,7 +14586,7 @@ export const pagesEn = {
   'choices.sitePower.what':
     'The days it was asked, promised, connected, checked and ended, and the number of the quote. No data about people.',
   'choices.sitePower.law':
-    'In Flanders you can claim compensation within 30 days when the operator is late. The installation is checked before use and every year. No rule was found that asks you to keep this in a register.',
+    'In Flanders you can claim compensation within 30 days when the operator is late. The installation is checked before use, after a rebuild and every year. No rule was found that asks you to keep this in a register.',
   'choices.driverCards.title': 'Drivers’ tachograph cards',
   'choices.driverCards.question':
     'Do you want Flie to remind you when a driver’s card is downloaded?',
@@ -14589,6 +14594,28 @@ export const pagesEn = {
   'choices.driverCards.what':
     'Which worker has a card, the day it ends and the day it was last downloaded. No card number and no driving time. Only administrators see it, and they can always remove it. Switching off hides the lines and deletes nothing.',
   'choices.driverCards.law':
-    'The royal decree of 17 October 2016 asks to download a card every 21 days, and when the driver leaves. It asks no list of these days.',
+    'The royal decree of 17 October 2016 asks to download a card every 21 days, when the driver leaves, and before the card goes back for renewal or replacement. It asks no list of these days.',
   'choices.driverCards.link': 'Open tachographs',
+  'street.streetWorks': 'Is it utility or infrastructure work in the street itself?',
+  'street.rule.ghent-works':
+    'Deliver by {day}: for utility and infrastructure works that affect traffic or access, Ghent asks 7 calendar days before the start.',
+  'street.missing.ghent':
+    'Ghent asks that the letter gives the duration: fill in the expected end. Shops must get it too.',
+  'street.missing.brussels':
+    'Brussels asks more than this letter says: a provisional timetable, the measures you take, the contact details of the applicant and of the contractor, and how to send complaints and remarks.',
+  'parking.platesWhen':
+    'Do it when you place the signs. For utility and infrastructure works the last moment is 48 hours before the start.',
+  'parking.placeBy':
+    'Ghent lets you place signs between 9:00 and 16:00 only, unless your permit says otherwise. Place them by {moment}, with the board that says from which day and hour.',
+  'power.noAgreedDay':
+    'Fill in the agreed day to see whether the connection was late. A claim is possible until {day}.',
+  'tacho.also':
+    'Also download the vehicle before you lend, let or sell it to another company, and when an inspector asks. An old tachograph with paper discs has nothing to download. For an agency driver, agree with the agency who downloads the card.',
+  'abroadTools.northernIreland': 'Northern Ireland',
+  'abroadTools.returnedQuantityHint':
+    'Fewer than left? The line stays open. When the rest follows on another day, give it a line of its own.',
+  'abroadTools.rest': '{count} still there. If it does not come back, say why.',
+  'abroadTools.invoices': 'Invoices about it',
+  'abroadTools.invoicesHint':
+    'Day and number in your invoice book. If other goods came back than left, describe them here too.',
 } as const;

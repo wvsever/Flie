@@ -28,6 +28,8 @@ export interface NeighbourLetter extends LogRecord {
   readonly work: string;
   readonly hindrance: string | null;
   readonly fullClosure: boolean;
+  /** Utility or infrastructure works in the street. */
+  readonly streetWorks: boolean;
   readonly executionPermit: ExecutionPermit | null;
   readonly contactName: string;
   readonly contactPhone: string;
@@ -58,11 +60,14 @@ export interface Place {
 }
 
 const GHENT_CODES = /\b(?:9000|903[012]|904[012]|905[012])\b/;
+/** A Belgian postcode before the name of the town. */
+const POSTCODE = /\b[1-9]\d{3}\s+\p{Lu}/u;
 const GHENT_NAMES = /\b(?:gent|gand|ghent)\b/i;
 /** Whether the typed address reads as the city of Ghent; the page says that it was read there. */
 export const inGhent = ({ address, region }: Place): boolean =>
   (region === null || region === 'flanders') &&
-  (GHENT_CODES.test(address) || GHENT_NAMES.test(address));
+  // A street can be named after the city, so a postcode decides where there is one.
+  (POSTCODE.test(address) ? GHENT_CODES : GHENT_NAMES).test(address);
 
 /** The start for which Ghent puts up new no-parking signs itself (city's page of 16 December 2026). */
 export const GHENT_PLACES_SIGNS = '2027-01-01';
@@ -73,7 +78,14 @@ export const GHENT_PLATES_FORM =
   'https://formulieren.stad.gent/productie4.2/formulier/nl-NL/DefaultEnvironment/sc_kennisgevingnummerplaten.aspx';
 
 export type LetterRule =
-  'ghent' | 'ghent-closure' | 'brussels' | 'brussels-exempt' | 'brussels-ask' | 'wallonia' | 'none';
+  | 'ghent'
+  | 'ghent-works'
+  | 'ghent-closure'
+  | 'brussels'
+  | 'brussels-exempt'
+  | 'brussels-ask'
+  | 'wallonia'
+  | 'none';
 
 const workingDaysBefore = (date: string, count: number): string => {
   let day = date;
@@ -84,13 +96,15 @@ const workingDaysBefore = (date: string, count: number): string => {
 /** The rule that was read for the place, and the last day to deliver where it gives one. */
 export function letterRule(
   place: Place,
-  letter: Pick<NeighbourLetter, 'startsOn' | 'fullClosure' | 'executionPermit'>,
+  letter: Pick<NeighbourLetter, 'startsOn' | 'fullClosure' | 'streetWorks' | 'executionPermit'>,
 ): { readonly rule: LetterRule; readonly lastOn: string | null } {
-  const { startsOn, fullClosure, executionPermit } = letter;
-  if (inGhent(place))
-    return fullClosure
-      ? { rule: 'ghent-closure', lastOn: shiftDays(startsOn, -10) }
+  const { startsOn, fullClosure, streetWorks, executionPermit } = letter;
+  if (inGhent(place)) {
+    if (fullClosure) return { rule: 'ghent-closure', lastOn: shiftDays(startsOn, -10) };
+    return streetWorks
+      ? { rule: 'ghent-works', lastOn: shiftDays(startsOn, -7) }
       : { rule: 'ghent', lastOn: shiftDays(startsOn, -5) };
+  }
   if (place.region === 'brussels') {
     if (executionPermit === 'needed')
       return { rule: 'brussels', lastOn: workingDaysBefore(startsOn, 3) };
@@ -103,7 +117,7 @@ export function letterRule(
 
 type AskedLetter = Pick<
   NeighbourLetter,
-  'startsOn' | 'fullClosure' | 'executionPermit' | 'deliveredOn'
+  'startsOn' | 'fullClosure' | 'streetWorks' | 'executionPermit' | 'deliveredOn'
 >;
 /** Days before the last day, or before the start without one, on which the Overview asks. */
 const ASK_AHEAD = 3;
@@ -154,6 +168,15 @@ export function signsUpBy(
   const at = new Date(Date.parse(`${signs.startsOn}T${signs.startsTime}:00Z`) - hours * 3_600_000);
   const iso = at.toISOString();
   return { day: iso.slice(0, 10), time: iso.slice(11, 16) };
+}
+
+/**
+ * Ghent lets signs be placed between 9:00 and 16:00 only, unless the permit says otherwise
+ * (conditions, 2.5): the last such moment before the hour. Elsewhere the hour itself.
+ */
+export function signsPlaceBy(place: Place, by: Moment): Moment {
+  if (!inGhent(place) || (by.time >= '09:00' && by.time <= '16:00')) return by;
+  return { day: by.time < '09:00' ? shiftDays(by.day, -1) : by.day, time: '16:00' };
 }
 
 /** Whether they went up after that hour, or the hour is a day that is over and they are not up. */

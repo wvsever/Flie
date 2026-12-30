@@ -8,10 +8,10 @@ A lorry's tachograph is downloaded every two months, a driver's card every 21 da
 
 ## Decision
 
-- **Per vehicle one question**: must its tachograph be used? The page names the exception for lorries up to 7.5 tonnes within 100 km (Regulation (EC) No 561/2006, art. 3), but the answer is the company's own. With yes, the days last downloaded and inspected (table `vehicle_tachographs`, migration 0351) give the next ones. With no, no day is shown or stored. No company choice: it is company data, and nothing shows until somebody answers.
+- **Per vehicle one question**: must its tachograph be used? The page names the limits (3.5 tonnes with trailer; since July 2026 2.5 tonnes for transport abroad) and the conditions of the two exceptions a contractor meets (Regulation (EC) No 561/2006, arts. 2 and 3), but the answer is the company's own. With yes, the days last downloaded and inspected (table `vehicle_tachographs`, migration 0351) give the next ones. With no, no day is shown or stored. No company choice: it is company data, and nothing shows until somebody answers.
 - **Drivers' cards are a company choice, `driverCards`, off by default.** Per engagement of the company's own crew: the day the card ends and the day it was last downloaded, encrypted in `sealed_worker_records` (register `driver-card`, room made by migration 0320). No card number, driving time or place. Administrators only. A record goes with its engagement, when the worker is erased, or when an administrator removes it.
-- **Reminders** on the Overview: vehicles with a download due within 7 days or an inspection within 30, and for administrators the number of cards with a download due within 7 days or an end within 60. Supervisors see the vehicles, never the cards.
-- **Archiving a vehicle** whose tachograph was not downloaded that day asks for it first (art. 34); the office can go on. **A worker who leaves** ([BC53](../belgian-construction/bc53.md)) shows "download the card" when it was not downloaded since the last day.
+- **Reminders** on the Overview: vehicles with a download due within 7 days or an inspection within 30, or without a recorded inspection, and for administrators the number of cards with a download due within 7 days or an end within 60. Supervisors see the vehicles, never the cards.
+- **Archiving a vehicle** whose tachograph was not downloaded that day asks for it first (art. 34); the office can go on. The page says that lending, letting and an inspector's request ask it too, and that a card is downloaded before it goes back for renewal or replacement. **A worker who leaves** ([BC53](../belgian-construction/bc53.md)) shows "download the card" when it was not downloaded since the last day.
 - **Nothing blocks a trip**, and Flie never holds the driving data. The page reminds that the company keeps the files for five years (art. 35).
 
 ## Consequences
@@ -19,6 +19,8 @@ A lorry's tachograph is downloaded every two months, a driver's card every 21 da
 - An inspection after a repair is recorded by the office; Flie does not know of repairs.
 - The number of days ahead is Flie's own choice, not a rule.
 
-Not built: whether a van above 2.5 tonnes that goes abroad needs a tachograph.
+Not built: a decision by Flie whether a vehicle needs a tachograph, and agency workers' cards; the page says to agree with the agency.
+
+A second AI review of 30 December 2026 compared the rules with the official texts; what it found is corrected here. It was no lawyer's review.
 
 Evidence: [EV-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba](../evidence/ev-abab8c8f-5fde-43af-b0d3-a7c6fecd8bba.md).

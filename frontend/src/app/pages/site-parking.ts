@@ -18,6 +18,7 @@ import {
   inGhent,
   signHours,
   signsLate,
+  signsPlaceBy,
   signsUpBy,
   type Moment,
   type ParkingSigns,
@@ -49,7 +50,8 @@ type Draft = typeof SIGNS;
       }
       @if (ghent()) {
         <p class="small">
-          <a [href]="platesForm" target="_blank" rel="noopener">{{ i18n.t('parking.plates') }}</a>
+          <a [href]="platesForm" target="_blank" rel="noopener">{{ i18n.t('parking.plates') }}</a>.
+          {{ i18n.t('parking.platesWhen') }}
         </p>
       }
       <ul class="rows">
@@ -58,6 +60,9 @@ type Draft = typeof SIGNS;
             <div class="row-main">
               <span class="row-title">{{ title(one) }}</span>
               <span class="row-meta" data-by>{{ byText(one) }}</span>
+              @if (placeText(one); as text) {
+                <span class="small" data-place>{{ text }}</span>
+              }
               <span class="small">{{ upText(one) }}</span>
               @if (late(one)) {
                 <span class="notice small" role="note" data-late>{{
@@ -251,6 +256,13 @@ export class SiteParking {
     return by === null
       ? this.i18n.t('parking.noHours')
       : this.i18n.t('parking.by', { moment: this.moment(by) });
+  }
+  /** In Ghent, while they are not up: the last moment within the hours for placing signs. */
+  protected placeText(one: ParkingSigns): string {
+    const by = signsUpBy(this.page(), one);
+    return by === null || one.upOn !== null || !this.ghent()
+      ? ''
+      : this.i18n.t('parking.placeBy', { moment: this.moment(signsPlaceBy(this.page(), by)) });
   }
   protected upText(one: ParkingSigns): string {
     if (one.upOn === null) return this.i18n.t('parking.notUp');

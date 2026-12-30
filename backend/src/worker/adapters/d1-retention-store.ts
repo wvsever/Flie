@@ -945,12 +945,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      ORDER BY e.inspected_on, e.id LIMIT ?3)`,
   },
   // Own equipment sent abroad (BC122, ADR 0249) that is back, or will not come back: a VAT record,
-  // so never before ten years.
+  // so never before ten years. With a reason but no day of return, the last change closed the line.
   {
     sql: `DELETE FROM equipment_abroad WHERE id IN (
      SELECT e.id FROM equipment_abroad e
-     WHERE COALESCE(e.returned_on, CASE WHEN e.not_returned IS NOT NULL THEN e.left_on END)
-       < MIN(?1, date('now', '-10 years'))
+     WHERE CASE
+         WHEN e.not_returned IS NOT NULL THEN COALESCE(e.returned_on, substr(e.updated_at, 1, 10))
+         WHEN COALESCE(e.returned_quantity, e.quantity) >= e.quantity THEN e.returned_on
+       END < MIN(?1, date('now', '-10 years'))
      ORDER BY e.left_on, e.id LIMIT ?3)`,
   },
   // What a vehicle cost (BC45, ADR 0215) before the cutoff day; the rest goes with its vehicle.

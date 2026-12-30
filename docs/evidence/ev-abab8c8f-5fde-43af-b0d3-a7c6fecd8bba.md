@@ -14,4 +14,5 @@
 - **Rules in the browser:** `street-rules.spec.ts`, `site-power-rules.spec.ts`, `tachograph-rules.spec.ts` and `equipment-abroad-rules.spec.ts` hold the examples of the five tickets.
 - **Pages:** `street-power-vehicles.spec.ts`, and parts of the specs of vehicles, leaving workers, company choices, the ready-to-start check and the Overview.
 - **Browser:** `tests/e2e/street-power-vehicles.spec.ts` on phone and desktop sizes, with accessibility checks.
+- **Second AI review of the legal rules, same day:** two fresh reviewers compared the rules, days and amounts with the official texts and reported 33 points (2 serious, 17 medium, 14 small). The code, texts and documents were corrected after it. This is no lawyer's review.
 - **Not covered:** a lawyer's or accountant's reading; a native speaker's review of the Dutch and French texts; the general conditions of Ghent as they apply from 1 January 2027.

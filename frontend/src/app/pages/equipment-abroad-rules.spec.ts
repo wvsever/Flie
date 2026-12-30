@@ -6,6 +6,7 @@ import {
   movedOn,
   nearLimit,
   nextNumber,
+  rest,
   toolsAbroad,
   type AbroadLine,
 } from './equipment-abroad-rules';
@@ -30,6 +31,7 @@ const line = (over: Partial<AbroadLine> = {}): AbroadLine => ({
   returnedOn: null,
   returnedQuantity: null,
   notReturned: null,
+  invoices: null,
   ...over,
 });
 const site = (id: string, country: string): Worksite => ({
@@ -85,6 +87,8 @@ describe('equipment abroad', () => {
     expect(closed(line({ returnedOn: '2027-02-26' }))).toBe(true);
     const some = { quantity: 3, returnedOn: '2027-02-26', returnedQuantity: 2 };
     expect(closed(line(some))).toBe(false);
+    expect(rest(line(some))).toBe(1);
+    expect(rest(line())).toBeNull();
     expect(closed(line({ ...some, notReturned: 'Stolen (demo)' }))).toBe(true);
   });
 

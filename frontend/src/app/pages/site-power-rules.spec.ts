@@ -1,4 +1,4 @@
-import { nextPowerCheck, powerDelay } from './site-power-rules';
+import { claimWithoutDay, nextPowerCheck, powerDelay } from './site-power-rules';
 
 // BC112, ADR 0247: the examples of the ticket.
 describe('site power', () => {
@@ -23,6 +23,14 @@ describe('site power', () => {
     expect(powerDelay(card, 'wallonia', '2027-04-01')).toBeNull();
     expect(powerDelay(card, 'brussels', '2027-04-01')).toBeNull();
     expect(powerDelay(card, null, '2027-04-01')).toBeNull();
+  });
+
+  it('names the last day to claim when the agreed day is not filled in', () => {
+    const open = { promisedOn: null, connectedOn: '2027-03-09', claimedOn: null };
+    expect(claimWithoutDay(open, 'flanders')).toBe('2027-04-08');
+    expect(claimWithoutDay({ ...open, promisedOn: '2027-03-09' }, 'flanders')).toBeNull();
+    expect(claimWithoutDay({ ...open, claimedOn: '2027-03-10' }, 'flanders')).toBeNull();
+    expect(claimWithoutDay(open, 'brussels')).toBeNull();
   });
 
   it('asks the next check a year later', () => {

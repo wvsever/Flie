@@ -43,16 +43,19 @@ describe('tachographs', () => {
     const today = '2027-02-25';
     const vehicles = [
       line('a', tachograph({ downloadedOn: '2027-01-04' })),
-      line('b', tachograph({ downloadedOn: '2027-02-20' })),
+      line('b', tachograph({ downloadedOn: '2027-02-20', inspectedOn: '2026-06-01' })),
       line('c', tachograph({ needed: false })),
       line('d', null),
       line('e', tachograph({ downloadedOn: '2027-02-20', inspectedOn: '2025-03-01' })),
       line('f', tachograph({})),
+      // Never inspected, as far as recorded.
+      line('g', tachograph({ downloadedOn: '2027-02-20' })),
     ];
     expect(vehiclesDue({ today, vehicles }).map(({ vehicleId }) => vehicleId)).toEqual([
       'a',
       'e',
       'f',
+      'g',
     ]);
     const card = { workerId: 'w', engagementId: 'e', endsOn: null };
     expect(

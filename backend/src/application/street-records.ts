@@ -193,7 +193,7 @@ interface StreetPlace {
 export type OpenLetter = StreetPlace &
   Pick<
     NeighbourLetter,
-    'permitId' | 'startsOn' | 'fullClosure' | 'executionPermit' | 'deliveredOn'
+    'permitId' | 'startsOn' | 'fullClosure' | 'streetWorks' | 'executionPermit' | 'deliveredOn'
   > & {
     readonly id: string;
     readonly recordedAt: string;
@@ -261,8 +261,16 @@ export async function streetReminders(
       const plannedOn = planned.get(permit.id) ?? permit.validFrom;
       // Once the work has started, a letter for that start is history.
       if (plannedOn < day && letter.startsOn < day) return [];
-      const { id, permitId, startsOn, fullClosure, executionPermit, deliveredOn, recordedAt } =
-        letter;
+      const {
+        id,
+        permitId,
+        startsOn,
+        fullClosure,
+        streetWorks,
+        executionPermit,
+        deliveredOn,
+        recordedAt,
+      } = letter;
       return [
         {
           ...place,
@@ -270,6 +278,7 @@ export async function streetReminders(
           permitId,
           startsOn,
           fullClosure,
+          streetWorks,
           executionPermit,
           deliveredOn,
           recordedAt,

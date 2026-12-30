@@ -25,6 +25,7 @@ const LETTER = {
   work: '',
   hindrance: '',
   fullClosure: 'no',
+  streetWorks: 'no',
   executionPermit: '',
   workerId: '',
   contactName: '',
@@ -74,6 +75,9 @@ type LetterDraft = typeof LETTER;
                         <span class="row-meta">{{ letter.work }}</span>
                         <span class="small" data-rule>{{ ruleText(letter) }}</span>
                         <span class="small" data-delivered>{{ deliveredText(letter) }}</span>
+                        @if (missing(letter); as text) {
+                          <span class="small" data-missing>{{ text }}</span>
+                        }
                         @if (moved(letter); as planned) {
                           <span class="notice small" role="note" data-moved>{{
                             i18n.t('street.moved', {
@@ -192,6 +196,16 @@ type LetterDraft = typeof LETTER;
                     [value]="draft().fullClosure"
                     (valueChange)="set('fullClosure', $event)"
                   />
+                  @if (ghent()) {
+                    <flie-form-field
+                      name="letter-works"
+                      kind="select"
+                      [label]="i18n.t('street.streetWorks')"
+                      [options]="options(['no', 'yes'], 'street.closure')"
+                      [value]="draft().streetWorks"
+                      (valueChange)="set('streetWorks', $event)"
+                    />
+                  }
                   @if (page.region === 'brussels') {
                     <flie-form-field
                       name="letter-execution"
@@ -354,7 +368,7 @@ export default class SiteStreet extends SiteLogPage<StreetPage> implements OnIni
   }
   /** What was read for this place, with the last day where it gives one. */
   protected ruleText(
-    letter: Pick<NeighbourLetter, 'startsOn' | 'fullClosure' | 'executionPermit'>,
+    letter: Pick<NeighbourLetter, 'startsOn' | 'fullClosure' | 'streetWorks' | 'executionPermit'>,
   ): string {
     const page = this.data();
     if (page === null) return '';
@@ -362,6 +376,11 @@ export default class SiteStreet extends SiteLogPage<StreetPage> implements OnIni
     return this.i18n.t(`street.rule.${rule}`, {
       day: lastOn === null ? '' : this.i18n.formatLocalDate(lastOn),
     });
+  }
+  /** What the place's rule asks in the letter and this one does not say. */
+  protected missing(letter: NeighbourLetter): string {
+    if (this.data()?.region === 'brussels') return this.i18n.t('street.missing.brussels');
+    return this.ghent() && letter.endsOn === null ? this.i18n.t('street.missing.ghent') : '';
   }
   protected deliveredText(letter: NeighbourLetter): string {
     const page = this.data();
@@ -422,6 +441,7 @@ export default class SiteStreet extends SiteLogPage<StreetPage> implements OnIni
       work: letter.work,
       hindrance: letter.hindrance ?? '',
       fullClosure: letter.fullClosure ? 'yes' : 'no',
+      streetWorks: letter.streetWorks ? 'yes' : 'no',
       executionPermit: letter.executionPermit ?? '',
       workerId: letter.workerId ?? '',
       contactName: letter.contactName,
@@ -449,11 +469,15 @@ export default class SiteStreet extends SiteLogPage<StreetPage> implements OnIni
     this.editing.set(null);
     this.draft.set(LETTER);
   }
-  protected asLetter(): Pick<NeighbourLetter, 'startsOn' | 'fullClosure' | 'executionPermit'> {
-    const { startsOn, fullClosure, executionPermit } = this.draft();
+  protected asLetter(): Pick<
+    NeighbourLetter,
+    'startsOn' | 'fullClosure' | 'streetWorks' | 'executionPermit'
+  > {
+    const { startsOn, fullClosure, streetWorks, executionPermit } = this.draft();
     return {
       startsOn,
       fullClosure: fullClosure === 'yes',
+      streetWorks: streetWorks === 'yes',
       executionPermit:
         executionPermit === 'needed' || executionPermit === 'exempt' ? executionPermit : null,
     };
@@ -465,6 +489,7 @@ export default class SiteStreet extends SiteLogPage<StreetPage> implements OnIni
         Object.entries(draft).map(([field, value]) => [field, value.trim() || null]),
       ),
       fullClosure: draft.fullClosure === 'yes',
+      streetWorks: draft.streetWorks === 'yes',
     };
   }
   protected async saveLetter(event: Event): Promise<void> {

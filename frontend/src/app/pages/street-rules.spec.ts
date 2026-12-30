@@ -6,6 +6,7 @@ import {
   letterText,
   signsAsked,
   signsLate,
+  signsPlaceBy,
   signsUpBy,
   type Place,
 } from './street-rules';
@@ -15,7 +16,7 @@ const GHENT: Place = { address: 'Voorbeeldstraat 1, 9000 Gent', region: 'flander
 const LEUVEN: Place = { address: 'Voorbeeldstraat 1, 3000 Leuven', region: 'flanders' };
 const BRUSSELS: Place = { address: 'Voorbeeldstraat 1, 1000 Brussel', region: 'brussels' };
 const WALLONIA: Place = { address: 'Rue Exemple 1, 5000 Namur', region: 'wallonia' };
-const plain = { fullClosure: false, executionPermit: null } as const;
+const plain = { fullClosure: false, streetWorks: false, executionPermit: null } as const;
 
 describe('letters to the neighbours', () => {
   it('reads Ghent from the address, and only in Flanders', () => {
@@ -23,6 +24,9 @@ describe('letters to the neighbours', () => {
     expect(inGhent({ address: 'Exemple 2, 9040 Sint-Amandsberg', region: null })).toBe(true);
     expect(inGhent({ address: 'Exemple 2, 9080 Lochristi', region: null })).toBe(false);
     expect(inGhent(LEUVEN)).toBe(false);
+    // A street named after the city, in another town.
+    expect(inGhent({ address: 'Steenweg op Gent 12, 9300 Aalst', region: 'flanders' })).toBe(false);
+    expect(inGhent({ address: 'Voorbeeldstraat 1, Gent', region: 'flanders' })).toBe(true);
     expect(inGhent({ ...GHENT, region: 'wallonia' })).toBe(false);
   });
 
@@ -33,12 +37,20 @@ describe('letters to the neighbours', () => {
       rule: 'ghent-closure',
       lastOn: '2027-02-26',
     });
+    // Utility and infrastructure works: seven calendar days, or ten with a full closure.
+    expect(letterRule(GHENT, { ...start, streetWorks: true })).toEqual({
+      rule: 'ghent-works',
+      lastOn: '2027-03-01',
+    });
+    expect(letterRule(GHENT, { ...start, streetWorks: true, fullClosure: true }).lastOn).toBe(
+      '2027-02-26',
+    );
     expect(letterRule(WALLONIA, start)).toEqual({ rule: 'wallonia', lastOn: null });
     expect(letterRule(LEUVEN, start)).toEqual({ rule: 'none', lastOn: null });
   });
 
   it('counts three working days in Brussels over Easter, or the day before', () => {
-    const start = { startsOn: '2027-03-30', fullClosure: false };
+    const start = { startsOn: '2027-03-30', fullClosure: false, streetWorks: false };
     // Easter Monday is 29 March 2027.
     expect(letterRule(BRUSSELS, { ...start, executionPermit: 'needed' }).lastOn).toBe('2027-03-24');
     expect(letterRule(BRUSSELS, { ...start, executionPermit: 'exempt' }).lastOn).toBe('2027-03-29');
@@ -108,6 +120,14 @@ describe('signs for parking places', () => {
       time: '07:00',
     });
     expect(signsUpBy(GHENT, { ...signs, hoursBefore: 72 })?.day).toBe('2027-03-01');
+  });
+
+  it('counts back to the hours in which Ghent lets signs be placed', () => {
+    const by = (time: string) => signsPlaceBy(GHENT, { day: '2027-03-02', time });
+    expect(by('07:00')).toEqual({ day: '2027-03-01', time: '16:00' });
+    expect(by('10:30')).toEqual({ day: '2027-03-02', time: '10:30' });
+    expect(by('18:00')).toEqual({ day: '2027-03-02', time: '16:00' });
+    expect(signsPlaceBy(LEUVEN, { day: '2027-03-02', time: '07:00' }).time).toBe('07:00');
   });
 
   it('says when they went up too late', () => {

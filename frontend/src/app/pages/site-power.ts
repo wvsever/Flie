@@ -4,6 +4,7 @@ import { FormField } from '../shared/form-field';
 import { SiteLogHead } from './site-log-head';
 import { SiteLogPage } from './site-log-page';
 import {
+  claimWithoutDay,
   nextPowerCheck,
   POWER_KINDS,
   powerDelay,
@@ -184,6 +185,9 @@ export default class SitePower extends SiteLogPage<PowerPage> {
     ].join(' · ');
   }
   protected notes(card: PowerCard): string[] {
+    const claim = claimWithoutDay(card, this.data()?.region ?? null);
+    if (claim !== null && claim >= this.today())
+      return [this.i18n.t('power.noAgreedDay', { day: this.day(claim) })];
     const delay = powerDelay(card, this.data()?.region ?? null, this.today());
     if (delay === null || card.claimedOn !== null) return [];
     const { days, claimBy, perDay } = delay;

@@ -8,9 +8,9 @@ A contractor asks for a site connection, has the installation checked and ends t
 
 ## What was read
 
-- **Flemish Energy Decree, art. 4.1.11/3** (`flemish-energy-decree-2009`): an amount per day by which the connection comes after the prescribed term or the term "die in onderling overleg werd afgesproken". EUR 25 for a simple connection of a dwelling, EUR 100 after a detailed study, EUR 50 for another simple or temporary one; nothing when the operator proves that it could not prevent the delay.
+- **Flemish Energy Decree, art. 4.1.11/3** (`flemish-energy-decree-2009`): an amount per day by which the connection comes after the prescribed term or the term "die in onderling overleg werd afgesproken". EUR 25 for a simple connection of a dwelling, EUR 100 after a detailed study, EUR 50 for another simple or temporary one; nothing when the operator proves that it could not prevent the delay. The contract can deviate, and these are base amounts: they follow the health index every year since 1 January 2015 (art. 4.1.11/2).
 - **Energy Decision, art. 3.1.43, § 1** (`flemish-energy-decree-2010`): the claim is made within 30 calendar days after the connection and names the quote or invoice.
-- **Technical regulation for electricity distribution**, consolidated text of the Flemish regulator in force on 29 July 2026 ([page](https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/netbeheer/technische-reglementen); art. 2.2.39): 15 working days after payment for a simple connection, 18 weeks after a study, and an execution day agreed with the applicant. The file's metadata names a member of staff, so it is not in the source archive; it is listed in `docs/legal-acquisition-2026-12-30.json`.
+- **Technical regulation for electricity distribution**, consolidated text of the Flemish regulator in force on 29 July 2026 ([page](https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/netbeheer/technische-reglementen); art. 2.2.39): 15 working days after payment for a simple connection, 15 working days after approval of the quote for a temporary one (§ 2), 18 weeks after a study, and an execution day agreed with the applicant. The file's metadata names a member of staff, so it is not in the source archive; it is listed in `docs/legal-acquisition-2026-12-30.json`.
 - **Electrical rules, Book 1, 6.4.7.2 and 6.5.2** (`electrical-installations-book-1-v07-2026`): a check before use, and every year for a temporary installation.
 
 So the agreed day decides when there is one, and the card counts from that day only.
@@ -18,7 +18,7 @@ So the agreed day decides when there is one, and the card counts from that day o
 ## Decision
 
 - **A company choice, `sitePower`, off by default**, on Belgian sites. Cards per site (table `site_power_cards`, migration 0350): kind, number of the quote, the days asked, agreed, connected, checked, claimed, end asked and ended, and where the report is.
-- **In Flanders** a card with an agreed day before the connection shows the days late, the last day to claim (30 days after the connection) and the amount per day. Flie adds up no total, because the operator can show that it owes nothing. No amount and no claim day in another region, or while the region is unknown.
+- **In Flanders** a card with an agreed day before the connection shows the days late, the last day to claim (30 days after the connection) and the decree's base amount per day, with the note that the indexed amount is higher. Flie does not index it, because no saved text holds the index figures, and adds up no total, because the operator can show that it owes nothing. Without an agreed day a connected card asks for that day and names the last day to claim. No amount and no claim day in another region, or while the region is unknown.
 - **The ready-to-start check** ([BC11](../belgian-construction/bc11.md)) names a connection that has not ended and has no check in the past year, as a question and not as a gap. It also asks before the connection is there, since the check comes before use.
 - **Closing a site** names a connection that has not ended ([ADR 0216](0216-open-before-archiving.md)).
 - **Administrators record, the site's supervisors read.** No person has a field. The cards go with the site.
@@ -28,6 +28,9 @@ So the agreed day decides when there is one, and the card counts from that day o
 - The legal term without an agreed day is not worked out: it depends on the day of payment and on working days, and the card does not ask for them.
 - No Overview line: the days stand on the site's page, in the ready-to-start check and at archiving.
 - Whether the contractor is the "applicant" of the decree and the "network user" of the decision at once was not settled; the page says that this is an AI's reading.
+- A site board, site cables or a generator need the check also when the power comes from the customer; only tools plugged into the customer's socket need no card.
+
+A second AI review of 30 December 2026 compared the rules with the official texts; what it found is corrected here. It was no lawyer's review.
 
 Not built: water connections, the Walloon and Brussels rules, and a letter to claim.
 

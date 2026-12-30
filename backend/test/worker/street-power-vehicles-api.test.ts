@@ -117,6 +117,7 @@ describe('the letter to the neighbours (BC103)', () => {
     work: 'New roof',
     hindrance: 'Dust and noise',
     fullClosure: false,
+    streetWorks: false,
     executionPermit: null,
     contactName: 'Jordan Leaver (synthetic)',
     contactPhone: '+32 470 00 00 00',
@@ -453,9 +454,10 @@ describe('own equipment in another EU country (BC122)', () => {
     returnedOn: null,
     returnedQuantity: null,
     notReturned: null,
+    invoices: null,
   };
 
-  it('numbers each line once, and asks why something does not come back', async () => {
+  it('numbers each line once, and takes back a part of it', async () => {
     const post = async (body: Body): Promise<unknown> =>
       problem(
         await send('POST', '/equipment-abroad', admin, {
@@ -468,12 +470,12 @@ describe('own equipment in another EU country (BC122)', () => {
     expect(await post({})).toEqual([409, null, 'already-recorded']);
     for (const country of ['BE', 'GB', 'CH'])
       expect(await post({ number: 2, country })).toEqual([422, 'country', 'unknown']);
+    expect(await post({ number: 2, country: 'XI' })).toEqual([201, null, null]);
     const put = async (body: Body): Promise<unknown> =>
       problem(
         await send('PUT', `/equipment-abroad/${id}`, admin, { ...crane, version: 1, ...body }),
       );
     const back = { returnedOn: DAY, returnedQuantity: 1 };
-    expect(await put(back)).toEqual([422, 'notReturned', 'required']);
     expect(await put({ ...back, returnedQuantity: 3 })).toEqual([422, 'returnedQuantity', 'order']);
     expect(await put({ ...back, returnedOn: null, notReturned: 'Stolen' })).toEqual([
       422,
@@ -485,7 +487,9 @@ describe('own equipment in another EU country (BC122)', () => {
       'returnedOn',
       'order',
     ]);
-    expect(await put({ ...back, notReturned: 'Stolen' })).toEqual([200, null, null]);
+    // A part came back: the line stays open without a reason, and closes with one.
+    expect(await put(back)).toEqual([200, null, null]);
+    expect(await put({ ...back, notReturned: 'Stolen', version: 2 })).toEqual([200, null, null]);
   });
 
   it('shows a supervisor the items of their site, never the value', async () => {
@@ -500,10 +504,18 @@ describe('own equipment in another EU country (BC122)', () => {
     const closed = { returnedOn: '2015-06-01', returnedQuantity: 2, leftOn: '2015-01-01' };
     await add('/equipment-abroad', { ...crane, ...closed });
     await add('/equipment-abroad', { ...crane, number: 2, leftOn: '2015-01-01' });
+    // A part is still there; and a line that was closed only now, by its reason.
+    await add('/equipment-abroad', { ...crane, ...closed, number: 3, returnedQuantity: 1 });
+    await add('/equipment-abroad', {
+      ...crane,
+      number: 4,
+      leftOn: '2015-01-01',
+      notReturned: 'Sold (synthetic)',
+    });
     const policy = await get('/retention-policy');
     await send('PUT', '/retention-policy', admin, { ...policy, endedRecordYears: 5 });
     await nightly();
     expect(await count('equipment_abroad WHERE number = 1')).toBe(0);
-    expect(await count('equipment_abroad WHERE number = 2')).toBe(1);
+    expect(await count('equipment_abroad WHERE number > 1')).toBe(3);
   });
 });

@@ -133,6 +133,7 @@ interface DayLine {
         @if (session.isAdmin()) {
           <flie-driver-cards />
         }
+        <p class="small">{{ i18n.t('tacho.also') }}</p>
         <p class="muted small">{{ i18n.t('tacho.law') }}</p>
       }
     </div>

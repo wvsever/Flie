@@ -46,6 +46,7 @@ const LETTER = {
   work: 'Scaffold (demo)',
   hindrance: 'No parking',
   fullClosure: false,
+  streetWorks: false,
   executionPermit: null,
   contactName: 'Kim (demo)',
   contactPhone: '0000 00 00 01',
@@ -154,6 +155,8 @@ describe('SiteStreet (BC103, BC123)', () => {
     expect(text('[data-rule]')).toContain('at least 5 days before the start');
     expect(text('[data-delivered]')).toBe('Not delivered yet.');
     expect(text('[data-by]')).toMatch(/^Signs up by .*, 07:00$/);
+    expect(text('[data-place]')).toMatch(/Place them by .*, 16:00/);
+    expect(text('[data-missing]')).toContain('fill in the expected end');
     // The permit starts in 2027 or later: the city puts up new no-parking signs itself.
     expect(text('[data-city]')).toContain('Ghent places the no-parking signs');
     await press('Delivered today');
@@ -238,7 +241,7 @@ describe('SitePower (BC112)', () => {
     await answer(path, { ...PAGE, cards: [card] });
     const notes = [...root.querySelectorAll('[data-note]')].map((one) => one.textContent);
     expect(notes[0]).toContain('8 days late: claim by');
-    expect(notes[1]).toContain('€50 per day');
+    expect(notes[1]).toContain('base amount for this kind is €50 per day late. It is indexed');
     expect(text('[data-check]')).toBe('No check of the installation recorded.');
     await press('Change: Q-1 (demo)');
     fill('#field-checkedOn', TODAY);
@@ -270,6 +273,7 @@ describe('Tachographs (BC119)', () => {
     tachograph,
   });
   const LORRY = { needed: true, downloadedOn: TODAY, inspectedOn: null, version: 3 };
+  const INSPECTED = { ...LORRY, inspectedOn: TODAY };
 
   it('shows the days, and stores an answer and a download', async () => {
     const list = {
@@ -282,7 +286,7 @@ describe('Tachographs (BC119)', () => {
     await answer('/employers', { employers: [] });
     await answer('/driver-cards', { enabled: false, records: [] });
     expect(text('[data-vehicle="a"]')).toContain('again by');
-    expect(text('[data-vehicle="a"]')).toContain('No inspection recorded yet.');
+    expect(text('[data-vehicle="a"]')).toContain('No inspection of the tachograph recorded yet.');
     expect(text('[data-vehicle="b"]')).toContain('No tachograph needed');
     expect(root.querySelector('[data-vehicle="b"] [data-day]')).toBeNull();
     await press('Downloaded today: Lorry a (demo)');
@@ -313,7 +317,7 @@ describe('Tachographs (BC119)', () => {
   it('reminds of vehicles, and only an administrator of cards', async () => {
     const list = {
       today: TODAY,
-      vehicles: [line('a', { ...LORRY, downloadedOn: null }), line('b', LORRY)],
+      vehicles: [line('a', { ...INSPECTED, downloadedOn: null }), line('b', INSPECTED)],
     };
     await render(TachographReminder, 'admin');
     await answer('/vehicle-tachographs', list);
@@ -341,6 +345,7 @@ describe('StreetReminder', () => {
       plannedOn: shiftDays(START, 7),
       startsOn: START,
       fullClosure: false,
+      streetWorks: false,
       executionPermit: null,
       deliveredOn: TODAY,
     };
@@ -390,7 +395,7 @@ describe('EquipmentAbroad (BC122)', () => {
     address: `Voorbeeldweg 1, ${id}`,
   });
 
-  it('starts a numbered line from the tool, and asks why something stays away', async () => {
+  it('starts a numbered line from the tool, and keeps it open while a part is still there', async () => {
     await render(EquipmentAbroad, 'admin');
     await answer('/tools', { records: [crane, { ...crane, id: 't2', worksiteId: 'kent' }] });
     await answer('/worksites', { worksites: [site('breda', 'NL'), site('kent', 'GB')] });
@@ -403,10 +408,8 @@ describe('EquipmentAbroad (BC122)', () => {
     fill('#abroad-returnedOn', TODAY);
     fill('#abroad-returnedQuantity', '1');
     await submit('flie-register-form form');
-    expect(text('[role="alert"]')).toBe('Fill in why not everything came back.');
-    fill('#abroad-notReturned', 'Stolen (demo)');
-    await submit('flie-register-form form');
-    expect(await sent('POST', '/equipment-abroad')).toMatchObject({
+    const sentLine = await sent('POST', '/equipment-abroad');
+    expect(sentLine).toMatchObject({
       number: 1,
       toolId: 't1',
       worksiteId: 'breda',
@@ -414,9 +417,11 @@ describe('EquipmentAbroad (BC122)', () => {
       quantity: 2,
       valueCents: 4_500_000,
       returnedQuantity: 1,
-      notReturned: 'Stolen (demo)',
+      notReturned: null,
     });
-    await answer('/equipment-abroad', { enabled: true, records: [] });
+    const record = { ...sentLine, version: 1 };
+    await answer('/equipment-abroad', { enabled: true, records: [record] });
+    expect(text('[data-rest]')).toContain('1 still there.');
   });
 });
 

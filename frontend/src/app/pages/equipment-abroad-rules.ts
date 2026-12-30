@@ -13,6 +13,8 @@ import type { Tool } from './office-rules';
 export const OTHER_EU_COUNTRIES: readonly string[] = [
   ...['AT', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE'],
   ...['IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'],
+  // Northern Ireland, for goods (VAT Code, art. 1, § 3bis).
+  'XI',
 ];
 
 export interface AbroadLine {
@@ -33,12 +35,19 @@ export interface AbroadLine {
   readonly returnedOn: string | null;
   readonly returnedQuantity: number | null;
   readonly notReturned: string | null;
+  readonly invoices: string | null;
 }
 
 /** Nothing is out any more: all came back, or a reason says why the rest did not. */
 export const closed = (line: AbroadLine): boolean =>
   line.notReturned !== null ||
   (line.returnedOn !== null && (line.returnedQuantity ?? line.quantity) >= line.quantity);
+
+/** How many are still there after a part came back; null when nothing or everything did. */
+export const rest = (line: AbroadLine): number | null =>
+  closed(line) || line.returnedOn === null || line.returnedQuantity === null
+    ? null
+    : line.quantity - line.returnedQuantity;
 
 export const nextNumber = (lines: readonly AbroadLine[]): number =>
   Math.max(0, ...lines.map(({ number }) => number)) + 1;
@@ -99,6 +108,7 @@ const HEADER = [
   'returned_on',
   'returned_quantity',
   'not_returned',
+  'invoices',
 ];
 export function abroadCsv(lines: readonly AbroadLine[]): string {
   const rows = [...lines]
@@ -118,6 +128,7 @@ export function abroadCsv(lines: readonly AbroadLine[]): string {
       line.returnedOn ?? '',
       line.returnedQuantity ?? '',
       line.notReturned ?? '',
+      line.invoices ?? '',
     ]);
   return [HEADER, ...rows].map((row) => `${row.map(csvField).join(',')}\r\n`).join('');
 }

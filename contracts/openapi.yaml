@@ -24896,6 +24896,11 @@ components:
         work: { type: string, minLength: 1, maxLength: 500 }
         hindrance: { type: [string, 'null'], maxLength: 500 }
         fullClosure: { type: boolean }
+        streetWorks:
+          {
+            type: boolean,
+            description: Utility or infrastructure works in the street; false when absent.,
+          }
         executionPermit: { type: [string, 'null'], enum: [needed, exempt, null] }
         contactName: { type: string, minLength: 1, maxLength: 120 }
         contactPhone: { type: string, minLength: 1, maxLength: 40 }
@@ -24999,6 +25004,7 @@ components:
           permitId,
           startsOn,
           fullClosure,
+          streetWorks,
           executionPermit,
           deliveredOn,
           recordedAt,
@@ -25013,6 +25019,11 @@ components:
         permitId: { type: string, format: uuid }
         startsOn: { type: string, format: date }
         fullClosure: { type: boolean }
+        streetWorks:
+          {
+            type: boolean,
+            description: Utility or infrastructure works in the street; false when absent.,
+          }
         executionPermit: { type: [string, 'null'], enum: [needed, exempt, null] }
         deliveredOn: { type: [string, 'null'], format: date }
         recordedAt: { type: string, format: date-time }
@@ -25120,7 +25131,7 @@ components:
             type: string,
             minLength: 2,
             maxLength: 2,
-            description: An EU country other than Belgium.,
+            description: 'An EU country other than Belgium, or XI for Northern Ireland.',
           }
         recipient: { type: string, minLength: 1, maxLength: 200 }
         vatNumber: { type: [string, 'null'], maxLength: 20 }
@@ -25132,7 +25143,12 @@ components:
         returnedOn: { type: [string, 'null'], format: date }
         returnedQuantity: { type: [integer, 'null'], minimum: 0, maximum: 9999 }
         notReturned:
-          { type: [string, 'null'], maxLength: 160, description: Required when fewer came back. }
+          {
+            type: [string, 'null'],
+            maxLength: 160,
+            description: 'Why the rest does not come back; closes the line.',
+          }
+        invoices: { type: [string, 'null'], maxLength: 160 }
     EquipmentAbroad:
       allOf:
         - $ref: '#/components/schemas/EquipmentAbroadFields'

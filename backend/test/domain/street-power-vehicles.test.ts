@@ -15,6 +15,7 @@ describe('the letter to the neighbours', () => {
     work: 'New roof',
     hindrance: null,
     fullClosure: false,
+    streetWorks: false,
     executionPermit: null,
     contactName: 'Office',
     contactPhone: '09 000 00 00',

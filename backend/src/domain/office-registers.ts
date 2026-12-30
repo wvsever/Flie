@@ -86,6 +86,8 @@ export const VEHICLE_COST_KINDS = [
 export const OTHER_EU_COUNTRIES = [
   ...['AT', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE'],
   ...['IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'],
+  // Northern Ireland counts as a member state for goods (VAT Code, art. 1, § 3bis).
+  'XI',
 ] as const;
 
 export const REGISTERS = {
@@ -347,6 +349,7 @@ export const REGISTERS = {
       returnedOn: { column: 'returned_on', type: 'day', past: true },
       returnedQuantity: { column: 'returned_quantity', type: 'number', min: 0, max: 9999 },
       notReturned: { column: 'not_returned', type: 'text', max: 160 },
+      invoices: { column: 'invoices', type: 'text', max: 160 },
     },
     audit: ['number', 'country'],
     order: 'number DESC, id',
@@ -356,8 +359,6 @@ export const REGISTERS = {
       const left = fields['quantity'];
       if (typeof back === 'number' && typeof left === 'number') {
         if (back > left) return ['returnedQuantity', 'order'];
-        // What did not come back needs a reason (royal decree no. 1, art. 24).
-        if (back < left && fields['notReturned'] === null) return ['notReturned', 'required'];
         if (back > 0 && fields['returnedOn'] === null) return ['returnedOn', 'required'];
       }
       return ordered(fields, [['leftOn', 'returnedOn']]);

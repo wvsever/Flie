@@ -11,12 +11,13 @@ import {
   nearLimit,
   nextNumber,
   OTHER_EU_COUNTRIES,
+  rest,
   toolsAbroad,
   type AbroadLine,
   type ToolAbroad,
 } from './equipment-abroad-rules';
 import type { Tool } from './office-rules';
-import { RegisterForm, type FieldValues, type FormField } from './register-form';
+import { RegisterForm, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
 
 /**
@@ -104,6 +105,11 @@ import { RegisterPage } from './register-page';
                   @if (moved(line); as day) {
                     <span class="notice small" role="note" data-moved>{{
                       i18n.t('abroadTools.moved', { day: date(day) })
+                    }}</span>
+                  }
+                  @if (rest(line); as count) {
+                    <span class="notice small" role="note" data-rest>{{
+                      i18n.t('abroadTools.rest', { count })
                     }}</span>
                   }
                   @if (limit(line)) {
@@ -239,6 +245,7 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
     {
       name: 'returnedQuantity',
       label: 'abroadTools.returnedQuantity',
+      hint: 'abroadTools.returnedQuantityHint',
       type: 'number',
       min: 0,
       max: 9999,
@@ -247,6 +254,13 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
       name: 'notReturned',
       label: 'abroadTools.notReturned',
       hint: 'abroadTools.notReturnedHint',
+      type: 'text',
+      max: 160,
+    },
+    {
+      name: 'invoices',
+      label: 'abroadTools.invoices',
+      hint: 'abroadTools.invoicesHint',
       type: 'text',
       max: 160,
     },
@@ -268,15 +282,6 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   protected override reset(): void {
     super.reset();
     this.value.set({ number: nextNumber(this.records()), quantity: 1, leftOn: this.today() });
-  }
-  /** Everything that left comes back or gets a reason; the server refuses a line without one. */
-  protected override save(fields: FieldValues): Promise<void> {
-    const { returnedQuantity: back, quantity: left, notReturned: why } = fields;
-    if (typeof back !== 'number' || typeof left !== 'number' || back >= left || why)
-      return super.save(fields);
-    this.value.set(fields);
-    this.message.set({ text: this.i18n.t('abroadTools.sayWhy'), error: true });
-    return Promise.resolve();
   }
   protected start({ tool, site }: ToolAbroad): void {
     this.message.set(null);
@@ -305,7 +310,9 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   }
 
   protected country(code: string): string {
-    return this.names().of(code) ?? code;
+    return code === 'XI'
+      ? this.i18n.t('abroadTools.northernIreland')
+      : (this.names().of(code) ?? code);
   }
   protected isClosed(line: AbroadLine): boolean {
     return closed(line);
@@ -313,6 +320,7 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   protected moved(line: AbroadLine): string | null {
     return movedOn(line, this.tools(), this.today());
   }
+  protected readonly rest = rest;
   protected limit(line: AbroadLine): boolean {
     return nearLimit(line, this.today());
   }

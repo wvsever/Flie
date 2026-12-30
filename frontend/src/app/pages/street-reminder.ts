@@ -6,6 +6,7 @@ import { I18n } from '../i18n/i18n.service';
 import {
   letterAsked,
   signsAsked,
+  signsPlaceBy,
   signsUpBy,
   type NeighbourLetter,
   type ParkingSigns,
@@ -21,7 +22,7 @@ interface OnSite {
 type OpenLetter = OnSite &
   Pick<
     NeighbourLetter,
-    'permitId' | 'startsOn' | 'fullClosure' | 'executionPermit' | 'deliveredOn'
+    'permitId' | 'startsOn' | 'fullClosure' | 'streetWorks' | 'executionPermit' | 'deliveredOn'
   > & { readonly plannedOn: string };
 type OpenSigns = OnSite &
   Pick<ParkingSigns, 'startsOn' | 'startsTime' | 'hoursBefore' | 'upOn'> & {
@@ -119,7 +120,8 @@ export class StreetReminder implements OnInit {
 
   private signLines(parking: readonly OpenSigns[], today: string): Line[] {
     return parking.flatMap((signs) => {
-      const by = signsUpBy(signs, signs);
+      const last = signsUpBy(signs, signs);
+      const by = last === null ? null : signsPlaceBy(signs, last);
       const asked = signsAsked(by, signs, today);
       return asked === null
         ? []

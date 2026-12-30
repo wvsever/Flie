@@ -27,7 +27,10 @@ export interface PowerPage extends LogPage {
   readonly cards: readonly PowerCard[];
 }
 
-/** Euro per day of delay (Energy Decree, art. 4.1.11/3). */
+/**
+ * The decree's base amounts in euro per day of delay (Energy Decree, art. 4.1.11/3). They are indexed
+ * every year since 2015 (art. 4.1.11/2), so more is due; the index figures are not stored here.
+ */
 export const DAY_AMOUNT: Readonly<Record<PowerKind, number>> = {
   temporary: 50,
   other: 50,
@@ -61,5 +64,17 @@ export function powerDelay(
     perDay: kind === null ? null : DAY_AMOUNT[kind],
   };
 }
+
+/** In Flanders the last day to claim, for a connection without an agreed day to count a delay from. */
+export const claimWithoutDay = (
+  card: Pick<PowerCard, 'promisedOn' | 'connectedOn' | 'claimedOn'>,
+  region: SiteRegion | null,
+): string | null =>
+  region === 'flanders' &&
+  card.promisedOn === null &&
+  card.claimedOn === null &&
+  card.connectedOn !== null
+    ? shiftDays(card.connectedOn, CLAIM_DAYS)
+    : null;
 
 export const nextPowerCheck = (checkedOn: string): string => addYears(checkedOn, 1);

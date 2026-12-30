@@ -19,8 +19,10 @@ CREATE TABLE equipment_abroad (
   document TEXT CHECK (document IS NULL OR length(document) BETWEEN 1 AND 60),
   returned_on TEXT CHECK (returned_on IS NULL OR returned_on >= left_on),
   returned_quantity INTEGER CHECK (returned_quantity IS NULL OR returned_quantity BETWEEN 0 AND 9999),
-  -- Why some or all of it did not come back.
+  -- Why some or all of it does not come back; the line is then closed.
   not_returned TEXT CHECK (not_returned IS NULL OR length(not_returned) BETWEEN 1 AND 160),
+  -- Day and number in the invoice book of the invoices about it (art. 24, 11°).
+  invoices TEXT CHECK (invoices IS NULL OR length(invoices) BETWEEN 1 AND 160),
   version INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
