@@ -16,6 +16,7 @@ export const CAUSES = [
   'habitual',
   'single',
   'wear',
+  'accepted',
   'accident',
 ] as const;
 export type Cause = (typeof CAUSES)[number];
@@ -34,6 +35,8 @@ export interface Deduction {
   readonly dayWageCents: number | null;
   /** The day the company established the breach of the work rules. */
   readonly foundOn: string;
+  /** The day the worker was told; empty while that has not happened. */
+  readonly toldOn: string;
 }
 
 export interface PaymentPlan {
@@ -51,6 +54,10 @@ export type Refusal =
   | 'single-fault'
   | 'wear'
   | 'accident'
+  /** The work was accepted: the worker no longer answers for bad work. */
+  | 'accepted'
+  /** A fine told too late is void (Work Rules Act of 8 April 1965, art. 17). */
+  | 'told-too-late'
   | 'agreed-too-early'
   | 'above-day-limit'
   | 'net-too-low';
@@ -64,6 +71,8 @@ export interface Finding {
   readonly dayLimitCents: number | null;
   /** The last day to tell the worker of that fine. */
   readonly tellBy: string | null;
+  /** Told after that day, but in time if Saturday is no working day. */
+  readonly toldLate: boolean;
 }
 
 export const isDamage = (reason: Reason): boolean => reason === 'damage' || reason === 'lost';
@@ -87,6 +96,7 @@ const NOT_LIABLE: Partial<Record<Cause, Refusal>> = {
   single: 'single-fault',
   wear: 'wear',
   accident: 'accident',
+  accepted: 'accepted',
 };
 
 export function judge(input: Deduction): Finding {
@@ -94,12 +104,14 @@ export function judge(input: Deduction): Finding {
   const dayLimitCents =
     reason === 'fine' && input.dayWageCents !== null ? Math.floor(input.dayWageCents / 5) : null;
   const tellBy = reason === 'fine' && input.foundOn !== '' ? nextWorkingDay(input.foundOn) : null;
+  const toldLate = tellBy !== null && input.toldOn > tellBy;
   const refused = (refusal: Refusal): Finding => ({
     refusal,
     plan: null,
     noLimit: false,
     dayLimitCents,
     tellBy,
+    toldLate,
   });
   if (reason === 'traffic') return refused('not-listed');
   if (isDamage(reason)) {
@@ -108,11 +120,13 @@ export function judge(input: Deduction): Finding {
     if (input.agreedOn !== '' && input.happenedOn !== '' && input.agreedOn < input.happenedOn)
       return refused('agreed-too-early');
   }
+  if (toldLate && input.toldOn > nextWorkingDay(input.foundOn, false))
+    return refused('told-too-late');
   if (dayLimitCents !== null && sumCents !== null && sumCents > dayLimitCents)
     return refused('above-day-limit');
   const noLimit = isDamage(reason) && input.leftFreely;
   const ready = netCents !== null && sumCents !== null && sumCents > 0;
   const plan = ready && !noLimit ? paymentPlan(netCents, sumCents) : null;
   if (ready && !noLimit && plan === null) return refused('net-too-low');
-  return { refusal: null, plan, noLimit, dayLimitCents, tellBy };
+  return { refusal: null, plan, noLimit, dayLimitCents, tellBy, toldLate };
 }

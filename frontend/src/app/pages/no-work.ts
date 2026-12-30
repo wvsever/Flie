@@ -150,7 +150,12 @@ const CAUSES: Readonly<Record<NoWorkCause, MessageKey>> = {
               <h3>{{ i18n.t('noWork.report') }}</h3>
               <ul data-report>
                 <li data-notice>
-                  {{ i18n.t('noWork.breakdown.notice', { date: date(dates.noticeBy) }) }}
+                  {{
+                    i18n.t('noWork.breakdown.notice', {
+                      date: date(dates.noticeBy),
+                      from: date(dates.suspensionFrom),
+                    })
+                  }}
                 </li>
                 <li data-council>
                   {{ i18n.t('noWork.breakdown.council', { date: date(dates.councilBy) }) }}
@@ -229,6 +234,7 @@ export class NoWork implements OnInit {
     'noWork.strike.report.day',
     'noWork.strike.report.place',
     'noWork.strike.report.strike',
+    'noWork.strike.report.unit',
   ];
 
   protected readonly cause = signal<NoWorkCause>('breakdown');

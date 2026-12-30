@@ -856,3 +856,11 @@ Reviewers named these texts as needed for a record but not in the archive ([revi
 - [ ] OVAM standard procedures for the soil remediation project and for aftercare. `lk-a0ae05a4`, `lk-a2ee6cd9`.
 - [ ] Code of Companies and Associations, rules on a partial demerger. `lk-25f2682e`.
 - [ ] NBN D 51-004, NBN EN 1775 and NBN D 51-001 (gas installations). Paid standards; not law. `lk-8321a951`.
+
+## Texts missing from the review of BC113, 30 December 2026
+
+Read online by an AI on 30 December 2026; not in `legal-sources/`.
+
+- RVA leaflet E27, temporary unemployment after a technical breakdown: [Dutch](https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---technische-stoornis) and [French](https://www.onem.be/employeurs/chomage-temporaire/chomage-temporaire---accident-technique).
+- The French version of RVA leaflet E25 (strike or lock-out). Its address was not looked up.
+- Federal Public Service Employment, [guaranteed daily wage](https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/schorsing-van-de-arbeidsovereenkomst/oorzaken-van-schorsing-hoofde-9).

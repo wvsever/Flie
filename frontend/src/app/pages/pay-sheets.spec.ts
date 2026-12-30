@@ -256,7 +256,7 @@ describe('taking something off a wage (BC99)', () => {
     await page.type('deduction-net', '1000');
     await page.type('deduction-sum', '150');
     await page.type('deduction-cause', 'accident');
-    expect(page.text('[data-refusal]')).toContain('loss by accident (art. 19)');
+    expect(page.text('[data-refusal]')).toContain('by accident, without a fault (arts. 18 and 19)');
     expect(page.root.querySelector('.print-sheet')).toBeNull();
   });
 
@@ -314,6 +314,7 @@ describe('a crew that cannot work (BC113)', () => {
     await page.answer(base);
     expect(page.text('[data-last-paid]')).toContain('8 Mar 2027');
     expect(page.text('[data-notice]')).toContain('3 Mar 2027');
+    expect(page.text('[data-notice]')).toContain('9 Mar 2027 at the earliest');
     expect(page.text('[data-council]')).toContain('6 Mar 2027');
     expect(page.text('[data-names]')).toContain('8 Mar 2027');
     expect(page.text('[data-suspension]')).toContain('9 Mar 2027');
@@ -326,7 +327,7 @@ describe('a crew that cannot work (BC113)', () => {
     await page.answer(base);
     await page.type('no-work-cause', 'strike');
     expect(page.root.querySelector('[data-last-paid]')).toBeNull();
-    expect(page.root.querySelectorAll('[data-report] li')).toHaveLength(5);
+    expect(page.root.querySelectorAll('[data-report] li')).toHaveLength(6);
     await page.type('no-work-cause', 'weather');
     expect(page.root.querySelector('.print-sheet')).toBeNull();
     expect(page.root.querySelector('[data-weather] a')?.getAttribute('href')).toBe(

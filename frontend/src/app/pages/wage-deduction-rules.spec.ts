@@ -11,6 +11,7 @@ const input = (changes: Partial<Deduction> = {}): Deduction => ({
   leftFreely: false,
   dayWageCents: null,
   foundOn: '',
+  toldOn: '',
   ...changes,
 });
 const spread = (net: number, sum: number) => {
@@ -43,6 +44,7 @@ describe('judge', () => {
     const refusal = (cause: Deduction['cause']) => judge(input({ reason: 'lost', cause })).refusal;
     expect(refusal('accident')).toBe('accident');
     expect(refusal('wear')).toBe('wear');
+    expect(refusal('accepted')).toBe('accepted');
     expect(refusal('single')).toBe('single-fault');
     expect(refusal('unknown')).toBe('cause-unknown');
   });
@@ -76,6 +78,19 @@ describe('judge', () => {
     ).toBeNull();
     // 27 March 2027 is the Saturday before Easter.
     expect(judge(input({ reason: 'fine', foundOn: '2027-03-27' })).tellBy).toBe('2027-03-30');
+  });
+
+  it('voids a fine told too late, and warns where only Saturday makes the difference', () => {
+    // Found on Friday 5 March 2027.
+    const told = (toldOn: string) => {
+      const found = judge(
+        input({ reason: 'fine', sumCents: 2_000, foundOn: '2027-03-05', toldOn }),
+      );
+      return [found.refusal, found.toldLate];
+    };
+    expect(told('2027-03-06')).toEqual([null, false]);
+    expect(told('2027-03-08')).toEqual([null, true]);
+    expect(told('2027-03-09')).toEqual(['told-too-late', true]);
   });
 
   it('leaves a traffic fine to the payroll office', () => {

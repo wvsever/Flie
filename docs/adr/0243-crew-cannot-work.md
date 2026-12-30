@@ -15,6 +15,9 @@ A crane fails, or a strike elsewhere blocks the road. The Employment Contracts A
 - **The crew comes from the plan** of that day and site. Workers of an agency or another company stand apart, because their own employer reports.
 - **Nothing is stored or sent.** No migration, no route and no company choice.
 
+- **What the notices hold** follows art. 49 and the RVA's leaflet E27: also the start and expected end of the suspension, and only when the stop may last longer than seven days. The page names the cost of a late notice (six days of wage) and of a refusal (the whole stop).
+- **For a strike** the wage of who could not reach the work depends on a sudden strike: the ministry's example is one that breaks out suddenly. The page also says that the RVA asks whether workers belong to the unit on strike and pays only those outside it, as a group and never by name.
+
 ## Alternatives considered
 
 - **Missing material as a cause.** Rejected: that probably stays the employer's risk.
@@ -22,6 +25,6 @@ A crane fails, or a strike elsewhere blocks the road. The Employment Contracts A
 
 ## Limits
 
-An AI read the articles and the leaflet; no lawyer did. No text read says whether a breakdown at a customer's site, or of a hired crane, is one in the company: the sheet asks the payroll office. National numbers are not on the sheet. The Dutch and French texts need a native speaker's review.
+An AI read the articles and the leaflets and a second AI review corrected the page the same day; no lawyer did. The RVA says that a breakdown must happen inside the company and that a power cut from the grid does not count. Whether one at a customer's site, or of a hired crane, does is open: the sheet says to ask the RVA. Leaflet E27 and the ministry's page on the guaranteed daily wage were read online and are not in `legal-sources/`. Social security numbers are not on the sheet. The Dutch and French texts need a native speaker's review.
 
 Evidence: [EV-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd](../evidence/ev-04231509-bba3-4cc7-aeeb-d2a29fb5d4cd.md).

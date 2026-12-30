@@ -85,6 +85,12 @@ export const signedHours = (ms: number): string =>
           }
         </li>
       </ul>
+      @if (balance.restMs > 0) {
+        <p class="small" data-rest-note>
+          {{ i18n.t('hoursStatement.restNote', { hours: hours(balance.restMs) }) }}
+        </p>
+      }
+      <p class="small">{{ i18n.t('hoursStatement.overtimeNote') }}</p>
     }
     @if (rows().length > 0) {
       <table>
@@ -133,8 +139,11 @@ export const signedHours = (ms: number): string =>
         }}
       </p>
     }
+    <p class="small blank">{{ i18n.t('hoursStatement.restBefore') }} ……………………</p>
+    <p class="small" data-rest-given>
+      {{ i18n.t('hoursStatement.restGiven', { hours: hours(result().restMs) }) }}
+    </p>
     <p class="small blank">{{ i18n.t('hoursStatement.restDue') }} ……………………</p>
-    <p class="small blank">{{ i18n.t('hoursStatement.restGiven') }} ……………………</p>
     <p class="small">{{ i18n.t('hoursStatement.keep') }}</p>
   `,
 })
@@ -169,7 +178,11 @@ export class HoursStatementPaper {
   }
   protected remark(day: StatementDay): string {
     return [
-      ...day.off.map((kind) => this.i18n.t(OFF[kind])),
+      ...day.off.map((kind) =>
+        kind === 'rest' && day.restMs > 0
+          ? this.i18n.t('hoursStatement.restHours', { hours: clockHours(day.restMs) })
+          : this.i18n.t(OFF[kind]),
+      ),
       ...(day.creditMs > 0
         ? [this.i18n.t('hoursStatement.credit', { hours: clockHours(day.creditMs) })]
         : []),

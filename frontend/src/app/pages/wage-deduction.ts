@@ -49,6 +49,7 @@ const CAUSE_LABELS: Readonly<Record<Cause, MessageKey>> = {
   single: 'wageDeduction.cause.single',
   wear: 'wageDeduction.cause.wear',
   accident: 'wageDeduction.cause.accident',
+  accepted: 'wageDeduction.cause.accepted',
 };
 const REFUSALS: Readonly<Record<Refusal, MessageKey>> = {
   'not-listed': 'wageDeduction.refused.notListed',
@@ -56,6 +57,8 @@ const REFUSALS: Readonly<Record<Refusal, MessageKey>> = {
   'single-fault': 'wageDeduction.refused.singleFault',
   wear: 'wageDeduction.refused.wear',
   accident: 'wageDeduction.refused.accident',
+  accepted: 'wageDeduction.refused.accepted',
+  'told-too-late': 'wageDeduction.refused.toldTooLate',
   'agreed-too-early': 'wageDeduction.refused.agreedTooEarly',
   'above-day-limit': 'wageDeduction.refused.aboveDayLimit',
   'net-too-low': 'wageDeduction.refused.netTooLow',
@@ -183,6 +186,13 @@ const LONGEST_TABLE = 24;
                 [value]="foundOn()"
                 (valueChange)="foundOn.set($event)"
               />
+              <flie-form-field
+                name="deduction-told"
+                kind="date"
+                [label]="i18n.t('wageDeduction.toldOn')"
+                [value]="toldOn()"
+                (valueChange)="toldOn.set($event)"
+              />
             }
             <flie-form-field
               name="deduction-about"
@@ -210,6 +220,11 @@ const LONGEST_TABLE = 24;
             }
             @if (found.tellBy; as day) {
               <p data-tell-by>{{ i18n.t('wageDeduction.tellBy', { date: date(day) }) }}</p>
+            }
+            @if (found.toldLate && found.refusal !== 'told-too-late') {
+              <p data-told-late>
+                <strong>{{ i18n.t('wageDeduction.toldLate') }}</strong>
+              </p>
             }
             @if (found.refusal; as refusal) {
               <p data-refusal>
@@ -368,6 +383,7 @@ export class WageDeduction implements OnInit {
   protected readonly leftFreely = signal(false);
   protected readonly dayWage = signal('');
   protected readonly foundOn = signal('');
+  protected readonly toldOn = signal('');
   protected readonly about = signal('');
   protected readonly loaded = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -396,6 +412,7 @@ export class WageDeduction implements OnInit {
       leftFreely: this.leftFreely(),
       dayWageCents: parseCents(this.dayWage()),
       foundOn: this.foundOn(),
+      toldOn: this.toldOn(),
     }),
   );
   /** Only what the answer above leaves room for gets a paper. */

@@ -62,6 +62,8 @@ export interface StatementDay {
   /** Hours of a day off that count as if worked, so that the balance does not drop. */
   readonly creditMs: number;
   readonly off: readonly StatementDayOff[];
+  /** Catch-up rest given that day, which the balance takes as not worked. */
+  readonly restMs: number;
   /** A normal working day without hours and without a reason: it counts as none worked. */
   readonly check: boolean;
 }
@@ -72,6 +74,8 @@ export interface Balance {
   readonly beforeMs: number;
   readonly afterMs: number;
   /** The most above normal at the end of a week in the period; null when never above. */
+  /** Catch-up rest in the whole count: by law some of it counts as worked. */
+  readonly restMs: number;
   readonly highest: { readonly date: string; readonly ms: number } | null;
 }
 
@@ -81,6 +85,8 @@ export interface StatementResult {
   readonly workedMs: number;
   readonly normalMs: number;
   readonly creditMs: number;
+  /** Catch-up rest given in the period. */
+  readonly restMs: number;
   /** The first day the balance counts. */
   readonly countedFrom: string | null;
   readonly balance: Balance | null;
@@ -91,7 +97,11 @@ export interface StatementResult {
   readonly checkBefore: readonly string[];
 }
 
-/** Catch-up rest is no working time (Labour Act art. 26bis), and a stopped day has its own hours. */
+/**
+ * A stopped day has its own hours. Catch-up rest for a public holiday (Act of 4 January 1974, art.
+ * 11) and for some overtime (Labour Act, art. 26bis) counts as working time and other rest does not;
+ * Flie does not know which it was, so it credits none and the paper says so.
+ */
 const NO_CREDIT: ReadonlySet<StatementDayOff> = new Set(['rest', 'weather-stopped']);
 
 /** What a full-time worker normally works on a day, by the normal week in force. */
@@ -132,19 +142,23 @@ export function hoursStatement(statement: HoursStatement): StatementResult {
     const ms = worked.get(date) ?? 0;
     const normal = normalMs(statement, date);
     const reasons = off.get(date) ?? [];
-    const counted = reasons
-      .filter(({ kind }) => !NO_CREDIT.has(kind))
-      .reduce(
-        (sum, { startsAt, endsAt }) =>
-          sum +
-          (startsAt === null || endsAt === null ? normal : clockMs(endsAt) - clockMs(startsAt)),
-        0,
-      );
+    const lasting = (wanted: (kind: StatementDayOff) => boolean): number =>
+      reasons
+        .filter(({ kind }) => wanted(kind))
+        .reduce(
+          (sum, { startsAt, endsAt }) =>
+            sum +
+            (startsAt === null || endsAt === null ? normal : clockMs(endsAt) - clockMs(startsAt)),
+          0,
+        );
+    // At most what the normal day leaves.
+    const fitting = (length: number): number => Math.max(0, Math.min(length, normal - ms));
     return {
       date,
       workedMs: waits || date > statement.today ? null : ms,
       normalMs: normal,
-      creditMs: waits ? 0 : Math.max(0, Math.min(counted, normal - ms)),
+      creditMs: waits ? 0 : fitting(lasting((kind) => !NO_CREDIT.has(kind))),
+      restMs: waits ? 0 : fitting(lasting((kind) => kind === 'rest')),
       off: [...new Set(reasons.map(({ kind }) => kind))],
       check: !waits && date <= statement.today && normal > 0 && ms === 0 && reasons.length === 0,
     };
@@ -180,8 +194,10 @@ export function hoursStatement(statement: HoursStatement): StatementResult {
             : countedFrom === null
               ? 'no-time'
               : null;
-  const sum = (list: readonly StatementDay[], key: 'workedMs' | 'normalMs' | 'creditMs'): number =>
-    list.reduce((total, day) => total + (day[key] ?? 0), 0);
+  const sum = (
+    list: readonly StatementDay[],
+    key: 'workedMs' | 'normalMs' | 'creditMs' | 'restMs',
+  ): number => list.reduce((total, day) => total + (day[key] ?? 0), 0);
   // Days before the first recorded one do not count, in the totals either.
   const shown = countedFrom === null ? days : days.filter(({ date }) => date >= countedFrom);
   return {
@@ -189,6 +205,7 @@ export function hoursStatement(statement: HoursStatement): StatementResult {
     workedMs: sum(shown, 'workedMs'),
     normalMs: sum(shown, 'normalMs'),
     creditMs: sum(shown, 'creditMs'),
+    restMs: sum(days, 'restMs'),
     countedFrom,
     balance: why === null ? balanceOf(counted, statement.from) : null,
     why,
@@ -215,7 +232,8 @@ function balanceOf(counted: readonly StatementDay[], from: string): Balance {
     if (weekEnds && running > 0 && (highest === null || running > highest.ms))
       highest = { date: day.date, ms: running };
   });
-  return { beforeMs, afterMs: running, highest };
+  const restMs = counted.reduce((sum, day) => sum + day.restMs, 0);
+  return { beforeMs, afterMs: running, restMs, highest };
 }
 
 /** The calendar month before the one a day lies in. */

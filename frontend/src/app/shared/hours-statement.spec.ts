@@ -36,6 +36,7 @@ describe('hoursStatement', () => {
     expect(result.balance).toEqual({
       beforeMs: 0,
       afterMs: 0,
+      restMs: 0,
       highest: { date: '2026-06-14', ms: 8 * HOUR },
     });
     expect(result.days).toHaveLength(28);
@@ -83,6 +84,11 @@ describe('hoursStatement', () => {
     expect(hoursStatement(statement({ approved, off: off('rest') })).balance?.afterMs).toBe(
       -20 * HOUR,
     );
+    // The hours of rest are named, because by law some of them count as worked.
+    const rested = hoursStatement(statement({ approved, off: off('rest') }));
+    expect(rested.balance?.restMs).toBe(16 * HOUR);
+    expect(rested.restMs).toBe(16 * HOUR);
+    expect(rested.days[3]?.restMs).toBe(8 * HOUR);
   });
 
   it('counts part of a day off for its own length, never above the normal day', () => {

@@ -10328,10 +10328,18 @@ export const pagesFr: PageMessages = {
   'hoursStatement.countedFrom':
     'Compté à partir du {date}, premier jour de ce compte. Les heures d’avant n’y sont pas.',
   'hoursStatement.restDue':
-    'Repos compensatoire encore dû à la fin de la période (à remplir par le bureau) :',
+    'Heures de repos compensatoire encore dues à la fin de cette période (à remplir par le bureau) :',
+  'hoursStatement.restBefore':
+    'Heures de repos compensatoire encore dues à la fin de la période précédente (à remplir par le bureau) :',
+  'hoursStatement.restNote':
+    '{hours} de repos compensatoire dans ce compte valent comme non travaillées. Selon la loi, le repos pour un jour férié travaillé et pour certaines heures supplémentaires compte comme travaillé. Le solde est alors plus élevé : demandez au bureau de paie.',
+  'hoursStatement.overtimeNote':
+    'Les heures supplémentaires volontaires et celles que l’ouvrier a choisi de ne pas récupérer sont aussi dans ce solde. Selon la loi, elles ne comptent pas pour la moyenne.',
+  'hoursStatement.restHours': 'Repos compensatoire : {hours}',
   'hoursStatement.restGiven':
-    'Jours ou heures de repos compensatoire donnés pendant la période (à remplir par le bureau) :',
-  'hoursStatement.keep': 'L’entreprise garde une copie de ce document avec ses documents sociaux.',
+    'Heures de repos compensatoire données pendant cette période, inscrites dans Flie : {hours}',
+  'hoursStatement.keep':
+    'L’entreprise garde une copie de ce document cinq ans avec ses documents sociaux.',
   'hoursStatement.off.publicHoliday': 'Jour férié',
   'hoursStatement.off.restDay': 'Jour de repos du secteur',
   'hoursStatement.off.buildingHoliday': 'Congé du bâtiment',
@@ -10343,11 +10351,11 @@ export const pagesFr: PageMessages = {
   'hoursStatement.off.weatherStopped': 'Travail arrêté à cause du temps',
   'hoursStatement.howTitle': 'Comment Flie compte',
   'hoursStatement.how':
-    'Flie ne prend que les heures approuvées, depuis le début de l’année de repos compensatoire. Les heures normales viennent de vos heures de travail dans Flie, ou sont de 40 par semaine, réparties également sur les jours ouvrables. Un jour férié, un congé ou un jour sans travail à cause du temps compte pour ses heures normales. Le repos compensatoire compte comme non travaillé. S’il a été donné pour un travail du dimanche ou un travail urgent, il compte peut-être comme travaillé : demandez au bureau de paie.',
+    'Flie ne prend que les heures approuvées, depuis le début de l’année de repos compensatoire. Les heures normales viennent de vos heures de travail dans Flie, ou sont de 40 par semaine, réparties également sur les jours ouvrables. Un jour férié, le chômage économique ou un jour sans travail à cause du temps compte pour ses heures normales. Tout autre jour libre dans Flie compte aussi, même un congé sans solde : vérifiez si c’est correct. Les heures perdues un jour arrêté ne comptent pas. Le repos compensatoire compte ici comme non travaillé. Selon la loi, le repos pour un jour férié travaillé compte comme travaillé, et celui de certaines heures supplémentaires aussi. Les heures supplémentaires volontaires sont dans le solde, alors que selon la loi elles ne comptent pas pour la moyenne.',
   'hoursStatement.who':
-    'La loi demande ce relevé quand les semaines de travail ne sont pas égales, par exemple des semaines plus longues maintenant et du repos plus tard. Demandez d’abord à votre bureau de paie s’il le fait déjà.',
+    'La loi demande ce relevé en cas d’heures supplémentaires à récupérer, de semaines plus longues puis plus courtes, et de journées de 10 heures pour des ouvriers qui ne peuvent pas rentrer chaque jour. Aussi pour les temps partiels à horaire variable, mais Flie ne le fait pas pour eux. En cas d’heures supplémentaires, les heures et le repos doivent aussi être notés chaque jour, là où l’ouvrier peut les consulter, sauf si vous avez un registre des heures exactes de début et de fin accessible aux ouvriers. Si vous appliquez la semaine flexible du secteur, la CCT du 22 décembre 2005 (art. 51 et 52) demande un état mensuel des prestations plus complet, avec par exemple les dates des jours de repos et leur motif. Cette page n’est pas cet état. Demandez d’abord à votre bureau de paie s’il fait déjà ce relevé.',
   'hoursStatement.source':
-    'Arrêté royal du 18 janvier 1984, art. 1 à 4 ; loi sur le travail du 16 mars 1971, art. 26bis. Lu par une IA ; aucun juriste ne l’a vérifié.',
+    'Loi du 12 avril 1965 sur la protection de la rémunération, art. 9quater ; arrêté royal du 18 janvier 1984, art. 1 à 4 ; loi sur le travail du 16 mars 1971, art. 26bis ; loi du 4 janvier 1974 sur les jours fériés, art. 11. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'wageDeduction.title': 'Retenir quelque chose sur un salaire',
   'wageDeduction.intro':
     'Voyez si une somme peut être retenue sur le salaire d’un ouvrier, combien à la fois, et imprimez le document.',
@@ -10362,17 +10370,17 @@ export const pagesFr: PageMessages = {
   'wageDeduction.sum': 'Somme en euros',
   'wageDeduction.net': 'Salaire net du paiement en euros',
   'wageDeduction.netHint':
-    'Le salaire en argent d’un seul paiement, après impôt et sécurité sociale. Le bureau de paie le connaît.',
+    'Le salaire en argent d’un seul paiement, après impôt, sécurité sociale et cotisation personnelle à une assurance de groupe ou hospitalisation. Le bureau de paie le connaît.',
   'wageDeduction.happenedOn': 'Jour des faits',
   'wageDeduction.cause': 'Comment est-ce arrivé ?',
   'wageDeduction.causeHint':
     'C’est vous qui en jugez, au besoin avec le bureau de paie ou un juriste. Flie montre seulement ce qui en découle.',
   'wageDeduction.cause.unknown': 'Pas encore évalué',
-  'wageDeduction.cause.fraud': 'Volontairement, par dol',
+  'wageDeduction.cause.fraud': 'Volontairement (dol)',
   'wageDeduction.cause.serious': 'Faute lourde',
   'wageDeduction.cause.habitual': 'Faute légère habituelle',
   'wageDeduction.cause.single': 'Faute légère, une seule fois',
-  'wageDeduction.cause.wear': 'Usure normale',
+  'wageDeduction.cause.wear': 'Usure normale ou dégât dû à l’usage normal',
   'wageDeduction.cause.accident': 'Perdu ou cassé par accident',
   'wageDeduction.agreedOn': 'Jour de l’accord',
   'wageDeduction.agreedHint':
@@ -10387,7 +10395,7 @@ export const pagesFr: PageMessages = {
   'wageDeduction.listed.advance':
     'Une avance en argent est sur la liste de ce qui peut être retenu sur un salaire.',
   'wageDeduction.listed.damage':
-    'Une indemnité pour dommage est sur la liste de ce qui peut être retenu, mais seulement en cas de dol, de faute lourde ou de faute légère habituelle. L’ouvrier doit être d’accord après les faits, ou un juge doit fixer la somme.',
+    'Une indemnité pour dommage est sur la liste de ce qui peut être retenu, mais seulement en cas de dol, de faute lourde ou de faute légère habituelle. Le dommage doit être survenu dans l’exécution du travail. L’ouvrier doit être d’accord après les faits, ou un juge doit fixer la somme.',
   'wageDeduction.listed.fine':
     'Une amende est sur la liste de ce qui peut être retenu, mais seulement une amende prévue par votre règlement de travail.',
   'wageDeduction.listed.traffic':
@@ -10402,17 +10410,25 @@ export const pagesFr: PageMessages = {
   'wageDeduction.refused.wear':
     'L’ouvrier ne répond pas de l’usure normale (art. 19). Rien n’est retenu sur le salaire.',
   'wageDeduction.refused.accident':
-    'L’ouvrier ne répond pas d’une perte accidentelle (art. 19). Rien n’est retenu sur le salaire.',
+    'L’ouvrier ne répond pas d’une perte ou d’un dégât accidentel, sans faute (art. 18 et 19). Rien n’est retenu sur le salaire.',
   'wageDeduction.refused.agreedTooEarly':
     'L’accord est daté d’avant le dommage. Il doit venir après les faits.',
   'wageDeduction.refused.aboveDayLimit': 'Cette amende dépasse cette limite.',
   'wageDeduction.refused.netTooLow': 'Avec ce salaire net, rien ne peut être retenu.',
+  'wageDeduction.cause.accepted': 'Travail mal fait déjà accepté',
+  'wageDeduction.refused.accepted':
+    'Une fois l’ouvrage reçu, l’ouvrier ne répond plus des malfaçons (art. 19). Rien n’est retenu sur le salaire.',
+  'wageDeduction.toldOn': 'Jour où l’ouvrier a été informé de l’amende',
+  'wageDeduction.refused.toldTooLate':
+    'L’ouvrier a été informé trop tard. L’amende est nulle et rien ne peut être retenu (loi sur les règlements de travail, art. 17).',
+  'wageDeduction.toldLate':
+    'L’ouvrier a été informé après ce jour. Si le samedi compte comme jour ouvrable, l’amende est nulle : demandez au bureau de paie avant de continuer.',
   'wageDeduction.dayLimit':
     'Toutes les amendes d’un même jour : au plus {amount}, un cinquième du salaire de la journée.',
   'wageDeduction.tellBy':
-    'Dites-le à l’ouvrier au plus tard le {date}, premier jour ouvrable qui suit. Le samedi compte ici comme jour ouvrable, par prudence.',
+    'Dites-le à l’ouvrier au plus tard le {date}, premier jour ouvrable qui suit. Le samedi compte ici comme jour ouvrable, par prudence. Si vous le dites trop tard, l’amende est nulle et rien ne peut être retenu.',
   'wageDeduction.fineRules':
-    'Inscrivez l’amende au registre des pénalités avant le paiement suivant du salaire. L’argent va aux ouvriers, comme le dit le règlement de travail.',
+    'Inscrivez l’amende au registre des pénalités avant le paiement suivant du salaire. L’argent doit servir au profit des travailleurs, comme le dit le règlement de travail. S’il y a un conseil d’entreprise, consultez-le d’abord à ce sujet.',
   'wageDeduction.noLimit':
     'Le cinquième n’est pas indiqué comme limite : la loi la lève pour un dommage quand l’ouvrier est parti de son plein gré avant le règlement. Demandez au bureau de paie ce qui est retenu sur le dernier paiement.',
   'wageDeduction.limit': 'Au plus {amount} par paiement, un cinquième du salaire net.',
@@ -10441,15 +10457,15 @@ export const pagesFr: PageMessages = {
   'wageDeduction.paper.company': 'Signature pour l’entreprise :',
   'wageDeduction.ask': 'À demander au bureau de paie',
   'wageDeduction.askText':
-    'Comment compter le cinquième quand plusieurs sommes sont retenues, ou quand un créancier saisit déjà une partie du salaire. Cette page ne traite pas des frais de formation. Flie ne dit pas qu’un ouvrier doit une somme.',
+    'Si l’argent versé en cours de mois est une avance ou une partie du salaire lui-même. Comment compter le cinquième quand plusieurs sommes sont retenues, ou quand un créancier saisit déjà une partie du salaire. Cette page ne traite pas des frais de formation. Flie ne dit pas qu’un ouvrier doit une somme.',
   'wageDeduction.source':
     'Loi du 12 avril 1965 sur la protection de la rémunération, art. 23 ; loi du 3 juillet 1978 sur les contrats de travail, art. 18 et 19 ; loi du 8 avril 1965 sur les règlements de travail, art. 16 à 19. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'noWork.title': 'L’équipe ne peut pas travailler',
   'noWork.intro':
-    'En cas de panne technique ou de grève ailleurs : qui est payé pour la journée, et quoi signaler pour quand.',
+    'En cas d’accident technique (panne) ou de grève ailleurs : qui est payé pour la journée, et quoi signaler pour quand.',
   'noWork.what': 'Que s’est-il passé ?',
   'noWork.cause': 'Pourquoi l’équipe ne peut-elle pas travailler ?',
-  'noWork.cause.breakdown': 'Panne technique, comme une grue ou le courant',
+  'noWork.cause.breakdown': 'Accident technique (panne) dans l’entreprise, comme sa grue',
   'noWork.cause.strike': 'Grève ailleurs',
   'noWork.cause.weather': 'Le temps',
   'noWork.weather': 'Pour le mauvais temps, Flie a une page à part :',
@@ -10460,7 +10476,7 @@ export const pagesFr: PageMessages = {
   'noWork.aboutStrike': 'Quelle grève, et comment empêche-t-elle le travail ?',
   'noWork.notKept':
     'Flie ne garde pas et n’envoie pas ce que vous tapez ici. N’écrivez pas qui fait grève ni qui est syndiqué.',
-  'noWork.sheetBreakdown': 'Panne technique : salaire et avis',
+  'noWork.sheetBreakdown': 'Accident technique : salaire et avis',
   'noWork.sheetStrike': 'Grève ailleurs : salaire et avis',
   'noWork.pay': 'Salaire',
   'noWork.report': 'Avis',
@@ -10470,37 +10486,39 @@ export const pagesFr: PageMessages = {
   'noWork.breakdown.seven':
     'Le salaire normal continue pendant sept jours, jusqu’au {date} inclus.',
   'noWork.breakdown.other':
-    'Vous pouvez donner un autre travail convenable pendant ces jours. Celui qui le refuse perd le salaire de ce temps.',
+    'Vous pouvez donner pendant ces jours un autre travail qui convient aux capacités et au métier de l’ouvrier. Celui qui le refuse perd le salaire de ce temps. Le refus n’est pas en soi un motif grave de licenciement.',
   'noWork.breakdown.notice':
-    'Au plus tard le {date} : communiquez à l’ONEM le jour et la nature de la panne. C’est le premier jour ouvrable qui suit. Le samedi compte ici comme jour ouvrable, par prudence.',
+    'Au plus tard le {date} : si l’arrêt peut durer plus de sept jours, avertissez l’ONEM par voie électronique. Indiquez la date et la nature de l’accident technique, la date de début de la suspension (au plus tôt le {from}) et la date de fin prévue. Le {date} est le premier jour ouvrable qui suit. Le samedi compte ici, par prudence.',
   'noWork.breakdown.council':
-    'Au plus tard le {date} : communiquez au conseil d’entreprise ou, à défaut, à la délégation syndicale la nature de la panne et les jours sans travail. Sans l’un ni l’autre, cette étape tombe.',
+    'Au plus tard le {date} : communiquez au conseil d’entreprise ou, à défaut, à la délégation syndicale la nature de l’accident technique. Sans l’un ni l’autre, cette étape tombe.',
   'noWork.breakdown.list':
-    'Au plus tard le {date} : envoyez à l’ONEM les noms et numéros nationaux des ouvriers que vous mettez au chômage, avec le début et le lieu de travail.',
+    'Au plus tard le {date} : envoyez à l’ONEM par voie électronique les noms, prénoms et numéros NISS des ouvriers que vous mettez au chômage, avec le début et le lieu de travail.',
   'noWork.breakdown.suspension':
     'À partir du {date} : premier jour où le contrat peut être suspendu. Les jours complets de repos compensatoire encore dus passent d’abord. Avertissez à nouveau l’ONEM le premier jour sans travail de chaque mois.',
   'noWork.breakdown.late':
-    'Si un avis est en retard ou manque, l’entreprise peut devoir le salaire normal plus longtemps.',
+    'Si un avis est en retard ou manque, l’entreprise doit encore six jours de salaire normal, à partir du premier jour de chômage. Sans aucun avis, ou si l’ONEM ne reconnaît pas l’accident technique, elle doit le salaire pour toute la suspension.',
   'noWork.breakdown.ask':
-    'Si cette panne compte comme une panne dans l’entreprise. Pour le courant chez un client ou une grue louée, aucun texte lu ne le dit. Le manque de matériel n’est pas une panne technique sur cette page.',
+    'L’accident doit se produire à l’intérieur de l’entreprise. Une coupure du réseau électrique ne compte pas : ce peut être un cas de force majeure, avec d’autres règles. Pour une grue louée ou un chantier chez un client, demandez d’abord à l’ONEM. Le manque de matériel n’est pas un accident technique sur cette page.',
   'noWork.strike.onTheWay':
-    'Parti normalement au travail, mais arrivé en retard ou pas du tout à cause de la grève en route : le salaire de la journée est dû.',
+    'Parti normalement et apte au travail, mais arrivé en retard ou pas du tout à cause d’une grève soudaine en route : le salaire journalier garanti est dû. Si la grève était annoncée, le salaire n’est peut-être pas dû, car l’ouvrier pouvait chercher une autre solution : demandez au bureau de paie.',
   'noWork.strike.atWork':
     'Au travail, mais empêché de commencer ou de continuer à cause d’une grève : la loi fait ici une exception, donc le salaire des heures non travaillées n’est pas garanti. Demandez au bureau de paie avant de décider.',
   'noWork.strike.report':
-    'Si l’entreprise demande le chômage temporaire, avertissez l’ONEM tout de suite. Il n’y a pas de délai fixe. Sa feuille d’information demande :',
-  'noWork.strike.report.company': 'l’entreprise',
+    'Si l’entreprise demande le chômage temporaire, avertissez tout de suite l’ONEM par voie électronique, puis à nouveau chaque mois. Il n’y a pas de délai fixe. Sa feuille d’information demande :',
+  'noWork.strike.report.company': 'le nom, l’adresse et le numéro d’entreprise',
   'noWork.strike.report.workers':
-    'les ouvriers qui ne peuvent pas travailler, avec leur numéro national',
+    'les ouvriers qui ne peuvent pas travailler : nom, prénom et numéro NISS',
   'noWork.strike.report.day': 'le premier jour sans travail',
   'noWork.strike.report.place': 'l’adresse complète du lieu de travail',
   'noWork.strike.report.strike': 'de quelle grève il s’agit et pourquoi elle empêche ce travail',
+  'noWork.strike.report.unit':
+    'si ces ouvriers font partie de l’unité de travail en grève (le groupe, jamais qui a participé)',
   'noWork.strike.notFor':
-    'Pas pour des jours déjà payés, une partie de journée ou des jours où personne ne travaillerait.',
+    'Pas pour des jours avec salaire journalier garanti, une partie de journée, les jours fériés des 30 premiers jours ou des jours où personne ne travaillerait.',
   'noWork.strike.ask':
-    'Si l’ONEM accepte le chômage temporaire pour cette grève. C’est l’ONEM qui décide, pas Flie.',
+    'Si l’ONEM accepte le chômage temporaire pour cette grève. Il n’indemnise que les ouvriers hors de l’unité de travail en grève qui n’ont pas d’intérêt aux revendications des grévistes. C’est l’ONEM qui décide, pas Flie.',
   'noWork.nobody': 'Aucun ouvrier de l’entreprise n’était prévu sur ce chantier ce jour-là.',
-  'noWork.numbers': 'Ajoutez vous-même les numéros nationaux ; ils ne sont pas sur ce document.',
+  'noWork.numbers': 'Ajoutez vous-même les numéros NISS ; ils ne sont pas sur ce document.',
   'noWork.others': 'Pas vos propres ouvriers : prévenez leur employeur, qui avertit et paie.',
   'noWork.employerUnknown': 'employeur non enregistré',
   'noWork.rest':
@@ -10511,7 +10529,7 @@ export const pagesFr: PageMessages = {
     'Flie n’a pas pu lire le repos compensatoire. Vérifiez vous-même à qui un jour complet est encore dû.',
   'noWork.planFailed': 'Le planning n’a pas pu être lu. Écrivez les noms vous-même.',
   'noWork.source':
-    'Loi du 3 juillet 1978 sur les contrats de travail, art. 27, 49 et 51bis ; feuille info E25 de l’ONEM pour une grève. Lu par une IA ; aucun juriste ne l’a vérifié.',
+    'Loi du 3 juillet 1978 sur les contrats de travail, art. 27, 49 et 51bis ; feuilles info E25 (grève) et E27 (accident technique) de l’ONEM. Lu par une IA ; aucun juriste ne l’a vérifié.',
   'wageDeduction.openLost': 'Perdu : peut-on le retenir sur le salaire ?',
   'wageDeduction.openDamage': 'Peut-on le retenir sur le salaire d’un ouvrier ?',
   'teamWork.title': 'Travail en équipe sur chantier',
@@ -14632,7 +14650,7 @@ export const pagesFr: PageMessages = {
   'choices.hoursStatement.what':
     'Les administrateurs impriment une page par ouvrier à partir des heures approuvées : les heures par jour, les heures normales, et le solde au début et à la fin. Un ouvrier n’ouvre que sa propre page, depuis Aujourd’hui. Flie ne conserve rien de nouveau. Si vous choisissez Non plus tard, les deux pages se ferment.',
   'choices.hoursStatement.law':
-    'La loi le demande à chaque paiement définitif quand les semaines de travail ne sont pas égales (arrêté royal du 18 janvier 1984). Beaucoup de bureaux de paie le font déjà : demandez-le d’abord. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
+    'La loi le demande à chaque paiement définitif, par exemple en cas d’heures supplémentaires à récupérer ou de semaines plus longues et plus courtes (arrêté royal du 18 janvier 1984). Beaucoup de bureaux de paie le font déjà : demandez-le d’abord. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.hoursStatement.link': 'Ouvrir le relevé des heures',
   'choices.siteAccidentEntry.title': 'Accidents signalés sur chantier',
   'choices.siteAccidentEntry.question':
