@@ -22,7 +22,6 @@
 | [lk-75196dff-6918-45a3-8d9f-dcc8cfd81037](../../propositions/lk-75196dff-6918-45a3-8d9f-dcc8cfd81037.json) | Alternative administrative fine (art. 28 of the Flemish framework enforcement decree as… | PROPOSED | ACTIVE |
 | [lk-c9d1660e-b82c-4df5-8607-a93484c6fab9](../../propositions/lk-c9d1660e-b82c-4df5-8607-a93484c6fab9.json) | Appeal against refusal or withdrawal of a Flemish work authorisation: by the worker for… | PROPOSED | ACTIVE |
 | [lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6](../../propositions/lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6.json) | Appeals to the Handhavingscollege against sanction, restoration and security decisions… | PROPOSED | SPLIT |
-| [lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff](../../propositions/lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff.json) | Arbitrary dismissal of a blue-collar worker: six months' wage, burden of proof on… | PROPOSED | ACTIVE |
 | [lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6](../../propositions/lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6.json) | Besluit Vlaamse Codex Wonen art. 3.2 §§ 1, 3 and 4 (version from 8 January 2024): Flemish… | PROPOSED | ACTIVE |
 | [lk-92c5d652-19a3-4741-af73-4869294b7791](../../propositions/lk-92c5d652-19a3-4741-af73-4869294b7791.json) | Besluit Vlaamse Codex Wonen art. 4.2 (version from 31 July 2024): the standards for… | PROPOSED | ACTIVE |
 | [lk-4c4da517-93e1-4ca3-9b51-0b3d2f9e2794](../../propositions/lk-4c4da517-93e1-4ca3-9b51-0b3d2f9e2794.json) | Besluit Vlaamse Codex Wonen arts. 5.121 and 5.130 (versions from 30 August 2024): for a… | PROPOSED | ACTIVE |
@@ -112,6 +111,7 @@
 | [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act of 30 April 1999 arts. 2 and 3, for the regional variants still in… | PROPOSED | ACTIVE |
 | [lk-1c250071-45c3-4ed2-aad2-a0613d62aedb](../../propositions/lk-1c250071-45c3-4ed2-aad2-a0613d62aedb.json) | GDPR data-subject rights may be restricted during a Flemish enforcement investigation… | PROPOSED | ACTIVE |
 | [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Historical (8 September 2023 to 7 September 2026, replaced from 8 September 2026)… | PROPOSED | ACTIVE |
+| [lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff](../../propositions/lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff.json) | Historical, dismissals before 1 April 2014 (Employment Contracts Act art. 63, employers… | PROPOSED | ACTIVE |
 | [lk-d98dd94e-8c3a-4991-8b73-efc786f4b246](../../propositions/lk-d98dd94e-8c3a-4991-8b73-efc786f4b246.json) | Homework contract in writing per worker by the start of work, with mandatory particulars… | PROPOSED | ACTIVE |
 | [lk-0ab56994-b2e9-4902-aa2b-036ece46cf95](../../propositions/lk-0ab56994-b2e9-4902-aa2b-036ece46cf95.json) | Homeworkers: bad-weather and technical-cause suspension rules do not apply; wage… | PROPOSED | ACTIVE |
 | [lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f](../../propositions/lk-fa4ad3e9-c1e2-4958-aeae-30160b3fe60f.json) | ITC 1992 art. 2755 § 1/1 (shift-work-bis, remuneration paid or granted up to 31 December… | PROPOSED | ACTIVE |
