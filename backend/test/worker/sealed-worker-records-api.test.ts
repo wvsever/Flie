@@ -155,6 +155,14 @@ const fitness = (over: Fields = {}): Fields => ({
   nextOn: '2027-11-03',
   ...over,
 });
+const competent = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  kinds: ['demolition'],
+  reason: 'Ten years of demolition',
+  ...over,
+});
 const POINTS = 'aCompany aPerson bCompany bPerson cCompany cPerson d e f gFact gFreedom h i';
 const ninePoints = (over: Fields = {}): Fields => ({
   id: crypto.randomUUID(),
@@ -177,9 +185,44 @@ const stay = (over: Fields = {}): Fields => ({
   meals: 'paid',
   ...over,
 });
+const contract = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  kind: 'fixed-term',
+  endsOn: '2027-02-28',
+  signedOn: '2026-11-03',
+  ...over,
+});
+const service = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  seniorityFrom: '2002-06-01',
+  leaveYears: [2026],
+  ...over,
+});
 /** Read lists that leave an event, because of what they say about somebody. */
 const AUDITED: readonly string[] = ['worker-request', 'nine-points', 'fitness-decision'];
 const REGISTERS = [
+  {
+    path: 'contract-kinds',
+    choice: 'temporaryContracts',
+    type: 'contract-kind',
+    section: 'contractKinds',
+    make: contract,
+    change: { kind: 'no-end', endsOn: null },
+    secret: 'fixed-term',
+  },
+  {
+    path: 'long-service',
+    choice: 'longService',
+    type: 'long-service',
+    section: 'longService',
+    make: service,
+    change: { seniorityFrom: '2001-06-01' },
+    secret: '2002-06-01',
+  },
   {
     path: 'away-stays',
     choice: 'awayStays',
@@ -188,6 +231,15 @@ const REGISTERS = [
     make: stay,
     change: { days: 4 },
     secret: '2026-11-0',
+  },
+  {
+    path: 'competent-persons',
+    choice: 'competentPersons',
+    type: 'competent-person',
+    section: 'competentPersons',
+    make: competent,
+    change: { kinds: ['scaffold'] },
+    secret: 'Ten years of demolition',
   },
   {
     path: 'nine-points',

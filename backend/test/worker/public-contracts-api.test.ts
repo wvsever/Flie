@@ -37,6 +37,7 @@ const facts = (over: Record<string, unknown> = {}) => ({
   invoiceOn: null,
   suspendedDays: 0,
   paidOn: null,
+  slowNoticeOn: null,
   ...over,
 });
 
@@ -304,6 +305,7 @@ describe('public contracts', () => {
     expect(await json(await site(SITE, supervisor))).toEqual({
       contract: null,
       claims: [],
+      term: null,
       subcontractors: [],
       recordsEvents: false,
     });
@@ -323,6 +325,7 @@ describe('public contracts', () => {
           buyer: 'authority',
           decree: 'yes',
         },
+        term: null,
         subcontractors: [],
         recordsEvents: false,
         claims: [
@@ -333,6 +336,7 @@ describe('public contracts', () => {
             invoiceOn: null,
             suspendedDays: 0,
             paidOn: null,
+            slowNoticeOn: null,
           },
         ],
       });

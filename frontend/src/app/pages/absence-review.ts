@@ -30,6 +30,8 @@ import {
   yearEndNear,
 } from '../shared/holiday-days';
 import { localToday } from '../shared/today';
+import { eatsClosure } from './closure-rules';
+import type { LeaveYear } from './leave-rules';
 
 type Decision = 'approve' | 'refuse' | 'cancel';
 
@@ -129,6 +131,10 @@ const DONE: Readonly<Record<Decision, MessageKey>> = {
             </div>
             @if (namedText(request); as named) {
               <p class="notice">{{ i18n.t('absenceReview.namedDays', { days: named }) }}</p>
+            }
+            @if (closureShort()[request.id]; as days) {
+              <!-- ADR 0239: a quiet line from the typed leave figures; it holds nothing back. -->
+              <p class="small" data-closure>{{ i18n.t('absenceReview.closure', { days }) }}</p>
             }
             @if (planned(request).length > 0) {
               <div class="notice">
@@ -309,6 +315,8 @@ export class AbsenceReview implements OnInit {
   private readonly holidays = signal<readonly AbsenceRequest[]>([]);
   /** The company calendar from the year's start to the last day of a listed request. */
   private readonly daysOff = signal<readonly DayOff[]>([]);
+  /** Days of a coming closure a pending holiday would leave uncovered, per request (BC109). */
+  protected readonly closureShort = signal<Readonly<Record<string, string>>>({});
   protected readonly continuity = computed(() => {
     const year = this.holidayYear();
     return year === null
@@ -343,6 +351,7 @@ export class AbsenceReview implements OnInit {
       this.holidays.set(holidays ?? []);
       this.holidayYear.set(holidayYear ?? null);
       await this.loadCalendar(holidayYear ?? Number(this.today.slice(0, 4)), requests);
+      await this.loadClosures(requests);
     } catch (error: unknown) {
       this.fail(error);
     }
@@ -370,6 +379,40 @@ export class AbsenceReview implements OnInit {
       this.daysOff.set([]);
       this.holidayYear.set(null);
     }
+  }
+
+  /**
+   * Which pending holidays would use days a coming closure needs. Read only when one waits, and
+   * left out when a list cannot be read or the company keeps no leave figures.
+   */
+  private async loadClosures(requests: readonly AbsenceRequest[]): Promise<void> {
+    const waiting = requests.filter((r) => r.state === 'pending' && r.category === 'holiday');
+    const years = new Set(waiting.flatMap((r) => r.days.map(({ date }) => date.slice(0, 4))));
+    const short = new Map<string, number>();
+    try {
+      for (const year of years) {
+        const read = await this.api.get<LeaveYear>(`/leave-allowances?year=${year}`);
+        if (!read.enabled) break;
+        const { entries } = await this.api.get<{ entries: CalendarEntry[] }>(
+          `/calendar?from=${year}-01-01&to=${year}-12-31`,
+        );
+        for (const request of waiting)
+          short.set(
+            request.id,
+            (short.get(request.id) ?? 0) + eatsClosure(read, entries, request, this.today),
+          );
+      }
+    } catch {
+      short.clear();
+    }
+    const format = new Intl.NumberFormat(this.i18n.locale());
+    this.closureShort.set(
+      Object.fromEntries(
+        [...short]
+          .filter(([, halves]) => halves > 0)
+          .map(([id, halves]) => [id, format.format(halves / 2)]),
+      ),
+    );
   }
 
   /** The public holidays and collective rest days inside a holiday request, or null. */

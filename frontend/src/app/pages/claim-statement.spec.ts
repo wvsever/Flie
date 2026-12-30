@@ -37,6 +37,7 @@ const FIRST: PublicClaim = {
   recordOn: null,
   invoiceOn: null,
   suspendedDays: 0,
+  slowNoticeOn: null,
   paidOn: null,
   version: 2,
 };

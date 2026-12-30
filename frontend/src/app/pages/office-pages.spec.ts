@@ -46,7 +46,9 @@ async function render<T>(page: Type<T>, answers: Answers, query: Record<string, 
           answers[request.request.url.replace('/api/v1', '')] ??
             (/\/(company-paper-files|damage-papers)$/.test(request.request.url)
               ? { files: [], ready: true }
-              : list()),
+              : request.request.url.endsWith('/headcount')
+                ? { enabled: false, average: 0, today: 0, limits: [] }
+                : list()),
         );
       await settle(fixture);
     }
@@ -721,7 +723,15 @@ describe('office pages', () => {
 
   it('reminds on the Overview with counts, and stays away when nothing is due', async () => {
     const some = await render(OfficeDue, {
-      '/office-due': { papers: 2, tasks: 0, tools: 1, damage: 0 },
+      '/office-due': {
+        papers: 2,
+        tasks: 0,
+        tools: 1,
+        damage: 0,
+        doctorNotice: 0,
+        workRules: 0,
+        dust: 0,
+      },
       '/site-reports': { accidents: [{ open: true }, { open: false }], damage: [{ open: false }] },
     });
     expect([...some.root.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
@@ -732,7 +742,15 @@ describe('office pages', () => {
     expect(some.root.textContent).toContain('Accidents entered from a site, to decide: 1');
     TestBed.resetTestingModule();
     const none = await render(OfficeDue, {
-      '/office-due': { papers: 0, tasks: 0, tools: 0, damage: 0 },
+      '/office-due': {
+        papers: 0,
+        tasks: 0,
+        tools: 0,
+        damage: 0,
+        doctorNotice: 0,
+        workRules: 0,
+        dust: 0,
+      },
       '/site-reports': { accidents: [], damage: [] },
     });
     expect(none.root.textContent.trim()).toBe('');

@@ -38,6 +38,7 @@ import {
 } from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
 import { deliveryLine } from './deliveries';
+import { DeliveryDamageForm } from './delivery-damage-form';
 import { LetterMail } from './letter-mail';
 import { PurchaseForm } from './purchase-form';
 import { PurchaseOutbox } from './purchase-outbox';
@@ -55,7 +56,7 @@ interface Asking {
  */
 @Component({
   selector: 'flie-purchases',
-  imports: [LetterMail, ListSearch, PurchaseForm, PurchaseOutbox, RouterLink],
+  imports: [DeliveryDamageForm, LetterMail, ListSearch, PurchaseForm, PurchaseOutbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -65,6 +66,11 @@ interface Asking {
         <p>
           <a routerLink="/">{{ i18n.t('expenseReceipts.back') }}</a> ·
           <a routerLink="/deliveries">{{ i18n.t('deliveries.open') }}</a>
+          @if (admin()) {
+            · <a routerLink="/delivery-damages">{{ i18n.t('damages.title') }}</a> ·
+            <a routerLink="/product-recalls">{{ i18n.t('recalls.title') }}</a> ·
+            <a routerLink="/recycled-loads">{{ i18n.t('recycled.title') }}</a>
+          }
         </p>
       </header>
 
@@ -78,6 +84,7 @@ interface Asking {
           }
         </section>
         <flie-purchase-outbox kind="requests" (settled)="load()" />
+        <flie-purchase-outbox kind="deliveries" (settled)="load()" />
       </div>
 
       <div class="col col-main">
@@ -318,6 +325,28 @@ interface Asking {
                       } @else {
                         <span class="small muted">{{ i18n.t('purchases.noNotePhoto') }}</span>
                       }
+                      @if (delivery.damaged && admin()) {
+                        <a class="btn btn-secondary" routerLink="/delivery-damages">{{
+                          i18n.t('damages.open')
+                        }}</a>
+                      } @else if (!delivery.damaged && delivery.state === 'recorded') {
+                        <button
+                          type="button"
+                          class="btn btn-secondary"
+                          [attr.aria-expanded]="reporting() === delivery.id"
+                          (click)="reporting.set(reporting() === delivery.id ? null : delivery.id)"
+                        >
+                          {{ i18n.t('deliveries.damageReport') }}
+                        </button>
+                      }
+                      @if (admin() && delivery.state === 'recorded') {
+                        <a
+                          class="btn btn-secondary"
+                          routerLink="/recycled-loads"
+                          [queryParams]="{ delivery: delivery.id }"
+                          >{{ i18n.t('recycled.open') }}</a
+                        >
+                      }
                       @if (order.state === 'ordered' && delivery.state === 'recorded') {
                         <button
                           type="button"
@@ -328,6 +357,13 @@ interface Asking {
                         </button>
                       }
                     </div>
+                    @if (reporting() === delivery.id) {
+                      <flie-delivery-damage-form
+                        [delivery]="delivery"
+                        [supplier]="order.supplierName"
+                        (done)="reporting.set(null)"
+                      />
+                    }
                   }
                   @if (mailing(); as mailing) {
                     @if (mailing.order === order.id) {
@@ -511,6 +547,8 @@ export default class Purchases implements OnInit {
   /** The earlier order a new one starts from. */
   protected readonly again = signal<PurchaseOrder | null>(null);
   protected readonly askForm = viewChild<PurchaseForm>('askForm');
+  /** The delivery whose damage is being reported (BC116, ADR 0225). */
+  protected readonly reporting = signal<string | null>(null);
   protected readonly asking = signal<Asking | null>(null);
   protected readonly reason = signal('');
   /** The order whose e-mail to the supplier is open, with the text it starts from. */

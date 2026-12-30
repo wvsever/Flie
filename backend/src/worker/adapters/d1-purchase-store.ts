@@ -84,6 +84,7 @@ interface DeliveryColumns {
   withdrawn_reason: string | null;
   withdrawn_by_name: string | null;
   withdrawn_at: string | null;
+  damaged: number;
   lines: string;
 }
 
@@ -146,6 +147,7 @@ const toDelivery = (r: DeliveryColumns): DeliveryRow => ({
   withdrawnReason: r.withdrawn_reason,
   withdrawnByName: r.withdrawn_by_name,
   withdrawnAt: r.withdrawn_at,
+  damaged: r.damaged === 1,
   lines: linesOf<DeliveredLine>(r.lines, 'orderLine'),
 });
 
@@ -199,6 +201,7 @@ const ORDERS = `SELECT x.*, ${PLACE_COLUMNS}, u.display_name AS ordered_by_name,
 
 const DELIVERIES = `SELECT x.*, u.display_name AS recorded_by_name,
     w.display_name AS withdrawn_by_name,
+    EXISTS (SELECT 1 FROM delivery_damages m WHERE m.delivery_id = x.id) AS damaged,
     (SELECT json_group_array(json_object('orderLine', l.order_line,
         'quantityThousandths', l.quantity_thousandths))
       FROM purchase_delivery_lines l WHERE l.delivery_id = x.id) AS lines
@@ -642,8 +645,10 @@ export class D1PurchaseStore implements PurchaseStore {
   ): Promise<MaintenanceDue> {
     const { results } = await this.bind(
       `SELECT * FROM (SELECT 'order' AS kind, x.id AS id,
-           (SELECT json_group_array(t.object_key) FROM purchase_deliveries t
-            WHERE t.order_id = x.id AND t.object_key IS NOT NULL) AS keys
+           (SELECT json_group_array(k.value) FROM purchase_deliveries t
+              LEFT JOIN delivery_damages m ON m.delivery_id = t.id,
+              json_each(json_array(t.object_key, m.object_key)) k
+            WHERE t.order_id = x.id AND k.value IS NOT NULL) AS keys
          FROM purchase_orders x WHERE x.state <> 'ordered' AND x.closed_at < ?1
          ORDER BY x.closed_at LIMIT ?3)
        UNION ALL

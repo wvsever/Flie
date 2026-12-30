@@ -49,4 +49,19 @@ export default [
     path: 'team-work',
     loadComponent: () => import('./team-work').then((m) => m.TeamWork),
   },
+  // Hours per day and the balance, one page per worker, as a company choice (BC125, ADR 0244).
+  {
+    path: 'hours-statement',
+    loadComponent: () => import('./hours-statement').then((m) => m.HoursStatementPage),
+  },
+  // May something come off a wage, and on what paper (BC99, ADR 0242).
+  {
+    path: 'wage-deduction',
+    loadComponent: () => import('./wage-deduction').then((m) => m.WageDeduction),
+  },
+  // A breakdown or a strike elsewhere: pay for the day and notices (BC113, ADR 0243).
+  {
+    path: 'no-work',
+    loadComponent: () => import('./no-work').then((m) => m.NoWork),
+  },
 ] satisfies Routes;

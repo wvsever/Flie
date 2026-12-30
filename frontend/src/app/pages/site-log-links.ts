@@ -17,7 +17,11 @@ interface Choices {
   readonly pollutionLog?: boolean;
   readonly signRounds?: boolean;
   readonly pumpingLog?: boolean;
+  readonly neighbourLetters?: boolean;
+  readonly parkingSigns?: boolean;
+  readonly sitePower?: boolean;
   readonly energyEvidence?: boolean;
+  readonly competentPersons?: boolean;
   readonly accidentLog?: boolean;
   readonly siteAccidentEntry?: boolean;
   readonly siteDamageEntry?: boolean;
@@ -29,8 +33,9 @@ interface Choices {
 
 /**
  * On the site page: the ways to the tools recorded there (BC72), to what stands there for the crew
- * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
- * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
+ * (BC80), and to the logs the company switched on: pollution (BC84), signs, letters to the neighbours
+ * and kept parking places on a site with a street permit (BC87, BC103, BC123), site power (BC112),
+ * pumping where the Flemish rules may apply (BC88) and scaffolds (BC102); and to the energy evidence when
  * the site's project keeps that list (BC62). A supervisor also enters an accident or damage, once the
  * company chose it (ADR 0200), and hours with a supplement and daily travel (BC35). Outside Belgium
  * only the tools and those.
@@ -104,7 +109,22 @@ export class SiteLogLinks implements OnInit {
         label: 'signs.title',
         on: belgian && signRounds === true && this.permitted(),
       },
+      {
+        path: 'street',
+        label: 'street.title',
+        on:
+          belgian &&
+          this.permitted() &&
+          (entry.parkingSigns === true ||
+            (entry.neighbourLetters === true && this.session.isAdmin())),
+      },
+      { path: 'power', label: 'power.title', on: belgian && entry.sitePower === true },
       { path: 'pumping', label: 'pumping.title', on: belgian && pumpingLog === true && flemish },
+      {
+        path: 'scaffold-inspections',
+        label: 'scaffold.title',
+        on: belgian && entry.competentPersons === true,
+      },
       { path: 'energy', label: 'energy.open', on: belgian && this.energyList() },
     ].filter(({ on }) => on) as readonly {
       readonly path: string;
@@ -116,7 +136,10 @@ export class SiteLogLinks implements OnInit {
         | 'facilities.title'
         | 'pollution.title'
         | 'signs.title'
+        | 'street.title'
+        | 'power.title'
         | 'pumping.title'
+        | 'scaffold.title'
         | 'energy.open';
     }[];
   });
@@ -142,7 +165,11 @@ export class SiteLogLinks implements OnInit {
       this.energyList.set(answer.parts !== null);
     };
     await Promise.allSettled([
-      choices.signRounds === true ? permits() : undefined,
+      choices.signRounds === true ||
+      choices.parkingSigns === true ||
+      choices.neighbourLetters === true
+        ? permits()
+        : undefined,
       choices.energyEvidence === true ? energy() : undefined,
     ]);
   }

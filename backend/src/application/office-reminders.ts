@@ -10,6 +10,7 @@ import { addDays } from '../domain/timesheets';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
+import { answerThreshold } from './invoice-answers';
 import { firstOpenDay } from './inspection-visits';
 import {
   openPaperwork,
@@ -86,6 +87,14 @@ export interface OfficeReminders extends OpenPaperwork {
   readonly ownAgreements: number;
   /** 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185). */
   readonly inboxUnread: number;
+  /** Damage on deliveries of the last week without a letter to the carrier (BC116, ADR 0225). */
+  readonly damagesToReport: number;
+  /** Temporary layers of recycled material to take away before the acceptance (BC104, ADR 0229). */
+  readonly layersToRemove: number;
+  /** Supplier invoices neither approved nor contested for the days the company chose (BC124, ADR 0226). */
+  readonly invoicesUnanswered: number;
+  /** Projects with finished work of the last months that no issued invoice bills (BC96, ADR 0227). */
+  readonly projectsToInvoice: number;
 }
 
 export interface OfficeReminderStore {
@@ -93,6 +102,10 @@ export interface OfficeReminderStore {
     readonly today: LocalDate;
     /** Customer invoices issued before this day are no longer followed. */
     readonly invoicesSince: LocalDate;
+    /** Supplier invoices recorded before this moment wait for an answer; empty while that is off. */
+    readonly answerBefore: string;
+    /** The company's, for the day of what was booked or accepted. */
+    readonly timeZone: string;
   }): Promise<
     Omit<OfficeReminders, 'inspectionDay' | 'undeclaredHolds' | keyof OpenPaperwork> & {
       readonly paperwork: PaperworkFound;
@@ -116,10 +129,16 @@ export async function readOfficeReminders(
 ): Promise<Result<OfficeReminders>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'invoices:manage')) return fail({ kind: 'forbidden' });
-  const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
+  const [choices, day, timeZone] = await Promise.all([
+    currentChoices(deps.choices),
+    today(deps),
+    deps.companyTimeZone(),
+  ]);
   const { paperwork, ...found } = await deps.officeReminders.read({
     today: day,
     invoicesSince: checkCutoffDay(day, choices.paymentYears),
+    answerBefore: answerThreshold(choices.invoiceAnswerDays, day, timeZone),
+    timeZone,
   });
   const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
   return ok({

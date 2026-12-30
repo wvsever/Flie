@@ -36,6 +36,7 @@ interface ClaimRow {
   invoice_on: string | null;
   suspended_days: number;
   paid_on: string | null;
+  slow_notice_on: string | null;
   version: number;
 }
 
@@ -102,6 +103,7 @@ const toClaim = (r: ClaimRow): PublicClaim => ({
   invoiceOn: r.invoice_on,
   suspendedDays: r.suspended_days,
   paidOn: r.paid_on,
+  slowNoticeOn: r.slow_notice_on,
   version: r.version,
 });
 
@@ -225,7 +227,8 @@ export class D1PublicContractStore implements PublicContractStore {
           `DELETE FROM public_contracts WHERE project_id = ?1
              AND NOT EXISTS (SELECT 1 FROM public_claims WHERE project_id = ?1)
              AND NOT EXISTS (SELECT 1 FROM public_events WHERE project_id = ?1)
-             AND NOT EXISTS (SELECT 1 FROM public_advances WHERE project_id = ?1)`,
+             AND NOT EXISTS (SELECT 1 FROM public_advances WHERE project_id = ?1)
+             AND NOT EXISTS (SELECT 1 FROM public_terms WHERE project_id = ?1)`,
         )
         .bind(projectId),
       this.audit('project.public-contract-removed', projectId, {}, actorId, at),
@@ -254,14 +257,15 @@ export class D1PublicContractStore implements PublicContractStore {
     const statement = this.db
       .prepare(
         `INSERT INTO public_claims (id, project_id, label, amount_cents, received_on, record_on,
-           invoice_on, suspended_days, paid_on, version, updated_at)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11
+           invoice_on, suspended_days, paid_on, version, updated_at, slow_notice_on)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12
          WHERE EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?2)
            AND (?10 = 1 OR EXISTS (SELECT 1 FROM public_claims WHERE id = ?1))
          ON CONFLICT (id) DO UPDATE SET label = excluded.label,
            amount_cents = excluded.amount_cents, received_on = excluded.received_on,
            record_on = excluded.record_on, invoice_on = excluded.invoice_on,
            suspended_days = excluded.suspended_days, paid_on = excluded.paid_on,
+           slow_notice_on = excluded.slow_notice_on,
            version = excluded.version, updated_at = excluded.updated_at
          WHERE public_claims.version = excluded.version - 1`,
       )
@@ -277,6 +281,7 @@ export class D1PublicContractStore implements PublicContractStore {
         value.paidOn,
         value.version,
         at,
+        value.slowNoticeOn,
       );
     const metadata = { claimId: value.id, version: value.version };
     return this.write(

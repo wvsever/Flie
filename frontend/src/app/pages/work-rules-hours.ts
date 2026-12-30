@@ -61,6 +61,9 @@ const MAX_REFERENCE = 160;
         </p>
         <h1>{{ i18n.t('workRules.title') }}</h1>
         <p class="muted">{{ i18n.t('workRules.intro') }}</p>
+        <p class="small">
+          <a routerLink="/settings/work-rules-text">{{ i18n.t('workRulesText.title') }}</a>
+        </p>
       </header>
       @if (notice(); as notice) {
         <p

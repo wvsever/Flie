@@ -27,10 +27,12 @@ const FOUND: SitePublicContract = {
       recordOn: '2026-03-20',
       invoiceOn: '2026-03-27',
       suspendedDays: 0,
+      slowNoticeOn: null,
       paidOn: '2026-04-04',
     },
   ],
   recordsEvents: true,
+  term: null,
   subcontractors: [
     { name: 'Roofing (synthetic)', level: 1, recognition: 'recorded' },
     { name: 'Painting (synthetic)', level: 3, recognition: 'not-recorded' },
@@ -87,6 +89,30 @@ describe('SitePublicContractCard (BC25)', () => {
     // A subcategory allows two levels.
     expect(parties[1]).toMatch(/level 3 · recognition not recorded .*2 levels/);
     expect(parties[2]).toContain('level not recorded · recorded recognition ended');
+  });
+
+  it('shows where the term stands and the authority’s own stop, in days', async () => {
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    const term = {
+      termCount: 20,
+      termUnit: 'calendar',
+      saturdays: false,
+      startOn: '2026-01-05',
+      extraDays: 0,
+      acceptedDays: [],
+      stoppages: [{ from: '2026-01-06', restartedOn: '2026-01-10' }],
+    } as const;
+    const unpaid = FOUND.claims.map((claim) => ({ ...claim, paidOn: null }));
+    http
+      .expectOne(PATH)
+      .flush({ ...FOUND, claims: unpaid, term: { term, weather: [], daysOff: [] } });
+    await settle(fixture);
+    expect(text()).toContain('Day 20 of 20 calendar days.');
+    expect(text()).toContain('The term ended on 24 Jan 2026.');
+    expect(text()).toContain('4 calendar days within a term of 20');
+    expect(text()).toContain('Claim 1 should have been paid by 3 Apr 2026.');
+    expect(text()).not.toContain('Estimated fine');
   });
 
   it('says when the royal decree does not apply by itself, and leaves its art. 69 out', async () => {

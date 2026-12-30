@@ -3,14 +3,17 @@
  * ADR 0142), trainings (BC74, ADR 0143), apprentices (BC75, ADR 0144) and, encrypted (ADR 0153),
  * flexi-jobs, student contracts, written requests (BC89 to BC91, ADRs 0154 to 0156) and the RVA's
  * numbers for bad-weather notices (BC6, ADR 0091), Dimona references and permit renewals (ADR 0202), the answers of the nine-points sheet (ADR 0212), work away from home (ADR 0214),
+ * kinds of contract (ADR 0240), long service (ADR 0241),
  * and people at a company (ADR 0203). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
  * changed; a record can still be removed. The browser chooses a record's id, so a repeated request
  * returns the same one, and a change names the version read.
  */
 import type { LocalDate } from '../domain/dates';
+import { readDriverCard, type DriverCard } from '../domain/tachographs';
 import { readAwayStay, sameStay, type AwayStay } from '../domain/away-stays';
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import { readApprentice, type Apprentice } from '../domain/apprentices';
+import { readContractKind, type ContractKind } from '../domain/contract-kinds';
 import {
   readCompanyContact,
   readWorkingPartner,
@@ -26,11 +29,14 @@ import {
 import { readFitnessDecision, type FitnessDecision } from '../domain/fitness-decisions';
 import { readFlexiJob, type FlexiJob } from '../domain/flexi-jobs';
 import { isLeaveYear, readLeaveAllowance, type LeaveAllowance } from '../domain/leave-allowances';
+import { readLongService, type LongService } from '../domain/long-service';
 import { isUuid, sameFields, type Body, type ReadFields } from '../domain/office-records';
 import { readNinePoints, type NinePointsAnswers } from '../domain/nine-points';
 import { hasPermission } from '../domain/roles';
 import { readSickPayClaim, type SickPayClaim } from '../domain/sick-pay-claims';
 import { readStudentContract, type StudentContract } from '../domain/student-contracts';
+import { readPreventionContact, type PreventionContact } from '../domain/prevention-contacts';
+import { readCompetentPerson, type CompetentPerson } from '../domain/risky-work';
 import { readTraining, type Training } from '../domain/trainings';
 import {
   readWeatherNoticeNumber,
@@ -85,6 +91,11 @@ export interface Register<F> {
     | 'ninePointsAnswers'
     | 'fitnessDecisions'
     | 'awayStays'
+    | 'preventionContacts'
+    | 'competentPersons'
+    | 'temporaryContracts'
+    | 'longService'
+    | 'driverCards'
     | 'workingPartners'
     | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
@@ -199,6 +210,41 @@ export const AWAY_STAY_REGISTER: Register<AwayStay> = {
   read: readAwayStay,
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   same: sameStay,
+};
+/** Whom the company considers competent for risky work (BC102, ADR 0237), by its own judgement. */
+export const COMPETENT_PERSON_REGISTER: Register<CompetentPerson> = {
+  choice: 'competentPersons',
+  read: readCompetentPerson,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+  anyEmployer: true,
+};
+/** Whom workers can turn to about safety and health (BC110, ADR 0235); few are workers here. */
+export const PREVENTION_CONTACT_REGISTER: Register<PreventionContact> = {
+  choice: 'preventionContacts',
+  read: readPreventionContact,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: workerId === null ? [] : [workerId] }],
+};
+/** The kind, end and signing day of the company's own contracts (BC121, ADR 0240). */
+export const CONTRACT_KIND_REGISTER: Register<ContractKind> = {
+  choice: 'temporaryContracts',
+  read: readContractKind,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+};
+/** The day from which the office counts somebody's years of service (BC126, ADR 0241). */
+export const LONG_SERVICE_REGISTER: Register<LongService> = {
+  choice: 'longService',
+  read: readLongService,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
+};
+/** The end and last download of a driver's tachograph card (BC119, ADR 0248), one line per engagement. */
+export const DRIVER_CARD_REGISTER: Register<DriverCard> = {
+  choice: 'driverCards',
+  read: readDriverCard,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  engagement: (fields) => fields,
 };
 export const WORKING_PARTNER_REGISTER: Register<WorkingPartner> = {
   choice: 'workingPartners',
@@ -415,6 +461,13 @@ export interface LeaveYear {
   /** Approved holiday requests that touch the year; their days carry times, never a reason. */
   readonly holidays: readonly Pick<AbsenceRequest, 'workerId' | 'days'>[];
   readonly engagements: readonly OwnEngagement[];
+  /** Who follows other rules during a closure (BC109, ADR 0239), with the days it is about. */
+  readonly apart: readonly ApartEngagement[];
+}
+
+/** An agency worker, or an own engagement recorded as a student contract or flexi-job. */
+export interface ApartEngagement extends OwnEngagement {
+  readonly kind: 'agency' | 'student-contract' | 'flexi-job';
 }
 
 export interface LeaveYearDeps extends OfficeRecordDeps<LeaveAllowance> {
@@ -422,6 +475,7 @@ export interface LeaveYearDeps extends OfficeRecordDeps<LeaveAllowance> {
   readonly engagements: {
     /** The company's own engagements that touch the range, without erased workers. */
     ownBetween(from: LocalDate, to: LocalDate): Promise<OwnEngagement[]>;
+    apartBetween(from: LocalDate, to: LocalDate): Promise<ApartEngagement[]>;
   };
 }
 
@@ -435,13 +489,15 @@ export async function readLeaveYear(
   if (!allowed.ok) return allowed;
   const year = Number(raw);
   if (!isLeaveYear(year)) return fail({ kind: 'invalid', field: 'year', reason: 'range' });
-  if (!(await currentChoices(deps.choices)).leaveBalance)
-    return ok({ enabled: false, year, allowances: [], holidays: [], engagements: [] });
+  const choices = await currentChoices(deps.choices);
+  if (!choices.leaveBalance)
+    return ok({ enabled: false, year, allowances: [], holidays: [], engagements: [], apart: [] });
   const [from, to] = [`${year}-01-01`, `${year}-12-31`];
-  const [allowances, holidays, engagements] = await Promise.all([
+  const [allowances, holidays, engagements, apart] = await Promise.all([
     deps.records.list(),
     deps.absenceRequests.approvedHolidaysBetween(from, to),
     deps.engagements.ownBetween(from, to),
+    deps.engagements.apartBetween(from, to),
   ]);
   return ok({
     enabled: true,
@@ -449,5 +505,10 @@ export async function readLeaveYear(
     allowances: allowances.filter((allowance) => allowance.year === year),
     holidays: holidays.map(({ workerId, days }) => ({ workerId, days })),
     engagements,
+    // A list the company switched off says nothing here either.
+    apart: apart.filter(
+      ({ kind }) =>
+        kind === 'agency' || (kind === 'flexi-job' ? choices.flexiJobs : choices.studentContracts),
+    ),
   });
 }

@@ -12,6 +12,14 @@ export const REQUESTS_PATH = '/purchase-requests';
 export const ORDERS_PATH = '/purchase-orders';
 export const deliveryPath = (orderId: string): string => `${ORDERS_PATH}/${orderId}/deliveries`;
 
+export const damagePath = (deliveryId: string): string =>
+  `/purchase-deliveries/${deliveryId}/damage`;
+
+/** Whether an action waiting on this phone reports damage, and on which delivery (BC116). */
+export function damagedDelivery(path: string): string | null {
+  return /^\/purchase-deliveries\/([^/]+)\/damage$/.exec(path)?.[1] ?? null;
+}
+
 /** Whether an action waiting on this phone is a delivery, and of which order. */
 export function deliveredOrder(path: string): string | null {
   return /^\/purchase-orders\/([^/]+)\/deliveries$/.exec(path)?.[1] ?? null;

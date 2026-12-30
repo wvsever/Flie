@@ -27,12 +27,14 @@ const SUBCATEGORIES: Readonly<Record<string, readonly number[]>> = {
 };
 /** P and T only group their subcategories; the decree gives them no recognition of their own. */
 const GROUPS_ONLY = ['P', 'T'];
-const CODES: ReadonlySet<string> = new Set(
-  Object.entries(SUBCATEGORIES).flatMap(([letter, numbers]) => [
+/** Every code a recognition can have, by letter. */
+export const RECOGNITION_CATEGORIES: readonly string[] = Object.entries(SUBCATEGORIES).flatMap(
+  ([letter, numbers]) => [
     ...(GROUPS_ONLY.includes(letter) ? [] : [letter]),
     ...numbers.map((number) => `${letter}${String(number)}`),
-  ]),
+  ],
 );
+const CODES: ReadonlySet<string> = new Set(RECOGNITION_CATEGORIES);
 
 export const isRecognitionCategory = (raw: unknown): raw is string =>
   typeof raw === 'string' && CODES.has(raw);

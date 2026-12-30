@@ -32,6 +32,18 @@ export const HELD_DOCUMENT_CENTS = `COALESCE((
     WHERE r.held_id = h.id AND r.released_on IS NOT NULL), 0))
   FROM held_amounts h WHERE h.supplier_invoice_id = d.id), 0)`;
 
+/**
+ * What the company contested on invoice `d` and is still in dispute (BC124), with VAT: nothing once
+ * the two agreed or a person approved the invoice, and less by each credit note set off since.
+ */
+export const DISPUTED_DOCUMENT_CENTS = `COALESCE((
+  SELECT max(0, a.disputed_cents - COALESCE((SELECT SUM(s.amount_cents)
+    FROM supplier_invoice_settlements s WHERE s.invoice_id = d.id
+      AND s.credit_note_id IS NOT NULL AND s.recorded_at >= a.contested_at), 0))
+  FROM supplier_invoice_answers a WHERE a.invoice_id = d.id AND a.contested_at IS NOT NULL
+    AND a.solved_on IS NULL AND NOT EXISTS (SELECT 1 FROM supplier_invoice_orders o
+      WHERE o.invoice_id = d.id AND o.state = 'approved')), 0)`;
+
 const LEFT = (paymentId: string): string => `(${paymentTotal(paymentId)} - COALESCE((
   SELECT SUM(s.amount_cents) FROM supplier_invoice_settlements s
   WHERE s.payment_id = ${paymentId}), 0))`;
@@ -69,6 +81,7 @@ export class D1SettlementStore implements SettlementStore {
            d.number, d.issued_on AS issuedOn, d.due_on AS dueOn, d.project_id AS projectId,
            d.net_cents AS netCents, d.vat_cents AS vatCents, ${OPEN_DOCUMENT_CENTS} AS openCents,
            ${HELD_DOCUMENT_CENTS} AS heldCents,
+           ${DISPUTED_DOCUMENT_CENTS} AS disputedCents,
            o.state AS approval
          FROM supplier_invoices d LEFT JOIN supplier_invoice_orders o ON o.invoice_id = d.id
          ORDER BY d.issued_on DESC, d.recorded_at DESC, d.id LIMIT ?`,

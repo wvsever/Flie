@@ -35,6 +35,10 @@ export interface LeaveYear {
     readonly days: readonly Pick<RequestDay, 'date' | 'startsAt' | 'endsAt'>[];
   }[];
   readonly engagements: readonly OwnEngagement[];
+  /** Agency workers, and own engagements recorded as a student contract or flexi-job (BC109). */
+  readonly apart?: readonly (OwnEngagement & {
+    readonly kind: 'agency' | 'student-contract' | 'flexi-job';
+  })[];
 }
 
 export interface LeaveCount {
@@ -46,36 +50,56 @@ export interface LeaveCount {
   readonly left: number | null;
 }
 
-const engagedOn = (engagements: readonly OwnEngagement[], date: string): boolean =>
+export const engagedOn = (engagements: readonly OwnEngagement[], date: string): boolean =>
   engagements.some(({ startsOn, endsOn }) => startsOn <= date && (endsOn ?? date) >= date);
+
+/** A day of a five-day week that the calendar leaves for work. */
+const countsAsDay = (daysOff: readonly DayOff[], date: string): boolean =>
+  weekday(date) !== 0 && weekday(date) !== 6 && notHolidayDayOn(daysOff, date) === null;
+
+/** Approved holiday of the year per day, in half days; a day never counts for more than two. */
+export function takenDays(
+  workerId: string,
+  { year, holidays }: Pick<LeaveYear, 'year' | 'holidays'>,
+  daysOff: readonly DayOff[],
+): ReadonlyMap<string, number> {
+  const taken = new Map<string, number>();
+  for (const request of holidays)
+    if (request.workerId === workerId)
+      for (const day of request.days)
+        if (day.date.startsWith(`${year}-`) && countsAsDay(daysOff, day.date))
+          taken.set(day.date, Math.min(2, (taken.get(day.date) ?? 0) + (isWholeDay(day) ? 2 : 1)));
+  return taken;
+}
+
+/** The days of one closure in the year on which there would be work. */
+export function closureDates(entry: DayOff, year: number, daysOff: readonly DayOff[]): string[] {
+  const dates: string[] = [];
+  const last = entry.endsOn < `${year}-12-31` ? entry.endsOn : `${year}-12-31`;
+  for (
+    let date = entry.startsOn < `${year}-01-01` ? `${year}-01-01` : entry.startsOn;
+    date <= last;
+    date = shiftDays(date, 1)
+  )
+    if (countsAsDay(daysOff, date)) dates.push(date);
+  return dates;
+}
 
 export function leaveCount(
   workerId: string,
   read: LeaveYear,
   daysOff: readonly DayOff[],
 ): LeaveCount {
-  const [from, to] = [`${read.year}-01-01`, `${read.year}-12-31`];
-  const counts = (date: string): boolean =>
-    weekday(date) !== 0 && weekday(date) !== 6 && notHolidayDayOn(daysOff, date) === null;
-  const taken = new Map<string, number>();
-  for (const request of read.holidays)
-    if (request.workerId === workerId)
-      for (const day of request.days)
-        if (day.date >= from && day.date <= to && counts(day.date))
-          // A part of a day is half a day, and a day never counts for more than one.
-          taken.set(day.date, Math.min(2, (taken.get(day.date) ?? 0) + (isWholeDay(day) ? 2 : 1)));
+  const taken = takenDays(workerId, read, daysOff);
   const approved = [...taken.values()].reduce((sum, halves) => sum + halves, 0);
 
   const own = read.engagements.filter((engagement) => engagement.workerId === workerId);
-  const closed = new Set<string>();
-  for (const entry of daysOff)
-    if (entry.kind === 'building-holiday')
-      for (
-        let date = entry.startsOn < from ? from : entry.startsOn;
-        date <= entry.endsOn && date <= to;
-        date = shiftDays(date, 1)
-      )
-        if (counts(date) && engagedOn(own, date)) closed.add(date);
+  const closed = new Set(
+    daysOff
+      .filter((entry) => entry.kind === 'building-holiday')
+      .flatMap((entry) => closureDates(entry, read.year, daysOff))
+      .filter((date) => engagedOn(own, date)),
+  );
   // A closure inside approved leave is counted once.
   const closure = [...closed].reduce((sum, date) => sum + 2 - (taken.get(date) ?? 0), 0);
 

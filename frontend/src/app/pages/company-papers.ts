@@ -31,6 +31,7 @@ import { RegisterPage, type Register } from './register-page';
         <p class="muted">{{ i18n.t('companyPapers.hint') }}</p>
         <p>
           <a routerLink="/office-year">{{ i18n.t('officeYear.title') }}</a> ·
+          <a routerLink="/own-premises">{{ i18n.t('premises.title') }}</a> ·
           <a routerLink="/damage-files">{{ i18n.t('damage.title') }}</a> ·
           <a routerLink="/settings/choices">{{ i18n.t('choices.officeMail.title') }}</a>
         </p>

@@ -1442,6 +1442,17 @@ async function projectCertificates(): Promise<void> {
       id: randomUUID(),
       ...line,
     });
+  // The company builds the flats to sell, and the deed alone does not pass the duty on (BC101).
+  await api('admin', 'PUT', `/projects/${projectIds.flats}/energy-declaration`, {
+    version: 0,
+    toSell: true,
+    newBuilding: true,
+    permitOn: addDays(today, -500),
+    reporterOn: addDays(today, -520),
+    startDeclaredOn: addDays(today, -420),
+    deedClauseOn: addDays(today, -60),
+    interimReportOn: addDays(today, -60),
+  });
 }
 
 /**
@@ -1577,6 +1588,51 @@ async function publicContract(): Promise<void> {
     receivedOn: addDays(today, -80),
     receivedCents: 3_226_667,
   });
+  // The term of 120 working days, with a stop of two weeks the town ordered (BC97, BC117).
+  await api('admin', 'PUT', `/projects/${project}/public-term`, {
+    version: 0,
+    termCount: 120,
+    termUnit: 'working',
+    saturdays: false,
+    startLetterOn: addDays(today, -105),
+    startOn: addDays(today, -84),
+    largeWorks: false,
+    termCriterion: false,
+    extraDays: 0,
+    acceptedDays: [],
+    stoppages: [{ from: addDays(today, -42), restartedOn: addDays(today, -28) }],
+  });
+  // Finished works kept as references (BC114, ADR 0224): one certificate is still to be asked.
+  for (const reference of [
+    {
+      title: text.references.roof,
+      amountCents: 6_000_000,
+      startedOn: addDays(today, -700),
+      endedOn: addDays(today, -610),
+      certificateAskedOn: addDays(today, -600),
+      certificateReceivedOn: addDays(today, -570),
+    },
+    {
+      title: text.references.gutters,
+      amountCents: 9_200_000,
+      startedOn: addDays(today, -500),
+      endedOn: addDays(today, -400),
+      certificateAskedOn: addDays(today, -40),
+    },
+    {
+      title: text.references.hall,
+      amountCents: 18_000_000,
+      shareBasisPoints: 4_000,
+      startedOn: addDays(today, -380),
+      endedOn: addDays(today, -200),
+    },
+  ])
+    await api('admin', 'POST', '/project-references', {
+      id: randomUUID(),
+      client: text.town,
+      category: 'D8',
+      ...reference,
+    });
   const received = { projectId: project, version: 0, suspendedDays: 0 };
   const [paid, open] = [randomUUID(), randomUUID()];
   await api('admin', 'PUT', `/public-claims/${paid}`, {
@@ -2504,8 +2560,9 @@ async function purchases(): Promise<number> {
       { ...screws, unitPriceCents: 890 },
     ],
   );
+  const boardDelivery = randomUUID();
   await api('sup1', 'POST', `/purchase-orders/${boardOrder}/deliveries`, {
-    id: randomUUID(),
+    id: boardDelivery,
     deliveredOn: delivered,
     noteNumber: 'LB-20418',
     note: words.damaged,
@@ -2513,6 +2570,11 @@ async function purchases(): Promise<number> {
       { orderLine: 1, quantityThousandths: 8_000 },
       { orderLine: 2, quantityThousandths: 2_000 },
     ],
+  });
+  // The two broken boards came with a carrier: the letter must go within two days (BC116).
+  await api('sup1', 'POST', `/purchase-deliveries/${boardDelivery}/damage`, {
+    foundOn: delivered,
+    note: words.damaged,
   });
   // The supplier invoiced all ten boards: unapproved until the office says why (BC13).
   const invoice = randomUUID();
@@ -2537,6 +2599,51 @@ async function purchases(): Promise<number> {
         ],
       },
     ],
+  });
+  // The office contested the two broken boards, with VAT (BC124).
+  await api('admin', 'PUT', `/supplier-invoices/${invoice}/answer`, {
+    version: 0,
+    answer: 'contested',
+    answeredOn: today,
+    disputedCents: 2_771,
+    letter: words.contest,
+    solvedOn: null,
+  });
+  // Recycled rubble for a temporary road, to take away before the acceptance (BC104).
+  const laidOn = addDays(today, -20);
+  const rubble = randomUUID();
+  const rubbleDelivery = randomUUID();
+  await api('admin', 'POST', '/purchase-orders', {
+    id: rubble,
+    requestId: null,
+    requestVersion: null,
+    completesRequest: false,
+    worksiteId: siteIds.mechelen,
+    supplierName: words.crusher,
+    supplierNumber: null,
+    reference: 'BST-0109',
+    orderedOn: addDays(laidOn, -4),
+    expectedOn: laidOn,
+    lines: [{ ...line(words.granulate, 60, 'tonne'), unitPriceCents: 1_250, requestLine: null }],
+  });
+  await api('admin', 'POST', `/purchase-orders/${rubble}/deliveries`, {
+    id: rubbleDelivery,
+    deliveredOn: laidOn,
+    noteNumber: 'SYNTH-BON-7',
+    note: null,
+    lines: [{ orderLine: 1, quantityThousandths: 60_000 }],
+  });
+  await api('admin', 'PUT', `/recycled-loads/${rubbleDelivery}`, {
+    version: 0,
+    paper: 'delivery-note',
+    paperReference: 'SYNTH-CERT-7',
+    usedFor: 'access',
+    temporary: true,
+    place: words.track,
+    laidOn,
+    acceptanceOn: addDays(today, 24),
+    outcome: null,
+    outcomeOn: null,
   });
   const pipe = line(words.pipe, 12, 'metre');
   await order(
@@ -3122,6 +3229,8 @@ async function companyChoices(): Promise<{
     // Boilers and cooling in service, and energy evidence per project: on here only (ADR 0116, 0117).
     maintenanceRegister: true,
     energyEvidence: true,
+    // An estimate of the number of people; on here only (ADR 0232).
+    headcountNotice: true,
     workerItems: true,
     workerEnergyPhoto: true,
     // Complaints and repairs after handover; also on here only (ADR 0130).
@@ -3136,6 +3245,9 @@ async function companyChoices(): Promise<{
     // no key (ADR 0151).
     pollutionLog: true,
     pumpingLog: true,
+    // Site power per site (ADR 0247); on in the demo only. Letters to the neighbours, parking signs and
+    // drivers' cards stay off: they are kept encrypted too.
+    sitePower: true,
     // What supervisors record on site on public works; on in the demo only (ADR 0097).
     publicSiteEvents: true,
     // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
@@ -3200,6 +3312,10 @@ async function companyChoices(): Promise<{
     siteDamageEntry: true,
     // Supervisors read the accepted work without prices (ADR 0067); off in a new installation.
     siteQuotedWork: true,
+    // Supplier invoices without an answer are named after two weeks (ADR 0226), and who was told
+    // about a recalled product can be kept (ADR 0228); both off in a new installation.
+    invoiceAnswerDays: 14,
+    productRecalls: true,
     // Phones keep the drawings opened to today's sites (ADR 0188); off in a new installation.
     keepSiteDocuments: true,
     // Supervisors record hours with a supplement for their crew (ADR 0118); off in a new installation.
@@ -3385,6 +3501,20 @@ async function siteLogs(): Promise<string> {
       readOn: addDays(started, offset),
       litres,
     });
+  // Site power (BC112, ADR 0247): connected a week after the agreed day, the check not recorded.
+  await api('admin', 'POST', `/worksites/${siteIds.ghent}/power-cards`, {
+    id: randomUUID(),
+    kind: 'temporary',
+    reference: 'SYNTH-GRID-1',
+    askedOn: addDays(today, -60),
+    promisedOn: addDays(today, -20),
+    connectedOn: addDays(today, -13),
+  });
+  const { cards } = await api<{ cards: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.ghent}/power`,
+  );
   const { events, notices } = await api<{ events: unknown[]; notices: unknown[] }>(
     'admin',
     'GET',
@@ -3395,7 +3525,7 @@ async function siteLogs(): Promise<string> {
     'GET',
     `/worksites/${siteIds.ghent}/pumping`,
   );
-  return [events, notices, jobs, readings].map((list) => list.length).join();
+  return [events, notices, jobs, readings, cards].map((list) => list.length).join();
 }
 
 /**
@@ -5115,12 +5245,127 @@ async function officeRegisters(vehicleId: string): Promise<number> {
       reading,
       note: 'SYNTH-INV',
     });
-  const due = await api<Record<'papers' | 'tools' | 'damage', number>>(
+  // An own yard over three Flemish limits, its dates and fire file (BC100, BC120), and the pay days
+  // the office follows, with a payment plan (BC105). No tick on a line's own day: the snapshot
+  // moves every date by the same number of days, and a line has fixed days of the month.
+  const notificationId = await add('/company-papers', {
+    kind: 'permit',
+    name: words.notification,
+    reference: 'SYNTH-OMV-1',
+    startsOn: addDays(today, -700),
+    keptAt: words.binder,
+  });
+  const premiseId = await add('/own-premises', {
+    name: words.yard,
+    region: 'flanders',
+    paperId: notificationId,
+    vehicleCount: 5,
+    dieselKg: 1_000,
+    dieselFlame: 'yes',
+    gasLitres: 330,
+    smallPacks: 35,
+  });
+  for (const [kind, lastAgo, nextIn] of [
+    ['tank', 1_075, 20],
+    ['extinguishers', 295, 70],
+    ['electricity', 900, 925],
+  ] as const)
+    await add('/premise-checks', {
+      premiseId,
+      kind,
+      lastOn: addDays(today, -lastAgo),
+      nextOn: addDays(today, nextIn),
+    });
+  for (const part of ['risk-analysis', 'evacuation-plan', 'equipment-list'])
+    await add('/fire-parts', {
+      premiseId,
+      part,
+      keptAt: words.binder,
+      updatedOn: addDays(today, -295),
+    });
+  await add('/fire-parts', { premiseId, part: 'derogations', notForUs: words.noDerogation });
+  await add('/fire-drills', {
+    premiseId,
+    heldOn: addDays(today, -240),
+    minutes: 4,
+    people: 12,
+    findings: words.drillFindings,
+  });
+  for (const line of ['advance', 'stamps'])
+    await add('/pay-lines', { line, firstOn: addDays(today, 1) });
+  for (const days of [5, 35, 66])
+    await add('/pay-days', { kind: 'plan', dueOn: addDays(today, days), amountCents: 62_500 });
+  // The prevention service's bill (BC107), the work rules (BC108) and quartz dust (BC94), invented.
+  await add('/prevention-service-years', {
+    year,
+    tariffGroup: 5,
+    rateCents: 12_000,
+    billedCents: 138_000,
+    invoiceNumber: 'SYNTH-PREV-1',
+    ownAdviser: 'no',
+    visitedOn: addDays(today, -90),
+  });
+  for (const [item, answer] of [
+    ['review', 'yes'],
+    ['works-council', 'no'],
+    ['sick-contact', 'no'],
+  ])
+    await add('/work-rules-items', { item, answer, checkedOn: addDays(today, -20) });
+  await add('/work-rules-changes', {
+    name: words.rulesChange,
+    procedure: 'posting',
+    postedOn: addDays(today, -6),
+    remarks: null,
+    startsOn: null,
+    sentOn: null,
+    handedOn: null,
+  });
+  await add('/work-rules-copies', { worksiteId: siteIds.mechelen, placedOn: addDays(today, -40) });
+  await add('/dust-kinds', {
+    kind: 'quartz',
+    work: words.dustWork,
+    water: 'yes',
+    extraction: 'yes',
+    vacuum: 'yes',
+    mask: 'ffp3',
+    analysisOn: addDays(today, -340),
+  });
+  await add('/safety-qualifications', {
+    workerId: workerOf('e3'),
+    kind: 'dust-instruction',
+    obtainedOn: addDays(today, -120),
+    validUntil: addDays(today, 244),
+  });
+  // Its tachograph, to download again within days (BC119, ADR 0248).
+  await api('admin', 'PUT', `/vehicles/${vehicleId}/tachograph`, {
+    needed: true,
+    downloadedOn: addDays(today, -56),
+    inspectedOn: addDays(today, -300),
+    version: 0,
+  });
+  // A second drill that stayed on the site in the Netherlands (BC122, ADR 0249).
+  const { worksites } = await api<{ worksites: { id: string; country: string }[] }>(
+    'admin',
+    'GET',
+    '/worksites',
+  );
+  await add('/equipment-abroad', {
+    number: 1,
+    worksiteId: worksites.find(({ country }) => country === 'NL')?.id ?? null,
+    leftOn: addDays(today, -14),
+    country: 'NL',
+    recipient: text.abroad.address,
+    name: words.drill,
+    identifier: 'SYNTH-DRILL-2',
+    quantity: 1,
+    valueCents: 42_000,
+  });
+  const due = await api<Record<'papers' | 'tools' | 'damage' | 'premises', number>>(
     'admin',
     'GET',
     '/office-due',
   );
-  return due.papers + due.tools + due.damage;
+  return due.papers + due.tools + due.damage + due.premises;
 }
 
 /**
@@ -6032,8 +6277,15 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
   // Sealed with this installation's key, which the public demo does not have (ADR 0151).
   'sign_records',
+  // Sealed too (BC102, ADR 0237).
+  'scaffold_inspections',
+  'street_records',
 ]);
 const DATE_COLUMNS = new Set([
+  // Own buildings with their fire file, and pay days (BC100, BC105, BC120).
+  'first_on',
+  'last_on',
+  'updated_on',
   // The last day to have a snag ready (BC19).
   'fix_by',
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
@@ -6055,6 +6307,13 @@ const DATE_COLUMNS = new Set([
   'occurred_on',
   'answer_by',
   'figures_sent_on',
+  // The term of a public works contract, a late payment (BC97, BC117) and references (BC114).
+  'start_letter_on',
+  'start_on',
+  'balance_paid_on',
+  'slow_notice_on',
+  'certificate_asked_on',
+  'certificate_received_on',
   // The statement on wages due in the chain (BC36).
   'wage_statement_signed_on',
   // Appliances in service and energy evidence (BC57, BC62).
@@ -6143,6 +6402,33 @@ const DATE_COLUMNS = new Set([
   'answer_by',
   'counted_on',
   'cost_on',
+  // Damaged goods, recycled material and recalled products (BC104, BC106, BC116, BC124).
+  'found_on',
+  'laid_on',
+  'acceptance_on',
+  'solved_on',
+  'through',
+  // The prevention registers (BC94, BC107, BC108).
+  'analysis_on',
+  'handed_on',
+  'visited_on',
+  // The energy declaration of a project built to sell (BC101).
+  'reporter_on',
+  'start_declared_on',
+  'permit_on',
+  'first_use_on',
+  'works_ended_on',
+  'deed_clause_on',
+  'interim_report_on',
+  'data_given_on',
+  'certificate_given_on',
+  // Site power, tachographs and equipment abroad (BC112, BC119, BC122).
+  'promised_on',
+  'connected_on',
+  'claimed_on',
+  'end_asked_on',
+  'downloaded_on',
+  'left_on',
   // Damage files (BC73).
   'happened_on',
   // Pollution notices (BC84).
@@ -6255,7 +6541,10 @@ const DATE_COLUMNS = new Set([
   'counts_from',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
-const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
+const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix' | 'days' | 'stops'> = {
+  // The accepted bad-weather days and the stops of a public works contract (BC97, BC117).
+  'public_terms.accepted_days': 'days',
+  'public_terms.stoppages': 'stops',
   'schedule_revisions.shifts': 'plan',
   'schedule_revision_parts.shifts': 'plan',
   'audit_events.metadata': 'audit',
@@ -6360,6 +6649,14 @@ async function writeSnapshot(file: string): Promise<string> {
       if (json === 'plan') {
         return `(SELECT json_group_array(json_set(j.value, '$.date', date(json_extract(j.value, '$.date'), '{{DAYS}} days'))) FROM json_each(${c}) AS j)`;
       }
+      if (json === 'days') {
+        return `(SELECT json_group_array(date(j.value, '{{DAYS}} days')) FROM json_each(${c}) AS j)`;
+      }
+      if (json === 'stops') {
+        const moved = (field: string): string =>
+          `date(json_extract(j.value, '$.${field}'), '{{DAYS}} days')`;
+        return `(SELECT json_group_array(json_object('from', ${moved('from')}, 'restartedOn', ${moved('restartedOn')})) FROM json_each(${c}) AS j)`;
+      }
       if (json === 'audit') {
         const at = `json_extract(${c}, '$.occurredAt')`;
         // Weeks marked as given to payroll are a list of Mondays (ADR 0199).
@@ -6370,8 +6667,11 @@ async function writeSnapshot(file: string): Promise<string> {
         const slash = `instr(${c}, '/')`;
         return `CASE WHEN ${c} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN date(${c}, '{{DAYS}} days') WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
       }
-      if (table === 'leave_allowances' && column === 'year') {
-        // The year the demo's current week moves to (BC71).
+      if (
+        (table === 'leave_allowances' || table === 'prevention_service_years') &&
+        column === 'year'
+      ) {
+        // The year the demo's current week moves to (BC71, BC107).
         return `CAST(strftime('%Y', '${thisMonday}', '{{DAYS}} days') AS INTEGER)`;
       }
       if (table === 'company_choice_values' && column === 'value') {
@@ -6923,7 +7223,10 @@ async function main(): Promise<void> {
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
-      ['a lease, a hired digger and a theft for the office to look at', officeDue === 3],
+      [
+        'a lease, a hired digger, a theft and a fuel tank for the office to look at',
+        officeDue === 4,
+      ],
       ['a letter about a van to answer, and one answered', letters === 2],
       [
         'one late customer invoice, one quotation to ask about, one overdue supplier invoice and one claim to enter',
@@ -6944,7 +7247,10 @@ async function main(): Promise<void> {
         "the office's lists: a certificate to send, holiday days, two trainings, an apprentice",
         registers === '1,6,2,1',
       ],
-      ['a spill with the client told, and pumping with six readings', logs === '1,1,1,6'],
+      [
+        'a spill with the client told, pumping with six readings, and a power card',
+        logs === '1,1,1,6,1',
+      ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.
@@ -7058,7 +7364,7 @@ async function main(): Promise<void> {
         purchased === 3 &&
           purchaseList.invoices.filter((invoice) => invoice.state === 'open').length === 1 &&
           purchaseList.requests.filter((r) => r.state === 'open').length === 1 &&
-          purchaseList.orders.length === 2 &&
+          purchaseList.orders.length === 3 &&
           purchaseList.orders.some((o) => o.deliveries[0]?.lines[0]?.quantityThousandths === 8_000),
       ],
       [

@@ -76,10 +76,15 @@ export abstract class RegisterPage<T extends Line> implements OnInit {
     return this.i18n.formatLocalDate(day);
   }
 
+  /** What the form shows for a line. */
+  protected values(record: T): FieldValues {
+    return { ...(record as unknown as FieldValues) };
+  }
+
   protected edit(record: T): void {
     this.message.set(null);
     this.editing.set(record);
-    this.value.set({ ...(record as unknown as FieldValues) });
+    this.value.set(this.values(record));
     this.focusForm();
   }
 
@@ -161,6 +166,6 @@ export abstract class RegisterPage<T extends Line> implements OnInit {
       return;
     }
     this.editing.set(current);
-    this.value.set({ ...(current as unknown as FieldValues) });
+    this.value.set(this.values(current));
   }
 }

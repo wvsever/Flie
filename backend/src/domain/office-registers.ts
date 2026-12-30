@@ -1,11 +1,17 @@
 /**
  * The office's plain registers (ADRs 0137 to 0140): the company's papers and yearly tasks (BC67),
  * tools and things handed to workers (BC72), damage and theft files (BC73) and what is on board of
- * a vehicle (BC78). Each is a list of lines an administrator types, changes and removes, so each is
+ * a vehicle (BC78); the company's own buildings, pay days and fire file (ADRs 0230 to 0233); and
+ * finished works kept as references (BC114). Each is a list of lines an administrator types,
+ * changes and removes, so each is
  * described once here: its table, its fields and what may stand in them. A rule that spans fields
  * is the register's `check`. Pure data and functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { HEADCOUNT_LINES } from './headcount';
+import { isDayOfLine, isPayLine, PAY_LINES } from './pay-days';
+import { RECOGNITION_CATEGORIES } from './recognitions';
+import { addDays } from './timesheets';
 import { textLine } from './site-safety-records';
 
 export type RegisterValue = string | number | null;
@@ -40,7 +46,7 @@ export interface RegisterSpec {
   /** It only bounds the listing. */
   readonly max: number;
   /** The company choice without which nothing is listed, added or changed. */
-  readonly choice?: 'workerItems';
+  readonly choice?: 'workerItems' | 'headcountNotice' | 'preventionContacts';
   /** Keeps where a line was before, in `tool_places` (BC72). */
   readonly keepsPlaces?: true;
   readonly check?: (fields: RegisterFields) => Problem | null;
@@ -80,6 +86,41 @@ export const VEHICLE_COST_KINDS = [
   'inspection',
   'lease',
   'other',
+] as const;
+
+/** What comes back at an own building (BC100); the last three belong to its fire file (BC120). */
+export const PREMISE_CHECK_KINDS = [
+  'tank',
+  'separator',
+  'declaration',
+  'soil',
+  'other',
+  'extinguishers',
+  'heating',
+  'electricity',
+] as const;
+
+/** The eleven parts of the fire prevention file: Code on well-being at work, art. III.3-24. */
+export const FIRE_PARTS = [
+  'risk-analysis',
+  'fire-service',
+  'procedures',
+  'evacuation-plan',
+  'intervention-file',
+  'exercise-findings',
+  'equipment-list',
+  'check-days',
+  'derogations',
+  'advice',
+  'information',
+] as const;
+
+/** The EU states beside Belgium: goods taken there and back are on the list for VAT, not at customs. */
+export const OTHER_EU_COUNTRIES = [
+  ...['AT', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE'],
+  ...['IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK'],
+  // Northern Ireland counts as a member state for goods (VAT Code, art. 1, § 3bis).
+  'XI',
 ] as const;
 
 export const REGISTERS = {
@@ -321,6 +362,41 @@ export const REGISTERS = {
     order: 'vehicle_id, created_at, id',
     max: 2000,
   },
+  /** Own tools and machines sent to a site in another EU country: the list for VAT (BC122, ADR 0249). */
+  equipmentAbroad: {
+    table: 'equipment_abroad',
+    resource: 'equipment-abroad',
+    fields: {
+      number: { column: 'number', type: 'number', min: 1, max: 999_999, required: true },
+      toolId: { column: 'tool_id', type: 'id' },
+      worksiteId: { column: 'worksite_id', type: 'id' },
+      leftOn: { column: 'left_on', type: 'day', required: true, past: true },
+      country: { column: 'country', type: 'choice', values: OTHER_EU_COUNTRIES, required: true },
+      recipient: { column: 'recipient', type: 'text', max: 200, required: true },
+      vatNumber: { column: 'vat_number', type: 'text', max: 20 },
+      name: { column: 'name', type: 'text', max: 80, required: true },
+      identifier: { column: 'identifier', type: 'text', max: 40 },
+      quantity: { column: 'quantity', type: 'number', min: 1, max: 9999, required: true },
+      valueCents: { column: 'value_cents', type: 'number', min: 0, max: 100_000_000_000 },
+      document: { column: 'document', type: 'text', max: 60 },
+      returnedOn: { column: 'returned_on', type: 'day', past: true },
+      returnedQuantity: { column: 'returned_quantity', type: 'number', min: 0, max: 9999 },
+      notReturned: { column: 'not_returned', type: 'text', max: 160 },
+      invoices: { column: 'invoices', type: 'text', max: 160 },
+    },
+    audit: ['number', 'country'],
+    order: 'number DESC, id',
+    max: 5000,
+    check: (fields) => {
+      const back = fields['returnedQuantity'];
+      const left = fields['quantity'];
+      if (typeof back === 'number' && typeof left === 'number') {
+        if (back > left) return ['returnedQuantity', 'order'];
+        if (back > 0 && fields['returnedOn'] === null) return ['returnedOn', 'required'];
+      }
+      return ordered(fields, [['leftOn', 'returnedOn']]);
+    },
+  },
   vehicleCosts: {
     table: 'vehicle_costs',
     resource: 'vehicle-cost',
@@ -341,6 +417,294 @@ export const REGISTERS = {
     audit: ['vehicleId', 'kind'],
     order: 'cost_on DESC, created_at DESC, id',
     max: 10_000,
+  },
+  /** Our own yards, workshops and offices (BC100, ADR 0230). A count left empty is not known. */
+  ownPremises: {
+    table: 'own_premises',
+    resource: 'own-premise',
+    fields: {
+      name: { column: 'name', type: 'text', max: 80, required: true },
+      region: {
+        column: 'region',
+        type: 'choice',
+        values: ['flanders', 'brussels', 'wallonia'],
+        required: true,
+      },
+      paperId: { column: 'paper_id', type: 'id' },
+      vehicleCount: { column: 'vehicle_count', type: 'number', min: 0, max: 9_999 },
+      dieselKg: { column: 'diesel_kg', type: 'number', min: 0, max: 999_999 },
+      dieselFlame: { column: 'diesel_flame', type: 'choice', values: ['yes', 'no'] },
+      gasLitres: { column: 'gas_litres', type: 'number', min: 0, max: 999_999 },
+      smallPacks: { column: 'small_packs', type: 'number', min: 0, max: 999_999 },
+      compressorWatts: { column: 'compressor_watts', type: 'number', min: 0, max: 99_999_999 },
+      woodWatts: { column: 'wood_watts', type: 'number', min: 0, max: 99_999_999 },
+      closedOn: { column: 'closed_on', type: 'day', past: true },
+    },
+    audit: ['region', 'closedOn'],
+    order: 'closed_on IS NOT NULL, name COLLATE NOCASE, id',
+    max: 100,
+  },
+  premiseChecks: {
+    table: 'premise_checks',
+    resource: 'premise-check',
+    fields: {
+      premiseId: { column: 'premise_id', type: 'id', required: true },
+      kind: { column: 'kind', type: 'choice', values: PREMISE_CHECK_KINDS, required: true },
+      name: { column: 'name', type: 'text', max: 80 },
+      lastOn: { column: 'last_on', type: 'day', past: true },
+      nextOn: { column: 'next_on', type: 'day' },
+      note: { column: 'note', type: 'text', max: 200 },
+    },
+    audit: ['premiseId', 'kind', 'lastOn', 'nextOn'],
+    order: 'last_on IS NOT NULL, last_on DESC, created_at DESC, id',
+    max: 2000,
+    check: (fields) =>
+      fields['lastOn'] === null && fields['nextOn'] === null
+        ? ['nextOn', 'required']
+        : ordered(fields, [['lastOn', 'nextOn']]),
+  },
+  /** Which of the company's pay days Flie reminds of (BC105, ADR 0231); none by default. */
+  payLines: {
+    table: 'pay_lines',
+    resource: 'pay-line',
+    fields: {
+      line: { column: 'line', type: 'choice', values: PAY_LINES, required: true },
+      firstOn: { column: 'first_on', type: 'day', required: true },
+    },
+    audit: ['line', 'firstOn'],
+    order: 'line, id',
+    max: PAY_LINES.length,
+    check: ({ firstOn }) => (String(firstOn) < '2020-01-01' ? ['firstOn', 'range'] : null),
+  },
+  payDays: {
+    table: 'pay_days',
+    resource: 'pay-day',
+    fields: {
+      kind: {
+        column: 'kind',
+        type: 'choice',
+        values: [...PAY_LINES, 'plan', 'other'],
+        required: true,
+      },
+      dueOn: { column: 'due_on', type: 'day', required: true },
+      amountCents: { column: 'amount_cents', type: 'number', min: 0, max: 10_000_000_000 },
+      outcome: { column: 'outcome', type: 'choice', values: ['done', 'not-needed'] },
+      doneOn: { column: 'done_on', type: 'day', past: true },
+      note: { column: 'note', type: 'text', max: 100 },
+    },
+    audit: ['kind', 'dueOn', 'outcome'],
+    order: 'due_on DESC, kind, id',
+    max: 5000,
+    check: ({ kind, dueOn, outcome, doneOn }) => {
+      if ((outcome === null) !== (doneOn === null)) return ['doneOn', 'required'];
+      return isPayLine(kind) && !isDayOfLine(kind, String(dueOn)) ? ['dueOn', 'not-allowed'] : null;
+    },
+  },
+  /** What the office arranged when the company neared 20 or 50 people (BC115, ADR 0232). */
+  headcountTicks: {
+    table: 'headcount_ticks',
+    resource: 'headcount-tick',
+    fields: {
+      line: { column: 'line', type: 'choice', values: HEADCOUNT_LINES, required: true },
+      outcome: {
+        column: 'outcome',
+        type: 'choice',
+        values: ['done', 'not-needed'],
+        required: true,
+      },
+      doneOn: { column: 'done_on', type: 'day', required: true, past: true },
+      note: { column: 'note', type: 'text', max: 160 },
+    },
+    audit: ['line', 'outcome'],
+    order: 'line, id',
+    max: HEADCOUNT_LINES.length,
+    choice: 'headcountNotice',
+  },
+  /** Where each part of a building's fire prevention file is (BC120, ADR 0233). */
+  fireParts: {
+    table: 'fire_parts',
+    resource: 'fire-part',
+    fields: {
+      premiseId: { column: 'premise_id', type: 'id', required: true },
+      part: { column: 'part', type: 'choice', values: FIRE_PARTS, required: true },
+      keptAt: { column: 'kept_place', type: 'text', max: 160 },
+      updatedOn: { column: 'updated_on', type: 'day', past: true },
+      notForUs: { column: 'not_for_us', type: 'text', max: 200 },
+    },
+    audit: ['premiseId', 'part'],
+    order: 'premise_id, part, id',
+    max: 100 * FIRE_PARTS.length,
+    check: ({ keptAt, updatedOn, notForUs }) =>
+      (keptAt === null) === (notForUs === null)
+        ? ['notForUs', 'one-of']
+        : notForUs !== null && updatedOn !== null
+          ? ['updatedOn', 'not-allowed']
+          : null,
+  },
+  /** Evacuation exercises (BC120): how many people, never who. */
+  fireDrills: {
+    table: 'fire_drills',
+    resource: 'fire-drill',
+    fields: {
+      premiseId: { column: 'premise_id', type: 'id', required: true },
+      heldOn: { column: 'held_on', type: 'day', required: true, past: true },
+      minutes: { column: 'minutes', type: 'number', min: 0, max: 600 },
+      people: { column: 'people', type: 'number', min: 0, max: 9_999 },
+      findings: { column: 'findings', type: 'text', max: 1500, lines: true },
+    },
+    audit: ['premiseId', 'heldOn'],
+    order: 'held_on DESC, created_at DESC, id',
+    max: 1000,
+  },
+  projectReferences: {
+    table: 'project_references',
+    resource: 'project-reference',
+    fields: {
+      projectId: { column: 'project_id', type: 'id' },
+      title: { column: 'title', type: 'text', max: 120, required: true },
+      client: { column: 'client', type: 'text', max: 120 },
+      category: { column: 'category', type: 'choice', values: RECOGNITION_CATEGORIES },
+      amountCents: {
+        column: 'amount_cents',
+        type: 'number',
+        min: 1,
+        max: 100_000_000_000,
+        required: true,
+      },
+      shareBasisPoints: { column: 'share_basis_points', type: 'number', min: 1, max: 10_000 },
+      startedOn: { column: 'started_on', type: 'day', past: true },
+      endedOn: { column: 'ended_on', type: 'day', required: true, past: true },
+      certificateAskedOn: { column: 'certificate_asked_on', type: 'day', past: true },
+      certificateReceivedOn: { column: 'certificate_received_on', type: 'day', past: true },
+    },
+    audit: ['projectId'],
+    order: 'ended_on DESC, title, id',
+    max: 2000,
+    check: (fields) =>
+      ordered(fields, [
+        ['startedOn', 'endedOn'],
+        ['certificateAskedOn', 'certificateReceivedOn'],
+      ]),
+  },
+  /** The bill of the external prevention service, one line per year (BC107, ADR 0234). */
+  preventionServiceYears: {
+    table: 'prevention_service_years',
+    resource: 'prevention-service-year',
+    fields: {
+      year: { column: 'year', type: 'number', min: 2020, max: 2100, required: true },
+      tariffGroup: { column: 'tariff_group', type: 'number', min: 1, max: 5 },
+      rateCents: { column: 'rate_cents', type: 'number', min: 1, max: 100_000 },
+      billedCents: { column: 'billed_cents', type: 'number', min: 0, max: 100_000_000 },
+      invoiceNumber: { column: 'invoice_number', type: 'text', max: 60 },
+      ownAdviser: { column: 'own_adviser', type: 'choice', values: ['yes', 'no'] },
+      visitedOn: { column: 'visited_on', type: 'day', past: true },
+    },
+    audit: ['year'],
+    order: 'year DESC, id',
+    max: 100,
+  },
+  /** When the notice about the company doctor was printed (BC110, ADR 0235). */
+  preventionNotices: {
+    table: 'prevention_notices',
+    resource: 'prevention-notice',
+    fields: {
+      printedOn: { column: 'printed_on', type: 'day', required: true, past: true },
+      contacts: { column: 'contacts', type: 'text', max: 16, required: true },
+    },
+    audit: ['printedOn'],
+    order: 'printed_on DESC, created_at DESC, id',
+    max: 200,
+    choice: 'preventionContacts',
+  },
+  /** What the work rules were ticked to hold (BC108, ADR 0236); the browser has the list. */
+  workRulesItems: {
+    table: 'work_rules_items',
+    resource: 'work-rules-item',
+    fields: {
+      item: { column: 'item', type: 'text', max: 40, required: true },
+      answer: {
+        column: 'answer',
+        type: 'choice',
+        values: ['yes', 'no', 'not-needed'],
+        required: true,
+      },
+      checkedOn: { column: 'checked_on', type: 'day', required: true, past: true },
+    },
+    audit: ['answer', 'checkedOn'],
+    order: 'item, id',
+    max: 100,
+  },
+  /** Changes of the work rules with their dates (BC108). */
+  workRulesChanges: {
+    table: 'work_rules_changes',
+    resource: 'work-rules-change',
+    fields: {
+      name: { column: 'name', type: 'text', max: 100, required: true },
+      procedure: {
+        column: 'procedure',
+        type: 'choice',
+        values: ['posting', 'exempt'],
+        required: true,
+      },
+      postedOn: { column: 'posted_on', type: 'day' },
+      remarks: { column: 'remarks', type: 'choice', values: ['yes', 'no'] },
+      startsOn: { column: 'starts_on', type: 'day' },
+      sentOn: { column: 'sent_on', type: 'day', past: true },
+      handedOn: { column: 'handed_on', type: 'day', past: true },
+    },
+    audit: ['procedure', 'postedOn', 'startsOn', 'sentOn'],
+    order: 'COALESCE(starts_on, posted_on) DESC, created_at DESC, id',
+    max: 500,
+    check: ({ procedure, postedOn, remarks, startsOn }) => {
+      if (procedure === 'posting' && postedOn === null) return ['postedOn', 'required'];
+      if (procedure === 'exempt' && startsOn === null) return ['startsOn', 'required'];
+      // Posted, it takes effect on the fifteenth day after (art. 12); after a remark, on the day the
+      // conciliation or the joint committee gives.
+      const wait = procedure === 'posting' && remarks !== 'yes' ? 15 : 0;
+      return typeof postedOn === 'string' &&
+        typeof startsOn === 'string' &&
+        startsOn < addDays(postedOn, wait)
+        ? ['startsOn', 'order']
+        : null;
+    },
+  },
+  /** Which harmful dusts the work makes and what the company does about them (BC94, ADR 0238). */
+  dustKinds: {
+    table: 'dust_kinds',
+    resource: 'dust-kind',
+    fields: {
+      kind: {
+        column: 'kind',
+        type: 'choice',
+        values: ['quartz', 'hardwood', 'diesel'],
+        required: true,
+      },
+      work: { column: 'work', type: 'text', max: 200 },
+      water: { column: 'water', type: 'choice', values: ['yes', 'no'] },
+      extraction: { column: 'extraction', type: 'choice', values: ['yes', 'no'] },
+      vacuum: { column: 'vacuum', type: 'choice', values: ['yes', 'no'] },
+      mask: {
+        column: 'mask',
+        type: 'choice',
+        values: ['ffp2', 'ffp3', 'half-mask', 'powered', 'other'],
+      },
+      analysisOn: { column: 'analysis_on', type: 'day', past: true },
+    },
+    audit: ['kind', 'analysisOn'],
+    order: 'kind, id',
+    max: 3,
+  },
+  /** On which site a copy of the work rules lies (BC108). */
+  workRulesCopies: {
+    table: 'work_rules_copies',
+    resource: 'work-rules-copy',
+    fields: {
+      worksiteId: { column: 'worksite_id', type: 'id', required: true },
+      placedOn: { column: 'placed_on', type: 'day', required: true, past: true },
+    },
+    audit: ['worksiteId', 'placedOn'],
+    order: 'placed_on DESC, id',
+    max: 5000,
   },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;

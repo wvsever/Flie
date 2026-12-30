@@ -127,6 +127,9 @@ function halves(text: string): number | null {
           {{ i18n.t('leaveDays.how') }}
           <a routerLink="/plan/calendar">{{ i18n.t('plan.calendarLink') }}</a>
         </p>
+        <p class="small">
+          <a routerLink="/plan/closure-days">{{ i18n.t('closureDays.title') }}</a>
+        </p>
       }
       <p class="muted small">{{ i18n.t('leaveDays.source') }}</p>
     </div>

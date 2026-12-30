@@ -6,6 +6,12 @@
  */
 import type { LocalDate } from '../domain/dates';
 import {
+  averagePeople,
+  HEADCOUNT_LIMITS,
+  headcountState,
+  type HeadcountState,
+} from '../domain/headcount';
+import {
   isRecordId,
   readRegisterFields,
   type RegisterFields,
@@ -56,6 +62,17 @@ export interface SiteTool {
   readonly nextInspectionOn: LocalDate | null;
 }
 
+/** Own equipment on the VAT list for a site abroad (BC122), without its value or VAT number. */
+export interface SiteAbroad {
+  readonly id: string;
+  readonly number: number;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly quantity: number;
+  readonly leftOn: LocalDate;
+  readonly returnedOn: LocalDate | null;
+}
+
 export interface OfficeRegisterStore {
   list(spec: RegisterSpec): Promise<RegisterRecord[]>;
   get(spec: RegisterSpec, id: string): Promise<RegisterRecord | null>;
@@ -80,9 +97,11 @@ export interface OfficeRegisterStore {
   toolPlaces(id: string): Promise<ToolPlace[] | null>;
   /** What is at a site and not gone, by name. */
   siteTools(worksiteId: string): Promise<SiteTool[]>;
+  siteAbroad(worksiteId: string): Promise<SiteAbroad[]>;
   /** What a worker was handed and did not return, newest first. */
   itemsWith(workerId: string): Promise<OwnItem[]>;
   due(today: LocalDate): Promise<OfficeDue>;
+  headcount(day: LocalDate): Promise<HeadcountFound>;
 }
 
 /** How many lines of each register ask for a look; the Overview and the weekly e-mail show them. */
@@ -91,6 +110,25 @@ export interface OfficeDue {
   readonly tasks: number;
   readonly tools: number;
   readonly damage: number;
+  /** Days that come back at the company's own buildings (BC100, BC120). */
+  readonly premises: number;
+  /** The company's own pay days, near or late (BC105). */
+  readonly payDays: number;
+  /** What to look at now the company nears 20 or 50 people (BC115); 0 while the choice is off. */
+  readonly headcount: number;
+  /** 1 when the yearly notice about the company doctor is due (BC110). */
+  readonly doctorNotice: number;
+  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
+  readonly workRules: number;
+  /** Kinds of dust whose last risk analysis is almost a year old, or older (BC94). */
+  readonly dust: number;
+}
+
+/** Counts only: never who. */
+export interface HeadcountFound {
+  /** Days in service over the last 365 days, twice for full time (`headcount.ts`). */
+  readonly halfDays: number;
+  readonly today: number;
 }
 
 export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -234,6 +272,7 @@ export interface SiteToolList {
   readonly siteLabel: string;
   readonly today: LocalDate;
   readonly tools: readonly SiteTool[];
+  readonly abroad: readonly SiteAbroad[];
 }
 
 /** For administrators and the site's supervisors today (BC72); another site is "not found". */
@@ -257,6 +296,7 @@ export async function listSiteTools(
     siteLabel: site.label,
     today: day,
     tools: await deps.registers.siteTools(worksiteId),
+    abroad: await deps.registers.siteAbroad(worksiteId),
   });
 }
 
@@ -285,4 +325,33 @@ export async function officeDue(
 ): Promise<Result<OfficeDue>> {
   const allowed = administrator(actor);
   return allowed.ok ? ok(await deps.registers.due(await today(deps))) : allowed;
+}
+
+export interface Headcount {
+  /** False while the company choice `headcountNotice` is off; nothing is counted then. */
+  readonly enabled: boolean;
+  readonly average: number;
+  readonly today: number;
+  readonly limits: readonly { readonly limit: number; readonly state: HeadcountState }[];
+}
+
+/** An estimate of the number of people (BC115, ADR 0232), for administrators. */
+export async function headcount(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+): Promise<Result<Headcount>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (!(await currentChoices(deps.choices)).headcountNotice)
+    return ok({ enabled: false, average: 0, today: 0, limits: [] });
+  const found = await deps.registers.headcount(await today(deps));
+  return ok({
+    enabled: true,
+    average: averagePeople(found.halfDays),
+    today: found.today,
+    limits: HEADCOUNT_LIMITS.map((limit) => ({
+      limit,
+      state: headcountState(found.halfDays, limit),
+    })),
+  });
 }

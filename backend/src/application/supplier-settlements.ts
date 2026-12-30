@@ -44,6 +44,8 @@ export interface PayableDocument {
   readonly openCents: number;
   /** What the company holds back of it until a release (BC68); part of what is open. */
   readonly heldCents: number;
+  /** What the company contested and is still in dispute (BC124); part of what is open. */
+  readonly disputedCents: number;
   /** Whether a person approved it against its order (BC13); null without an order. */
   readonly approval: 'open' | 'approved' | null;
 }

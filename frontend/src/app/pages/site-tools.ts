@@ -31,6 +31,17 @@ interface SiteToolList {
   readonly siteLabel: string;
   readonly today: string;
   readonly tools: readonly SiteTool[];
+  /** Own equipment on the list for VAT, on a site abroad (BC122, ADR 0249); absent from an older server. */
+  readonly abroad?: readonly SiteAbroad[];
+}
+interface SiteAbroad {
+  readonly id: string;
+  readonly number: number;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly quantity: number;
+  readonly leftOn: string;
+  readonly returnedOn: string | null;
 }
 
 /**
@@ -83,6 +94,22 @@ interface SiteToolList {
             }
           </ul>
         </section>
+        @if (list.abroad?.length) {
+          <section class="card" aria-labelledby="site-abroad">
+            <h2 id="site-abroad">{{ i18n.t('siteTools.abroad') }}</h2>
+            <p class="muted small">{{ i18n.t('siteTools.abroadHint') }}</p>
+            <ul class="rows">
+              @for (one of list.abroad; track one.id) {
+                <li class="row" data-abroad>
+                  <div class="row-main">
+                    <span class="row-title">{{ one.number }}. {{ one.name }}</span>
+                    <span class="row-meta">{{ sent(one) }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        }
         @if (inspections().length > 0) {
           <section class="card" aria-labelledby="site-inspections">
             <h2 id="site-inspections">{{ i18n.t('siteTools.inspections') }}</h2>
@@ -160,6 +187,18 @@ export default class SiteTools implements OnInit {
         : [`${this.i18n.t('tools.nextInspectionOn')}: ${this.i18n.formatLocalDate(one.nextOn)}`]),
     ];
     return [this.i18n.t(`equipment.kind.${one.kind}`), ...days].join(' · ');
+  }
+
+  protected sent(one: SiteAbroad): string {
+    return [
+      [`${one.quantity} ×`, one.identifier ?? one.name].join(' '),
+      this.i18n.t('abroadTools.left', { day: this.i18n.formatLocalDate(one.leftOn) }),
+      one.returnedOn === null
+        ? null
+        : this.i18n.t('siteTools.abroadBack', { day: this.i18n.formatLocalDate(one.returnedOn) }),
+    ]
+      .filter(Boolean)
+      .join(' · ');
   }
 
   /** Thirty days ahead, as the office's own reminder. */

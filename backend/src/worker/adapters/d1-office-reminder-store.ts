@@ -1,5 +1,7 @@
 import type { OfficeReminderStore, PlannedSite } from '../../application/office-reminders';
 import { PLANNED_SITES, STARTERS } from './crew-dates';
+import { DAMAGES_TO_REPORT } from './d1-delivery-damage-store';
+import { INVOICES_UNANSWERED } from './d1-invoice-answer-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import {
   CLAIMS_DUE,
@@ -10,6 +12,8 @@ import {
   RECEIPTS_TO_REPAY,
   SUPPLIER_INVOICES_DUE,
 } from './money-due';
+import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
+import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
@@ -23,7 +27,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
   async read(
     days: Parameters<OfficeReminderStore['read']>[0],
   ): ReturnType<OfficeReminderStore['read']> {
-    const [money, open, holds] = await this.db.batch([
+    const [money, open, holds, ...dated] = await this.db.batch([
       this.db
         .prepare(
           `SELECT
@@ -41,10 +45,14 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
            ${PREVENTION_DUE} AS preventionDue,
            ${OWN_AGREEMENTS_DUE} AS ownAgreements,
-           ${INBOX_UNREAD} AS inboxUnread`,
+           ${INBOX_UNREAD} AS inboxUnread,
+           ${DAMAGES_TO_REPORT} AS damagesToReport,
+           ${LAYERS_TO_REMOVE} AS layersToRemove,
+           ${INVOICES_UNANSWERED} AS invoicesUnanswered`,
         )
-        .bind(days.today, days.invoicesSince),
+        .bind(days.today, days.invoicesSince, days.answerBefore),
       ...paperworkStatements(this.db, days.today),
+      ...datedWorkStatements(this.db, ...uninvoicedDays(days.today)),
     ]);
     const row = money?.results[0] as
       (Record<string, number> & { claimDays: string; plannedSites: string }) | undefined;
@@ -64,6 +72,10 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       ownAgreements: row?.['ownAgreements'] ?? 0,
       preventionDue: row?.['preventionDue'] ?? 0,
       inboxUnread: row?.['inboxUnread'] ?? 0,
+      damagesToReport: row?.['damagesToReport'] ?? 0,
+      layersToRemove: row?.['layersToRemove'] ?? 0,
+      invoicesUnanswered: row?.['invoicesUnanswered'] ?? 0,
+      projectsToInvoice: uninvoicedCount(dated, days.today, days.timeZone),
       paperwork: readPaperwork(open, holds),
     };
   }

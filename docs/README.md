@@ -197,9 +197,42 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Dimona reference and permit renewal decision | [docs/adr/0202-papers-beside-an-engagement.md](adr/0202-papers-beside-an-engagement.md) |
 | Working partners and contact persons decision | [docs/adr/0203-people-at-a-company.md](adr/0203-people-at-a-company.md) |
 | Saved answers of the nine points decision | [docs/adr/0212-saved-nine-points-answers.md](adr/0212-saved-nine-points-answers.md) |
+| Building holiday, days not covered decision | [docs/adr/0239-closure-days-not-covered.md](adr/0239-closure-days-not-covered.md) |
+| Temporary contracts decision | [docs/adr/0240-temporary-contracts.md](adr/0240-temporary-contracts.md) |
+| Long service decision | [docs/adr/0241-long-service.md](adr/0241-long-service.md) |
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
+| When the authority is late on public works decision | [docs/adr/0221-authority-late-on-public-works.md](adr/0221-authority-late-on-public-works.md) |
+| Days of the contract term used decision | [docs/adr/0222-days-of-the-contract-term.md](adr/0222-days-of-the-contract-term.md) |
+| A new levy or a price shock on public works decision | [docs/adr/0223-levy-or-price-shock.md](adr/0223-levy-or-price-shock.md) |
+| Finished works as references decision | [docs/adr/0224-finished-works-as-references.md](adr/0224-finished-works-as-references.md) |
 | What is still open before archiving | [docs/adr/0216-open-before-archiving.md](adr/0216-open-before-archiving.md) |
+| Who owes the Flemish energy declaration | [docs/adr/0217-energy-declaration-builder.md](adr/0217-energy-declaration-builder.md) |
+| Premium for an asbestos roof with solar panels | [docs/adr/0218-asbestos-roof-premium.md](adr/0218-asbestos-roof-premium.md) |
+| Heating and cooling on a quotation | [docs/adr/0219-heating-and-cooling-on-a-quotation.md](adr/0219-heating-and-cooling-on-a-quotation.md) |
+| Supplied products decision | [docs/adr/0220-supplied-products.md](adr/0220-supplied-products.md) |
+| Taking something off a wage | [docs/adr/0242-taking-something-off-a-wage.md](adr/0242-taking-something-off-a-wage.md) |
+| A crew that cannot work | [docs/adr/0243-crew-cannot-work.md](adr/0243-crew-cannot-work.md) |
+| Statement of hours | [docs/adr/0244-statement-of-hours.md](adr/0244-statement-of-hours.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
+| Own yards and buildings decision | [docs/adr/0230-own-premises.md](adr/0230-own-premises.md) |
+| Own pay days decision | [docs/adr/0231-own-pay-days.md](adr/0231-own-pay-days.md) |
+| Nearing 20 or 50 people decision | [docs/adr/0232-near-20-or-50-people.md](adr/0232-near-20-or-50-people.md) |
+| Fire file decision | [docs/adr/0233-fire-file.md](adr/0233-fire-file.md) |
+| Damaged deliveries and the letter to the carrier decision | [docs/adr/0225-damaged-deliveries.md](adr/0225-damaged-deliveries.md) |
+| Contesting a supplier's invoice decision | [docs/adr/0226-contested-supplier-invoices.md](adr/0226-contested-supplier-invoices.md) |
+| Finished work not invoiced yet decision | [docs/adr/0227-work-not-invoiced-yet.md](adr/0227-work-not-invoiced-yet.md) |
+| Where a recalled product was installed decision | [docs/adr/0228-product-recalls.md](adr/0228-product-recalls.md) |
+| Recycled material on site decision | [docs/adr/0229-recycled-material-on-site.md](adr/0229-recycled-material-on-site.md) |
+| The external prevention service's bill decision | [docs/adr/0234-prevention-service-bill.md](adr/0234-prevention-service-bill.md) |
+| The yearly notice about the company doctor decision | [docs/adr/0235-yearly-notice-company-doctor.md](adr/0235-yearly-notice-company-doctor.md) |
+| Keeping the work rules up to date decision | [docs/adr/0236-keeping-work-rules-up-to-date.md](adr/0236-keeping-work-rules-up-to-date.md) |
+| Risky work, competent people and scaffold inspections decision | [docs/adr/0237-competent-person-and-scaffolds.md](adr/0237-competent-person-and-scaffolds.md) |
+| Quartz, hardwood and diesel: the yearly dust instruction decision | [docs/adr/0238-dust-instruction.md](adr/0238-dust-instruction.md) |
+| Letters to the neighbours decision | [docs/adr/0245-letter-to-the-neighbours.md](adr/0245-letter-to-the-neighbours.md) |
+| Parking signs decision | [docs/adr/0246-parking-signs.md](adr/0246-parking-signs.md) |
+| Site power decision | [docs/adr/0247-site-power.md](adr/0247-site-power.md) |
+| Tachographs and drivers' cards decision | [docs/adr/0248-tachographs.md](adr/0248-tachographs.md) |
+| Own equipment in another EU country decision | [docs/adr/0249-equipment-abroad.md](adr/0249-equipment-abroad.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

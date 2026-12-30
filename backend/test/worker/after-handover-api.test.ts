@@ -63,6 +63,94 @@ const nightly = (): Promise<void> =>
     workerEnv({ DEV_SIGN_IN: undefined }),
   );
 
+describe('the asbestos roof premium (BC111, ADR 0218)', () => {
+  const PATH = `/projects/${PROJECT}/roof-premium`;
+
+  it('saves against the version read and keeps the facts out of the audit', async () => {
+    expect(await get(PATH)).toMatchObject({ premium: null });
+    const fields = {
+      version: 0,
+      heated: false,
+      clearedDm2: 50_000,
+      corrugatedDm2: 60_000,
+      serviceOn: addDays(today, 30),
+      papers: ['ownSite', 'removalPrice'],
+    };
+    const stored = {
+      version: 1,
+      heated: false,
+      home: null,
+      clearedDm2: 50_000,
+      corrugatedDm2: 60_000,
+    };
+    expect(await json(await put(PATH, fields))).toMatchObject({
+      premium: { ...stored, papers: ['removalPrice', 'ownSite'] },
+    });
+    expect(await json(await put(PATH, fields))).toMatchObject({ premium: { version: 1 } });
+    expect(await get(PATH)).toMatchObject({ premium: stored });
+    const later = { ...fields, removalCents: 600_000 };
+    expect(await reasonOf(put(PATH, later))).toEqual([409, undefined, 'stale-version']);
+    expect((await put(PATH, { ...later, version: 1 })).status).toBe(200);
+    const wrong = (over: object) => reasonOf(put(PATH, { ...later, version: 2, ...over }));
+    expect(await wrong({ panelDm2: 1.5 })).toEqual([422, 'panelDm2', 'range']);
+    expect(await wrong({ papers: ['another'] })).toEqual([422, 'papers', 'unknown']);
+    expect(await wrong({ papers: 'ownSite' })).toEqual([422, 'papers', 'unknown']);
+    expect((await remove(PATH)).status).toBe(200);
+    expect((await remove(PATH)).status).toBe(404);
+    const { results } = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE 'project.roof-premium%' ORDER BY rowid",
+    ).all();
+    expect(results).toEqual([
+      { action: 'project.roof-premium-saved', metadata: '{"version":1}' },
+      { action: 'project.roof-premium-saved', metadata: '{"version":2}' },
+      { action: 'project.roof-premium-removed', metadata: '{}' },
+    ]);
+  });
+});
+
+describe('the Flemish energy declaration (BC101, ADR 0217)', () => {
+  const PATH = `/projects/${PROJECT}/energy-declaration`;
+
+  it('saves against the version read and keeps the days out of the audit', async () => {
+    expect(await get(PATH)).toMatchObject({ declaration: null, breyne: false });
+    const fields = { version: 0, toSell: true, newBuilding: true, permitOn: ago(400) };
+    expect(await json(await put(PATH, fields))).toMatchObject({
+      declaration: { version: 1, toSell: true, permitOn: ago(400), firstUseOn: null },
+    });
+    expect(await json(await put(PATH, fields))).toMatchObject({ declaration: { version: 1 } });
+    const later = { ...fields, declaredOn: ago(1) };
+    expect(await reasonOf(put(PATH, later))).toEqual([409, undefined, 'stale-version']);
+    expect((await put(PATH, { ...later, version: 1 })).status).toBe(200);
+    expect(await reasonOf(put(PATH, { ...later, version: 2, declaredOn: ago(500) }))).toEqual([
+      422,
+      'declaredOn',
+      'order',
+    ]);
+    expect((await put(PATH, { version: 2, permitOn: addDays(today, 1) })).status).toBe(422);
+    expect((await remove(PATH)).status).toBe(200);
+    expect((await remove(PATH)).status).toBe(404);
+    const { results } = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE 'project.energy-declaration%' ORDER BY rowid",
+    ).all();
+    expect(results).toEqual([
+      { action: 'project.energy-declaration-saved', metadata: '{"version":1}' },
+      { action: 'project.energy-declaration-saved', metadata: '{"version":2}' },
+      { action: 'project.energy-declaration-removed', metadata: '{}' },
+    ]);
+  });
+
+  it('knows a site in Flanders and a contract marked as falling under the Breyne Act', async () => {
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE project_id = ?")
+      .bind(PROJECT)
+      .run();
+    expect(await get(PATH)).toMatchObject({ inFlanders: true, breyne: false });
+    await env.DB.prepare("UPDATE worksites SET region = 'wallonia' WHERE project_id = ?")
+      .bind(PROJECT)
+      .run();
+    expect(await get(PATH)).toMatchObject({ inFlanders: false });
+  });
+});
+
 describe('acceptance and guarantee dates', () => {
   const PATH = `/projects/${PROJECT}/acceptance`;
   const dates = (over: Fields = {}): Fields => ({
@@ -595,6 +683,8 @@ it('is for administrators only', async () => {
   const id = crypto.randomUUID();
   const paths: Record<string, string[]> = {
     [`/projects/${PROJECT}/acceptance`]: ['GET', 'PUT', 'DELETE'],
+    [`/projects/${PROJECT}/energy-declaration`]: ['GET', 'PUT', 'DELETE'],
+    [`/projects/${PROJECT}/roof-premium`]: ['GET', 'PUT', 'DELETE'],
     '/after-sales': ['GET', 'POST'],
     [`/after-sales/${id}`]: ['PUT', 'DELETE'],
     [`/after-sales/${id}/photos/${id}`]: ['GET', 'DELETE'],

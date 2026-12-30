@@ -138,7 +138,7 @@ export class D1SupplierInvoiceStore implements SupplierInvoiceStore {
     // The audit event is written first, while the row still says what it was.
     // Its order and what settled it go first: a cascade would count in the number of rows
     // deleted, as the link of an amount held back from it does (ADR 0172).
-    const [, , , , , , , result] = await this.db.batch([
+    const [, , , , , , , , result] = await this.db.batch([
       this.audit('supplier-invoice.removed', id, actorId, at),
       this.db.prepare('DELETE FROM supplier_invoice_order_lines WHERE invoice_id = ?').bind(id),
       this.db.prepare('DELETE FROM supplier_invoice_more_lines WHERE invoice_id = ?').bind(id),
@@ -149,6 +149,7 @@ export class D1SupplierInvoiceStore implements SupplierInvoiceStore {
         )
         .bind(id),
       this.db.prepare('DELETE FROM supplier_payment_file_lines WHERE invoice_id = ?').bind(id),
+      this.db.prepare('DELETE FROM supplier_invoice_answers WHERE invoice_id = ?').bind(id),
       // The provider's document it came from is offered again (ADR 0185).
       this.db.prepare('DELETE FROM e_invoice_receipts WHERE invoice_id = ?').bind(id),
       this.db.prepare('DELETE FROM supplier_invoices WHERE id = ?').bind(id),

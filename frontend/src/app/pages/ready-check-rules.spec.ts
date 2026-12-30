@@ -1246,6 +1246,79 @@ describe('readyCheck for first aid', () => {
   });
 });
 
+describe('readyCheck, risky work (BC102, ADR 0237)', () => {
+  const order = { workOrderId: 'w1', title: 'Wall', worksiteId: 's1', worksiteLabel: 'Harbour' };
+
+  it('asks one question per order and kind of work, never a gap', () => {
+    const { items } = readyCheck(
+      inputs({
+        risks: [
+          { ...order, kind: 'demolition', nobodyPlanned: true },
+          {
+            ...order,
+            kind: 'scaffold',
+            nobodyPlanned: false,
+            inspection: { reason: 'weather', day: '2027-02-04' },
+          },
+        ],
+      }),
+    );
+    expect(items.filter(({ id }) => id === 'w1')).toMatchObject([
+      { subject: 'order', kind: 'unknown', code: 'risk-supervisor', risk: 'demolition' },
+      { code: 'scaffold-inspection', reason: 'weather', endedOn: '2027-02-04' },
+    ]);
+  });
+});
+
+describe('readyCheck, dust instruction (BC94, ADR 0238)', () => {
+  const plain = readyCheck(inputs());
+  const site = inputs().shifts[0]?.worksiteId ?? '';
+  const worker = inputs().shifts[0]?.workerId ?? '';
+  const found = (date: string, obtainedOn: string | null, kind: 'dust' | 'demolition' = 'dust') =>
+    readyCheck(
+      inputs({
+        date,
+        shifts: inputs().shifts.map((shift) => ({ ...shift, date })),
+        risks: [
+          { workOrderId: 'w1', title: 'Floor', worksiteId: site, worksiteLabel: 'Harbour', kind },
+        ],
+        safety: {
+          qualifications:
+            obtainedOn === null
+              ? []
+              : [{ workerId: worker, kind: 'dust-instruction', obtainedOn, validUntil: null }],
+          requirements: [],
+        },
+      }),
+    ).items.filter(({ code, id }) => code === 'dust-instruction' && id === worker);
+
+  it('asks from the day a year has passed, and for nobody without a ticked order', () => {
+    expect(found('2027-01-11', '2026-01-12')).toEqual([]);
+    expect(found('2027-01-12', '2026-01-12')).toMatchObject([
+      { subject: 'worker', kind: 'unknown', endedOn: '2026-01-12' },
+    ]);
+    expect(found('2027-01-11', null)).toHaveLength(1);
+    expect(found('2027-01-11', null)[0]?.endedOn).toBeUndefined();
+    expect(found('2027-01-11', null, 'demolition')).toEqual([]);
+    expect(plain.items.some(({ code }) => code === 'dust-instruction')).toBe(false);
+  });
+});
+
+describe('readyCheck, site power (BC112, ADR 0247)', () => {
+  it('asks for a check that is missing or more than a year old, as a question', () => {
+    const items = (power?: ReadyInputs['power']) =>
+      readyCheck(inputs({ power })).items.filter(({ code }) => code.startsWith('power-'));
+    expect(items()).toEqual([]);
+    expect(items([{ worksiteId: 's9', checkedOn: null }])).toEqual([]);
+    expect(items([{ worksiteId: 's1', checkedOn: null }])).toMatchObject([
+      { kind: 'unknown', code: 'power-unchecked' },
+    ]);
+    expect(items([{ worksiteId: 's1', checkedOn: '2024-01-05' }])).toMatchObject([
+      { kind: 'unknown', code: 'power-check-past' },
+    ]);
+  });
+});
+
 describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
   const order = {
     workOrderId: 'w1',

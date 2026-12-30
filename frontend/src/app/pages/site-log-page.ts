@@ -39,7 +39,15 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
 
-  protected abstract readonly part: 'pollution' | 'signs' | 'pumping' | 'public-events' | 'job';
+  protected abstract readonly part:
+    | 'pollution'
+    | 'signs'
+    | 'street'
+    | 'power'
+    | 'pumping'
+    | 'scaffold-inspections'
+    | 'public-events'
+    | 'job';
   /** The paths this page adds to, each with the id it belongs to as its first group. */
   protected abstract readonly paths: readonly RegExp[];
 

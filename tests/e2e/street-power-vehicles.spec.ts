@@ -1,0 +1,156 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test, type Page } from './fixtures';
+import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
+
+test.use({ freshDataPerTest: true });
+
+// BC103, BC112, BC119, BC122 and BC123 (ADRs 0245 to 0249). Every site, person and number is invented.
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+async function choose(page: Page, names: string[]): Promise<void> {
+  await page.goto('/settings/choices');
+  for (const name of names)
+    await page
+      .getByRole('region', { name, exact: true })
+      .getByRole('radio', { name: /^Yes/ })
+      .check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await expect(
+    page.getByRole('region', { name: names[0], exact: true }).locator('[data-changed]'),
+  ).toContainText('Alex Admin');
+}
+
+test('a letter to the neighbours is made and delivered, and signs are put up', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await choose(page, ['Letters to the neighbours', 'Signs that keep parking places free']);
+  const made = await page.evaluate(
+    async ({ site, from, until }) =>
+      (
+        await fetch('/api/v1/site-permits', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: crypto.randomUUID(),
+            worksiteId: site,
+            kind: 'scaffold',
+            label: null,
+            reference: 'REF-1 (demo)',
+            validFrom: from,
+            validUntil: until,
+          }),
+        })
+      ).status,
+    { site: HARBOUR, from: belgianDay(20), until: belgianDay(40) },
+  );
+  expect(made).toBeLessThan(300);
+  await page.goto(`/sites/${HARBOUR}`);
+  await page.getByRole('link', { name: 'Letters and parking signs' }).click();
+
+  const letters = page.getByRole('region', { name: 'Letter to the neighbours' });
+  await letters.getByLabel('Street permit').selectOption({ index: 1 });
+  await expect(letters.getByLabel('Start the letter names')).toHaveValue(belgianDay(20));
+  await letters.getByLabel('What is done').fill('Scaffold on the pavement (demo)');
+  await letters.getByLabel('Who to call').fill('Kim Example (demo)');
+  await letters.getByLabel('Telephone number').fill('0000 00 00 01');
+  await letters.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(letters.locator('[data-letter]')).toContainText('Not delivered yet.');
+  await letters.getByRole('button', { name: /^Delivered today/ }).click();
+  await expect(letters.locator('[data-delivered]')).toContainText('Delivered on');
+
+  const signs = page.getByRole('region', { name: 'Signs that keep parking places free' });
+  await signs.getByLabel('Street permit').selectOption({ index: 1 });
+  await signs.getByLabel('Hours before the start, as in your permit').fill('24');
+  await signs.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(signs.locator('[data-by]')).toContainText('Signs up by');
+  await signs.getByRole('button', { name: /^They stand now/ }).click();
+  await expect(signs.locator('[data-parking]')).toContainText('Up since');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/street.png', fullPage: true });
+
+  page.on('dialog', (dialog) => void dialog.accept());
+  await page.getByRole('button', { name: 'Remove every letter and sign of this site' }).click();
+  await expect(letters.locator('[data-letter]')).toHaveCount(0);
+  await expect(signs.locator('[data-parking]')).toHaveCount(0);
+  expect(problems).toEqual([]);
+});
+
+test('a site connection that came late, and its check', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await choose(page, ['Site power']);
+  await page.goto(`/sites/${HARBOUR}/power`);
+  const form = page.getByRole('region', { name: 'Add a connection' });
+  await form.getByLabel('Number of the quote or invoice').fill('Q-1 (demo)');
+  await form.getByLabel('Agreed day').fill(belgianDay(-18));
+  await form.getByLabel('Connected on').fill(belgianDay(-10));
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  const card = page.getByRole('region', { name: 'Q-1 (demo)' });
+  await expect(card).toContainText('No check of the installation recorded.');
+  await card.getByRole('button', { name: /^Change/ }).click();
+  await page.getByLabel('Installation checked on').fill(belgianDay(-10));
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(card).toContainText('next check by');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/power.png', fullPage: true });
+  expect(problems).toEqual([]);
+});
+
+test('a lorry’s tachograph, a driver’s card and the reminder', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await choose(page, ['Drivers’ tachograph cards']);
+  await page.goto('/vehicles');
+  await page.getByLabel('Name', { exact: true }).fill('Lorry (demo)');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByText('Lorry (demo)').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Tachographs' }).click();
+  await page.getByRole('button', { name: /^Change: Lorry/ }).click();
+  await page.getByLabel('Must its tachograph be used?').selectOption('yes');
+  const vehicles = page.getByRole('region', { name: 'Vehicles', exact: true });
+  await vehicles.getByLabel('Last downloaded on').fill(belgianDay(-70));
+  await vehicles.getByRole('button', { name: 'Save', exact: true }).click();
+  const lorry = page.locator('[data-vehicle]').filter({ hasText: 'Lorry (demo)' });
+  await expect(lorry).toContainText('it was due by');
+
+  const cards = page.getByRole('region', { name: 'Drivers’ cards' });
+  await cards.getByLabel('Worker and period').selectOption({ index: 1 });
+  await cards.getByLabel('Last downloaded on').fill(belgianDay());
+  await cards.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(cards).toContainText('again by');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/tachographs.png', fullPage: true });
+
+  await page.goto('/');
+  await expect(page.locator('[data-tachographs]')).toContainText('Lorry (demo) (1)');
+  await page.goto('/tachographs');
+  await lorry.getByRole('button', { name: /^Downloaded today/ }).click();
+  await expect(lorry).toContainText('again by');
+  expect(problems).toEqual([]);
+});
+
+test('a tool goes to the Netherlands, comes back, and the list is downloaded', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/tools');
+  await page.getByRole('link', { name: 'Own tools in another EU country' }).click();
+  const form = page.getByRole('region', { name: 'Add a line' });
+  await expect(form.getByLabel('Number', { exact: true })).toHaveValue('1');
+  await form.getByLabel('What it is').fill('Mini crane (demo)');
+  await form.getByLabel(/^Value/).fill('45000');
+  await form.getByLabel('Left on').fill(belgianDay(-20));
+  await form.getByLabel('Country').selectOption('NL');
+  await form.getByLabel('Name and address where it goes').fill('Voorbeeldweg 1, Breda (demo)');
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  const line = page.locator('[data-line]');
+  await expect(line).toContainText('Still there');
+  await line.getByRole('button', { name: /^It came back/ }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(line).toContainText('1 came back on');
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/equipment-abroad.png', fullPage: true });
+  const saved = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download the list' }).click();
+  expect(await readFile(await (await saved).path(), 'utf8')).toContain('"45000","EUR"');
+  expect(problems).toEqual([]);
+});

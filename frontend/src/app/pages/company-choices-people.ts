@@ -35,6 +35,7 @@ export interface PeopleChoices {
   readonly siteSupplementEntry: boolean;
   /** Supervisors record the daily travel of their crew (ADR 0077). */
   readonly siteTravelEntry: boolean;
+  readonly hoursStatement: boolean;
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
@@ -45,6 +46,16 @@ export interface PeopleChoices {
   readonly fitnessDecisions: boolean;
   /** Days on which a worker could not go home, encrypted (ADR 0214). */
   readonly awayStays: boolean;
+  /** Risky work on orders, competent people and scaffold inspections (ADR 0237). */
+  readonly competentPersons: boolean;
+  /** Names and contact details of the prevention advisers, encrypted (ADR 0235). */
+  readonly preventionContacts: boolean;
+  /** Kind, end and signing day of the company's own contracts, encrypted (ADR 0240). */
+  readonly temporaryContracts: boolean;
+  /** The day from which years of service count, encrypted (ADR 0241). */
+  readonly longService: boolean;
+  /** The days of drivers' tachograph cards (BC119, ADR 0248). */
+  readonly driverCards: boolean;
   /** Workers' recorded certificate numbers on a customer's premium sheet (ADR 0211). */
   readonly premiumCertificates: boolean;
   readonly workingPartners: boolean;
@@ -66,6 +77,7 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'keepSiteDocuments', link: '/sites' },
   { card: 'siteSupplementEntry', link: '/payroll/supplement-hours' },
   { card: 'siteTravelEntry', link: '/payroll/travel-days' },
+  { card: 'hoursStatement', link: '/payroll/hours-statement' },
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
@@ -74,6 +86,11 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'ninePointsAnswers', link: '/workers' },
   { card: 'fitnessDecisions', link: '/dossier' },
   { card: 'awayStays', link: '/payroll/away-from-home' },
+  { card: 'competentPersons', link: '/settings/competent-persons' },
+  { card: 'preventionContacts', link: '/settings/prevention-notice' },
+  { card: 'temporaryContracts', link: '/plan/temporary-contracts' },
+  { card: 'longService', link: '/plan/long-service' },
+  { card: 'driverCards', link: '/tachographs' },
   { card: 'premiumCertificates', link: '/invoices' },
   { card: 'workingPartners', link: '/dossier' },
   { card: 'companyContacts', link: '/dossier' },
@@ -202,6 +219,7 @@ export class CompanyChoicesPeople {
       keepSiteDocuments: stored.keepSiteDocuments ?? false,
       siteSupplementEntry: stored.siteSupplementEntry ?? false,
       siteTravelEntry: stored.siteTravelEntry ?? false,
+      hoursStatement: stored.hoursStatement ?? false,
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,
@@ -210,6 +228,11 @@ export class CompanyChoicesPeople {
       ninePointsAnswers: stored.ninePointsAnswers ?? false,
       fitnessDecisions: stored.fitnessDecisions ?? false,
       awayStays: stored.awayStays ?? false,
+      competentPersons: stored.competentPersons ?? false,
+      preventionContacts: stored.preventionContacts ?? false,
+      temporaryContracts: stored.temporaryContracts ?? false,
+      longService: stored.longService ?? false,
+      driverCards: stored.driverCards ?? false,
       premiumCertificates: stored.premiumCertificates ?? false,
       workingPartners: stored.workingPartners ?? false,
       companyContacts: stored.companyContacts ?? false,
