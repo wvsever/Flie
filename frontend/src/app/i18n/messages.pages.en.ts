@@ -11373,12 +11373,18 @@ export const pagesEn = {
   'vehicleCosts.source.open': 'Start from an invoice or receipt in Flie',
   'vehicleCosts.source.label': 'Invoice or receipt',
   'vehicleCosts.source.hint':
-    'Of the last year. It fills in the form below; you choose the vehicle and the kind, and check the amount. For an invoice that covers several vehicles, type each one’s share.',
+    'Of the last year. It fills in the form below; you choose the vehicle and the kind, and check the amount. For an invoice that covers several vehicles, type the first one’s share; after saving, Flie fills in what is left for the next.',
   'vehicleCosts.source.invoices': 'Supplier invoices, without VAT',
   'vehicleCosts.source.receipts': 'Approved receipts, as paid',
   'vehicleCosts.source.none': 'No supplier invoice or approved receipt of the last year.',
   'vehicleCosts.source.noSupplier': 'no supplier noted',
   'vehicleCosts.source.recorded': 'looks recorded already',
+  'vehicleCosts.source.partly': '{amount} of it recorded',
+  'vehicleCosts.source.filledRest':
+    'Filled in below: {source}. The amount is what is left: {amount}.',
+  'vehicleCosts.source.left': '{amount} of {invoice} is not with a vehicle yet.',
+  'vehicleCosts.source.divided': 'All of {invoice} is with a vehicle now.',
+  'vehicleCosts.source.next': 'Fill in the rest for another vehicle',
   'vehicleCosts.source.incomplete': 'Not every receipt is shown: there are too many.',
   'vehicleCosts.source.filled': 'Filled in below: {source}.',
   'vehicleCosts.source.filledReceipt':

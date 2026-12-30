@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { ExpenseReceipt } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
@@ -7,8 +15,10 @@ import { formatEuro } from '../shared/expense-receipts';
 import { shiftDays } from '../shared/today';
 import type { VehicleCost } from './vehicle-cost-rules';
 import {
+  divisionOf,
   invoiceSources,
   looksRecorded,
+  nextLine,
   receiptSources,
   type CostSource,
   type ReceivedInvoice,
@@ -59,7 +69,12 @@ const DAYS_BACK = 365;
         {{ i18n.t('vehicleCosts.source.open') }}
       </button>
     }
-    <p class="small" aria-live="polite">{{ note() }}</p>
+    <p class="small" aria-live="polite">{{ divided()?.text ?? note() }}</p>
+    @if (divided()?.left) {
+      <button type="button" class="btn btn-secondary" (click)="again()">
+        {{ i18n.t('vehicleCosts.source.next') }}
+      </button>
+    }
   `,
 })
 export class VehicleCostSource {
@@ -71,12 +86,41 @@ export class VehicleCostSource {
   readonly chosen = output<CostSource>();
   protected readonly busy = signal(false);
   protected readonly note = signal('');
+  /** The invoice chosen last, with what stood with vehicles at that moment. */
+  private readonly last = signal<{ source: CostSource; recordedCents: number } | null>(null);
+  /** Once a line of that invoice was saved: what is left of it, or that nothing is. */
+  protected readonly divided = computed((): { text: string; left: boolean } | null => {
+    const last = this.last();
+    if (last === null) return null;
+    const { recordedCents, restCents } = divisionOf(last.source, this.costs());
+    if (recordedCents <= last.recordedCents) return null;
+    const left = restCents > 0;
+    return {
+      left,
+      text: this.i18n.t(left ? 'vehicleCosts.source.left' : 'vehicleCosts.source.divided', {
+        invoice: last.source.note ?? '',
+        amount: this.euro(restCents),
+      }),
+    };
+  });
   protected readonly groups = signal<
     readonly { readonly label: MessageKey; readonly sources: readonly CostSource[] }[] | null
   >(null);
 
   protected empty(): boolean {
     return (this.groups() ?? []).every(({ sources }) => sources.length === 0);
+  }
+
+  private euro(cents: number): string {
+    return formatEuro(cents, this.i18n.locale());
+  }
+
+  /** Whether it was taken over before; of an invoice, how much of it. */
+  private recorded(source: CostSource): string[] {
+    const { recordedCents, restCents } = divisionOf(source, this.costs());
+    if (recordedCents > 0 && restCents > 0)
+      return [this.i18n.t('vehicleCosts.source.partly', { amount: this.euro(recordedCents) })];
+    return looksRecorded(source, this.costs()) ? [this.i18n.t('vehicleCosts.source.recorded')] : [];
   }
 
   protected text(source: CostSource): string {
@@ -86,8 +130,8 @@ export class VehicleCostSource {
         this.i18n.t(
           source.kind === null ? 'vehicleCosts.source.noSupplier' : 'vehicleCosts.kind.fuel',
         ),
-      formatEuro(source.amountCents, this.i18n.locale()),
-      ...(looksRecorded(source, this.costs()) ? [this.i18n.t('vehicleCosts.source.recorded')] : []),
+      this.euro(source.amountCents),
+      ...this.recorded(source),
     ].join(' · ');
   }
 
@@ -121,15 +165,27 @@ export class VehicleCostSource {
       .find(({ id }) => id === select.value);
     // Back to empty, so the same invoice can be chosen again for a second vehicle.
     select.value = '';
-    if (source === undefined) return;
+    if (source !== undefined) this.fill(source);
+  }
+
+  /** The same invoice again, for the next vehicle. */
+  protected again(): void {
+    const last = this.last();
+    if (last !== null) this.fill(last.source);
+  }
+
+  private fill(source: CostSource): void {
+    const line = nextLine(source, this.costs());
+    const key =
+      source.from === 'receipt'
+        ? 'vehicleCosts.source.filledReceipt'
+        : line === source
+          ? 'vehicleCosts.source.filled'
+          : 'vehicleCosts.source.filledRest';
     this.note.set(
-      this.i18n.t(
-        source.from === 'receipt'
-          ? 'vehicleCosts.source.filledReceipt'
-          : 'vehicleCosts.source.filled',
-        { source: this.text(source) },
-      ),
+      this.i18n.t(key, { source: this.text(source), amount: this.euro(line.amountCents) }),
     );
-    this.chosen.emit(source);
+    this.last.set({ source, recordedCents: divisionOf(source, this.costs()).recordedCents });
+    this.chosen.emit(line);
   }
 }

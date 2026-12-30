@@ -86,9 +86,18 @@ test('a vehicle cost taken over from a supplier invoice', async ({ page }) => {
   await form.getByLabel('Kind').selectOption({ label: 'Servicing and repairs' });
   await form.getByLabel('Amount (€)').fill('400');
   await form.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(line).toContainText('looks recorded already');
+  await expect(line).toContainText('€400.00 of it recorded');
   await expect(page.locator('[data-cost]').filter({ hasText: 'SYNTH-GARAGE-1' })).toContainText(
     '400.00',
   );
+  // The rest goes to the next vehicle.
+  await expect(form.getByText(/^€600\.00 of .*SYNTH-GARAGE-1 is not with a vehicle/)).toBeVisible();
+  await expectNoAxeViolations(page);
+  await form.getByRole('button', { name: 'Fill in the rest for another vehicle' }).click();
+  await expect(form.getByLabel('Amount (€)')).toHaveValue('600.00');
+  await expect(form.getByLabel('Kind')).toHaveValue('service');
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(form.getByText(/^All of .*SYNTH-GARAGE-1 is with a vehicle now/)).toBeVisible();
+  await expect(line).toContainText('looks recorded already');
   expect(problems).toEqual([]);
 });

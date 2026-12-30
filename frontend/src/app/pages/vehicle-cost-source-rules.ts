@@ -82,3 +82,37 @@ export const looksRecorded = (source: CostSource, costs: readonly VehicleCost[])
       costOn === source.costOn &&
       (source.note === null ? amountCents === source.amountCents : note === source.note),
   );
+
+/** How much of an invoice stands with vehicles already, and what is left. */
+export interface Division {
+  readonly recordedCents: number;
+  /** Never below zero. */
+  readonly restCents: number;
+  /** Of a line recorded already, as a start for the next vehicle. */
+  readonly kind: CostKind | null;
+}
+
+/**
+ * Adds up the lines of an invoice's day with its supplier and number. A receipt is not divided: its
+ * amount has VAT and the lines may not. A line whose day or note was changed is not found.
+ */
+export function divisionOf(source: CostSource, costs: readonly VehicleCost[]): Division {
+  const lines =
+    source.from === 'invoice' && source.note !== null
+      ? costs.filter(({ costOn, note }) => costOn === source.costOn && note === source.note)
+      : [];
+  const recordedCents = lines.reduce((sum, { amountCents }) => sum + amountCents, 0);
+  return {
+    recordedCents,
+    restCents: Math.max(0, source.amountCents - recordedCents),
+    kind: lines.at(-1)?.kind ?? source.kind,
+  };
+}
+
+/** The source as the next line starts: with what is left, or whole when nothing is. */
+export function nextLine(source: CostSource, costs: readonly VehicleCost[]): CostSource {
+  const { recordedCents, restCents, kind } = divisionOf(source, costs);
+  return recordedCents === 0 || restCents === 0
+    ? source
+    : { ...source, amountCents: restCents, kind };
+}

@@ -1,8 +1,10 @@
 import type { ExpenseReceipt } from '../api/models';
 import type { VehicleCost } from './vehicle-cost-rules';
 import {
+  divisionOf,
   invoiceSources,
   looksRecorded,
+  nextLine,
   receiptSources,
   type ReceivedInvoice,
 } from './vehicle-cost-source-rules';
@@ -69,6 +71,28 @@ describe('vehicle cost sources (BC45)', () => {
       ['r3', null, 'Quayside'],
     ]);
     expect(JSON.stringify(found)).not.toContain('Robin');
+  });
+
+  it('works out what is left of an invoice for the next vehicle', () => {
+    const [one] = invoiceSources([invoice()], '2025-12-30');
+    const [fuel] = receiptSources([receipt({ supplierName: 'Fuel Example' })]);
+    if (one === undefined || fuel === undefined) throw new Error('sources');
+    const share = (amountCents: number, over: Partial<VehicleCost> = {}) =>
+      cost({ note: 'Garage Example G-1', amountCents, ...over });
+    expect(nextLine(one, [])).toBe(one);
+    const lines = [share(12_000, { kind: 'lease' }), share(5_000, { costOn: '2026-12-02' })];
+    expect(divisionOf(one, lines)).toEqual({
+      recordedCents: 12_000,
+      restCents: 20_000,
+      kind: 'lease',
+    });
+    expect(nextLine(one, lines)).toEqual({ ...one, amountCents: 20_000, kind: 'lease' });
+    // Wholly recorded, or more than that: nothing is left, and choosing it again starts anew.
+    expect(divisionOf(one, [share(40_000)]).restCents).toBe(0);
+    expect(nextLine(one, [share(32_000)])).toBe(one);
+    // A receipt has VAT in it, so what is left of it is not known.
+    const paid = [cost({ costOn: '2026-12-02', note: 'Fuel Example', amountCents: 1_000 })];
+    expect(nextLine(fuel, paid)).toBe(fuel);
   });
 
   it('marks what looks recorded: by note, or by amount without a supplier', () => {
