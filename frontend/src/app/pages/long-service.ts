@@ -87,6 +87,15 @@ const BLANK: Draft = { engagementId: '', seniorityFrom: '' };
                         <span class="small" data-added>{{
                           i18n.t('longService.added', { year: year() })
                         }}</span>
+                      } @else if (row.leave === 'too-early') {
+                        <span class="small" data-too-early>{{
+                          i18n.t(
+                            row.line.days === 1
+                              ? 'longService.tooEarly'
+                              : 'longService.tooEarlyMore',
+                            { date: date(row.line.reachedOn ?? '') }
+                          )
+                        }}</span>
                       } @else if (row.leave === 'no-figure') {
                         <span class="small" data-no-figure>{{
                           i18n.t('longService.noFigure', { year: year() })
@@ -250,7 +259,7 @@ export class LongServicePage extends ContractRegisterPage<LongService> implement
 
   protected confirm(line: ServiceLine): void {
     this.editing.set(null);
-    this.set({ engagementId: line.engagementId, seniorityFrom: line.earlier ?? line.from });
+    this.set({ engagementId: line.engagementId, seniorityFrom: line.from });
     document.getElementById('service-from')?.focus();
   }
 
@@ -304,6 +313,7 @@ export class LongServicePage extends ContractRegisterPage<LongService> implement
   }
 
   private what({ years, days, reachedOn, noWork }: ServiceLine): string {
+    if (days === 0) return this.i18n.t('longService.maybe', { year: this.year() });
     if (reachedOn === null) return this.i18n.t('longService.stays', { years, days });
     const date = this.date(reachedOn);
     if (years === 15) return this.i18n.t('longService.reach15', { date });
@@ -315,11 +325,13 @@ export class LongServicePage extends ContractRegisterPage<LongService> implement
 
   /** What can happen with the leave figure of the year; null while the company keeps none. */
   private leave(
-    { record, workerId }: ServiceLine,
+    { record, workerId, reachedOn, years }: ServiceLine,
     { allowances, year }: ServiceYear,
-  ): 'added' | 'to-add' | 'no-figure' | null {
+  ): 'added' | 'to-add' | 'too-early' | 'no-figure' | null {
     if (record === null || allowances === null) return null;
     if (record.leaveYears.includes(year)) return 'added';
+    // The new day may only be taken from the day itself; 35 years give no new day.
+    if (reachedOn !== null && reachedOn > this.today() && years !== 35) return 'too-early';
     return allowances.some((one) => one.workerId === workerId) ? 'to-add' : 'no-figure';
   }
 }

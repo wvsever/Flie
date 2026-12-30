@@ -1,4 +1,4 @@
-import { serviceLines, type ServiceYear } from './long-service-rules';
+import { asksForConfirmation, serviceLines, type ServiceYear } from './long-service-rules';
 
 // BC126, ADR 0241; synthetic data.
 type Engagement = ServiceYear['engagements'][number];
@@ -58,7 +58,10 @@ describe('serviceLines', () => {
 
   it('leaves out office staff, who left before the day, and another committee', () => {
     expect(lines([engagement('2002-06-01', { category: 'other' })])).toEqual([]);
-    expect(lines([engagement('2002-06-01', { endsOn: '2027-05-31' })])).toEqual([]);
+    expect(lines([engagement('2012-06-01', { endsOn: '2027-05-31' })])).toEqual([]);
+    expect(lines([engagement('2002-06-01', { endsOn: '2027-05-31' })], {}, '2027-06-02')).toEqual(
+      [],
+    );
     expect(lines([engagement('2002-06-01', { endsOn: '2027-06-01' })])).toHaveLength(1);
     expect(lines([engagement('2010-06-01', { endsOn: '2027-01-31' })])).toEqual([]);
     expect(lines([engagement('2002-06-01')], { committee: '121' })).toEqual([]);
@@ -66,6 +69,37 @@ describe('serviceLines', () => {
     expect(lines([engagement('2002-06-01', { category: 'unknown' })])[0]?.categoryUnknown).toBe(
       true,
     );
+  });
+
+  it('keeps the day of 15 years for who leaves before 25', () => {
+    expect(
+      lines([engagement('2002-06-01', { endsOn: '2027-05-31' })], { worked: [] })[0],
+    ).toMatchObject({ years: 24, days: 1, reachedOn: null, noWork: false });
+  });
+
+  it('lists who reaches 15 years only with an earlier contract, without a day or an amount', () => {
+    const both = [
+      engagement('2020-06-01'),
+      engagement('2011-06-01', { id: 'old', endsOn: '2019-05-31' }),
+    ];
+    const [line] = lines(both);
+    expect(line).toMatchObject({ days: 0, reachedOn: null, earlier: '2011-06-01' });
+    expect(line && asksForConfirmation(line)).toBe(true);
+    const record = {
+      id: 'r',
+      version: 1,
+      workerId: 'an',
+      engagementId: 'e',
+      seniorityFrom: '2020-06-01',
+      leaveYears: [],
+    };
+    expect(lines(both, { records: [record] })).toEqual([]);
+    expect(
+      lines([
+        engagement('2020-06-01'),
+        engagement('2013-06-01', { id: 'old', endsOn: '2019-05-31' }),
+      ]),
+    ).toEqual([]);
   });
 
   it('counts from the confirmed day, and names an earlier contract until then', () => {

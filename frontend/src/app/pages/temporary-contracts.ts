@@ -4,6 +4,7 @@ import {
   CONTRACT_KINDS,
   contractChains,
   contractNotes,
+  twoYearsEnd,
   type ContractKind,
   type ContractKindName,
 } from './contract-kind-rules';
@@ -109,7 +110,9 @@ const BLANK: Draft = { engagementId: '', kind: '', endsOn: '', signedOn: '' };
                     <span class="small" data-chain>{{ chain.text }}</span>
                     @if (chain.ask.length > 0) {
                       <span class="notice small" data-ask>
-                        <strong>{{ i18n.t('tempContracts.ask') }}</strong>
+                        <strong>{{
+                          i18n.t(chain.over ? 'tempContracts.askNow' : 'tempContracts.ask')
+                        }}</strong>
                         {{ chain.ask.join(' ') }}
                       </span>
                     }
@@ -178,7 +181,7 @@ export class TemporaryContractsPage extends ContractRegisterPage<ContractKind> i
                     date: this.date(
                       note === 'unsigned'
                         ? contract.startsOn
-                        : (contract.endsOn ?? contract.startsOn),
+                        : (contract.endsOn ?? twoYearsEnd(contract.startsOn)),
                     ),
                   }),
                 ),
@@ -192,8 +195,8 @@ export class TemporaryContractsPage extends ContractRegisterPage<ContractKind> i
                       length: this.length(chain.total),
                     }),
                     ...(chain.gap ? [this.i18n.t('tempContracts.gap')] : []),
-                    ...(chain.short ? [this.i18n.t('tempContracts.short')] : []),
                   ].join(' '),
+                  over: chain.over,
                   ask: chain.limits.map((limit) => this.i18n.t(`tempContracts.limit.${limit}`)),
                 },
         };

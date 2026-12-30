@@ -1,6 +1,6 @@
 # ADR 0239 — The building holiday: whose days do not cover it
 
-Status: accepted by the agent on 30 December 2026. The owner accepted BC94 to BC126 that day in the project that writes the tickets, as reported from there (items 202 and 203 of the [owner checklist](../owner-decisions.md)), and said on 28 December 2026 that a choice of the company becomes a company setting. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review; no lawyer checked it.
+Status: accepted by the agent on 30 December 2026. The owner accepted BC94 to BC126 that day in the project that writes the tickets, as reported from there (items 202 and 203 of the [owner checklist](../owner-decisions.md)), and said on 28 December 2026 that a choice of the company becomes a company setting. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review; no lawyer checked it. A second AI review against the official texts on 30 December 2026 found points in BC109, BC121 and BC126, none serious; they are corrected here.
 
 ## Context
 
@@ -11,7 +11,7 @@ During the yearly closure some workers, mostly recent starters, have too few pai
 - **A page, `/plan/closure-days`, and no new record, choice or migration.** It follows the choice `leaveBalance`; administrators only. Everything is worked out in the browser.
 - **Per closure and worker:** the days typed, less the correction, less approved holiday on other days of the year, less an earlier closure of that year, compared with the closure's working days. Those are Monday to Friday without public holidays and rest days, and only while the worker is engaged. Without a typed number it says "not known", never 0.
 - **How many of the missing days come from holiday on other days**, because the RVA's guidance pays nothing for days somebody chose to use earlier (`rva-temporary-unemployment-annual-holiday-closure`).
-- **Two dates:** six weeks before the closure, as a question for payroll (royal decree of 30 March 1967, art. 23), and the declaration "ASR scenario 5" after each month.
+- **The dates:** six weeks before the closure (royal decree of 30 March 1967, art. 23), beside what the RJV says: the fund learns the first day of the main holiday from the DmfA of the fourth quarter. Then the declaration "ASR scenario 5" after each month, "ASR scenario 2" at the start for a first temporary unemployment, and the worker's own card eC3.2 and claim.
 - **Agency workers, students and flexi-jobs stand apart.** `GET /leave-allowances` names them in `apart`: agency workers from their employer, the other two from their encrypted lists, only while the company keeps those lists. A student or flexi-job is not counted.
 - **A quiet line beside a waiting holiday request** when approving it would leave more days of a coming closure uncovered. It holds nothing back.
 - **Printed** for the payroll office through the browser.
@@ -24,7 +24,7 @@ During the yearly closure some workers, mostly recent starters, have too few pai
 
 Not built: a line in the weekly e-mail or on the Overview, a closure of one site or region, and a reminder on the six-week day.
 
-**Unknown:** whether the six-week notice is sent in construction, where a fund may pay on a fixed day.
+**Unknown:** what the construction holiday fund wants when a closure moves, whether extra leave for long service must be used first, and how a flexi-job counts in a closure. The page sends the first to payroll. Supplementary holiday does not have to be used first (RVA guidance), so the page asks to leave it out.
 
 ## Alternatives considered
 

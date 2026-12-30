@@ -81,6 +81,7 @@ import { RegisterHead, RegisterPage } from './people-register-page';
           <ul class="small">
             <li>{{ i18n.t('closureDays.know.count') }}</li>
             <li>{{ i18n.t('closureDays.know.first') }}</li>
+            <li>{{ i18n.t('closureDays.know.claim') }}</li>
             <li>{{ i18n.t('closureDays.know.decide') }}</li>
           </ul>
         </section>

@@ -250,6 +250,27 @@ describe('the Overview’s dates (BC121, BC126)', () => {
     expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [] });
   });
 
+  it('names the day of an earlier contract until the office confirms a day', async () => {
+    await choose({ longService: true });
+    await category('other', SAMS);
+    const from = anniversary(addDays(today, 5), -15);
+    await startsOn(addDays(from, 4000));
+    await run(
+      "INSERT INTO engagements (id, worker_id, employer_id, starts_on, ends_on, worker_category, created_at, updated_at) SELECT ?, worker_id, employer_id, ?, ?, 'manual', created_at, updated_at FROM engagements WHERE id = ?",
+      crypto.randomUUID(),
+      from,
+      addDays(from, 3000),
+      ENGAGEMENT,
+    );
+    expect(await get('contract-dates/due')).toEqual({
+      contracts: [],
+      service: [anniversary(from, 15)],
+    });
+    const one = service({ seniorityFrom: addDays(from, 4000) });
+    expect((await send('POST', 'long-service', one)).status).toBe(201);
+    expect(await get('contract-dates/due')).toEqual({ contracts: [], service: [] });
+  });
+
   it('leaves out a contract without an end and another committee, and is for administrators', async () => {
     await choose({ temporaryContracts: true, longService: true });
     await startsOn(anniversary(addDays(today, 5), -15));

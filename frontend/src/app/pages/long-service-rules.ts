@@ -1,6 +1,6 @@
 /**
  * Extra leave and the bonus for long service (BC126, ADR 0241), for manual workers of joint
- * committee 124. An AI reading of two agreements; payroll decides and pays.
+ * committee 124. An AI reading of two agreements; the company owes and pays both.
  *
  * - Leave each year from 15 years (one day), 25 (two) and 30 (three): agreement of 26 June 2023,
  *   art. 3 (legal-sources/pc124-cao-2023-06-26-seniority-leave).
@@ -60,7 +60,8 @@ export interface ServiceLine {
   readonly record: Stored<LongService> | null;
   readonly from: string;
   readonly years: number;
-  readonly days: 1 | 2 | 3;
+  /** 0 when only an earlier contract, once confirmed, could give 15 years. */
+  readonly days: 0 | 1 | 2 | 3;
   /** The day 15, 25, 30 or 35 years are reached in this year; null in the years between. */
   readonly reachedOn: string | null;
   /** No start of work is recorded in the year before the bonus, although that year has begun. */
@@ -71,6 +72,10 @@ export interface ServiceLine {
   readonly categoryUnknown: boolean;
 }
 
+/** What the office year counts: a number of years reached, or a day to confirm first. */
+export const asksForConfirmation = ({ reachedOn, days }: ServiceLine): boolean =>
+  reachedOn !== null || days === 0;
+
 /** Whoever has a right in the year and is still engaged, those who reach something first. */
 export function serviceLines(read: ServiceYear, today: string): readonly ServiceLine[] {
   // Another committee has its own agreements.
@@ -80,19 +85,26 @@ export function serviceLines(read: ServiceYear, today: string): readonly Service
     .flatMap((engagement): ServiceLine[] => {
       const { id, workerId, startsOn, endsOn, category } = engagement;
       if (category === 'other' || startsOn > `${year}-12-31`) return [];
+      const first = today > `${year}-01-01` ? today : `${year}-01-01`;
+      if (endsOn !== null && endsOn < first) return [];
       const record = read.records.find((one) => one.engagementId === id) ?? null;
       const from = record?.seniorityFrom ?? startsOn;
-      const years = year - Number(from.slice(0, 4));
+      const reached = year - Number(from.slice(0, 4));
+      const day = MILESTONES.includes(reached) ? sameDayIn(from, year) : null;
+      // Whoever leaves before the day keeps the days of the years before it.
+      const leaves = day !== null && endsOn !== null && endsOn < day;
+      const years = leaves ? reached - 1 : reached;
+      const reachedOn = leaves ? null : day;
+      const earlier =
+        record === null
+          ? (read.engagements
+              .filter((one) => one.workerId === workerId && one.startsOn < startsOn)
+              .map((one) => one.startsOn)
+              .sort()[0] ?? null)
+          : null;
       const days = leaveDays(years);
-      if (days === 0) return [];
-      const reachedOn = MILESTONES.includes(years) ? sameDayIn(from, year) : null;
-      const first = today > `${year}-01-01` ? today : `${year}-01-01`;
-      if (endsOn !== null && (endsOn < first || (reachedOn !== null && endsOn < reachedOn)))
+      if (days === 0 && (earlier === null || leaveDays(year - Number(earlier.slice(0, 4))) === 0))
         return [];
-      const earlier = read.engagements
-        .filter((one) => one.workerId === workerId && one.startsOn < startsOn)
-        .map((one) => one.startsOn)
-        .sort()[0];
       return [
         {
           engagementId: id,
@@ -103,10 +115,11 @@ export function serviceLines(read: ServiceYear, today: string): readonly Service
           days,
           reachedOn,
           noWork:
+            reachedOn !== null &&
             BONUS_YEARS.includes(years) &&
             sameDayIn(from, year - 1) <= today &&
             !read.worked.includes(id),
-          earlier: record === null ? (earlier ?? null) : null,
+          earlier,
           categoryUnknown: category === 'unknown',
         },
       ];

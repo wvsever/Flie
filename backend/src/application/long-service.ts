@@ -265,12 +265,19 @@ export async function dueContractDates(
   const service =
     !longService || (committee !== null && committee !== '124')
       ? []
-      : current.flatMap(({ id, startsOn, endsOn, category }) =>
-          category === 'other'
-            ? []
-            : LONG_SERVICE_YEARS.map((years) =>
-                anniversary(confirmed.get(id) ?? startsOn, years),
-              ).filter((on) => on >= day && on <= until && (endsOn ?? on) >= on),
-        );
+      : current.flatMap(({ id, workerId, endsOn, category }) => {
+          if (category === 'other') return [];
+          const known = confirmed.get(id);
+          // An earlier contract may count until the office confirms a day.
+          const starts =
+            known === undefined
+              ? own.filter((one) => one.workerId === workerId).map((one) => one.startsOn)
+              : [known];
+          return starts
+            .flatMap((from) => LONG_SERVICE_YEARS.map((years) => anniversary(from, years)))
+            .filter((on) => on >= day && on <= until && (endsOn ?? on) >= on)
+            .sort()
+            .slice(0, 1);
+        });
   return ok({ contracts, service: service.sort() });
 }

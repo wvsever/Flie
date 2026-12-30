@@ -181,7 +181,7 @@ describe('ClosureDaysPage', () => {
     });
     expect(text(`[data-worker="${LEE}"] [data-open]`)).toBe('Days not covered: 3.5');
     expect(text(`[data-worker="${MIA}"] [data-open]`)).toBe('Not known: no holiday days typed');
-    expect(text('article')).toContain('is six weeks before the closure');
+    expect(text('article')).toContain('The royal decree asks for it six weeks before');
     expect(text('article')).toContain('(July)');
     expect(text('[data-apart]')).toBe('Mia Example (demo): agency worker');
     press(`${year + 1} →`);
@@ -259,6 +259,43 @@ describe('LongServicePage', () => {
     await answered(path, service());
   });
 
+  // On 31 December tomorrow falls in the next year, so that day has already been reached.
+  const tomorrow = `${year}${shiftDays(today, 1).slice(4)}`;
+  it.each([
+    [tomorrow, tomorrow > today],
+    [today, false],
+  ])('offers the new day only from the day it is reached: %s', async (reached, early) => {
+    const day = `${year - 15}${reached.slice(4)}`;
+    await open(
+      LongServicePage,
+      path,
+      service({
+        engagements: [{ id: E1, workerId: LEE, startsOn: day, endsOn: null, category: 'manual' }],
+        records: [{ ...confirmed, seniorityFrom: day }],
+      }),
+    );
+    expect(text('[data-too-early]').includes('can be taken from')).toBe(early);
+    const add = 'Add the extra days to the leave figure of Lee Example (demo)';
+    const labels = [...root.querySelectorAll('button')].map((one) => one.ariaLabel);
+    expect(labels.includes(add)).toBe(!early);
+  });
+
+  it('asks to confirm the day of who has 15 years only with an earlier contract', async () => {
+    const old = { id: 'old', workerId: LEE, endsOn: `${year - 9}-12-31`, category: 'manual' };
+    await open(
+      LongServicePage,
+      path,
+      service({
+        engagements: [
+          { ...old, id: E1, startsOn: `${year - 8}-01-01`, endsOn: null },
+          { ...old, startsOn: `${year - 20}-01-01` },
+        ],
+      }),
+    );
+    expect(text('[data-what]')).toContain('Confirm first from which day it counts.');
+    expect(text('[data-what]')).not.toContain('500');
+  });
+
   it('gives no list under another committee', async () => {
     await open(LongServicePage, path, service({ committee: '121' }));
     expect(text('[data-other-committee]')).toContain('joint committee 121');
@@ -294,6 +331,6 @@ describe('the lines elsewhere', () => {
       expect(root.querySelectorAll('[data-reminder]')).toHaveLength(2);
     });
     expect(root.textContent).toContain('Temporary contracts that ask for a look: 1.');
-    expect(root.textContent).toContain('years of service soon: 1.');
+    expect(root.textContent).toContain('Long service to look at in the coming weeks: 1.');
   });
 });

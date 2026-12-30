@@ -50,6 +50,13 @@ describe('contractNotes', () => {
     expect(asksForALook(free, '2027-03-02')).toBe(false);
   });
 
+  it('shows the two years of a replacement without a last day four weeks ahead', () => {
+    const open = contract({ kind: 'replacement', endsOn: null, engagedUntil: null });
+    expect(contractNotes(open, '2029-01-30')).toEqual([]);
+    expect(contractNotes(open, '2029-01-31')).toEqual(['two-years']);
+    expect(asksForALook(open, '2029-03-10')).toBe(true);
+  });
+
   it('counts on the Overview only what can still be done', () => {
     expect(asksForALook(contract({ signedOn: '2027-03-03' }), '2027-03-10')).toBe(false);
     expect(asksForALook(contract({ signedOn: null }), '2027-03-10')).toBe(true);
@@ -81,15 +88,19 @@ describe('contractChains', () => {
         count: 3,
         total: { months: 18, days: 0 },
         gap: false,
-        short: false,
         limits: [],
+        over: false,
       },
     ]);
     expect(chains([...three, row('2028-09-01', '2029-02-28')])[0]).toMatchObject({
       count: 4,
       total: { months: 24, days: 0 },
       limits: ['four-contracts', 'two-years'],
+      over: false,
     });
+    expect(
+      chains([...three, row('2028-09-01', '2029-02-28'), row('2029-03-01', '2029-08-31')])[0]?.over,
+    ).toBe(true);
   });
 
   it('names a contract under three months and days between, and goes on counting', () => {
@@ -99,8 +110,8 @@ describe('contractChains', () => {
       count: 2,
       total: { months: 8, days: 0 },
       gap: true,
-      short: true,
-      limits: [],
+      limits: ['short'],
+      over: false,
     });
   });
 
@@ -128,6 +139,8 @@ describe('contractChains', () => {
       count: 1,
       total: { months: 24, days: 0 },
       limits: ['two-years'],
+      over: false,
     });
+    expect(chains([row('2026-05-02', null, 'replacement')])[0]?.over).toBe(true);
   });
 });

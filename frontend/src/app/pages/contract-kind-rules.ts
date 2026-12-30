@@ -34,7 +34,13 @@ export const BEFORE_START_DAYS = 7;
 export const BEFORE_END_DAYS = 28;
 
 export type ContractNote =
-  'unsigned' | 'unsigned-late' | 'signed-late' | 'ends-soon' | 'runs-on' | 'other-end';
+  | 'unsigned'
+  | 'unsigned-late'
+  | 'signed-late'
+  | 'ends-soon'
+  | 'runs-on'
+  | 'other-end'
+  | 'two-years';
 
 export function contractNotes(contract: DatedContract, today: string): readonly ContractNote[] {
   const { kind, startsOn, endsOn, signedOn, engagedUntil } = contract;
@@ -45,7 +51,12 @@ export function contractNotes(contract: DatedContract, today: string): readonly 
     if (signedOn > startsOn) notes.push('signed-late');
   } else if (startsOn <= today) notes.push('unsigned-late');
   else if (startsOn <= shiftDays(today, BEFORE_START_DAYS)) notes.push('unsigned');
-  if (endsOn === null || over) return notes;
+  if (over) return notes;
+  if (endsOn === null) {
+    if (kind === 'replacement' && twoYearsEnd(startsOn) <= shiftDays(today, BEFORE_END_DAYS))
+      notes.push('two-years');
+    return notes;
+  }
   if (endsOn < today) notes.push('runs-on');
   else {
     if (endsOn <= shiftDays(today, BEFORE_END_DAYS)) notes.push('ends-soon');
@@ -55,7 +66,13 @@ export function contractNotes(contract: DatedContract, today: string): readonly 
 }
 
 /** What the Overview counts: something the office can still do. */
-const TO_DO: readonly ContractNote[] = ['unsigned', 'unsigned-late', 'ends-soon', 'runs-on'];
+const TO_DO: readonly ContractNote[] = [
+  'unsigned',
+  'unsigned-late',
+  'ends-soon',
+  'runs-on',
+  'two-years',
+];
 export const asksForALook = (contract: DatedContract, today: string): boolean =>
   contractNotes(contract, today).some((note) => TO_DO.includes(note));
 
@@ -71,6 +88,10 @@ function addMonths(day: string, months: number): string {
   const last = date.toISOString().slice(0, 10);
   return Number(day.slice(8)) < Number(last.slice(8)) ? last.slice(0, 8) + day.slice(8) : last;
 }
+
+/** The last day of two years that start on a day: the longest a replacement may last. */
+export const twoYearsEnd = (startsOn: string): string =>
+  shiftDays(addMonths(startsOn, LONGEST_MONTHS), -1);
 
 /** Whole months and the days left over, both ends counted. */
 export function lengthOf(from: string, to: string): Length {
@@ -88,7 +109,7 @@ const SHORTEST_MONTHS = 3;
 const MOST_CONTRACTS = 4;
 const LONGEST_MONTHS = 24;
 
-export type ChainLimit = 'four-contracts' | 'two-years' | 'defined-work';
+export type ChainLimit = 'four-contracts' | 'two-years' | 'short' | 'defined-work';
 export interface ContractChain {
   readonly workerId: string;
   /** The engagement of the last contract in the row. */
@@ -97,10 +118,10 @@ export interface ContractChain {
   readonly total: Length;
   /** Days lie between two of the contracts. */
   readonly gap: boolean;
-  /** A fixed-term contract in the row is shorter than three months. */
-  readonly short: boolean;
   /** Why to ask before the next one; none while the row is within the limits. */
   readonly limits: readonly ChainLimit[];
+  /** More than four, or longer than two years: the contract under way is the question. */
+  readonly over: boolean;
 }
 
 /**
@@ -151,7 +172,17 @@ export function contractChains(
     if (total.months >= LONGEST_MONTHS) limits.push('two-years');
     if (row.length === 1) {
       if (limits.length === 0) return [];
-    } else if (row.some(({ kind }) => kind === 'defined-work')) limits.push('defined-work');
+    } else {
+      // One short contract already closes the way out of art. 10bis, § 2.
+      if (
+        fixed.some(
+          ({ startsOn, endsOn }) =>
+            endsOn !== null && lengthOf(startsOn, endsOn).months < SHORTEST_MONTHS,
+        )
+      )
+        limits.push('short');
+      if (row.some(({ kind }) => kind === 'defined-work')) limits.push('defined-work');
+    }
     return [
       {
         workerId: last.workerId,
@@ -159,13 +190,11 @@ export function contractChains(
         count: row.length,
         total,
         gap,
-        short:
-          row.length > 1 &&
-          fixed.some(
-            ({ startsOn, endsOn }) =>
-              endsOn !== null && lengthOf(startsOn, endsOn).months < SHORTEST_MONTHS,
-          ),
         limits,
+        over:
+          fixed.length > MOST_CONTRACTS ||
+          total.months > LONGEST_MONTHS ||
+          (total.months === LONGEST_MONTHS && total.days > 0),
       },
     ];
   });

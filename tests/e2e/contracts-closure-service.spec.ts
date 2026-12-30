@@ -93,7 +93,7 @@ test('the building holiday: who has too few days', async ({ page, baseURL }) => 
     'Days not covered: 4',
   );
   await expect(page.getByText('Not known: no holiday days typed').first()).toBeVisible();
-  await expect(page.getByText('is six weeks before the closure')).toBeVisible();
+  await expect(page.getByText('The royal decree asks for it six weeks before')).toBeVisible();
   await expectFits(page);
 });
 
@@ -105,7 +105,7 @@ test('long service: a start day confirmed and the extra days added once', async 
   await typeLeave(baseURL, year, 20);
   await signInAs(page, /Alex Admin/);
   await page.goto('/plan/long-service');
-  await expect(page.getByText(`Nobody has 15 years of service or more in ${year}.`)).toBeVisible();
+  await expect(page.getByText(`nobody has 15 years of service or more in ${year}.`)).toBeVisible();
   await page
     .getByLabel('Worker and period')
     .selectOption({ value: '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02' });

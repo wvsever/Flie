@@ -1,6 +1,6 @@
 # ADR 0240 — Temporary contracts: signed in time, ending soon, and in a row
 
-Status: accepted by the agent on 30 December 2026. The owner accepted BC94 to BC126 that day in the project that writes the tickets, as reported from there (items 202 and 203 of the [owner checklist](../owner-decisions.md)), and said on 28 December 2026 that a choice of the company becomes a company setting. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review; no lawyer checked it.
+Status: accepted by the agent on 30 December 2026. The owner accepted BC94 to BC126 that day in the project that writes the tickets, as reported from there (items 202 and 203 of the [owner checklist](../owner-decisions.md)), and said on 28 December 2026 that a choice of the company becomes a company setting. Built locally with synthetic data; nothing is deployed. The legal reading is an AI review; no lawyer checked it. A second AI review against the official texts on 30 December 2026 found points in BC109, BC121 and BC126, none serious; they are corrected here.
 
 ## Context
 
@@ -10,9 +10,9 @@ A temporary contract that is signed late, or one too many in a row, can be treat
 
 - **One company choice, off by default** (`temporaryContracts`, a row of `company_choice_values`). Administrators only.
 - **One record per engagement with the company itself**, encrypted in `sealed_worker_records` (register `contract-kind`, room made by migration 0320, [ADR 0153](0153-encrypted-personal-records.md)): the kind (fixed term, defined work, replacement, without an end), the last day, and the day it was signed. For a replacement no field asks who is replaced or why; the page says that the written contract names them.
-- **Notes, worked out in the browser** (`contract-kind-rules.ts`): not signed, from seven days before the start until a day is filled in; signed after the start; the end, from 28 days ahead; an engagement that goes on after the last day (art. 11); and another last day than the engagement has. Seven and 28 days are Flie's choice, no legal period. A signature on the first day gives no note, because Flie does not know the hour.
+- **Notes, worked out in the browser** (`contract-kind-rules.ts`): not signed, from seven days before the start until a day is filled in; signed after the start; the end, from 28 days ahead; an engagement that goes on after the last day (art. 11); another last day than the engagement has; and, for a replacement without a last day, the end of two years, 28 days ahead (art. 11ter). Seven and 28 days are Flie's choice, no legal period. A signature on the first day gives no note, because Flie does not know the hour.
 - **Contracts in a row** count per worker, with their number and total length, until a contract without an end. Days between two contracts do not end the row: only an interruption caused by the worker does, and Flie cannot know that. It shows that there are days between.
-- **"Ask before the next one"** from four contracts for a fixed term or two years together (art. 10bis, § 2), for defined work in a row (art. 10), and for a replacement of two years (arts. 11ter and 11quater). "Shorter than three months" stands beside a row that holds such a contract. Flie never says what a contract has become.
+- **"Ask before the next one"** from four contracts for a fixed term or two years together (art. 10bis, § 2), for defined work in a row (art. 10), and for a replacement of two years (arts. 11ter and 11quater). Also when a contract for a fixed term in the row is shorter than three months, because the way out of art. 10bis then does not apply. Above four contracts or two years it says "ask your payroll office now". Flie never says what a contract has become.
 - **On the Overview** one line with a number, from `GET /contract-dates/due`, which names no person.
 - **Deleted** by an administrator, with the engagement, and on erasure with the audit events. In the worker's data export.
 
@@ -24,7 +24,9 @@ A temporary contract that is signed late, or one too many in a row, can be treat
 
 Not built: a line in the weekly e-mail, a note beside the plan, permission in advance for up to three years (art. 10bis, § 3, named in the text only), and the exceptions for replacements longer than two years.
 
-**Unknown:** what counts as an interruption caused by the worker, and whether the sector agreement of 13 September 2007 is still in force unchanged.
+The sector agreement of 13 September 2007 (85650/CO/124) has no end date and no later one in the register of the FPS Employment of 24 December 2026.
+
+**Unknown:** what counts as an interruption caused by the worker.
 
 ## Alternatives considered
 

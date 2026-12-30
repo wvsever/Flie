@@ -14611,7 +14611,7 @@ export const pagesFr: PageMessages = {
   'choices.longService.what':
     'Le jour à partir duquel les années comptent, tel que vous le confirmez, et les années pour lesquelles vous avez ajouté les jours supplémentaires au congé. Conservé chiffré. Seuls les administrateurs voient ces données et peuvent toujours les supprimer. Désactiver cache la liste et n’efface rien.',
   'choices.longService.law':
-    'Conventions de la construction (commission paritaire 124) du 26 juin 2023 et du 14 mai 2009. Les montants de la prime datent de 2009. Votre secrétariat social décide et paie.',
+    'Conventions de la construction (commission paritaire 124) du 26 juin 2023 et du 14 mai 2009. Votre entreprise doit et paie le congé supplémentaire et la prime ; demandez à votre secrétariat social de les calculer.',
   'choices.longService.link': 'Ouvrir la longue ancienneté',
   'officeRecords.error.range': 'Cette date ou ce nombre est trop élevé ou trop bas. Vérifiez.',
   'tempContracts.title': 'Contrats temporaires',
@@ -14626,7 +14626,7 @@ export const pagesFr: PageMessages = {
   'tempContracts.kind.replacement': 'Remplacement',
   'tempContracts.kind.no-end': 'Durée indéterminée',
   'tempContracts.replacementHint':
-    'Le contrat écrit mentionne lui-même qui est remplacé, pourquoi et à quelles conditions. Ne le notez pas ici.',
+    'Le contrat écrit mentionne lui-même qui est remplacé, pourquoi et à quelles conditions. Ne le notez pas ici. Un contrat de remplacement n’est pas possible pour qui est absent par manque de travail, intempéries, grève ou lock-out.',
   'tempContracts.endsOn': 'Dernier jour du contrat',
   'tempContracts.endsHint':
     'Nécessaire pour une durée déterminée. Laissez vide si le contrat ne cite aucun jour.',
@@ -14649,7 +14649,6 @@ export const pagesFr: PageMessages = {
   'tempContracts.chain': '{count} contrats, {length}.',
   'tempContracts.alone': 'Un contrat, {length}.',
   'tempContracts.gap': 'Il y a des jours entre eux. Flie les compte quand même à la suite.',
-  'tempContracts.short': 'L’un d’eux dure moins de trois mois.',
   'tempContracts.ask': 'Demandez conseil avant le suivant.',
   'tempContracts.limit.four-contracts':
     'La limite habituelle est de quatre contrats à durée déterminée.',
@@ -14659,13 +14658,13 @@ export const pagesFr: PageMessages = {
   'tempContracts.counted':
     'Flie ne compte que les contrats de cette liste. Ajoutez aussi les contrats temporaires précédents, sinon le nombre est trop bas. Après un contrat à durée indéterminée, le compte recommence.',
   'tempContracts.know.signed':
-    'Un contrat temporaire est signé pour chaque travailleur, au plus tard au début du travail. Une convention collective obligatoire peut prévoir une exception.',
+    'Un contrat temporaire est signé pour chaque travailleur, au plus tard au début du travail. Pour une durée déterminée ou un travail défini, une convention collective obligatoire peut prévoir une exception, jamais pour un remplacement.',
   'tempContracts.know.chain':
     'Plusieurs contrats à durée déterminée successifs sont en principe permis s’il y en a quatre au plus, de trois mois au moins chacun, et deux ans au plus au total. Avec une autorisation préalable : six mois au moins chacun et trois ans au plus au total. Une bonne raison, comme la nature du travail, peut aussi suffire.',
   'tempContracts.know.replacement':
     'Les contrats de remplacement, seuls ou avec des contrats à durée déterminée, durent deux ans au plus. Il y a des exceptions : demandez à votre secrétariat social.',
   'tempContracts.know.sector':
-    'Dans la construction, le temps de ces contrats compte pour le barème et le préavis d’un contrat ultérieur à durée indéterminée.',
+    'Dans la construction, le temps des contrats à durée déterminée et de remplacement chez vous compte pour le barème et le préavis du contrat à durée indéterminée qui suit.',
   'tempContracts.know.others':
     'Les intérimaires, étudiants et flexi-jobbeurs suivent d’autres règles. Ne les mettez pas ici.',
   'tempContracts.source':
@@ -14677,9 +14676,9 @@ export const pagesFr: PageMessages = {
     'Pour chaque fermeture du calendrier, voyez à qui il manque des jours de congé, à imprimer pour votre secrétariat social. Flie utilise les jours que vous avez saisis.',
   'closureDays.heading': '{name}, du {from} au {to}',
   'closureDays.fund':
-    'Le {date}, c’est six semaines avant la fermeture. Demandez à votre secrétariat social : la caisse de vacances doit-elle connaître la date des vacances pour ce jour-là ?',
+    'Pour les ouvriers, la caisse de vacances connaît le premier jour des vacances principales par la DmfA du quatrième trimestre. L’arrêté royal le demande six semaines avant : {date}. Votre fermeture a changé ? Demandez à votre secrétariat social s’il faut prévenir la caisse.',
   'closureDays.month':
-    'Après la fin de chaque mois ({months}) : la déclaration électronique « DRS scénario 5 » pour qui demande des allocations. Aucune communication préalable.',
+    'Après la fin de chaque mois ({months}) : la déclaration électronique « DRS scénario 5 » pour qui demande des allocations. Au début aussi « DRS scénario 2 » pour qui est en chômage temporaire chez vous pour la première fois, et dans quelques autres cas. Il ne faut pas annoncer la fermeture à l’ONEM à l’avance.',
   'closureDays.open': 'Jours non couverts : {days}',
   'closureDays.unknown': 'Inconnu : aucun jour de congé saisi',
   'closureDays.needed': 'Jours ouvrables pendant la fermeture : {days}',
@@ -14696,11 +14695,11 @@ export const pagesFr: PageMessages = {
   'closureDays.know.count':
     'Flie prend les jours saisis, moins la correction, moins les congés approuvés à d’autres dates, moins une fermeture précédente. Les week-ends, jours fériés et jours de repos ne comptent pas.',
   'closureDays.know.first':
-    'Les vacances payées, jeunes et seniors sont d’abord épuisées pendant la fermeture. Des allocations ne sont possibles qu’ensuite.',
+    'Les vacances payées, jeunes et seniors sont d’abord épuisées pendant la fermeture. Des allocations ne sont possibles qu’ensuite. Les vacances supplémentaires ne doivent pas être épuisées d’abord : ne les comptez pas dans le nombre saisi.',
   'closureDays.know.decide':
     'Flie ne connaît pas le nombre légal de jours. L’ONEM décide qui reçoit des allocations. Une fermeture pour jours de repos suit d’autres règles.',
   'closureDays.source':
-    'Explications de l’ONEM sur la fermeture pour vacances annuelles ; loi du 3 juillet 1978, art. 28 ; arrêté royal du 30 mars 1967, art. 23. Vérifié par une IA, pas par un juriste.',
+    'Explications de l’ONEM sur la fermeture pour vacances annuelles, et de l’ONVA sur les dates de vacances ; loi du 3 juillet 1978, art. 28 ; arrêté royal du 30 mars 1967, art. 23. Vérifié par une IA, pas par un juriste.',
   'absenceReview.closure':
     'Si vous approuvez, il manquera des jours pour les congés du bâtiment : {days}.',
   'longService.title': 'Longue ancienneté : congé supplémentaire et prime',
@@ -14711,12 +14710,16 @@ export const pagesFr: PageMessages = {
   'longService.noCommittee':
     'Seulement si vos ouvriers relèvent de la commission paritaire 124. Vous ne l’avez pas encore enregistré dans Flie.',
   'longService.list': 'Longue ancienneté en {year}',
-  'longService.empty': 'Personne n’a 15 ans d’ancienneté ou plus en {year}.',
-  'longService.reach15': '15 ans le {date} : premier jour de congé à partir de ce jour.',
+  'longService.empty':
+    'Avec les contrats et les jours dans Flie, personne n’a 15 ans d’ancienneté ou plus en {year}.',
+  'longService.reach15':
+    '15 ans le {date} : droit à un jour de congé supplémentaire, à prendre à partir de ce jour.',
   'longService.reach25':
-    '25 ans le {date} : deuxième jour de congé à partir de ce jour, prime de 500 € brut au plus tard au jour de paie suivant.',
-  'longService.reach25leave': '25 ans le {date} : deuxième jour de congé à partir de ce jour.',
-  'longService.reach30': '30 ans le {date} : troisième jour de congé à partir de ce jour.',
+    '25 ans le {date} : droit à un deuxième jour de congé supplémentaire, à prendre à partir de ce jour, et prime de 500 € brut au plus tard au jour de paie suivant.',
+  'longService.reach25leave':
+    '25 ans le {date} : droit à un deuxième jour de congé supplémentaire, à prendre à partir de ce jour.',
+  'longService.reach30':
+    '30 ans le {date} : droit à un troisième jour de congé supplémentaire, à prendre à partir de ce jour.',
   'longService.reach35':
     '35 ans le {date} : prime de 700 € brut au plus tard au jour de paie suivant. Les trois jours de congé restent.',
   'longService.reach35leave': '35 ans le {date}. Les trois jours de congé restent.',
@@ -14741,20 +14744,33 @@ export const pagesFr: PageMessages = {
   'longService.form': 'Confirmer un premier jour',
   'longService.from': 'L’ancienneté compte à partir du',
   'longService.fromHint':
-    'Des contrats antérieurs dans votre entreprise peuvent compter si le service n’a pas été interrompu. Demandez à votre secrétariat social.',
+    'Des contrats antérieurs dans votre entreprise peuvent compter. Pour la prime, l’ancienneté doit être ininterrompue ; la convention sur le congé ne le dit pas. Demandez à votre secrétariat social.',
   'longService.confirmed': 'Premiers jours confirmés',
   'longService.noneConfirmed': 'Aucun premier jour confirmé.',
   'longService.know.leave':
-    'Congé supplémentaire par an : un jour dès 15 ans, deux dès 25 et trois dès 30. Il se prend dans l’année ; les jours non pris ne sont ni payés ni reportés.',
+    'Congé supplémentaire par an : un jour dès 15 ans, deux dès 25 et trois dès 30. Votre entreprise paie le salaire normal pour ces jours, pas la caisse de vacances. Ils se prennent dans l’année ; les jours non pris ne sont ni payés ni reportés.',
   'longService.know.bonus':
-    'La prime est payée une fois à 25 ans et une fois à 35 ans, si l’ouvrier a travaillé au moins un jour dans l’année qui précède. Les montants datent de 2009 ; demandez à votre secrétariat social s’ils valent encore.',
+    'Votre entreprise paie la prime une fois à 25 ans et une fois à 35 ans, si l’ouvrier a travaillé au moins un jour dans l’année qui précède. Les montants datent de 2009 ; le registre officiel du 24 décembre 2026 ne montre pas de convention plus récente.',
   'longService.know.better':
-    'Si votre entreprise a déjà un régime plus favorable, il reste d’application. Les deux ne s’additionnent pas.',
+    'Pour le congé : si votre entreprise a déjà un régime plus favorable, il reste d’application, et les deux ne s’additionnent pas. Pour la prime : si votre entreprise a son propre régime, demandez à votre secrétariat social lequel s’applique.',
   'longService.source':
     'CCT CP 124 du 26 juin 2023 (181714) et du 14 mai 2009 (93291). Vérifié par une IA, pas par un juriste.',
-  'longService.inYear':
-    'Personnes qui atteignent 15, 25, 30 ou 35 ans d’ancienneté en {year} : {count}.',
+  'longService.inYear': 'Longue ancienneté à vérifier en {year} : {count}.',
   'longService.reminder':
-    'Personnes qui atteignent bientôt 15, 25, 30 ou 35 ans d’ancienneté : {count}. La première le {date}.',
+    'Longue ancienneté à vérifier dans les prochaines semaines : {count}. Le premier jour est le {date}.',
   'longService.open': 'Ouvrir la longue ancienneté',
+  'tempContracts.note.two-years':
+    'Un remplacement peut durer deux ans au plus, sauf rares exceptions : jusqu’au {date}. Demandez maintenant à votre secrétariat social.',
+  'tempContracts.askNow':
+    'Au-delà de la limite habituelle. Demandez maintenant à votre secrétariat social.',
+  'tempContracts.limit.short':
+    'L’un d’eux dure moins de trois mois. L’exception habituelle ne vaut alors pas : il faut une bonne raison.',
+  'closureDays.know.claim':
+    'Le travailleur remplit la carte électronique eC3.2 et demande les allocations à son organisme de paiement. Une première demande doit parvenir à l’ONEM au plus tard à la fin du deuxième mois qui suit le mois où le chômage commence.',
+  'longService.maybe':
+    'Avec un contrat antérieur, ce travailleur pourrait avoir 15 ans d’ancienneté ou plus en {year}. Confirmez d’abord à partir de quel jour cela compte.',
+  'longService.tooEarly':
+    'Le jour supplémentaire peut être pris à partir du {date}. Vous pourrez alors l’ajouter aux jours de congé.',
+  'longService.tooEarlyMore':
+    'Le nouveau jour peut être pris à partir du {date}, les autres déjà plus tôt cette année. Vous pourrez alors les ajouter ensemble aux jours de congé.',
 };
