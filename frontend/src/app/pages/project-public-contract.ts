@@ -146,6 +146,16 @@ interface Editing {
           } @empty {
             <p class="small">{{ i18n.t('publicContract.noClaims') }}</p>
           }
+          <p class="small">
+            <a [routerLink]="['/projects', project().id, 'public-term']">{{
+              i18n.t('publicTerm.open')
+            }}</a>
+          </p>
+          <p class="small">
+            <a [routerLink]="['/projects', project().id, 'public-levy']">{{
+              i18n.t('publicLevy.open')
+            }}</a>
+          </p>
           <flie-public-advance-note [projectId]="project().id" [claims]="claims()" />
           <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
           <flie-public-events [contract]="contract" [project]="project().label" />
@@ -450,7 +460,7 @@ export class ProjectPublicContract {
   }
 
   protected async save({ kind, claim }: Editing): Promise<void> {
-    const facts = kind === 'claim' ? this.claimFacts() : this.contractFacts();
+    const facts = kind === 'claim' ? this.claimFacts(claim) : this.contractFacts();
     if (facts === null) {
       this.notice.set({ text: this.i18n.t('publicContract.badValue'), error: true });
       return;
@@ -484,7 +494,7 @@ export class ProjectPublicContract {
     return /^\d{1,4}$/.test(value) ? Number(value) : null;
   }
 
-  private claimFacts(): Facts | null {
+  private claimFacts(claim: PublicClaim | null): Facts | null {
     const amountCents = parseAmountCents(this.text('amount') ?? '');
     const suspendedDays = this.wholeNumber('suspendedDays');
     if (amountCents === null || amountCents === 0 || suspendedDays === null) return null;
@@ -496,6 +506,8 @@ export class ProjectPublicContract {
       invoiceOn: this.text('invoiceOn'),
       suspendedDays,
       paidOn: this.text('paidOn'),
+      // Typed on the page of the term (BC117), so this form hands it back as it was.
+      slowNoticeOn: claim?.slowNoticeOn ?? null,
     };
   }
 

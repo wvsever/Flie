@@ -45,6 +45,16 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/public-advance',
     loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
   },
+  // The term of a public contract, and when the authority is late (BC97 and BC117).
+  {
+    path: 'projects/:id/public-term',
+    loadComponent: () => import('./public-term').then((m) => m.PublicTermPage),
+  },
+  // A changed levy or a cost that jumped on a public contract (BC118, ADR 0223).
+  {
+    path: 'projects/:id/public-levy',
+    loadComponent: () => import('./public-levy').then((m) => m.PublicLevyPage),
+  },
   // Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149).
   // Pumped groundwater of a calendar year (BC88, ADR 0152).
   { path: 'pumping-years', loadComponent: () => import('./pumping-year') },
@@ -131,6 +141,8 @@ export const ADMIN_ROUTES: Routes = [
   },
   { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
   // What each vehicle costs per year (BC45, ADR 0215).
+  // Finished works kept as references (BC114, ADR 0224).
+  { path: 'references', loadComponent: () => import('./project-references') },
   { path: 'vehicle-costs', loadComponent: () => import('./vehicle-costs') },
   // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
   {

@@ -1670,7 +1670,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [contract, claims, subcontractors, recordsEvents]
+                required: [contract, claims, term, subcontractors, recordsEvents]
                 properties:
                   contract:
                     type: [object, 'null']
@@ -1706,7 +1706,16 @@ paths:
                     type: array
                     items:
                       type: object
-                      required: [label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn]
+                      required:
+                        [
+                          label,
+                          receivedOn,
+                          recordOn,
+                          invoiceOn,
+                          suspendedDays,
+                          paidOn,
+                          slowNoticeOn,
+                        ]
                       properties:
                         label: { type: string }
                         receivedOn: { type: [string, 'null'], format: date }
@@ -1714,6 +1723,41 @@ paths:
                         invoiceOn: { type: [string, 'null'], format: date }
                         suspendedDays: { type: integer }
                         paidOn: { type: [string, 'null'], format: date }
+                        slowNoticeOn: { type: [string, 'null'], format: date }
+                  term:
+                    description: The contract's term and stops in days (BC97 and BC117); null while the office typed none.
+                    oneOf:
+                      - type: object
+                        required: [term, weather, daysOff]
+                        properties:
+                          term:
+                            type: object
+                            description: As PublicTermFields, without what only the office needs.
+                            required:
+                              [
+                                termCount,
+                                termUnit,
+                                saturdays,
+                                startOn,
+                                extraDays,
+                                acceptedDays,
+                                stoppages,
+                              ]
+                            properties:
+                              termCount: { type: [integer, 'null'] }
+                              termUnit: { type: [string, 'null'], enum: [working, calendar, null] }
+                              saturdays: { type: boolean }
+                              startOn: { type: [string, 'null'], format: date }
+                              extraDays: { type: integer }
+                              acceptedDays: { type: array, items: { type: string, format: date } }
+                              stoppages:
+                                type: array
+                                items: { $ref: '#/components/schemas/PublicStoppage' }
+                          weather:
+                            type: array
+                            items: { $ref: '#/components/schemas/TermWeather' }
+                          daysOff: { $ref: '#/components/schemas/TermDaysOff' }
+                      - type: 'null'
                   subcontractors:
                     type: array
                     items:
@@ -11292,6 +11336,121 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /project-references:
+    get:
+      operationId: listProjectReferences
+      summary: Finished works kept as references, latest end first (administrators, BC114, ADR 0224).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProjectReference' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addProjectReference
+      summary: Keep a finished work as a reference.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 already-recorded when the project has one; 409 too-many-records at 2000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ProjectReferenceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/ProjectReference' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/ProjectReference' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /project-references/finished:
+    get:
+      operationId: listFinishedProjects
+      summary: Finally accepted projects without a reference, with what Flie knows of them (administrators, BC114).
+      responses:
+        '200':
+          description: Latest end first, at most 200.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projects]
+                properties:
+                  projects:
+                    type: array
+                    items: { $ref: '#/components/schemas/FinishedProject' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /project-references/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateProjectReference
+      summary: Change a reference against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ProjectReferenceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/ProjectReference' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeProjectReference
+      summary: Remove a reference.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /own-premises:
     get:
       operationId: listOwnPremises
@@ -12629,6 +12788,90 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/public-term:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getPublicTerm
+      summary: The term of a public works contract (administrators, BC97 and BC117, ADRs 0221 and 0222).
+      description: >-
+        What the office typed, with the recorded weather stops on the project's sites and the company's days off since the
+        start day. The browser counts the days used and works out every deadline, as advice. 404 when the project is not
+        marked as a public works contract.
+      responses:
+        '200':
+          description: The facts; term is null when nothing is recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicTermFacts' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: savePublicTerm
+      summary: Save the facts against the version read (administrators).
+      description: >-
+        Version 0 records them for the first time; 409 stale-version when somebody saved since. The length and its unit
+        come together. Flie asks for no extra time and sends no notice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PublicTermFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [term]
+                properties:
+                  term: { $ref: '#/components/schemas/PublicTerm' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicTerm
+      summary: Remove the recorded facts about the term (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/reference-answer:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveReferenceAnswer
+      summary: Keep that a finished project is no reference, or take that back (administrators, BC114).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refused]
+              properties:
+                refused: { type: boolean }
+      responses:
+        '200':
+          description: The answer now kept.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [refused]
+                properties:
+                  refused: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /projects/{id}/stop:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -26750,6 +26993,31 @@ components:
           properties:
             id: { type: string, format: uuid }
             version: { type: integer }
+    ProjectReferenceFields:
+      type: object
+      description: >-
+        A finished work. The client is a company or an authority, never a private person. The amount is that of the whole
+        work without VAT; shareBasisPoints is the company's part of it in a partnership, null for all of it.
+      required: [title, amountCents, endedOn]
+      properties:
+        projectId: { type: [string, 'null'], format: uuid }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        client: { type: [string, 'null'], maxLength: 120 }
+        category: { type: [string, 'null'], description: A recognition category or subcategory. }
+        amountCents: { type: integer, minimum: 1, maximum: 100000000000 }
+        shareBasisPoints: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
+        startedOn: { type: [string, 'null'], format: date }
+        endedOn: { type: string, format: date, description: Not after today. }
+        certificateAskedOn: { type: [string, 'null'], format: date }
+        certificateReceivedOn: { type: [string, 'null'], format: date }
+    ProjectReference:
+      allOf:
+        - $ref: '#/components/schemas/ProjectReferenceFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
     OwnPremiseFields:
       type: object
       description: >-
@@ -27158,6 +27426,124 @@ components:
         claimedCents: { type: integer, minimum: 0, description: The claims so far, without VAT. }
         advance: { oneOf: [{ $ref: '#/components/schemas/PublicAdvance' }, { type: 'null' }] }
         size: { type: [string, 'null'], enum: [micro, small, medium, large, null] }
+    PublicTermFields:
+      type: object
+      description: >-
+        What the contract documents say and what was agreed with the authority. An absent or null fact is not known.
+        extraDays and termCount are in the term's own unit.
+      required: [saturdays, termCriterion]
+      properties:
+        termCount: { type: [integer, 'null'], minimum: 1, maximum: 3650 }
+        termUnit: { type: [string, 'null'], enum: [working, calendar, null] }
+        saturdays: { type: boolean, description: The company works on Saturdays on this contract. }
+        startLetterOn: { type: [string, 'null'], format: date }
+        startOn: { type: [string, 'null'], format: date }
+        largeWorks:
+          type: [boolean, 'null']
+          description: The documents give the authority the longer period of art. 76, § 2 to order the start.
+        termCriterion:
+          {
+            type: boolean,
+            description: The term was an award criterion,
+            so the documents set the fines.,
+          }
+        extraDays: { type: integer, minimum: 0, maximum: 3650, default: 0 }
+        balancePaidOn: { type: [string, 'null'], format: date }
+        acceptedDays:
+          type: array
+          maxItems: 400
+          description: The bad-weather days the authority accepted.
+          items: { type: string, format: date }
+        stoppages:
+          type: array
+          maxItems: 50
+          description: The stops the authority ordered; none overlaps another and only the last can still last.
+          items: { $ref: '#/components/schemas/PublicStoppage' }
+    PublicStoppage:
+      type: object
+      required: [from]
+      properties:
+        from: { type: string, format: date, description: The first day without work. }
+        restartedOn:
+          type: [string, 'null']
+          format: date
+          description: The first day with work again.
+    PublicTerm:
+      allOf:
+        - $ref: '#/components/schemas/PublicTermFields'
+        - type: object
+          required: [projectId, version]
+          properties:
+            projectId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    TermWeather:
+      type: object
+      required: [day, kind, stoppedAt, resumedAt, planned]
+      properties:
+        day: { type: string, format: date }
+        siteLabel: { type: string, description: Only for administrators. }
+        kind: { type: string, enum: [stopped, told-not-to-come, could-not-start] }
+        stoppedAt: { type: string }
+        resumedAt: { type: [string, 'null'] }
+        planned:
+          type: array
+          description: The crew's planned hours, each range once and without a name.
+          items:
+            type: object
+            required: [startsAt, endsAt]
+            properties:
+              startsAt: { type: string }
+              endsAt: { type: string }
+    TermDaysOff:
+      type: array
+      items:
+        type: object
+        required: [from, to]
+        properties:
+          from: { type: string, format: date }
+          to: { type: string, format: date }
+    PublicTermFacts:
+      type: object
+      required: [projectLabel, valueCents, term, weather, daysOff]
+      properties:
+        projectLabel: { type: string }
+        valueCents: { type: [integer, 'null'], minimum: 0, description: Without VAT. }
+        term: { oneOf: [{ $ref: '#/components/schemas/PublicTerm' }, { type: 'null' }] }
+        weather:
+          type: array
+          items: { $ref: '#/components/schemas/TermWeather' }
+        daysOff: { $ref: '#/components/schemas/TermDaysOff' }
+    FinishedProject:
+      type: object
+      required:
+        [
+          projectId,
+          label,
+          client,
+          category,
+          amountCents,
+          shareBasisPoints,
+          startedOn,
+          endedOn,
+          refused,
+        ]
+      properties:
+        projectId: { type: string, format: uuid }
+        label: { type: string }
+        client:
+          {
+            type: [string, 'null'],
+            description: The authority of a public contract; null otherwise.,
+          }
+        category: { type: [string, 'null'] }
+        amountCents:
+          type: [integer, 'null']
+          description: >-
+            Without VAT: the contract's value when a share in a partnership is recorded, otherwise what was invoiced.
+        shareBasisPoints: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
+        startedOn: { type: [string, 'null'], format: date }
+        endedOn: { type: string, format: date }
+        refused: { type: boolean }
     EnergyDeclarationFields:
       type: object
       description: Days not after today; first use, end of the works and declaration not before the permit.
@@ -30015,11 +30401,15 @@ components:
           default: 0
           description: Days suspended for another reason than a late invoice.
         paidOn: { type: [string, 'null'], format: date }
+        slowNoticeOn:
+          type: [string, 'null']
+          format: date
+          description: The day the notice of slower or stopped works was sent (art. 70, BC117).
     PublicClaim:
       allOf:
         - $ref: '#/components/schemas/PublicClaimFields'
         - type: object
-          required: [id, recordOn, invoiceOn, suspendedDays, paidOn]
+          required: [id, recordOn, invoiceOn, suspendedDays, paidOn, slowNoticeOn]
           properties:
             id: { type: string, format: uuid }
     PublicEventFields:

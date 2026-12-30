@@ -307,6 +307,10 @@ import * as maintenanceContracts from '../application/maintenance-contracts';
 import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
 import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
+import * as publicTerms from '../application/public-terms';
+import { D1PublicTermStore } from './adapters/d1-public-term-store';
+import * as projectReferences from '../application/project-references';
+import { D1ProjectReferenceStore } from './adapters/d1-project-reference-store';
 import * as acceptanceRecords from '../application/acceptance-records';
 import { D1AcceptanceRecordStore } from './adapters/d1-acceptance-record-store';
 import * as energyDeclarations from '../application/energy-declarations';
@@ -2515,6 +2519,11 @@ const payDaysRoutes = registerRoutes(REGISTERS.payDays);
 const headcountTicksRoutes = registerRoutes(REGISTERS.headcountTicks);
 const firePartsRoutes = registerRoutes(REGISTERS.fireParts);
 const fireDrillsRoutes = registerRoutes(REGISTERS.fireDrills);
+const projectReferencesRoutes = registerRoutes(REGISTERS.projectReferences);
+const referenceDeps = (c: Context): projectReferences.ProjectReferenceDeps => ({
+  clock: c.sites.clock,
+  references: new D1ProjectReferenceStore(c.env.DB),
+});
 
 /** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
 const OFFICE_HANDLERS = {
@@ -2593,6 +2602,17 @@ const OFFICE_HANDLERS = {
   'fireDrills.add': fireDrillsRoutes.add,
   'fireDrill.update': fireDrillsRoutes.update,
   'fireDrill.remove': fireDrillsRoutes.remove,
+  'projectReferences.list': projectReferencesRoutes.list,
+  'projectReferences.add': projectReferencesRoutes.add,
+  'projectReference.update': projectReferencesRoutes.update,
+  'projectReference.remove': projectReferencesRoutes.remove,
+  'projectReferences.finished': siteRead(
+    (c) => projectReferences.listFinishedProjects(referenceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'project.referenceAnswer.save': siteMutation((c, b) =>
+    projectReferences.answerReference(referenceDeps(c), c.actor, id(c), b),
+  ),
   // Its photos go first.
   'damageFile.remove': siteRead(
     (c) => damagePhotos.removeDamageFile(damageDeps(c), c.actor, id(c)),
@@ -4589,6 +4609,7 @@ const WAGE_CATEGORY_HANDLERS = {
 function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
   return {
     contracts: new D1PublicContractStore(c.env.DB),
+    terms: new D1PublicTermStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     recognitions: new D1RecognitionStore(c.env.DB),
     choices: c.sites.choices,
@@ -4938,7 +4959,23 @@ const publicAdvanceDeps = (c: Context): publicAdvances.PublicAdvanceDeps => ({
   companySize: async () => (await new D1CompanyChoicesStore(c.env.DB).get())?.companySize ?? null,
 });
 
+const publicTermDeps = (c: Context): publicTerms.PublicTermDeps => ({
+  ...c.sites,
+  terms: new D1PublicTermStore(c.env.DB),
+});
+
 const PUBLIC_CONTRACT_HANDLERS = {
+  'project.publicTerm.get': siteRead(
+    (c) => publicTerms.getPublicTerm(publicTermDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.publicTerm.save': siteMutation((c, b) =>
+    publicTerms.savePublicTerm(publicTermDeps(c), c.actor, id(c), b),
+  ),
+  'project.publicTerm.remove': siteRead(
+    (c) => publicTerms.removePublicTerm(publicTermDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'project.publicAdvance.get': siteRead(
     (c) => publicAdvances.getPublicAdvance(publicAdvanceDeps(c), c.actor, id(c)),
     (value) => value,

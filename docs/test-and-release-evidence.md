@@ -298,3 +298,7 @@
 | [EV-03941930-1788-4581-9638-6d3c9548525d](evidence/ev-03941930-1788-4581-9638-6d3c9548525d.md#ev-03941930-1788-4581-9638-6d3c9548525d) | Dated rules for a boiler, heat pump or air conditioner on a quotation (BC98) |
 | [EV-7d6f4aac-5009-452f-aeb7-cb770ac8e42c](evidence/ev-7d6f4aac-5009-452f-aeb7-cb770ac8e42c.md#ev-7d6f4aac-5009-452f-aeb7-cb770ac8e42c) | A product the company supplied that breaks down (BC95) |
 | [EV-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6](evidence/ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6.md#ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6) | Own buildings, pay days, the number of people and the fire file (BC100, BC105, BC115, BC120) |
+| [EV-d07632df-e085-45f2-99de-17df4e2d04d3](evidence/ev-d07632df-e085-45f2-99de-17df4e2d04d3.md#ev-d07632df-e085-45f2-99de-17df4e2d04d3) | When the authority is late on public works (BC117) |
+| [EV-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3](evidence/ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3.md#ev-dcfb3cd4-6f93-431d-9ffe-c23b1a4bd2a3) | Days of the contract term used (BC97) |
+| [EV-8919feab-0e8b-4e9f-abf9-9033f2460d50](evidence/ev-8919feab-0e8b-4e9f-abf9-9033f2460d50.md#ev-8919feab-0e8b-4e9f-abf9-9033f2460d50) | A new levy or a price shock (BC118) |
+| [EV-c7749182-8736-4613-b154-f3fc2323695e](evidence/ev-c7749182-8736-4613-b154-f3fc2323695e.md#ev-c7749182-8736-4613-b154-f3fc2323695e) | Finished works as references (BC114) |

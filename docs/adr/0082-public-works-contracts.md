@@ -54,3 +54,7 @@ Accepted by the agent within the ticket; migration 0274. Read in the saved royal
 - **The claim days stay visible** with that warning, because the contract documents can make the rules apply (art. 6, § 5). Supervisors receive the kind of buyer, not the estimate.
 
 Not built: a defence contract, whose texts are not saved.
+
+## Amendment, 30 December 2026: the term and late payment
+
+Accepted by the agent for BC97 and BC117. A claim also keeps the day of the notice of slower or stopped works (`slow_notice_on`, migration 0326), and the site page shows supervisors the days of the term, without amounts. See [ADR 0221](0221-authority-late-on-public-works.md) and [ADR 0222](0222-days-of-the-contract-term.md).
