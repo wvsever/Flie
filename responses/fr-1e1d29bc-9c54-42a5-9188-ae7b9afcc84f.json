@@ -1,0 +1,148 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-30T00:16:22Z",
+  "executorCommit": "6a55b259651ea63c3efba9873dee592067b21bd1",
+  "requestCommit": "e83dafec6f6450534001e71bbe216b3b2c275d42",
+  "resourceUsage": {
+   "processCpuNanoseconds": 110317540544,
+   "processPeakRssBytes": 1971482624,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 110317539893,
+   "waitedChildCpuNanoseconds": 53533935000,
+   "waitedChildPeakRssBytes": 1971482624
+  },
+  "runAttempt": "1",
+  "runId": "52643278799",
+  "startedAt": "2026-12-30T00:12:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-1e1d29bc-9c54-42a5-9188-ae7b9afcc84f",
+ "requestSha256": "652b106261ddebb6d78f2315ee497b53d847c6c0dfed2a19ae8309087d1218af",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-30T04:15:49Z",
+   "fence": 3424,
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-3c6ec6ba91cf9f34ea1b774b2e9bcee8bf70dfdeda9cacc7f99aa40449f18b1c"
+     ],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e1",
+       "e2"
+      ],
+      "explanation": "The title says that frost days paid by the fund count as professional past 'for benefit duration', without limit. Art. 70 MB has two different definitions. For art. 114 § 1, second subparagraph, KB, which extends the duration of the benefit by one month per 104 days, art. 70 § 1 counts only working days (art. 37 KB) and equated days (art. 38 KB). Fund-compensated frost days are not in § 1, and art. 38 § 1 KB does not list them as such. They appear only in art. 70 § 2, 7°, which serves art. 114 § 2, second subparagraph: the 31 or more years of professional past that exempt a worker aged 55 or over from the time limit. The action text cites § 2, but nowhere does the record say what § 2 is or that § 1 leaves these days out. The last limitation even describes art. 114 as benefit periods 'extended by professional past', which is the § 1 rule. A reader would conclude that frost days buy extra benefit months under this provision. Negative scenario: a worker of 40 cannot rely on art. 70 § 2, 7° for the extension. A frost day counts there only on another ground, for example art. 38 § 1, 10° KB if temporary unemployment benefit was granted for it.",
+      "id": "f1",
+      "path": "/title",
+      "proposedCorrection": "Limit the title to the exemption from the time limit in art. 114 § 2 (age 55 and sufficient professional past). Add art. 70 § 1 and art. 114 §§ 1-2 KB as evidence, state as an exclusion that category 7° is not part of the definition for the monthly extension in § 1, and note the separate route of art. 38 § 1, 10° KB. Correct the limitation on art. 114.",
+      "resolution": "OPEN",
+      "rootCause": "OVERGENERALISED",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+     "observationId": "lf-e6d9a630d0b711be91cd0b214db525ad54dab8707d8531bbe23a24a61883a4ab",
+     "openSourceGaps": [
+      "Applicable PC 124 frost-compensation agreement and evidence that the actual allowance is the statutory Fund compensation",
+      "Applicable PC 124 fund compensation scheme and statutory equivalence",
+      "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+      "Authentic Law 18 July 2025 art. 203 and related Art. 114 amendment; post-archive changes and transition rules",
+      "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+      "Corpus-wide semantic comparison",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+      "Independent semantic duplicate search",
+      "Legal verification that the particular Constructiv payment counts under Art. 70 §2(7); no automatic equation with every weather-stoppage day",
+      "No archived text establishes whether the current supplementary frost allowances of Constructiv are the compensation meant by art. 70 § 2, 7° of the ministerial decree of 26 November 1991.",
+      "RD Article 119(3) calculation, authentic 18 July 2025 reform and transitional provisions",
+      "Royal decree art. 114 §2, authentic PC124 5 February 2026 supplementary unemployment and special frost allowance agreements, proof of compensation equivalence.",
+      "Royal decree article 114 and the 2026 PC 124 frost allowance agreements, binding status, transition and authentic current article 70"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "fd4c0adf03505a894bd2486c425cb82ac368624833ee7c2f8142c1bd88190e93",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-834a001e3abe5515f091b86c-INITIAL_REVIEW-claude-20261229-rv6d378e.json",
+     "originResultSha256": "74939a200986d996ff450e2089c53f2e0e05719e2080a57210051cbf6c9fd0d1",
+     "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+     "subcodes": [
+      "INCORRECT_SCOPE"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-8239345bf568837652ce993528696b289c07657fca1df6b0e82b644d119cc354"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3"
+      ],
+      "explanation": "The record presents the calculation of the average daily wage as complete, with one exception (voluntary part-time workers). Art. 67 § 1 of the same passage contains two further rules that the record leaves out: for a temporary teacher the average daily wage is 1/312 of the full-time annual wage multiplied by Q/S, and for a worker whose social security contributions were withheld on a flat-rate daily wage it is that flat-rate daily wage as provided for employment in the six-day system. For those workers the general formulas in the title and action give a wrong benefit base. No limitation names these two groups.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Add both rules of art. 67 § 1, fourth and fifth paragraphs, with quotations, as exceptions; or limit the title and action to workers with a fixed monthly wage, a fixed hourly wage or no fixed wage and name the two other groups as outside the record.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+     "observationId": "lf-a8e044744962f6e4b34dc9f6b6df7b237f3dfc1066efe567bfc5a16c115ba506",
+     "openSourceGaps": [
+      "Applicable reference wage rules under MD Arts. 65–66 and any special calculation case",
+      "Authentic Gazette and complete current amendment/transition chain of ministerial decree 26 November 1991 and linked royal decree, including the 1 March 2026 reform; no independently verified current validity interval.",
+      "Authentic amending instruments and complete applicability/transition coverage to 2026-12-20, beyond the archived consolidated version",
+      "Authenticated current MD Art. 67 and governing definition/cross-reference for Q/S including amendments and sector scenarios",
+      "Authoritative definitions of Q and S, applicable royal decree and current article 67 and Labour Act article 29",
+      "Binding definitions of Q/S and work cycle; Labour Act art. 29; applicability of special teacher and forfaitary wage branches.",
+      "Complete legally applicable versions of Articles 67 and 99, Article 29 and transitional provisions to 2026-12-20",
+      "Corpus-wide semantic comparison",
+      "Corpus-wide semantic duplicate and overlap verification.",
+      "Corpus-wide semantic equivalence comparison; no canonical duplicate established from the reviewed scope",
+      "Independent semantic duplicate search",
+      "Royal decree of 10 June 2001 establishing the uniform concept of average daily wage under art. 39 of the Law of 26 July 1996 (named in art. 111 of the royal decree of 25 November 1991)",
+      "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)",
+      "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived): needed to establish how art. 111 of the royal decree and art. 67 of the ministerial decree relate"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "5839ead70b244f75798395c582ee0c10cefc4042e2d9fa0f70c418cdf2015c8e",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-92ab4eabd3cd9d912c704684-INITIAL_REVIEW-claude-20261229-rv279q.json",
+     "originResultSha256": "08d90a76fcd62a0d652fc13faee393b3325497f94457268eaae0ecc346329309",
+     "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    }
+   ],
+   "findingTargetsSha256": "6cac1e2097378e2b9750cb95a2cbc1189b996e8647be239bd5d76de3ae96b357",
+   "members": [
+    {
+     "digest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+     "id": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa"
+    },
+    {
+     "digest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+     "id": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4"
+    }
+   ],
+   "packageId": "lp-daebdbe4ff8f896631f7aebc",
+   "role": "IMPROVER",
+   "session": "claude-20261229-im279r",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 3424,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 6517,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261229-im279r",
+ "status": "OK"
+}
