@@ -46,7 +46,9 @@ async function render<T>(page: Type<T>, answers: Answers, query: Record<string, 
           answers[request.request.url.replace('/api/v1', '')] ??
             (/\/(company-paper-files|damage-papers)$/.test(request.request.url)
               ? { files: [], ready: true }
-              : list()),
+              : request.request.url.endsWith('/headcount')
+                ? { enabled: false, average: 0, today: 0, limits: [] }
+                : list()),
         );
       await settle(fixture);
     }

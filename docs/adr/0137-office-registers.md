@@ -89,6 +89,10 @@ Accepted by the agent. The Overview already counted what waits about money; the 
 
 **Counts only**: no customer, supplier, worker or amount. No new choice: whoever turned the e-mail on gets the extra lines, and a week may now bring an e-mail where it brought none before. The counts join the statement that already reads the others, so the nightly run makes no extra call. Maintenance to plan (BC57) is counted since 27 December 2026 ([ADR 0116](0116-maintenance-register.md)). Declarations a creditor asked (BC82) are counted since 27 December 2026 ([ADR 0158](0158-claims-on-a-payment.md)).
 
+### Amendment, 30 December 2026: own buildings, pay days and the number of people
+
+Accepted by the agent. The Overview and the weekly e-mail count three more things: days at the company's own buildings (BC100, BC120; [ADR 0230](0230-own-premises.md)), its own pay days (BC105; [ADR 0231](0231-own-pay-days.md)) and what may change near 20 or 50 people (BC115, only while that choice is on; [ADR 0232](0232-near-20-or-50-people.md)). **Counts only**, in the statement that reads the others. The page of the office year lists the days themselves. Evidence: [EV-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6](../evidence/ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6.md).
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.

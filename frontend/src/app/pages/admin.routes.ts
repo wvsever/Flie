@@ -76,6 +76,12 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./company-papers').then((m) => m.CompanyPapers),
   },
   { path: 'office-year', loadComponent: () => import('./office-year').then((m) => m.OfficeYear) },
+  // The company's own buildings with their fire file, its pay days, and what may change at 20 and
+  // 50 people (BC100, BC120, BC105, BC115; ADRs 0230 to 0233).
+  { path: 'own-premises', loadComponent: () => import('./own-premises') },
+  { path: 'own-premises/:id/fire', loadComponent: () => import('./premise-fire') },
+  { path: 'pay-days', loadComponent: () => import('./pay-days') },
+  { path: 'headcount', loadComponent: () => import('./headcount') },
   { path: 'tools', loadComponent: () => import('./tools').then((m) => m.Tools) },
   {
     path: 'worker-items',

@@ -103,6 +103,13 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'damage-file': 'SELECT 1 FROM damage_files r WHERE r.id = a.resource_id',
   'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
   'vehicle-cost': 'SELECT 1 FROM vehicle_costs r WHERE r.id = a.resource_id',
+  'own-premise': 'SELECT 1 FROM own_premises r WHERE r.id = a.resource_id',
+  'premise-check': 'SELECT 1 FROM premise_checks r WHERE r.id = a.resource_id',
+  'pay-line': 'SELECT 1 FROM pay_lines r WHERE r.id = a.resource_id',
+  'pay-day': 'SELECT 1 FROM pay_days r WHERE r.id = a.resource_id',
+  'headcount-tick': 'SELECT 1 FROM headcount_ticks r WHERE r.id = a.resource_id',
+  'fire-part': 'SELECT 1 FROM fire_parts r WHERE r.id = a.resource_id',
+  'fire-drill': 'SELECT 1 FROM fire_drills r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   // The second table holds lines that were not sealed yet (ADR 0201).
@@ -943,6 +950,30 @@ const ENDED_DELETES: readonly EndedDelete[] = [
   {
     sql: `DELETE FROM vehicle_costs WHERE id IN (
      SELECT c.id FROM vehicle_costs c WHERE c.cost_on < ?1 ORDER BY c.cost_on, c.id LIMIT ?3)`,
+  },
+  // Own buildings the company left before the cutoff day, with all their lines (BC100, BC120); of
+  // the others, checks and exercises that a later one followed; and old pay days (BC105).
+  {
+    sql: `DELETE FROM own_premises WHERE id IN (
+     SELECT p.id FROM own_premises p WHERE p.closed_on < ?1 ORDER BY p.closed_on, p.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM premise_checks WHERE id IN (
+     SELECT c.id FROM premise_checks c WHERE c.last_on < ?1
+       AND EXISTS (SELECT 1 FROM premise_checks n WHERE n.premise_id = c.premise_id AND n.kind = c.kind
+         AND lower(COALESCE(n.name, '')) = lower(COALESCE(c.name, '')) AND n.last_on > c.last_on)
+     ORDER BY c.last_on, c.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM fire_drills WHERE id IN (
+     SELECT d.id FROM fire_drills d WHERE d.held_on < ?1
+       AND EXISTS (SELECT 1 FROM fire_drills n WHERE n.premise_id = d.premise_id AND n.held_on > d.held_on)
+     ORDER BY d.held_on, d.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM pay_days WHERE id IN (
+     SELECT d.id FROM pay_days d WHERE d.due_on < ?1 AND d.outcome IS NOT NULL
+     ORDER BY d.due_on, d.id LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
   // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their

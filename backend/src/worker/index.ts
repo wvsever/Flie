@@ -2508,6 +2508,13 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const ownPremisesRoutes = registerRoutes(REGISTERS.ownPremises);
+const premiseChecksRoutes = registerRoutes(REGISTERS.premiseChecks);
+const payLinesRoutes = registerRoutes(REGISTERS.payLines);
+const payDaysRoutes = registerRoutes(REGISTERS.payDays);
+const headcountTicksRoutes = registerRoutes(REGISTERS.headcountTicks);
+const firePartsRoutes = registerRoutes(REGISTERS.fireParts);
+const fireDrillsRoutes = registerRoutes(REGISTERS.fireDrills);
 
 /** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
 const OFFICE_HANDLERS = {
@@ -2558,6 +2565,34 @@ const OFFICE_HANDLERS = {
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
   'vehicleCost.remove': vehicleCostsRoutes.remove,
+  'ownPremises.list': ownPremisesRoutes.list,
+  'ownPremises.add': ownPremisesRoutes.add,
+  'ownPremise.update': ownPremisesRoutes.update,
+  'ownPremise.remove': ownPremisesRoutes.remove,
+  'premiseChecks.list': premiseChecksRoutes.list,
+  'premiseChecks.add': premiseChecksRoutes.add,
+  'premiseCheck.update': premiseChecksRoutes.update,
+  'premiseCheck.remove': premiseChecksRoutes.remove,
+  'payLines.list': payLinesRoutes.list,
+  'payLines.add': payLinesRoutes.add,
+  'payLine.update': payLinesRoutes.update,
+  'payLine.remove': payLinesRoutes.remove,
+  'payDays.list': payDaysRoutes.list,
+  'payDays.add': payDaysRoutes.add,
+  'payDay.update': payDaysRoutes.update,
+  'payDay.remove': payDaysRoutes.remove,
+  'headcountTicks.list': headcountTicksRoutes.list,
+  'headcountTicks.add': headcountTicksRoutes.add,
+  'headcountTick.update': headcountTicksRoutes.update,
+  'headcountTick.remove': headcountTicksRoutes.remove,
+  'fireParts.list': firePartsRoutes.list,
+  'fireParts.add': firePartsRoutes.add,
+  'firePart.update': firePartsRoutes.update,
+  'firePart.remove': firePartsRoutes.remove,
+  'fireDrills.list': fireDrillsRoutes.list,
+  'fireDrills.add': fireDrillsRoutes.add,
+  'fireDrill.update': fireDrillsRoutes.update,
+  'fireDrill.remove': fireDrillsRoutes.remove,
   // Its photos go first.
   'damageFile.remove': siteRead(
     (c) => damagePhotos.removeDamageFile(damageDeps(c), c.actor, id(c)),
@@ -2596,6 +2631,10 @@ const OFFICE_HANDLERS = {
   },
   'damageFile.photo.remove': siteRead(
     (c) => damagePhotos.removeDamagePhoto(damageDeps(c), c.actor, id(c), c.params['photoId'] ?? ''),
+    (value) => value,
+  ),
+  'headcount.get': siteRead(
+    (c) => officeRegisters.headcount(officeDeps(c), c.actor),
     (value) => value,
   ),
   'officeDue.get': siteRead(

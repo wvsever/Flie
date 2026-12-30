@@ -297,3 +297,4 @@
 | [EV-3abc26d6-36c9-4ab9-bb7b-e75df8dfec38](evidence/ev-3abc26d6-36c9-4ab9-bb7b-e75df8dfec38.md#ev-3abc26d6-36c9-4ab9-bb7b-e75df8dfec38) | The Flemish premium for an asbestos roof replaced under solar panels (BC111) |
 | [EV-03941930-1788-4581-9638-6d3c9548525d](evidence/ev-03941930-1788-4581-9638-6d3c9548525d.md#ev-03941930-1788-4581-9638-6d3c9548525d) | Dated rules for a boiler, heat pump or air conditioner on a quotation (BC98) |
 | [EV-7d6f4aac-5009-452f-aeb7-cb770ac8e42c](evidence/ev-7d6f4aac-5009-452f-aeb7-cb770ac8e42c.md#ev-7d6f4aac-5009-452f-aeb7-cb770ac8e42c) | A product the company supplied that breaks down (BC95) |
+| [EV-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6](evidence/ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6.md#ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6) | Own buildings, pay days, the number of people and the fire file (BC100, BC105, BC115, BC120) |

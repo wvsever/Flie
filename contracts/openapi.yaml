@@ -10126,7 +10126,7 @@ paths:
   /office-due:
     get:
       operationId: getOfficeDue
-      summary: How many papers, yearly tasks, tools and damage files ask for a look (administrators, ADR 0137).
+      summary: How many papers, yearly tasks, tools, damage files, own buildings and pay days ask for a look (administrators, ADRs 0137, 0230 to 0232).
       responses:
         '200':
           description: Counts only.
@@ -10134,12 +10134,16 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [papers, tasks, tools, damage]
+                required: [papers, tasks, tools, damage, premises, payDays, headcount]
                 properties:
                   papers: { type: integer }
                   tasks: { type: integer }
                   tools: { type: integer }
                   damage: { type: integer }
+                  premises:
+                    { type: integer, description: Days at own buildings within 30 days or past. }
+                  payDays: { type: integer, description: Own pay days within 7 days or late. }
+                  headcount: { type: integer, description: 0 while headcountNotice is off. }
         '403': { $ref: '#/components/responses/Problem' }
   /company-papers:
     get:
@@ -11288,6 +11292,722 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /own-premises:
+    get:
+      operationId: listOwnPremises
+      summary: The company's own yards, workshops and offices (administrators, BC100, ADR 0230).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/OwnPremise' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addOwnPremise
+      summary: Add an own place.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 100 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OwnPremiseFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OwnPremise' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/OwnPremise' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /own-premises/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateOwnPremise
+      summary: Change an own place against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/OwnPremiseFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/OwnPremise' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeOwnPremise
+      summary: Remove an own place.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /premise-checks:
+    get:
+      operationId: listPremiseChecks
+      summary: Days that come back at own places, to plan first and then latest done first (administrators, BC100, BC120, ADR 0230).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PremiseCheck' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPremiseCheck
+      summary: Add a day at an own place.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 2000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PremiseCheckFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PremiseCheck' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PremiseCheck' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /premise-checks/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePremiseCheck
+      summary: Change a day at an own place against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PremiseCheckFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PremiseCheck' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePremiseCheck
+      summary: Remove a day at an own place.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /pay-lines:
+    get:
+      operationId: listPayLines
+      summary: Which of its own pay days the company is reminded of; none by default (administrators, BC105, ADR 0231).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PayLine' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPayLine
+      summary: Add a line to be reminded of.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5 lines. 409 already-recorded when there is one. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PayLineFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PayLine' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PayLine' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /pay-lines/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePayLine
+      summary: Change a line to be reminded of against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PayLineFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PayLine' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePayLine
+      summary: Remove a line to be reminded of.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /pay-days:
+    get:
+      operationId: listPayDays
+      summary: Pay days with an amount or a tick, and the instalments of a payment plan (administrators, BC105, ADR 0231).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PayDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPayDay
+      summary: Add a pay day.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines. 409 already-recorded when there is one. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PayDayFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PayDay' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PayDay' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /pay-days/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePayDay
+      summary: Change a pay day against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PayDayFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PayDay' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePayDay
+      summary: Remove a pay day.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /headcount-ticks:
+    get:
+      operationId: listHeadcountTicks
+      summary: What was arranged when the company neared 20 or 50 people (administrators, BC115, ADR 0232).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/HeadcountTick' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addHeadcountTick
+      summary: Add a tick.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 4 lines. 409 already-recorded when there is one. 409 switched-off while the company choice headcountNotice is off. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HeadcountTickFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/HeadcountTick' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/HeadcountTick' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /headcount-ticks/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateHeadcountTick
+      summary: Change a tick against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HeadcountTickFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/HeadcountTick' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeHeadcountTick
+      summary: Remove a tick.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /fire-parts:
+    get:
+      operationId: listFireParts
+      summary: Where each part of an own building's fire prevention file is (administrators, BC120, ADR 0233).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/FirePart' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addFirePart
+      summary: Add a part.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 1100 lines. 409 already-recorded when there is one. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FirePartFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/FirePart' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/FirePart' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /fire-parts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateFirePart
+      summary: Change a part against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FirePartFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/FirePart' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeFirePart
+      summary: Remove a part.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /fire-drills:
+    get:
+      operationId: listFireDrills
+      summary: Evacuation exercises at own buildings, newest first (administrators, BC120, ADR 0233).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/FireDrill' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addFireDrill
+      summary: Add an exercise.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 1000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FireDrillFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/FireDrill' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/FireDrill' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /fire-drills/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateFireDrill
+      summary: Change an exercise against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/FireDrillFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/FireDrill' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeFireDrill
+      summary: Remove an exercise.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /headcount:
+    get:
+      operationId: getHeadcount
+      summary: An estimate of how many people work for the company (administrators, BC115, ADR 0232).
+      description: >-
+        Counts only, from the company's own engagements over the last 365 days; under three quarters of full time counts
+        for half. Every law counts in its own way, so this is an estimate. While the company choice headcountNotice is
+        off, enabled is false and nothing is counted.
+      responses:
+        '200':
+          description: The estimate.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, average, today, limits]
+                properties:
+                  enabled: { type: boolean }
+                  average:
+                    { type: number, minimum: 0, description: To one decimal, never rounded up. }
+                  today: { type: integer, minimum: 0 }
+                  limits:
+                    type: array
+                    items:
+                      type: object
+                      required: [limit, state]
+                      properties:
+                        limit: { type: integer, enum: [20, 50] }
+                        state: { type: string, enum: [below, near, reached] }
+        '403': { $ref: '#/components/responses/Problem' }
   /vehicle-loads:
     get:
       operationId: listVehicleLoads
@@ -19077,7 +19797,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, customerDefectPhotos, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, siteAccidentEntry, siteDamageEntry, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, headcountNotice, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -19224,6 +19944,7 @@ paths:
                 renovationLoans: { type: boolean }
                 workerItems: { type: boolean }
                 officeMail: { type: boolean }
+                headcountNotice: { type: boolean }
                 letterMails: { type: boolean }
                 customerDefects: { type: boolean }
                 sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
@@ -26029,6 +26750,175 @@ components:
           properties:
             id: { type: string, format: uuid }
             version: { type: integer }
+    OwnPremiseFields:
+      type: object
+      description: >-
+        A place of the company itself. An empty count is not known. Flie compares the counts of a Flemish place with a limit in the browser and says whom to ask; it never says that a notification is needed or not.
+      required: [name, region]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        region: { type: string, enum: [flanders, brussels, wallonia] }
+        paperId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: The company paper with the notification or permit.,
+          }
+        vehicleCount: { type: [integer, 'null'], minimum: 0, maximum: 9999 }
+        dieselKg: { type: [integer, 'null'], minimum: 0, maximum: 999999 }
+        dieselFlame: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        gasLitres: { type: [integer, 'null'], minimum: 0, maximum: 999999 }
+        smallPacks: { type: [integer, 'null'], minimum: 0, maximum: 999999 }
+        compressorWatts: { type: [integer, 'null'], minimum: 0, maximum: 99999999 }
+        woodWatts: { type: [integer, 'null'], minimum: 0, maximum: 99999999 }
+        closedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: Not after today. No day of it asks for a look from then on.,
+          }
+    OwnPremise:
+      allOf:
+        - $ref: '#/components/schemas/OwnPremiseFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PremiseCheckFields:
+      type: object
+      description: >-
+        One day that comes back. At least one of lastOn and nextOn is given (422 required), and nextOn is not before lastOn (422 order). The latest done of each kind and name counts for the reminder.
+      required: [premiseId, kind]
+      properties:
+        premiseId: { type: string, format: uuid }
+        kind:
+          {
+            type: string,
+            enum: [tank, separator, declaration, soil, other, extinguishers, heating, electricity],
+          }
+        name: { type: [string, 'null'], maxLength: 80 }
+        lastOn: { type: [string, 'null'], format: date }
+        nextOn: { type: [string, 'null'], format: date }
+        note: { type: [string, 'null'], maxLength: 200 }
+    PremiseCheck:
+      allOf:
+        - $ref: '#/components/schemas/PremiseCheckFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PayLineFields:
+      type: object
+      description: >-
+        A line the company switched on. Its days are the 5th of each month (advance), the 20th (vat-month), and in the month after a quarter the last day (balance, stamps) or the 25th (vat-quarter).
+      required: [line, firstOn]
+      properties:
+        line: { type: string, enum: [advance, balance, stamps, vat-month, vat-quarter] }
+        firstOn: { type: string, format: date, description: 2020-01-01 or later. }
+    PayLine:
+      allOf:
+        - $ref: '#/components/schemas/PayLineFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PayDayFields:
+      type: object
+      description: >-
+        One day on which the company itself pays or declares. A line's day must be one of its days (422 not-allowed). outcome and doneOn come together. Flie works out no amount.
+      required: [kind, dueOn]
+      properties:
+        kind:
+          { type: string, enum: [advance, balance, stamps, vat-month, vat-quarter, plan, other] }
+        dueOn: { type: string, format: date }
+        amountCents: { type: [integer, 'null'], minimum: 0, maximum: 10000000000 }
+        outcome: { type: [string, 'null'], enum: [done, not-needed, null] }
+        doneOn: { type: [string, 'null'], format: date }
+        note: { type: [string, 'null'], maxLength: 100 }
+    PayDay:
+      allOf:
+        - $ref: '#/components/schemas/PayDayFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    HeadcountTickFields:
+      type: object
+      description: >-
+        One duty the office looked at.
+      required: [line, outcome, doneOn]
+      properties:
+        line: { type: string, enum: [own-adviser, disconnection, committee, adviser-course] }
+        outcome: { type: string, enum: [done, not-needed] }
+        doneOn: { type: string, format: date }
+        note: { type: [string, 'null'], maxLength: 160 }
+    HeadcountTick:
+      allOf:
+        - $ref: '#/components/schemas/HeadcountTickFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    FirePartFields:
+      type: object
+      description: >-
+        One of the eleven parts of art. III.3-24 of the Code on well-being at work. Either keptAt or notForUs is given (422 one-of); updatedOn goes with keptAt.
+      required: [premiseId, part]
+      properties:
+        premiseId: { type: string, format: uuid }
+        part:
+          {
+            type: string,
+            enum:
+              [
+                risk-analysis,
+                fire-service,
+                procedures,
+                evacuation-plan,
+                intervention-file,
+                exercise-findings,
+                equipment-list,
+                check-days,
+                derogations,
+                advice,
+                information,
+              ],
+          }
+        keptAt: { type: [string, 'null'], maxLength: 160 }
+        updatedOn: { type: [string, 'null'], format: date }
+        notForUs: { type: [string, 'null'], maxLength: 200 }
+    FirePart:
+      allOf:
+        - $ref: '#/components/schemas/FirePartFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    FireDrillFields:
+      type: object
+      description: >-
+        One evacuation exercise. people is a number; nobody is named.
+      required: [premiseId, heldOn]
+      properties:
+        premiseId: { type: string, format: uuid }
+        heldOn: { type: string, format: date }
+        minutes: { type: [integer, 'null'], minimum: 0, maximum: 600 }
+        people: { type: [integer, 'null'], minimum: 0, maximum: 9999 }
+        findings: { type: [string, 'null'], maxLength: 1500 }
+    FireDrill:
+      allOf:
+        - $ref: '#/components/schemas/FireDrillFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
     VehicleLoadFields:
       type: object
       description: amountThousandths is what one package holds. Flie compares nothing with a limit and claims no exemption.
@@ -27789,6 +28679,7 @@ components:
           renovationLoans,
           workerItems,
           officeMail,
+          headcountNotice,
           letterMails,
           customerDefects,
           sickPaySize,
@@ -28211,6 +29102,11 @@ components:
           description: >-
             Whether the company records what it handed to each worker (BC72, ADR 0138). False by default: none is
             listed, added or changed; what was recorded stays.
+        headcountNotice:
+          type: boolean
+          description: >-
+            Whether Flie estimates how many people work for the company and says when 20 or 50 is near (BC115, ADR
+            0232). False by default: nothing is counted or listed; what was ticked stays.
         officeMail:
           type: boolean
           description: >-
@@ -28392,6 +29288,7 @@ components:
               renovationLoans,
               workerItems,
               officeMail,
+              headcountNotice,
               letterMails,
               customerDefects,
               sickPay,
@@ -28426,6 +29323,7 @@ components:
             renovationLoans: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerItems: { $ref: '#/components/schemas/CompanyChoiceChange' }
             officeMail: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            headcountNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
             letterMails: { $ref: '#/components/schemas/CompanyChoiceChange' }
             customerDefects: { $ref: '#/components/schemas/CompanyChoiceChange' }
             sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }

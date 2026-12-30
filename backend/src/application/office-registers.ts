@@ -6,6 +6,12 @@
  */
 import type { LocalDate } from '../domain/dates';
 import {
+  averagePeople,
+  HEADCOUNT_LIMITS,
+  headcountState,
+  type HeadcountState,
+} from '../domain/headcount';
+import {
   isRecordId,
   readRegisterFields,
   type RegisterFields,
@@ -83,6 +89,7 @@ export interface OfficeRegisterStore {
   /** What a worker was handed and did not return, newest first. */
   itemsWith(workerId: string): Promise<OwnItem[]>;
   due(today: LocalDate): Promise<OfficeDue>;
+  headcount(day: LocalDate): Promise<HeadcountFound>;
 }
 
 /** How many lines of each register ask for a look; the Overview and the weekly e-mail show them. */
@@ -91,6 +98,19 @@ export interface OfficeDue {
   readonly tasks: number;
   readonly tools: number;
   readonly damage: number;
+  /** Days that come back at the company's own buildings (BC100, BC120). */
+  readonly premises: number;
+  /** The company's own pay days, near or late (BC105). */
+  readonly payDays: number;
+  /** What to look at now the company nears 20 or 50 people (BC115); 0 while the choice is off. */
+  readonly headcount: number;
+}
+
+/** Counts only: never who. */
+export interface HeadcountFound {
+  /** Days in service over the last 365 days, twice for full time (`headcount.ts`). */
+  readonly halfDays: number;
+  readonly today: number;
 }
 
 export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -285,4 +305,33 @@ export async function officeDue(
 ): Promise<Result<OfficeDue>> {
   const allowed = administrator(actor);
   return allowed.ok ? ok(await deps.registers.due(await today(deps))) : allowed;
+}
+
+export interface Headcount {
+  /** False while the company choice `headcountNotice` is off; nothing is counted then. */
+  readonly enabled: boolean;
+  readonly average: number;
+  readonly today: number;
+  readonly limits: readonly { readonly limit: number; readonly state: HeadcountState }[];
+}
+
+/** An estimate of the number of people (BC115, ADR 0232), for administrators. */
+export async function headcount(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+): Promise<Result<Headcount>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (!(await currentChoices(deps.choices)).headcountNotice)
+    return ok({ enabled: false, average: 0, today: 0, limits: [] });
+  const found = await deps.registers.headcount(await today(deps));
+  return ok({
+    enabled: true,
+    average: averagePeople(found.halfDays),
+    today: found.today,
+    limits: HEADCOUNT_LIMITS.map((limit) => ({
+      limit,
+      state: headcountState(found.halfDays, limit),
+    })),
+  });
 }

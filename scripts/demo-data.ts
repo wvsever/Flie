@@ -3133,6 +3133,8 @@ async function companyChoices(): Promise<{
     // Boilers and cooling in service, and energy evidence per project: on here only (ADR 0116, 0117).
     maintenanceRegister: true,
     energyEvidence: true,
+    // An estimate of the number of people; on here only (ADR 0232).
+    headcountNotice: true,
     workerItems: true,
     workerEnergyPhoto: true,
     // Complaints and repairs after handover; also on here only (ADR 0130).
@@ -5126,12 +5128,62 @@ async function officeRegisters(vehicleId: string): Promise<number> {
       reading,
       note: 'SYNTH-INV',
     });
-  const due = await api<Record<'papers' | 'tools' | 'damage', number>>(
+  // An own yard over three Flemish limits, its dates and fire file (BC100, BC120), and the pay days
+  // the office follows, with a payment plan (BC105). No tick on a line's own day: the snapshot
+  // moves every date by the same number of days, and a line has fixed days of the month.
+  const notificationId = await add('/company-papers', {
+    kind: 'permit',
+    name: words.notification,
+    reference: 'SYNTH-OMV-1',
+    startsOn: addDays(today, -700),
+    keptAt: words.binder,
+  });
+  const premiseId = await add('/own-premises', {
+    name: words.yard,
+    region: 'flanders',
+    paperId: notificationId,
+    vehicleCount: 5,
+    dieselKg: 1_000,
+    dieselFlame: 'yes',
+    gasLitres: 330,
+    smallPacks: 35,
+  });
+  for (const [kind, lastAgo, nextIn] of [
+    ['tank', 1_075, 20],
+    ['extinguishers', 295, 70],
+    ['electricity', 900, 925],
+  ] as const)
+    await add('/premise-checks', {
+      premiseId,
+      kind,
+      lastOn: addDays(today, -lastAgo),
+      nextOn: addDays(today, nextIn),
+    });
+  for (const part of ['risk-analysis', 'evacuation-plan', 'equipment-list'])
+    await add('/fire-parts', {
+      premiseId,
+      part,
+      keptAt: words.binder,
+      updatedOn: addDays(today, -295),
+    });
+  await add('/fire-parts', { premiseId, part: 'derogations', notForUs: words.noDerogation });
+  await add('/fire-drills', {
+    premiseId,
+    heldOn: addDays(today, -240),
+    minutes: 4,
+    people: 12,
+    findings: words.drillFindings,
+  });
+  for (const line of ['advance', 'stamps'])
+    await add('/pay-lines', { line, firstOn: addDays(today, 1) });
+  for (const days of [5, 35, 66])
+    await add('/pay-days', { kind: 'plan', dueOn: addDays(today, days), amountCents: 62_500 });
+  const due = await api<Record<'papers' | 'tools' | 'damage' | 'premises', number>>(
     'admin',
     'GET',
     '/office-due',
   );
-  return due.papers + due.tools + due.damage;
+  return due.papers + due.tools + due.damage + due.premises;
 }
 
 /**
@@ -6045,6 +6097,10 @@ const NOT_IN_SNAPSHOT = new Set([
   'sign_records',
 ]);
 const DATE_COLUMNS = new Set([
+  // Own buildings with their fire file, and pay days (BC100, BC105, BC120).
+  'first_on',
+  'last_on',
+  'updated_on',
   // The last day to have a snag ready (BC19).
   'fix_by',
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
@@ -6934,7 +6990,10 @@ async function main(): Promise<void> {
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
-      ['a lease, a hired digger and a theft for the office to look at', officeDue === 3],
+      [
+        'a lease, a hired digger, a theft and a fuel tank for the office to look at',
+        officeDue === 4,
+      ],
       ['a letter about a van to answer, and one answered', letters === 2],
       [
         'one late customer invoice, one quotation to ask about, one overdue supplier invoice and one claim to enter',

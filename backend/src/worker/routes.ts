@@ -297,6 +297,35 @@ export type RouteId =
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
   | 'vehicleCost.remove'
+  | 'ownPremises.list'
+  | 'ownPremises.add'
+  | 'ownPremise.update'
+  | 'ownPremise.remove'
+  | 'premiseChecks.list'
+  | 'premiseChecks.add'
+  | 'premiseCheck.update'
+  | 'premiseCheck.remove'
+  | 'payLines.list'
+  | 'payLines.add'
+  | 'payLine.update'
+  | 'payLine.remove'
+  | 'payDays.list'
+  | 'payDays.add'
+  | 'payDay.update'
+  | 'payDay.remove'
+  | 'headcountTicks.list'
+  | 'headcountTicks.add'
+  | 'headcountTick.update'
+  | 'headcountTick.remove'
+  | 'fireParts.list'
+  | 'fireParts.add'
+  | 'firePart.update'
+  | 'firePart.remove'
+  | 'fireDrills.list'
+  | 'fireDrills.add'
+  | 'fireDrill.update'
+  | 'fireDrill.remove'
+  | 'headcount.get'
   | 'vehicleLoads.list'
   | 'vehicleLoads.add'
   | 'vehicleLoad.update'
@@ -1347,6 +1376,27 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/vehicle-costs/:id',
     methods: { PUT: 'vehicleCost.update', DELETE: 'vehicleCost.remove' },
   },
+  { path: '/own-premises', methods: { GET: 'ownPremises.list', POST: 'ownPremises.add' } },
+  { path: '/own-premises/:id', methods: { PUT: 'ownPremise.update', DELETE: 'ownPremise.remove' } },
+  { path: '/premise-checks', methods: { GET: 'premiseChecks.list', POST: 'premiseChecks.add' } },
+  {
+    path: '/premise-checks/:id',
+    methods: { PUT: 'premiseCheck.update', DELETE: 'premiseCheck.remove' },
+  },
+  { path: '/pay-lines', methods: { GET: 'payLines.list', POST: 'payLines.add' } },
+  { path: '/pay-lines/:id', methods: { PUT: 'payLine.update', DELETE: 'payLine.remove' } },
+  { path: '/pay-days', methods: { GET: 'payDays.list', POST: 'payDays.add' } },
+  { path: '/pay-days/:id', methods: { PUT: 'payDay.update', DELETE: 'payDay.remove' } },
+  { path: '/headcount-ticks', methods: { GET: 'headcountTicks.list', POST: 'headcountTicks.add' } },
+  {
+    path: '/headcount-ticks/:id',
+    methods: { PUT: 'headcountTick.update', DELETE: 'headcountTick.remove' },
+  },
+  { path: '/fire-parts', methods: { GET: 'fireParts.list', POST: 'fireParts.add' } },
+  { path: '/fire-parts/:id', methods: { PUT: 'firePart.update', DELETE: 'firePart.remove' } },
+  { path: '/fire-drills', methods: { GET: 'fireDrills.list', POST: 'fireDrills.add' } },
+  { path: '/fire-drills/:id', methods: { PUT: 'fireDrill.update', DELETE: 'fireDrill.remove' } },
+  { path: '/headcount', methods: { GET: 'headcount.get' } },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {
     path: '/vehicle-loads/:id',
