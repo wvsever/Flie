@@ -17,6 +17,7 @@ import { formatEuro } from '../shared/expense-receipts';
 import { FormField } from '../shared/form-field';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday, shiftDays } from '../shared/today';
+import { BankruptcyWarning } from './bankruptcy-warning';
 import { ClaimWarning } from './claim-warning';
 import { readIban } from './e-invoice-rules';
 import { paymentAdvice, type PaymentAdvice } from './payment-advice-rules';
@@ -49,7 +50,15 @@ const LINES_MAX = 200;
  */
 @Component({
   selector: 'flie-payment-file',
-  imports: [HeldBackNote, OpenCreditNote, ReceiptMatchNote, ClaimWarning, FormField, RouterLink],
+  imports: [
+    HeldBackNote,
+    OpenCreditNote,
+    ReceiptMatchNote,
+    BankruptcyWarning,
+    ClaimWarning,
+    FormField,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -165,6 +174,11 @@ const LINES_MAX = 200;
                     </span>
                   }
                   @if (row.ticked) {
+                    <flie-bankruptcy-warning
+                      side="pay"
+                      [companyNumber]="row.item.companyNumber"
+                      [name]="row.item.supplierName"
+                    />
                     <flie-claim-warning [companyNumber]="row.item.companyNumber" />
                     <flie-form-field
                       [name]="'iban-' + row.item.id"

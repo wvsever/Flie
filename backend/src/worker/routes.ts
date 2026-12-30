@@ -130,6 +130,7 @@ export type RouteId =
   | 'letterMails.remove'
   | 'customerPaymentEntry.remove'
   | 'bankruptcyFiles.list'
+  | 'bankruptcyFiles.parties'
   | 'bankruptcyFiles.add'
   | 'bankruptcyFile.update'
   | 'bankruptcyFile.remove'
@@ -1124,6 +1125,7 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/bankruptcy-files',
     methods: { GET: 'bankruptcyFiles.list', POST: 'bankruptcyFiles.add' },
   },
+  { path: '/bankruptcy-files/parties', methods: { GET: 'bankruptcyFiles.parties' } },
   {
     path: '/bankruptcy-files/:id',
     methods: { PUT: 'bankruptcyFile.update', DELETE: 'bankruptcyFile.remove' },
