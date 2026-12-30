@@ -860,6 +860,7 @@ describe('OfficeReminder', () => {
         publicLetters: 2,
         publicAdvances: 1,
         preventionDue: 1,
+        serviceVisit: 1,
         ownAgreements: 2,
       },
     ]);
@@ -870,6 +871,10 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('2 letters on public works contracts must go out soon');
     // An advance that did not come (BC81).
     expect(page.text()).toContain('1 advance on a public contract was asked for');
+    // The next visit of the external prevention service (BC107).
+    expect(
+      page.root.querySelector('a[href="/settings/prevention-service"]')?.textContent,
+    ).toContain('has to visit your company soon');
     // Agreements the company added itself (BC30).
     expect(page.root.querySelector('a[href="/settings/agreements"]')?.textContent).toContain(
       '2 collective agreements your company added',

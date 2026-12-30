@@ -14507,6 +14507,9 @@ export const pagesEn = {
   'officeReminder.prevention': '{count} prevention plans or services end soon or have ended',
   'officeReminder.prevention.one':
     '1 prevention plan, or the external prevention service, ends soon or has ended',
+  // Only ever one: the company has one external service.
+  'officeReminder.serviceVisit.one':
+    'The external prevention service has to visit your company soon, or no visit is recorded in time: see by when',
   'officeReminder.publicAdvances':
     '{count} advances on public contracts were asked for 30 days ago or more and are not received',
   'officeReminder.publicAdvances.one':
