@@ -200,6 +200,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Work away from home decision | [docs/adr/0214-work-away-from-home.md](adr/0214-work-away-from-home.md) |
 | What is still open before archiving | [docs/adr/0216-open-before-archiving.md](adr/0216-open-before-archiving.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
+| Own yards and buildings decision | [docs/adr/0230-own-premises.md](adr/0230-own-premises.md) |
+| Own pay days decision | [docs/adr/0231-own-pay-days.md](adr/0231-own-pay-days.md) |
+| Nearing 20 or 50 people decision | [docs/adr/0232-near-20-or-50-people.md](adr/0232-near-20-or-50-people.md) |
+| Fire file decision | [docs/adr/0233-fire-file.md](adr/0233-fire-file.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

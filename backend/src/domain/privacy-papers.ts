@@ -156,6 +156,7 @@ export const PRIVACY_CHOICES = {
   ninePointsAnswers: true,
   fitnessDecisions: true,
   awayStays: true,
+  headcountNotice: false,
   premiumCertificates: true,
   workingPartners: true,
   companyContacts: true,

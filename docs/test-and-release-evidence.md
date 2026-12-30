@@ -293,3 +293,4 @@
 | [EV-dd4975e7-7489-4ba1-bb36-0688973aa2ad](evidence/ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad.md#ev-dd4975e7-7489-4ba1-bb36-0688973aa2ad) | What a worker who leaves still has on the sites (BC53) |
 | [EV-cf4cda65-8fda-40af-a528-d718545f8dc6](evidence/ev-cf4cda65-8fda-40af-a528-d718545f8dc6.md#ev-cf4cda65-8fda-40af-a528-d718545f8dc6) | What is still open before a project or site is archived (BC40) |
 | [EV-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc](evidence/ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc.md#ev-6be8a704-f09c-4c0d-bc2a-3cbd4428b3cc) | A bankruptcy warning before an order or a contract (BC77) |
+| [EV-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6](evidence/ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6.md#ev-5d0c9a47-3f1e-4b62-8a7d-c41e90b7f2d6) | Own buildings, pay days, the number of people and the fire file (BC100, BC105, BC115, BC120) |

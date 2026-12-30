@@ -1,4 +1,5 @@
 import type {
+  HeadcountFound,
   OfficeDue,
   OwnItem,
   OfficeRegisterStore,
@@ -9,6 +10,8 @@ import type {
 } from '../../application/office-registers';
 import type { RegisterSpec } from '../../domain/office-registers';
 import type { LocalDate } from '../../domain/dates';
+import { HALF_DAYS, HEADCOUNT_DUE, PEOPLE_TODAY } from './headcount-sql';
+import { PAY_DAYS_DUE } from './pay-days-due';
 
 const changed = (result: D1Result | undefined): boolean => (result?.meta.changes ?? 0) > 0;
 
@@ -28,11 +31,29 @@ const select = (spec: RegisterSpec): string =>
     .join(', ')} FROM ${spec.table}`;
 
 /**
+ * Days that come back at the company's own buildings (BC100 and BC120): a check still to plan, the
+ * latest done of each kind and name, and the exercise a year after the last one, within 30 days or
+ * past. A building the company left is out. `premise-rules.ts` in the browser marks the same.
+ */
+const PREMISES_DUE = `(
+  (SELECT COUNT(*) FROM (
+     SELECT c.next_on, c.last_on, ROW_NUMBER() OVER (
+       PARTITION BY c.premise_id, c.kind, lower(COALESCE(c.name, '')), c.last_on IS NULL
+       ORDER BY c.last_on DESC, c.created_at DESC, c.id) AS place
+     FROM premise_checks c JOIN own_premises p ON p.id = c.premise_id AND p.closed_on IS NULL)
+   WHERE (last_on IS NULL OR place = 1) AND next_on <= date(?1, '+30 days'))
+  + (SELECT COUNT(*) FROM (
+     SELECT MAX(d.held_on) AS held_on FROM fire_drills d
+     JOIN own_premises p ON p.id = d.premise_id AND p.closed_on IS NULL GROUP BY d.premise_id)
+   WHERE date(held_on, '+1 year') <= date(?1, '+30 days')))`;
+
+/**
  * What asks for a look on the day ?1: a paper whose notice or end day is within 30 days or past; a
  * yearly task of the company, or a line of Flie's with a day the company chose, due within 30 days or
  * past and not ticked, also one of next year that is due early in January; a hired item due back
  * within 7 days, or any item whose inspection day is within 30; and an open damage file with a day
- * to tell or answer the insurer within 14. `office-rules.ts` in the browser marks the same lines.
+ * to tell or answer the insurer within 14; the company's own buildings, pay days and number of people
+ * have their own rules (ADRs 0230 to 0232). `office-rules.ts` in the browser marks the same lines.
  */
 export const OFFICE_DUE = `SELECT
   (SELECT COUNT(*) FROM company_papers p
@@ -59,7 +80,10 @@ export const OFFICE_DUE = `SELECT
    WHERE closed_on IS NULL
      AND ((reported_on IS NULL AND report_by <= date(?1, '+14 days'))
        OR answer_by <= date(?1, '+14 days'))
-  ) AS damage`;
+  ) AS damage,
+  ${PREMISES_DUE} AS premises,
+  ${PAY_DAYS_DUE} AS payDays,
+  ${HEADCOUNT_DUE} AS headcount`;
 
 /** The line of `tool_places` a tool's current place is compared with. */
 const LATEST_PLACE = `SELECT l.id FROM tool_places l WHERE l.tool_id = ?1
@@ -249,6 +273,16 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
 
   async due(today: LocalDate): Promise<OfficeDue> {
     const row = await this.db.prepare(OFFICE_DUE).bind(today).first<OfficeDue>();
-    return row ?? { papers: 0, tasks: 0, tools: 0, damage: 0 };
+    return (
+      row ?? { papers: 0, tasks: 0, tools: 0, damage: 0, premises: 0, payDays: 0, headcount: 0 }
+    );
+  }
+
+  async headcount(day: LocalDate): Promise<HeadcountFound> {
+    const row = await this.db
+      .prepare(`SELECT ${HALF_DAYS} AS halfDays, ${PEOPLE_TODAY} AS today`)
+      .bind(day)
+      .first<HeadcountFound>();
+    return row ?? { halfDays: 0, today: 0 };
   }
 }

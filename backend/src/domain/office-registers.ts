@@ -1,11 +1,14 @@
 /**
  * The office's plain registers (ADRs 0137 to 0140): the company's papers and yearly tasks (BC67),
  * tools and things handed to workers (BC72), damage and theft files (BC73) and what is on board of
- * a vehicle (BC78). Each is a list of lines an administrator types, changes and removes, so each is
+ * a vehicle (BC78); and the company's own buildings, pay days and fire file (ADRs 0230 to 0233).
+ * Each is a list of lines an administrator types, changes and removes, so each is
  * described once here: its table, its fields and what may stand in them. A rule that spans fields
  * is the register's `check`. Pure data and functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { HEADCOUNT_LINES } from './headcount';
+import { isDayOfLine, isPayLine, PAY_LINES } from './pay-days';
 import { textLine } from './site-safety-records';
 
 export type RegisterValue = string | number | null;
@@ -40,7 +43,7 @@ export interface RegisterSpec {
   /** It only bounds the listing. */
   readonly max: number;
   /** The company choice without which nothing is listed, added or changed. */
-  readonly choice?: 'workerItems';
+  readonly choice?: 'workerItems' | 'headcountNotice';
   /** Keeps where a line was before, in `tool_places` (BC72). */
   readonly keepsPlaces?: true;
   readonly check?: (fields: RegisterFields) => Problem | null;
@@ -80,6 +83,33 @@ export const VEHICLE_COST_KINDS = [
   'inspection',
   'lease',
   'other',
+] as const;
+
+/** What comes back at an own building (BC100); the last three belong to its fire file (BC120). */
+export const PREMISE_CHECK_KINDS = [
+  'tank',
+  'separator',
+  'declaration',
+  'soil',
+  'other',
+  'extinguishers',
+  'heating',
+  'electricity',
+] as const;
+
+/** The eleven parts of the fire prevention file: Code on well-being at work, art. III.3-24. */
+export const FIRE_PARTS = [
+  'risk-analysis',
+  'fire-service',
+  'procedures',
+  'evacuation-plan',
+  'intervention-file',
+  'exercise-findings',
+  'equipment-list',
+  'check-days',
+  'derogations',
+  'advice',
+  'information',
 ] as const;
 
 export const REGISTERS = {
@@ -341,6 +371,144 @@ export const REGISTERS = {
     audit: ['vehicleId', 'kind'],
     order: 'cost_on DESC, created_at DESC, id',
     max: 10_000,
+  },
+  /** Our own yards, workshops and offices (BC100, ADR 0230). A count left empty is not known. */
+  ownPremises: {
+    table: 'own_premises',
+    resource: 'own-premise',
+    fields: {
+      name: { column: 'name', type: 'text', max: 80, required: true },
+      region: {
+        column: 'region',
+        type: 'choice',
+        values: ['flanders', 'brussels', 'wallonia'],
+        required: true,
+      },
+      paperId: { column: 'paper_id', type: 'id' },
+      vehicleCount: { column: 'vehicle_count', type: 'number', min: 0, max: 9_999 },
+      dieselKg: { column: 'diesel_kg', type: 'number', min: 0, max: 999_999 },
+      dieselFlame: { column: 'diesel_flame', type: 'choice', values: ['yes', 'no'] },
+      gasLitres: { column: 'gas_litres', type: 'number', min: 0, max: 999_999 },
+      smallPacks: { column: 'small_packs', type: 'number', min: 0, max: 999_999 },
+      compressorWatts: { column: 'compressor_watts', type: 'number', min: 0, max: 99_999_999 },
+      woodWatts: { column: 'wood_watts', type: 'number', min: 0, max: 99_999_999 },
+      closedOn: { column: 'closed_on', type: 'day', past: true },
+    },
+    audit: ['region', 'closedOn'],
+    order: 'closed_on IS NOT NULL, name COLLATE NOCASE, id',
+    max: 100,
+  },
+  premiseChecks: {
+    table: 'premise_checks',
+    resource: 'premise-check',
+    fields: {
+      premiseId: { column: 'premise_id', type: 'id', required: true },
+      kind: { column: 'kind', type: 'choice', values: PREMISE_CHECK_KINDS, required: true },
+      name: { column: 'name', type: 'text', max: 80 },
+      lastOn: { column: 'last_on', type: 'day', past: true },
+      nextOn: { column: 'next_on', type: 'day' },
+      note: { column: 'note', type: 'text', max: 200 },
+    },
+    audit: ['premiseId', 'kind', 'lastOn', 'nextOn'],
+    order: 'last_on IS NOT NULL, last_on DESC, created_at DESC, id',
+    max: 2000,
+    check: (fields) =>
+      fields['lastOn'] === null && fields['nextOn'] === null
+        ? ['nextOn', 'required']
+        : ordered(fields, [['lastOn', 'nextOn']]),
+  },
+  /** Which of the company's pay days Flie reminds of (BC105, ADR 0231); none by default. */
+  payLines: {
+    table: 'pay_lines',
+    resource: 'pay-line',
+    fields: {
+      line: { column: 'line', type: 'choice', values: PAY_LINES, required: true },
+      firstOn: { column: 'first_on', type: 'day', required: true },
+    },
+    audit: ['line', 'firstOn'],
+    order: 'line, id',
+    max: PAY_LINES.length,
+    check: ({ firstOn }) => (String(firstOn) < '2020-01-01' ? ['firstOn', 'range'] : null),
+  },
+  payDays: {
+    table: 'pay_days',
+    resource: 'pay-day',
+    fields: {
+      kind: {
+        column: 'kind',
+        type: 'choice',
+        values: [...PAY_LINES, 'plan', 'other'],
+        required: true,
+      },
+      dueOn: { column: 'due_on', type: 'day', required: true },
+      amountCents: { column: 'amount_cents', type: 'number', min: 0, max: 10_000_000_000 },
+      outcome: { column: 'outcome', type: 'choice', values: ['done', 'not-needed'] },
+      doneOn: { column: 'done_on', type: 'day', past: true },
+      note: { column: 'note', type: 'text', max: 100 },
+    },
+    audit: ['kind', 'dueOn', 'outcome'],
+    order: 'due_on DESC, kind, id',
+    max: 5000,
+    check: ({ kind, dueOn, outcome, doneOn }) => {
+      if ((outcome === null) !== (doneOn === null)) return ['doneOn', 'required'];
+      return isPayLine(kind) && !isDayOfLine(kind, String(dueOn)) ? ['dueOn', 'not-allowed'] : null;
+    },
+  },
+  /** What the office arranged when the company neared 20 or 50 people (BC115, ADR 0232). */
+  headcountTicks: {
+    table: 'headcount_ticks',
+    resource: 'headcount-tick',
+    fields: {
+      line: { column: 'line', type: 'choice', values: HEADCOUNT_LINES, required: true },
+      outcome: {
+        column: 'outcome',
+        type: 'choice',
+        values: ['done', 'not-needed'],
+        required: true,
+      },
+      doneOn: { column: 'done_on', type: 'day', required: true, past: true },
+      note: { column: 'note', type: 'text', max: 160 },
+    },
+    audit: ['line', 'outcome'],
+    order: 'line, id',
+    max: HEADCOUNT_LINES.length,
+    choice: 'headcountNotice',
+  },
+  /** Where each part of a building's fire prevention file is (BC120, ADR 0233). */
+  fireParts: {
+    table: 'fire_parts',
+    resource: 'fire-part',
+    fields: {
+      premiseId: { column: 'premise_id', type: 'id', required: true },
+      part: { column: 'part', type: 'choice', values: FIRE_PARTS, required: true },
+      keptAt: { column: 'kept_place', type: 'text', max: 160 },
+      updatedOn: { column: 'updated_on', type: 'day', past: true },
+      notForUs: { column: 'not_for_us', type: 'text', max: 200 },
+    },
+    audit: ['premiseId', 'part'],
+    order: 'premise_id, part, id',
+    max: 100 * FIRE_PARTS.length,
+    check: ({ keptAt, updatedOn, notForUs }) =>
+      (keptAt === null) === (notForUs === null)
+        ? ['notForUs', 'one-of']
+        : notForUs !== null && updatedOn !== null
+          ? ['updatedOn', 'not-allowed']
+          : null,
+  },
+  /** Evacuation exercises (BC120): how many people, never who. */
+  fireDrills: {
+    table: 'fire_drills',
+    resource: 'fire-drill',
+    fields: {
+      premiseId: { column: 'premise_id', type: 'id', required: true },
+      heldOn: { column: 'held_on', type: 'day', required: true, past: true },
+      minutes: { column: 'minutes', type: 'number', min: 0, max: 600 },
+      people: { column: 'people', type: 'number', min: 0, max: 9_999 },
+      findings: { column: 'findings', type: 'text', max: 1500, lines: true },
+    },
+    audit: ['premiseId', 'heldOn'],
+    order: 'held_on DESC, created_at DESC, id',
+    max: 1000,
   },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;

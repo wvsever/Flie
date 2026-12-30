@@ -448,6 +448,11 @@ export interface DemoText {
     readonly insurer: string;
     readonly lease: string;
     readonly lessor: string;
+    /** An own yard with its fire file (BC100, BC120). */
+    readonly yard: string;
+    readonly notification: string;
+    readonly drillFindings: string;
+    readonly noDerogation: string;
     readonly binder: string;
     readonly task: string;
     readonly digger: string;
@@ -805,6 +810,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       insurer: 'Voorbeeld Verzekeringen (demo)',
       lease: 'Huur van de loods (demo)',
       lessor: 'Voorbeeld Vastgoed (demo)',
+      yard: 'Magazijn Aalst (demo)',
+      notification: 'Melding van het magazijn (demo)',
+      drillFindings: 'De achterdeur ging moeilijk open.',
+      noDerogation: 'We hebben nooit een afwijking gevraagd.',
       binder: 'Groene map op kantoor',
       task: 'Jaarrekening klaarmaken',
       digger: 'Minigraver (demo)',
@@ -1150,6 +1159,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       insurer: 'Exemple Assurances (demo)',
       lease: 'Bail du hangar (demo)',
       lessor: 'Exemple Immobilier (demo)',
+      yard: 'Dépôt d’Alost (démo)',
+      notification: 'Déclaration du dépôt (démo)',
+      drillFindings: 'La porte arrière s’ouvrait difficilement.',
+      noDerogation: 'Nous n’avons jamais demandé de dérogation.',
       binder: 'Classeur vert au bureau',
       task: 'Préparer les comptes annuels',
       digger: 'Mini-pelle (demo)',

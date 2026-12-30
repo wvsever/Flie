@@ -100,6 +100,12 @@ export interface OfficeCounts {
   readonly requests: number;
   /** Active vehicles whose next service is near or passed (BC45). */
   readonly services: number;
+  /** Days that come back at the company's own buildings (BC100, BC120). */
+  readonly premises: number;
+  /** The company's own pay days, near or late (BC105). */
+  readonly payDays: number;
+  /** What to look at now the company nears 20 or 50 people (BC115). */
+  readonly headcount: number;
 }
 
 const KINDS = [
@@ -151,6 +157,9 @@ const KINDS = [
   'notices',
   'requests',
   'services',
+  'premises',
+  'payDays',
+  'headcount',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -202,6 +211,9 @@ export const NOTHING_DUE: OfficeCounts = {
   notices: 0,
   requests: 0,
   services: 0,
+  premises: 0,
+  payDays: 0,
+  headcount: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -325,6 +337,9 @@ const WORDS: Readonly<
       notices: 'Installed devices to notify to the grid operator or energy agency',
       requests: 'Written requests from workers still to answer',
       services: 'Vehicles due for a service',
+      premises: 'Checks and exercises for our own buildings',
+      payDays: 'Our own pay days for social security, stamps, VAT or a payment plan',
+      headcount: 'What may change now the company nears 20 or 50 people',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -384,6 +399,9 @@ const WORDS: Readonly<
       notices: 'Geplaatste toestellen om te melden aan de netbeheerder of het energieagentschap',
       requests: 'Schriftelijke vragen van werknemers om te beantwoorden',
       services: 'Voertuigen die onderhoud nodig hebben',
+      premises: 'Controles en oefeningen voor onze eigen gebouwen',
+      payDays: 'Onze eigen betaaldagen voor RSZ, zegels, btw of een afbetalingsplan',
+      headcount: 'Wat kan veranderen nu het bedrijf 20 of 50 mensen nadert',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -444,6 +462,9 @@ const WORDS: Readonly<
         'Appareils installés à signaler au gestionnaire de réseau ou à l’agence de l’énergie',
       requests: 'Demandes écrites de travailleurs auxquelles répondre',
       services: 'Véhicules à faire entretenir',
+      premises: 'Contrôles et exercices pour nos propres bâtiments',
+      payDays: 'Nos échéances ONSS, timbres, TVA ou plan de paiement',
+      headcount: 'Ce qui peut changer quand l’entreprise approche de 20 ou 50 personnes',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

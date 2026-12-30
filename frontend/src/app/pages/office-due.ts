@@ -8,6 +8,9 @@ const LINES = [
   { kind: 'tasks', link: '/office-year' },
   { kind: 'tools', link: '/tools' },
   { kind: 'damage', link: '/damage-files' },
+  { kind: 'premises', link: '/own-premises' },
+  { kind: 'payDays', link: '/pay-days' },
+  { kind: 'headcount', link: '/headcount' },
 ] as const;
 type Counts = Readonly<Record<(typeof LINES)[number]['kind'], number>>;
 /** What supervisors entered from the site and the office has not dealt with (ADR 0200). */
@@ -18,8 +21,8 @@ const REPORTS = [
 type Reports = Readonly<Record<(typeof REPORTS)[number]['kind'], readonly { open: boolean }[]>>;
 
 /**
- * How many of the office's own papers, yearly tasks, tools and damage files ask for a look (ADR
- * 0137), and what came in from a site (ADR 0200), on the Overview for administrators. Counts only; a failure leaves them out.
+ * How many of the office's own papers, yearly tasks, tools, damage files, buildings and pay days ask
+ * for a look (ADRs 0137, 0230 to 0232), and what came in from a site (ADR 0200), on the Overview for administrators. Counts only; a failure leaves them out.
  */
 @Component({
   selector: 'flie-office-due',

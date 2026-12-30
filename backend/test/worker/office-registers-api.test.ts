@@ -257,7 +257,7 @@ describe('company papers and the office year', () => {
     const paper = (over: Fields) => add('/company-papers', { ...PAPER, ...over });
     await paper({ name: 'No end' });
     await paper({ name: 'Later', endsOn: addDays(today, 31) });
-    expect(await due()).toEqual({ papers: 0, tasks: 0, tools: 0, damage: 0 });
+    expect([...new Set(Object.values(await due()))]).toEqual([0]);
     const ending = await paper({ name: 'Ends', endsOn: addDays(today, 30) });
     const lease = await paper({ endsOn: addDays(today, 200), noticeBy: addDays(today, 5) });
     expect((await due())['papers']).toBe(2);
