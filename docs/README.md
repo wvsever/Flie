@@ -201,6 +201,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | What is still open before archiving | [docs/adr/0216-open-before-archiving.md](adr/0216-open-before-archiving.md) |
 | Who owes the Flemish energy declaration | [docs/adr/0217-energy-declaration-builder.md](adr/0217-energy-declaration-builder.md) |
 | Vehicle costs decision | [docs/adr/0215-vehicle-costs.md](adr/0215-vehicle-costs.md) |
+| Letters to the neighbours decision | [docs/adr/0245-letter-to-the-neighbours.md](adr/0245-letter-to-the-neighbours.md) |
+| Parking signs decision | [docs/adr/0246-parking-signs.md](adr/0246-parking-signs.md) |
+| Site power decision | [docs/adr/0247-site-power.md](adr/0247-site-power.md) |
+| Tachographs and drivers' cards decision | [docs/adr/0248-tachographs.md](adr/0248-tachographs.md) |
+| Own equipment in another EU country decision | [docs/adr/0249-equipment-abroad.md](adr/0249-equipment-abroad.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

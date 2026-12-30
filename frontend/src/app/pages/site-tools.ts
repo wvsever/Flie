@@ -191,8 +191,7 @@ export default class SiteTools implements OnInit {
 
   protected sent(one: SiteAbroad): string {
     return [
-      `${one.quantity} ×`,
-      one.identifier,
+      [`${one.quantity} ×`, one.identifier ?? one.name].join(' '),
       this.i18n.t('abroadTools.left', { day: this.i18n.formatLocalDate(one.leftOn) }),
       one.returnedOn === null
         ? null

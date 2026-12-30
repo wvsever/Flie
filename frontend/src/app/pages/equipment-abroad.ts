@@ -210,9 +210,13 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
       label: 'abroadTools.country',
       type: 'select',
       required: true,
-      options: OTHER_EU_COUNTRIES.map((code) => ({ value: code, label: this.country(code) })).sort(
-        (a, b) => a.label.localeCompare(b.label),
-      ),
+      // Nothing chosen at first: a wrong country would stand in the list for VAT.
+      options: [
+        { value: '', label: this.i18n.t('office.empty') },
+        ...OTHER_EU_COUNTRIES.map((code) => ({ value: code, label: this.country(code) })).sort(
+          (a, b) => a.label.localeCompare(b.label),
+        ),
+      ],
     },
     {
       name: 'worksiteId',
@@ -317,8 +321,7 @@ export default class EquipmentAbroad extends RegisterPage<AbroadLine> {
   }
   protected details(line: AbroadLine): string {
     return [
-      `${line.quantity} ×`,
-      line.identifier,
+      [`${line.quantity} ×`, line.identifier ?? line.name].join(' '),
       `${this.country(line.country)}, ${line.recipient}`,
       line.valueCents === null
         ? this.i18n.t('abroadTools.noValue')

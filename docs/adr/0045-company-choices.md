@@ -299,3 +299,7 @@ Accepted by the agent on 29 December 2026 with the [amendment of ADR 0193](0193-
 ## Amendment, 29 December 2026: work away from home
 
 One more choice, off by default, a row of `company_choice_values`: `awayStays` ([ADR 0214](0214-work-away-from-home.md)). A body without the field keeps the stored value.
+
+## Amendment, 30 December 2026: letters, signs, site power and drivers' cards
+
+Four more choices, off by default, and one number, rows of `company_choice_values`: `neighbourLetters` ([ADR 0245](0245-letter-to-the-neighbours.md)), `parkingSigns` ([ADR 0246](0246-parking-signs.md)), `sitePower` ([ADR 0247](0247-site-power.md)), `driverCards` ([ADR 0248](0248-tachographs.md)) and `streetRecordDays`, 7 to 730 and 90 at first. A body without a field keeps the stored value.

@@ -180,6 +180,7 @@ describe('WorkerLeaving', () => {
     expect(text()).not.toContain('Van 4');
     expect(text()).toContain('sign-in is still active');
     expect(text()).toContain('Not returned yet: Harness.');
+    expect(text()).toContain('card was not downloaded since the last day');
     expect(text()).toContain('Still supervisor of Quay:');
     expect(text()).toContain('Still in the crew of Yard:');
     expect(text()).not.toContain('Depot');

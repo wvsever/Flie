@@ -67,7 +67,7 @@ const DAYS = [
               }
               <p data-check>{{ checkText(card) }}</p>
               @if (admin()) {
-                <p>
+                <div class="row-actions">
                   <button
                     type="button"
                     class="btn btn-secondary"
@@ -84,7 +84,7 @@ const DAYS = [
                   >
                     {{ i18n.t('photos.remove') }}
                   </button>
-                </p>
+                </div>
               }
             </section>
           } @empty {
