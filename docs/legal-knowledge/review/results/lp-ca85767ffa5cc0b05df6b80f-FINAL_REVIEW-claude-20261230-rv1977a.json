@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca85767ffa5cc0b05df6b80f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261230-rv1977a"
+  },
+  "baseCommit": "f4ef07686f33e0a90f9b7b175e56fc3b5cb4bb75",
+  "startedAt": "2026-12-30T01:10:00Z",
+  "completedAt": "2026-12-30T01:20:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "flemish-air-quality-decree-2026-10-01",
+      "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "programme-act-2025-07-18",
+      "sourceSha256": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+    "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+    "lk-937c97f3-e841-4a4e-b3d9-45da22573db5",
+    "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+    "lk-b866936d-26aa-483b-8ea6-ac63317874f1",
+    "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1891e170-3cc5-4cf2-aa63-01e51e556138",
+      "inputSha256": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record leaves unchecked whether a landfill ban covers asbestos waste, while the implementing decree is archived. VLAREMA art. 4.5.1 (version of 23 July 2026) lists the bans and does not name asbestos waste; it does ban, among others, waste under an incineration ban and other combustible waste. Passage p-bc6957d7fe149e803d4f172f.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite VLAREMA art. 4.5.1 and limit the UNKNOWN to what that text leaves open."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "\"Stable, non-reactive\" is a defined term in § 2 of the same article: the leaching behaviour does not worsen in the long term under design conditions or foreseeable accidents. The record uses the term without its definition. Passage p-e1f212e6605b5ca701bab5cb.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition of § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51a84a939bb93ef0be6dd53e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-e3e2f212336cc5af7e07b22e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-d19519476fa43ea7b7859d92",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-3242571d3cdc4d56eee8bb10",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-e69e5ce90cac69c18c5c68d3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-6443a96caf29a84e5a5ab3f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-dc8d2cb94192ad6fa5cd1400",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-3f04d32729cf3b375c9e2131",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-dccb79e114de04d02ebf69f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-8740f1bba1a8ecca87753a48",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-24292b5f03511cb97089a07d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-9b3fbbe5cbf3bdf1f9459557",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle"
+        },
+        {
+          "passageId": "p-e1f212e6605b5ca701bab5cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle"
+        }
+      ],
+      "unreadSources": ["Directive 1999/31/EC, art. 6, c), iii) (not archived)"],
+      "notes": "The conditions of § 5, the permit condition of § 1 and the general bars of art. 5.2.4.1.2, § 1, match the archived text; both Codex copies are identical for § 5. The bar for insufficient bearing capacity is given in short form. Two minor omissions remain.",
+      "attestation": {
+        "propositionSha256": "d0f2bd562bc17494f1cb65bbbd04194bbdd65db5df6b122015523056d0931767",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "§§ 1 and 5 concern the operator of a landfill for non-hazardous waste in the Flemish Region. The record claims no right or duty for a contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+      "inputSha256": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "Art. 70, § 3, third paragraph, 2°, is left out: for the same test the professional past is increased by two years if the worker received a transition allowance for the maximum period under the pension rules. Passage p-dae12658753ef3822b16ec9b.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the increase by two years beside the division by 312."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79fbb6cae8f41be62f15a669",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-dae12658753ef3822b16ec9b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-3dab4a68efc9e4d5fc654a94",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-9d91d213d99ae2c6d64ed6fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-ad824186f22202cae0ad4d51",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-91ca336f898d1309dc37b3c6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-145af015f50c2b846f46d071",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-ebe24ebf3805e4c83facc77c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-e0248fbfe8e85f927a8679e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-13b57b28b333082b4f6a0453",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-6345d95e8a5b729bbece2fc0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-bcefec435d2d09b2eda84faa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-e0ed59383bf658213a657120",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-524d9f3122d515ed434371a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        }
+      ],
+      "unreadSources": [
+        "Constitutional Court, judgment 96/2026 of 10 September 2026 (only the note in the archived act was read)",
+        "Rules on the professional past as they applied before 1 March 2026"
+      ],
+      "notes": "Art. 70, §§ 1 to 4, arts. 38 and 114 of the royal decree and arts. 212 and 214 of the Programme Act match the record, including the years 31 to 35 and the partial annulment. The UNKNOWN on Constructiv allowances is cautious and acceptable.",
+      "attestation": {
+        "propositionSha256": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The text applies the definition to the professional past in art. 114, § 2, of the royal decree and the record keeps to that. Whether the PC 124 allowances are the compensation meant stays UNKNOWN in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7a540b78-0841-412c-868b-6131b7c4fa19",
+      "inputSha256": "69869c81d25cd85cf3dd1ae89f2c2f02e271a31a0189b2e90bdfa6433b620aed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Beside art. 6, § 1, 6°, also art. 5bis, § 2, asks agencies under the joint committee for agency work for start and end time of occasional workers. The record does not mention § 2 (stated in lk-792fda42) when it describes the open question for an agency with a hotel-sector user. Passage p-259f507f60119ae7f872150c.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention § 2 and its record beside the conflict with art. 6, § 1, 6°."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/conditions/1",
+          "explanation": "The statement of the user's enterprise number and joint committee is a further duty of the agency, placed under conditions. It has the same declaration, moment and paragraph, so one record is defensible.",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the sentence to the action, or leave as is."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-c3838846774bf0249ff59135",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-8995a7bce270b7d6df18d9f5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-aa6341f32d1482045762955d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        }
+      ],
+      "unreadSources": [
+        "Instructions and technical specifications of the National Social Security Office for Dimona (not archived)"
+      ],
+      "notes": "Actor, data, day block, definition of the occasional worker and dates match arts. 5bis and 6 of the Dimona decree and art. 31ter of the decree of 28 November 1969. The conflict between art. 5bis, § 3, and art. 6, § 1, 6°, is rightly kept UNKNOWN.",
+      "attestation": {
+        "propositionSha256": "69869c81d25cd85cf3dd1ae89f2c2f02e271a31a0189b2e90bdfa6433b620aed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5bis, § 3, names the hotel sector and agencies with a hotel-sector user. The record says that it places no duty on a PC 124 employer for construction workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4",
+      "inputSha256": "4b5321bec3b67dad75458d090ff91d77179e7e1591b28cc2ebeb85bc95c807ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quotation of art. 67 names neither the RVA/ONEM nor payment institutions. The text stays only as history; the three successors state correctly that the article names no addressee.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "proposedCorrection": "None on this record, which is kept as history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+      ],
+      "notes": "Kept as history. Read with its three successors: 1/26 and the hourly Q/6 formula are in lk-efb707ef, the formula without a fixed wage and without overtime is in lk-b866936d, and S/6 is in lk-937c97f3. No rule was lost. The rules for temporary teachers and flat-rate wages, which the parent did not state, now appear as exceptions. Lifecycle state and successor links are correct.",
+      "attestation": {
+        "propositionSha256": "4b5321bec3b67dad75458d090ff91d77179e7e1591b28cc2ebeb85bc95c807ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The record is marked SPLIT and is no longer the current statement. The successors carry the rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-937c97f3-e841-4a4e-b3d9-45da22573db5",
+      "inputSha256": "69b9ae7bed06af6f15e69dbb00f0089c24adaafa74cdb9138ed77469edf1cbe2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 68 also covers any worker paid by the task, without excluding a voluntary part-time worker. If such a worker received no wage, or less than three times the reference wage, for the relevant quarter, the benefit is calculated on the reference wage of art. 5. lk-b866936d states this rule, this record does not. It leaves the formula itself unchanged and concerns a narrow group. Passage p-1137812c133c4985a47ec933.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 68 as an exception, as in lk-b866936d."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The definition is archived but not used. Art. 1, 10°, of the ministerial decree refers to art. 29, § 4, of the royal decree: a worker who is not a full-time worker under art. 28 and does not meet the conditions of art. 29, §§ 2 or 2bis. Passage p-eebc9c938a0b9b75f145e49d. Passage p-c9faba6655ada2982482704f.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition and its evidence."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 65, § 2, second paragraph, is left out: for a worker who receives interruption benefits when becoming fully unemployed, the wage counts that the worker would have earned without the career interruption or reduction of work. Passage p-71afdcd8107556b947b27397.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the rule of art. 65, § 2, second paragraph, beside the other rules on which wage counts."
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The amendment note covers the marked words that tie the exclusion to overtime under art. 29 of the Labour Act. The unmarked words \"met uitsluiting van het aantal uren\" stand outside the note, so the text does not show that no hours at all were excluded before 1 January 2003. Passage p-873a4c4b5be6bfdd6850d57d.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the present wording on overtime under art. 29 of the Labour Act dates from 1 January 2003."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdc7f3fe174462c882a20fe2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-abf31dfe7c79a4653075c4cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-91537b0c9ea4840a3a94b598",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-eebc9c938a0b9b75f145e49d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-50dcfb9b071738ec5421f4fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-77ad4d0ba566a69524b338fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-88b90f2f5689cc6d2c018766",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-48425f3c91e5634f2631bb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-c9faba6655ada2982482704f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+      ],
+      "notes": "The formula, the average hourly wage without overtime and the definition of S match the archived text. The missing art. 68 was weighed as minor, because it does not change the formula and touches only task-paid part-time workers. Art. 66, second paragraph, is covered in general terms.",
+      "attestation": {
+        "propositionSha256": "69b9ae7bed06af6f15e69dbb00f0089c24adaafa74cdb9138ed77469edf1cbe2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 67 names the voluntary part-time worker, and the record keeps to that group. It claims no duty for an employer.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b6d9ee0b-f63f-439e-898a-57c7c49076de",
+      "inputSha256": "b50bccaa6ead3871b79f54d04bc6632342c8d7fca709557e670e4be6426acaf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d4d6f00f2d4af3a781604aa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-1812ee0b3d57ba8b038de841",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-7375897aaff8b15b7cebdf39",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-2a2765a1fd09c38d6c50130b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-e07083c122ce08a951e49c8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-f5d8e3da607c1b7aa02d0740",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-1b3baec7ac5ac4e19fad4614",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-859acd5d98c8f3ac85f9f1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-3bc22f2cd183e292fcbf83b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-bc55cf5c65e2b0c59be4cedf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-5c1df3e74eae1355ec5fdc61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-fd93bcee6c371474c714f946",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-dffde2ef1225cdc00b7a3de4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-3bb15fa879f5f8c67804c15e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-17cf42dd3bf93ad30592b222",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-74a27d9d46563458b224dda1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-6dbc0735765cb904efd3772a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-6a4b54a66d9e265033677127",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-d61bf950d32e1e584cb2b8be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-72640cdb1d96a5d3e231758f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read in addition to the bundle"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "All values, units, methods and the protection-zone rule match annex 2.5.1 and arts. 1.1.2, 2.1.1, 2.5.1.1 and 2.5.1.2. The annex sits in the archive index under art. 5.32.7bis, as the record says. The UNKNOWN for the 24-hour maximum in protection zones is justified.",
+      "attestation": {
+        "propositionSha256": "b50bccaa6ead3871b79f54d04bc6632342c8d7fca709557e670e4be6426acaf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 2.1.1 and 2.5.1.1 address the environment in the Flemish Region and government policy tasks. The record says so and claims no duty for a company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b866936d-26aa-483b-8ea6-ac63317874f1",
+      "inputSha256": "f250bb0edbd3c9be2d282a3eab63c9a23d57b63122e5889e5d07bd476da0bb55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1, 14°, of the ministerial decree defines Q as the contractual average weekly working time or the normal average weekly duration of the training. The record leaves out the training limb. Passage p-eebc9c938a0b9b75f145e49d.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the training limb of art. 1, 14°, to the description of Q."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 65, § 2, second paragraph, is left out: for a worker who receives interruption benefits when becoming fully unemployed, the wage counts that the worker would have earned without the career interruption or reduction of work. Passage p-71afdcd8107556b947b27397.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the rule of art. 65, § 2, second paragraph, beside the other rules on which wage counts."
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The amendment note covers the marked words that tie the exclusion to overtime under art. 29 of the Labour Act. The unmarked words \"met uitsluiting van het aantal uren\" stand outside the note, so the text does not show that no hours at all were excluded before 1 January 2003. Passage p-873a4c4b5be6bfdd6850d57d.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the present wording on overtime under art. 29 of the Labour Act dates from 1 January 2003."
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "Art. 68, second paragraph, is left out: if force majeure postponed the application, the quarter before the quarter with the first day of force majeure counts instead. Passage p-1137812c133c4985a47ec933.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the second paragraph of art. 68."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdc7f3fe174462c882a20fe2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-abf31dfe7c79a4653075c4cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-91537b0c9ea4840a3a94b598",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-eebc9c938a0b9b75f145e49d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-50dcfb9b071738ec5421f4fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-77ad4d0ba566a69524b338fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-88b90f2f5689cc6d2c018766",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-48425f3c91e5634f2631bb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-6c2483c3629f53c9deb89c41",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+      ],
+      "notes": "The formula, the exclusion of overtime wage and hours, Q and the exceptions of arts. 67 and 68 match the archived text. Remaining points are minor.",
+      "attestation": {
+        "propositionSha256": "f250bb0edbd3c9be2d282a3eab63c9a23d57b63122e5889e5d07bd476da0bb55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 67 names the worker without a fixed wage, and the record keeps to that group. It claims no duty for an employer.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-efb707ef-1d99-4b3e-b7c9-6467ea5cc0be",
+      "inputSha256": "e327f3eadcec102c0eb637b1fcedc959c4c2bb052de9aaa4aa5c101aa0fed4da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1, 14°, of the ministerial decree defines Q as the contractual average weekly working time or the normal average weekly duration of the training. The record leaves out the training limb. Passage p-eebc9c938a0b9b75f145e49d.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the training limb of art. 1, 14°, to the description of Q."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 65, § 2, second paragraph, is left out: for a worker who receives interruption benefits when becoming fully unemployed, the wage counts that the worker would have earned without the career interruption or reduction of work. Passage p-71afdcd8107556b947b27397.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the rule of art. 65, § 2, second paragraph, beside the other rules on which wage counts."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "The record holds two formulas, for a fixed monthly and a fixed hourly wage. They answer one question for a worker with a fixed wage and share all context, so one record is defensible.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN",
+          "proposedCorrection": "None needed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdc7f3fe174462c882a20fe2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-d5d20e298a9c061b50dbb221",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-abf31dfe7c79a4653075c4cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-bd2499c88bd94b78f54ae8fa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-873a4c4b5be6bfdd6850d57d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-1137812c133c4985a47ec933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-91537b0c9ea4840a3a94b598",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-eebc9c938a0b9b75f145e49d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-50dcfb9b071738ec5421f4fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-44faf1e9410006f5b021f06d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-09073563713e41f1113ce950",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-99cb6f76546bb550f447f382",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-77ad4d0ba566a69524b338fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-71afdcd8107556b947b27397",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-88b90f2f5689cc6d2c018766",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Read against the record"
+        },
+        {
+          "passageId": "p-48425f3c91e5634f2631bb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Read as surrounding context"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the uniform concept of average daily wage (not archived)"
+      ],
+      "notes": "The two formulas, Q, the wage that counts, the ceiling and the exceptions of art. 67 match the archived text. Arts. 118 (retention and revision of the basis) and 69 (wage brackets) are not mentioned. Remaining points are minor.",
+      "attestation": {
+        "propositionSha256": "e327f3eadcec102c0eb637b1fcedc959c4c2bb052de9aaa4aa5c101aa0fed4da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 67 names the worker with a fixed monthly or hourly wage, and the record keeps to that group. It claims no duty for an employer.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f4ef07686f33e0a90f9b7b175e56fc3b5cb4bb75",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f4ef07686f33e0a90f9b7b175e56fc3b5cb4bb75",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.6
+    }
+  ]
+}

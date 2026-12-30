@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa",
+  "propositionDigest": "892637d2cc0f3776434ef925ac4a1c1248ece1526f4501c4448a0b6bfa57e9a2",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "dimona-royal-decree-2002-recopy-2026-12": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf",
+    "flemish-air-quality-decree-2026-10-01": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+    "flemish-vlarem-ii-1995": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "flemish-vlarema-2012": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+    "programme-act-2025-07-18": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810",
+    "rsz-royal-decree-1969": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+    "unemployment-ministerial-decree-1991": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+    "unemployment-royal-decree-1991": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-30",
+  "reviewerSession": "claude-20261230-rv1977a",
+  "resultReference": "docs/legal-knowledge/review/results/lp-ca85767ffa5cc0b05df6b80f-FINAL_REVIEW-claude-20261230-rv1977a.json",
+  "resultSha256": "e45266dea1fd2f8a3fb619454568f8ae66f0cab247fdb0c137a0b1bebf115db8",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "All statements match the archived texts. Unqualified correctness is not claimed because the judgment and the earlier rules were not read.",
+      "reviewedScope": "Art. 70 of the ministerial decree, arts. 38 and 114 of the royal decree, arts. 212 and 214 of the Programme Act",
+      "evidenceRefs": ["e1", "e3", "e4", "e6", "e8", "e10", "e11"],
+      "missingSources": ["Constitutional Court judgment 96/2026", "Rules before 1 March 2026"]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The two-year increase of art. 70, § 3, is missing. The rules before 1 March 2026 are not archived.",
+      "reviewedScope": "The same provisions",
+      "evidenceRefs": ["e4", "e19", "e20", "p-dae12658753ef3822b16ec9b"],
+      "missingSources": ["Rules before 1 March 2026"]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotations support the record. Whether the allowances under PC 124 are the compensation meant has no evidence.",
+      "reviewedScope": "All evidence items",
+      "evidenceRefs": ["e1", "e3", "e11", "e14"],
+      "missingSources": ["Source that identifies the compensation of art. 70, § 2, 7°"]
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Art. 70 was replaced from 1 March 2026 by the archived Programme Act and is shown in the consolidation updated to 23 October 2026.",
+      "reviewedScope": "State shown on 23 October 2026",
+      "evidenceRefs": ["e16", "e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Days compensated by the fund count for the test. Whether a given PC 124 allowance is that compensation stays UNKNOWN.",
+      "reviewedScope": "Named scenario only",
+      "evidenceRefs": ["e1", "e3", "e5"],
+      "missingSources": ["Source that identifies the compensation of art. 70, § 2, 7°"],
+      "scenario": {
+        "actor": "Construction worker applying for unemployment benefit",
+        "jurisdiction": "BE",
+        "facts": [
+          "The application is made after 1 March 2026",
+          "Frost days were compensated by the construction subsistence fund"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One inclusion rule. The other elements are the test it serves.",
+      "reviewedScope": "The record",
+      "evidenceRefs": ["e1", "e3"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record cites art. 70 or states this rule.",
+      "reviewedScope": "Records citing art. 70, and titles and actions on frost and professional past",
+      "evidenceRefs": ["e1", "e3"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The test is explained correctly but without the two-year increase.",
+      "reviewedScope": "The record",
+      "evidenceRefs": ["e5", "e6", "e19", "p-dae12658753ef3822b16ec9b"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "It concerns construction workers' benefits and places no duty on the employer.",
+      "reviewedScope": "Flie users in construction",
+      "evidenceRefs": ["e1", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ]
+}
