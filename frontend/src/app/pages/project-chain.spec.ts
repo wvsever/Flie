@@ -70,6 +70,33 @@ async function render(
 }
 
 describe('ProjectChain', () => {
+  it('warns about a company with an open bankruptcy file, and blocks nothing (BC77)', async () => {
+    const page = await render([
+      party({ companyNumber: '0202239951' }),
+      party({ id: 'm', name: 'Other (synthetic)', companyNumber: '0876543270' }),
+    ]);
+    const { fixture, http, root } = page;
+    const warnings = () => [...root.querySelectorAll('[data-bankruptcy-warning]')];
+    expect(warnings()).toHaveLength(0);
+    http.expectOne('/api/v1/bankruptcy-files/parties').flush({
+      parties: [
+        { companyNumber: '0202239951', partyName: 'Another name', judgmentOn: '2026-12-01' },
+        { companyNumber: null, partyName: 'Typed (synthetic)', judgmentOn: '2026-12-02' },
+      ],
+    });
+    await settle(fixture);
+    expect(warnings()).toHaveLength(1);
+    expect(warnings()[0]?.textContent).toContain('Ask the trustee in writing');
+    const name = root.querySelector<HTMLInputElement>('input[name=name]');
+    if (name === null) throw new Error('no name');
+    name.value = 'Typed (synthetic)';
+    name.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    expect(warnings()).toHaveLength(2);
+    // One reading for all companies.
+    http.expectNone('/api/v1/bankruptcy-files/parties');
+  });
+
   it('links each hired company with a number to a withholding check for this project', async () => {
     // ADR 0041 update of 5 December 2026: the chain carries the project as the check's purpose.
     const { root } = await render([
