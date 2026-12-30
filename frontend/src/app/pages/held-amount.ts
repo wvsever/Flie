@@ -16,6 +16,7 @@ import { formatEuro } from '../shared/expense-receipts';
 import { FormField, type FieldOption } from '../shared/form-field';
 import type { PageRun } from '../shared/page-run';
 import { PrintPaper } from '../shared/print-paper';
+import { BankruptcyWarning } from './bankruptcy-warning';
 import { HeldAmountForm } from './held-amount-form';
 import { InterestRateForm } from './interest-rate-form';
 import { percentText, type InterestRate } from './interest-rules';
@@ -38,7 +39,7 @@ import {
 /** One amount held back or guarantee (BC68, ADR 0131), its requests, and the letter that asks. */
 @Component({
   selector: 'flie-held-amount',
-  imports: [FormField, HeldAmountForm, InterestRateForm, PrintPaper, RouterLink],
+  imports: [BankruptcyWarning, FormField, HeldAmountForm, InterestRateForm, PrintPaper, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p>
@@ -52,6 +53,13 @@ import {
         i18n.t('held.left', { left: euro(left()), total: euro(held().amountCents) })
       }}</strong>
     </p>
+    @if (left() > 0) {
+      <flie-bankruptcy-warning
+        [side]="held().side === 'theirs' ? 'pay' : 'collect'"
+        [companyNumber]="null"
+        [name]="held().party"
+      />
+    }
     @if (held().invoiceNumber; as number) {
       <p>
         @if (held().invoiceId; as id) {

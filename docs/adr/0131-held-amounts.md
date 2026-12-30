@@ -30,3 +30,7 @@ Money held back can name the invoice it was held from ([ADR 0172](0172-links-bet
 ## Amendment: interest (24 December 2026)
 
 A late release under the Breyne rules shows its interest at the legal rate ([ADR 0177](0177-interest-and-costs-on-late-payment.md), migration 0240).
+
+## Amendment: a bankrupt party (30 December 2026)
+
+What a bankrupt party holds back is offered in the file for the claim, and an opened amount warns when the office keeps such a file ([ADR 0136](0136-bankruptcy-claim-files.md#amendment-money-held-back-30-december-2026)).

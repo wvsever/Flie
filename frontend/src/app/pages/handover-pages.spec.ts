@@ -162,6 +162,13 @@ describe('HeldAmounts (BC68)', () => {
     const root = fixture.nativeElement as HTMLElement;
     button(root, 'Quay (demo): Buyer (demo)').click();
     await settle(fixture);
+    http
+      .expectOne('/api/v1/bankruptcy-files/parties')
+      .flush({ parties: [{ companyNumber: null, partyName: 'Buyer (demo)', judgmentOn: TODAY }] });
+    await settle(fixture);
+    expect(root.querySelector('[data-bankruptcy-warning]')?.textContent).toContain(
+      'Write to the trustee',
+    );
     expect(root.querySelector('.paper-doc')?.textContent).toContain('provisional acceptance');
     // Only money is held back from an invoice, and only the project's issued ones are offered.
     expect(root.querySelector('#field-documenth1')).toBeNull();

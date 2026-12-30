@@ -6,6 +6,7 @@
  */
 import { shiftDays } from '../shared/today';
 import { isClosed, type AfterSalesFile } from './after-sales-rules';
+import { outstanding, type HeldAmount } from './held-rules';
 
 export const PARTY_KINDS = ['customer', 'subcontractor'] as const;
 export type PartyKind = (typeof PARTY_KINDS)[number];
@@ -110,6 +111,29 @@ export function owedBy(
   return invoices.filter(
     ({ id, customer, cents }) =>
       cents > 0 && !used.has(id) && plain(partyName) !== '' && plain(customer) === plain(partyName),
+  );
+}
+
+/**
+ * The money this party still holds back of the company (BC68). Not a bank guarantee or a deposit,
+ * which others keep, and not what was held from an invoice that is still open: that invoice holds
+ * the amount already. What is not due yet falls due by the judgment (art. XX.116).
+ */
+export function heldBy(
+  partyName: string,
+  amounts: readonly HeldAmount[],
+  invoices: readonly OwedInvoice[],
+): HeldAmount[] {
+  const name = plain(partyName);
+  const open = new Set(invoices.filter(({ cents }) => cents > 0).map(({ id }) => id));
+  return amounts.filter(
+    (held) =>
+      held.side === 'ours' &&
+      held.form === 'money' &&
+      outstanding(held) > 0 &&
+      name !== '' &&
+      plain(held.party) === name &&
+      (held.invoiceId === null || !open.has(held.invoiceId)),
   );
 }
 

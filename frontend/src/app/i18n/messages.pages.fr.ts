@@ -10867,6 +10867,12 @@ export const pagesFr: PageMessages = {
   'bankruptcy.invoicesFull':
     'Avec le montant total : Flie ne suit pas ici les paiements des clients. Déduisez ce qui est déjà payé.',
   'bankruptcy.invoiceLine': 'Facture {number}',
+  'bankruptcy.addHeld': 'Ajouter l’argent que cette partie vous retient ({count})',
+  'bankruptcy.addHeldHint':
+    'Y compris ce qui n’est pas encore échu : le jugement le rend exigible à l’égard du failli (art. XX.116). L’argent retenu sur une facture encore ouverte n’y figure pas, car cette facture le comprend déjà.',
+  'bankruptcy.heldLine': 'argent retenu',
+  'bankruptcy.heldOpen':
+    'Cette partie vous retient encore {amount} qui ne figure pas dans la créance. Modifiez le dossier pour l’ajouter.',
   'bankruptcy.addRemarks':
     'Ajouter les plaintes ouvertes sur le travail de ce sous-traitant ({count})',
   'bankruptcy.addRemarksHint':

@@ -19,6 +19,7 @@ import type { AfterSalesList } from './after-sales-rules';
 import {
   claimState,
   claimTotal,
+  heldBy,
   lateUntil,
   LINE_KINDS,
   owedBy,
@@ -34,6 +35,7 @@ import {
 } from './bankruptcy-rules';
 import { formatCompanyNumber } from './chain';
 import { openCents, type CustomerPayments } from './customer-payment-rules';
+import { outstanding, type HeldAmount } from './held-rules';
 import { OfficePaper } from './office-paper';
 
 const DAY_FIELDS = ['judgmentOn', 'claimBy', 'enteredOn', 'closedOn'] as const;
@@ -170,6 +172,12 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                       <span class="small" data-remarks>
                         {{ i18n.t(remarksKey(file.partyKind), { count }) }}
                         <a routerLink="/after-sales">{{ i18n.t('afterSales.title') }}</a>
+                      </span>
+                    }
+                    @if (heldOf(file); as amount) {
+                      <span class="small" data-held>
+                        {{ i18n.t('bankruptcy.heldOpen', { amount }) }}
+                        <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a>
                       </span>
                     }
                   </div>
@@ -369,6 +377,11 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                     {{ i18n.t('bankruptcy.addInvoices', { count: owed().length }) }}
                   </button>
                 }
+                @if (heldToAdd().length > 0) {
+                  <button type="button" class="btn btn-secondary" (click)="addHeld()">
+                    {{ i18n.t('bankruptcy.addHeld', { count: heldToAdd().length }) }}
+                  </button>
+                }
                 @if (remarksToAdd().length > 0) {
                   <button type="button" class="btn btn-secondary" (click)="addRemarks()">
                     {{ i18n.t('bankruptcy.addRemarks', { count: remarksToAdd().length }) }}
@@ -378,6 +391,9 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                   {{ i18n.t('bankruptcy.addLine') }}
                 </button>
               </div>
+              @if (heldToAdd().length > 0) {
+                <p class="muted small">{{ i18n.t('bankruptcy.addHeldHint') }}</p>
+              }
               @if (remarksToAdd().length > 0) {
                 <p class="muted small">{{ i18n.t('bankruptcy.addRemarksHint') }}</p>
               }
@@ -421,6 +437,8 @@ export class Bankruptcies implements OnInit {
   private readonly invoices = signal<readonly OwedInvoice[]>([]);
   /** Complaints after handover, while the company keeps them. */
   private readonly remarks = signal<readonly OpenRemark[]>([]);
+  /** Money held back, theirs and ours. */
+  private readonly held = signal<readonly HeldAmount[]>([]);
   /** The company's own number as its invoices state it; null while none is known. */
   private readonly ownNumber = signal<string | null>(null);
   /** Whether the invoices show what is open, or their full amount. */
@@ -451,6 +469,8 @@ export class Bankruptcies implements OnInit {
       .map((remark) => this.remarkLine(remark))
       .filter((line) => !used.has(line));
   });
+  /** Money this party holds back of the company that has no line yet. */
+  protected readonly heldToAdd = computed(() => this.heldLines(this.draft()));
   protected readonly complete = computed(() => {
     const { partyName, judgmentOn, lines } = this.draft();
     return (
@@ -466,7 +486,7 @@ export class Bankruptcies implements OnInit {
   ngOnInit(): void {
     void this.run(() => Promise.resolve()).then(() =>
       this.listed()?.enabled === true
-        ? Promise.all([this.loadInvoices(), this.loadRemarks()])
+        ? Promise.all([this.loadInvoices(), this.loadRemarks(), this.loadHeld()])
         : undefined,
     );
   }
@@ -518,6 +538,51 @@ export class Bankruptcies implements OnInit {
     } catch {
       this.remarks.set([]);
     }
+  }
+
+  /** Only a help: without it the office types what is held back. */
+  private async loadHeld(): Promise<void> {
+    try {
+      this.held.set((await this.api.get<{ amounts: HeldAmount[] }>('/held-amounts')).amounts);
+    } catch {
+      this.held.set([]);
+    }
+  }
+
+  private heldLines({
+    partyName,
+    lines,
+  }: {
+    readonly partyName: string;
+    readonly lines: readonly { readonly description: string }[];
+  }): { readonly description: string; readonly cents: number }[] {
+    const used = new Set(lines.map(({ description }) => description));
+    return heldBy(partyName, this.held(), this.invoices())
+      .map((held) => ({ description: this.heldLine(held), cents: outstanding(held) }))
+      .filter(({ description }) => !used.has(description));
+  }
+
+  private heldLine({ projectLabel, invoiceNumber, reference, heldOn }: HeldAmount): string {
+    return [
+      `${projectLabel}: ${this.i18n.t('bankruptcy.heldLine')}`,
+      invoiceNumber === null
+        ? null
+        : this.i18n.t('bankruptcy.invoiceLine', { number: invoiceNumber }),
+      reference,
+      heldOn === null ? null : this.i18n.formatLocalDate(heldOn),
+    ]
+      .filter((part) => part !== null)
+      .join(', ')
+      .replace(/\s+/g, ' ')
+      .slice(0, 200)
+      .trim();
+  }
+
+  /** What an open file does not claim yet of the money held back; null when nothing. */
+  protected heldOf(file: BankruptcyFile): string | null {
+    if (file.closedOn !== null) return null;
+    const cents = this.heldLines(file).reduce((sum, line) => sum + line.cents, 0);
+    return cents === 0 ? null : formatEuro(cents, this.i18n.locale());
   }
 
   private remarkLine({ reportedOn, projectLabel, description }: OpenRemark): string {
@@ -581,6 +646,17 @@ export class Bankruptcies implements OnInit {
         ...NEW_LINE,
         kind: 'other' as const,
         description,
+      })),
+    ]);
+  }
+  protected addHeld(): void {
+    this.set('lines', [
+      ...this.draft().lines,
+      ...this.heldToAdd().map(({ description, cents }) => ({
+        kind: 'other' as const,
+        invoiceId: null,
+        description,
+        amount: amountText(cents),
       })),
     ]);
   }

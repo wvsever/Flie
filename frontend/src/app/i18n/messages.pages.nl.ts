@@ -10765,6 +10765,12 @@ export const pagesNl: PageMessages = {
   'bankruptcy.invoicesFull':
     'Met het volle bedrag: Flie volgt betalingen van klanten hier niet op. Trek af wat al betaald is.',
   'bankruptcy.invoiceLine': 'Factuur {number}',
+  'bankruptcy.addHeld': 'Geld dat deze partij van jou inhoudt toevoegen ({count})',
+  'bankruptcy.addHeldHint':
+    'Ook wat nog niet vervallen is: door het vonnis wordt het opeisbaar tegenover de gefailleerde (art. XX.116). Geld dat werd ingehouden op een factuur die nog openstaat, staat er niet bij, want die factuur bevat het al.',
+  'bankruptcy.heldLine': 'ingehouden geld',
+  'bankruptcy.heldOpen':
+    'Deze partij houdt nog {amount} van jou in dat niet in de schuldvordering staat. Wijzig het dossier om het toe te voegen.',
   'bankruptcy.addRemarks': 'Open klachten over het werk van deze onderaannemer toevoegen ({count})',
   'bankruptcy.addRemarksHint':
     'Ze komen erbij zonder bedrag: vul in wat het herstel je kost, of laat het weg.',
