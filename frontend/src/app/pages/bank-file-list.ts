@@ -183,8 +183,7 @@ export class BankFileList {
     const invoices = this.invoices();
     return (this.read() ?? []).map(({ payment, ids }, index) => {
       const known = recordedParts(payment, ids, invoices);
-      const matches =
-        known.leftCents > 0 ? matchesFor(payment, invoices, this.direction(), known) : [];
+      const matches = known.leftCents > 0 ? matchesFor(payment, invoices, known) : [];
       const choice = this.choices()[payment.key];
       const invoiceId = choice?.invoiceId ?? proposalOf(matches);
       const invoice = this.openInvoices().find(({ id }) => id === invoiceId);
@@ -241,7 +240,7 @@ export class BankFileList {
     const option = (invoice: BankInvoice): FieldOption => ({
       value: invoice.id,
       label: this.i18n.t('bankFile.option', {
-        number: invoice.number,
+        number: invoice.label ?? invoice.number,
         name: invoice.name,
         amount: this.euro(invoice.openCents),
       }),

@@ -2,7 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { codaFile, codaMovement } from '../../frontend/src/app/testing/synthetic-bank-file';
 import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
 import { expect, test } from './fixtures';
-import { belgianDay, collectProblems, expectNoAxeViolations, signInAs } from './support';
+import {
+  belgianDay,
+  collectProblems,
+  expectNoAxeViolations,
+  setCompanyChoices,
+  signInAs,
+} from './support';
 
 // BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136). Every company, number and amount is invented.
 const today = new Date().toISOString().slice(0, 10);
@@ -136,28 +142,33 @@ test.describe('money the company holds back', () => {
 
 test.describe('a credit note', () => {
   test.use({ freshDataPerTest: true });
-  test('of a supplier is closed when it was paid back (BC70)', async ({ page }) => {
+  test('of a supplier is closed when it was paid back (BC70)', async ({ page, baseURL }) => {
     const problems = collectProblems(page);
     await signInAs(page, /Alex Admin/);
-    const status = await page.evaluate(async (issuedOn) => {
-      const saved = await fetch('/api/v1/supplier-invoices', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: crypto.randomUUID(),
-          kind: 'credit-note',
-          companyNumber: '0876543270',
-          supplierName: 'Roofing Example (synthetic)',
-          number: 'SYNTH-CN-9',
-          issuedOn,
-          dueOn: null,
-          netCents: 10_000,
-          vatCents: 2_100,
-        }),
-      });
-      return saved.status;
-    }, belgianDay());
-    expect(status).toBe(201);
+    for (const number of ['SYNTH-CN-9', 'SYNTH-CN-10']) {
+      const status = await page.evaluate(
+        async ({ issuedOn, number }) => {
+          const saved = await fetch('/api/v1/supplier-invoices', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: crypto.randomUUID(),
+              kind: 'credit-note',
+              companyNumber: '0876543270',
+              supplierName: 'Roofing Example (synthetic)',
+              number,
+              issuedOn,
+              dueOn: null,
+              netCents: 10_000,
+              vatCents: 2_100,
+            }),
+          });
+          return saved.status;
+        },
+        { issuedOn: belgianDay(), number },
+      );
+      expect(status).toBe(201);
+    }
 
     await page.goto('/withholding-checks/supplier-invoices/to-pay');
     const row = page.locator('[data-invoice="SYNTH-CN-9"]');
@@ -172,6 +183,35 @@ test.describe('a credit note', () => {
       '€121.00 paid back by the supplier on',
     );
     await expectNoAxeViolations(page);
+
+    // The other one is found among the money that came in, by the bank's file (BC66).
+    await setCompanyChoices(baseURL, { customerPayments: true });
+    await page.goto('/withholding-checks/supplier-invoices/bank-file');
+    await page
+      .getByRole('link', { name: 'Payments by customers, and money a supplier paid back' })
+      .click();
+    // Both pages have the same field: wait for the second one.
+    await expect(page.getByRole('heading', { name: 'Payments from a bank file' })).toBeVisible();
+    await page.getByLabel('Statement file of your bank').setInputFiles({
+      name: 'statement.cod',
+      mimeType: 'text/plain',
+      buffer: Buffer.from(
+        codaFile([
+          codaMovement({
+            cents: 12_100,
+            payer: 'Roofing Example (synthetic)',
+            text: 'SYNTH-CN-10',
+          }),
+        ]),
+      ),
+    });
+    const payment = page.locator('[data-payment]');
+    await expect(payment.locator('[data-note]')).toContainText('a supplier’s credit note');
+    await expectNoAxeViolations(page);
+    await payment.getByRole('button', { name: /^Record the payment/ }).click();
+    await expect(payment.locator('[data-recorded]')).toContainText(
+      '€121.00 recorded on credit note SYNTH-CN-10',
+    );
     expect(problems).toEqual([]);
   });
 });

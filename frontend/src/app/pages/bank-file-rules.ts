@@ -339,6 +339,10 @@ function said(
 export interface BankInvoice {
   readonly id: string;
   readonly number: string;
+  /** What to call it when it is not an invoice. */
+  readonly label?: string;
+  /** The company gave the number itself, so no other document has the same. */
+  readonly ownNumber: boolean;
   /** The other party: who has to pay it, or who has to be paid. */
   readonly name: string;
   readonly issuedOn: string;
@@ -394,12 +398,11 @@ export function namesNumber(text: string, number: string): boolean {
 
 /**
  * Open invoices that what is left of this payment may be for, likeliest first. A person decides.
- * Two suppliers can use the same number, so for money that went out a number alone is not enough.
+ * Two suppliers can use the same number, so for their documents a number alone is not enough.
  */
 export function matchesFor(
   payment: BankPayment,
   invoices: readonly BankInvoice[],
-  direction: Direction = 'in',
   known: Pick<RecordedParts, 'leftCents' | 'parts'> = { leftCents: payment.cents, parts: [] },
 ): Match[] {
   const payer = letters(payment.payer);
@@ -422,7 +425,7 @@ export function matchesFor(
               payment.day <= shiftDays(payOn, FILE_DAYS),
           );
       const reason: MatchReason | null =
-        numbered && (direction === 'in' || amount || name)
+        numbered && (invoice.ownNumber || amount || name)
           ? 'number'
           : file !== undefined
             ? 'file'
@@ -503,15 +506,16 @@ export interface RecordedParts {
 export function recordedParts(
   payment: BankPayment,
   ids: readonly string[],
-  invoices: readonly Pick<BankInvoice, 'id' | 'number' | 'entries'>[],
+  invoices: readonly Pick<BankInvoice, 'id' | 'number' | 'label' | 'entries'>[],
 ): RecordedParts {
-  const own = new Set(ids);
+  const ownIds = new Set(ids);
   const used = new Set<string>();
   const parts: { invoiceId: string; number: string; cents: number }[] = [];
   let typedOn: string | null = null;
-  for (const { id: invoiceId, number, entries } of invoices)
+  for (const { id: invoiceId, number: plain, label, entries } of invoices) {
+    const number = label ?? plain;
     for (const { id, kind, amountCents, happenedOn } of entries)
-      if (own.has(id)) {
+      if (ownIds.has(id)) {
         used.add(id);
         parts.push({ invoiceId, number, cents: amountCents ?? 0 });
       } else if (
@@ -521,6 +525,7 @@ export function recordedParts(
         happenedOn <= shiftDays(payment.day, 7)
       )
         typedOn ??= number;
+  }
   return {
     parts,
     leftCents: payment.cents - parts.reduce((sum, part) => sum + part.cents, 0),

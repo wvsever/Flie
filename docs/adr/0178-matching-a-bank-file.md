@@ -58,3 +58,15 @@ Accepted by the agent for ticket [BC70](../belgian-construction/bc70.md). After 
 Limits: a transfer that comes back later is a credit, so the page does not notice it; the office removes the link under **Supplier invoices to pay**. A supplier's name must be the same, apart from capitals, accents and signs. Tested with invented files only.
 
 Evidence: [EV-4ec0e152-780a-44f1-b948-b535a9559fc3](../evidence/ev-4ec0e152-780a-44f1-b948-b535a9559fc3.md).
+
+## Amendment: money a supplier paid back (30 December 2026)
+
+Accepted by the agent for tickets [BC66](../belgian-construction/bc66.md) and [BC70](../belgian-construction/bc70.md). A supplier's refund comes in on the same account as customers' payments. The page for money that came in did not know it, so the office had to record it elsewhere by hand.
+
+- **One list for money that came in:** next to the customers' open invoices it holds suppliers' open credit notes. The page says when a payment would close a credit note, and stores it as a refund ([ADR 0135](0135-supplier-invoices-to-pay.md)).
+- **A supplier's number alone is not enough,** as for money that went out: it is filled in only with the supplier's name or the amount beside it. For the company's own invoices the number is enough, because the company gives it once.
+- **The two pages link to each other,** because one statement holds both directions.
+- **Only while the company follows customers' payments** ([ADR 0133](0133-customer-payments-and-reminders.md)), as the page itself. Without that choice the office records a refund on the list of invoices to pay.
+- **Administrators only.** No migration, no new route on the server, no new personal data and no company choice.
+
+Evidence: [EV-671a867a-e8da-4cf7-be18-a6ad6e61ac31](../evidence/ev-671a867a-e8da-4cf7-be18-a6ad6e61ac31.md).
