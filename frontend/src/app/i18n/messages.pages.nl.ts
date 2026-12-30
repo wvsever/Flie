@@ -13126,7 +13126,7 @@ export const pagesNl: PageMessages = {
   'siteTools.inspection': 'Keuring binnenkort',
   'siteTools.inspections': 'Wat de keuringsverslagen zeggen',
   'siteTools.inspectionsHint':
-    'Het laatste verslag dat het kantoor heeft genoteerd voor wat op deze werf is gekeurd. Gebruik niet wat als niet te gebruiken is gemarkeerd. Wat hier zonder verslag staat, kan toch een keuring nodig hebben.',
+    'Het laatste verslag dat het kantoor heeft genoteerd voor wat op deze werf is. Gereedschap dat naar hier verhuisde, brengt zijn verslag mee. Gebruik niet wat als niet te gebruiken is gemarkeerd. Wat hier zonder verslag staat, kan toch een keuring nodig hebben.',
   'siteTools.inspectionPast': 'Dag van de keuring is voorbij',
   'siteLog.onSite': 'Wat over deze werf wordt bijgehouden',
   'siteLog.offline':

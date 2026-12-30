@@ -279,3 +279,4 @@
 | [EV-eb19b535-2a56-4731-8195-4ac70128fb7a](evidence/ev-eb19b535-2a56-4731-8195-4ac70128fb7a.md#ev-eb19b535-2a56-4731-8195-4ac70128fb7a) | What a vehicle costs per year (BC45) |
 | [EV-ee9ccc5a-06ff-42c6-9075-2e8dc6c19432](evidence/ev-ee9ccc5a-06ff-42c6-9075-2e8dc6c19432.md#ev-ee9ccc5a-06ff-42c6-9075-2e8dc6c19432) | A vehicle's next service (BC45) |
 | [EV-e19e9fac-cc75-4e54-bab0-73dba1256cc7](evidence/ev-e19e9fac-cc75-4e54-bab0-73dba1256cc7.md#ev-e19e9fac-cc75-4e54-bab0-73dba1256cc7) | A vehicle's cost from an invoice or receipt (BC45) |
+| [EV-663cf6fb-c037-492a-a48b-c5f97aa09b9d](evidence/ev-663cf6fb-c037-492a-a48b-c5f97aa09b9d.md#ev-663cf6fb-c037-492a-a48b-c5f97aa09b9d) | An inspection report that moves with its tool (BC37, BC72) |

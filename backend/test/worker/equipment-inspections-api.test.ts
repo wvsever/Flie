@@ -103,6 +103,38 @@ describe('register of equipment inspections', () => {
     expect((await call(path, { cookie: admin })).status).toBe(200);
   });
 
+  it('takes a report along to the site where the tool is now', async () => {
+    await choose(true);
+    const sites = await json<{ worksites: { id: string }[] }>(
+      await call('/api/v1/worksites', { cookie: admin }),
+    );
+    const other = sites.worksites.find(({ id }) => id !== HARBOUR)?.id ?? '';
+    expect((await post(crane({ worksiteId: other, result: 'out-of-use' }))).status).toBe(201);
+    const read = async () =>
+      (
+        await json<{ inspections: { equipment: string; result: string }[] }>(
+          await call(`/api/v1/worksites/${HARBOUR}/equipment-inspections`, { cookie: supervisor }),
+        )
+      ).inspections.map(({ equipment, result }) => [equipment, result]);
+    expect(await read()).toEqual([]);
+    const added = await call('/api/v1/tools', {
+      method: 'POST',
+      cookie: admin,
+      body: {
+        id: crypto.randomUUID(),
+        kind: 'machine',
+        name: 'Tower crane 2',
+        identifier: 'SYNTH-TC-2',
+        ownership: 'own',
+        worksiteId: HARBOUR,
+        placedOn: today,
+        conformity: 'unknown',
+      },
+    });
+    expect(added.status).toBe(201);
+    expect(await read()).toEqual([['Tower crane 2', 'out-of-use']]);
+  });
+
   it('records, replays a repeat, removes, and audits without the text', async () => {
     await choose(true);
     const one = crane();

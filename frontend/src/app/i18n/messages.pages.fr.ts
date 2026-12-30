@@ -13258,7 +13258,7 @@ export const pagesFr: PageMessages = {
   'siteTools.inspection': 'Contrôle proche',
   'siteTools.inspections': 'Ce que disent les rapports de contrôle',
   'siteTools.inspectionsHint':
-    'Le dernier rapport noté par le bureau pour ce qui a été contrôlé sur ce chantier. N’utilisez pas ce qui est marqué comme à ne pas utiliser. Un équipement sans rapport ici peut quand même devoir être contrôlé.',
+    'Le dernier rapport noté par le bureau pour l’équipement présent sur ce chantier. Un outil déplacé ici garde son rapport. N’utilisez pas ce qui est marqué comme à ne pas utiliser. Un équipement sans rapport ici peut quand même devoir être contrôlé.',
   'siteTools.inspectionPast': 'Jour du contrôle dépassé',
   'siteLog.onSite': 'Ce qui est noté sur ce chantier',
   'siteLog.offline':

@@ -12904,7 +12904,7 @@ export const pagesEn = {
   'siteTools.inspection': 'Inspection soon',
   'siteTools.inspections': 'What the inspection reports say',
   'siteTools.inspectionsHint':
-    'The latest report the office recorded for equipment inspected on this site. Do not use what is marked as not to be used. Equipment without a report here may still need an inspection.',
+    'The latest report the office recorded for equipment on this site. A tool that moved here brings its report along. Do not use what is marked as not to be used. Equipment without a report here may still need an inspection.',
   'siteTools.inspectionPast': 'Inspection day has passed',
   'siteLog.onSite': 'What is kept about this site',
   'siteLog.offline': 'No signal. You see what this phone kept; what you add is sent once later.',

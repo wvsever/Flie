@@ -103,3 +103,45 @@ export const sameInspectionFields = (
       'nextOn',
     ] as const
   ).every((key) => a[key] === b[key]);
+
+/** Where the tools list says something is; gone tools too. */
+export interface ToolPlacing {
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly worksiteId: string | null;
+  readonly placedOn: LocalDate | null;
+  readonly goneOn: LocalDate | null;
+}
+
+const equipmentKey = (name: string, identifier: string | null): string =>
+  JSON.stringify([name, identifier ?? '']).toLowerCase();
+
+/**
+ * The latest inspection per piece of equipment, for what is at a site (ADR 0111, amendment of 30
+ * December 2026). `all` comes latest first. When exactly one tool has the name and number, its
+ * report goes along to the site where that tool is now. It leaves the site the report names only
+ * when the tool moved or went on or after the day of the inspection: when in doubt it shows.
+ */
+export function inspectionsAt(
+  worksiteId: string,
+  all: readonly EquipmentInspection[],
+  tools: readonly ToolPlacing[],
+): EquipmentInspection[] {
+  const latest = new Map<string, EquipmentInspection>();
+  for (const one of all) {
+    const key = equipmentKey(one.equipment, one.identifier);
+    if (!latest.has(key)) latest.set(key, one);
+  }
+  const named = new Map<string, ToolPlacing[]>();
+  for (const tool of tools) {
+    const key = equipmentKey(tool.name, tool.identifier);
+    named.set(key, [...(named.get(key) ?? []), tool]);
+  }
+  return [...latest].flatMap(([key, one]) => {
+    const [tool, ...others] = named.get(key) ?? [];
+    if (tool === undefined || others.length > 0) return one.worksiteId === worksiteId ? [one] : [];
+    if (tool.goneOn === null && tool.worksiteId === worksiteId) return [one];
+    const left = tool.goneOn ?? tool.placedOn;
+    return one.worksiteId === worksiteId && (left === null || left < one.inspectedOn) ? [one] : [];
+  });
+}

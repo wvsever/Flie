@@ -69,6 +69,17 @@ test('an administrator switches the register on and records an inspection', asyn
     '2099',
   );
 
+  // Placed on the site afterwards: its report goes along, though it names no site.
+  const hoist = page.getByRole('listitem').filter({ hasText: 'Chain hoist (demo)' });
+  await hoist.getByRole('button', { name: /^Change/ }).click();
+  // The form starts again with the tool's own values: choose the site after that.
+  await expect(page.locator('#tool-name')).toHaveValue('Chain hoist (demo)');
+  await page.locator('#tool-worksiteId').selectOption(HARBOUR);
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(hoist).toContainText('Harbour');
+  await page.goto(`/sites/${HARBOUR}/tools`);
+  await expect(reports.getByRole('listitem').filter({ hasText: 'Chain hoist' })).toBeVisible();
+
   // Off again: hidden, not deleted.
   await page.goto('/settings/choices');
   await card.getByLabel(/^No:/).check();
