@@ -14771,6 +14771,9 @@ export const pagesNl: PageMessages = {
     '{count} preventieplannen of -diensten lopen binnenkort af of zijn voorbij',
   'officeReminder.prevention.one':
     '1 preventieplan, of de externe preventiedienst, loopt binnenkort af of is voorbij',
+  // Only ever one: the company has one external service.
+  'officeReminder.serviceVisit.one':
+    'De externe preventiedienst moet binnenkort je bedrijf bezoeken, of er is geen bezoek op tijd genoteerd: kijk tegen wanneer',
   'officeReminder.publicAdvances':
     '{count} voorschotten op overheidsopdrachten zijn 30 dagen of langer geleden gevraagd en nog niet ontvangen',
   'officeReminder.publicAdvances.one':

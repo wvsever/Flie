@@ -16,6 +16,7 @@ import { LAYERS_TO_REMOVE } from './d1-recycled-load-store';
 import { datedWorkStatements, uninvoicedCount, uninvoicedDays } from './d1-uninvoiced-store';
 import { OWN_AGREEMENTS_DUE } from './own-agreements-due';
 import { PREVENTION_DUE } from './prevention-due';
+import { PREVENTION_VISIT_DUE } from './prevention-visit-due';
 import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
@@ -44,6 +45,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
            ${PUBLIC_LETTERS_DUE} AS publicLetters,
            ${PUBLIC_ADVANCES_WAITING} AS publicAdvances,
            ${PREVENTION_DUE} AS preventionDue,
+           ${PREVENTION_VISIT_DUE} AS serviceVisit,
            ${OWN_AGREEMENTS_DUE} AS ownAgreements,
            ${INBOX_UNREAD} AS inboxUnread,
            ${DAMAGES_TO_REPORT} AS damagesToReport,
@@ -71,6 +73,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       publicAdvances: row?.['publicAdvances'] ?? 0,
       ownAgreements: row?.['ownAgreements'] ?? 0,
       preventionDue: row?.['preventionDue'] ?? 0,
+      serviceVisit: row?.['serviceVisit'] ?? 0,
       inboxUnread: row?.['inboxUnread'] ?? 0,
       damagesToReport: row?.['damagesToReport'] ?? 0,
       layersToRemove: row?.['layersToRemove'] ?? 0,

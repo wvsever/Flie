@@ -41,6 +41,7 @@ test('the office checks the prevention service’s bill and prints its formal no
   await page.getByLabel('Rate per worker for a full year (€)').fill('120,00');
   await page.getByLabel('Fixed amount billed, without VAT (€)').fill('9999,00');
   await page.getByLabel('Rate group (1 to 5)').fill('5');
+  await page.getByLabel('Last visit of the service').fill(belgianDay(-760));
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText(/more than expected/)).toBeVisible();
   await page.getByLabel('Help with the risk analysis').check();
@@ -49,6 +50,10 @@ test('the office checks the prevention service’s bill and prints its formal no
   ).toContainText('Help with the risk analysis');
   await expectNoAxeViolations(page);
   await page.screenshot({ path: 'test-results/prevention-service.png', fullPage: true });
+  // More than 24 months ago, so the Overview names it.
+  await page.goto('/');
+  await page.getByRole('link', { name: /external prevention service has to visit/ }).click();
+  await expect(page.getByText('By the Code a visit was due by')).toBeVisible();
   expect(problems).toEqual([]);
 });
 

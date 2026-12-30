@@ -20623,6 +20623,7 @@ paths:
                     publicLetters,
                     publicAdvances,
                     preventionDue,
+                    serviceVisit,
                     ownAgreements,
                     inboxUnread,
                     damagesToReport,
@@ -20701,6 +20702,11 @@ paths:
                     minimum: 0
                     maximum: 1
                     description: 1 when nobody looked for a week at what waits at the Peppol provider (BC38, ADR 0185).
+                  serviceVisit:
+                    type: integer
+                    minimum: 0
+                    maximum: 1
+                    description: 1 when the external prevention service has to visit within 60 days, or no visit is recorded in time (BC107, ADR 0234).
                   layersToRemove:
                     type: integer
                     minimum: 0
