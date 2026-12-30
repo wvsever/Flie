@@ -217,6 +217,11 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Finished work not invoiced yet decision | [docs/adr/0227-work-not-invoiced-yet.md](adr/0227-work-not-invoiced-yet.md) |
 | Where a recalled product was installed decision | [docs/adr/0228-product-recalls.md](adr/0228-product-recalls.md) |
 | Recycled material on site decision | [docs/adr/0229-recycled-material-on-site.md](adr/0229-recycled-material-on-site.md) |
+| The external prevention service's bill decision | [docs/adr/0234-prevention-service-bill.md](adr/0234-prevention-service-bill.md) |
+| The yearly notice about the company doctor decision | [docs/adr/0235-yearly-notice-company-doctor.md](adr/0235-yearly-notice-company-doctor.md) |
+| Keeping the work rules up to date decision | [docs/adr/0236-keeping-work-rules-up-to-date.md](adr/0236-keeping-work-rules-up-to-date.md) |
+| Risky work, competent people and scaffold inspections decision | [docs/adr/0237-competent-person-and-scaffolds.md](adr/0237-competent-person-and-scaffolds.md) |
+| Quartz, hardwood and diesel: the yearly dust instruction decision | [docs/adr/0238-dust-instruction.md](adr/0238-dust-instruction.md) |
 | Encrypted work permits decision | [docs/adr/0209-encrypted-work-permits.md](adr/0209-encrypted-work-permits.md) |
 | Fitness decisions decision | [docs/adr/0210-fitness-decisions.md](adr/0210-fitness-decisions.md) |
 | Certificate numbers on the premium sheet decision | [docs/adr/0211-certificate-numbers-on-the-premium-sheet.md](adr/0211-certificate-numbers-on-the-premium-sheet.md) |

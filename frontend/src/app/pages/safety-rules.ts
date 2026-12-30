@@ -38,6 +38,7 @@ export const SAFETY_KINDS: readonly SafetyKind[] = [
   'asbestos-training',
   'asbestos-simple-training',
   'asbestos-refresher',
+  'dust-instruction',
   'other',
 ];
 /** Removing asbestos: the basic training, the short one and the refresher (BC48, ADR 0198). */
@@ -49,7 +50,7 @@ const ASBESTOS_KINDS: readonly SafetyKind[] = [
 export const isAsbestosKind = (kind: SafetyKind): boolean => ASBESTOS_KINDS.includes(kind);
 /** Trainings without an exemption Flie read. */
 export const noExemption = (kind: SafetyKind): boolean =>
-  kind === 'diisocyanate-training' || isAsbestosKind(kind);
+  kind === 'diisocyanate-training' || kind === 'dust-instruction' || isAsbestosKind(kind);
 /**
  * 'other' has no meaning a plan could check, so a site cannot require it; nor the diisocyanate and
  * asbestos trainings, since the site's products and work orders say whether they matter there (BC49,
@@ -74,7 +75,7 @@ export const signTrainingEnds = (obtainedOn: string): string => addYears(obtaine
 
 /**
  * The last day of one year: the asbestos refresher is yearly (Code of well-being at work, art.
- * VI.3-68). Whether that means twelve months or a calendar year is not said; Flie takes the earlier.
+ * VI.3-68), and so is the dust instruction (art. VI.2-12, § 1; BC94, ADR 0238). Whether that means twelve months or a calendar year is not said; Flie takes the earlier.
  */
 export const yearlyEnd = (obtainedOn: string): string => shiftDays(addYears(obtainedOn, 1), -1);
 
@@ -82,7 +83,7 @@ export const yearlyEnd = (obtainedOn: string): string => shiftDays(addYears(obta
 export function suggestedEnd(kind: SafetyKind, obtainedOn: string): string {
   if (obtainedOn === '') return '';
   if (kind === 'road-signs') return signTrainingEnds(obtainedOn);
-  if (isAsbestosKind(kind)) return yearlyEnd(obtainedOn);
+  if (isAsbestosKind(kind) || kind === 'dust-instruction') return yearlyEnd(obtainedOn);
   return kind === 'diisocyanate-training' ? trainingEnds(obtainedOn) : '';
 }
 

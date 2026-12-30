@@ -211,3 +211,7 @@ Three more kinds, accepted by the agent with [ADR 0198](0198-own-asbestos-remova
 ## Note, 28 December 2026: fitness status and certificate numbers
 
 The minimal fitness status is a register of its own ([ADR 0210](0210-fitness-decisions.md)); these records still hold no medical information. A company can choose that the number of a certificate of the kind *other* is suggested on a customer's premium sheet ([ADR 0211](0211-certificate-numbers-on-the-premium-sheet.md)).
+
+## Amendment, 30 December 2026: dust instruction
+
+One more kind, `dust-instruction`, for one year and without an exemption ([ADR 0238](0238-dust-instruction.md), migration 0342).

@@ -9,6 +9,7 @@ import type {
 import type { RecordSealer } from '../../application/sealed-records';
 import { ACCIDENT_SCOPE, UNSEALED_FACTS } from './d1-accident-store';
 import type { ErasureFacts } from '../../domain/erasure';
+import { SCAFFOLD_SCOPE } from './d1-risky-work-store';
 import { exportSealedRecords } from './d1-sealed-record-store';
 
 /**
@@ -346,6 +347,16 @@ const SECTIONS: readonly Section[] = [
     sql: `SELECT r.id, s.label AS worksite, r.kind, r.sealed, r.created_at AS recordedAt
           FROM sign_records r JOIN worksites s ON s.id = r.worksite_id
           WHERE r.recorded_by = ?1 AND r.kind <> 'contact' ORDER BY r.created_at`,
+  },
+  {
+    // Scaffolds they inspected (BC102, ADR 0237); these go when they are erased.
+    name: 'scaffoldInspections',
+    by: 'user',
+    opens: SCAFFOLD_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.inspected_on AS inspectedOn, r.sealed,
+            r.created_at AS recordedAt
+          FROM scaffold_inspections r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 ORDER BY r.created_at`,
   },
   {
     name: 'siteLogPhotos',
@@ -1163,6 +1174,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM own_tools WHERE worker_id = ?1').bind(w),
       // Who answers for the signs of a site (BC87, ADR 0151).
       this.db.prepare('DELETE FROM sign_records WHERE worker_id = ?1').bind(w),
+      // Scaffolds they inspected (BC102, ADR 0237), and the events about those.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'scaffold-inspection'
+             AND resource_id IN (SELECT id FROM scaffold_inspections WHERE recorded_by = ?1)`,
+        )
+        .bind(u),
+      this.db.prepare('DELETE FROM scaffold_inspections WHERE recorded_by = ?1').bind(u),
       // Things handed to them (BC72, ADR 0138).
       this.db.prepare('DELETE FROM worker_items WHERE worker_id = ?1').bind(w),
       // Their privacy requests stay as proof of the answer, by dates and type only (ADR 0119).
@@ -1338,11 +1357,20 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .prepare(
           `DELETE FROM audit_events
            WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number',
-             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay')
+             'dimona-reference', 'permit-renewal', 'fitness-decision', 'nine-points', 'away-stay',
+             'competent-person')
              AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
         )
         .bind(w),
       this.db.prepare('DELETE FROM sealed_worker_records WHERE worker_id = ?1').bind(w),
+      // An own worker on the notice about the company doctor (BC110, ADR 0235).
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'prevention-contact'
+             AND resource_id IN (SELECT id FROM sealed_company_records WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM sealed_company_records WHERE worker_id = ?1').bind(w),
       // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
       // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.

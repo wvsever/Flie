@@ -11,6 +11,9 @@ const LINES = [
   { kind: 'premises', link: '/own-premises' },
   { kind: 'payDays', link: '/pay-days' },
   { kind: 'headcount', link: '/headcount' },
+  { kind: 'doctorNotice', link: '/settings/prevention-notice' },
+  { kind: 'workRules', link: '/settings/work-rules-text' },
+  { kind: 'dust', link: '/settings/dust' },
 ] as const;
 type Counts = Readonly<Record<(typeof LINES)[number]['kind'], number>>;
 /** What supervisors entered from the site and the office has not dealt with (ADR 0200). */

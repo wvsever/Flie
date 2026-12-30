@@ -12,6 +12,12 @@ export interface OfficeCounts {
   readonly tasks: number;
   readonly tools: number;
   readonly damage: number;
+  /** 1 when the yearly notice about the company doctor is due (BC110). */
+  readonly doctorNotice: number;
+  /** Work rules (BC108): changes in force without a noted copy, and a look older than a year. */
+  readonly workRules: number;
+  /** Kinds of dust whose last risk analysis is almost a year old, or older (BC94). */
+  readonly dust: number;
   /** Documents of a worker or a subcontractor in the dossier that end soon or have ended. */
   readonly dossier: number;
   /** Equipment whose latest report names a next inspection day that is near or past. */
@@ -119,6 +125,9 @@ const KINDS = [
   'tasks',
   'tools',
   'damage',
+  'doctorNotice',
+  'workRules',
+  'dust',
   'dossier',
   'inspections',
   'recognitions',
@@ -176,6 +185,9 @@ export const NOTHING_DUE: OfficeCounts = {
   tasks: 0,
   tools: 0,
   damage: 0,
+  doctorNotice: 0,
+  workRules: 0,
+  dust: 0,
   dossier: 0,
   inspections: 0,
   recognitions: 0,
@@ -305,6 +317,9 @@ const WORDS: Readonly<
       tasks: 'Yearly tasks not ticked',
       tools: 'Tools and hired machines',
       damage: 'Damage and theft files',
+      doctorNotice: 'Yearly notice about the company doctor to print',
+      workRules: 'Work rules to send or to look at again',
+      dust: 'Yearly risk analysis for dust to repeat',
       dossier: 'Papers of workers and subcontractors that end or have ended',
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
@@ -367,6 +382,9 @@ const WORDS: Readonly<
       tasks: 'Jaarlijkse taken die niet afgevinkt zijn',
       tools: 'Gereedschap en gehuurde machines',
       damage: 'Schade- en diefstaldossiers',
+      doctorNotice: 'Jaarlijks bericht over de arbeidsarts, nog af te drukken',
+      workRules: 'Arbeidsreglement te verzenden of opnieuw na te kijken',
+      dust: 'Jaarlijkse risicoanalyse voor stof te herhalen',
       dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
@@ -432,6 +450,9 @@ const WORDS: Readonly<
       tasks: 'Tâches annuelles non cochées',
       tools: 'Outils et machines louées',
       damage: 'Dossiers de dommage et de vol',
+      doctorNotice: 'Avis annuel sur le médecin du travail à imprimer',
+      workRules: 'Règlement de travail à envoyer ou à relire',
+      dust: 'Analyse des risques annuelle pour les poussières à refaire',
       dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',

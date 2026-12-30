@@ -15653,4 +15653,421 @@ export const pagesNl: PageMessages = {
     'Het telt de dagen in dienst zoals art. II.1-2 van de codex over het welzijn op het werk. Andere wetten tellen anders, dus het blijft een schatting. Een specialist heeft dit niet nagekeken.',
   'choices.headcount.link': 'Schatting openen',
   'premises.unknownDiesel': 'Niet gekend. Vul het gewicht in en of het vlamsymbool erop staat.',
+  'preventionService.title': 'De rekening van de preventiedienst',
+  'preventionService.hint':
+    'Controleer wat je externe preventiedienst aanrekent, bekijk wat inbegrepen is en weet wat de laatste dag is om op te zeggen.',
+  'preventionService.add': 'Een jaar toevoegen',
+  'preventionService.changing': 'Het jaar wijzigen',
+  'preventionService.years': 'Jaren',
+  'preventionService.year': 'Jaar',
+  'preventionService.rate': 'Tarief per werknemer voor een volledig jaar (€)',
+  'preventionService.rateHint':
+    'Zoals op de rekening staat, zonder btw. Het verandert elk jaar. Met hoogstens vijf werknemers op 30 november van het jaar ervoor geldt een lager minimumtarief (art. II.3-15, § 2): kijk na welk tarief de dienst gebruikte.',
+  'preventionService.billed': 'Aangerekend vast bedrag, zonder btw (€)',
+  'preventionService.invoice': 'Factuurnummer',
+  'preventionService.group': 'Tariefgroep (1 tot 5)',
+  'preventionService.groupHint':
+    'Bouwnijverheid als hoofdactiviteit (NACE 41, 42, 43) is groep 5 (Codex, bijlage II.3-1). Een andere hoofdactiviteit kan een andere groep hebben: kijk op je contract of rekening.',
+  'preventionService.adviser': 'Eigen preventieadviseur met niveau I of II',
+  'preventionService.adviserHint': 'Dit bepaalt hoe vaak de dienst langskomt en wat inbegrepen is.',
+  'preventionService.yes': 'Ja',
+  'preventionService.no': 'Nee',
+  'preventionService.visited': 'Laatste bezoek van de dienst',
+  'preventionService.rateShown': '{amount} per werknemer',
+  'preventionService.billedShown': '{amount} aangerekend',
+  'preventionService.groupShown': 'tariefgroep {group}',
+  'preventionService.visitedShown': 'bezocht op {day}',
+  'preventionService.count': 'Wie telt mee',
+  'preventionService.whole': 'In alle twaalf maanden: {count}.',
+  'preventionService.part': 'In een deel van het jaar: {count}.',
+  'preventionService.examined':
+    'Vink aan wie dat jaar een eigen prestatie kreeg, zoals een onderzoek: dan is het volledige bedrag verschuldigd. Flie bewaart en verstuurt de vinkjes niet.',
+  'preventionService.month': '{name}: {count} maand',
+  'preventionService.months': '{name}: {count} maanden',
+  'preventionService.expected':
+    'Verwacht: {amount} ({full} volledige bedragen en {twelfths} twaalfden)',
+  'preventionService.same': 'Op de rekening staat hetzelfde bedrag.',
+  'preventionService.more':
+    'Op de rekening staat {billed}: {amount} meer dan verwacht. Vraag de dienst welke werknemers hij telde.',
+  'preventionService.less': 'Op de rekening staat {billed}: {amount} minder dan verwacht.',
+  'preventionService.noRate': 'Vul het tarief van de rekening in om het verwachte bedrag te zien.',
+  'preventionService.countLaw':
+    'Uit de tewerkstellingen van je eigen werknemers in Flie: een twaalfde van het tarief per kalendermaand met minstens één dag (Codex over het welzijn op het werk, art. II.3-15). Hoe leerlingen, studenten en flexi-jobbers tellen, staat niet vast: vraag het de dienst. Nagekeken door AI, niet door een jurist.',
+  'preventionService.notice': 'Het contract opzeggen',
+  'preventionService.lastDay':
+    'Een opzegging ten laatste op {day} beëindigt het contract op {end}.',
+  'preventionService.noticeDay': 'Dag waarop je opzegt',
+  'preventionService.noticeEnd': 'Opzegging op {day}: het contract eindigt op {end}.',
+  'preventionService.noticeLaw':
+    'Minstens zes maanden vanaf de eerste dag van de volgende maand, altijd eindigend op 31 december (art. II.3-13). Je contract kan meer bepalen: lees het eerst.',
+  'preventionService.included': 'Wat inbegrepen is',
+  'preventionService.ask.group':
+    'Welke tariefgroep gebruikt je dienst voor jou? Vul ze hierboven in om te zien wanneer het volgende bezoek moet komen.',
+  'preventionService.ask.adviser':
+    'Heeft het bedrijf een eigen preventieadviseur met niveau I of II? Het volgende bezoek hangt ervan af.',
+  'preventionService.ask.visit':
+    'Geen bezoek genoteerd, en geen contract bij Preventiedocumenten om het eerste vanaf te tellen.',
+  'preventionService.firstVisit':
+    'Geen bezoek genoteerd. Het eerste moet er ten laatste op {day} zijn.',
+  'preventionService.nextVisit': 'Het volgende bezoek moet er ten laatste op {day} zijn.',
+  'preventionService.lateVisit':
+    'Volgens de Codex moest er ten laatste op {day} een bezoek zijn, en er is er sindsdien geen genoteerd: vraag het aan de dienst.',
+  'preventionService.includedLaw':
+    'Voor een bedrijf zonder eigen preventieadviseur van niveau I of II (art. II.3-16). Met zo iemand wordt de bijdrage omgezet in preventie-eenheden: vraag de dienst naar het saldo. Bezoeken: art. II.3-54 en II.3-55.',
+  'preventionService.missing':
+    'Vink aan wat je vroeg maar niet kreeg, voor een brief aan de dienst.',
+  'preventionService.service.risks': 'Hulp bij de risicoanalyse',
+  'preventionService.service.measures': 'Voorstellen voor preventiemaatregelen',
+  'preventionService.service.health':
+    'Gezondheidstoezicht: onderzoeken, spontane raadplegingen, bezoeken vóór de werkhervatting',
+  'preventionService.service.health-file':
+    'Inzage van werknemers in hun gezondheidsdossier binnen vijf werkdagen',
+  'preventionService.service.screens': 'Hulp bij beeldschermwerk',
+  'preventionService.service.food': 'Hulp bij voedselhygiëne',
+  'preventionService.service.committee': 'De vergaderingen van het Comité bijwonen',
+  'preventionService.service.accident': 'Bijstand na een ernstig arbeidsongeval, tot vijf uur',
+  'preventionService.service.psychosocial':
+    "Een verzoek van een werknemer over psychosociale risico's (een formeel verzoek: tot de werkgever verneemt wie het vroeg)",
+  'preventionService.service.visits': 'Het verkennende bezoek en de periodieke bedrijfsbezoeken',
+  'preventionService.service.advice': 'Het beleidsadvies',
+  'preventionService.service.inventory': 'De online inventaris van de prestaties',
+  'preventionService.letter': 'Ingebrekestelling van de preventiedienst',
+  'preventionService.letter.to': 'Aan {service}',
+  'preventionService.letter.date': '{day}',
+  'preventionService.letter.ask':
+    'In ruil voor de forfaitaire minimumbijdrage heeft ons bedrijf recht op de prestaties van artikel II.3-16 van de Codex over het welzijn op het werk. Deze werden niet uitgevoerd. Wij stellen u in gebreke om dat alsnog te doen (artikel II.3-21 van de Codex):',
+  'preventionService.letter.answer':
+    'Laat ons schriftelijk weten op welke dag elk ervan wordt uitgevoerd.',
+  'preventionService.letter.copy':
+    'Een afschrift van deze ingebrekestelling moet aan uw adviescomité worden voorgelegd.',
+  'preventionService.letter.sign': 'Naam en handtekening: …………………………',
+  'preventionService.letterLaw':
+    'Flie verstuurt niets. Blijft de dienst na deze ingebrekestelling kennelijk in gebreke, dan is de forfaitaire minimumbijdrage volgens de Codex niet verschuldigd (art. II.3-21). Of dat zo is, kan betwist worden: win advies in voor je stopt met betalen.',
+  'preventionNotice.title': 'Jaarlijks bericht over de arbeidsarts',
+  'preventionNotice.intro':
+    'Eén keer per jaar herinner je alle werknemers eraan dat ze zelf naar de arbeidsarts mogen, en je hangt op bij wie ze terechtkunnen. Flie drukt het blad af; jij controleert het en hangt het op.',
+  'preventionNotice.add': 'Een contact toevoegen',
+  'preventionNotice.change': 'Het contact wijzigen',
+  'preventionNotice.kind': 'Wie is het',
+  'preventionNotice.kind.adviser': 'Preventieadviseur arbeidsveiligheid',
+  'preventionNotice.kind.physician': 'Arbeidsarts',
+  'preventionNotice.kind.psychosocial': 'Preventieadviseur psychosociale aspecten',
+  'preventionNotice.kind.confidential': 'Vertrouwenspersoon',
+  'preventionNotice.kind.service': 'Externe preventiedienst',
+  'preventionNotice.name': 'Naam',
+  'preventionNotice.phone': 'Telefoon',
+  'preventionNotice.email': 'E-mail',
+  'preventionNotice.reach': 'Vul een telefoonnummer, een e-mailadres of allebei in.',
+  'preventionNotice.worker': 'Eigen werknemer (optioneel)',
+  'preventionNotice.workerHint':
+    'Dan verdwijnt het contact wanneer de gegevens van deze persoon worden gewist.',
+  'preventionNotice.noWorker': 'Geen eigen werknemer',
+  'preventionNotice.list': 'Bij wie werknemers terechtkunnen',
+  'preventionNotice.none': 'Nog geen contacten.',
+  'preventionNotice.missing': 'Nog niet genoteerd: {kinds}.',
+  'preventionNotice.sheet': 'Het blad om op te hangen',
+  'preventionNotice.never': 'Nog niet afgedrukt.',
+  'preventionNotice.again':
+    'Een contact veranderde nadat je het blad op {day} afdrukte. Druk het opnieuw af.',
+  'preventionNotice.next': 'Afgedrukt op {day}. Opnieuw nodig tegen {next}.',
+  'preventionNotice.languages': 'Talen op het blad',
+  'preventionNotice.translated':
+    'Geschreven en vertaald door AI: laat iemand die de taal spreekt het eerst lezen.',
+  'preventionNotice.hang': 'Hang het blad waar iedereen langskomt, zoals het depot en de werfkeet.',
+  'preventionNotice.printedToday': 'Ik heb het vandaag afgedrukt',
+  'preventionNotice.printed': 'Afgedrukt op {day}',
+  'preventionNotice.tell': 'Persoonlijk vertellen',
+  'preventionNotice.tellHint':
+    'Je eigen werknemers zonder login in Flie. De wet vraagt om alle werknemers te herinneren en zegt niet hoe: zorg dat ook de anderen het blad zien of een bericht krijgen.',
+  'preventionNotice.tellNone': 'Iedereen heeft een login.',
+  'preventionNotice.law':
+    'Codex over het welzijn op het werk, art. I.2-17, I.4-9 en I.4-71/4. De wet vraagt de herinnering één keer per jaar en noemt geen aantal voor het bezoek vóór de werkhervatting. Of een scherm een gemakkelijk toegankelijke plaats is, staat niet vast: druk het blad dus af. Nagekeken door AI, niet door een jurist.',
+  'office.due.doctorNotice': 'Jaarlijks bericht over de arbeidsarts af te drukken: {count}',
+  'choices.preventionContacts.title': 'Jaarlijks bericht over de arbeidsarts',
+  'choices.preventionContacts.question':
+    'Wil je dat Flie je preventiecontacten bewaart, het bericht afdrukt en je elk jaar herinnert?',
+  'choices.preventionContacts.on': 'Ja, versleuteld',
+  'choices.preventionContacts.what':
+    'Naam, telefoon en e-mail van je preventieadviseurs, de externe dienst en een vertrouwenspersoon als je die hebt. Niets over iemands gezondheid. Alleen beheerders zien het hier, en ze kunnen het altijd verwijderen.',
+  'choices.preventionContacts.law':
+    'Een werkgever herinnert alle werknemers er elk jaar aan dat ze een raadpleging mogen vragen, en toont de namen op een gemakkelijke plaats (Codex over het welzijn op het werk, art. I.4-9 en I.2-17). Flie blokkeert niets.',
+  'choices.preventionContacts.link': 'Het bericht openen',
+  'office.due.workRules': 'Arbeidsreglement te verzenden of opnieuw na te kijken: {count}',
+  'workRulesText.title': 'Arbeidsreglement bijhouden',
+  'workRulesText.intro':
+    'Wat het arbeidsreglement moet bevatten, de stappen van een wijziging en waar een afschrift ligt. U schrijft de tekst en verzendt het afschrift zelf: Flie leest het reglement niet en zegt niet of het in orde is.',
+  'workRulesText.contents': 'Wat erin moet staan',
+  'workRulesText.allTicked': 'Elke regel heeft een antwoord.',
+  'workRulesText.open': 'Regels die ontbreken of nog niet aangevinkt zijn: {count}',
+  'workRulesText.neverReviewed': 'Nog niet genoteerd wanneer de hele tekst laatst is nagekeken.',
+  'workRulesText.reviewDue':
+    'De hele tekst is laatst nagekeken op {day}, meer dan een jaar geleden.',
+  'workRulesText.lastReviewed': 'De hele tekst is laatst nagekeken op {day}.',
+  'workRulesText.reviewed': 'Ik heb vandaag de hele tekst nagekeken',
+  'workRulesText.contentsLaw':
+    'Wet van 8 april 1965, art. 6, § 1. Ploegen, flexibele, glijdende of wisselende uurroosters vragen meer (art. 6, § 1, 1°, 6/1 en 6/2). Andere wetten voegen inhoud toe, zoals bij wie men terechtkan voor psychosociale risico’s en het alcohol- en drugsbeleid. Nagekeken door AI, niet door een jurist.',
+  'workRulesText.law': 'Art. 6, § 1, {law}',
+  'workRulesText.since': 'gevraagd sinds {day}',
+  'workRulesText.changed': 'deze regel is gewijzigd op {day}',
+  'workRulesText.notTicked': 'staat er niet in, of nog niet nagekeken',
+  'workRulesText.answer.yes': 'Staat erin',
+  'workRulesText.answer.no': 'Ontbreekt',
+  'workRulesText.answer.not-needed': 'Niet voor ons',
+  'workRulesText.item.hours':
+    'Begin en einde van de arbeidsdag, rusttijden en vrije dagen, of het kader van de gewone arbeidstijd',
+  'workRulesText.item.part-time':
+    'Deeltijdse werknemers met een variabel uurrooster: wanneer zij kunnen werken, en hoe en hoe vroeg zij hun uurrooster krijgen',
+  'workRulesText.item.measuring':
+    'Hoe het werk wordt gemeten en gecontroleerd om het loon te bepalen',
+  'workRulesText.item.pay': 'Hoe, wanneer en waar het loon wordt betaald',
+  'workRulesText.item.ending':
+    'Hoe de overeenkomst eindigt: vormvereisten, opzegtermijnen en de termijn om in beroep te gaan, of een verwijzing naar de wet',
+  'workRulesText.item.urgent':
+    'Dringende redenen die de overeenkomst zonder opzegging kunnen beëindigen',
+  'workRulesText.item.supervisors': 'Rechten en plichten van het toezichthoudend personeel',
+  'workRulesText.item.penalties':
+    'Straffen, het bedrag en de bestemming van geldboeten, en wat zij bestraffen',
+  'workRulesText.item.appeal': 'Hoe een werknemer een straf kan betwisten',
+  'workRulesText.item.first-aider': 'Waar de persoon die eerste hulp verleent te bereiken is',
+  'workRulesText.item.first-aid-box': 'Waar de verbandkist staat',
+  'workRulesText.item.holidays':
+    'Duur van de jaarlijkse vakantie en hoe zij wordt toegekend, of een verwijzing naar de wet',
+  'workRulesText.item.closure': 'Data van de collectieve vakantie',
+  'workRulesText.item.sick-holiday': 'Wat een werknemer doet die ziek wordt tijdens de vakantie',
+  'workRulesText.item.council': 'Namen van de leden van de ondernemingsraad',
+  'workRulesText.item.committee': 'Namen van de leden van het comité voor preventie en bescherming',
+  'workRulesText.item.delegation': 'Namen van de leden van de vakbondsafvaardiging',
+  'workRulesText.item.doctors':
+    'Artsen bij wie een werknemer na een ongeval terechtkan als die ver van de medische dienst van het bedrijf woont',
+  'workRulesText.item.inspection': 'Adres van de inspectiediensten',
+  'workRulesText.item.agreements':
+    'Collectieve arbeidsovereenkomsten die gelden, en het paritair orgaan waar zij gesloten zijn',
+  'workRulesText.item.archive':
+    'Wie elektronische overeenkomsten en documenten bewaart, en hoe een werknemer erbij kan',
+  'workRulesText.item.training':
+    'Het recht op opleiding, of een verwijzing naar de regels daarover',
+  'workRulesText.item.social-security': 'De socialezekerheidsinstelling die de bijdragen ontvangt',
+  'workRulesText.item.sick-contact':
+    'Hoe contact wordt gehouden met arbeidsongeschikte werknemers: wie dat doet en hoe vaak',
+  'workRulesText.flieHours': 'In Flie: {days}, tussen {from} en {to}{week}',
+  'workRulesText.weekly': 'per week',
+  'workRulesText.flieClosure': 'In Flie: {days}',
+  'workRulesText.flieHolds': 'In Flie: {text}',
+  'workRulesText.changes': 'Een nieuwe tekst of een wijziging',
+  'workRulesText.council': 'Het bedrijf heeft een ondernemingsraad',
+  'workRulesText.councilNote':
+    'Met een ondernemingsraad geldt een andere procedure: de raad stelt het reglement zelf op (wet van 8 april 1965, art. 11). Flie volgt die niet op. De afschriften voor de inspectie, de werknemers en de werven blijven nodig.',
+  'workRulesText.what': 'Wat wijzigt',
+  'workRulesText.procedure': 'Hoe het wijzigt',
+  'workRulesText.procedureHint':
+    'Kies “zonder” alleen voor de wijzigingen die onder het formulier staan.',
+  'workRulesText.posting': 'Aangeplakt, met vijftien dagen voor opmerkingen',
+  'workRulesText.exempt': 'Zonder de vijftien dagen',
+  'workRulesText.postedOn': 'Aangeplakt op',
+  'workRulesText.postedHint': 'Nodig als het wordt aangeplakt.',
+  'workRulesText.remarks': 'Opmerkingen van werknemers',
+  'workRulesText.remarksNo': 'Geen',
+  'workRulesText.remarksYes': 'Ja',
+  'workRulesText.startsOn': 'Treedt in werking op',
+  'workRulesText.startsHint':
+    'Nodig zonder de vijftien dagen, en nadat opmerkingen geregeld zijn. Laat het anders leeg: Flie telt het.',
+  'workRulesText.sentOn': 'Afschrift verzonden aan de inspectie op',
+  'workRulesText.handedOn': 'Elke werknemer kreeg een afschrift op',
+  'workRulesText.exemptLaw':
+    'Zonder de vijftien dagen (art. 14), onder meer: de data van de collectieve vakantie en vervangingsdagen; de duur van de vakantie; de namen van de leden van raad, comité en afvaardiging; de adressen van de inspectiediensten; de plaats van de eerste hulp; opzegtermijnen en vormvereisten bij het einde van een overeenkomst; de collectieve arbeidsovereenkomsten; en ziekte tijdens de vakantie. Niet de dringende redenen, de opleiding, de socialezekerheidsinstelling of het contact bij ziekte: plak die aan. Er gaat wel een afschrift naar de inspectie.',
+  'workRulesText.step.posted':
+    'Aangeplakt op {day}. Elke werknemer kan een afschrift van het ontwerp vragen.',
+  'workRulesText.step.remarks':
+    'Werknemers kunnen opmerkingen noteren tot en met {day}. Stuur daarna het register naar de inspectie.',
+  'workRulesText.step.conciliation':
+    'Er waren opmerkingen. De inspectie deelt ze binnen vier dagen mee: plak ze aan. Daarna heeft zij dertig dagen om te verzoenen. Lukt dat, dan treedt de wijziging in werking op de achtste dag erna; anders beslist het paritair comité. Vul de dag in zodra u die kent.',
+  'workRulesText.step.ifNone':
+    'De volgende dagen gelden alleen als niemand een opmerking maakte, bij u of bij de inspectie.',
+  'workRulesText.step.exempt': 'Gewijzigd zonder de vijftien dagen.',
+  'workRulesText.step.effective':
+    'Treedt in werking op {day}. Dateer en onderteken de tekst. Werd hij aangeplakt, vermeld er dan ook in dat de werknemers regelmatig zijn geraadpleegd.',
+  'workRulesText.step.send': 'Stuur een afschrift naar de inspectie, uiterlijk op {day}.',
+  'workRulesText.step.sent': 'Afschrift verzonden aan de inspectie op {day}.',
+  'workRulesText.step.hand': 'Geef elke werknemer een afschrift, en leg er een op elke werf.',
+  'workRulesText.step.handed': 'Elke werknemer kreeg een afschrift op {day}.',
+  'workRulesText.stepsLaw':
+    'Wet van 8 april 1965, art. 12 tot 15. Volgens de FOD Werkgelegenheid gaat het afschrift naar de regionale directie van Toezicht op de Sociale Wetten, ook online: www.arbeidsreglement.belgie.be. Nagekeken door AI, niet door een jurist.',
+  'workRulesText.sites': 'Een afschrift op elke werf',
+  'workRulesText.sitesOpen': 'Geen afschrift van de laatste tekst genoteerd voor: {sites}',
+  'workRulesText.siteMissing': 'Geen afschrift genoteerd',
+  'workRulesText.siteOld': 'Afschrift gelegd op {day}, vóór de laatste tekst',
+  'workRulesText.siteThere': 'Afschrift gelegd op {day}',
+  'workRulesText.place': 'Vandaag ligt er een afschrift',
+  'workRulesText.placeOne': 'Vandaag ligt er een afschrift op {site}',
+  'workRulesText.noSites': 'Geen actieve werven.',
+  'workRulesText.sitesLaw':
+    'Op elke plaats waar het bedrijf werknemers tewerkstelt ligt een afschrift (art. 15). Of een elektronisch afschrift volstaat, is niet bekend.',
+  'workRulesText.notice': 'Waar het arbeidsreglement te lezen is',
+  'workRulesText.noticeWhere':
+    'Hang dit op een zichtbare en toegankelijke plaats; plak ontwerpen op dezelfde plaats aan.',
+  'workRulesText.noticeText': 'U kunt het arbeidsreglement en de wijzigingen hier lezen: {place}',
+  'workRulesText.noticeRight':
+    'U kunt het op elk moment lezen, zonder iemand iets te vragen. De werkgever geeft u ook een afschrift.',
+  'workRulesText.dated': 'Datum en handtekening van de werkgever:',
+  'workRulesText.remarksSheet': 'Opmerkingen bij het ontwerp van arbeidsreglement',
+  'workRulesText.remarksFor': 'Ontwerp: {name}. Opmerkingen kunnen van {from} tot en met {to}.',
+  'workRulesText.remarksBlank':
+    'Ontwerp: ………………………………… Aangeplakt op: ……………… Opmerkingen kunnen gedurende vijftien dagen vanaf die dag.',
+  'workRulesText.remarksRight':
+    'Binnen dezelfde vijftien dagen kunt u uw opmerkingen ook ondertekend naar de inspectie sturen, die uw naam niet mag bekendmaken. Uw personeels- of vakbondsafvaardiging kan beide voor u doen.',
+  'workRulesText.signSheet': 'Afschrift van het arbeidsreglement ontvangen',
+  'workRulesText.signText':
+    'Ik heb een afschrift ontvangen van het arbeidsreglement of van de wijziging van: ………………………………',
+  'workRulesText.signLaw':
+    'Zonder afschrift kan het reglement niet tegen die werknemer worden ingeroepen (art. 4). De wet vraagt alleen van studenten een handtekening; voor de anderen is het uw bewijs.',
+  'workRulesText.day': 'Datum',
+  'workRulesText.name': 'Naam',
+  'workRulesText.remark': 'Opmerking',
+  'workRulesText.signature': 'Handtekening',
+  'competent.title': 'Bevoegde personen voor risicowerk',
+  'competent.intro':
+    'Noteer wie je bedrijf bevoegd vindt voor afbraak, bekisting en stutten, zware constructies en steigers. De startklaar-controle vraagt dan wie toezicht houdt wanneer niemand van deze lijst gepland is; voor een steiger vraagt zij naar de controle.',
+  'competent.add': 'Een persoon toevoegen',
+  'competent.change': 'De persoon wijzigen',
+  'competent.worker': 'Werknemer',
+  'competent.workerHint': 'Alleen mensen die vandaag bij jou werken en nog niet op de lijst staan.',
+  'competent.kinds': 'Bevoegd voor',
+  'competent.reason': 'Waarom (optioneel)',
+  'competent.reasonHint': 'Bijvoorbeeld een opleiding of jaren ervaring. Niets over gezondheid.',
+  'competent.list': 'Op de lijst',
+  'competent.none': 'Nog niemand.',
+  'competent.decide':
+    'De wet zegt niet welk diploma of welke ervaring iemand bevoegd maakt. Je bedrijf beslist, samen met je preventieadviseur. Deze lijst bewijst geen bevoegdheid.',
+  'competent.scaffold':
+    'Voor steigers ligt dat anders: wie je aanwijst, moet het via een opleiding geleerd hebben (Codex over het welzijn op het werk, art. IV.5-7); ervaring alleen volstaat niet. Ook wie ze opbouwt, wijzigt, afbreekt of erop werkt, heeft een opleiding nodig (art. IV.5-14 en IV.5-15). Bewaar die opleidingen in het dossier.',
+  'risk.title': 'Risicowerk op deze opdracht',
+  'risk.intro':
+    'Flie leest dit niet uit de tekst van de opdracht: iemand op kantoor vinkt het aan. Een vinkje blokkeert niets; de startklaar-controle stelt dan een vraag.',
+  'risk.link': 'Risicowerk',
+  'risk.kind.demolition': 'Gevaarlijke afbraak',
+  'risk.kind.formwork': 'Bekisting, tijdelijke stutten en schoren',
+  'risk.kind.structure': 'Metaal- en betonconstructies en prefabelementen',
+  'risk.kind.scaffold': 'Steiger',
+  'risk.hint.demolition':
+    'Alleen gepland en uitgevoerd onder toezicht van een bevoegde persoon, wanneer het werk gevaar kan opleveren. De wet somt niet op wanneer dat is; je bedrijf oordeelt.',
+  'risk.hint.formwork': 'Alleen opgebouwd en afgebroken onder toezicht van een bevoegde persoon.',
+  'risk.hint.structure':
+    'Alleen gemonteerd en gedemonteerd onder toezicht van een bevoegde persoon.',
+  'risk.hint.scaffold':
+    'Nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik of slecht weer. Gebruikt je eigen ploeg hem, ook als iemand anders hem bouwde? Dan wijst je bedrijf zelf een bevoegde persoon aan (Codex, art. IV.5-7 en IV.5-13): vink “onderaannemer” niet aan.',
+  'risk.marked': 'Deze opdracht bevat dit werk',
+  'risk.bySubcontractor': 'Een onderaannemer doet het en hun eigen persoon let erop',
+  'risk.lastOn': 'Laatste dag van dit werk (optioneel)',
+  'risk.lastOnHint': 'Laat leeg wanneer het alleen de geplande dag is.',
+  'risk.repeatDays': 'Nieuwe controle na hoeveel dagen (optioneel)',
+  'risk.repeatHint':
+    'De wet vraagt geregelde controles en noemt geen aantal. Je bedrijf kiest het.',
+  'risk.notMarked': 'Niet aangevinkt voor deze opdracht.',
+  'risk.saidOwn': 'Aangevinkt door het kantoor.',
+  'risk.saidSubcontractor':
+    'Aangevinkt door het kantoor: de eigen persoon van de onderaannemer let erop.',
+  'risk.until': 'Tot en met {day}.',
+  'risk.law':
+    'Koninklijk besluit van 25 januari 2001 over de tijdelijke of mobiele bouwplaatsen, bijlage III, deel B, afdeling II, punten 6, 11 en 12. Niet duidelijk: wie bevoegd is, of toezicht de hele dag betekent, en wanneer afbraak gevaarlijk is. Nagekeken door AI, niet door een jurist.',
+  'scaffold.title': 'Steigercontroles',
+  'scaffold.hint':
+    'Noteer telkens wanneer iemand die bevoegd is de steiger hier nakijkt. Het werkt ook zonder signaal.',
+  'scaffold.add': 'Een controle noteren',
+  'scaffold.day': 'Dag van de controle',
+  'scaffold.remark': 'Wat je zag',
+  'scaffold.remarkHint':
+    'Nodig bij een opmerking of bij “Niet gebruiken”. Noem de steiger als er meer dan één staat, en geen mensen.',
+  'scaffold.result': 'Wat heb je vastgesteld?',
+  'scaffold.result.in-order': 'In orde',
+  'scaffold.result.remark': 'Opmerking',
+  'scaffold.result.do-not-use': 'Niet gebruiken',
+  'scaffold.list': 'Controles op deze werf',
+  'scaffold.none': 'Nog geen controles.',
+  'scaffold.state.never': 'Nog geen controle genoteerd op deze werf.',
+  'scaffold.state.do-not-use':
+    'De laatste controle zegt: niet gebruiken. Noteer een nieuwe zodra het hersteld is.',
+  'scaffold.state.weather':
+    'Het werk lag stil door het weer op {day}, en sindsdien is er geen controle genoteerd.',
+  'scaffold.law':
+    'Koninklijk besluit van 25 januari 2001, bijlage III, deel B, afdeling II, punt 6: nagekeken door een bevoegde persoon vóór gebruik, op geregelde tijden, en na een wijziging, een periode zonder gebruik, slecht weer, een aardschok of iets anders dat de sterkte of stabiliteit kan hebben aangetast. Flie kent alleen de weerstops die hier genoteerd zijn. Flie kijkt naar de laatste controle van de hele werf: ga bij meer steigers, of een nieuwe, elke steiger zelf na. Nagekeken door AI, niet door een jurist.',
+  'ready.openRisks': 'Risicowerk openen',
+  'ready.code.risk-supervisor':
+    '{site}: dit werk staat op de opdracht ({kind}), en niemand van je lijst met bevoegde personen is daar gepland. Wie houdt toezicht?',
+  'ready.scaffold.never':
+    '{site}: er is geen steigercontrole genoteerd. Wie kijkt de steiger na vóór gebruik?',
+  'ready.scaffold.do-not-use':
+    '{site}: de steigercontrole van {day} zegt “niet gebruiken”, en er is geen latere genoteerd.',
+  'ready.scaffold.weather':
+    '{site}: het werk lag stil door het weer op {day}, en sindsdien is er geen steigercontrole genoteerd.',
+  'ready.scaffold.interval':
+    '{site}: de laatste steigercontrole was op {day}, langer geleden dan je bedrijf koos.',
+  'ready.scaffold.nobody': 'Niemand van je lijst voor steigers is daar gepland.',
+  'choices.competentPersons.title': 'Bevoegde persoon voor risicowerk',
+  'choices.competentPersons.question':
+    'Wil je dat Flie vraagt wie toezicht houdt op afbraak, stutten en zware constructies, en of een steiger is nagekeken?',
+  'choices.competentPersons.on': 'Ja, versleuteld',
+  'choices.competentPersons.what':
+    'Een lijst van de mensen die je bedrijf bevoegd vindt, alleen voor beheerders; een vinkje op opdrachten; en steigercontroles die een werfleider ter plaatse noteert. Je kunt het altijd verwijderen.',
+  'choices.competentPersons.law':
+    'Sommige werken op bouwplaatsen mogen alleen onder toezicht van een bevoegde persoon, en steigers worden door zo iemand nagekeken (koninklijk besluit van 25 januari 2001, bijlage III). De wet zegt niet wie bevoegd is. Flie blokkeert niets.',
+  'choices.competentPersons.link': 'De lijst openen',
+  'dust.title': 'Stof van steen, hout en diesel',
+  'dust.intro':
+    'Kies welke hiervan bij jullie werk vrijkomen. Flie drukt dan de nota voor de werknemers af, herinnert je voor er een jaar voorbij is, en laat je het aanvinken op een opdracht. Zolang hier niets staat, verandert er nergens iets.',
+  'dust.kinds': 'Wat bij ons werk vrijkomt',
+  'dust.none': 'Nog niets gekozen.',
+  'dust.kind': 'Soort stof',
+  'dust.kind.quartz': 'Kwartsstof (zagen, slijpen of boren in beton, steen, baksteen, tegels)',
+  'dust.kind.hardwood': 'Stof van hardhout',
+  'dust.kind.diesel': 'Uitlaatgassen van dieselmotoren',
+  'dust.changeOne': 'Wijzigen: {kind}',
+  'dust.removeOne': 'Verwijderen: {kind}',
+  'dust.work': 'Bij welk werk (optioneel)',
+  'dust.workHint': 'Komt op de nota. Geen namen van mensen.',
+  'dust.water': 'Nat werken',
+  'dust.extraction': 'Afzuiging',
+  'dust.vacuum': 'Bouwstofzuiger',
+  'dust.mask': 'Masker',
+  'dust.maskHint': 'Welk masker volstaat, volgt uit je risicoanalyse.',
+  'dust.mask.ffp2': 'FFP2',
+  'dust.mask.ffp3': 'FFP3',
+  'dust.mask.half-mask': 'Halfgelaatsmasker met P3-filter',
+  'dust.mask.powered': 'Masker of kap met aangedreven lucht',
+  'dust.mask.other': 'Een ander',
+  'dust.analysisOn': 'Dag van de laatste risicoanalyse',
+  'dust.analysisHint': 'Je maakt ze met je preventiedienst; Flie bewaart alleen de dag.',
+  'dust.analysisNone': 'Geen datum genoteerd voor de risicoanalyse.',
+  'dust.analysisLast':
+    'Laatste risicoanalyse: {day}. Herhaal ze tegen {until}, en vroeger als het werk verandert.',
+  'dust.analysisPast': 'Laatste risicoanalyse: {day}, een jaar geleden of langer.',
+  'dust.analysisLaw':
+    'De Codex vraagt deze risicoanalyse minstens één keer per jaar en bij elke wijziging die de blootstelling kan beïnvloeden (art. VI.2-3).',
+  'dust.note': 'De nota voor elke werknemer',
+  'dust.noteHint':
+    'Geschreven door AI op basis van de maatregelen hierboven. Laat je preventieadviseur ze nalezen en aanvullen: de wet vraagt dat ze alle inlichtingen en instructies voor het werk bevat.',
+  'dust.people': 'Wie de instructie kreeg',
+  'dust.peopleHint':
+    'De Codex vraagt om werknemers op te leiden en hun de nota te geven, en dat te herhalen met tussenpozen van hoogstens één jaar zolang ze in de risicozones werken, en vroeger als de risico’s veranderen. Alleen de dag wordt bewaard, bij de veiligheidsgegevens van de werknemer.',
+  'dust.day': 'Dag van de instructie',
+  'dust.who': 'Wie erbij was',
+  'dust.never': 'geen stofinstructie genoteerd',
+  'dust.last': 'laatste stofinstructie genoteerd op {day}',
+  'dust.record': 'De instructie noteren',
+  'dust.young':
+    'Jongere, leerling of jobstudent: dit werk is verboden, tenzij aan de voorwaarden van de Codex is voldaan (art. X.3-8 tot X.3-11). Vraag het eerst aan je preventieadviseur.',
+  'dust.nameList':
+    'De werkgever maakt ook een naamlijst van de werknemers met de blootstelling die ze hadden, die de medische dienst bewaart, en laat hen vóór en tijdens dit werk bij de arbeidsarts gaan (art. VI.2-12, § 3, en VI.2-14). Flie maakt die lijst niet; vraag het aan je preventiedienst. De Codex vraagt ook twee kleerkasten per werknemer, één douche per drie werknemers die samen stoppen (art. VI.2-9), en opleiding voor de leden van het Comité.',
+  'dust.law':
+    'Werk waarbij mensen worden blootgesteld aan inadembaar kwartsstof, stof van hardhout of uitlaatgassen van diesel staat op de lijst van de Codex over het welzijn op het werk (bijlage VI.2-2). Niet duidelijk: wanneer een heel klein werk meetelt, en of platen zoals MDF als hardhout tellen. Wie wordt blootgesteld, hoeveel en hoe lang, bepaal je zelf in je risicoanalyse, met je preventiedienst (art. VI.2-3); Flie doet dat niet. Nagekeken door AI, niet door een jurist.',
+  'risk.kind.dust': 'Stof van steen of hardhout, of uitlaatgassen van diesel',
+  'risk.hint.dust':
+    'De startklaar-controle noemt dan de geplande werknemers zonder stofinstructie in het laatste jaar.',
+  'safety.kind.dust-instruction': 'Stofinstructie (kwarts, hardhout, diesel)',
+  'safety.dustYear':
+    'De Codex vraagt om dit te herhalen met tussenpozen van hoogstens één jaar, dus Flie vult één jaar in (art. VI.2-12, § 1). Vroeger als de risico’s veranderen.',
+  'ready.dust.never':
+    'er is stofwerk aangevinkt op een opdracht op {site}, en er is geen stofinstructie genoteerd. Doet deze persoon dat werk of staat die erbij, geef dan eerst de instructie en de nota.',
+  'ready.dust.last':
+    'er is stofwerk aangevinkt op een opdracht op {site}. Laatste stofinstructie genoteerd: {day}, een jaar geleden of langer. De Codex vraagt om dit elk jaar te herhalen.',
+  'office.due.dust': 'Jaarlijkse risicoanalyse voor stof te herhalen: {count}',
 };

@@ -121,6 +121,8 @@ describe('company choices', () => {
       fitnessDecisions: false,
       awayStays: false,
       headcountNotice: false,
+      competentPersons: false,
+      preventionContacts: false,
       premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,

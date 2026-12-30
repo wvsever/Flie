@@ -465,6 +465,9 @@ export interface DemoText {
     readonly place: string;
     readonly theft: string;
     readonly transportLine: string;
+    /** Which work makes quartz dust (BC94), and a change of the work rules (BC108). */
+    readonly dustWork: string;
+    readonly rulesChange: string;
   };
   /** Two invented hazardous products (BC49, ADR 0114). */
   readonly products: {
@@ -831,6 +834,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       place: 'Werfkeet in Mechelen (demo)',
       theft: 'Twee boormachines weg uit de werfkeet. Het slot was geforceerd.',
       transportLine: 'UN 1950, spuitbussen, klasse 2.1 (demo)',
+      dustWork: 'Beton zagen en tegels slijpen (demo)',
+      rulesChange: 'Uurroosters van de zomer (demo)',
     },
     products: {
       foam: 'PU-schuim Voorbeeld (demo)',
@@ -1185,6 +1190,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       place: 'Baraque de chantier à Malines (demo)',
       theft: 'Deux foreuses disparues de la baraque. La serrure était forcée.',
       transportLine: 'UN 1950, aérosols, classe 2.1 (demo)',
+      dustWork: 'Scier du béton et meuler des carreaux (demo)',
+      rulesChange: 'Horaires d’été (demo)',
     },
     products: {
       foam: 'Mousse PU Exemple (démo)',

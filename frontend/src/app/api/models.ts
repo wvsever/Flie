@@ -243,6 +243,7 @@ export type SafetyKind =
   | 'asbestos-training'
   | 'asbestos-simple-training'
   | 'asbestos-refresher'
+  | 'dust-instruction'
   | 'other';
 /** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
 export type TrainingLevel = 'general' | 'intermediate' | 'advanced';
@@ -543,6 +544,8 @@ export interface WorkOrder {
   readonly asbestos?: { readonly answer: string | null; readonly findsOpen: number };
   /** Made for an appliance or a complaint the technician may open (ADR 0176); absent otherwise. */
   readonly serviceJob?: true;
+  /** While the company ticks risky work on orders (BC102, ADR 0237); absent otherwise. */
+  readonly riskyWork?: true;
 }
 
 export interface WorkOrderOutcome {

@@ -15374,4 +15374,409 @@ export const pagesEn = {
     'It counts days in service as art. II.1-2 of the Code on well-being at work does. Other laws count in their own way, so it stays an estimate. A specialist has not reviewed this.',
   'choices.headcount.link': 'Open the estimate',
   'premises.unknownDiesel': 'Not known. Fill in the weight and whether the flame symbol is on it.',
+  'preventionService.title': "The prevention service's bill",
+  'preventionService.hint':
+    'Check what your external prevention service bills, see what is included, and know the last day to give notice.',
+  'preventionService.add': 'Add a year',
+  'preventionService.changing': 'Change the year',
+  'preventionService.years': 'Years',
+  'preventionService.year': 'Year',
+  'preventionService.rate': 'Rate per worker for a full year (€)',
+  'preventionService.rateHint':
+    'As printed on the bill, without VAT. It changes each year. With at most five workers on 30 November of the year before, a lower minimum rate applies (art. II.3-15, § 2): check which one the service used.',
+  'preventionService.billed': 'Fixed amount billed, without VAT (€)',
+  'preventionService.invoice': 'Invoice number',
+  'preventionService.group': 'Rate group (1 to 5)',
+  'preventionService.groupHint':
+    'Construction as main activity (NACE 41, 42, 43) is group 5 (Code, annex II.3-1). Another main activity can have another group: check your contract or bill.',
+  'preventionService.adviser': 'Own prevention adviser with level I or II',
+  'preventionService.adviserHint': 'It decides how often the service visits and what is included.',
+  'preventionService.yes': 'Yes',
+  'preventionService.no': 'No',
+  'preventionService.visited': 'Last visit of the service',
+  'preventionService.rateShown': '{amount} per worker',
+  'preventionService.billedShown': '{amount} billed',
+  'preventionService.groupShown': 'rate group {group}',
+  'preventionService.visitedShown': 'visited on {day}',
+  'preventionService.count': 'Who counts',
+  'preventionService.whole': 'In all twelve months: {count}.',
+  'preventionService.part': 'In a part of the year: {count}.',
+  'preventionService.examined':
+    'Tick who had a service of their own that year, such as an examination: the full amount is then due. Flie keeps no tick and sends none.',
+  'preventionService.month': '{name}: {count} month',
+  'preventionService.months': '{name}: {count} months',
+  'preventionService.expected': 'Expected: {amount} ({full} full amounts and {twelfths} twelfths)',
+  'preventionService.same': 'The bill shows the same amount.',
+  'preventionService.more':
+    'The bill says {billed}: {amount} more than expected. Ask the service which workers it counted.',
+  'preventionService.less': 'The bill says {billed}: {amount} less than expected.',
+  'preventionService.noRate': 'Type the rate from the bill to see the expected amount.',
+  'preventionService.countLaw':
+    'From the engagements of your own workers in Flie: one twelfth of the rate per calendar month with at least one day (Code on well-being at work, art. II.3-15). How apprentices, students and flexi-job workers count is not settled: ask the service. AI review, no lawyer.',
+  'preventionService.notice': 'Ending the contract',
+  'preventionService.lastDay': 'Notice given by {day} ends the contract on {end}.',
+  'preventionService.noticeDay': 'Day you give notice',
+  'preventionService.noticeEnd': 'Notice on {day}: the contract ends on {end}.',
+  'preventionService.noticeLaw':
+    'At least six months from the first day of the next month, always ending on 31 December (art. II.3-13). Your contract may say more: read it first.',
+  'preventionService.included': 'What is included',
+  'preventionService.ask.group':
+    'Which rate group does your service use for you? Type it above to see when the next visit is due.',
+  'preventionService.ask.adviser':
+    'Does the company have its own prevention adviser with level I or II? The next visit depends on it.',
+  'preventionService.ask.visit':
+    'No visit recorded, and no contract under Prevention documents to count the first one from.',
+  'preventionService.firstVisit': 'No visit recorded. The first one is due by {day}.',
+  'preventionService.nextVisit': 'The next visit is due by {day}.',
+  'preventionService.lateVisit':
+    'By the Code a visit was due by {day}, and none is recorded since: ask the service.',
+  'preventionService.includedLaw':
+    'For a company without its own prevention adviser of level I or II (art. II.3-16). With one, the contribution becomes prevention units: ask the service for the balance. Visits: arts. II.3-54 and II.3-55.',
+  'preventionService.missing':
+    'Tick what you asked for and did not get, for a letter to the service.',
+  'preventionService.service.risks': 'Help with the risk analysis',
+  'preventionService.service.measures': 'Proposals for prevention measures',
+  'preventionService.service.health':
+    'Health surveillance: examinations, spontaneous consultations, visits before returning to work',
+  'preventionService.service.health-file':
+    'Access of workers to their health file within five working days',
+  'preventionService.service.screens': 'Help with screen work',
+  'preventionService.service.food': 'Help with food hygiene',
+  'preventionService.service.committee': 'Attending the meetings of the Committee',
+  'preventionService.service.accident': 'Help after a serious accident, up to five hours',
+  'preventionService.service.psychosocial':
+    "A worker's request about psychosocial risks (a formal one: until the employer is told who asked)",
+  'preventionService.service.visits': 'The first and periodic visits to the company',
+  'preventionService.service.advice': 'The advice on the prevention policy',
+  'preventionService.service.inventory': 'The online inventory of what was done',
+  'preventionService.letter': 'Formal notice to the prevention service',
+  'preventionService.letter.to': 'To {service}',
+  'preventionService.letter.date': '{day}',
+  'preventionService.letter.ask':
+    'In return for the fixed minimum contribution our company is entitled to the services of article II.3-16 of the Code on well-being at work. These were not carried out. We put you formally on notice to do so (article II.3-21 of the Code):',
+  'preventionService.letter.answer':
+    'Please tell us in writing on which day each of them will be carried out.',
+  'preventionService.letter.copy':
+    'A copy of this notice has to be put before your advisory committee.',
+  'preventionService.letter.sign': 'Name and signature: …………………………',
+  'preventionService.letterLaw':
+    'Flie sends nothing. If the service clearly stays in default after this notice, the Code says the fixed minimum contribution is not due (art. II.3-21). Whether that is the case can be disputed: ask advice before you stop paying.',
+  'preventionNotice.title': 'Yearly notice about the company doctor',
+  'preventionNotice.intro':
+    'Once a year you remind all workers that they can go to the occupational physician themselves, and you hang up whom they can turn to. Flie prints the sheet; you check and hang it up.',
+  'preventionNotice.add': 'Add a contact',
+  'preventionNotice.change': 'Change the contact',
+  'preventionNotice.kind': 'Who is it',
+  'preventionNotice.kind.adviser': 'Prevention adviser for safety',
+  'preventionNotice.kind.physician': 'Occupational physician',
+  'preventionNotice.kind.psychosocial': 'Adviser for psychosocial aspects',
+  'preventionNotice.kind.confidential': 'Confidential person',
+  'preventionNotice.kind.service': 'External prevention service',
+  'preventionNotice.name': 'Name',
+  'preventionNotice.phone': 'Phone',
+  'preventionNotice.email': 'E-mail',
+  'preventionNotice.reach': 'Type a phone number, an e-mail address or both.',
+  'preventionNotice.worker': 'Own worker (optional)',
+  'preventionNotice.workerHint': "Then the contact goes when this person's data is deleted.",
+  'preventionNotice.noWorker': 'No own worker',
+  'preventionNotice.list': 'Whom workers can turn to',
+  'preventionNotice.none': 'No contacts yet.',
+  'preventionNotice.missing': 'Not recorded yet: {kinds}.',
+  'preventionNotice.sheet': 'The sheet to hang up',
+  'preventionNotice.never': 'Not printed yet.',
+  'preventionNotice.again': 'A contact changed after you printed it on {day}. Print again.',
+  'preventionNotice.next': 'Printed on {day}. Due again by {next}.',
+  'preventionNotice.languages': 'Languages on the sheet',
+  'preventionNotice.translated':
+    'Written and translated by AI: let somebody who speaks the language read it first.',
+  'preventionNotice.hang':
+    'Hang the sheet where everybody passes, such as the depot and the site cabin.',
+  'preventionNotice.printedToday': 'I printed it today',
+  'preventionNotice.printed': 'Printed on {day}',
+  'preventionNotice.tell': 'Tell in person',
+  'preventionNotice.tellHint':
+    'Your own workers without a login in Flie. The law asks you to remind all workers and does not say how: make sure the others see the sheet or get a message too.',
+  'preventionNotice.tellNone': 'Everybody has a login.',
+  'preventionNotice.law':
+    'Code on well-being at work, arts. I.2-17, I.4-9 and I.4-71/4. The law asks for the reminder once a year and gives no number for the visit before returning to work. Whether a screen counts as an easily accessible place is not settled, so print the sheet. AI review, no lawyer.',
+  'office.due.doctorNotice': 'Yearly notice about the company doctor to print: {count}',
+  'choices.preventionContacts.title': 'Yearly notice about the company doctor',
+  'choices.preventionContacts.question':
+    'Do you want Flie to keep your prevention contacts, print the notice and remind you each year?',
+  'choices.preventionContacts.on': 'Yes, encrypted',
+  'choices.preventionContacts.what':
+    "Name, phone and e-mail of your prevention advisers, the external service and a confidential person if you have one. Nothing about anybody's health. Only administrators see it here, and they can always remove it.",
+  'choices.preventionContacts.law':
+    'An employer reminds all workers every year that they can ask for a consultation, and shows the names in an easy place (Code on well-being at work, arts. I.4-9 and I.2-17). Flie blocks nothing.',
+  'choices.preventionContacts.link': 'Open the notice',
+  'office.due.workRules': 'Work rules to send or look at again: {count}',
+  'workRulesText.title': 'Keep the work rules up to date',
+  'workRulesText.intro':
+    'What the work rules must hold, the steps of a change and where a copy lies. You write the text and send the copy yourself: Flie does not read the rules and does not say whether they are in order.',
+  'workRulesText.contents': 'What must be in it',
+  'workRulesText.allTicked': 'Every line has an answer.',
+  'workRulesText.open': 'Lines missing or not ticked yet: {count}',
+  'workRulesText.neverReviewed': 'Nobody noted yet when the whole text was last looked at.',
+  'workRulesText.reviewDue': 'The whole text was last looked at on {day}, more than a year ago.',
+  'workRulesText.lastReviewed': 'The whole text was last looked at on {day}.',
+  'workRulesText.reviewed': 'I looked at the whole text today',
+  'workRulesText.contentsLaw':
+    'Act of 8 April 1965, art. 6, § 1. Shifts, flexible, floating or alternating weekly hours ask more (arts. 6, § 1, 1°, 6/1 and 6/2). Other laws add contents, such as whom to contact about psychosocial risks and the policy on alcohol and drugs. AI review, no lawyer.',
+  'workRulesText.law': 'Art. 6, § 1, {law}',
+  'workRulesText.since': 'asked since {day}',
+  'workRulesText.changed': 'this rule changed on {day}',
+  'workRulesText.notTicked': 'not in it, or not looked at yet',
+  'workRulesText.answer.yes': 'In it',
+  'workRulesText.answer.no': 'Missing',
+  'workRulesText.answer.not-needed': 'Not for us',
+  'workRulesText.item.hours':
+    'Start and end of the working day, breaks and days off, or the framework of normal working time',
+  'workRulesText.item.part-time':
+    'Part-time workers with variable hours: when they can work, and how and how early they get their schedule',
+  'workRulesText.item.measuring': 'How work is measured and checked to set the pay',
+  'workRulesText.item.pay': 'How, when and where pay is paid',
+  'workRulesText.item.ending':
+    'How the contract is ended: formalities, notice periods and the time to appeal, or a reference to the law',
+  'workRulesText.item.urgent': 'Urgent reasons that can end the contract without notice',
+  'workRulesText.item.supervisors': 'Rights and duties of supervising staff',
+  'workRulesText.item.penalties': 'Penalties, the amount and use of fines, and what they punish',
+  'workRulesText.item.appeal': 'How a worker can contest a penalty',
+  'workRulesText.item.first-aider': 'Where the person who gives first aid can be reached',
+  'workRulesText.item.first-aid-box': 'Where the first-aid box is',
+  'workRulesText.item.holidays':
+    'How long yearly holidays last and how they are given, or a reference to the law',
+  'workRulesText.item.closure': 'Dates of the collective holiday',
+  'workRulesText.item.sick-holiday': 'What a worker does when falling ill during holidays',
+  'workRulesText.item.council': 'Names of the members of the works council',
+  'workRulesText.item.committee':
+    'Names of the members of the committee for prevention and protection',
+  'workRulesText.item.delegation': 'Names of the members of the union delegation',
+  'workRulesText.item.doctors':
+    'Doctors a worker can turn to after an accident when living far from the company’s medical service',
+  'workRulesText.item.inspection': 'Address of the inspectorates',
+  'workRulesText.item.agreements':
+    'Collective agreements that apply, and the joint committee they come from',
+  'workRulesText.item.archive':
+    'Who keeps electronic contracts and documents, and how a worker reaches them',
+  'workRulesText.item.training': 'The right to training, or a reference to the rules on it',
+  'workRulesText.item.social-security':
+    'The social security institution that receives the contributions',
+  'workRulesText.item.sick-contact':
+    'How contact is kept with workers who are unfit for work: who does it and how often',
+  'workRulesText.flieHours': 'In Flie: {days}, between {from} and {to}{week}',
+  'workRulesText.weekly': 'a week',
+  'workRulesText.flieClosure': 'In Flie: {days}',
+  'workRulesText.flieHolds': 'In Flie: {text}',
+  'workRulesText.changes': 'A new text or a change',
+  'workRulesText.council': 'The company has a works council',
+  'workRulesText.councilNote':
+    'With a works council another procedure applies: the council itself sets the rules (Act of 8 April 1965, art. 11). Flie does not follow it. The copies to the inspectorate, the workers and the sites stay needed.',
+  'workRulesText.what': 'What changes',
+  'workRulesText.procedure': 'How it changes',
+  'workRulesText.procedureHint': 'Choose “without” only for the changes listed below the form.',
+  'workRulesText.posting': 'Posted, with fifteen days for remarks',
+  'workRulesText.exempt': 'Without the fifteen days',
+  'workRulesText.postedOn': 'Posted on',
+  'workRulesText.postedHint': 'Needed when it is posted.',
+  'workRulesText.remarks': 'Remarks of workers',
+  'workRulesText.remarksNo': 'None',
+  'workRulesText.remarksYes': 'Yes',
+  'workRulesText.startsOn': 'Takes effect on',
+  'workRulesText.startsHint':
+    'Needed without the fifteen days, and after remarks were settled. Otherwise leave it empty: Flie counts it.',
+  'workRulesText.sentOn': 'Copy sent to the inspectorate on',
+  'workRulesText.handedOn': 'Every worker had a copy on',
+  'workRulesText.exemptLaw':
+    'Without the fifteen days (art. 14), among others: the dates of the collective holiday and replacement days; holiday length; the names of council, committee and delegation members; the addresses of the inspectorates; the place of first aid; notice periods and the formalities for ending a contract; the collective agreements; and illness during holidays. Not the urgent reasons, training, the social security institution or contact during illness: post those. A copy still goes to the inspectorate.',
+  'workRulesText.step.posted': 'Posted on {day}. Every worker can ask for a copy of the draft.',
+  'workRulesText.step.remarks':
+    'Workers can write remarks through {day}. Then send the register to the inspectorate.',
+  'workRulesText.step.conciliation':
+    'There were remarks. The inspectorate passes them on within four days: post them. It then has thirty days to conciliate. If that works, the change takes effect on the eighth day after; if not, the joint committee decides. Fill in the day when you know it.',
+  'workRulesText.step.ifNone':
+    'The next days count only when nobody made a remark, to you or to the inspectorate.',
+  'workRulesText.step.exempt': 'Changed without the fifteen days.',
+  'workRulesText.step.effective':
+    'Takes effect on {day}. Date and sign the text. If it was posted, also state in it that the workers were duly consulted.',
+  'workRulesText.step.send': 'Send a copy to the inspectorate by {day}.',
+  'workRulesText.step.sent': 'Copy sent to the inspectorate on {day}.',
+  'workRulesText.step.hand': 'Give every worker a copy, and put one on every site.',
+  'workRulesText.step.handed': 'Every worker had a copy on {day}.',
+  'workRulesText.stepsLaw':
+    'Act of 8 April 1965, arts. 12 to 15. According to FPS Employment the copy goes to the regional office of the labour inspectorate for social laws (Toezicht op de Sociale Wetten / Contrôle des lois sociales), also online: www.arbeidsreglement.belgie.be or www.reglementdetravail.belgique.be. AI review, no lawyer.',
+  'workRulesText.sites': 'A copy on every site',
+  'workRulesText.sitesOpen': 'No copy of the latest text noted for: {sites}',
+  'workRulesText.siteMissing': 'No copy noted',
+  'workRulesText.siteOld': 'Copy placed on {day}, before the latest text',
+  'workRulesText.siteThere': 'Copy placed on {day}',
+  'workRulesText.place': 'A copy lies there today',
+  'workRulesText.placeOne': 'A copy lies on {site} today',
+  'workRulesText.noSites': 'No active sites.',
+  'workRulesText.sitesLaw':
+    'A copy lies at every place where the company has workers (art. 15). Whether an electronic copy is enough is not known.',
+  'workRulesText.notice': 'Where to read the work rules',
+  'workRulesText.noticeWhere':
+    'Hang this where everybody can see and reach it; post drafts in the same place.',
+  'workRulesText.noticeText': 'You can read the work rules and their changes here: {place}',
+  'workRulesText.noticeRight':
+    'You can read them at any time, without asking anyone. The employer also gives you a copy.',
+  'workRulesText.dated': 'Date and signature of the employer:',
+  'workRulesText.remarksSheet': 'Remarks on the draft of the work rules',
+  'workRulesText.remarksFor': 'Draft: {name}. Remarks can be written from {from} through {to}.',
+  'workRulesText.remarksBlank':
+    'Draft: ………………………………… Posted on: ……………… Remarks can be written for fifteen days from that day.',
+  'workRulesText.remarksRight':
+    'Within the same fifteen days you can also send your remarks, signed, to the inspectorate, which may not make your name known. Your staff representatives or union delegation can do both for you.',
+  'workRulesText.signSheet': 'Received a copy of the work rules',
+  'workRulesText.signText': 'I received a copy of the work rules or of the change of: ………………………………',
+  'workRulesText.signLaw':
+    'Without a copy the rules cannot be held against that worker (art. 4). The law asks a signature from students only; for the others it is your proof.',
+  'workRulesText.day': 'Day',
+  'workRulesText.name': 'Name',
+  'workRulesText.remark': 'Remark',
+  'workRulesText.signature': 'Signature',
+  'competent.title': 'Competent people for risky work',
+  'competent.intro':
+    'Note whom your company considers competent for demolition, formwork and props, heavy structures and scaffolds. The ready-to-start check then asks who supervises when nobody on this list is planned; for a scaffold it asks for the inspection.',
+  'competent.add': 'Add a person',
+  'competent.change': 'Change the person',
+  'competent.worker': 'Worker',
+  'competent.workerHint': 'Only people who work with you today and are not on the list yet.',
+  'competent.kinds': 'Competent for',
+  'competent.reason': 'Why (optional)',
+  'competent.reasonHint': 'For example a training or years of experience. Nothing about health.',
+  'competent.list': 'On the list',
+  'competent.none': 'Nobody yet.',
+  'competent.decide':
+    'The law does not say which diploma or experience makes somebody competent. Your company decides, with your prevention adviser. This list is no proof of competence.',
+  'competent.scaffold':
+    'Scaffolds are different: whoever you name must have learned it through training (Code on well-being at work, art. IV.5-7); experience alone is not enough. Whoever builds, changes, takes down or works on them also needs training (arts. IV.5-14 and IV.5-15). Keep those trainings in the dossier.',
+  'risk.title': 'Risky work on this order',
+  'risk.intro':
+    'Flie does not read this from the text of the order: somebody in the office ticks it. A tick blocks nothing; the ready-to-start check then asks a question.',
+  'risk.link': 'Risky work',
+  'risk.kind.demolition': 'Dangerous demolition',
+  'risk.kind.formwork': 'Formwork, temporary props and shoring',
+  'risk.kind.structure': 'Metal or concrete structures and prefab parts',
+  'risk.kind.scaffold': 'Scaffold',
+  'risk.hint.demolition':
+    'Planned and carried out only under the supervision of a competent person, when the work can be dangerous. The law does not list when it is; your company judges.',
+  'risk.hint.formwork': 'Put up and taken down only under the supervision of a competent person.',
+  'risk.hint.structure':
+    'Assembled and taken down only under the supervision of a competent person.',
+  'risk.hint.scaffold':
+    'Inspected by a competent person before use, periodically, and after a change, a period without use or bad weather. Does your own crew use it, also when somebody else built it? Then your company names its own competent person (Code, arts. IV.5-7 and IV.5-13): do not tick “subcontractor”.',
+  'risk.marked': 'This order contains this work',
+  'risk.bySubcontractor': 'A subcontractor does it and their own person sees to it',
+  'risk.lastOn': 'Last day of this work (optional)',
+  'risk.lastOnHint': 'Leave empty when it is only the planned day.',
+  'risk.repeatDays': 'New inspection after how many days (optional)',
+  'risk.repeatHint':
+    'The law asks for regular inspections and gives no number. Your company chooses it.',
+  'risk.notMarked': 'Not ticked for this order.',
+  'risk.saidOwn': 'Ticked by the office.',
+  'risk.saidSubcontractor': 'Ticked by the office: the subcontractor’s own person sees to it.',
+  'risk.until': 'Until {day}.',
+  'risk.law':
+    'Royal decree of 25 January 2001 on temporary or mobile construction sites, annex III, part B, section II, points 6, 11 and 12. Not settled: who is competent, whether supervision means the whole day, and when demolition is dangerous. AI review, no lawyer.',
+  'scaffold.title': 'Scaffold inspections',
+  'scaffold.hint':
+    'Note each time somebody competent looks over the scaffold here. It also works without a signal.',
+  'scaffold.add': 'Record an inspection',
+  'scaffold.day': 'Day of the inspection',
+  'scaffold.remark': 'What you saw',
+  'scaffold.remarkHint':
+    'Needed for a remark or for “Do not use”. Name the scaffold when there is more than one, and no people.',
+  'scaffold.result': 'What did you find?',
+  'scaffold.result.in-order': 'In order',
+  'scaffold.result.remark': 'Remark',
+  'scaffold.result.do-not-use': 'Do not use',
+  'scaffold.list': 'Inspections on this site',
+  'scaffold.none': 'No inspections yet.',
+  'scaffold.state.never': 'No inspection recorded on this site yet.',
+  'scaffold.state.do-not-use':
+    'The last inspection says: do not use. Record a new one once it is repaired.',
+  'scaffold.state.weather':
+    'Work stopped for the weather on {day}, and no inspection is recorded since.',
+  'scaffold.law':
+    'Royal decree of 25 January 2001, annex III, part B, section II, point 6: inspected by a competent person before use, periodically, and after any change, a period without use, bad weather, an earthquake or anything else that may have harmed its strength or stability. Flie knows only the weather stops recorded here. It looks at the last inspection of the whole site, so with several scaffolds, or a new one, check each yourself. AI review, no lawyer.',
+  'ready.openRisks': 'Open risky work',
+  'ready.code.risk-supervisor':
+    '{site}: this work is on the order ({kind}), and nobody from your list of competent people is planned there. Who supervises?',
+  'ready.scaffold.never': '{site}: no scaffold inspection is recorded. Who inspects it before use?',
+  'ready.scaffold.do-not-use':
+    '{site}: the scaffold inspection of {day} says “do not use”, and no later one is recorded.',
+  'ready.scaffold.weather':
+    '{site}: work stopped for the weather on {day}, and no scaffold inspection is recorded since.',
+  'ready.scaffold.interval':
+    '{site}: the last scaffold inspection was on {day}, longer ago than your company chose.',
+  'ready.scaffold.nobody': 'Nobody from your list for scaffolds is planned there.',
+  'choices.competentPersons.title': 'Competent person for risky work',
+  'choices.competentPersons.question':
+    'Do you want Flie to ask who supervises demolition, props and heavy structures, and whether a scaffold was inspected?',
+  'choices.competentPersons.on': 'Yes, encrypted',
+  'choices.competentPersons.what':
+    'A list of the people your company considers competent, for administrators only; a tick on work orders; and scaffold inspections a supervisor records on site. You can always remove it.',
+  'choices.competentPersons.law':
+    'Some work on construction sites may only be done under the supervision of a competent person, and scaffolds are inspected by one (royal decree of 25 January 2001, annex III). The law does not say who is competent. Flie blocks nothing.',
+  'choices.competentPersons.link': 'Open the list',
+  'dust.title': 'Dust from stone, wood and diesel',
+  'dust.intro':
+    'Choose which of these your work makes. Flie then prints the note for the workers, reminds you before a year has passed, and lets you tick it on an order. As long as nothing is on this list, nothing changes anywhere.',
+  'dust.kinds': 'What our work makes',
+  'dust.none': 'Nothing chosen yet.',
+  'dust.kind': 'Kind of dust',
+  'dust.kind.quartz': 'Quartz dust (sawing, grinding or drilling concrete, stone, brick, tiles)',
+  'dust.kind.hardwood': 'Hardwood dust',
+  'dust.kind.diesel': 'Diesel engine exhaust',
+  'dust.changeOne': 'Change: {kind}',
+  'dust.removeOne': 'Remove: {kind}',
+  'dust.work': 'Which work makes it (optional)',
+  'dust.workHint': 'Printed on the note. No names of people.',
+  'dust.water': 'Working wet',
+  'dust.extraction': 'Extraction',
+  'dust.vacuum': 'Construction vacuum cleaner',
+  'dust.mask': 'Mask',
+  'dust.maskHint': 'Which mask is enough follows from your risk analysis.',
+  'dust.mask.ffp2': 'FFP2',
+  'dust.mask.ffp3': 'FFP3',
+  'dust.mask.half-mask': 'Half mask with P3 filter',
+  'dust.mask.powered': 'Powered-air mask or hood',
+  'dust.mask.other': 'Another',
+  'dust.analysisOn': 'Day of the last risk analysis',
+  'dust.analysisHint': 'You make it with your prevention service; Flie only keeps the day.',
+  'dust.analysisNone': 'No date recorded for the risk analysis.',
+  'dust.analysisLast':
+    'Last risk analysis: {day}. Repeat it by {until}, and sooner when the work changes.',
+  'dust.analysisPast': 'Last risk analysis: {day}, a year ago or longer.',
+  'dust.analysisLaw':
+    'The Code asks for this risk analysis at least once a year and at every change that may affect exposure (art. VI.2-3).',
+  'dust.note': 'The note for each worker',
+  'dust.noteHint':
+    'Written by AI from the measures above. Let your prevention adviser read and complete it: the law asks that it holds all information and instructions for the work.',
+  'dust.people': 'Who had the instruction',
+  'dust.peopleHint':
+    'The Code asks to train workers and give them the note, and to repeat it at intervals of no more than one year while they work in the risk zones, and sooner if the risks change. Only the day is kept, with the safety records of the worker.',
+  'dust.day': 'Day of the instruction',
+  'dust.who': 'Who was there',
+  'dust.never': 'no dust instruction recorded',
+  'dust.last': 'last dust instruction recorded on {day}',
+  'dust.record': 'Record the instruction',
+  'dust.young':
+    'Young, apprentice or student worker: this work is forbidden unless the conditions of the Code are met (arts. X.3-8 to X.3-11). Ask your prevention adviser first.',
+  'dust.nameList':
+    'The employer also makes a list of the workers with the exposure they had, which the medical service keeps, and has them see the occupational physician before and during this work (arts. VI.2-12, § 3, and VI.2-14). Flie does not make that list; ask your prevention service. The Code also asks for two lockers per worker, one shower per three workers who finish together (art. VI.2-9), and training for the members of the Committee.',
+  'dust.law':
+    'Work exposing people to respirable quartz dust, hardwood dust or diesel exhaust is on the list of the Code on well-being at work (annex VI.2-2). Not settled: when a very small job counts, and whether boards such as MDF count as hardwood. You determine who is exposed, how much and how long in your risk analysis, with your prevention service (art. VI.2-3); Flie does not. AI review, no lawyer.',
+  'risk.kind.dust': 'Dust from stone, hardwood or diesel exhaust',
+  'risk.hint.dust':
+    'The ready-to-start check then names planned workers without a dust instruction in the last year.',
+  'safety.kind.dust-instruction': 'Dust instruction (quartz, hardwood, diesel)',
+  'safety.dustYear':
+    'The Code asks to repeat it at intervals of no more than one year, so Flie fills in one year (art. VI.2-12, § 1). Sooner when the risks change.',
+  'ready.dust.never':
+    'dust work is ticked on an order on {site}, and no dust instruction is recorded. If this person does or stands near that work, give the instruction and the note first.',
+  'ready.dust.last':
+    'dust work is ticked on an order on {site}. Last dust instruction recorded: {day}, a year ago or longer. The Code asks to repeat it every year.',
+  'office.due.dust': 'Yearly risk analysis for dust to repeat: {count}',
 } as const;

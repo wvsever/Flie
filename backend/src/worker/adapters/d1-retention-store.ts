@@ -111,6 +111,12 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'fire-part': 'SELECT 1 FROM fire_parts r WHERE r.id = a.resource_id',
   'fire-drill': 'SELECT 1 FROM fire_drills r WHERE r.id = a.resource_id',
   'project-reference': 'SELECT 1 FROM project_references r WHERE r.id = a.resource_id',
+  'prevention-service-year': 'SELECT 1 FROM prevention_service_years r WHERE r.id = a.resource_id',
+  'prevention-notice': 'SELECT 1 FROM prevention_notices r WHERE r.id = a.resource_id',
+  'work-rules-item': 'SELECT 1 FROM work_rules_items r WHERE r.id = a.resource_id',
+  'work-rules-change': 'SELECT 1 FROM work_rules_changes r WHERE r.id = a.resource_id',
+  'work-rules-copy': 'SELECT 1 FROM work_rules_copies r WHERE r.id = a.resource_id',
+  'dust-kind': 'SELECT 1 FROM dust_kinds r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   // The second table holds lines that were not sealed yet (ADR 0201).
@@ -138,6 +144,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'nine-points': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'fitness-decision': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'away-stay': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'competent-person': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'scaffold-inspection': 'SELECT 1 FROM scaffold_inspections r WHERE r.id = a.resource_id',
+  'prevention-contact': 'SELECT 1 FROM sealed_company_records r WHERE r.id = a.resource_id',
   'working-partner': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'company-contact': 'SELECT 1 FROM sealed_employer_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
@@ -228,6 +237,7 @@ const WORKER_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM sick_pay_claims t WHERE t.worker_id = w.id)
   -- Encrypted records (ADR 0153) go with their engagement or by the year of the request.
   OR EXISTS (SELECT 1 FROM sealed_worker_records t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM sealed_company_records t WHERE t.worker_id = w.id)
   -- A training goes whole, with everybody who followed it (BC74).
   OR EXISTS (SELECT 1 FROM training_attendance t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
@@ -394,6 +404,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM sealed_worker_records WHERE id IN (
      SELECT r.id FROM sealed_worker_records r WHERE r.kept_from < ?1 AND ?2 IS NOT NULL
      ORDER BY r.kept_from, r.id LIMIT ?3)`,
+  },
+  // An own worker on the notice about the company doctor (ADR 0235), once their work here ended
+  // before the cutoff day.
+  {
+    sql: `DELETE FROM sealed_company_records WHERE id IN (
+     SELECT r.id FROM sealed_company_records r JOIN engagements e ON e.worker_id = r.worker_id
+     GROUP BY r.id HAVING MAX(COALESCE(e.ends_on, '9999')) < ?1 LIMIT ?3)`,
   },
   // People at a company (ADR 0203): a working partner whose activity ended before the cutoff, and
   // everybody at a company archived before it.
@@ -949,6 +966,24 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM equipment_inspections WHERE id IN (
      SELECT e.id FROM equipment_inspections e WHERE COALESCE(e.next_on, e.inspected_on) < ?1
      ORDER BY e.inspected_on, e.id LIMIT ?3)`,
+  },
+  // A year of the prevention service's bill (BC107, ADR 0234) that ended before the cutoff day.
+  {
+    sql: `DELETE FROM prevention_service_years WHERE id IN (
+     SELECT y.id FROM prevention_service_years y WHERE y.year < CAST(substr(?1, 1, 4) AS INTEGER)
+     ORDER BY y.year, y.id LIMIT ?3)`,
+  },
+  // A printed notice about the company doctor (BC110, ADR 0235) before the cutoff day.
+  {
+    sql: `DELETE FROM prevention_notices WHERE id IN (
+     SELECT n.id FROM prevention_notices n WHERE n.printed_on < ?1
+     ORDER BY n.printed_on, n.id LIMIT ?3)`,
+  },
+  // A scaffold inspected (BC102, ADR 0237) before the cutoff day; the rest goes with its site.
+  {
+    sql: `DELETE FROM scaffold_inspections WHERE id IN (
+     SELECT i.id FROM scaffold_inspections i WHERE i.inspected_on < ?1
+     ORDER BY i.inspected_on, i.id LIMIT ?3)`,
   },
   // What a vehicle cost (BC45, ADR 0215) before the cutoff day; the rest goes with its vehicle.
   {

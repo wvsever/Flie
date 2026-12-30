@@ -346,6 +346,30 @@ export type RouteId =
   | 'projectReference.remove'
   | 'projectReferences.finished'
   | 'project.referenceAnswer.save'
+  | 'dustKinds.list'
+  | 'dustKinds.add'
+  | 'dustKind.update'
+  | 'dustKind.remove'
+  | 'workRulesCopies.list'
+  | 'workRulesCopies.add'
+  | 'workRulesCopy.update'
+  | 'workRulesCopy.remove'
+  | 'workRulesChanges.list'
+  | 'workRulesChanges.add'
+  | 'workRulesChange.update'
+  | 'workRulesChange.remove'
+  | 'workRulesItems.list'
+  | 'workRulesItems.add'
+  | 'workRulesItem.update'
+  | 'workRulesItem.remove'
+  | 'preventionNotices.list'
+  | 'preventionNotices.add'
+  | 'preventionNotice.update'
+  | 'preventionNotice.remove'
+  | 'preventionServiceYears.list'
+  | 'preventionServiceYears.add'
+  | 'preventionServiceYear.update'
+  | 'preventionServiceYear.remove'
   | 'vehicleLoads.list'
   | 'vehicleLoads.add'
   | 'vehicleLoad.update'
@@ -441,6 +465,14 @@ export type RouteId =
   | 'awayStays.add'
   | 'awayStay.update'
   | 'awayStay.remove'
+  | 'competentPersons.list'
+  | 'competentPersons.add'
+  | 'competentPerson.update'
+  | 'competentPerson.remove'
+  | 'preventionContacts.list'
+  | 'preventionContacts.add'
+  | 'preventionContact.update'
+  | 'preventionContact.remove'
   | 'fitnessDecisions.list'
   | 'fitnessDecisions.add'
   | 'fitnessDecision.update'
@@ -479,6 +511,12 @@ export type RouteId =
   | 'pollutionPhoto.get'
   | 'pollutionPhoto.put'
   | 'pollutionPhoto.remove'
+  | 'workOrder.risks.get'
+  | 'workOrder.risks.put'
+  | 'worksite.scaffolds.get'
+  | 'worksite.scaffolds.add'
+  | 'scaffoldInspection.update'
+  | 'scaffoldInspection.remove'
   | 'worksite.signs.get'
   | 'worksite.signs.remove'
   | 'worksite.signs.addContact'
@@ -1457,6 +1495,48 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/projects/:id/reference-answer',
     methods: { PUT: 'project.referenceAnswer.save' },
   },
+  {
+    path: '/prevention-service-years',
+    methods: { GET: 'preventionServiceYears.list', POST: 'preventionServiceYears.add' },
+  },
+  {
+    path: '/prevention-service-years/:id',
+    methods: { PUT: 'preventionServiceYear.update', DELETE: 'preventionServiceYear.remove' },
+  },
+  {
+    path: '/prevention-notices',
+    methods: { GET: 'preventionNotices.list', POST: 'preventionNotices.add' },
+  },
+  {
+    path: '/prevention-notices/:id',
+    methods: { PUT: 'preventionNotice.update', DELETE: 'preventionNotice.remove' },
+  },
+  {
+    path: '/work-rules-items',
+    methods: { GET: 'workRulesItems.list', POST: 'workRulesItems.add' },
+  },
+  {
+    path: '/work-rules-items/:id',
+    methods: { PUT: 'workRulesItem.update', DELETE: 'workRulesItem.remove' },
+  },
+  {
+    path: '/work-rules-changes',
+    methods: { GET: 'workRulesChanges.list', POST: 'workRulesChanges.add' },
+  },
+  {
+    path: '/work-rules-changes/:id',
+    methods: { PUT: 'workRulesChange.update', DELETE: 'workRulesChange.remove' },
+  },
+  {
+    path: '/work-rules-copies',
+    methods: { GET: 'workRulesCopies.list', POST: 'workRulesCopies.add' },
+  },
+  {
+    path: '/work-rules-copies/:id',
+    methods: { PUT: 'workRulesCopy.update', DELETE: 'workRulesCopy.remove' },
+  },
+  { path: '/dust-kinds', methods: { GET: 'dustKinds.list', POST: 'dustKinds.add' } },
+  { path: '/dust-kinds/:id', methods: { PUT: 'dustKind.update', DELETE: 'dustKind.remove' } },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {
     path: '/vehicle-loads/:id',
@@ -1578,6 +1658,18 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/sign-rounds/:id', methods: { PUT: 'signRound.update' } },
   { path: '/missing-sign-rounds', methods: { GET: 'signRounds.missing' } },
   { path: '/sign-calls/:id', methods: { PUT: 'signCall.update' } },
+  {
+    path: '/work-orders/:id/risks',
+    methods: { GET: 'workOrder.risks.get', PUT: 'workOrder.risks.put' },
+  },
+  {
+    path: '/worksites/:id/scaffold-inspections',
+    methods: { GET: 'worksite.scaffolds.get', POST: 'worksite.scaffolds.add' },
+  },
+  {
+    path: '/scaffold-inspections/:id',
+    methods: { PUT: 'scaffoldInspection.update', DELETE: 'scaffoldInspection.remove' },
+  },
   { path: '/sign-records/:id', methods: { DELETE: 'signRecord.remove' } },
   {
     path: '/sign-records/:id/photos/:photoId',
@@ -1683,6 +1775,22 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/nine-points/:id',
     methods: { PUT: 'ninePoint.update', DELETE: 'ninePoint.remove' },
+  },
+  {
+    path: '/prevention-contacts',
+    methods: { GET: 'preventionContacts.list', POST: 'preventionContacts.add' },
+  },
+  {
+    path: '/prevention-contacts/:id',
+    methods: { PUT: 'preventionContact.update', DELETE: 'preventionContact.remove' },
+  },
+  {
+    path: '/competent-persons',
+    methods: { GET: 'competentPersons.list', POST: 'competentPersons.add' },
+  },
+  {
+    path: '/competent-persons/:id',
+    methods: { PUT: 'competentPerson.update', DELETE: 'competentPerson.remove' },
   },
   { path: '/away-stays', methods: { GET: 'awayStays.list', POST: 'awayStays.add' } },
   {

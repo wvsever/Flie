@@ -155,6 +155,14 @@ const fitness = (over: Fields = {}): Fields => ({
   nextOn: '2027-11-03',
   ...over,
 });
+const competent = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  engagementId: ENGAGEMENT,
+  kinds: ['demolition'],
+  reason: 'Ten years of demolition',
+  ...over,
+});
 const POINTS = 'aCompany aPerson bCompany bPerson cCompany cPerson d e f gFact gFreedom h i';
 const ninePoints = (over: Fields = {}): Fields => ({
   id: crypto.randomUUID(),
@@ -188,6 +196,15 @@ const REGISTERS = [
     make: stay,
     change: { days: 4 },
     secret: '2026-11-0',
+  },
+  {
+    path: 'competent-persons',
+    choice: 'competentPersons',
+    type: 'competent-person',
+    section: 'competentPersons',
+    make: competent,
+    change: { kinds: ['scaffold'] },
+    secret: 'Ten years of demolition',
   },
   {
     path: 'nine-points',

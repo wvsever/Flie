@@ -5717,6 +5717,159 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/risks:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorkOrderRisks
+      summary: Risky work ticked on an order (administrators and the site's supervisor, BC102, ADR 0237).
+      responses:
+        '200':
+          description: kinds is empty while the company follows none.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkOrderRisks' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveWorkOrderRisk
+      summary: Tick one kind of risky work on an order, or take the tick back (administrators).
+      description: >-
+        The same tick again changes nothing. lastOn is not before the planned day (422 order). repeatDays is for a
+        scaffold only. 409 choice-off for a kind the company does not follow. It holds no shift.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [kind, marked]
+              properties:
+                kind: { $ref: '#/components/schemas/RiskKind' }
+                marked: { type: boolean }
+                bySubcontractor: { type: boolean }
+                lastOn: { type: [string, 'null'], format: date }
+                repeatDays: { type: [integer, 'null'], minimum: 1, maximum: 90 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkOrderRisks' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/scaffold-inspections:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listScaffoldInspections
+      summary: The scaffold inspections of a site (administrators and its supervisor, BC102, ADR 0237).
+      description: While the company choice competentPersons is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: Oldest first; stoppedOn is the last weather stop there.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  [enabled, siteLabel, address, region, country, today, inspections, stoppedOn]
+                properties:
+                  enabled: { type: boolean }
+                  siteLabel: { type: string }
+                  address: { type: string }
+                  region: { type: [string, 'null'] }
+                  country: { type: string }
+                  today: { type: string, format: date }
+                  stoppedOn: { type: [string, 'null'], format: date }
+                  inspections:
+                    type: array
+                    items: { $ref: '#/components/schemas/ScaffoldInspection' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addScaffoldInspection
+      summary: Record a scaffold the caller inspected; sent from the phone's outbox.
+      description: >-
+        The id is chosen by the phone: the same inspection again answers 200. Anything but in-order needs a remark. The
+        result and the remark are kept encrypted. 409 switched-off, site-archived, too-many-records at 1000,
+        mutation-reused; 503 personal-data-key-missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ScaffoldInspectionFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/ScaffoldInspection' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /scaffold-inspections/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateScaffoldInspection
+      summary: Correct a scaffold inspection against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ScaffoldInspectionFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/ScaffoldInspection' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeScaffoldInspection
+      summary: Remove a scaffold inspection.
+      description: >-
+        Also while the choice is off and without the encryption key. A supervisor removes what they recorded themselves.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /work-orders/{id}/asbestos-finds:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10297,7 +10450,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [papers, tasks, tools, damage, premises, payDays, headcount]
+                required: [papers, tasks, tools, damage, premises, payDays, headcount, doctorNotice, workRules, dust]
                 properties:
                   papers: { type: integer }
                   tasks: { type: integer }
@@ -10307,6 +10460,21 @@ paths:
                     { type: integer, description: Days at own buildings within 30 days or past. }
                   payDays: { type: integer, description: Own pay days within 7 days or late. }
                   headcount: { type: integer, description: 0 while headcountNotice is off. }
+                  dust:
+                    {
+                      type: integer,
+                      description: Kinds of dust whose last risk analysis is at least eleven months old (BC94).,
+                    }
+                  workRules:
+                    {
+                      type: integer,
+                      description: Changes of the work rules without a noted copy to the inspectorate and a yearly look that is due (BC108).,
+                    }
+                  doctorNotice:
+                    {
+                      type: integer,
+                      description: 1 when the yearly notice about the company doctor is due (BC110).,
+                    }
         '403': { $ref: '#/components/responses/Problem' }
   /company-papers:
     get:
@@ -11451,6 +11619,594 @@ paths:
     delete:
       operationId: removeVehicleCost
       summary: Remove a cost.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /prevention-service-years:
+    get:
+      operationId: listPreventionServiceYears
+      summary: What the external prevention service billed per year, newest first (administrators, BC107, ADR 0234).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionServiceYear' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionServiceYear
+      summary: Add a year of the external prevention service.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 100 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionServiceYearFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionServiceYear' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionServiceYear' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /prevention-service-years/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePreventionServiceYear
+      summary: Change a year of the external prevention service against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionServiceYearFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionServiceYear' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePreventionServiceYear
+      summary: Remove a year of the external prevention service.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /prevention-notices:
+    get:
+      operationId: listPreventionNotices
+      summary: When the yearly notice about the company doctor was printed, newest first (administrators, BC110, ADR 0235).
+      responses:
+        '200':
+          description: Its lines; enabled is false while the company choice is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionNotice
+      summary: Add a printed notice about the company doctor.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 200 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionNoticeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionNotice' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionNotice' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /prevention-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePreventionNotice
+      summary: Change a printed notice about the company doctor against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionNoticeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePreventionNotice
+      summary: Remove a printed notice about the company doctor.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-rules-items:
+    get:
+      operationId: listWorkRulesItems
+      summary: Which contents the work rules were ticked to hold (administrators, BC108, ADR 0236).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesItem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesItem
+      summary: Add a ticked content of the work rules.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 100 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesItemFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesItem' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesItem' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-rules-items/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkRulesItem
+      summary: Change a ticked content of the work rules against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesItemFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesItem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkRulesItem
+      summary: Remove a ticked content of the work rules.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-rules-changes:
+    get:
+      operationId: listWorkRulesChanges
+      summary: Changes of the work rules with their dates, newest first (administrators, BC108, ADR 0236).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesChange' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesChange
+      summary: Add a change of the work rules.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 500 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesChangeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesChange' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesChange' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-rules-changes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkRulesChange
+      summary: Change a change of the work rules against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesChangeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesChange' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkRulesChange
+      summary: Remove a change of the work rules.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /work-rules-copies:
+    get:
+      operationId: listWorkRulesCopies
+      summary: The sites where a copy of the work rules lies (administrators, BC108, ADR 0236).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkRulesCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkRulesCopy
+      summary: Add a site where a copy of the work rules lies.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesCopyFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesCopy' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesCopy' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-rules-copies/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWorkRulesCopy
+      summary: Change a site where a copy of the work rules lies against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WorkRulesCopyFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/WorkRulesCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkRulesCopy
+      summary: Remove a site where a copy of the work rules lies.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /dust-kinds:
+    get:
+      operationId: listDustKinds
+      summary: Which harmful dusts the company's work makes, with its measures (administrators, BC94, ADR 0238).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/DustKind' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addDustKind
+      summary: Add a kind of dust.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 3 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DustKindFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/DustKind' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/DustKind' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /dust-kinds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateDustKind
+      summary: Change a kind of dust against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/DustKindFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/DustKind' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeDustKind
+      summary: Remove a kind of dust.
       responses:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -17392,6 +18148,189 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /competent-persons:
+    get:
+      operationId: listCompetentPersons
+      summary: Whom the company considers competent for risky work (administrators, BC102, ADR 0237).
+      description: >-
+        While the company choice competentPersons is off, enabled is false and the list is
+        empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompetentPerson' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompetentPerson
+      summary: Record one (administrators).
+      description: >-
+        At most one line per engagement. Flie does not say that anybody is competent. 409
+        already-there. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice competentPersons is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompetentPersonFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompetentPerson' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompetentPerson' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /competent-persons/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateCompetentPerson
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompetentPersonFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompetentPerson' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeCompetentPerson
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /prevention-contacts:
+    get:
+      operationId: listPreventionContacts
+      summary: Whom workers can turn to about safety and health (administrators, BC110, ADR 0235).
+      description: >-
+        While the company choice preventionContacts is off, enabled is false and the list is
+        empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionContact
+      summary: Record one (administrators).
+      description: >-
+        At least a phone number or an e-mail address is needed. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice preventionContacts is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionContactFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreventionContact' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreventionContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /prevention-contacts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePreventionContact
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionContactFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreventionContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePreventionContact
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worker-requests:
     get:
       operationId: listWorkerRequests
@@ -20560,6 +21499,8 @@ paths:
                 ninePointsAnswers: { type: boolean }
                 fitnessDecisions: { type: boolean }
                 awayStays: { type: boolean }
+                competentPersons: { type: boolean }
+                preventionContacts: { type: boolean }
                 premiumCertificates: { type: boolean }
                 workingPartners: { type: boolean }
                 companyContacts: { type: boolean }
@@ -23142,6 +24083,28 @@ paths:
                         devices:
                           type: array
                           items: { type: string, enum: [solar, battery, heat-pump, charging-point] }
+                  risks:
+                    type: array
+                    description: >-
+                      Only while the company follows risky work (BC102, ADR 0237) and a question is open: an order of
+                      that day with nobody planned whom the company named for the work, or a scaffold whose inspection
+                      is asked for. It names no person and blocks nothing.
+                    items:
+                      type: object
+                      required: [workOrderId, title, worksiteId, worksiteLabel, kind]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        kind: { $ref: '#/components/schemas/RiskKind' }
+                        nobodyPlanned: { type: boolean }
+                        inspection:
+                          type: object
+                          required: [reason, day]
+                          properties:
+                            reason: { type: string, enum: [never, do-not-use, weather, interval] }
+                            day: { type: [string, 'null'], format: date }
                   dimonaMissing:
                     type: array
                     description: >-
@@ -25112,6 +26075,10 @@ components:
               type: integer
               minimum: 0
               description: Finds of suspect material with nobody recorded as told yet.
+        riskyWork:
+          type: boolean
+          enum: [true]
+          description: Present while the company ticks risky work on its orders (BC102, ADR 0237).
         serviceJob:
           type: boolean
           enum: [true]
@@ -25755,6 +26722,7 @@ components:
           asbestos-training,
           asbestos-simple-training,
           asbestos-refresher,
+          dust-instruction,
           other,
         ]
     TemporaryMobile:
@@ -26694,6 +27662,95 @@ components:
               obtainedOn: { type: string, format: date }
               validUntil: { type: [string, 'null'], format: date }
         unemploymentDays: { type: array, items: { type: string, format: date } }
+    PreventionContactFields:
+      type: object
+      required: [kind, name]
+      properties:
+        kind: { type: string, enum: [adviser, physician, psychosocial, confidential, service] }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        phone: { type: [string, 'null'], maxLength: 30 }
+        email: { type: [string, 'null'], maxLength: 254 }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The company's own worker, so the contact goes when that person is erased.
+    PreventionContact:
+      allOf:
+        - $ref: '#/components/schemas/PreventionContactFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    CompetentPersonFields:
+      type: object
+      required: [workerId, engagementId, kinds]
+      properties:
+        workerId: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        kinds:
+          type: array
+          minItems: 1
+          items: { type: string, enum: [demolition, formwork, structure, scaffold] }
+        reason: { type: [string, 'null'], maxLength: 300 }
+    CompetentPerson:
+      allOf:
+        - $ref: '#/components/schemas/CompetentPersonFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    RiskKind:
+      type: string
+      enum: [demolition, formwork, structure, scaffold, dust]
+    WorkOrderRisks:
+      type: object
+      required: [workOrder, kinds, risks, canEdit]
+      properties:
+        workOrder:
+          type: object
+          required: [id, title, worksiteId, worksiteLabel, plannedOn]
+          properties:
+            id: { type: string, format: uuid }
+            title: { type: string }
+            worksiteId: { type: string, format: uuid }
+            worksiteLabel: { type: string }
+            plannedOn: { type: string, format: date }
+        kinds:
+          type: array
+          description: The kinds the company follows now.
+          items: { $ref: '#/components/schemas/RiskKind' }
+        risks:
+          type: array
+          items:
+            type: object
+            required: [kind, bySubcontractor, lastOn, repeatDays]
+            properties:
+              kind: { $ref: '#/components/schemas/RiskKind' }
+              bySubcontractor: { type: boolean }
+              lastOn: { type: [string, 'null'], format: date }
+              repeatDays: { type: [integer, 'null'] }
+        canEdit: { type: boolean }
+    ScaffoldInspectionFields:
+      type: object
+      required: [inspectedOn, result]
+      properties:
+        inspectedOn: { type: string, format: date, description: Not after today. }
+        result: { type: string, enum: [in-order, remark, do-not-use] }
+        remark: { type: [string, 'null'], maxLength: 500 }
+    ScaffoldInspection:
+      allOf:
+        - $ref: '#/components/schemas/ScaffoldInspectionFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer }
     AwayStayFields:
       type: object
       required: [workerId, from, to, days, lodging, meals]
@@ -27547,6 +28604,171 @@ components:
     VehicleCost:
       allOf:
         - $ref: '#/components/schemas/VehicleCostFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PreventionServiceYearFields:
+      type: object
+      description: >-
+        A year of the external prevention service, as its bill says. rateCents is one worker's amount for a full year,
+        without VAT. ownAdviser says whether the company's own adviser completed level I or II. Null is not known.
+      required: [year]
+      properties:
+        year:
+          {
+            type: integer,
+            minimum: 2020,
+            maximum: 2100,
+            description: One line per year; a second is 409 already-recorded.,
+          }
+        tariffGroup: { type: [integer, 'null'], minimum: 1, maximum: 5 }
+        rateCents: { type: [integer, 'null'], minimum: 1, maximum: 100000 }
+        billedCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000 }
+        invoiceNumber: { type: [string, 'null'], maxLength: 60 }
+        ownAdviser: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        visitedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    PreventionServiceYear:
+      allOf:
+        - $ref: '#/components/schemas/PreventionServiceYearFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PreventionNoticeFields:
+      type: object
+      description: >-
+        The yearly notice about the company doctor, as printed.
+      required: [printedOn, contacts]
+      properties:
+        printedOn: { type: string, format: date, description: Not after today. }
+        contacts:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 16,
+            description: A check number of the contacts on it; it names nobody.,
+          }
+    PreventionNotice:
+      allOf:
+        - $ref: '#/components/schemas/PreventionNoticeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkRulesItemFields:
+      type: object
+      description: >-
+        What an administrator ticked about one content of the work rules. Flie does not read the rules.
+      required: [item, answer, checkedOn]
+      properties:
+        item:
+          {
+            type: string,
+            maxLength: 40,
+            description: 'One line per item; a second is 409 already-recorded. works-council says that there is one, review when somebody last looked at the whole.',
+          }
+        answer: { type: string, enum: ['yes', 'no', 'not-needed'] }
+        checkedOn: { type: string, format: date, description: Not after today. }
+    WorkRulesItem:
+      allOf:
+        - $ref: '#/components/schemas/WorkRulesItemFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkRulesChangeFields:
+      type: object
+      description: >-
+        A new text or a change. Without remarks a posted change takes effect on the fifteenth day after its posting.
+      required: [name, procedure]
+      properties:
+        name: { type: string, maxLength: 100 }
+        procedure:
+          {
+            type: string,
+            enum: [posting, exempt],
+            description: posting needs postedOn; exempt (art. 14) needs startsOn.,
+          }
+        postedOn: { type: [string, 'null'], format: date }
+        remarks: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        startsOn: { type: [string, 'null'], format: date }
+        sentOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The copy to the inspectorate; not after today.,
+          }
+        handedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day every worker had a copy; not after today.,
+          }
+    WorkRulesChange:
+      allOf:
+        - $ref: '#/components/schemas/WorkRulesChangeFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    WorkRulesCopyFields:
+      type: object
+      description: >-
+        The day a copy of the work rules was put on a site. It goes with the site.
+      required: [worksiteId, placedOn]
+      properties:
+        worksiteId:
+          {
+            type: string,
+            format: uuid,
+            description: One line per site; a second is 409 already-recorded.,
+          }
+        placedOn: { type: string, format: date, description: Not after today. }
+    WorkRulesCopy:
+      allOf:
+        - $ref: '#/components/schemas/WorkRulesCopyFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    DustKindFields:
+      type: object
+      description: >-
+        What the office ticked about one kind of dust. While there is no line, nothing is asked anywhere.
+      required: [kind]
+      properties:
+        kind:
+          {
+            type: string,
+            enum: [quartz, hardwood, diesel],
+            description: One line per kind; a second is 409 already-recorded.,
+          }
+        work:
+          {
+            type: [string, 'null'],
+            maxLength: 200,
+            description: Which work makes it; printed on the note.,
+          }
+        water: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        extraction: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        vacuum: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        mask: { type: [string, 'null'], enum: [ffp2, ffp3, half-mask, powered, other, null] }
+        analysisOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The last risk analysis; not after today. Null is not recorded.,
+          }
+    DustKind:
+      allOf:
+        - $ref: '#/components/schemas/DustKindFields'
         - type: object
           required: [id, version]
           properties:
@@ -29676,6 +30898,8 @@ components:
           ninePointsAnswers,
           fitnessDecisions,
           awayStays,
+          competentPersons,
+          preventionContacts,
           premiumCertificates,
           workingPartners,
           companyContacts,
@@ -29963,6 +31187,14 @@ components:
         awayStays:
           type: boolean
           description: Whether days on which a worker could not go home are recorded, encrypted (BC35, ADR 0214); off by default.
+        competentPersons:
+          type: boolean
+          description: >-
+            Whether the office ticks risky work on a work order, names its competent people, encrypted, and keeps scaffold inspections (BC102, ADR 0237); off by default.
+        preventionContacts:
+          type: boolean
+          description: >-
+            Whether the names and contact details of the prevention advisers are kept, encrypted (BC110, ADR 0235); off by default.
         premiumCertificates:
           type: boolean
           description: Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211); off by default.
@@ -30327,6 +31559,8 @@ components:
               ninePointsAnswers,
               fitnessDecisions,
               awayStays,
+              competentPersons,
+              preventionContacts,
               premiumCertificates,
               workingPartners,
               companyContacts,
@@ -30446,6 +31680,8 @@ components:
             ninePointsAnswers: { $ref: '#/components/schemas/CompanyChoiceChange' }
             fitnessDecisions: { $ref: '#/components/schemas/CompanyChoiceChange' }
             awayStays: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            competentPersons: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            preventionContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
             premiumCertificates: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workingPartners: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companyContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }

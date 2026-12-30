@@ -346,6 +346,8 @@ export interface CompanyChoiceValues {
   readonly awayStays: boolean;
   /** Estimate the number of people and list what may change near 20 and 50 (BC115, ADR 0232). */
   readonly headcountNotice: boolean;
+  readonly competentPersons: boolean;
+  readonly preventionContacts: boolean;
   /** Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211). */
   readonly premiumCertificates: boolean;
   /** Whether a company's working partners and helpers are recorded, encrypted (BC4, ADR 0203). */
@@ -561,6 +563,8 @@ export type ChoiceCard =
   | 'fitnessDecisions'
   | 'awayStays'
   | 'headcountNotice'
+  | 'competentPersons'
+  | 'preventionContacts'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -640,6 +644,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'fitnessDecisions',
   'awayStays',
   'headcountNotice',
+  'competentPersons',
+  'preventionContacts',
   'premiumCertificates',
   'workingPartners',
   'companyContacts',
@@ -788,6 +794,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   fitnessDecisions: false,
   awayStays: false,
   headcountNotice: false,
+  competentPersons: false,
+  preventionContacts: false,
   premiumCertificates: false,
   workingPartners: false,
   companyContacts: false,
@@ -875,6 +883,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     fitnessDecisions: null,
     awayStays: null,
     headcountNotice: null,
+    competentPersons: null,
+    preventionContacts: null,
     premiumCertificates: null,
     workingPartners: null,
     companyContacts: null,
@@ -961,6 +971,8 @@ type Added = Pick<
   | 'fitnessDecisions'
   | 'awayStays'
   | 'headcountNotice'
+  | 'competentPersons'
+  | 'preventionContacts'
   | 'premiumCertificates'
   | 'workingPartners'
   | 'companyContacts'
@@ -1057,9 +1069,13 @@ function readAddedChoices(
   const fitnessDecisions = sent('fitnessDecisions');
   const awayStays = sent('awayStays');
   const headcountNotice = sent('headcountNotice');
+  const competentPersons = sent('competentPersons');
+  const preventionContacts = sent('preventionContacts');
   if (typeof fitnessDecisions !== 'boolean') return { field: 'fitnessDecisions' };
   if (typeof awayStays !== 'boolean') return { field: 'awayStays' };
   if (typeof headcountNotice !== 'boolean') return { field: 'headcountNotice' };
+  if (typeof competentPersons !== 'boolean') return { field: 'competentPersons' };
+  if (typeof preventionContacts !== 'boolean') return { field: 'preventionContacts' };
   const premiumCertificates = sent('premiumCertificates');
   if (typeof premiumCertificates !== 'boolean') return { field: 'premiumCertificates' };
   const workingPartners = sent('workingPartners');
@@ -1168,6 +1184,8 @@ function readAddedChoices(
       fitnessDecisions,
       awayStays,
       headcountNotice,
+      competentPersons,
+      preventionContacts,
       premiumCertificates,
       workingPartners,
       companyContacts,
@@ -1593,6 +1611,8 @@ export function changedCards(
   if (differs('fitnessDecisions')) changed.push('fitnessDecisions');
   if (differs('awayStays')) changed.push('awayStays');
   if (differs('headcountNotice')) changed.push('headcountNotice');
+  if (differs('competentPersons')) changed.push('competentPersons');
+  if (differs('preventionContacts')) changed.push('preventionContacts');
   if (differs('premiumCertificates')) changed.push('premiumCertificates');
   if (differs('workingPartners')) changed.push('workingPartners');
   if (differs('companyContacts')) changed.push('companyContacts');

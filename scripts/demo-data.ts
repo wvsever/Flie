@@ -5278,6 +5278,47 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     await add('/pay-lines', { line, firstOn: addDays(today, 1) });
   for (const days of [5, 35, 66])
     await add('/pay-days', { kind: 'plan', dueOn: addDays(today, days), amountCents: 62_500 });
+  // The prevention service's bill (BC107), the work rules (BC108) and quartz dust (BC94), invented.
+  await add('/prevention-service-years', {
+    year,
+    tariffGroup: 5,
+    rateCents: 12_000,
+    billedCents: 138_000,
+    invoiceNumber: 'SYNTH-PREV-1',
+    ownAdviser: 'no',
+    visitedOn: addDays(today, -90),
+  });
+  for (const [item, answer] of [
+    ['review', 'yes'],
+    ['works-council', 'no'],
+    ['sick-contact', 'no'],
+  ])
+    await add('/work-rules-items', { item, answer, checkedOn: addDays(today, -20) });
+  await add('/work-rules-changes', {
+    name: words.rulesChange,
+    procedure: 'posting',
+    postedOn: addDays(today, -6),
+    remarks: null,
+    startsOn: null,
+    sentOn: null,
+    handedOn: null,
+  });
+  await add('/work-rules-copies', { worksiteId: siteIds.mechelen, placedOn: addDays(today, -40) });
+  await add('/dust-kinds', {
+    kind: 'quartz',
+    work: words.dustWork,
+    water: 'yes',
+    extraction: 'yes',
+    vacuum: 'yes',
+    mask: 'ffp3',
+    analysisOn: addDays(today, -340),
+  });
+  await add('/safety-qualifications', {
+    workerId: workerOf('e3'),
+    kind: 'dust-instruction',
+    obtainedOn: addDays(today, -120),
+    validUntil: addDays(today, 244),
+  });
   const due = await api<Record<'papers' | 'tools' | 'damage' | 'premises', number>>(
     'admin',
     'GET',
@@ -6195,6 +6236,8 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
   // Sealed with this installation's key, which the public demo does not have (ADR 0151).
   'sign_records',
+  // Sealed too (BC102, ADR 0237).
+  'scaffold_inspections',
 ]);
 const DATE_COLUMNS = new Set([
   // Own buildings with their fire file, and pay days (BC100, BC105, BC120).
@@ -6323,6 +6366,10 @@ const DATE_COLUMNS = new Set([
   'acceptance_on',
   'solved_on',
   'through',
+  // The prevention registers (BC94, BC107, BC108).
+  'analysis_on',
+  'handed_on',
+  'visited_on',
   // Damage files (BC73).
   'happened_on',
   // Pollution notices (BC84).
@@ -6561,8 +6608,11 @@ async function writeSnapshot(file: string): Promise<string> {
         const slash = `instr(${c}, '/')`;
         return `CASE WHEN ${c} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN date(${c}, '{{DAYS}} days') WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
       }
-      if (table === 'leave_allowances' && column === 'year') {
-        // The year the demo's current week moves to (BC71).
+      if (
+        (table === 'leave_allowances' || table === 'prevention_service_years') &&
+        column === 'year'
+      ) {
+        // The year the demo's current week moves to (BC71, BC107).
         return `CAST(strftime('%Y', '${thisMonday}', '{{DAYS}} days') AS INTEGER)`;
       }
       if (table === 'company_choice_values' && column === 'value') {

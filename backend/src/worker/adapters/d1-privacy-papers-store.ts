@@ -42,7 +42,9 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   agents: ['agents'],
   privacyLog: ['privacy_log'],
   sickPay: ['sick_pay_claims'],
+  preventionContacts: ['sealed_company_records'],
   fitness: ["sealed_worker_records WHERE register = 'fitness-decision'"],
+  competent: ["sealed_worker_records WHERE register = 'competent-person'", 'scaffold_inspections'],
   signs: ['sign_records'],
   trainings: ['training_attendance'],
 };

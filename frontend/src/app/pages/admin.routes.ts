@@ -274,6 +274,12 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/prevention',
     loadComponent: () => import('./prevention-documents').then((m) => m.PreventionDocuments),
   },
+  // The external prevention service's bill (BC107, ADR 0234), linked from the page above.
+  { path: 'settings/prevention-service', loadComponent: () => import('./prevention-service') },
+  // The yearly notice about the company doctor, a company choice (BC110, ADR 0235).
+  { path: 'settings/dust', loadComponent: () => import('./dust-work') },
+  { path: 'settings/competent-persons', loadComponent: () => import('./competent-persons') },
+  { path: 'settings/prevention-notice', loadComponent: () => import('./prevention-notice') },
   // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
   // public works contract.
   {
@@ -297,6 +303,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/work-rules',
     loadComponent: () => import('./work-rules-hours').then((m) => m.WorkRulesHoursPage),
   },
+  // What the work rules must hold, and the steps of a change (BC108, ADR 0236).
+  { path: 'settings/work-rules-text', loadComponent: () => import('./work-rules-text') },
   // The joint committee per staff group, from a date (BC29, ADR 0050), linked from Settings.
   {
     path: 'settings/joint-committee',

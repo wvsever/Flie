@@ -11,6 +11,7 @@ import { isLocalDate, type LocalDate } from './dates';
 import { HEADCOUNT_LINES } from './headcount';
 import { isDayOfLine, isPayLine, PAY_LINES } from './pay-days';
 import { RECOGNITION_CATEGORIES } from './recognitions';
+import { addDays } from './timesheets';
 import { textLine } from './site-safety-records';
 
 export type RegisterValue = string | number | null;
@@ -45,7 +46,7 @@ export interface RegisterSpec {
   /** It only bounds the listing. */
   readonly max: number;
   /** The company choice without which nothing is listed, added or changed. */
-  readonly choice?: 'workerItems' | 'headcountNotice';
+  readonly choice?: 'workerItems' | 'headcountNotice' | 'preventionContacts';
   /** Keeps where a line was before, in `tool_places` (BC72). */
   readonly keepsPlaces?: true;
   readonly check?: (fields: RegisterFields) => Problem | null;
@@ -541,6 +542,126 @@ export const REGISTERS = {
         ['startedOn', 'endedOn'],
         ['certificateAskedOn', 'certificateReceivedOn'],
       ]),
+  },
+  /** The bill of the external prevention service, one line per year (BC107, ADR 0234). */
+  preventionServiceYears: {
+    table: 'prevention_service_years',
+    resource: 'prevention-service-year',
+    fields: {
+      year: { column: 'year', type: 'number', min: 2020, max: 2100, required: true },
+      tariffGroup: { column: 'tariff_group', type: 'number', min: 1, max: 5 },
+      rateCents: { column: 'rate_cents', type: 'number', min: 1, max: 100_000 },
+      billedCents: { column: 'billed_cents', type: 'number', min: 0, max: 100_000_000 },
+      invoiceNumber: { column: 'invoice_number', type: 'text', max: 60 },
+      ownAdviser: { column: 'own_adviser', type: 'choice', values: ['yes', 'no'] },
+      visitedOn: { column: 'visited_on', type: 'day', past: true },
+    },
+    audit: ['year'],
+    order: 'year DESC, id',
+    max: 100,
+  },
+  /** When the notice about the company doctor was printed (BC110, ADR 0235). */
+  preventionNotices: {
+    table: 'prevention_notices',
+    resource: 'prevention-notice',
+    fields: {
+      printedOn: { column: 'printed_on', type: 'day', required: true, past: true },
+      contacts: { column: 'contacts', type: 'text', max: 16, required: true },
+    },
+    audit: ['printedOn'],
+    order: 'printed_on DESC, created_at DESC, id',
+    max: 200,
+    choice: 'preventionContacts',
+  },
+  /** What the work rules were ticked to hold (BC108, ADR 0236); the browser has the list. */
+  workRulesItems: {
+    table: 'work_rules_items',
+    resource: 'work-rules-item',
+    fields: {
+      item: { column: 'item', type: 'text', max: 40, required: true },
+      answer: {
+        column: 'answer',
+        type: 'choice',
+        values: ['yes', 'no', 'not-needed'],
+        required: true,
+      },
+      checkedOn: { column: 'checked_on', type: 'day', required: true, past: true },
+    },
+    audit: ['answer', 'checkedOn'],
+    order: 'item, id',
+    max: 100,
+  },
+  /** Changes of the work rules with their dates (BC108). */
+  workRulesChanges: {
+    table: 'work_rules_changes',
+    resource: 'work-rules-change',
+    fields: {
+      name: { column: 'name', type: 'text', max: 100, required: true },
+      procedure: {
+        column: 'procedure',
+        type: 'choice',
+        values: ['posting', 'exempt'],
+        required: true,
+      },
+      postedOn: { column: 'posted_on', type: 'day' },
+      remarks: { column: 'remarks', type: 'choice', values: ['yes', 'no'] },
+      startsOn: { column: 'starts_on', type: 'day' },
+      sentOn: { column: 'sent_on', type: 'day', past: true },
+      handedOn: { column: 'handed_on', type: 'day', past: true },
+    },
+    audit: ['procedure', 'postedOn', 'startsOn', 'sentOn'],
+    order: 'COALESCE(starts_on, posted_on) DESC, created_at DESC, id',
+    max: 500,
+    check: ({ procedure, postedOn, remarks, startsOn }) => {
+      if (procedure === 'posting' && postedOn === null) return ['postedOn', 'required'];
+      if (procedure === 'exempt' && startsOn === null) return ['startsOn', 'required'];
+      // Posted, it takes effect on the fifteenth day after (art. 12); after a remark, on the day the
+      // conciliation or the joint committee gives.
+      const wait = procedure === 'posting' && remarks !== 'yes' ? 15 : 0;
+      return typeof postedOn === 'string' &&
+        typeof startsOn === 'string' &&
+        startsOn < addDays(postedOn, wait)
+        ? ['startsOn', 'order']
+        : null;
+    },
+  },
+  /** Which harmful dusts the work makes and what the company does about them (BC94, ADR 0238). */
+  dustKinds: {
+    table: 'dust_kinds',
+    resource: 'dust-kind',
+    fields: {
+      kind: {
+        column: 'kind',
+        type: 'choice',
+        values: ['quartz', 'hardwood', 'diesel'],
+        required: true,
+      },
+      work: { column: 'work', type: 'text', max: 200 },
+      water: { column: 'water', type: 'choice', values: ['yes', 'no'] },
+      extraction: { column: 'extraction', type: 'choice', values: ['yes', 'no'] },
+      vacuum: { column: 'vacuum', type: 'choice', values: ['yes', 'no'] },
+      mask: {
+        column: 'mask',
+        type: 'choice',
+        values: ['ffp2', 'ffp3', 'half-mask', 'powered', 'other'],
+      },
+      analysisOn: { column: 'analysis_on', type: 'day', past: true },
+    },
+    audit: ['kind', 'analysisOn'],
+    order: 'kind, id',
+    max: 3,
+  },
+  /** On which site a copy of the work rules lies (BC108). */
+  workRulesCopies: {
+    table: 'work_rules_copies',
+    resource: 'work-rules-copy',
+    fields: {
+      worksiteId: { column: 'worksite_id', type: 'id', required: true },
+      placedOn: { column: 'placed_on', type: 'day', required: true, past: true },
+    },
+    audit: ['worksiteId', 'placedOn'],
+    order: 'placed_on DESC, id',
+    max: 5000,
   },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;

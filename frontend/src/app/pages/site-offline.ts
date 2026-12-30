@@ -19,6 +19,7 @@ const LOGS: readonly { readonly path: string; readonly label: MessageKey }[] = [
   { path: 'pollution', label: 'pollution.title' },
   { path: 'signs', label: 'signs.title' },
   { path: 'pumping', label: 'pumping.title' },
+  { path: 'scaffold-inspections', label: 'scaffold.title' },
   { path: 'public-events', label: 'publicEvents.site.title' },
 ];
 

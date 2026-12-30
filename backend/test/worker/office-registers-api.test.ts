@@ -178,6 +178,12 @@ describe('office registers', () => {
     '/damage-files',
     '/vehicle-loads',
     '/vehicle-costs',
+    '/dust-kinds',
+    '/work-rules-copies',
+    '/work-rules-changes',
+    '/work-rules-items',
+    '/prevention-notices',
+    '/prevention-service-years',
   ])('%s is for administrators only', async (path) => {
     for (const [cookie, status] of [
       [supervisor, 403],
@@ -974,6 +980,65 @@ describe('what a vehicle costs (BC45, ADR 0215)', () => {
   });
 });
 
+describe("the prevention service's bill (BC107, ADR 0234)", () => {
+  const BILL = {
+    year: 2026,
+    tariffGroup: null,
+    rateCents: 11_200,
+    billedCents: 149_333,
+    invoiceNumber: 'SYNTH-1',
+    ownAdviser: null,
+    visitedOn: null,
+  };
+
+  it('keeps one line per year, newest first, and audits the year only', async () => {
+    const old = await add('/prevention-service-years', { ...BILL, year: 2025, rateCents: null });
+    const line = await add('/prevention-service-years', BILL);
+    expect((await list('/prevention-service-years')).records.map(({ id }) => id)).toEqual([
+      line.id,
+      old.id,
+    ]);
+    expect(
+      await reasonOf(
+        await api('POST', '/prevention-service-years', { id: crypto.randomUUID(), ...BILL }),
+      ),
+    ).toEqual([409, undefined, 'already-recorded']);
+    const audit = await env.DB.prepare('SELECT metadata FROM audit_events WHERE resource_id = ?')
+      .bind(line.id)
+      .first<string>('metadata');
+    expect(JSON.parse(audit ?? '')).toEqual({ year: 2026 });
+  });
+
+  it('refuses a later visit, a sixth rate group and an unknown answer', async () => {
+    const refused = async (over: Fields) =>
+      reasonOf(
+        await api('POST', '/prevention-service-years', {
+          id: crypto.randomUUID(),
+          ...BILL,
+          ...over,
+        }),
+      );
+    expect(await refused({ visitedOn: addDays(today, 1) })).toEqual([
+      422,
+      'visitedOn',
+      'not-after-today',
+    ]);
+    expect(await refused({ tariffGroup: 6 })).toEqual([422, 'tariffGroup', 'range']);
+    expect(await refused({ ownAdviser: 'maybe' })).toEqual([422, 'ownAdviser', 'unknown']);
+  });
+
+  it('lets an ended year go with the period of ended records', async () => {
+    const year = Number(yearsBefore(today, 1).slice(0, 4));
+    await add('/prevention-service-years', { ...BILL, year: year - 1 });
+    const kept = await add('/prevention-service-years', { ...BILL, year });
+    await keepYears(1);
+    await nightly();
+    expect((await list('/prevention-service-years')).records.map(({ id }) => id)).toEqual([
+      kept.id,
+    ]);
+  });
+});
+
 describe('loads of dangerous products', () => {
   it('lists products per van, without a sheet and in mixed units, and none for an empty van', async () => {
     const [vehicleId, empty] = [await van(), await van()];
@@ -1042,5 +1107,103 @@ describe('the period of ended records', () => {
       .run();
     await nightly();
     expect(await count('worker_items')).toBe(0);
+  });
+});
+
+describe('keeping the work rules up to date (BC108, ADR 0236)', () => {
+  const CHANGE = {
+    name: 'Working hours',
+    procedure: 'posting',
+    postedOn: addDays(today, -15),
+    remarks: 'no',
+    startsOn: null,
+    sentOn: null,
+    handedOn: null,
+  };
+  const workRules = async () => (await due())['workRules'];
+
+  it('asks for the copy from the day a change takes effect, not before and not after a remark', async () => {
+    await add('/work-rules-changes', { ...CHANGE, postedOn: addDays(today, -14) });
+    await add('/work-rules-changes', { ...CHANGE, remarks: 'yes' });
+    expect(await workRules()).toBe(0);
+    const open = await add('/work-rules-changes', CHANGE);
+    const exempt = await add('/work-rules-changes', {
+      ...CHANGE,
+      procedure: 'exempt',
+      postedOn: null,
+      remarks: null,
+      startsOn: today,
+    });
+    expect(await workRules()).toBe(2);
+    for (const one of [open, exempt])
+      expect(
+        (await api('PUT', `/work-rules-changes/${one.id}`, { ...one, sentOn: today })).status,
+      ).toBe(200);
+    expect(await workRules()).toBe(0);
+  });
+
+  it('asks for the day each procedure needs, in the right order', async () => {
+    const refused = async (over: Fields) =>
+      reasonOf(
+        await api('POST', '/work-rules-changes', {
+          id: crypto.randomUUID(),
+          ...CHANGE,
+          ...over,
+        }),
+      );
+    expect(await refused({ postedOn: null })).toEqual([422, 'postedOn', 'required']);
+    expect(await refused({ procedure: 'exempt' })).toEqual([422, 'startsOn', 'required']);
+    expect(await refused({ startsOn: addDays(today, -20) })).toEqual([422, 'startsOn', 'order']);
+    // Posted fifteen days ago, it can start today, not yesterday; after a remark another day counts.
+    expect(await refused({ startsOn: addDays(today, -1) })).toEqual([422, 'startsOn', 'order']);
+    await add('/work-rules-changes', { ...CHANGE, startsOn: today });
+    await add('/work-rules-changes', { ...CHANGE, remarks: 'yes', startsOn: addDays(today, -1) });
+    expect(await refused({ sentOn: addDays(today, 1) })).toEqual([
+      422,
+      'sentOn',
+      'not-after-today',
+    ]);
+  });
+
+  it('keeps one answer per content and reminds a year after the last look', async () => {
+    const line = { item: 'review', answer: 'yes', checkedOn: addDays(yearsBefore(today, 1), 1) };
+    const review = await add('/work-rules-items', line);
+    expect(await workRules()).toBe(0);
+    expect(
+      await reasonOf(await api('POST', '/work-rules-items', { id: crypto.randomUUID(), ...line })),
+    ).toEqual([409, undefined, 'already-recorded']);
+    const path = `/work-rules-items/${review.id}`;
+    const old = { ...review, checkedOn: yearsBefore(today, 1) };
+    expect((await api('PUT', path, old)).status).toBe(200);
+    expect(await workRules()).toBe(1);
+  });
+
+  it('keeps one copy per site and refuses a site that does not exist', async () => {
+    expect(
+      await reasonOf(
+        await api('POST', '/work-rules-copies', {
+          id: crypto.randomUUID(),
+          worksiteId: crypto.randomUUID(),
+          placedOn: today,
+        }),
+      ),
+    ).toEqual([422, 'reference', 'unknown']);
+  });
+});
+
+describe('dust the work makes (BC94, ADR 0238)', () => {
+  it('has one line per kind and asks for a new risk analysis before a year has passed', async () => {
+    const dust = async () => (await due())['dust'];
+    const line = async (fields: Fields) =>
+      (await api('POST', '/dust-kinds', { id: crypto.randomUUID(), ...fields })).status;
+    expect(await line({ kind: 'quartz', water: 'yes', mask: 'ffp3' })).toBe(201);
+    // Not recorded is not late.
+    expect(await dust()).toBe(0);
+    expect(await line({ kind: 'quartz' })).toBe(409);
+    expect(await line({ kind: 'softwood' })).toBe(422);
+    expect(await line({ kind: 'diesel', analysisOn: addDays(today, -300) })).toBe(201);
+    expect(await dust()).toBe(0);
+    expect(await line({ kind: 'hardwood', analysisOn: addDays(today, -340) })).toBe(201);
+    expect(await dust()).toBe(1);
   });
 });

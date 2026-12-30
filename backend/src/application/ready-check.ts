@@ -49,6 +49,7 @@ import type { SitePermit } from '../domain/site-permits';
 import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
+import { readyRisks, type ReadyRisk, type RiskyWorkStore } from './risky-work';
 import { removalChosen } from './asbestos-check';
 import type { AsbestosCheckStore, PlannedRemoval } from './asbestos-check-ports';
 import type { ChainStore } from './chain';
@@ -98,6 +99,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly asbestos: Pick<AsbestosCheckStore, 'removalsOn'>;
   readonly apprentices: Pick<OfficeRecordStore<Apprentice>, 'list'>;
   readonly papers: EngagementPapersReader;
+  readonly risks: RiskyWorkStore;
 }
 
 /**
@@ -293,6 +295,8 @@ export interface ReadyCheckAnswer {
   readonly asbestos?: readonly ReadyAsbestos[];
   /** The day's own removal work, while the company records it (ADR 0198). */
   readonly removals?: readonly PlannedRemoval[];
+  /** Risky work of the day with a question open (BC102, ADR 0237); it names nobody. */
+  readonly risks?: readonly ReadyRisk[];
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
   readonly chainChecks?: readonly ReadyChainCheck[];
   /** Administrators only, while the company keeps its installer's notices (BC56, ADR 0122). */
@@ -625,6 +629,8 @@ export async function readyCheckInputs(
   const papers = asked ? await deps.papers.onEngagements(coveringIds, date) : null;
   const kinds = new Set([...KINDS, ...(admin && choices.permitRenewals ? ['work-permit'] : [])]);
 
+  const risks = await readyRisks(deps.risks, choices, date, shifts, engagements, scope);
+
   return ok({
     date,
     plan: admin ? 'draft' : 'published',
@@ -727,6 +733,7 @@ export async function readyCheckInputs(
           ),
         }
       : {}),
+    ...(risks.length === 0 ? {} : { risks }),
     ...(chainChecks === null ? {} : { chainChecks }),
     ...(admin && choices.installerNotices
       ? { untoldDevices: await deps.devices.untoldOn(date) }

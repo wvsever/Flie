@@ -48,6 +48,9 @@ export const EMAIL_MAX = 254;
 const PHONE = /^\+?[\d ()./-]*\d[\d ()./-]*$/;
 const EMAIL = /^[^\s@<>"?&]+@[^\s@<>"?&]+\.[^\s@<>"?&]+$/;
 
+export const isPhone = (value: string): boolean => PHONE.test(value);
+export const isEmail = (value: string): boolean => EMAIL.test(value);
+
 function readPerson(
   body: Body,
 ): ReadFields<{ readonly employerId: string; readonly name: string }> {

@@ -307,3 +307,7 @@ One more choice, off by default, a row of `company_choice_values`: `headcountNot
 ## Amendment, 30 December 2026: answers to supplier invoices and recalled products
 
 Three more rows of `company_choice_values`, all off by default: `invoiceAnswerDays`, the days after which a supplier invoice without an answer is named ([ADR 0226](0226-contested-supplier-invoices.md)); `productRecalls`, keeping who was told about a faulty product, and `productRecallYears`, how long solved ones stay, 10 unless changed ([ADR 0228](0228-product-recalls.md)). A body without a field keeps the stored value.
+
+## Amendment, 30 December 2026: prevention contacts and competent people
+
+Two more choices, off by default, each a row of `company_choice_values`: `preventionContacts` ([ADR 0235](0235-yearly-notice-company-doctor.md)) and `competentPersons` ([ADR 0237](0237-competent-person-and-scaffolds.md)). A body without the fields keeps the stored values.
