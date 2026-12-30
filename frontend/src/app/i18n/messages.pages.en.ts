@@ -11368,6 +11368,19 @@ export const pagesEn = {
   'vehicleCosts.kind.inspection': 'Vehicle inspection',
   'vehicleCosts.kind.lease': 'Lease or hire',
   'vehicleCosts.kind.other': 'Other',
+  'vehicleCosts.source.open': 'Start from an invoice or receipt in Flie',
+  'vehicleCosts.source.label': 'Invoice or receipt',
+  'vehicleCosts.source.hint':
+    'Of the last year. It fills in the form below; you choose the vehicle and the kind, and check the amount. For an invoice that covers several vehicles, type each one’s share.',
+  'vehicleCosts.source.invoices': 'Supplier invoices, without VAT',
+  'vehicleCosts.source.receipts': 'Approved receipts, as paid',
+  'vehicleCosts.source.none': 'No supplier invoice or approved receipt of the last year.',
+  'vehicleCosts.source.noSupplier': 'no supplier noted',
+  'vehicleCosts.source.recorded': 'looks recorded already',
+  'vehicleCosts.source.incomplete': 'Not every receipt is shown: there are too many.',
+  'vehicleCosts.source.filled': 'Filled in below: {source}.',
+  'vehicleCosts.source.filledReceipt':
+    'Filled in below: {source}. This is what was paid: take off the VAT you get back.',
   'loads.title': 'Dangerous products in the van',
   'loads.hint': 'What is on board of each vehicle, with a list to print and keep in it.',
   'loads.never':
