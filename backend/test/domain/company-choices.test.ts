@@ -120,6 +120,7 @@ describe('company choices', () => {
       ninePointsAnswers: false,
       fitnessDecisions: false,
       awayStays: false,
+      preventionContacts: false,
       premiumCertificates: false,
       workingPartners: false,
       companyContacts: false,

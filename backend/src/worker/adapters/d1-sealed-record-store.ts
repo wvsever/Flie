@@ -16,6 +16,7 @@ import {
   noticeNumberKeptFrom,
   type WeatherNoticeNumber,
 } from '../../domain/weather-notice-numbers';
+import type { PreventionContact } from '../../domain/prevention-contacts';
 import { requestKeptFrom, type WorkerRequest } from '../../domain/worker-requests';
 
 export const SEALED_REGISTERS = [
@@ -32,6 +33,8 @@ export const SEALED_REGISTERS = [
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** The registers of people at a company (ADR 0203), in a table of their own. */
 export type EmployerRegister = 'working-partner' | 'company-contact';
+/** The registers about the company itself (ADR 0235), in a table of their own. */
+export type CompanyRegister = 'prevention-contact';
 /** What the sealed text is bound to, beside the record's id. */
 const SCOPE = 'sealed_worker_records.sealed';
 
@@ -47,6 +50,8 @@ interface Filing {
   readonly table: string;
   /** Per column the field it holds. These stay outside the sealed text, to find and delete by. */
   readonly ids: readonly (readonly [column: string, field: string])[];
+  /** Whether a record without such an id says so, instead of leaving the field out. */
+  readonly nullable?: true;
 }
 const BY_WORKER: Filing = {
   table: 'sealed_worker_records',
@@ -58,6 +63,11 @@ const BY_WORKER: Filing = {
 const BY_EMPLOYER: Filing = {
   table: 'sealed_employer_records',
   ids: [['employer_id', 'employerId']],
+};
+const BY_COMPANY: Filing = {
+  table: 'sealed_company_records',
+  ids: [['worker_id', 'workerId']],
+  nullable: true,
 };
 
 /**
@@ -71,7 +81,7 @@ export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<
   constructor(
     private readonly db: D1Database,
     private readonly key: () => Promise<RecordSealer | null>,
-    private readonly register: SealedRegister | EmployerRegister,
+    private readonly register: SealedRegister | EmployerRegister | CompanyRegister,
     /** For a record that belongs to no engagement: from when its keeping period counts. */
     private readonly keptFrom: (fields: F) => string | null = () => null,
     private readonly filing: Filing = BY_WORKER,
@@ -89,8 +99,8 @@ export class D1SealedRecordStore<F extends object> implements OfficeRecordStore<
   private async toRecord(sealer: RecordSealer, row: SealedRow): Promise<OfficeRecord<F>> {
     const facts = await openRecord<F>(sealer, this.scope, row.id, row.sealed);
     const ids = this.filing.ids.flatMap(([column, field]) => {
-      const id = row[column];
-      return id === null || id === undefined ? [] : [[field, id] as const];
+      const id = row[column] ?? null;
+      return id === null && this.filing.nullable !== true ? [] : [[field, id] as const];
     });
     return { ...facts, ...Object.fromEntries(ids), id: row.id, version: row.version };
   }
@@ -269,6 +279,11 @@ export const workingPartnerStore = (db: D1Database, key: Key): OfficeRecordStore
   );
 export const companyContactStore = (db: D1Database, key: Key): OfficeRecordStore<CompanyContact> =>
   new D1SealedRecordStore<CompanyContact>(db, key, 'company-contact', () => null, BY_EMPLOYER);
+export const preventionContactStore = (
+  db: D1Database,
+  key: Key,
+): OfficeRecordStore<PreventionContact> =>
+  new D1SealedRecordStore<PreventionContact>(db, key, 'prevention-contact', () => null, BY_COMPANY);
 
 /**
  * What the ready-to-start check asks about the engagements of a day (ADR 0202), in one read. That a
@@ -384,5 +399,22 @@ export async function exportSealedRecords(
       recordedAt: row.created_at,
     });
   }
+  const contacts = await db
+    .prepare(
+      `SELECT id, sealed, created_at FROM sealed_company_records
+       WHERE worker_id = ? ORDER BY created_at, id`,
+    )
+    .bind(workerId)
+    .all<{ id: string; sealed: string; created_at: string }>();
+  sections['preventionContacts'] = await Promise.all(
+    contacts.results.map(async (row) => {
+      const facts = await sealer?.open('sealed_company_records.sealed', row.id, row.sealed);
+      return {
+        id: row.id,
+        ...(typeof facts === 'object' && facts !== null ? facts : { unreadable: true }),
+        recordedAt: row.created_at,
+      };
+    }),
+  );
   return sections;
 }

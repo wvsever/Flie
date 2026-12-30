@@ -32,7 +32,8 @@ const select = (spec: RegisterSpec): string =>
  * yearly task of the company, or a line of Flie's with a day the company chose, due within 30 days or
  * past and not ticked, also one of next year that is due early in January; a hired item due back
  * within 7 days, or any item whose inspection day is within 30; and an open damage file with a day
- * to tell or answer the insurer within 14. `office-rules.ts` in the browser marks the same lines.
+ * to tell or answer the insurer within 14; and, while the company keeps the contacts, the yearly notice
+ * about the company doctor when none was printed in the last eleven months (BC110). `office-rules.ts` in the browser marks the same lines.
  */
 export const OFFICE_DUE = `SELECT
   (SELECT COUNT(*) FROM company_papers p
@@ -59,7 +60,12 @@ export const OFFICE_DUE = `SELECT
    WHERE closed_on IS NULL
      AND ((reported_on IS NULL AND report_by <= date(?1, '+14 days'))
        OR answer_by <= date(?1, '+14 days'))
-  ) AS damage`;
+  ) AS damage,
+  (SELECT COUNT(*) FROM company_choice_values c
+   WHERE c.name = 'preventionContacts' AND c.value = 1
+     AND NOT EXISTS (SELECT 1 FROM prevention_notices n
+       WHERE n.printed_on > date(?1, '-1 year', '+30 days'))
+  ) AS doctorNotice`;
 
 /** The line of `tool_places` a tool's current place is compared with. */
 const LATEST_PLACE = `SELECT l.id FROM tool_places l WHERE l.tool_id = ?1
@@ -249,6 +255,6 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
 
   async due(today: LocalDate): Promise<OfficeDue> {
     const row = await this.db.prepare(OFFICE_DUE).bind(today).first<OfficeDue>();
-    return row ?? { papers: 0, tasks: 0, tools: 0, damage: 0 };
+    return row ?? { papers: 0, tasks: 0, tools: 0, damage: 0, doctorNotice: 0 };
   }
 }

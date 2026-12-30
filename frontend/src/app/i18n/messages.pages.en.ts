@@ -14273,4 +14273,52 @@ export const pagesEn = {
   'preventionService.letter.sign': 'Name and signature: …………………………',
   'preventionService.letterLaw':
     'Flie sends nothing. Whether the contribution is still due when a service stays in default is a legal question: ask before you stop paying.',
+  'preventionNotice.title': 'Yearly notice about the company doctor',
+  'preventionNotice.intro':
+    'Once a year you remind all workers that they can go to the occupational physician themselves, and you hang up whom they can turn to. Flie prints the sheet; you check and hang it up.',
+  'preventionNotice.add': 'Add a contact',
+  'preventionNotice.change': 'Change the contact',
+  'preventionNotice.kind': 'Who is it',
+  'preventionNotice.kind.adviser': 'Prevention adviser for safety',
+  'preventionNotice.kind.physician': 'Occupational physician',
+  'preventionNotice.kind.psychosocial': 'Adviser for psychosocial aspects',
+  'preventionNotice.kind.confidential': 'Confidential person',
+  'preventionNotice.kind.service': 'External prevention service',
+  'preventionNotice.name': 'Name',
+  'preventionNotice.phone': 'Phone',
+  'preventionNotice.email': 'E-mail',
+  'preventionNotice.reach': 'Type a phone number, an e-mail address or both.',
+  'preventionNotice.worker': 'Own worker (optional)',
+  'preventionNotice.workerHint': "Then the contact goes when this person's data is deleted.",
+  'preventionNotice.noWorker': 'No own worker',
+  'preventionNotice.list': 'Whom workers can turn to',
+  'preventionNotice.none': 'No contacts yet.',
+  'preventionNotice.missing': 'Not recorded yet: {kinds}.',
+  'preventionNotice.sheet': 'The sheet to hang up',
+  'preventionNotice.never': 'Not printed yet.',
+  'preventionNotice.again': 'A contact changed after you printed it on {day}. Print again.',
+  'preventionNotice.next': 'Printed on {day}. Due again by {next}.',
+  'preventionNotice.languages': 'Languages on the sheet',
+  'preventionNotice.translated':
+    'Written and translated by AI: let somebody who speaks the language read it first.',
+  'preventionNotice.hang':
+    'Hang the sheet where everybody passes, such as the depot and the site cabin.',
+  'preventionNotice.printedToday': 'I printed it today',
+  'preventionNotice.printed': 'Printed on {day}',
+  'preventionNotice.tell': 'Tell in person',
+  'preventionNotice.tellHint':
+    'Your own workers without a login in Flie. For everybody else the sheet, or a crew message, does it.',
+  'preventionNotice.tellNone': 'Everybody has a login.',
+  'preventionNotice.law':
+    'Code on well-being at work, arts. I.2-17, I.4-9 and I.4-71/4. The law asks for the reminder once a year and gives no number for the visit before returning to work. Whether a screen counts as an easily accessible place is not settled, so print the sheet. AI review, no lawyer.',
+  'office.due.doctorNotice': 'Yearly notice about the company doctor to print: {count}',
+  'choices.preventionContacts.title': 'Yearly notice about the company doctor',
+  'choices.preventionContacts.question':
+    'Do you want Flie to keep your prevention contacts, print the notice and remind you each year?',
+  'choices.preventionContacts.on': 'Yes, encrypted',
+  'choices.preventionContacts.what':
+    "Name, phone and e-mail of your prevention advisers, the external service and a confidential person if you have one. Nothing about anybody's health. Only administrators see it here, and they can always remove it.",
+  'choices.preventionContacts.law':
+    'An employer reminds all workers every year that they can ask for a consultation, and shows the names in an easy place (Code on well-being at work, arts. I.4-9 and I.2-17). Flie blocks nothing.',
+  'choices.preventionContacts.link': 'Open the notice',
 } as const;

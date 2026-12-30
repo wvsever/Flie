@@ -65,6 +65,7 @@ import {
   dimonaStore,
   flexiJobStore,
   awayStayStore,
+  preventionContactStore,
   ninePointsStore,
   noticeNumberStore,
   permitRenewalStore,
@@ -2502,6 +2503,7 @@ const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
 const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
 const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
 const vehicleCostsRoutes = registerRoutes(REGISTERS.vehicleCosts);
+const preventionNoticesRoutes = registerRoutes(REGISTERS.preventionNotices);
 const preventionServiceYearsRoutes = registerRoutes(REGISTERS.preventionServiceYears);
 
 /** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
@@ -2553,6 +2555,10 @@ const OFFICE_HANDLERS = {
   'vehicleCosts.add': vehicleCostsRoutes.add,
   'vehicleCost.update': vehicleCostsRoutes.update,
   'vehicleCost.remove': vehicleCostsRoutes.remove,
+  'preventionNotices.list': preventionNoticesRoutes.list,
+  'preventionNotices.add': preventionNoticesRoutes.add,
+  'preventionNotice.update': preventionNoticesRoutes.update,
+  'preventionNotice.remove': preventionNoticesRoutes.remove,
   'preventionServiceYears.list': preventionServiceYearsRoutes.list,
   'preventionServiceYears.add': preventionServiceYearsRoutes.add,
   'preventionServiceYear.update': preventionServiceYearsRoutes.update,
@@ -2849,6 +2855,12 @@ const PEOPLE_PAPER_HANDLERS = {
     permitRenewalStore,
   ),
   ...sealedRegister('awayStays', 'awayStay', officeRecords.AWAY_STAY_REGISTER, awayStayStore),
+  ...sealedRegister(
+    'preventionContacts',
+    'preventionContact',
+    officeRecords.PREVENTION_CONTACT_REGISTER,
+    preventionContactStore,
+  ),
   ...sealedRegister('ninePoints', 'ninePoint', officeRecords.NINE_POINTS_REGISTER, ninePointsStore),
   ...sealedRegister(
     'fitnessDecisions',

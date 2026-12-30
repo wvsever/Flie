@@ -133,6 +133,9 @@ async function fixture(): Promise<void> {
       ).bind(crypto.randomUUID(), register, ROBIN, engagement, keptFrom, at),
     ),
     env.DB.prepare(
+      "INSERT INTO sealed_company_records (id, register, worker_id, sealed, created_at, updated_at) VALUES (?1, 'prevention-contact', ?2, 'v1.demo.demo', ?3, ?3)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
       'INSERT INTO leave_allowances (id, worker_id, year, half_days, created_at, updated_at) VALUES (?, ?, 2026, 40, ?, ?)',
     ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
@@ -542,6 +545,7 @@ describe('personal data export', () => {
         'ninePointsAnswers',
         'fitnessDecisions',
         'awayStays',
+        'preventionContacts',
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',

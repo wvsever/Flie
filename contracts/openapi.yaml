@@ -10134,12 +10134,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [papers, tasks, tools, damage]
+                required: [papers, tasks, tools, damage, doctorNotice]
                 properties:
                   papers: { type: integer }
                   tasks: { type: integer }
                   tools: { type: integer }
                   damage: { type: integer }
+                  doctorNotice:
+                    {
+                      type: integer,
+                      description: 1 when the yearly notice about the company doctor is due (BC110).,
+                    }
         '403': { $ref: '#/components/responses/Problem' }
   /company-papers:
     get:
@@ -11382,6 +11387,104 @@ paths:
     delete:
       operationId: removePreventionServiceYear
       summary: Remove a year of the external prevention service.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /prevention-notices:
+    get:
+      operationId: listPreventionNotices
+      summary: When the yearly notice about the company doctor was printed, newest first (administrators, BC110, ADR 0235).
+      responses:
+        '200':
+          description: Its lines; enabled is false while the company choice is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionNotice
+      summary: Add a printed notice about the company doctor.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 200 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionNoticeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionNotice' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionNotice' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /prevention-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePreventionNotice
+      summary: Change a printed notice about the company doctor against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionNoticeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/PreventionNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePreventionNotice
+      summary: Remove a printed notice about the company doctor.
       responses:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -15890,6 +15993,97 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /prevention-contacts:
+    get:
+      operationId: listPreventionContacts
+      summary: Whom workers can turn to about safety and health (administrators, BC110, ADR 0235).
+      description: >-
+        While the company choice preventionContacts is off, enabled is false and the list is
+        empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/PreventionContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPreventionContact
+      summary: Record one (administrators).
+      description: >-
+        At least a phone number or an e-mail address is needed. The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 choice-off while the company choice preventionContacts is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionContactFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreventionContact' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreventionContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /prevention-contacts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePreventionContact
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/PreventionContactFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PreventionContact' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePreventionContact
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worker-requests:
     get:
       operationId: listWorkerRequests
@@ -19038,6 +19232,7 @@ paths:
                 ninePointsAnswers: { type: boolean }
                 fitnessDecisions: { type: boolean }
                 awayStays: { type: boolean }
+                preventionContacts: { type: boolean }
                 premiumCertificates: { type: boolean }
                 workingPartners: { type: boolean }
                 companyContacts: { type: boolean }
@@ -25053,6 +25248,26 @@ components:
               obtainedOn: { type: string, format: date }
               validUntil: { type: [string, 'null'], format: date }
         unemploymentDays: { type: array, items: { type: string, format: date } }
+    PreventionContactFields:
+      type: object
+      required: [kind, name]
+      properties:
+        kind: { type: string, enum: [adviser, physician, psychosocial, confidential, service] }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        phone: { type: [string, 'null'], maxLength: 30 }
+        email: { type: [string, 'null'], maxLength: 254 }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The company's own worker, so the contact goes when that person is erased.
+    PreventionContact:
+      allOf:
+        - $ref: '#/components/schemas/PreventionContactFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
     AwayStayFields:
       type: object
       required: [workerId, from, to, days, lodging, meals]
@@ -25930,6 +26145,28 @@ components:
     PreventionServiceYear:
       allOf:
         - $ref: '#/components/schemas/PreventionServiceYearFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    PreventionNoticeFields:
+      type: object
+      description: >-
+        The yearly notice about the company doctor, as printed.
+      required: [printedOn, contacts]
+      properties:
+        printedOn: { type: string, format: date, description: Not after today. }
+        contacts:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 16,
+            description: A check number of the contacts on it; it names nobody.,
+          }
+    PreventionNotice:
+      allOf:
+        - $ref: '#/components/schemas/PreventionNoticeFields'
         - type: object
           required: [id, version]
           properties:
@@ -27560,6 +27797,7 @@ components:
           ninePointsAnswers,
           fitnessDecisions,
           awayStays,
+          preventionContacts,
           premiumCertificates,
           workingPartners,
           companyContacts,
@@ -27843,6 +28081,10 @@ components:
         awayStays:
           type: boolean
           description: Whether days on which a worker could not go home are recorded, encrypted (BC35, ADR 0214); off by default.
+        preventionContacts:
+          type: boolean
+          description: >-
+            Whether the names and contact details of the prevention advisers are kept, encrypted (BC110, ADR 0235); off by default.
         premiumCertificates:
           type: boolean
           description: Whether the premium sheet offers workers' recorded certificate numbers (BC17, ADR 0211); off by default.
@@ -28187,6 +28429,7 @@ components:
               ninePointsAnswers,
               fitnessDecisions,
               awayStays,
+              preventionContacts,
               premiumCertificates,
               workingPartners,
               companyContacts,
@@ -28302,6 +28545,7 @@ components:
             ninePointsAnswers: { $ref: '#/components/schemas/CompanyChoiceChange' }
             fitnessDecisions: { $ref: '#/components/schemas/CompanyChoiceChange' }
             awayStays: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            preventionContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }
             premiumCertificates: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workingPartners: { $ref: '#/components/schemas/CompanyChoiceChange' }
             companyContacts: { $ref: '#/components/schemas/CompanyChoiceChange' }

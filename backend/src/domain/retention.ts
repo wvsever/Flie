@@ -244,6 +244,7 @@ export const AUDIT_RECORD_TYPES = [
   'damage-file',
   'vehicle-load',
   'vehicle-cost',
+  'prevention-notice',
   'prevention-service-year',
   // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.
   'hazardous-product',
@@ -292,6 +293,7 @@ export const AUDIT_RECORD_TYPES = [
   'nine-points',
   'fitness-decision',
   'away-stay',
+  'prevention-contact',
   'working-partner',
   'company-contact',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the

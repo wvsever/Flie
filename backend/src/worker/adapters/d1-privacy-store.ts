@@ -1315,6 +1315,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         )
         .bind(w),
       this.db.prepare('DELETE FROM sealed_worker_records WHERE worker_id = ?1').bind(w),
+      // An own worker on the notice about the company doctor (BC110, ADR 0235).
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'prevention-contact'
+             AND resource_id IN (SELECT id FROM sealed_company_records WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM sealed_company_records WHERE worker_id = ?1').bind(w),
       // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
       // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.

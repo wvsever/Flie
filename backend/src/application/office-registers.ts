@@ -91,6 +91,8 @@ export interface OfficeDue {
   readonly tasks: number;
   readonly tools: number;
   readonly damage: number;
+  /** 1 when the yearly notice about the company doctor is due (BC110). */
+  readonly doctorNotice: number;
 }
 
 export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {

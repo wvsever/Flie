@@ -14527,4 +14527,53 @@ export const pagesNl: PageMessages = {
   'preventionService.letter.sign': 'Naam en handtekening: …………………………',
   'preventionService.letterLaw':
     'Flie verstuurt niets. Of de bijdrage nog verschuldigd is wanneer een dienst in gebreke blijft, is een juridische vraag: win advies in voor je stopt met betalen.',
+  'preventionNotice.title': 'Jaarlijks bericht over de arbeidsarts',
+  'preventionNotice.intro':
+    'Eén keer per jaar herinner je alle werknemers eraan dat ze zelf naar de arbeidsarts mogen, en je hangt op bij wie ze terechtkunnen. Flie drukt het blad af; jij controleert het en hangt het op.',
+  'preventionNotice.add': 'Een contact toevoegen',
+  'preventionNotice.change': 'Het contact wijzigen',
+  'preventionNotice.kind': 'Wie is het',
+  'preventionNotice.kind.adviser': 'Preventieadviseur arbeidsveiligheid',
+  'preventionNotice.kind.physician': 'Arbeidsarts',
+  'preventionNotice.kind.psychosocial': 'Preventieadviseur psychosociale aspecten',
+  'preventionNotice.kind.confidential': 'Vertrouwenspersoon',
+  'preventionNotice.kind.service': 'Externe preventiedienst',
+  'preventionNotice.name': 'Naam',
+  'preventionNotice.phone': 'Telefoon',
+  'preventionNotice.email': 'E-mail',
+  'preventionNotice.reach': 'Vul een telefoonnummer, een e-mailadres of allebei in.',
+  'preventionNotice.worker': 'Eigen werknemer (optioneel)',
+  'preventionNotice.workerHint':
+    'Dan verdwijnt het contact wanneer de gegevens van deze persoon worden gewist.',
+  'preventionNotice.noWorker': 'Geen eigen werknemer',
+  'preventionNotice.list': 'Bij wie werknemers terechtkunnen',
+  'preventionNotice.none': 'Nog geen contacten.',
+  'preventionNotice.missing': 'Nog niet genoteerd: {kinds}.',
+  'preventionNotice.sheet': 'Het blad om op te hangen',
+  'preventionNotice.never': 'Nog niet afgedrukt.',
+  'preventionNotice.again':
+    'Een contact veranderde nadat je het blad op {day} afdrukte. Druk het opnieuw af.',
+  'preventionNotice.next': 'Afgedrukt op {day}. Opnieuw nodig tegen {next}.',
+  'preventionNotice.languages': 'Talen op het blad',
+  'preventionNotice.translated':
+    'Geschreven en vertaald door AI: laat iemand die de taal spreekt het eerst lezen.',
+  'preventionNotice.hang': 'Hang het blad waar iedereen langskomt, zoals het depot en de werfkeet.',
+  'preventionNotice.printedToday': 'Ik heb het vandaag afgedrukt',
+  'preventionNotice.printed': 'Afgedrukt op {day}',
+  'preventionNotice.tell': 'Persoonlijk vertellen',
+  'preventionNotice.tellHint':
+    'Je eigen werknemers zonder login in Flie. Voor de anderen volstaat het blad of een ploegbericht.',
+  'preventionNotice.tellNone': 'Iedereen heeft een login.',
+  'preventionNotice.law':
+    'Codex over het welzijn op het werk, art. I.2-17, I.4-9 en I.4-71/4. De wet vraagt de herinnering één keer per jaar en noemt geen aantal voor het bezoek vóór de werkhervatting. Of een scherm een gemakkelijk toegankelijke plaats is, staat niet vast: druk het blad dus af. Nagekeken door AI, niet door een jurist.',
+  'office.due.doctorNotice': 'Jaarlijks bericht over de arbeidsarts af te drukken: {count}',
+  'choices.preventionContacts.title': 'Jaarlijks bericht over de arbeidsarts',
+  'choices.preventionContacts.question':
+    'Wil je dat Flie je preventiecontacten bewaart, het bericht afdrukt en je elk jaar herinnert?',
+  'choices.preventionContacts.on': 'Ja, versleuteld',
+  'choices.preventionContacts.what':
+    'Naam, telefoon en e-mail van je preventieadviseurs, de externe dienst en een vertrouwenspersoon als je die hebt. Niets over iemands gezondheid. Alleen beheerders zien het hier, en ze kunnen het altijd verwijderen.',
+  'choices.preventionContacts.law':
+    'Een werkgever herinnert alle werknemers er elk jaar aan dat ze een raadpleging mogen vragen, en toont de namen op een gemakkelijke plaats (Codex over het welzijn op het werk, art. I.4-9 en I.2-17). Flie blokkeert niets.',
+  'choices.preventionContacts.link': 'Het bericht openen',
 };

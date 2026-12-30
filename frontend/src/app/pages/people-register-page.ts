@@ -189,7 +189,9 @@ export abstract class RegisterPage<F extends object> {
   template: `
     <header class="page-header">
       <p class="small">
-        @if (payroll()) {
+        @if (back(); as back) {
+          <a [routerLink]="back">← {{ backLabel() }}</a>
+        } @else if (payroll()) {
           <a routerLink="/payroll">← {{ i18n.t('wageCategories.back') }}</a>
         } @else {
           <a routerLink="/plan">← {{ i18n.t('economic.back') }}</a>
@@ -225,6 +227,9 @@ export class RegisterHead {
   readonly enabled = input.required<boolean | null>();
   /** For a register that belongs to the payroll export: the way back goes there. */
   readonly payroll = input(false);
+  /** For a register elsewhere: where the way back goes, and its name. */
+  readonly back = input<string | null>(null);
+  readonly backLabel = input('');
 }
 
 /** Change and remove for one record; removing asks once more in the same place. */

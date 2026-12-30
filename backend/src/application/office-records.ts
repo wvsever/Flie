@@ -31,6 +31,7 @@ import { readNinePoints, type NinePointsAnswers } from '../domain/nine-points';
 import { hasPermission } from '../domain/roles';
 import { readSickPayClaim, type SickPayClaim } from '../domain/sick-pay-claims';
 import { readStudentContract, type StudentContract } from '../domain/student-contracts';
+import { readPreventionContact, type PreventionContact } from '../domain/prevention-contacts';
 import { readTraining, type Training } from '../domain/trainings';
 import {
   readWeatherNoticeNumber,
@@ -85,6 +86,7 @@ export interface Register<F> {
     | 'ninePointsAnswers'
     | 'fitnessDecisions'
     | 'awayStays'
+    | 'preventionContacts'
     | 'workingPartners'
     | 'companyContacts';
   read(body: Body, today: LocalDate): ReadFields<F>;
@@ -199,6 +201,12 @@ export const AWAY_STAY_REGISTER: Register<AwayStay> = {
   read: readAwayStay,
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   same: sameStay,
+};
+/** Whom workers can turn to about safety and health (BC110, ADR 0235); few are workers here. */
+export const PREVENTION_CONTACT_REGISTER: Register<PreventionContact> = {
+  choice: 'preventionContacts',
+  read: readPreventionContact,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: workerId === null ? [] : [workerId] }],
 };
 export const WORKING_PARTNER_REGISTER: Register<WorkingPartner> = {
   choice: 'workingPartners',

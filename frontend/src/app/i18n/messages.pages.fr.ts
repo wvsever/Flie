@@ -14681,4 +14681,53 @@ export const pagesFr: PageMessages = {
   'preventionService.letter.sign': 'Nom et signature : …………………………',
   'preventionService.letterLaw':
     'Flie n’envoie rien. Savoir si la cotisation reste due lorsqu’un service demeure en défaut est une question juridique : demandez conseil avant de cesser de payer.',
+  'preventionNotice.title': 'Avis annuel sur le médecin du travail',
+  'preventionNotice.intro':
+    'Une fois par an, vous rappelez à tous les travailleurs qu’ils peuvent s’adresser eux-mêmes au médecin du travail, et vous affichez à qui ils peuvent s’adresser. Flie imprime la feuille ; vous la vérifiez et l’affichez.',
+  'preventionNotice.add': 'Ajouter un contact',
+  'preventionNotice.change': 'Modifier le contact',
+  'preventionNotice.kind': 'Qui est-ce',
+  'preventionNotice.kind.adviser': 'Conseiller en prévention sécurité du travail',
+  'preventionNotice.kind.physician': 'Médecin du travail',
+  'preventionNotice.kind.psychosocial': 'Conseiller en prévention aspects psychosociaux',
+  'preventionNotice.kind.confidential': 'Personne de confiance',
+  'preventionNotice.kind.service': 'Service externe de prévention',
+  'preventionNotice.name': 'Nom',
+  'preventionNotice.phone': 'Téléphone',
+  'preventionNotice.email': 'E-mail',
+  'preventionNotice.reach': 'Saisissez un numéro de téléphone, une adresse e-mail ou les deux.',
+  'preventionNotice.worker': 'Propre travailleur (facultatif)',
+  'preventionNotice.workerHint':
+    'Le contact disparaît alors quand les données de cette personne sont effacées.',
+  'preventionNotice.noWorker': 'Pas un propre travailleur',
+  'preventionNotice.list': 'À qui les travailleurs peuvent s’adresser',
+  'preventionNotice.none': 'Pas encore de contacts.',
+  'preventionNotice.missing': 'Pas encore noté : {kinds}.',
+  'preventionNotice.sheet': 'La feuille à afficher',
+  'preventionNotice.never': 'Pas encore imprimée.',
+  'preventionNotice.again': 'Un contact a changé après l’impression du {day}. Imprimez de nouveau.',
+  'preventionNotice.next': 'Imprimée le {day}. À refaire avant le {next}.',
+  'preventionNotice.languages': 'Langues sur la feuille',
+  'preventionNotice.translated':
+    'Rédigé et traduit par une IA : faites-le d’abord relire par quelqu’un qui parle la langue.',
+  'preventionNotice.hang':
+    'Affichez la feuille là où tout le monde passe, comme le dépôt et la cabane de chantier.',
+  'preventionNotice.printedToday': 'Je l’ai imprimée aujourd’hui',
+  'preventionNotice.printed': 'Imprimée le {day}',
+  'preventionNotice.tell': 'À dire en personne',
+  'preventionNotice.tellHint':
+    'Vos propres travailleurs sans accès à Flie. Pour les autres, la feuille ou un message à l’équipe suffit.',
+  'preventionNotice.tellNone': 'Tout le monde a un accès.',
+  'preventionNotice.law':
+    'Code du bien-être au travail, art. I.2-17, I.4-9 et I.4-71/4. La loi demande le rappel une fois par an et ne donne pas de fréquence pour la visite de pré-reprise. Il n’est pas établi qu’un écran soit un endroit facilement accessible : imprimez donc la feuille. Vérifié par une IA, pas par un juriste.',
+  'office.due.doctorNotice': 'Avis annuel sur le médecin du travail à imprimer : {count}',
+  'choices.preventionContacts.title': 'Avis annuel sur le médecin du travail',
+  'choices.preventionContacts.question':
+    'Voulez-vous que Flie conserve vos contacts de prévention, imprime l’avis et vous le rappelle chaque année ?',
+  'choices.preventionContacts.on': 'Oui, chiffré',
+  'choices.preventionContacts.what':
+    'Nom, téléphone et e-mail de vos conseillers en prévention, du service externe et d’une personne de confiance si vous en avez une. Rien sur la santé de quiconque. Seuls les administrateurs le voient ici, et ils peuvent toujours le supprimer.',
+  'choices.preventionContacts.law':
+    'L’employeur rappelle chaque année à tous les travailleurs qu’ils peuvent demander une consultation, et affiche les noms à un endroit facile d’accès (Code du bien-être au travail, art. I.4-9 et I.2-17). Flie ne bloque rien.',
+  'choices.preventionContacts.link': 'Ouvrir l’avis',
 };

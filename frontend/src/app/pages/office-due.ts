@@ -8,6 +8,7 @@ const LINES = [
   { kind: 'tasks', link: '/office-year' },
   { kind: 'tools', link: '/tools' },
   { kind: 'damage', link: '/damage-files' },
+  { kind: 'doctorNotice', link: '/settings/prevention-notice' },
 ] as const;
 type Counts = Readonly<Record<(typeof LINES)[number]['kind'], number>>;
 /** What supervisors entered from the site and the office has not dealt with (ADR 0200). */

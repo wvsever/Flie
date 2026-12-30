@@ -288,6 +288,10 @@ export type RouteId =
   | 'vehicleCosts.add'
   | 'vehicleCost.update'
   | 'vehicleCost.remove'
+  | 'preventionNotices.list'
+  | 'preventionNotices.add'
+  | 'preventionNotice.update'
+  | 'preventionNotice.remove'
   | 'preventionServiceYears.list'
   | 'preventionServiceYears.add'
   | 'preventionServiceYear.update'
@@ -387,6 +391,10 @@ export type RouteId =
   | 'awayStays.add'
   | 'awayStay.update'
   | 'awayStay.remove'
+  | 'preventionContacts.list'
+  | 'preventionContacts.add'
+  | 'preventionContact.update'
+  | 'preventionContact.remove'
   | 'fitnessDecisions.list'
   | 'fitnessDecisions.add'
   | 'fitnessDecision.update'
@@ -1323,6 +1331,14 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/prevention-service-years/:id',
     methods: { PUT: 'preventionServiceYear.update', DELETE: 'preventionServiceYear.remove' },
   },
+  {
+    path: '/prevention-notices',
+    methods: { GET: 'preventionNotices.list', POST: 'preventionNotices.add' },
+  },
+  {
+    path: '/prevention-notices/:id',
+    methods: { PUT: 'preventionNotice.update', DELETE: 'preventionNotice.remove' },
+  },
   { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
   {
     path: '/vehicle-loads/:id',
@@ -1549,6 +1565,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/nine-points/:id',
     methods: { PUT: 'ninePoint.update', DELETE: 'ninePoint.remove' },
+  },
+  {
+    path: '/prevention-contacts',
+    methods: { GET: 'preventionContacts.list', POST: 'preventionContacts.add' },
+  },
+  {
+    path: '/prevention-contacts/:id',
+    methods: { PUT: 'preventionContact.update', DELETE: 'preventionContact.remove' },
   },
   { path: '/away-stays', methods: { GET: 'awayStays.list', POST: 'awayStays.add' } },
   {

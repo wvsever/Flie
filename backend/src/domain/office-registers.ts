@@ -40,7 +40,7 @@ export interface RegisterSpec {
   /** It only bounds the listing. */
   readonly max: number;
   /** The company choice without which nothing is listed, added or changed. */
-  readonly choice?: 'workerItems';
+  readonly choice?: 'workerItems' | 'preventionContacts';
   /** Keeps where a line was before, in `tool_places` (BC72). */
   readonly keepsPlaces?: true;
   readonly check?: (fields: RegisterFields) => Problem | null;
@@ -358,6 +358,19 @@ export const REGISTERS = {
     audit: ['year'],
     order: 'year DESC, id',
     max: 100,
+  },
+  /** When the notice about the company doctor was printed (BC110, ADR 0235). */
+  preventionNotices: {
+    table: 'prevention_notices',
+    resource: 'prevention-notice',
+    fields: {
+      printedOn: { column: 'printed_on', type: 'day', required: true, past: true },
+      contacts: { column: 'contacts', type: 'text', max: 16, required: true },
+    },
+    audit: ['printedOn'],
+    order: 'printed_on DESC, created_at DESC, id',
+    max: 200,
+    choice: 'preventionContacts',
   },
 } as const satisfies Readonly<Record<string, RegisterSpec>>;
 export type RegisterName = keyof typeof REGISTERS;

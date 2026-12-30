@@ -76,6 +76,7 @@ export const KIND_IDS = [
   'accidents',
   'sick-pay',
   'fitness',
+  'prevention-contacts',
   'signs',
   'dossier',
   'attendance',
@@ -743,6 +744,31 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     groups: ['own'],
     when: ['choice.fitnessDecisions', 'holds.fitness'],
     periods: [ENDED],
+  },
+  'prevention-contacts': {
+    name: {
+      nl: 'Contacten voor preventie en gezondheid',
+      fr: 'Contacts pour la prévention et la santé',
+      en: 'Contacts for prevention and health',
+    },
+    data: {
+      nl: 'Naam, telefoon en e-mail van preventieadviseurs, de externe dienst en een vertrouwenspersoon; versleuteld bewaard, niets over iemands gezondheid',
+      fr: 'Nom, téléphone et e-mail des conseillers en prévention, du service externe et d’une personne de confiance ; conservés chiffrés, rien sur la santé de quiconque',
+      en: 'Name, phone and e-mail of prevention advisers, the external service and a confidential person; stored encrypted, nothing about anybody’s health',
+    },
+    purpose: {
+      nl: 'Werknemers elk jaar tonen bij wie ze terechtkunnen',
+      fr: 'Montrer chaque année aux travailleurs à qui ils peuvent s’adresser',
+      en: 'Showing workers each year whom they can turn to',
+    },
+    groups: ['own', 'office'],
+    when: ['choice.preventionContacts', 'holds.preventionContacts'],
+    periods: [ENDED],
+    fixed: {
+      nl: 'Een adviseur die geen eigen werknemer is: tot een beheerder het contact verwijdert',
+      fr: 'Un conseiller qui n’est pas un propre travailleur : jusqu’à ce qu’un administrateur supprime le contact',
+      en: 'An adviser who is no own worker: until an administrator removes the contact',
+    },
   },
   signs: {
     name: {
@@ -1556,6 +1582,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Uren in ploegen, ’s nachts of volgens het getij',
     fr: 'Heures en équipes, de nuit ou selon la marée',
     en: 'Hours in shifts, at night or with the tide',
+  },
+  'choice.preventionContacts': {
+    nl: 'Jaarlijks bericht over de arbeidsarts',
+    fr: 'Avis annuel sur le médecin du travail',
+    en: 'Yearly notice about the company doctor',
   },
   'choice.awayStays': {
     nl: 'Werk ver van huis',

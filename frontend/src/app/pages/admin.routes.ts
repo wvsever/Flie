@@ -240,6 +240,8 @@ export const ADMIN_ROUTES: Routes = [
   },
   // The external prevention service's bill (BC107, ADR 0234), linked from the page above.
   { path: 'settings/prevention-service', loadComponent: () => import('./prevention-service') },
+  // The yearly notice about the company doctor, a company choice (BC110, ADR 0235).
+  { path: 'settings/prevention-notice', loadComponent: () => import('./prevention-notice') },
   // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
   // public works contract.
   {
